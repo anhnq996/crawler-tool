@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}PakTool — Niche Research & Chart Scanner{% endblock %}
+
+{% block content %}
+  {% if error_message %}
+    <div class="alert-error">{{ error_message }}</div>
+  {% endif %}
+
+  <div class="grid-2" style="margin-bottom: 24px;">
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h1 class="card-title">New Niche Research</h1>
+          <p class="card-subtitle">Expand ASO keywords, mine 1★–3★ store reviews, and crawl Reddit, HN &amp; StackExchange.</p>
+        </div>
+        <span class="badge badge-completed">
+          Zero-API &middot; Antigravity Ready
+        </span>
+      </div>
+
+      <form action="/runs" method="post">
+        <div class="form-group">
+          <label for="seed_query">Seed Niche / Problem Query</label>
+          <input
+            type="text"
+            id="seed_query"
+            name="seed_query"
+            placeholder="e.g. invoice maker, habit tracker, offline expense"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label for="country">Store Country</label>
+            <input type="text" id="country" name="country" value="{{ default_country }}" maxlength="5" />
+          </div>
+          <div>
+            <label for="max_keywords">Max Keywords</label>
+            <input type="number" id="max_keywords" name="max_keywords" value="8" min="1" max="30" />
+          </div>
+          <div>
+            <label for="max_apps_per_keyword">Apps / Keyword</label>
+            <input type="number" id="max_apps_per_keyword" name="max_apps_per_keyword" value="6" min="1" max="20" />
+          </div>
+          <div>
+            <label for="max_apps_for_reviews">Apps for Reviews</label>
+            <input type="number" id="max_apps_for_reviews" name="max_apps_for_reviews" value="5" min="0" max="20" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>App Platforms</label>
+            <div class="check-group">
+              <label class="check-item"><input type="checkbox" name="platforms" value="ios" checked /> iOS App Store</label>
+              <label class="check-item"><input type="checkbox" name="platforms" value="android" checked /> Google Play</label>
+            </div>
+          </div>
+          <div>
+            <label>Community Sources</label>
+            <div class="check-group">
+              <label class="check-item"><input type="checkbox" name="sources" value="reddit" checked /> Reddit</label>
+              <label class="check-item"><input type="checkbox" name="sources" value="hackernews" checked /> Hacker News</label>
+              <label class="check-item"><input type="checkbox" name="sources" value="stackexchange" checked /> StackExchange</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="subreddits">Custom Subreddits (optional, comma-separated)</label>
+          <input
+            type="text"
+            id="subreddits"
+            name="subreddits"
+            placeholder="{{ default_subreddits }}"
+          />
+        </div>
+
+        <div class="form-group" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 0;">
+          <span class="small muted">Runs 100% locally with zero API keys; export AI Pack for Antigravity anytime.</span>
+          <button type="submit" class="btn btn-primary">Launch Research</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Category Chart Scan</h2>
+          <p class="card-subtitle">Find top-grossing or top-free apps with weak ratings (&lt;4.5★), stale updates, and recurring 1★–3★ pain.</p>
+        </div>
+        <span class="badge badge-purple">Store Charts</span>
+      </div>
+
+      <form action="/runs/scan-charts" method="post">
+        <div class="form-row">
+          <div>
+            <label for="chart_category">Category</label>
+            <select id="chart_category" name="category">
+              {% for cat in ios_categories %}
+                <option value="{{ cat }}" {% if cat == "productivity" %}selected{% endif %}>{{ cat }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label for="chart_feed">Chart Feed</label>
+            <select id="chart_feed" name="chart">
+              <option value="topgrossing" selected>Top Grossing</option>
+              <option value="topfree">Top Free</option>
+              <option value="toppaid">Top Paid</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label for="chart_country">Country</label>
+            <input type="text" id="chart_country" name="country" value="{{ default_country }}" maxlength="5" />
+          </div>
+          <div>
+            <label for="chart_limit">Chart Limit</label>
+            <input type="number" id="chart_limit" name="limit" value="25" min="5" max="100" />
+          </div>
+          <div>
+            <label for="chart_reviews">Apps for Reviews</label>
+            <input type="number" id="chart_reviews" name="max_apps_for_reviews" value="6" min="0" max="20" />
+          </div>
+        </div>
+
+        <div class="form-group" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 26px; margin-bottom: 0;">
+          <span class="small muted">Mines iOS Top Charts + Google Play competitors without API keys.</span>
+          <button type="submit" class="btn btn-primary">Scan Top Charts</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Research Run History</h2>
+        <p class="card-subtitle">Inspect collected keywords, vulnerable incumbents, community pain posts, and synthesized MVP clusters.</p>
+      </div>
+      <span class="badge badge-tag">{{ runs|length }} run(s)</span>
+    </div>
+
+    {% if runs %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Seed / Chart</th>
+              <th>Country</th>
+              <th>Status</th>
+              <th class="text-right">Keywords</th>
+              <th class="text-right">Apps</th>
+              <th class="text-right">1★–3★ Reviews</th>
+              <th class="text-right">Community</th>
+              <th class="text-right">Clusters</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for run in runs %}
+              {% set s = summaries.get(run.id, {}) %}
+              <tr>
+                <td class="muted">#{{ run.id }}</td>
+                <td>
+                  <a href="/runs/{{ run.id }}" style="font-weight: 600;">{{ run.seed_query }}</a>
+                  {% if run.progress_message %}
+                    <div class="small muted">{{ run.progress_message }}</div>
+                  {% endif %}
+                </td>
+                <td>{{ run.country|upper }}</td>
+                <td>
+                  <span class="badge badge-{{ run.status }}">
+                    {% if run.status in ["pending", "running"] %}<span class="spinner-dot"></span>{% endif %}
+                    {{ run.status }}
+                  </span>
+                </td>
+                <td class="text-right">{{ s.get("keywords", 0) }}</td>
+                <td class="text-right">{{ s.get("ios_apps", 0) + s.get("android_apps", 0) }}</td>
+                <td class="text-right">{{ s.get("low_star_reviews", 0) }}</td>
+                <td class="text-right">{{ s.get("community_posts", 0) }}</td>
+                <td class="text-right">{{ s.get("pain_clusters", 0) }}</td>
+                <td class="small muted">{{ run.created_at[:19]|replace("T", " ") }}</td>
+                <td>
+                  <div style="display: flex; gap: 6px;">
+                    <a href="/runs/{{ run.id }}" class="btn btn-secondary btn-sm">Open</a>
+                    <form action="/runs/{{ run.id }}/delete" method="post" onsubmit="return confirm('Delete run #{{ run.id }}?');">
+                      <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="muted" style="margin: 8px 0 0;">No research runs yet. Start a Niche Research or Category Chart Scan above.</p>
+    {% endif %}
+  </section>
+{% endblock %}

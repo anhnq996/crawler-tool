@@ -1,0 +1,399 @@
+{% extends "base.html" %}
+
+{% block title %}Run #{{ run.id }} ({{ run.seed_query }}) — PakTool{% endblock %}
+
+{% block nav_extra %}
+  <a href="/api/runs/{{ run.id }}/export?format=ai-pack" class="btn btn-primary btn-sm">Export AI Pack (Antigravity)</a>
+  <a href="/api/runs/{{ run.id }}/export?format=md" class="btn btn-secondary btn-sm">Export Markdown</a>
+  <a href="/api/runs/{{ run.id }}/export?format=csv" class="btn btn-secondary btn-sm">Export CSV (.zip)</a>
+{% endblock %}
+
+{% block content %}
+  <section class="card" style="margin-bottom: 20px;">
+    <div class="card-header" style="margin-bottom: 10px;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <h1 class="card-title" style="font-size: 1.35rem;">Run #{{ run.id }}: {{ run.seed_query }}</h1>
+          <span id="run-status-badge" class="badge badge-{{ run.status }}">
+            {% if run.status in ["pending", "running"] %}<span class="spinner-dot"></span>{% endif %}
+            {{ run.status }}
+          </span>
+          <span class="badge badge-info">{{ run.country|upper }}</span>
+        </div>
+        <p id="run-progress-msg" class="card-subtitle" style="margin-top: 6px;">
+          {{ run.progress_message or "Waiting for pipeline status..." }}
+        </p>
+        {% if run.error_message %}
+          <div class="alert-error" style="margin-top: 12px; margin-bottom: 0;">
+            <strong>Error:</strong> {{ run.error_message }}
+          </div>
+        {% endif %}
+      </div>
+
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <form action="/runs/{{ run.id }}/analyze" method="post">
+          <input type="hidden" name="use_llm" value="{{ 'true' if llm_configured else 'false' }}" />
+          <button type="submit" class="btn btn-secondary btn-sm">Re-analyze Clusters</button>
+        </form>
+        <form action="/runs/{{ run.id }}/delete" method="post" onsubmit="return confirm('Delete run #{{ run.id }}?');">
+          <button type="submit" class="btn btn-danger btn-sm">Delete Run</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid-kpi">
+    <div class="kpi-card">
+      <div class="kpi-label">Pain Clusters</div>
+      <div class="kpi-value" id="kpi-clusters">{{ summary.pain_clusters }}</div>
+      <div class="kpi-sub">Synthesized MVP gaps</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">ASO Keywords</div>
+      <div class="kpi-value" id="kpi-keywords">{{ summary.keywords }}</div>
+      <div class="kpi-sub">Expanded store terms</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Apps Analyzed</div>
+      <div class="kpi-value" id="kpi-apps">{{ summary.ios_apps + summary.android_apps }}</div>
+      <div class="kpi-sub">{{ summary.ios_apps }} iOS / {{ summary.android_apps }} Android</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">1★–3★ Reviews</div>
+      <div class="kpi-value" id="kpi-reviews">{{ summary.low_star_reviews }}</div>
+      <div class="kpi-sub">{{ summary.reviews }} total collected</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Community Pain Posts</div>
+      <div class="kpi-value" id="kpi-posts">{{ summary.community_posts }}</div>
+      <div class="kpi-sub">{{ summary.unsolved_posts }} unsolved requests</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab-btn {% if active_tab == 'clusters' %}active{% endif %}" data-tab="clusters">
+      1. Pain Clusters &amp; MVP Ideas ({{ clusters|length }})
+    </button>
+    <button type="button" class="tab-btn {% if active_tab == 'keywords' %}active{% endif %}" data-tab="keywords">
+      2. Keyword &amp; ASO Gaps ({{ keywords|length }})
+    </button>
+    <button type="button" class="tab-btn {% if active_tab == 'community' %}active{% endif %}" data-tab="community">
+      3. Community Pain Radar ({{ posts|length }})
+    </button>
+    <button type="button" class="tab-btn {% if active_tab == 'competitors' %}active{% endif %}" data-tab="competitors">
+      4. Competitors &amp; 1★–3★ Reviews ({{ apps|length }} / {{ reviews|length }})
+    </button>
+  </div>
+
+  <!-- Tab 1: Pain Clusters -->
+  <section id="tab-clusters" class="tab-panel {% if active_tab == 'clusters' %}active{% endif %}">
+    <div class="card" style="margin-bottom: 16px; border-color: rgba(52, 211, 153, 0.35);">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <div>
+          <strong style="color: var(--success);">Zero-API Antigravity Workflow:</strong>
+          <span class="small muted">Download the <strong>AI Pack</strong> (prompt + top 1★–3★ reviews &amp; unsolved Reddit/HN/SE threads), drop it into Antigravity for deep synthesis, and optionally import the JSON result back with <code>paktool import-clusters {{ run.id }} clusters.json</code>.</span>
+        </div>
+        <a href="/api/runs/{{ run.id }}/export?format=ai-pack" class="btn btn-primary btn-sm">Download AI Pack (.md)</a>
+      </div>
+    </div>
+
+    {% if clusters %}
+      {% for cluster in clusters %}
+        <article class="cluster-card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;">
+            <h2 style="margin: 0; font-size: 1.12rem; color: #f8fafc;">{{ loop.index }}. {{ cluster.title }}</h2>
+            <span class="badge {% if cluster.generated_by == 'antigravity' %}badge-completed{% elif cluster.generated_by == 'llm' %}badge-purple{% else %}badge-info{% endif %}">
+              {{ cluster.generated_by|upper }}
+            </span>
+          </div>
+
+          <div class="score-bar-row">
+            <div class="score-chip">Opportunity: <strong style="color: var(--success);">{{ "%.1f"|format(cluster.opportunity_score) }}</strong>/100</div>
+            <div class="score-chip">Severity: <strong style="color: var(--warning);">{{ "%.1f"|format(cluster.severity_score) }}</strong>/100</div>
+            <div class="score-chip">Willingness to Pay: <strong style="color: var(--accent);">{{ "%.1f"|format(cluster.willingness_to_pay_score) }}</strong>/100</div>
+            <div class="score-chip">Mentions: <strong>{{ cluster.mention_count }}</strong></div>
+          </div>
+
+          <p style="margin: 8px 0;"><strong>Problem:</strong> {{ cluster.problem_summary }}</p>
+          <p style="margin: 8px 0;"><strong>Unsolved Gap:</strong> {{ cluster.unsolved_gap }}</p>
+          {% if cluster.target_audience %}
+            <p style="margin: 8px 0;"><strong>Target Audience:</strong> {{ cluster.target_audience }}</p>
+          {% endif %}
+          {% if cluster.suggested_mvp %}
+            <p style="margin: 8px 0; color: #bae6fd;"><strong>Suggested MVP:</strong> {{ cluster.suggested_mvp }}</p>
+          {% endif %}
+
+          {% if cluster.evidence %}
+            <div style="margin-top: 12px;">
+              <strong class="small muted">Real Evidence:</strong>
+              <ul class="evidence-list">
+                {% for ev in cluster.evidence %}
+                  <li>
+                    <strong>{{ ev.get("source", "source") }}</strong>
+                    — {{ ev.get("author", "user") }}
+                    {% if ev.get("rating_or_score") %}<span class="muted">({{ ev.get("rating_or_score") }})</span>{% endif %}
+                    {% if ev.get("url") %}
+                      <a href="{{ ev.get('url') }}" target="_blank" rel="noopener noreferrer">[link]</a>
+                    {% endif %}
+                    <div class="quote-box">"{{ ev.get("quote", "") }}"</div>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+        </article>
+      {% endfor %}
+    {% else %}
+      <div class="card">
+        <p class="muted" style="margin: 0;">No pain clusters generated yet. Wait for the pipeline to complete or click <strong>Re-analyze Clusters</strong>.</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <!-- Tab 2: Keyword & ASO Gaps -->
+  <section id="tab-keywords" class="tab-panel {% if active_tab == 'keywords' %}active{% endif %}">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Keyword &amp; ASO Opportunities</h2>
+      </div>
+      {% if keywords %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Keyword</th>
+                <th>Source</th>
+                <th class="text-right">iOS</th>
+                <th class="text-right">Android</th>
+                <th class="text-right">Avg ★</th>
+                <th class="text-right">Stale (&gt;1y)</th>
+                <th class="text-right">Low (&lt;4.2★)</th>
+                <th class="text-right">Monetized</th>
+                <th class="text-right">Opp Score</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for kw in keywords %}
+                <tr>
+                  <td><strong>{{ kw.keyword }}</strong></td>
+                  <td class="small muted">{{ kw.source }}</td>
+                  <td class="text-right">{{ kw.ios_app_count }}</td>
+                  <td class="text-right">{{ kw.android_app_count }}</td>
+                  <td class="text-right">{{ "%.2f"|format(kw.avg_top_rating) }}</td>
+                  <td class="text-right">{{ kw.stale_app_count }}</td>
+                  <td class="text-right">{{ kw.low_rating_app_count }}</td>
+                  <td class="text-right">{{ kw.monetized_app_count }}</td>
+                  <td class="text-right"><strong style="color: var(--success);">{{ "%.1f"|format(kw.opportunity_score) }}</strong></td>
+                  <td class="small muted">{{ kw.notes }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="muted" style="margin: 0;">No keyword opportunities stored for this run.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- Tab 3: Community Pain Radar -->
+  <section id="tab-community" class="tab-panel {% if active_tab == 'community' %}active{% endif %}">
+    <div class="card">
+      <div class="card-header" style="flex-wrap: wrap;">
+        <div>
+          <h2 class="card-title">Community Pain Radar</h2>
+          <p class="card-subtitle">Filter discussions by source or show unsolved "Is there an app?" requests only.</p>
+        </div>
+
+        <form action="/runs/{{ run.id }}" method="get" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <input type="hidden" name="tab" value="community" />
+          <select name="source" style="width: auto; min-width: 150px;">
+            <option value="" {% if not selected_source %}selected{% endif %}>All Sources</option>
+            <option value="reddit" {% if selected_source == "reddit" %}selected{% endif %}>Reddit</option>
+            <option value="hackernews" {% if selected_source == "hackernews" %}selected{% endif %}>Hacker News</option>
+            <option value="stackexchange" {% if selected_source == "stackexchange" %}selected{% endif %}>StackExchange</option>
+          </select>
+          <label class="check-item" style="margin-bottom: 0;">
+            <input type="checkbox" name="unsolved_only" value="true" {% if unsolved_only %}checked{% endif %} />
+            Unsolved Requests Only
+          </label>
+          <button type="submit" class="btn btn-secondary btn-sm">Apply Filter</button>
+        </form>
+      </div>
+
+      {% if posts %}
+        {% for post in posts %}
+          <div style="padding: 14px 0; border-bottom: 1px solid rgba(51, 65, 85, 0.6);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;">
+              <div>
+                {% if post.is_unsolved_request %}
+                  <span class="badge badge-completed" style="margin-right: 6px;">Unsolved Request</span>
+                {% endif %}
+                <span class="badge badge-info" style="margin-right: 6px;">{{ post.source }}:{{ post.community }}</span>
+                {% if post.url %}
+                  <a href="{{ post.url }}" target="_blank" rel="noopener noreferrer" style="font-weight: 600;">{{ post.title }}</a>
+                {% else %}
+                  <strong>{{ post.title }}</strong>
+                {% endif %}
+              </div>
+              <div class="small muted">
+                Pain <strong>{{ "%.0f"|format(post.pain_score) }}</strong> | score {{ post.score }} | {{ post.num_comments }} comments
+              </div>
+            </div>
+            {% if post.body %}
+              <div class="quote-box">{{ post.body[:360] }}{% if post.body|length > 360 %}…{% endif %}</div>
+            {% endif %}
+            {% if post.pain_tags %}
+              <div class="pill-row">
+                {% for tag in post.pain_tags %}
+                  <span class="badge badge-tag">{{ tag }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="muted" style="margin: 8px 0 0;">No community posts match the selected filter.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- Tab 4: Competitors & 1★–3★ Reviews -->
+  <section id="tab-competitors" class="tab-panel {% if active_tab == 'competitors' %}active{% endif %}">
+    <div class="card" style="margin-bottom: 20px;">
+      <div class="card-header">
+        <h2 class="card-title">Competing Apps (Ranked by Weakness Score)</h2>
+      </div>
+      {% if apps %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>App</th>
+                <th class="text-right">Rating</th>
+                <th class="text-right">Ratings</th>
+                <th>Monetization / IAP</th>
+                <th>Last Updated</th>
+                <th class="text-right">Weakness</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for a in apps %}
+                <tr>
+                  <td><span class="badge badge-tag">{{ a.platform }}</span></td>
+                  <td>
+                    {% if a.url %}
+                      <a href="{{ a.url }}" target="_blank" rel="noopener noreferrer" style="font-weight: 600;">{{ a.name }}</a>
+                    {% else %}
+                      <strong>{{ a.name }}</strong>
+                    {% endif %}
+                    <div class="small muted">{{ a.developer }}{% if a.matched_keyword %} · kw: {{ a.matched_keyword }}{% endif %}</div>
+                  </td>
+                  <td class="text-right">{{ "%.2f"|format(a.rating) }}★</td>
+                  <td class="text-right">{{ a.rating_count }}</td>
+                  <td class="small">
+                    {% if a.price > 0 %}{{ "%.2f"|format(a.price) }} {{ a.currency }}{% else %}Free{% endif %}
+                    {% if a.has_iap %}
+                      <span class="badge badge-info">IAP</span>
+                      {% if a.iap_summary %}<div class="muted">{{ a.iap_summary[:90] }}</div>{% endif %}
+                    {% endif %}
+                  </td>
+                  <td class="small muted">{{ a.last_updated[:10] if a.last_updated else "unknown" }}</td>
+                  <td class="text-right"><strong style="color: var(--warning);">{{ "%.1f"|format(a.weakness_score) }}</strong></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="muted" style="margin: 0;">No store apps collected yet.</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">1★–3★ Store Reviews</h2>
+      </div>
+      {% if reviews %}
+        {% for rev in reviews %}
+          <div style="padding: 12px 0; border-bottom: 1px solid rgba(51, 65, 85, 0.6);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <div>
+                <span class="badge badge-failed">{{ rev.rating }}★</span>
+                <span class="badge badge-tag">{{ rev.platform }}</span>
+                <strong>{{ rev.app_name or rev.app_store_id }}</strong>
+                {% if rev.author %}<span class="small muted">by {{ rev.author }}</span>{% endif %}
+              </div>
+              <div class="small muted">Pain score: <strong>{{ "%.0f"|format(rev.pain_score) }}</strong></div>
+            </div>
+            <div class="quote-box">
+              {% if rev.title %}<strong>{{ rev.title }}:</strong> {% endif %}{{ rev.body }}
+            </div>
+            {% if rev.pain_tags %}
+              <div class="pill-row">
+                {% for tag in rev.pain_tags %}
+                  <span class="badge badge-tag">{{ tag }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="muted" style="margin: 0;">No 1★–3★ reviews collected for this run.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll(".tab-btn");
+      const panels = document.querySelectorAll(".tab-panel");
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-tab");
+          buttons.forEach((b) => b.classList.remove("active"));
+          panels.forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          const panel = document.getElementById("tab-" + target);
+          if (panel) panel.classList.add("active");
+        });
+      });
+
+      const initialStatus = "{{ run.status }}";
+      if (initialStatus === "pending" || initialStatus === "running") {
+        const pollTimer = setInterval(async () => {
+          try {
+            const resp = await fetch("/api/runs/{{ run.id }}/status");
+            if (!resp.ok) return;
+            const data = await resp.json();
+            const msgEl = document.getElementById("run-progress-msg");
+            if (msgEl && data.progress_message) {
+              msgEl.textContent = data.progress_message;
+            }
+            if (data.summary) {
+              const s = data.summary;
+              const setVal = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = String(val);
+              };
+              setVal("kpi-clusters", s.pain_clusters ?? 0);
+              setVal("kpi-keywords", s.keywords ?? 0);
+              setVal("kpi-apps", (s.ios_apps ?? 0) + (s.android_apps ?? 0));
+              setVal("kpi-reviews", s.low_star_reviews ?? 0);
+              setVal("kpi-posts", s.community_posts ?? 0);
+            }
+            if (data.status === "completed" || data.status === "failed") {
+              clearInterval(pollTimer);
+              window.location.reload();
+            }
+          } catch (_) {
+            // Ignore transient polling hiccups
+          }
+        }, 2000);
+      }
+    })();
+  </script>
+{% endblock %}
