@@ -1,0 +1,78 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Home screen display name for VaultScan",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VaultScan"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VaultScan"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription" : {
+      "comment" : "Camera permission for offline document scanning",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VaultScan uses your camera solely to scan physical documents locally on your device. Scans never leave your iPhone unless you export them."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VaultScan chỉ dùng camera để quét tài liệu trực tiếp trên thiết bị. Bản quét không bao giờ rời khỏi iPhone trừ khi bạn chủ động xuất tệp."
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription" : {
+      "comment" : "Face ID / Touch ID permission to lock the local document vault",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VaultScan uses Face ID or Touch ID to lock your local document vault on this device."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VaultScan dùng Face ID hoặc Touch ID để khóa kho tài liệu cục bộ trên thiết bị này."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription" : {
+      "comment" : "Photo library permission to import document photos",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VaultScan lets you import existing document photos from your Photo Library for enhancement and local PDF creation."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VaultScan cho phép bạn nhập ảnh tài liệu từ Thư viện ảnh để làm nét và tạo tệp PDF cục bộ."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

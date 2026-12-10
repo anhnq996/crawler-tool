@@ -1,0 +1,42 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Home screen display name for CleanRoll",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CleanRoll"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CleanRoll"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription" : {
+      "comment" : "Photo library permission for 100% on-device duplicate and clutter scanning",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CleanRoll scans your photo library 100% on-device to find duplicate photos, similar bursts, blurry shots, screenshots, and large videos. Nothing ever leaves your iPhone."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CleanRoll quét thư viện ảnh 100% trực tiếp trên thiết bị để tìm ảnh trùng lặp, ảnh chụp liên tiếp tương tự, ảnh mờ, ảnh chụp màn hình và video dung lượng lớn. Không có dữ liệu nào rời khỏi iPhone của bạn."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

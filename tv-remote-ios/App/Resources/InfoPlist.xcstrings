@@ -1,0 +1,42 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Home screen display name for BeamRemote",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BeamRemote"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BeamRemote"
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription" : {
+      "comment" : "Local network permission for discovering and controlling Smart TVs on Wi-Fi",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BeamRemote uses your local Wi-Fi network only to discover and control Smart TVs in your home. No network data ever leaves your device."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BeamRemote chỉ dùng mạng Wi-Fi nội bộ để tìm kiếm và điều khiển Smart TV trong nhà bạn. Không có dữ liệu mạng nào rời khỏi thiết bị."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

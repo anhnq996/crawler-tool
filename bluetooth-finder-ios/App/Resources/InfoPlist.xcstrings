@@ -1,0 +1,60 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Home screen display name for SignalPing",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        }
+      }
+    },
+    "NSBluetoothAlwaysUsageDescription" : {
+      "comment" : "Bluetooth scanning permission for locating nearby BLE devices offline",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing uses Bluetooth solely to scan nearby BLE devices and measure live signal strength so you can locate lost earbuds, styluses, watches, and tags offline."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing chỉ sử dụng Bluetooth để quét các thiết bị BLE xung quanh và đo cường độ tín hiệu trực tiếp giúp bạn tìm tai nghe, bút cảm ứng, đồng hồ và thẻ bị thất lạc ngoại tuyến."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "comment" : "Strictly optional When-In-Use location permission for Last-Seen Map Pins",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location is strictly optional and only used when you tap Drop Last-Seen Pin to remember on a map where your device was last detected. BLE scanning never requires Location."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vị trí hoàn toàn tùy chọn và chỉ được dùng khi bạn nhấn Ghim vị trí cuối cùng để lưu lại nơi phát hiện thiết bị trên bản đồ. Quét BLE không bao giờ yêu cầu vị trí."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
