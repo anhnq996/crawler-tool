@@ -50,4 +50,5 @@
 
 ## 4. Supported Ecosystems & Privacy Notice
 - **Local-Only Storage:** All device records, TX power calibrations, sighting events, and optional GPS map pins stay strictly inside SwiftData and the App Group container on the user's iPhone.
-- **Support:** `support@signalping.app`
+- **Privacy Policy:** `https://helpfulbench.com/apps/signalping/privacy`
+- **Support:** `https://helpfulbench.com/apps/signalping/support` · `support@helpfulbench.com`

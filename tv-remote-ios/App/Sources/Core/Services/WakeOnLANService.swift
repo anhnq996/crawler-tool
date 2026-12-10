@@ -138,7 +138,7 @@ public enum WakeOnLANService {
                 case .cancelled:
                     finished = true
                     timeoutWork.cancel()
-                    continuation.resume()
+                    continuation.resume(throwing: WakeOnLANError.sendFailed(L10n.tr("Connection cancelled.")))
                 default:
                     break
                 }

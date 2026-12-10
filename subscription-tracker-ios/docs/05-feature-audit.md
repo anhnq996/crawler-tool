@@ -1,7 +1,8 @@
 # Kanso — Full Feature, UX & Real-Device Audit (`05-feature-audit.md`)
 
-**Scope:** Complete read-only audit of all Swift sources under `Shared/`, `App/Sources/Core/`, `App/Sources/UI/`, and `WidgetExtension/Sources/`, plus `Info.plist`, `.entitlements`, `Configuration.storekit`, `InfoPlist.xcstrings`, and `scripts/generate_project.rb`.  
-**Target Device Verified:** `Anh Ngo` — iPhone 14 Pro (`iPhone15,2`, `58090B24-3DB3-506E-8519-9AD4DB720EDB`, paired), Team `9S62582432` (Apple Development + Apple Distribution identities present in Keychain).
+**Scope:** Complete code-level & metadata audit of all Swift sources under `Shared/`, `App/Sources/Core/`, `App/Sources/UI/`, `WidgetExtension/Sources/`, and `Tests/`, plus `Info.plist`, `.entitlements`, `Configuration.storekit`, `Localizable.xcstrings`, `InfoPlist.xcstrings`, `PrivacyInfo.xcprivacy`, `SubscriptionTracker.xcodeproj/project.pbxproj`, and `scripts/generate_project.rb`.  
+**Initial Target Device Baseline:** `Anh Ngo` — iPhone 14 Pro (`iPhone15,2`, `58090B24-3DB3-506E-8519-9AD4DB720EDB`, paired), Team `9S62582432` (Apple Development + Apple Distribution identities present in Keychain).  
+**December 10, 2026 Compliance & Localization Pass (Linux Host):** Static code-level and manifest audit only — `xcodebuild`, simulator execution, and on-device runtime tests were **not** run in this Linux environment (`ruby` is also unavailable on the Linux host for `ruby -c`).
 
 ---
 
@@ -135,7 +136,7 @@
 
 8. **Safe `mailto:` fallback when Mail app is not configured (`SettingsView.swift:231-238`, `CancelGuideSheetView.swift:366-380`)**
    - **Bug:** Calling `openURL(mailURL)` with no completion handler silently fails on real iPhones without Apple Mail configured.
-   - **Fix:** Use `openURL(mailURL) { accepted in if !accepted { UIPasteboard.general.string = AppConstants.supportEmail; showAlert(...) } }` to copy `support@kanso.app` and notify the user.
+   - **Fix:** Use `openURL(mailURL) { accepted in if !accepted { UIPasteboard.general.string = AppConstants.supportEmail; showAlert(...) } }` to copy `support@helpfulbench.com` and notify the user.
 
 9. **Functional Logic & UX Fixes Across Screens**
    - **Foreign-currency hint hidden on active items (`RadarDashboardView.swift:909-922`):** `convertedMonthlyText` (`≈ $X/mo`) is in the `else if` branch of `if item.status == .trial || item.status == .active`, so it ONLY shows on paused/canceled items! Show `convertedMonthlyText` alongside/below `TrialCountdownPill` for active & trial items too.
@@ -160,3 +161,13 @@
 10. **Calendar historical projection & hit targets (`RenewalCalendarView.swift:47-55, 199, 218`):** Avoid projecting recurring dots strictly before `calendar.startOfDay(for: item.startDate)` when scrolling to past months; expand prev/next month button hit targets to `44×44pt` with `.accessibilityLabel`.
 11. **Dynamic sample preview dates (`QuickAddSheetView.swift:563-574`):** Format `runSampleBulkScanPreview()` dates relative to `Date()` instead of hardcoded `"Dec 22, 2026"` / `"Jan 3, 2027"`.
 12. **Onboarding dead state & locale (`OnboardingFlowView.swift:13, 414`):** Remove unused `@State private var currencySearchText = ""`; pass `preferences.effectiveLocale` to `DemoDataSeeder.seedIfNeeded`.
+
+---
+
+## C. December 10, 2026 Compliance, 23-Language L10n & HelpfulBench URL Audit (Linux Code-Level)
+
+- **Environment Constraint:** Audited at code/project/manifest level on Linux (`xcodebuild`, Simulator, device tests, and `ruby -c` not executed on this host).
+- **HelpfulBench URL Unification (`Shared/AppConstants.swift`, `SettingsView.swift`, `PaywallView.swift`, `PrivacyPolicySheetView.swift`, `AppStoreMetadata/metadata/en-US/description.txt`):** Updated `privacyPolicyURL` to `https://helpfulbench.com/apps/kanso/privacy`, added `supportURL` (`https://helpfulbench.com/apps/kanso/support`), kept `appleStandardEULAURL` (`https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`) and `supportEmail` (`support@helpfulbench.com`), wired in-app `SafariView` links in Settings, Paywall, and Privacy sheet while preserving offline `PrivacyPolicySheetView`.
+- **StoreKit 2 & RevenueCat (`RevenueCatManager.swift`, `PaywallView.swift`):** Added `hasLoadedStoreProducts` reload guard on `.task`, `Transaction.updates` listener + `Transaction.currentEntitlements` validation (`revocationDate == nil`, unexpired `expirationDate`), lazy `Product.products(for:)` fetch, unconditional Guideline `3.1.2` auto-renewal/24-hour cancellation disclosures with dynamic `pkg.localizedPriceString`, and localized fallback copy (`refreshLocalizedCopy(locale:)`).
+- **23-Language L10n & Widget Localization (`Shared/L10n.swift`, `LanguagePickerView.swift`, `UpcomingRenewalsWidget.swift`, `Localizable.xcstrings`, `InfoPlist.xcstrings`, `Tests/L10nTests.swift`):** Verified `"system"` + 23 locales and `"no" -> "nb"` normalization; routed all `LanguagePickerView` and `UpcomingRenewalsWidget` UI strings through `L10n.tr(..., locale:)`; verified `479` `Localizable.xcstrings` keys and `2` `InfoPlist.xcstrings` keys across all `23` locales (`0` missing).
+- **Privacy Manifests, Accessibility & Project Wiring (`PrivacyInfo.xcprivacy`, `scripts/generate_project.rb`, `project.pbxproj`):** Added isolated XML `PrivacyInfo.xcprivacy` files (`CA92.1`, `1C8F.1`, `NSPrivacyTracking = false`, `NSPrivacyCollectedDataTypes = []`) for App and Widget targets; resolved all `critical`/`high` accessibility findings (`critical=0 high=0`); confirmed `app-store-compliance-guard.sh` reports `CLEAR.`. See [06-app-store-compliance-audit.md](file:///media/anhnq1/Data/Document/Freelancer/PakTool/subscription-tracker-ios/docs/06-app-store-compliance-audit.md).

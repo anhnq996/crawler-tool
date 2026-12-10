@@ -129,38 +129,42 @@ public enum TVCommand: Codable, Hashable, Sendable {
     }
 
     public var localizedTitle: String {
+        localizedTitle(locale: L10n.activeLocale)
+    }
+
+    public func localizedTitle(locale: Locale) -> String {
         switch self {
-        case .power: return L10n.tr("Power")
-        case .powerOn: return L10n.tr("Wake TV")
-        case .powerOff: return L10n.tr("Power Off")
-        case .volumeUp: return L10n.tr("Volume Up")
-        case .volumeDown: return L10n.tr("Volume Down")
-        case .mute: return L10n.tr("Mute")
-        case .channelUp: return L10n.tr("Channel Up")
-        case .channelDown: return L10n.tr("Channel Down")
-        case .up: return L10n.tr("Navigate Up")
-        case .down: return L10n.tr("Navigate Down")
-        case .left: return L10n.tr("Navigate Left")
-        case .right: return L10n.tr("Navigate Right")
-        case .select: return L10n.tr("OK / Select")
-        case .back: return L10n.tr("Back")
-        case .home: return L10n.tr("Home")
-        case .menu: return L10n.tr("Menu")
-        case .source: return L10n.tr("Input Source")
-        case .playPause: return L10n.tr("Play / Pause")
-        case .rewind: return L10n.tr("Rewind")
-        case .fastForward: return L10n.tr("Fast Forward")
-        case .settings: return L10n.tr("Settings")
-        case .info: return L10n.tr("Info")
+        case .power: return L10n.tr("Power", locale: locale)
+        case .powerOn: return L10n.tr("Wake TV", locale: locale)
+        case .powerOff: return L10n.tr("Power Off", locale: locale)
+        case .volumeUp: return L10n.tr("Volume Up", locale: locale)
+        case .volumeDown: return L10n.tr("Volume Down", locale: locale)
+        case .mute: return L10n.tr("Mute", locale: locale)
+        case .channelUp: return L10n.tr("Channel Up", locale: locale)
+        case .channelDown: return L10n.tr("Channel Down", locale: locale)
+        case .up: return L10n.tr("Navigate Up", locale: locale)
+        case .down: return L10n.tr("Navigate Down", locale: locale)
+        case .left: return L10n.tr("Navigate Left", locale: locale)
+        case .right: return L10n.tr("Navigate Right", locale: locale)
+        case .select: return L10n.tr("OK / Select", locale: locale)
+        case .back: return L10n.tr("Back", locale: locale)
+        case .home: return L10n.tr("Home", locale: locale)
+        case .menu: return L10n.tr("Menu", locale: locale)
+        case .source: return L10n.tr("Input Source", locale: locale)
+        case .playPause: return L10n.tr("Play / Pause", locale: locale)
+        case .rewind: return L10n.tr("Rewind", locale: locale)
+        case .fastForward: return L10n.tr("Fast Forward", locale: locale)
+        case .settings: return L10n.tr("Settings", locale: locale)
+        case .info: return L10n.tr("Info", locale: locale)
         case .number(let digit):
-            return L10n.tr("Number %d", digit)
+            return L10n.tr("Number %d", locale: locale, arguments: [digit])
         case .launchApp(let app):
-            return L10n.tr("Launch %@", app.displayName)
+            return L10n.tr("Launch %@", locale: locale, arguments: [app.displayName])
         case .sendText(let text):
             let preview = String(text.prefix(16))
-            return L10n.tr("Type \"%@\"", preview)
+            return L10n.tr("Type \"%@\"", locale: locale, arguments: [preview])
         case .deleteText:
-            return L10n.tr("Backspace")
+            return L10n.tr("Backspace", locale: locale)
         }
     }
 
@@ -237,15 +241,19 @@ public enum TVConnectionState: Equatable, Sendable {
     }
 
     public var localizedLabel: String {
+        localizedLabel(locale: L10n.activeLocale)
+    }
+
+    public func localizedLabel(locale: Locale) -> String {
         switch self {
         case .disconnected:
-            return L10n.tr("Disconnected")
+            return L10n.tr("Disconnected", locale: locale)
         case .connecting:
-            return L10n.tr("Connecting…")
+            return L10n.tr("Connecting…", locale: locale)
         case .awaitingTVApproval:
-            return L10n.tr("Accept on TV screen…")
+            return L10n.tr("Accept on TV screen…", locale: locale)
         case .connected:
-            return L10n.tr("Connected")
+            return L10n.tr("Connected", locale: locale)
         case .failed(let message):
             return message
         }
@@ -260,10 +268,14 @@ public enum TouchpadSensitivity: String, Codable, CaseIterable, Identifiable, Se
     public var id: String { rawValue }
 
     public var localizedTitle: String {
+        localizedTitle(locale: L10n.activeLocale)
+    }
+
+    public func localizedTitle(locale: Locale) -> String {
         switch self {
-        case .low: return L10n.tr("Low")
-        case .medium: return L10n.tr("Medium")
-        case .high: return L10n.tr("High")
+        case .low: return L10n.tr("Low", locale: locale)
+        case .medium: return L10n.tr("Medium", locale: locale)
+        case .high: return L10n.tr("High", locale: locale)
         }
     }
 

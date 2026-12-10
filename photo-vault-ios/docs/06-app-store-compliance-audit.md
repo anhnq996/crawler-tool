@@ -56,7 +56,7 @@
     - Payment charged to Apple Account upon confirmation
     - Auto-renewal notice unless disabled at least 24 hours prior to period end
     - Direct management/cancellation notice in Apple Account Settings + working **Manage Subscriptions** action (`openURL(AppConstants.appleSubscriptionsManageURL)`)
-    - Working **Restore Purchases**, in-app **Privacy Policy** (`PrivacyAndComplianceSheetView`), and clickable **Terms (EULA)** link (`https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`) present inside both `PaywallView` and `SettingsView`.
+    - Working **Restore Purchases**, offline **Privacy Policy** (`PrivacyAndComplianceSheetView`), **Online Privacy Policy** (`https://helpfulbench.com/apps/aegisvault/privacy` via `SafariView` in `SettingsView`), **Help & Support** (`https://helpfulbench.com/apps/aegisvault/support` via `SafariView` in `SettingsView`), and clickable **Terms (EULA)** link (`https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`) present cleanly (`330` `Localizable.xcstrings` keys × `23` locales).
 
 ---
 

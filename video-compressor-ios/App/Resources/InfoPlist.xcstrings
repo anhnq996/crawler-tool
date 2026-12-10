@@ -1,60 +1,438 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "CFBundleDisplayName" : {
-      "comment" : "Home screen display name for ClipSlim",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ClipSlim"
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "Home screen display name for ClipSlim",
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ClipSlim"
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim"
           }
         }
       }
     },
-    "NSPhotoLibraryAddUsageDescription" : {
-      "comment" : "Permission to save compressed videos back to the Photos app",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ClipSlim saves compressed videos back to your Photo Library on request without uploading anything."
+    "NSPhotoLibraryAddUsageDescription": {
+      "comment": "Permission to save compressed videos back to the Photos app",
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim na požádání ukládá komprimovaná videa zpět do vaší Knihovny fotek, aniž by cokoli nahrával."
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ClipSlim lưu video đã nén vào Thư viện ảnh khi bạn yêu cầu mà không tải lên bất kỳ đâu."
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim gemmer komprimerede videoer tilbage i dit fotobibliotek på anmodning uden at uploade noget."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim sichert komprimierte Videos auf deinen Wunsch zurück in deine Fotomediathek, ohne etwas hochzuladen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim saves compressed videos back to your Photo Library on request without uploading anything."
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim saves compressed videos back to your Photo Library on request without uploading anything."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim guarda los vídeos comprimidos de vuelta en tu fototeca cuando lo solicitas, sin subir nada."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim tallentaa pakatut videot pyynnöstäsi takaisin kuvakirjastoosi lähettämättä mitään verkkoon."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim enregistre les vidéos compressées dans votre photothèque à votre demande, sans rien envoyer en ligne."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim menyimpan video yang dikompresi kembali ke Perpustakaan Foto Anda atas permintaan tanpa mengunggah apa pun."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim salva i video compressi nella tua libreria foto su richiesta, senza caricare nulla online."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim はリクエストに応じて圧縮したビデオを写真ライブラリに保存します。外部へのアップロードは一切行いません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim은 사용자의 요청에 따라 압축된 비디오를 사진 보관함에 저장하며 어떤 데이터도 업로드하지 않습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim lagrer komprimerte videoer tilbake i bildebiblioteket ditt på forespørsel uten å laste opp noe."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim slaat gecomprimeerde video's op verzoek weer op in je Fotobibliotheek zonder iets te uploaden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim zapisuje skompresowane wideo z powrotem w Twojej Bibliotece zdjęć na żądanie, niczego nie wysyłając."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O ClipSlim salva vídeos comprimidos de volta na sua Biblioteca de Fotos mediante solicitação, sem enviar nada."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O ClipSlim guarda vídeos comprimidos novamente na sua Fototeca quando solicitado, sem carregar nada."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim sparar komprimerade videor tillbaka i ditt bildbibliotek på begäran utan att ladda upp något."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim จะบันทึกวิดีโอที่บีบอัดแล้วกลับไปยังคลังรูปภาพของคุณเมื่อคุณต้องการโดยไม่มีการอัปโหลดข้อมูลใดๆ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim, hiçbir şey yüklemeden isteğiniz üzerine sıkıştırılmış videoları Fotoğraf Arşivinize geri kaydeder."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim lưu video đã nén vào Thư viện ảnh khi bạn yêu cầu mà không tải lên bất kỳ đâu."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim 会在您请求时将压缩后的视频保存回您的照片图库，不会上传任何内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim 會在您要求時將壓縮後的影片存回您的照片圖庫，不會上傳任何內容。"
           }
         }
       }
     },
-    "NSPhotoLibraryUsageDescription" : {
-      "comment" : "Permission to import videos selected by the user for local compression",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ClipSlim accesses your Photo Library only to load the videos you select and compress them locally on your device. No videos ever leave your device."
+    "NSPhotoLibraryUsageDescription": {
+      "comment": "Permission to import videos selected by the user for local compression",
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim přistupuje ke Knihovně fotek pouze proto, aby načetl vybraná videa a zkomprimoval je lokálně ve vašem zařízení. Žádné video nikdy neopustí vaše zařízení."
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ClipSlim chỉ truy cập Thư viện ảnh để mở các video bạn chọn và nén trực tiếp trên thiết bị. Video không bao giờ rời khỏi máy."
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim tilgår kun dit fotobibliotek for at indlæse de videoer, du vælger, og komprimere dem lokalt på din enhed. Ingen videoer forlader nogensinde din enhed."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim greift nur auf deine Fotomediathek zu, um die von dir ausgewählten Videos zu laden und lokal auf deinem Gerät zu komprimieren. Keine Videos verlassen jemals dein Gerät."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim accesses your Photo Library only to load the videos you select and compress them locally on your device. No videos ever leave your device."
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim accesses your Photo Library only to load the videos you select and compress them locally on your device. No videos ever leave your device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim accede a tu fototeca únicamente para cargar los vídeos que seleccionas y comprimirlos localmente en tu dispositivo. Ningún vídeo sale jamás de tu dispositivo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim käyttää kuvakirjastoasi vain valitsemiesi videoiden lataamiseen ja niiden pakkaamiseen paikallisesti laitteessasi. Videot eivät koskaan poistu laitteestasi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim accède à votre photothèque uniquement pour charger les vidéos que vous sélectionnez et les compresser localement sur votre appareil. Aucune vidéo ne quitte jamais votre appareil."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim mengakses Perpustakaan Foto Anda hanya untuk memuat video yang Anda pilih dan mengompresinya secara lokal di perangkat Anda. Tidak ada video yang pernah meninggalkan perangkat Anda."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim accede alla tua libreria foto esclusivamente per caricare i video che selezioni e comprimerli localmente sul tuo dispositivo. Nessun video lascia mai il tuo dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim は、選択したビデオを読み込んでデバイス上でローカルに圧縮するためだけに写真ライブラリへアクセスします。ビデオがデバイスの外に出ることはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim은 선택한 비디오를 불러와 기기에서 로컬로 압축하기 위해서만 사진 보관함에 접근합니다. 어떤 비디오도 기기 밖으로 전송되지 않습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim får bare tilgang til bildebiblioteket ditt for å laste inn videoene du velger og komprimere dem lokalt på enheten. Ingen videoer forlater noensinne enheten din."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim opent je Fotobibliotheek alleen om de door jou geselecteerde video's te laden en lokaal op je apparaat te comprimeren. Video's verlaten nooit je apparaat."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim uzyskuje dostęp do Biblioteki zdjęć wyłącznie po to, aby wczytać wybrane przez Ciebie filmy i skompresować je lokalnie na urządzeniu. Żadne wideo nie opuszcza urządzenia."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O ClipSlim acessa sua Biblioteca de Fotos apenas para carregar os vídeos selecionados e comprimi-los localmente no dispositivo. Nenhum vídeo sai do seu dispositivo."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O ClipSlim acede à sua Fototeca apenas para carregar os vídeos que selecionar e comprimi-los localmente no dispositivo. Nenhum vídeo sai do seu dispositivo."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim kommer endast åt ditt bildbibliotek för att läsa in de videor du väljer och komprimera dem lokalt på enheten. Inga videor lämnar någonsin din enhet."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim เข้าถึงคลังรูปภาพของคุณเพื่อโหลดวิดีโอที่คุณเลือกและบีบอัดภายในอุปกรณ์ของคุณเท่านั้น ไม่มีวิดีโอใดถูกส่งออกจากอุปกรณ์ของคุณ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim, yalnızca seçtiğiniz videoları yüklemek ve bunları cihazınızda yerel olarak sıkıştırmak için Fotoğraf Arşivinize erişir. Hiçbir video cihazınızdan dışarı çıkmaz."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim chỉ truy cập Thư viện ảnh để mở các video bạn chọn và nén trực tiếp trên thiết bị. Video không bao giờ rời khỏi máy."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim 仅访问您的照片图库以加载所选视频并在您的设备上本地压缩，绝不会将任何视频传出您的设备。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipSlim 僅存取您的照片圖庫以載入您選擇的影片並在裝置上本地壓縮，絕不會將任何影片傳離您的裝置。"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

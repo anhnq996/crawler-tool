@@ -25,7 +25,11 @@ public struct WidgetDocumentSummary: Codable, Hashable, Identifiable, Sendable {
     }
 
     public var displaySubtitle: String {
-        let pagesLabel = L10n.tr("%d page(s)", pageCount)
+        displaySubtitle(locale: L10n.activeLocale)
+    }
+
+    public func displaySubtitle(locale: Locale) -> String {
+        let pagesLabel = L10n.tr("%d page(s)", locale: locale, arguments: [pageCount])
         let trimmedFolder = folderName.trimmingCharacters(in: .whitespacesAndNewlines)
         if trimmedFolder.isEmpty {
             return pagesLabel
@@ -74,7 +78,7 @@ public struct WidgetSnapshot: Codable, Hashable, Sendable {
     }
 
     public static func placeholder(locale: Locale = L10n.activeLocale) -> WidgetSnapshot {
-        let title = L10n.tr("Acme Cloud Invoice #INV-2026-0418", locale: locale)
+        let title = L10n.tr("Northstar Cloud Invoice #INV-2026-0418", locale: locale)
         let folder = L10n.tr("Work & Invoices", locale: locale)
         return WidgetSnapshot(
             recentDocument: WidgetDocumentSummary(

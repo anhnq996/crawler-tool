@@ -14,8 +14,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
   )
 
-  const appEntries = Object.keys(LANDING_CONTENT).flatMap((slug) =>
-    [`/apps/${slug}`, `/apps/${slug}/privacy`, `/apps/${slug}/support`].map((path) => ({
+  const appLandingEntries = Object.keys(LANDING_CONTENT).map((slug) => {
+    const path = `/apps/${slug}`
+    return {
+      url: `${SITE_URL}${path}`,
+      lastModified: new Date('2026-12-10'),
+      alternates: { languages: buildSitemapLanguages(path) },
+    }
+  })
+
+  const appLegalEntries = Object.keys(PRIVACY_DOCS).flatMap((slug) =>
+    [`/apps/${slug}/privacy`, `/apps/${slug}/support`].map((path) => ({
       url: `${SITE_URL}${path}`,
       lastModified: new Date('2026-12-10'),
       alternates: { languages: buildSitemapLanguages(path) },
@@ -46,7 +55,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: { languages: buildSitemapLanguages(post.href) },
   }))
 
-  void PRIVACY_DOCS
-
-  return [...staticPaths, ...appEntries, ...toolEntries, ...compareEntries, ...blogEntries]
+  return [...staticPaths, ...appLandingEntries, ...appLegalEntries, ...toolEntries, ...compareEntries, ...blogEntries]
 }

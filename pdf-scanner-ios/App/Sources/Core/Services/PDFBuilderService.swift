@@ -122,52 +122,85 @@ public enum PDFBuilderService {
         }
 
         let firstRect = calculatePageRect(imageSize: pages[0].image.size, pageSize: pageSize)
+        let format = makeRendererFormat(documentTitle: documentTitle)
+        let renderer = UIGraphicsPDFRenderer(bounds: firstRect, format: format)
+        let rawData = renderer.pdfData { context in
+            for page in pages {
+                autoreleasepool {
+                    let scaledImage = DocumentImageProcessor.downsample(
+                        page.image,
+                        maxDimension: dpi.maxPixelDimension
+                    )
+                    drawPDFPage(
+                        image: scaledImage,
+                        ocrBlocks: page.ocrBlocks,
+                        signatureImage: page.signatureImage,
+                        signatureRect: page.signatureRect,
+                        pageSize: pageSize,
+                        embedSearchableText: embedSearchableText,
+                        in: context
+                    )
+                }
+            }
+        }
+
+        return try encryptPDFIfNeeded(rawData, userPassword: userPassword, ownerPassword: ownerPassword)
+    }
+
+    private static func makeRendererFormat(documentTitle: String?) -> UIGraphicsPDFRendererFormat {
         let meta: [String: Any] = [
             kCGPDFContextCreator as String: AppConstants.appName,
             kCGPDFContextTitle as String: documentTitle ?? AppConstants.appName
         ]
         let format = UIGraphicsPDFRendererFormat()
         format.documentInfo = meta
+        return format
+    }
 
-        let renderer = UIGraphicsPDFRenderer(bounds: firstRect, format: format)
-        let rawData = renderer.pdfData { context in
-            let margin: CGFloat = pageSize == .auto ? 0 : 14
+    private static func drawPDFPage(
+        image: UIImage,
+        ocrBlocks: [OCRTextBlock],
+        signatureImage: UIImage?,
+        signatureRect: NormalizedRect?,
+        pageSize: PDFPageSize,
+        embedSearchableText: Bool,
+        in context: UIGraphicsPDFRendererContext
+    ) {
+        let margin: CGFloat = pageSize == .auto ? 0 : 14
+        let pageRect = calculatePageRect(imageSize: image.size, pageSize: pageSize)
+        context.beginPage(withBounds: pageRect, pageInfo: [:])
 
-            for page in pages {
-                let scaledImage = DocumentImageProcessor.downsample(
-                    page.image,
-                    maxDimension: dpi.maxPixelDimension
-                )
-                let pageRect = calculatePageRect(imageSize: scaledImage.size, pageSize: pageSize)
-                context.beginPage(withBounds: pageRect, pageInfo: [:])
+        UIColor.white.setFill()
+        context.fill(pageRect)
 
-                UIColor.white.setFill()
-                context.fill(pageRect)
+        let imageRect = calculateAspectFitImageRect(
+            imageSize: image.size,
+            in: pageRect,
+            margin: margin
+        )
+        image.draw(in: imageRect)
 
-                let imageRect = calculateAspectFitImageRect(
-                    imageSize: scaledImage.size,
-                    in: pageRect,
-                    margin: margin
-                )
-                scaledImage.draw(in: imageRect)
-
-                if let sig = page.signatureImage, let normRect = page.signatureRect {
-                    let sigBounds = CGRect(
-                        x: imageRect.minX + CGFloat(normRect.x) * imageRect.width,
-                        y: imageRect.minY + CGFloat(normRect.y) * imageRect.height,
-                        width: CGFloat(normRect.width) * imageRect.width,
-                        height: CGFloat(normRect.height) * imageRect.height
-                    )
-                    let fittedSig = DocumentImageProcessor.aspectFitRect(contentSize: sig.size, in: sigBounds)
-                    sig.draw(in: fittedSig)
-                }
-
-                if embedSearchableText {
-                    drawInvisibleOCRBlocks(page.ocrBlocks, in: imageRect, cgContext: context.cgContext)
-                }
-            }
+        if let sig = signatureImage, let normRect = signatureRect {
+            let sigBounds = CGRect(
+                x: imageRect.minX + CGFloat(normRect.x) * imageRect.width,
+                y: imageRect.minY + CGFloat(normRect.y) * imageRect.height,
+                width: CGFloat(normRect.width) * imageRect.width,
+                height: CGFloat(normRect.height) * imageRect.height
+            )
+            let fittedSig = DocumentImageProcessor.aspectFitRect(contentSize: sig.size, in: sigBounds)
+            sig.draw(in: fittedSig)
         }
 
+        if embedSearchableText {
+            drawInvisibleOCRBlocks(ocrBlocks, in: imageRect, cgContext: context.cgContext)
+        }
+    }
+
+    private static func encryptPDFIfNeeded(
+        _ rawData: Data,
+        userPassword: String?,
+        ownerPassword: String?
+    ) throws -> Data {
         guard let cleanPassword = userPassword?.trimmingCharacters(in: .whitespacesAndNewlines),
               !cleanPassword.isEmpty else {
             return rawData
@@ -266,16 +299,61 @@ public enum PDFBuilderService {
         ownerPassword: String? = nil
     ) async throws -> Data {
         try await Task.detached(priority: .userInitiated) {
-            let inputs = prepareRenderInputs(from: specs, storage: storage, dpi: dpi)
-            return try buildPDFData(
-                pages: inputs,
-                pageSize: pageSize,
-                dpi: dpi,
-                embedSearchableText: embedSearchableText,
-                documentTitle: documentTitle,
-                userPassword: userPassword,
-                ownerPassword: ownerPassword
-            )
+            if let userPassword, userPassword.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                throw PDFBuilderError.emptyPassword
+            }
+
+            var initialRect: CGRect?
+            for spec in specs {
+                if let rect: CGRect = autoreleasepool(invoking: {
+                    guard let raw = storage.loadImage(fileName: spec.imageFileName) else { return nil }
+                    let rotatedSize = (ScannedPage.normalizedRotation(spec.rotationDegrees) == 90
+                                       || ScannedPage.normalizedRotation(spec.rotationDegrees) == 270)
+                        ? CGSize(width: raw.size.height, height: raw.size.width)
+                        : raw.size
+                    return calculatePageRect(imageSize: rotatedSize, pageSize: pageSize)
+                }) {
+                    initialRect = rect
+                    break
+                }
+            }
+
+            guard let firstRect = initialRect else {
+                throw PDFBuilderError.noPages
+            }
+
+            let format = makeRendererFormat(documentTitle: documentTitle)
+            let renderer = UIGraphicsPDFRenderer(bounds: firstRect, format: format)
+            var renderedPages = 0
+            let rawData = renderer.pdfData { context in
+                for spec in specs {
+                    autoreleasepool {
+                        guard let raw = storage.loadImage(fileName: spec.imageFileName) else { return }
+                        let processed = DocumentImageProcessor.applyFilter(
+                            spec.filterPreset,
+                            to: raw,
+                            rotationDegrees: spec.rotationDegrees,
+                            maxDimension: dpi.maxPixelDimension
+                        )
+                        let sig = storage.loadImage(fileName: spec.signatureImageFileName)
+                        drawPDFPage(
+                            image: processed,
+                            ocrBlocks: spec.ocrBlocks,
+                            signatureImage: sig,
+                            signatureRect: spec.signatureRect,
+                            pageSize: pageSize,
+                            embedSearchableText: embedSearchableText,
+                            in: context
+                        )
+                        renderedPages += 1
+                    }
+                }
+            }
+
+            guard renderedPages > 0 else {
+                throw PDFBuilderError.noPages
+            }
+            return try encryptPDFIfNeeded(rawData, userPassword: userPassword, ownerPassword: ownerPassword)
         }.value
     }
 
@@ -285,17 +363,26 @@ public enum PDFBuilderService {
         dpi: PDFExportDPI
     ) async -> [Data] {
         await Task.detached(priority: .userInitiated) {
-            let inputs = prepareRenderInputs(from: specs, storage: storage, dpi: dpi)
             var result: [Data] = []
-            for input in inputs {
-                let finalImg: UIImage
-                if let sig = input.signatureImage, let rect = input.signatureRect {
-                    finalImg = DocumentImageProcessor.compositeSignature(sig, onto: input.image, normalizedRect: rect)
-                } else {
-                    finalImg = input.image
-                }
-                if let jpg = finalImg.jpegData(compressionQuality: 0.90) {
-                    result.append(jpg)
+            for spec in specs {
+                autoreleasepool {
+                    guard let raw = storage.loadImage(fileName: spec.imageFileName) else { return }
+                    let processed = DocumentImageProcessor.applyFilter(
+                        spec.filterPreset,
+                        to: raw,
+                        rotationDegrees: spec.rotationDegrees,
+                        maxDimension: dpi.maxPixelDimension
+                    )
+                    let finalImg: UIImage
+                    if let sig = storage.loadImage(fileName: spec.signatureImageFileName),
+                       let rect = spec.signatureRect {
+                        finalImg = DocumentImageProcessor.compositeSignature(sig, onto: processed, normalizedRect: rect)
+                    } else {
+                        finalImg = processed
+                    }
+                    if let jpg = finalImg.jpegData(compressionQuality: 0.90) {
+                        result.append(jpg)
+                    }
                 }
             }
             return result

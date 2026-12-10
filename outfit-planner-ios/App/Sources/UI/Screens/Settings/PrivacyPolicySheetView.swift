@@ -6,6 +6,8 @@ struct PrivacyPolicySheetView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
+    @State private var activeSafariURL: URL? = nil
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -51,6 +53,23 @@ struct PrivacyPolicySheetView: View {
                         title: L10n.tr("Data & Backups", locale: locale),
                         body: L10n.tr("Automatic local snapshots protect your wardrobe against unexpected data loss.", locale: locale)
                     )
+
+                    VStack(spacing: 10) {
+                        Button {
+                            activeSafariURL = AppConstants.privacyPolicyURL
+                        } label: {
+                            Label(L10n.tr("View Online Privacy Policy", locale: locale), systemImage: "safari")
+                        }
+                        .buttonStyle(ClosetSecondaryButtonStyle())
+
+                        Button {
+                            activeSafariURL = AppConstants.supportURL
+                        } label: {
+                            Label(L10n.tr("Support & FAQ", locale: locale), systemImage: "questionmark.circle")
+                        }
+                        .buttonStyle(ClosetSecondaryButtonStyle())
+                    }
+                    .padding(.top, 4)
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 12)
@@ -62,6 +81,15 @@ struct PrivacyPolicySheetView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(L10n.tr("Done", locale: locale)) { dismiss() }
+                }
+            }
+            .sheet(isPresented: Binding(
+                get: { activeSafariURL != nil },
+                set: { if !$0 { activeSafariURL = nil } }
+            )) {
+                if let url = activeSafariURL {
+                    SafariView(url: url)
+                        .ignoresSafeArea()
                 }
             }
         }

@@ -370,7 +370,9 @@ public struct SessionDetailView: View {
                 }
             }
             .frame(height: 8)
+            .accessibilityHidden(true)
         }
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: - Notes Card
@@ -474,12 +476,14 @@ public struct SessionDetailView: View {
         replayTask = nil
     }
 
+    @MainActor
     private func exportEvidencePDF() {
         HapticEngine.impact(.medium)
         guard storeManager.canExportReports() else {
             router.showPaywall = true
             return
         }
+        cleanupTempShareFile()
         do {
             shareFileURL = try NoiseReportPDFService.writeEvidencePDFFile(session: session, locale: locale)
         } catch {
@@ -487,12 +491,14 @@ public struct SessionDetailView: View {
         }
     }
 
+    @MainActor
     private func exportSessionCSV() {
         HapticEngine.impact(.light)
         guard storeManager.canExportReports() else {
             router.showPaywall = true
             return
         }
+        cleanupTempShareFile()
         do {
             shareFileURL = try NoiseReportPDFService.writeCSVFile(sessions: [session], locale: locale)
         } catch {
@@ -500,6 +506,7 @@ public struct SessionDetailView: View {
         }
     }
 
+    @MainActor
     private func cleanupTempShareFile() {
         if let staleURL = shareFileURL {
             try? FileManager.default.removeItem(at: staleURL)

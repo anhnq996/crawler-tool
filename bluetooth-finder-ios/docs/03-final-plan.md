@@ -10,7 +10,7 @@
 
 ### Shared (`Shared/` — compiled into App & Widget)
 1. `Shared/AppConstants.swift` — Bundle IDs, App Group `group.com.helpfulbench.bluetoothfinder`, URL scheme `signalping://`, StoreKit IDs (`pro_lifetime_v1`, `pro_annual_v1`), `freeDeviceLimit = 2`, signal thresholds, external links.
-2. `Shared/L10n.swift` — Live in-app locale resolver (`system`, `en`, `vi`) with compiled `.lproj` bundle lookup.
+2. `Shared/L10n.swift` — Live in-app locale resolver (`system` + 23 locales, `"no" -> "nb"` fallback) with compiled `.lproj` bundle lookup.
 3. `Shared/BLEDeviceCategory.swift` — `BLEDeviceCategory` + `ProximityZone` shared across App & Widget targets.
 4. `Shared/WidgetSnapshot.swift` — `WidgetBLEDeviceSummary`, `WidgetSnapshot`, `WidgetSnapshotStore` backed by App Group `UserDefaults`.
 
@@ -48,7 +48,7 @@
 31. `UI/Screens/Saved/SavedDevicesView.swift`
 32. `UI/Screens/Inspector/DeviceInspectorView.swift`
 33. `UI/Screens/Paywall/PaywallView.swift`
-34. `UI/Screens/Settings/SettingsView.swift`
+34. `UI/Screens/Settings/SettingsView.swift` & `UI/Screens/Settings/LanguagePickerView.swift`
 
 ### Widget Extension (`WidgetExtension/`)
 35. `WidgetExtension/Info.plist` & `WidgetExtension/WidgetExtension.entitlements`
@@ -56,8 +56,8 @@
 37. `WidgetExtension/Sources/NearbyDeviceWidget.swift`
 
 ### Resources, Tests & Scripts
-38. `App/Info.plist`, `App/BluetoothFinder.entitlements`, `App/Configuration.storekit`
-39. `App/Resources/Assets.xcassets/` (`Light`/`Dark`/`Tinted` `1024×1024` RGB AppIcons), `Localizable.xcstrings` (`en`/`vi`), `InfoPlist.xcstrings` (`en`/`vi`)
+38. `App/Info.plist`, `App/BluetoothFinder.entitlements`, `App/Configuration.storekit`, `App/Resources/PrivacyInfo.xcprivacy`, `WidgetExtension/PrivacyInfo.xcprivacy`
+39. `App/Resources/Assets.xcassets/` (`Light`/`Dark`/`Tinted` `1024×1024` RGB AppIcons), `Localizable.xcstrings` (23 locales), `InfoPlist.xcstrings` (23 locales)
 40. `Tests/`: `RSSISignalFilterTests.swift`, `BLEManufacturerParserTests.swift`, `BLEBackupServiceTests.swift`, `L10nTests.swift`
-41. `scripts/generate_project.rb`
-42. `docs/05-code-audit.md`
+41. `scripts/generate_project.rb` (24 `KNOWN_REGIONS`, separate App/Widget `PrivacyInfo.xcprivacy`)
+42. `docs/05-code-audit.md`, `docs/06-app-store-compliance-audit.md`

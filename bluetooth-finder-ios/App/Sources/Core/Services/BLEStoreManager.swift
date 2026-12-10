@@ -39,6 +39,7 @@ public final class BLEStoreManager {
 
     public var isPro: Bool = false
     public var isLoading: Bool = false
+    public private(set) var hasLoadedProducts: Bool = false
     public var errorMessage: String? = nil
     public var packages: [BLEPaywallPackage] = []
 
@@ -49,6 +50,14 @@ public final class BLEStoreManager {
 
     private enum Keys {
         static let cachedProStatus = "signalping.iap.cachedProStatus"
+    }
+
+    public var lifetimePriceDisplay: String {
+        packages.first(where: \.isLifetime)?.localizedPriceString ?? "$7.99"
+    }
+
+    public var annualPriceDisplay: String {
+        packages.first(where: { !$0.isLifetime })?.localizedPriceString ?? "$3.99"
     }
 
     public func canSaveNewDevice(currentSavedCount: Int) -> Bool {
@@ -83,8 +92,12 @@ public final class BLEStoreManager {
         }
     }
 
-    public func loadProducts() async {
+    public func loadProducts(force: Bool = false) async {
         startListeningForTransactions()
+        if hasLoadedProducts && !force {
+            await refreshEntitlements()
+            return
+        }
         isLoading = true
         errorMessage = nil
         defer { isLoading = false }
@@ -94,6 +107,7 @@ public final class BLEStoreManager {
             if !storeProducts.isEmpty {
                 var mapped: [BLEPaywallPackage] = []
                 productsByID = [:]
+                let locale = L10n.activeLocale
 
                 for product in storeProducts {
                     productsByID[product.id] = product
@@ -104,19 +118,20 @@ public final class BLEStoreManager {
                             productID: product.id,
                             isLifetime: isLifetime,
                             localizedTitle: isLifetime
-                                ? L10n.tr("Lifetime Pro")
-                                : L10n.tr("Annual Pro"),
+                                ? L10n.tr("Lifetime Pro", locale: locale)
+                                : L10n.tr("Annual Pro", locale: locale),
                             localizedPriceString: product.displayPrice,
                             localizedSubtitle: isLifetime
-                                ? L10n.tr("One-time purchase · Keep forever · Family Sharing")
-                                : L10n.tr("Billed yearly · Cancel anytime"),
-                            badgeText: isLifetime ? L10n.tr("Best Value · Pay Once") : nil
+                                ? L10n.tr("One-time purchase · Keep forever · Family Sharing", locale: locale)
+                                : L10n.tr("1 Year · Auto-renewable · Cancel anytime", locale: locale),
+                            badgeText: isLifetime ? L10n.tr("Best Value · Pay Once", locale: locale) : nil
                         )
                     )
                 }
 
                 mapped.sort { $0.isLifetime && !$1.isLifetime }
                 packages = mapped
+                hasLoadedProducts = true
             } else if packages.isEmpty {
                 packages = Self.deterministicFallbackPackages()
             }
@@ -195,6 +210,9 @@ public final class BLEStoreManager {
         }
 
         await refreshEntitlements()
+        if isPro {
+            errorMessage = nil
+        }
         return isPro
     }
 
@@ -225,9 +243,9 @@ public final class BLEStoreManager {
         setProStatus(enabled)
     }
 
-    public func refreshLocalizedCopy() {
+    public func refreshLocalizedCopy(locale: Locale = L10n.activeLocale) {
         if packages.isEmpty {
-            packages = Self.deterministicFallbackPackages()
+            packages = Self.deterministicFallbackPackages(locale: locale)
             return
         }
         packages = packages.map { pkg in
@@ -236,35 +254,35 @@ public final class BLEStoreManager {
                 productID: pkg.productID,
                 isLifetime: pkg.isLifetime,
                 localizedTitle: pkg.isLifetime
-                    ? L10n.tr("Lifetime Pro")
-                    : L10n.tr("Annual Pro"),
+                    ? L10n.tr("Lifetime Pro", locale: locale)
+                    : L10n.tr("Annual Pro", locale: locale),
                 localizedPriceString: pkg.localizedPriceString,
                 localizedSubtitle: pkg.isLifetime
-                    ? L10n.tr("One-time purchase · Keep forever · Family Sharing")
-                    : L10n.tr("Billed yearly · Cancel anytime"),
-                badgeText: pkg.isLifetime ? L10n.tr("Best Value · Pay Once") : nil
+                    ? L10n.tr("One-time purchase · Keep forever · Family Sharing", locale: locale)
+                    : L10n.tr("1 Year · Auto-renewable · Cancel anytime", locale: locale),
+                badgeText: pkg.isLifetime ? L10n.tr("Best Value · Pay Once", locale: locale) : nil
             )
         }
     }
 
-    public static func deterministicFallbackPackages() -> [BLEPaywallPackage] {
+    public static func deterministicFallbackPackages(locale: Locale = L10n.activeLocale) -> [BLEPaywallPackage] {
         [
             BLEPaywallPackage(
                 id: AppConstants.lifetimeProductID,
                 productID: AppConstants.lifetimeProductID,
                 isLifetime: true,
-                localizedTitle: L10n.tr("Lifetime Pro"),
+                localizedTitle: L10n.tr("Lifetime Pro", locale: locale),
                 localizedPriceString: "$7.99",
-                localizedSubtitle: L10n.tr("One-time purchase · Keep forever · Family Sharing"),
-                badgeText: L10n.tr("Best Value · Pay Once")
+                localizedSubtitle: L10n.tr("One-time purchase · Keep forever · Family Sharing", locale: locale),
+                badgeText: L10n.tr("Best Value · Pay Once", locale: locale)
             ),
             BLEPaywallPackage(
                 id: AppConstants.annualProductID,
                 productID: AppConstants.annualProductID,
                 isLifetime: false,
-                localizedTitle: L10n.tr("Annual Pro"),
+                localizedTitle: L10n.tr("Annual Pro", locale: locale),
                 localizedPriceString: "$3.99",
-                localizedSubtitle: L10n.tr("Billed yearly · Cancel anytime"),
+                localizedSubtitle: L10n.tr("1 Year · Auto-renewable · Cancel anytime", locale: locale),
                 badgeText: nil
             )
         ]

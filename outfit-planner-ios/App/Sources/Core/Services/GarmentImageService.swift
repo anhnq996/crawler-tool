@@ -12,13 +12,17 @@ public enum GarmentImageError: Error, LocalizedError {
     case renderFailed
 
     public var errorDescription: String? {
+        localizedDescription(locale: L10n.activeLocale)
+    }
+
+    public func localizedDescription(locale: Locale) -> String {
         switch self {
         case .invalidImage:
-            return L10n.tr("The selected image could not be processed.")
+            return L10n.tr("The selected image could not be processed.", locale: locale)
         case .noForegroundSubject:
-            return L10n.tr("No clear garment subject was detected. Try a photo with stronger contrast against the background.")
+            return L10n.tr("No clear garment subject was detected. Try a photo with stronger contrast against the background.", locale: locale)
         case .renderFailed:
-            return L10n.tr("Could not render the garment cutout image.")
+            return L10n.tr("Could not render the garment cutout image.", locale: locale)
         }
     }
 }
@@ -49,6 +53,7 @@ public struct ProcessedGarmentPhoto {
     public let didRemoveBackground: Bool
     public let detectedColor: WardrobeColor
     public let detectedColorHex: String
+    public let cutoutFailureReason: String?
 
     public init(
         originalImage: UIImage,
@@ -56,7 +61,8 @@ public struct ProcessedGarmentPhoto {
         thumbnailImage: UIImage,
         didRemoveBackground: Bool,
         detectedColor: WardrobeColor,
-        detectedColorHex: String
+        detectedColorHex: String,
+        cutoutFailureReason: String? = nil
     ) {
         self.originalImage = originalImage
         self.cutoutImage = cutoutImage
@@ -64,6 +70,7 @@ public struct ProcessedGarmentPhoto {
         self.didRemoveBackground = didRemoveBackground
         self.detectedColor = detectedColor
         self.detectedColorHex = detectedColorHex
+        self.cutoutFailureReason = cutoutFailureReason
     }
 }
 #endif
@@ -224,6 +231,31 @@ public enum GarmentImageService {
     }
 
     #if canImport(UIKit)
+    /// Decodes and downscales raw image bytes directly via ImageIO so 48MP HEIC/JPEG photos
+    /// never allocate a full-resolution bitmap in RAM before reaching Vision cutout processing.
+    public static func downsampledUprightImage(
+        from data: Data,
+        maxDimension: CGFloat = 1200
+    ) -> UIImage? {
+        guard !data.isEmpty else { return nil }
+        let options: [CFString: Any] = [
+            kCGImageSourceShouldCache: false
+        ]
+        guard let source = CGImageSourceCreateWithData(data as CFData, options as CFDictionary) else {
+            return UIImage(data: data)
+        }
+        let thumbOptions: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceShouldCacheImmediately: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: max(1, Int(maxDimension.rounded()))
+        ]
+        if let cgThumb = CGImageSourceCreateThumbnailAtIndex(source, 0, thumbOptions as CFDictionary) {
+            return UIImage(cgImage: cgThumb, scale: 1.0, orientation: .up)
+        }
+        return UIImage(data: data)
+    }
+
     /// Renders a `UIImage` into a normalized `.up` orientation, downscaling safely to preserve memory.
     public static func orientUpright(_ image: UIImage, maxDimension: CGFloat = 1400) -> UIImage {
         let originalSize = image.size
@@ -252,12 +284,14 @@ public enum GarmentImageService {
     /// so 48MP iPhone camera frames never spike memory or return sideways cutouts.
     /// Falls back gracefully to the upright original photo if no subject is detected or unavailable on simulator.
     public static func removeBackground(from image: UIImage) -> (image: UIImage, didRemoveBackground: Bool) {
-        let upright = orientUpright(image, maxDimension: 1200)
-        if let cgImage = upright.cgImage,
-           let maskedCG = try? removeBackground(from: cgImage, orientation: .up) {
-            return (UIImage(cgImage: maskedCG, scale: 1.0, orientation: .up), true)
+        autoreleasepool {
+            let upright = orientUpright(image, maxDimension: 1200)
+            if let cgImage = upright.cgImage,
+               let maskedCG = try? removeBackground(from: cgImage, orientation: .up) {
+                return (UIImage(cgImage: maskedCG, scale: 1.0, orientation: .up), true)
+            }
+            return (upright, false)
         }
-        return (upright, false)
     }
 
     public static func extractDominantColor(from image: UIImage) -> (color: WardrobeColor, hex: String) {
@@ -274,29 +308,46 @@ public enum GarmentImageService {
     /// Full async pipeline running Vision foreground cutout + dominant color detection off the main actor.
     public static func processGarmentPhoto(
         _ image: UIImage,
-        removeBackground shouldRemoveBackground: Bool = true
+        removeBackground shouldRemoveBackground: Bool = true,
+        locale: Locale = L10n.activeLocale
     ) async -> ProcessedGarmentPhoto {
         await Task.detached(priority: .userInitiated) {
-            let uprightOriginal = orientUpright(image, maxDimension: 1200)
-            let cutoutResult: (image: UIImage, didRemoveBackground: Bool)
-            if shouldRemoveBackground {
-                cutoutResult = removeBackground(from: uprightOriginal)
-            } else {
-                cutoutResult = (uprightOriginal, false)
+            autoreleasepool {
+                let uprightOriginal = orientUpright(image, maxDimension: 1200)
+                var cutoutImage = uprightOriginal
+                var didRemove = false
+                var failureReason: String? = nil
+
+                if shouldRemoveBackground {
+                    if let cgImage = uprightOriginal.cgImage {
+                        do {
+                            let maskedCG = try removeBackground(from: cgImage, orientation: .up)
+                            cutoutImage = UIImage(cgImage: maskedCG, scale: 1.0, orientation: .up)
+                            didRemove = true
+                        } catch let error as GarmentImageError {
+                            failureReason = error.localizedDescription(locale: locale)
+                        } catch {
+                            failureReason = GarmentImageError.renderFailed.localizedDescription(locale: locale)
+                        }
+                    } else {
+                        failureReason = GarmentImageError.invalidImage.localizedDescription(locale: locale)
+                    }
+                }
+
+                let primaryForColor = didRemove ? cutoutImage : uprightOriginal
+                let colorInfo = extractDominantColor(from: primaryForColor)
+                let thumb = orientUpright(cutoutImage, maxDimension: 360)
+
+                return ProcessedGarmentPhoto(
+                    originalImage: uprightOriginal,
+                    cutoutImage: cutoutImage,
+                    thumbnailImage: thumb,
+                    didRemoveBackground: didRemove,
+                    detectedColor: colorInfo.color,
+                    detectedColorHex: colorInfo.hex,
+                    cutoutFailureReason: failureReason
+                )
             }
-
-            let primaryForColor = cutoutResult.didRemoveBackground ? cutoutResult.image : uprightOriginal
-            let colorInfo = extractDominantColor(from: primaryForColor)
-            let thumb = orientUpright(cutoutResult.image, maxDimension: 360)
-
-            return ProcessedGarmentPhoto(
-                originalImage: uprightOriginal,
-                cutoutImage: cutoutResult.image,
-                thumbnailImage: thumb,
-                didRemoveBackground: cutoutResult.didRemoveBackground,
-                detectedColor: colorInfo.color,
-                detectedColorHex: colorInfo.hex
-            )
         }.value
     }
     #endif

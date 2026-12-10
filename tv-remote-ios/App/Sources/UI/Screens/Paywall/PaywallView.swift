@@ -3,6 +3,7 @@ import SwiftUI
 
 public struct PaywallView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(\.openURL) private var openURL
     @Environment(TVStoreManager.self) private var storeManager
@@ -36,19 +37,20 @@ public struct PaywallView: View {
                     .padding(20)
                 }
             }
-            .navigationTitle(L10n.tr("BeamRemote Pro"))
+            .navigationTitle(L10n.tr("BeamRemote Pro", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L10n.tr("Close")) {
+                    Button(L10n.tr("Close", locale: locale)) {
                         dismiss()
                     }
                 }
             }
             .task {
-                if storeManager.packages.isEmpty {
-                    await storeManager.loadProducts()
+                if !storeManager.hasLoadedProducts {
+                    await storeManager.loadProducts(locale: locale)
                 }
+                storeManager.refreshLocalizedCopy(locale: locale)
             }
             .sheet(isPresented: Binding(
                 get: { activeSafariURL != nil },
@@ -68,15 +70,17 @@ public struct PaywallView: View {
                     .fill(ThemeColors.brandPrimary.opacity(0.16))
                     .frame(width: 72, height: 72)
                 Image(systemName: "sparkles")
-                    .font(.system(size: 32, weight: .bold))
+                    .font(.largeTitle.weight(.bold))
+                    .imageScale(.large)
                     .foregroundStyle(ThemeColors.brandPrimary)
+                    .accessibilityHidden(true)
             }
 
-            Text(L10n.tr("Pay Once. Keep Forever. Zero Ads."))
+            Text(L10n.tr("Pay Once. Keep Forever. Zero Ads.", locale: locale))
                 .font(.system(.title2, design: .rounded).weight(.bold))
                 .multilineTextAlignment(.center)
 
-            Text(L10n.tr("Core TV remote buttons stay free forever. Upgrade only when you want fast keyboard typing, swipe touchpad, app quick-launch, Wake-on-LAN, and multi-TV rooms."))
+            Text(L10n.tr("Core TV remote buttons stay free forever. Upgrade only when you want fast keyboard typing, swipe touchpad, app quick-launch, Wake-on-LAN, and multi-TV rooms.", locale: locale))
                 .font(AppTypography.body)
                 .foregroundStyle(ThemeColors.textSecondary)
                 .multilineTextAlignment(.center)
@@ -86,19 +90,19 @@ public struct PaywallView: View {
     private var comparisonCard: some View {
         CardSurface(padding: 16, cornerRadius: 18) {
             VStack(spacing: 12) {
-                comparisonRow(feature: L10n.tr("Zero Ads & Interstitials"), free: true, pro: true)
+                comparisonRow(feature: L10n.tr("Zero Ads & Interstitials", locale: locale), free: true, pro: true)
                 Divider()
-                comparisonRow(feature: L10n.tr("Essential Remote Buttons (1 TV)"), free: true, pro: true)
+                comparisonRow(feature: L10n.tr("Essential Remote Buttons (1 TV)", locale: locale), free: true, pro: true)
                 Divider()
-                comparisonRow(feature: L10n.tr("Unlimited TVs & Rooms"), free: false, pro: true)
+                comparisonRow(feature: L10n.tr("Unlimited TVs & Rooms", locale: locale), free: false, pro: true)
                 Divider()
-                comparisonRow(feature: L10n.tr("Fast TV Keyboard & Paste"), free: false, pro: true)
+                comparisonRow(feature: L10n.tr("Fast TV Keyboard & Paste", locale: locale), free: false, pro: true)
                 Divider()
-                comparisonRow(feature: L10n.tr("Gesture Touchpad & App Grid"), free: false, pro: true)
+                comparisonRow(feature: L10n.tr("Gesture Touchpad & App Grid", locale: locale), free: false, pro: true)
                 Divider()
-                comparisonRow(feature: L10n.tr("Wake-on-LAN & Custom Macros"), free: false, pro: true)
+                comparisonRow(feature: L10n.tr("Wake-on-LAN & Custom Macros", locale: locale), free: false, pro: true)
                 Divider()
-                comparisonRow(feature: L10n.tr("Home & Lock Screen Widgets"), free: false, pro: true)
+                comparisonRow(feature: L10n.tr("Home & Lock Screen Widgets", locale: locale), free: false, pro: true)
             }
         }
     }
@@ -113,9 +117,11 @@ public struct PaywallView: View {
                 Image(systemName: free ? "checkmark.circle.fill" : "minus")
                     .foregroundStyle(free ? ThemeColors.statusConnected : ThemeColors.textSecondary.opacity(0.5))
                     .frame(width: 34)
+                    .accessibilityHidden(true)
                 Image(systemName: pro ? "checkmark.circle.fill" : "minus")
                     .foregroundStyle(ThemeColors.brandPrimary)
                     .frame(width: 34)
+                    .accessibilityHidden(true)
             }
             .font(.subheadline)
         }
@@ -134,6 +140,7 @@ public struct PaywallView: View {
                         Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                             .font(.title3)
                             .foregroundStyle(isSelected ? ThemeColors.brandPrimary : ThemeColors.textSecondary)
+                            .accessibilityHidden(true)
 
                         VStack(alignment: .leading, spacing: 4) {
                             HStack(spacing: 8) {
@@ -142,7 +149,7 @@ public struct PaywallView: View {
                                     .foregroundStyle(ThemeColors.textPrimary)
                                 if let badge = pkg.badgeText {
                                     Text(badge)
-                                        .font(.system(size: 11, weight: .bold, design: .rounded))
+                                        .font(.caption2.weight(.bold))
                                         .padding(.horizontal, 8)
                                         .padding(.vertical, 3)
                                         .background(ThemeColors.brandPrimary.opacity(0.18), in: Capsule())
@@ -174,6 +181,7 @@ public struct PaywallView: View {
                     )
                 }
                 .buttonStyle(.plain)
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }
     }
@@ -205,10 +213,10 @@ public struct PaywallView: View {
                             .tint(.white)
                     } else if let pkg = selectedPackage {
                         Text(pkg.isLifetime
-                             ? L10n.tr("Unlock Lifetime Pro — %@", pkg.localizedPriceString)
-                             : L10n.tr("Subscribe Annually — %@", pkg.localizedPriceString))
+                             ? L10n.tr("Unlock Lifetime Pro — %@", locale: locale, arguments: [pkg.localizedPriceString])
+                             : L10n.tr("Subscribe Annually — %@", locale: locale, arguments: [pkg.localizedPriceString]))
                     } else {
-                        Text(L10n.tr("Continue"))
+                        Text(L10n.tr("Continue", locale: locale))
                     }
                 }
                 .font(AppTypography.sectionHeader)
@@ -226,14 +234,14 @@ public struct PaywallView: View {
                     if restored {
                         HapticEngine.success()
                         TVSyncService.syncAll(preferences: preferences, isPro: true, modelContext: modelContext)
-                        statusBanner = L10n.tr("Pro purchase restored successfully.")
+                        statusBanner = L10n.tr("Pro purchase restored successfully.", locale: locale)
                         dismiss()
                     } else {
-                        statusBanner = L10n.tr("No active App Store purchases found for this Apple ID.")
+                        statusBanner = L10n.tr("No active App Store purchases found for this Apple ID.", locale: locale)
                     }
                 }
             } label: {
-                Text(L10n.tr("Restore Purchases"))
+                Text(L10n.tr("Restore Purchases", locale: locale))
                     .font(AppTypography.cardTitle)
                     .foregroundStyle(ThemeColors.brandPrimary)
                     .padding(.vertical, 8)
@@ -244,21 +252,34 @@ public struct PaywallView: View {
 
     private var legalSection: some View {
         VStack(spacing: 8) {
-            Text(L10n.tr("Payment is charged to your Apple ID at confirmation. Lifetime Pro is a one-time non-consumable purchase verified by StoreKit 2 and eligible for Family Sharing."))
-                .font(.caption2)
-                .foregroundStyle(ThemeColors.textSecondary)
-                .multilineTextAlignment(.center)
+            Text(
+                L10n.tr(
+                    "Payment is charged to your Apple ID account at confirmation. Lifetime Pro (%@) is a one-time non-consumable purchase eligible for Family Sharing. Annual Pro (1 Year, %@/year) is an auto-renewable subscription that renews automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in Apple ID Account Settings.",
+                    locale: locale,
+                    arguments: [storeManager.lifetimePriceDisplay, storeManager.annualPriceDisplay]
+                )
+            )
+            .font(.caption2)
+            .foregroundStyle(ThemeColors.textSecondary)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
 
             HStack(spacing: 16) {
-                Button(L10n.tr("Privacy Policy")) {
+                Button(L10n.tr("Privacy Policy", locale: locale)) {
                     activeSafariURL = AppConstants.privacyPolicyURL
                 }
-                Button(L10n.tr("Terms (EULA)")) {
+                Button(L10n.tr("Support", locale: locale)) {
+                    activeSafariURL = AppConstants.supportURL
+                }
+                Button(L10n.tr("Terms (EULA)", locale: locale)) {
                     activeSafariURL = AppConstants.appleStandardEULAURL
                 }
-                Button(L10n.tr("Manage Subscriptions")) {
-                    openURL(AppConstants.appleSubscriptionsManageURL)
-                }
+            }
+            .font(.caption)
+            .foregroundStyle(ThemeColors.textSecondary)
+
+            Button(L10n.tr("Manage Subscriptions", locale: locale)) {
+                openURL(AppConstants.appleSubscriptionsManageURL)
             }
             .font(.caption)
             .foregroundStyle(ThemeColors.textSecondary)

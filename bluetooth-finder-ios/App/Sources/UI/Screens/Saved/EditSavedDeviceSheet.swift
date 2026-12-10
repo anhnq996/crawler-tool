@@ -8,6 +8,7 @@ public struct EditSavedDeviceSheet: View {
     }
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(BLEStoreManager.self) private var storeManager
@@ -35,59 +36,59 @@ public struct EditSavedDeviceSheet: View {
     public var body: some View {
         NavigationStack {
             Form {
-                Section(L10n.tr("Device Details")) {
-                    TextField(L10n.tr("Device Name"), text: $name)
+                Section(L10n.tr("Device Details", locale: locale)) {
+                    TextField(L10n.tr("Device Name", locale: locale), text: $name)
                         .focused($focusedField, equals: .name)
 
-                    Picker(L10n.tr("Category"), selection: $category) {
+                    Picker(L10n.tr("Category", locale: locale), selection: $category) {
                         ForEach(BLEDeviceCategory.allCases) { item in
-                            Label(item.localizedTitle, systemImage: item.sfSymbol).tag(item)
+                            Label(item.localizedTitle(locale: locale), systemImage: item.sfSymbol).tag(item)
                         }
                     }
 
-                    Toggle(L10n.tr("Pin as Favorite / Widget Target"), isOn: $isFavorite)
+                    Toggle(L10n.tr("Pin as Favorite / Widget Target", locale: locale), isOn: $isFavorite)
                 }
 
                 Section {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
-                            Text(L10n.tr("1m TX Power Calibration"))
+                            Text(L10n.tr("1m TX Power Calibration", locale: locale))
                             Spacer()
-                            Text(L10n.tr("%d dBm", Int(txPowerCalibration.rounded())))
+                            Text(L10n.tr("%d dBm", locale: locale, arguments: [Int(txPowerCalibration.rounded())]))
                                 .font(AppTypography.monoMetric.weight(.semibold))
                                 .foregroundStyle(ThemeColors.brandPrimary)
                         }
                         Slider(value: $txPowerCalibration, in: -75...(-45), step: 1)
-                        Text(L10n.tr("Adjusts distance estimation if this device broadcasts stronger or weaker than -59 dBm at 1 meter."))
+                        Text(L10n.tr("Adjusts distance estimation if this device broadcasts stronger or weaker than -59 dBm at 1 meter.", locale: locale))
                             .font(AppTypography.caption)
                             .foregroundStyle(ThemeColors.textSecondary)
                     }
                 } header: {
-                    Text(L10n.tr("Signal Calibration"))
+                    Text(L10n.tr("Signal Calibration", locale: locale))
                 }
 
-                Section(L10n.tr("Notes")) {
-                    TextField(L10n.tr("Where you usually keep this item…"), text: $notes, axis: .vertical)
+                Section(L10n.tr("Notes", locale: locale)) {
+                    TextField(L10n.tr("Where you usually keep this item…", locale: locale), text: $notes, axis: .vertical)
                         .lineLimit(2...4)
                         .focused($focusedField, equals: .notes)
                 }
             }
-            .navigationTitle(L10n.tr("Edit Saved Device"))
+            .navigationTitle(L10n.tr("Edit Saved Device", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(L10n.tr("Cancel")) {
+                    Button(L10n.tr("Cancel", locale: locale)) {
                         dismiss()
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(L10n.tr("Save")) {
+                    Button(L10n.tr("Save", locale: locale)) {
                         saveChanges()
                     }
                 }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
-                    Button(L10n.tr("Done")) {
+                    Button(L10n.tr("Done", locale: locale)) {
                         focusedField = nil
                     }
                 }

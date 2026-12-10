@@ -1,7 +1,94 @@
 {
+  "appMeta": {
+    "pulselog": {
+      "category": "Sức khỏe",
+      "short": "Nhật ký huyết áp",
+      "tagline": "Ghi huyết áp chỉ trong vài giây và xem xu hướng để bác sĩ dễ theo dõi.",
+      "description": "Lưu chỉ số đo, thêm ghi chú và xuất file PDF gọn gàng cho buổi khám. Mọi thứ được lưu trên iPhone của bạn, không bao giờ gửi lên máy chủ."
+    },
+    "closetcraft": {
+      "category": "Lối sống",
+      "short": "Tủ đồ số & lên đồ mỗi ngày",
+      "tagline": "Biến quần áo bạn đang có thành những bộ trang phục thực sự muốn mặc.",
+      "description": "Số hóa tủ quần áo, phối đồ nhanh và tìm lại những món đồ bị lãng quên. Tủ đồ của bạn luôn riêng tư."
+    },
+    "kanso": {
+      "category": "Tài chính",
+      "short": "Theo dõi gói đăng ký & dùng thử",
+      "tagline": "Nhắc mọi lần gia hạn và gói dùng thử trước khi bạn bị trừ tiền.",
+      "description": "Thêm gói đăng ký thủ công, nhận nhắc nhở trước mỗi kỳ gia hạn và xem bạn tiết kiệm được bao nhiêu khi hủy. Không cần đăng nhập ngân hàng.",
+      "highlightLabel": "Theo dõi tiền tiết kiệm"
+    },
+    "cleanroll": {
+      "category": "Ảnh & Video",
+      "short": "Dọn ảnh & video riêng tư",
+      "tagline": "Tìm ảnh trùng lặp, ảnh mờ và video dung lượng lớn ngay trên thiết bị mà không tải lên bất kỳ ảnh nào.",
+      "description": "Quét Thư viện ảnh cục bộ bằng Apple Vision, khôi phục miễn phí các mục đang chờ trong Thùng xem lại bất cứ lúc nào và giải phóng dung lượng hoàn toàn không quảng cáo."
+    },
+    "vaultscan": {
+      "category": "Năng suất",
+      "short": "Máy quét PDF & OCR ngoại tuyến",
+      "tagline": "Quét tài liệu giấy, chạy OCR trên thiết bị và xuất tệp PDF không hình mờ hoàn toàn ngoại tuyến.",
+      "description": "Chụp tài liệu nhiều trang với VisionKit, khóa thư viện cục bộ bằng Face ID và xuất PDF sạch đẹp không cần tài khoản đám mây."
+    },
+    "beamremote": {
+      "category": "Tiện ích",
+      "short": "Điều khiển TV Wi-Fi đa năng",
+      "tagline": "Điều khiển Smart TV qua Wi-Fi tại nhà với 0 quảng cáo, không đăng nhập và đầy đủ nút cơ bản miễn phí.",
+      "description": "Tìm TV Samsung, LG, Roku và Android TV trên mạng nội bộ qua Bonjour rồi gửi lệnh điều khiển trực tiếp qua mạng Wi-Fi gia đình."
+    },
+    "signalping": {
+      "category": "Tiện ích",
+      "short": "Tìm thiết bị Bluetooth ngoại tuyến",
+      "tagline": "Định vị tai nghe, bút cảm ứng và phụ kiện BLE ở gần hoàn toàn ngoại tuyến bằng cường độ tín hiệu trực tiếp.",
+      "description": "Quét thiết bị Bluetooth Low Energy cục bộ trên iPhone với chỉ báo khoảng cách theo thời gian thực và tùy chọn ghim vị trí thấy lần cuối trên thiết bị."
+    },
+    "decibellab": {
+      "category": "Tiện ích",
+      "short": "Máy đo decibel & phổ tần thời gian thực",
+      "tagline": "Đo mức âm thanh trực tiếp và phổ tần số FFT trong bộ nhớ tạm mà không ghi âm.",
+      "description": "Theo dõi mức áp suất âm thanh dBA, dBC và dBZ trên thiết bị bằng bộ lọc Accelerate vDSP cho mục đích tham khảo cá nhân và thông tin."
+    },
+    "clipslim": {
+      "category": "Ảnh & Video",
+      "short": "Nén video trên thiết bị",
+      "tagline": "Thu gọn video iPhone dung lượng lớn hoàn toàn ngoại tuyến với Apple AVFoundation, không tải lên đám mây.",
+      "description": "Nén từng clip hoặc hàng loạt ngay trên iPhone, xem trước dung lượng ước tính và lưu bản đã nén về ứng dụng Ảnh."
+    },
+    "hushdrift": {
+      "category": "Sức khỏe",
+      "short": "Tiếng ồn trắng & âm thanh ngủ tạo theo thuật toán",
+      "tagline": "Tổng hợp không gian âm thanh dễ ngủ liền mạch theo thời gian thực ngay trên thiết bị, không cần bất kỳ quyền nào.",
+      "description": "Pha trộn tiếng ồn trắng, hồng, nâu, xanh lá cùng âm thanh mưa, đại dương và quạt ngay trong RAM với hẹn giờ tắt nhỏ dần êm ái."
+    },
+    "shiftledger": {
+      "category": "Năng suất",
+      "short": "Theo dõi giờ làm & ca trực riêng tư",
+      "tagline": "Ghi nhận ca làm, giờ nghỉ, tăng ca và tùy chọn hàng rào địa lý nơi làm việc ngay trên iPhone.",
+      "description": "Lưu giờ làm việc và thu nhập ước tính riêng tư bằng SwiftData với tùy chọn nhắc chấm công theo vùng địa lý trên thiết bị cùng bảng chấm công CSV hoặc PDF."
+    },
+    "cribnote": {
+      "category": "Lối sống",
+      "short": "Nhật ký ăn, ngủ & phát triển của bé riêng tư",
+      "tagline": "Theo dõi cữ bú, giấc ngủ, thay tã và bách phân vị tăng trưởng WHO riêng tư, không tài khoản, không quảng cáo.",
+      "description": "Lưu mọi cữ ăn, giấc ngủ, lần thay tã và chỉ số phát triển cục bộ trên iPhone kèm báo cáo PDF cho bác sĩ nhi khoa và đồng bộ bằng tệp giữa hai người chăm sóc."
+    },
+    "aegisvault": {
+      "category": "Tiện ích",
+      "short": "Két ảnh & video mã hóa AES-256",
+      "tagline": "Khóa ảnh và video nhạy cảm bằng mã hóa Apple CryptoKit AES-GCM cùng Face ID.",
+      "description": "Bảo vệ tệp phương tiện riêng tư ngay trên máy với Face ID, màn che chuyển đổi ứng dụng, không gian mã PIN mồi tùy chọn và bản sao lưu mã hóa."
+    },
+    "cuelens": {
+      "category": "Ảnh & Video",
+      "short": "Máy nhắc chữ & đồng bộ giọng nói trên thiết bị",
+      "tagline": "Quay video 1080p hoặc 4K phía sau kịch bản trôi mượt với tính năng cuộn chữ theo giọng nói trên thiết bị.",
+      "description": "Nhập kịch bản cục bộ, chỉnh tốc độ chính xác từng 1 WPM và tự động cuộn rảnh tay bằng nhận dạng giọng nói trên thiết bị của Apple."
+    }
+  },
   "privacy": {
     "pulselog": {
-      "updated": "1 tháng 12, 2026",
+      "updated": "10 tháng 12, 2026",
       "summary": [
         "Không thu thập dữ liệu cá nhân",
         "Không quảng cáo hay SDK phân tích",
@@ -10,40 +97,40 @@
       "sections": [
         {
           "id": "data-collection",
-          "title": "1. Dữ liệu chúng tôi thu thập",
+          "title": "1. Lưu trữ dữ liệu cục bộ & không theo dõi",
           "body": [
-            "PulseLog không yêu cầu tài khoản, địa chỉ email hay đăng nhập. Chúng tôi không vận hành máy chủ lưu trữ chỉ số huyết áp, nhịp tim, thuốc men, ghi chú hay hồ sơ gia đình của bạn.",
-            "Mọi chỉ số đo và thông tin hồ sơ đều được lưu cục bộ trên iPhone bằng Apple SwiftData."
+            "PulseLog không yêu cầu tài khoản, địa chỉ email hay đăng nhập. Chúng tôi không vận hành máy chủ lưu trữ chỉ số huyết áp, nhịp tim, thuốc men, ghi chú hay hồ sơ gia đình của bạn, và không bao giờ bán dữ liệu hay nhúng SDK quảng cáo hoặc phân tích.",
+            "Mọi chỉ số đo và thông tin hồ sơ đều được lưu cục bộ trên iPhone bằng Apple SwiftData. Các tùy chọn cục bộ (bao gồm ngôn ngữ bạn chọn) và bản tóm tắt cho tiện ích được lưu hoàn toàn trên thiết bị trong Apple UserDefaults và vùng chứa App Group của ứng dụng (group.com.helpfulbench.bptracker) để tiện ích Màn hình chính và Màn hình khóa hoạt động ngoại tuyến."
           ]
         },
         {
           "id": "apple-health",
-          "title": "2. Dữ liệu Apple Health",
+          "title": "2. Dữ liệu Apple Health & thông báo",
           "body": [
             "Tính năng kết nối Apple Health mặc định tắt. Nếu bạn chọn bật đồng bộ hai chiều trong Cài đặt, PulseLog sẽ đọc và ghi mẫu dữ liệu huyết áp cùng nhịp tim trực tiếp với Apple HealthKit trên thiết bị của bạn.",
-            "Dữ liệu sức khỏe không bao giờ được dùng cho quảng cáo, phân tích hay chia sẻ với bên thứ ba."
+            "Dữ liệu sức khỏe không bao giờ được dùng cho quảng cáo, phân tích hay chia sẻ với bên thứ ba. Các lời nhắc buổi sáng, buổi tối và uống thuốc tùy chọn chạy cục bộ qua iOS UserNotifications."
           ]
         },
         {
           "id": "camera-photos",
           "title": "3. Camera & thư viện ảnh (OCR quét máy đo)",
           "body": [
-            "Khi bạn quét màn hình máy đo huyết áp, quá trình xử lý hình ảnh chạy 100% trên thiết bị bằng Apple Vision. Ảnh chụp máy đo được xử lý trong bộ nhớ tạm để đọc số và không bao giờ được tải lên hay lưu giữ trên máy chủ bên ngoài."
+            "Khi bạn quét màn hình máy đo huyết áp, quá trình xử lý hình ảnh chạy 100% trên thiết bị bằng Apple Vision. Ảnh chụp máy đo được xử lý trong bộ nhớ tạm để đọc số và không bao giờ được tải lên hay lưu giữ trên máy chủ bên ngoài. Tùy chọn khóa Face ID / Touch ID sử dụng Apple LocalAuthentication ngay trên thiết bị."
           ]
         },
         {
           "id": "purchases",
-          "title": "4. Giao dịch mua & sao lưu",
+          "title": "4. Giao dịch StoreKit 2, xuất dữ liệu & xóa",
           "body": [
-            "Các giao dịch mua trong ứng dụng (PulseLog Pro trọn đời hoặc hằng năm) được xử lý hoàn toàn qua Apple StoreKit. Chúng tôi không bao giờ thấy thông tin thẻ thanh toán của bạn.",
-            "Khi bạn xuất báo cáo PDF cho bác sĩ, tệp CSV hoặc bản sao lưu JSON, tệp chỉ đi tới đúng nơi bạn chủ động gửi qua iOS Share Sheet."
+            "Các giao dịch mua trong ứng dụng (PulseLog Pro Trọn đời hỗ trợ Family Sharing hoặc gói đăng ký Pro Hằng năm tự động gia hạn) được xử lý độc quyền bởi Apple StoreKit 2. Chúng tôi không bao giờ thấy thông tin thẻ thanh toán của bạn. Gói đăng ký hằng năm tự động gia hạn trừ khi bạn hủy ít nhất 24 giờ trước khi kết thúc chu kỳ hiện tại trong Cài đặt tài khoản Apple ID.",
+            "Khi bạn xuất báo cáo PDF cho bác sĩ, tệp CSV hoặc bản sao lưu JSON, tệp chỉ đi tới đúng nơi bạn chủ động gửi qua iOS Share Sheet. Bạn có thể xóa toàn bộ dữ liệu bất cứ lúc nào trong Cài đặt hoặc bằng cách gỡ cài đặt ứng dụng."
           ]
         },
         {
           "id": "medical-note",
           "title": "5. Lưu ý về công cụ hỗ trợ y tế",
           "body": [
-            "PulseLog là sổ ghi chép cá nhân dành cho các chỉ số đo từ máy đo vòng bít đạt chuẩn. Ứng dụng không đo huyết áp bằng camera điện thoại và không đưa ra chẩn đoán y khoa."
+            "PulseLog là sổ ghi chép cá nhân dành cho các chỉ số đo từ máy đo vòng bít đạt chuẩn. Ứng dụng không đo huyết áp bằng camera điện thoại hay ngón tay và không đưa ra chẩn đoán y khoa."
           ]
         },
         {
@@ -56,7 +143,7 @@
       ]
     },
     "closetcraft": {
-      "updated": "1 tháng 12, 2026",
+      "updated": "10 tháng 12, 2026",
       "summary": [
         "Ảnh quần áo lưu trên thiết bị",
         "Không theo dõi mạng xã hội hay quảng cáo",
@@ -65,44 +152,44 @@
       "sections": [
         {
           "id": "data-collection",
-          "title": "1. Dữ liệu chúng tôi thu thập",
+          "title": "1. Lưu trữ dữ liệu cục bộ & không theo dõi",
           "body": [
-            "ClosetCraft hoàn toàn không yêu cầu tạo tài khoản và không thu thập dữ liệu hồ sơ cá nhân, sự kiện phân tích hay mã định danh quảng cáo.",
-            "Danh mục quần áo, ảnh tách nền, bộ đồ phối sẵn, lịch mặc đồ và danh sách hành lý chuyến đi của bạn đều nằm cục bộ trên iPhone."
+            "ClosetCraft hoàn toàn không yêu cầu tạo tài khoản và không thu thập dữ liệu hồ sơ cá nhân, sự kiện phân tích hay mã định danh quảng cáo; chúng tôi cũng không bao giờ bán dữ liệu hay tích hợp SDK theo dõi của bên thứ ba.",
+            "Danh mục quần áo, ảnh tách nền, bộ đồ phối sẵn, lịch mặc đồ và danh sách hành lý chuyến đi của bạn đều nằm cục bộ trên iPhone trong SwiftData. Các tùy chọn cục bộ và bản tóm tắt tiện ích Màn hình chính/Màn hình khóa luôn lưu hoàn toàn trên thiết bị trong Apple UserDefaults và vùng chứa App Group của ứng dụng (group.com.helpfulbench.outfitplanner)."
           ]
         },
         {
           "id": "camera-photos",
-          "title": "2. Ảnh chụp & tách nền trên thiết bị",
+          "title": "2. Camera, Ảnh & tách nền trên thiết bị",
           "body": [
-            "Quá trình tách nền trang phục chạy trực tiếp trên iPhone bằng Apple Vision (VNGenerateForegroundInstanceMaskRequest). Ảnh không bao giờ được tải lên máy chủ đám mây hay API AI bên ngoài."
+            "Quyền Camera và Thư viện ảnh chỉ được sử dụng khi bạn chọn thêm ảnh trang phục. Quá trình tách nền trang phục chạy trực tiếp trên iPhone bằng Apple Vision (VNGenerateForegroundInstanceMaskRequest). Ảnh không bao giờ được tải lên máy chủ đám mây hay API AI bên ngoài."
           ]
         },
         {
           "id": "backups",
-          "title": "3. Ảnh chụp khôi phục tự động & xuất dữ liệu",
+          "title": "3. Ảnh chụp khôi phục tự động, xuất dữ liệu & xóa",
           "body": [
-            "ClosetCraft duy trì các bản lưu nhanh khôi phục cục bộ xoay vòng trên thiết bị để tránh mất dữ liệu ngoài ý muốn. Các tệp xuất CSV và sao lưu JSON được tạo cục bộ và chỉ lưu tại nơi bạn chọn."
+            "ClosetCraft duy trì các bản lưu nhanh khôi phục cục bộ xoay vòng trên thiết bị để tránh mất dữ liệu ngoài ý muốn. Các tệp xuất CSV và sao lưu JSON được tạo cục bộ và chỉ lưu tại nơi bạn chọn qua iOS Share Sheet. Bạn có thể xóa toàn bộ dữ liệu tủ đồ bất cứ lúc nào trong Cài đặt hoặc bằng cách gỡ cài đặt ứng dụng."
           ]
         },
         {
           "id": "purchases",
-          "title": "4. Giao dịch mua",
+          "title": "4. Giao dịch StoreKit 2 & hủy gói",
           "body": [
-            "ClosetCraft Pro (Trọn đời hoặc Hằng năm) được xử lý an toàn qua Apple App Store / StoreKit 2, hỗ trợ tùy chọn Family Sharing cho gói Trọn đời."
+            "ClosetCraft Pro (Trọn đời có tùy chọn Family Sharing hoặc gói đăng ký Hằng năm tự động gia hạn) được xử lý an toàn qua Apple App Store / StoreKit 2. Chúng tôi không bao giờ thấy thông tin thanh toán của bạn. Gói hằng năm tự động gia hạn trừ khi bạn hủy ít nhất 24 giờ trước ngày gia hạn trong Cài đặt tài khoản Apple ID."
           ]
         },
         {
           "id": "contact",
           "title": "5. Liên hệ",
           "body": [
-            "Cần hỗ trợ về dữ liệu hoặc sao lưu? Hãy gửi email tới support@helpfulbench.com."
+            "Cần hỗ trợ về dữ liệu hoặc sao lưu? Hãy gửi email tới support@helpfulbench.com và chúng tôi sẽ phản hồi trong vòng 2 ngày làm việc."
           ]
         }
       ]
     },
     "kanso": {
-      "updated": "1 tháng 12, 2026",
+      "updated": "10 tháng 12, 2026",
       "summary": [
         "Không đăng nhập ngân hàng",
         "Không quảng cáo hay trình theo dõi",
@@ -111,37 +198,512 @@
       "sections": [
         {
           "id": "data-collection",
-          "title": "1. Dữ liệu chúng tôi thu thập",
+          "title": "1. Lưu trữ dữ liệu cục bộ & không theo dõi",
           "body": [
-            "Kanso không bao giờ kết nối với ngân hàng của bạn, không hỏi thông tin thẻ và không yêu cầu tài khoản. Các gói đăng ký, gói dùng thử miễn phí, mức giá và lịch sử tiết kiệm của bạn được lưu cục bộ trên iPhone."
+            "Kanso không bao giờ kết nối với ngân hàng của bạn, không hỏi thông tin thẻ và không yêu cầu tài khoản. Chúng tôi không nhúng bất kỳ SDK quảng cáo hay phân tích nào và không bao giờ bán dữ liệu người dùng.",
+            "Các gói đăng ký, gói dùng thử miễn phí, mức giá và lịch sử tiết kiệm của bạn được lưu cục bộ trên iPhone. Bản tóm tắt cho tiện ích và tùy chọn ngôn ngữ lưu ngay trên thiết bị trong Apple UserDefaults và vùng chứa App Group của Kanso (group.com.helpfulbench.subtracker)."
           ]
         },
         {
           "id": "receipt-scan",
-          "title": "2. Quét hóa đơn & ảnh chụp màn hình",
+          "title": "2. Camera & trình quét hóa đơn trên thiết bị",
           "body": [
-            "Khi bạn quét ảnh chụp màn hình App Store hoặc hóa đơn, việc nhận dạng văn bản chạy 100% cục bộ trên iPhone bằng Apple Vision OCR. Ảnh hóa đơn không được tải lên bất kỳ đâu."
+            "Khi bạn dùng Camera hoặc chọn ảnh chụp màn hình App Store hay hóa đơn, việc nhận dạng văn bản chạy 100% cục bộ trên iPhone bằng Apple Vision OCR. Ảnh hóa đơn không bao giờ được tải lên bất kỳ đâu."
           ]
         },
         {
           "id": "notifications",
-          "title": "3. Thông báo",
+          "title": "3. Thông báo cục bộ",
           "body": [
             "Thông báo nhắc dùng thử và gia hạn được lên lịch cục bộ trên thiết bị bằng iOS UserNotifications — không có máy chủ thông báo đẩy từ xa nào nhận danh sách gói đăng ký của bạn."
           ]
         },
         {
           "id": "purchases",
-          "title": "4. Giao dịch mua & xuất dữ liệu",
+          "title": "4. Giao dịch StoreKit 2, xuất dữ liệu & xóa",
           "body": [
-            "Giao dịch mua Kanso Pro được xử lý độc quyền bởi Apple StoreKit. Các tệp xuất CSV và JSON được tạo ngay trên thiết bị khi bạn chủ động thực hiện."
+            "Giao dịch mua Kanso Pro (Trọn đời hỗ trợ Family Sharing hoặc gói đăng ký Hằng năm tự động gia hạn) được xử lý độc quyền bởi Apple StoreKit 2. Gói hằng năm tự động gia hạn trừ khi được hủy ít nhất 24 giờ trước ngày gia hạn trong Cài đặt tài khoản Apple ID.",
+            "Các tệp xuất CSV và JSON chỉ được tạo ngay trên thiết bị khi bạn chủ động thực hiện. Bạn có thể xóa toàn bộ dữ liệu bất cứ lúc nào từ Cài đặt hoặc bằng cách xóa ứng dụng."
           ]
         },
         {
           "id": "contact",
           "title": "5. Liên hệ",
           "body": [
-            "Có câu hỏi hoặc yêu cầu về quyền riêng tư? Hãy gửi email tới support@helpfulbench.com."
+            "Có câu hỏi hoặc yêu cầu về quyền riêng tư? Hãy gửi email tới support@helpfulbench.com và chúng tôi sẽ phản hồi trong vòng 2 ngày làm việc."
+          ]
+        }
+      ]
+    },
+    "cleanroll": {
+      "updated": "10 tháng 12, 2026",
+      "summary": [
+        "100% quét ảnh ngay trên thiết bị",
+        "Không quảng cáo, theo dõi hay tải lên",
+        "Thùng an toàn 30 ngày của Ảnh Apple"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lưu trữ cục bộ & không theo dõi",
+          "body": [
+            "CleanRoll không yêu cầu tài khoản, đăng nhập hay địa chỉ email. Chúng tôi không vận hành máy chủ, không bán dữ liệu và không nhúng bất kỳ SDK quảng cáo, đo lường từ xa hay phân tích nào.",
+            "Lịch sử dọn dẹp, bộ nhớ đệm quét và bộ đếm hạn mức hằng ngày đều nằm cục bộ trên iPhone của bạn. Số liệu tóm tắt cho tiện ích và tùy chọn ngôn ngữ được lưu hoàn toàn trên thiết bị trong Apple UserDefaults và vùng chứa App Group của CleanRoll (group.com.helpfulbench.photocleaner)."
+          ]
+        },
+        {
+          "id": "photo-library",
+          "title": "2. Quyền Thư viện ảnh & phân tích trên thiết bị",
+          "body": [
+            "CleanRoll chỉ yêu cầu quyền truy cập Thư viện ảnh để kiểm tra thư viện ngay trên iPhone bằng Apple Vision, CoreGraphics và AVFoundation nhằm gom nhóm ảnh trùng lặp, ảnh chụp liên tiếp giống nhau, ảnh mờ, ảnh chụp màn hình và video dung lượng lớn.",
+            "Không có ảnh, hình thu nhỏ hay khung hình video nào rời khỏi thiết bị của bạn. Tệp phương tiện bị xóa trước tiên sẽ chuyển vào album Đã xóa gần đây có sẵn của Apple Photos trong 30 ngày, và Thùng xem lại trong CleanRoll cho phép bạn khôi phục các mục bất cứ lúc nào trước khi xác nhận xóa."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Giao dịch StoreKit 2, xuất dữ liệu & xóa",
+          "body": [
+            "CleanRoll Pro (Trọn đời hỗ trợ Family Sharing hoặc gói đăng ký Hằng năm tự động gia hạn) được xử lý duy nhất qua Apple StoreKit 2. Chúng tôi không bao giờ thấy thông tin thẻ thanh toán của bạn. Gói hằng năm tự động gia hạn trừ khi được hủy ít nhất 24 giờ trước ngày gia hạn trong Cài đặt tài khoản Apple ID.",
+            "Nhật ký dọn dẹp CSV và bản sao lưu JSON chỉ được tạo cục bộ khi bạn xuất qua iOS Share Sheet. Bạn có thể xóa toàn bộ dữ liệu ứng dụng bất cứ lúc nào trong Cài đặt hoặc bằng cách gỡ ứng dụng."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Liên hệ",
+          "body": [
+            "Có câu hỏi về quyền riêng tư của CleanRoll? Hãy gửi email tới support@helpfulbench.com và chúng tôi sẽ phản hồi trong vòng 2 ngày làm việc."
+          ]
+        }
+      ]
+    },
+    "vaultscan": {
+      "updated": "10 tháng 12, 2026",
+      "summary": [
+        "Két bảo vệ toàn phần ngoại tuyến",
+        "Vision OCR & Face ID trên thiết bị",
+        "Không tải lên đám mây, không hình mờ"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lưu trữ mã hóa cục bộ & không theo dõi",
+          "body": [
+            "VaultScan hoạt động hoàn toàn ngoại tuyến, không tài khoản, không SDK phân tích, không trình theo dõi quảng cáo và không bán dữ liệu.",
+            "Tài liệu đã quét, thư mục, chữ ký và chỉ mục văn bản OCR được lưu cục bộ trên iPhone bên trong vùng sandbox được iOS bảo vệ bằng FileProtectionType.complete. Tóm tắt cho tiện ích và thiết lập ngôn ngữ được lưu trên thiết bị trong Apple UserDefaults và vùng chứa App Group của VaultScan (group.com.helpfulbench.pdfscanner)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Quyền Camera, Thư viện ảnh & Face ID",
+          "body": [
+            "Quyền Camera phục vụ việc căn bắt viền tài liệu bằng VisionKit; quyền Thư viện ảnh giúp bạn nhập ảnh tài liệu sẵn có thành PDF cục bộ; Face ID / Touch ID (LocalAuthentication) bảo vệ quyền truy cập vào két tài liệu ngay trên thiết bị.",
+            "Tính năng nhận dạng văn bản (Apple Vision OCR) và tùy chọn đặt mật khẩu mã hóa PDF chạy 100% cục bộ trên iPhone — tài liệu đã quét không bao giờ được tải lên API OCR bên ngoài hay máy chủ đám mây."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Giao dịch StoreKit 2, xuất dữ liệu & xóa",
+          "body": [
+            "VaultScan Pro (Trọn đời hỗ trợ Family Sharing hoặc gói đăng ký Hằng năm tự động gia hạn) được xử lý độc quyền bởi Apple StoreKit 2. Gói đăng ký hằng năm tự động gia hạn trừ khi được hủy ít nhất 24 giờ trước ngày gia hạn trong Cài đặt tài khoản Apple ID.",
+            "Các bản xuất PDF không hình mờ, JPEG, TXT, Markdown, CSV và JSON được tạo cục bộ và chỉ chia sẻ tới nơi bạn chọn qua iOS Share Sheet. Xóa tài liệu hoặc gỡ cài đặt ứng dụng sẽ xóa vĩnh viễn các bản sao lưu trong sandbox cục bộ."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Liên hệ",
+          "body": [
+            "Có câu hỏi về quyền riêng tư hoặc bảo mật? Hãy gửi email tới support@helpfulbench.com và chúng tôi sẽ phản hồi trong vòng 2 ngày làm việc."
+          ]
+        }
+      ]
+    },
+    "beamremote": {
+      "updated": "10 tháng 12, 2026",
+      "summary": [
+        "Chỉ điều khiển TV qua Wi-Fi nội bộ",
+        "Không máy chủ từ xa hay theo dõi",
+        "Điều khiển cốt lõi miễn phí không quảng cáo"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lưu trữ dữ liệu cục bộ & không theo dõi",
+          "body": [
+            "BeamRemote không yêu cầu đăng ký, tài khoản hay cầu nối đám mây. Chúng tôi không thu thập dữ liệu đo lường sử dụng, không nhúng SDK quảng cáo và không bán bất kỳ thông tin người dùng nào.",
+            "Hồ sơ TV đã lưu, địa chỉ MAC Wake-on-LAN tùy chọn và các macro điều khiển chỉ nằm trên iPhone của bạn. Trạng thái tiện ích điều khiển nhanh và tùy chọn ngôn ngữ được lưu cục bộ trong Apple UserDefaults và vùng chứa App Group của BeamRemote (group.com.helpfulbench.tvremote)."
+          ]
+        },
+        {
+          "id": "local-network",
+          "title": "2. Mạng cục bộ & khám phá dịch vụ Bonjour",
+          "body": [
+            "BeamRemote yêu cầu quyền Mạng cục bộ (Local Network) trên iOS và sử dụng giao thức khám phá dịch vụ Bonjour / SSDP chỉ nhằm tìm và gửi lệnh điều khiển (như Samsung Tizen, LG webOS, Roku ECP, Wake-on-LAN và kiểm tra khả dụng cục bộ của Android TV) trực tiếp tới Smart TV trên mạng Wi-Fi tại nhà bạn.",
+            "Không có kết quả quét mạng, mã định danh TV hay thao tác bấm phím điều khiển nào rời khỏi mạng nội bộ của bạn hoặc gửi tới máy chủ HelpfulBench."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Giao dịch StoreKit 2, xuất dữ liệu & xóa",
+          "body": [
+            "BeamRemote Pro (Trọn đời hỗ trợ Family Sharing hoặc gói đăng ký Hằng năm tự động gia hạn) được thanh toán độc quyền qua Apple StoreKit 2. Gói hằng năm tự động gia hạn trừ khi được hủy ít nhất 24 giờ trước khi gia hạn trong Cài đặt tài khoản Apple ID.",
+            "Bản sao lưu danh sách thiết bị CSV và JSON chỉ được tạo trên thiết bị khi bạn yêu cầu. Bạn có thể xóa toàn bộ TV đã lưu bất cứ lúc nào trong Cài đặt hoặc bằng cách gỡ ứng dụng."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Liên hệ",
+          "body": [
+            "Có câu hỏi về quyền riêng tư mạng nội bộ? Hãy gửi email tới support@helpfulbench.com và chúng tôi sẽ phản hồi trong vòng 2 ngày làm việc."
+          ]
+        }
+      ]
+    },
+    "signalping": {
+      "updated": "10 tháng 12, 2026",
+      "summary": [
+        "Radar Bluetooth BLE ngoại tuyến",
+        "Tùy chọn ghim bản đồ trên thiết bị",
+        "Không quảng cáo hay theo dõi vị trí"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lưu trữ dữ liệu cục bộ & không theo dõi",
+          "body": [
+            "SignalPing không cần tài khoản hay kết nối Internet. Chúng tôi không bao giờ vận hành máy chủ theo dõi, bán dữ liệu người dùng hay nhúng SDK quảng cáo hoặc phân tích.",
+            "Các phụ kiện Bluetooth đã lưu, thông số hiệu chuẩn công suất phát 1 mét (TX power), nhật ký phát hiện và tọa độ thấy lần cuối tùy chọn chỉ lưu trong SwiftData trên iPhone của bạn. Tóm tắt cho tiện ích và tùy chọn ngôn ngữ được lưu trên thiết bị trong Apple UserDefaults và vùng chứa App Group của SignalPing (group.com.helpfulbench.bluetoothfinder)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Quyền Bluetooth & Vị trí tùy chọn",
+          "body": [
+            "Quyền Bluetooth (CoreBluetooth) chỉ dùng trên thiết bị để quét tín hiệu Bluetooth Low Energy xung quanh và đo cường độ tín hiệu trực tiếp (RSSI). iOS của Apple chỉ cung cấp UUID cục bộ xoay vòng chứ không lộ địa chỉ MAC phần cứng thô.",
+            "Quyền Vị trí khi dùng ứng dụng hoàn toàn là tùy chọn và chỉ dùng nếu bạn chạm nút Thả ghim thấy lần cuối để lưu lại trên bản đồ ngay trên thiết bị nơi thiết bị được phát hiện gần nhất. Tính năng quét BLE trực tiếp vẫn hoạt động bình thường ngay cả khi từ chối quyền Vị trí, và không có lịch sử vị trí nào được tải lên."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Giao dịch StoreKit 2, xuất dữ liệu & xóa",
+          "body": [
+            "SignalPing Pro (Trọn đời hỗ trợ Family Sharing hoặc gói đăng ký Hằng năm tự động gia hạn) được xử lý duy nhất bởi Apple StoreKit 2. Gói hằng năm tự động gia hạn trừ khi được hủy ít nhất 24 giờ trước khi gia hạn trong Cài đặt tài khoản Apple ID.",
+            "Bản xuất thiết bị CSV và JSON tùy chọn được tạo cục bộ qua iOS Share Sheet. Bạn có thể xóa toàn bộ thiết bị đã lưu và nhật ký phát hiện bất cứ lúc nào trong Cài đặt hoặc bằng cách xóa ứng dụng."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Liên hệ",
+          "body": [
+            "Có câu hỏi về quyền riêng tư Bluetooth hoặc vị trí? Hãy gửi email tới support@helpfulbench.com và chúng tôi sẽ phản hồi trong vòng 2 ngày làm việc."
+          ]
+        }
+      ]
+    },
+    "decibellab": {
+      "updated": "10 tháng 12, 2026",
+      "summary": [
+        "Không bao giờ ghi âm",
+        "Đo FFT thời gian thực trên thiết bị",
+        "Lưu ý tham khảo không hiệu chuẩn chuẩn"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lưu trữ dữ liệu cục bộ & không theo dõi",
+          "body": [
+            "DecibelLab hoàn toàn không yêu cầu đăng ký tài khoản, không chứa SDK quảng cáo, không có trình theo dõi phân tích và không bán dữ liệu.",
+            "Các phiên đo đã lưu, thống kê dB, mức bù hiệu chuẩn và ghi chú đều nằm cục bộ trên iPhone của bạn trong SwiftData. Ảnh chụp tóm tắt tiện ích và tùy chọn ngôn ngữ ứng dụng được lưu trên thiết bị trong Apple UserDefaults và vùng chứa App Group của DecibelLab (group.com.helpfulbench.decibelmeter)."
+          ]
+        },
+        {
+          "id": "microphone",
+          "title": "2. Quyền Micro & cam kết không ghi âm",
+          "body": [
+            "DecibelLab chỉ dùng micro để tính toán mức áp suất âm thanh thời gian thực (dBA, dBC, dBZ) và phổ tần số FFT bằng Accelerate vDSP hoàn toàn trong bộ nhớ tạm.",
+            "Không có mẫu âm thanh nào từng được ghi xuống bộ nhớ, lưu thành bản thu, phân tích giọng nói hay truyền qua mạng."
+          ]
+        },
+        {
+          "id": "calibration-disclaimer",
+          "title": "3. Hiệu chuẩn âm thanh & miễn trừ mục đích nghề nghiệp",
+          "body": [
+            "DecibelLab tính toán mức âm dựa trên phần cứng micro MEMS tích hợp của iOS cộng với mức bù hiệu chuẩn thủ công bạn thiết lập (-15 dB đến +15 dB). Các chỉ số chỉ nhằm mục đích tham khảo cá nhân, môi trường và thông tin.",
+            "DecibelLab không phải là máy đo mức âm thanh đạt chuẩn Class 1 hay Class 2 và không được dùng cho mục đích thực thi pháp luật về tiếng ồn, tuân thủ quy định hay chứng nhận an toàn lao động nghề nghiệp."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Giao dịch StoreKit 2, xuất dữ liệu & xóa",
+          "body": [
+            "DecibelLab Pro (Trọn đời hỗ trợ Family Sharing hoặc gói đăng ký Hằng năm tự động gia hạn) được xử lý độc quyền bởi Apple StoreKit 2. Gói hằng năm tự động gia hạn trừ khi được hủy ít nhất 24 giờ trước ngày gia hạn trong Cài đặt tài khoản Apple ID.",
+            "Bản tóm tắt PDF, nhật ký CSV và bản sao lưu JSON được tạo ngay trên thiết bị khi bạn xuất. Bạn có thể xóa các phiên đo bất cứ lúc nào trong ứng dụng hoặc bằng cách gỡ ứng dụng."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Liên hệ",
+          "body": [
+            "Có câu hỏi về quyền riêng tư âm thanh? Hãy gửi email tới support@helpfulbench.com và chúng tôi sẽ phản hồi trong vòng 2 ngày làm việc."
+          ]
+        }
+      ]
+    },
+    "clipslim": {
+      "updated": "10 tháng 12, 2026",
+      "summary": [
+        "100% nén ngoại tuyến bằng AVFoundation",
+        "Video gốc luôn được giữ nguyên vẹn",
+        "Không quảng cáo, tài khoản hay tải lên"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lưu trữ dữ liệu cục bộ & không theo dõi",
+          "body": [
+            "ClipSlim không yêu cầu tài khoản hay đăng nhập, không nhúng SDK quảng cáo hoặc phân tích, và không bao giờ bán hay truyền tải dữ liệu người dùng.",
+            "Siêu dữ liệu lịch sử nén, cấu hình thiết lập sẵn đã lưu và tổng dung lượng tiết kiệm được lưu cục bộ trên iPhone của bạn trong SwiftData. Trạng thái tiện ích và tùy chọn ngôn ngữ lưu hoàn toàn trên thiết bị trong Apple UserDefaults và vùng chứa App Group của ClipSlim (group.com.helpfulbench.videocompressor)."
+          ]
+        },
+        {
+          "id": "photos",
+          "title": "2. Quyền Thư viện ảnh & xử lý cục bộ",
+          "body": [
+            "ClipSlim chỉ yêu cầu quyền Thư viện ảnh để tải những video bạn chọn và quyền chỉ-lưu (NSPhotoLibraryAddUsageDescription) nhằm ghi các clip đầu ra đã nén trở lại Thư viện ảnh khi bạn yêu cầu.",
+            "Mọi quá trình chuyển mã chạy 100% cục bộ qua Apple AVFoundation (AVAssetExportSession) trên iPhone của bạn. Video gốc không bao giờ bị sửa đổi hay xóa trừ khi bạn chủ động xác nhận xóa."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Giao dịch StoreKit 2, xuất dữ liệu & xóa",
+          "body": [
+            "ClipSlim Pro (Trọn đời hỗ trợ Family Sharing hoặc gói đăng ký Hằng năm tự động gia hạn) được xử lý độc quyền bởi Apple StoreKit 2. Gói hằng năm tự động gia hạn trừ khi được hủy ít nhất 24 giờ trước khi gia hạn trong Cài đặt tài khoản Apple ID.",
+            "Bản xuất lịch sử CSV và sao lưu JSON chỉ được tạo cục bộ khi bạn thao tác. Bạn có thể xóa lịch sử cục bộ bất cứ lúc nào trong Cài đặt hoặc bằng cách gỡ ứng dụng."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Liên hệ",
+          "body": [
+            "Có câu hỏi về quyền riêng tư của ClipSlim? Hãy gửi email tới support@helpfulbench.com và chúng tôi sẽ phản hồi trong vòng 2 ngày làm việc."
+          ]
+        }
+      ]
+    },
+    "hushdrift": {
+      "updated": "10 tháng 12, 2026",
+      "summary": [
+        "Không cần quyền phần cứng nào",
+        "100% âm thanh thuật toán trong RAM",
+        "Không quảng cáo, theo dõi hay bật cửa sổ"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lưu trữ dữ liệu cục bộ & không theo dõi",
+          "body": [
+            "HushDrift không yêu cầu tài khoản, đăng nhập hay kết nối Internet. Chúng tôi không bao giờ nhúng SDK quảng cáo, trình theo dõi phân tích hay đo lường từ xa, và không bao giờ bán dữ liệu.",
+            "Các bản phối âm thanh tùy chỉnh và lịch sử hẹn giờ ngủ được lưu cục bộ trên iPhone của bạn trong SwiftData. Trạng thái tiện ích chọn nhanh và tùy chọn ngôn ngữ ứng dụng được lưu hoàn toàn trên thiết bị trong Apple UserDefaults và vùng chứa App Group của HushDrift (group.com.helpfulbench.whitenoise)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Không yêu cầu quyền phần cứng hay theo dõi",
+          "body": [
+            "HushDrift không yêu cầu bất kỳ quyền phần cứng hay dữ liệu cá nhân nhạy cảm nào — không cần Micro, Camera, Vị trí, Danh bạ, HealthKit hay Thư viện ảnh.",
+            "Mọi sắc thái tiếng ồn (Trắng, Hồng, Nâu, Xanh lá) và các lớp âm thanh môi trường đều được tổng hợp bằng toán học theo thời gian thực trong bộ nhớ thiết bị bằng AVAudioEngine và AVAudioSourceNode, kết hợp phát âm thanh nền chuẩn iOS để âm thanh tiếp tục phát khi khóa màn hình."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Giao dịch StoreKit 2, sao lưu & xóa",
+          "body": [
+            "HushDrift Pro (Trọn đời hỗ trợ Family Sharing hoặc gói đăng ký Hằng năm tự động gia hạn) được xử lý độc quyền bởi Apple StoreKit 2. Gói hằng năm tự động gia hạn trừ khi được hủy ít nhất 24 giờ trước ngày gia hạn trong Cài đặt tài khoản Apple ID.",
+            "Nhật ký giấc ngủ CSV và bản sao lưu bản phối JSON tùy chọn được tạo cục bộ qua iOS Share Sheet. Bạn có thể xóa các bản phối hoặc lịch sử bất cứ lúc nào trong Cài đặt hoặc bằng cách gỡ cài đặt ứng dụng."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Liên hệ",
+          "body": [
+            "Có câu hỏi về quyền riêng tư của HushDrift? Hãy gửi email tới support@helpfulbench.com và chúng tôi sẽ phản hồi trong vòng 2 ngày làm việc."
+          ]
+        }
+      ]
+    },
+    "shiftledger": {
+      "updated": "10 tháng 12, 2026",
+      "summary": [
+        "Ca làm & lương nằm trên iPhone của bạn",
+        "Hàng rào địa lý cục bộ hoàn toàn tùy chọn",
+        "Không quảng cáo hay máy chủ tính lương"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lưu trữ dữ liệu cục bộ & không theo dõi",
+          "body": [
+            "ShiftLedger không yêu cầu đăng nhập của công ty, tài khoản hay đồng bộ đám mây. Chúng tôi không bao giờ vận hành máy chủ lưu trữ giờ làm hoặc tiền lương của bạn, không bao giờ bán dữ liệu và không chứa quảng cáo hay SDK phân tích.",
+            "Hồ sơ công việc, bản ghi giờ vào/ra ca, nhật ký nghỉ giải lao và tính toán tăng ca đều nằm cục bộ trên iPhone của bạn trong SwiftData. Ảnh chụp tiện ích ca làm đang mở và lựa chọn ngôn ngữ lưu trên thiết bị trong Apple UserDefaults và vùng chứa App Group của ShiftLedger (group.com.helpfulbench.workhours)."
+          ]
+        },
+        {
+          "id": "location-notifications",
+          "title": "2. Hàng rào địa lý Vị trí tùy chọn & nhắc nhở",
+          "body": [
+            "Quyền Vị trí (Khi dùng ứng dụng hoặc tùy chọn Luôn cho phép) là hoàn toàn tùy chọn và chỉ được dùng nếu bạn bật nhắc chấm công theo vùng địa lý nơi làm việc trong bản Pro. iOS đánh giá các vùng tròn cục bộ ngay trên thiết bị để gửi thông báo cho bạn qua UserNotifications khi đến hoặc rời địa điểm làm việc đã lưu.",
+            "ShiftLedger không bao giờ ghi lại lộ trình GPS liên tục, không theo dõi di chuyển nền ngoài ghim địa điểm làm việc bạn đã cấu hình và không bao giờ truyền tọa độ ra khỏi iPhone."
+          ]
+        },
+        {
+          "id": "estimates-disclaimer",
+          "title": "3. Lưu ý về ước tính tiền lương & thuế",
+          "body": [
+            "Hệ số tăng ca, khấu trừ giờ nghỉ và ước tính thuế thu nhập ròng là các phép tính mang tính tham khảo dựa hoàn toàn trên mức lương và tỷ lệ phần trăm bạn tự nhập. Luôn đối chiếu tiền lương và các khoản khấu trừ chính thức với bảng lương của đơn vị sử dụng lao động."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Giao dịch StoreKit 2, xuất dữ liệu & xóa",
+          "body": [
+            "ShiftLedger Pro (Trọn đời hỗ trợ Family Sharing hoặc gói đăng ký Hằng năm tự động gia hạn) được xử lý độc quyền bởi Apple StoreKit 2. Gói đăng ký hằng năm tự động gia hạn trừ khi được hủy ít nhất 24 giờ trước ngày gia hạn trong Cài đặt tài khoản Apple ID.",
+            "Bảng chấm công PDF, bảng tính CSV và bản sao lưu JSON được tạo cục bộ và chỉ gửi tới nơi bạn chọn qua iOS Share Sheet. Xóa toàn bộ dữ liệu ca làm bất cứ lúc nào trong Cài đặt hoặc bằng cách xóa ứng dụng."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Liên hệ",
+          "body": [
+            "Có câu hỏi về quyền riêng tư của ShiftLedger? Hãy gửi email tới support@helpfulbench.com và chúng tôi sẽ phản hồi trong vòng 2 ngày làm việc."
+          ]
+        }
+      ]
+    },
+    "cribnote": {
+      "updated": "10 tháng 12, 2026",
+      "summary": [
+        "Không sử dụng quyền phần cứng nào",
+        "Nhật ký của bé nằm trên iPhone của bạn",
+        "Lưu ý tham khảo tăng trưởng WHO"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lưu trữ dữ liệu cục bộ & không theo dõi",
+          "body": [
+            "CribNote không yêu cầu tài khoản, địa chỉ email hay đăng ký đám mây. Chúng tôi không vận hành máy chủ lưu nhật ký ăn, ngủ, thay tã, hút sữa hay tăng trưởng của bé, và không nhúng quảng cáo, SDK phân tích hay trình theo dõi bên thứ ba.",
+            "Mọi hồ sơ của bé và nhật ký chăm sóc được lưu hoàn toàn trên thiết bị trong SwiftData. Tóm tắt bộ đếm giờ trên Màn hình khóa/Màn hình chính và tùy chọn ngôn ngữ được lưu cục bộ trong Apple UserDefaults và vùng chứa App Group của CribNote (group.com.helpfulbench.babytracker)."
+          ]
+        },
+        {
+          "id": "permissions-sync",
+          "title": "2. Không quyền phần cứng & Đồng bộ người thân cục bộ",
+          "body": [
+            "CribNote không yêu cầu quyền phần cứng hay theo dõi nào — không Camera, Micro, Vị trí, Danh bạ, Thư viện ảnh hay HealthKit. Các lời nhắc cữ bú và khung giờ thức tùy chọn chạy cục bộ qua iOS UserNotifications.",
+            "Tính năng Đồng bộ người thân hoạt động không cần máy chủ của chúng tôi bằng cách tạo một gói đồng bộ di động .cribnote để bạn tự gửi cho người cùng chăm sóc bé qua AirDrop, Tin nhắn, Tệp hoặc iCloud Drive."
+          ]
+        },
+        {
+          "id": "pediatric-disclaimer",
+          "title": "3. Tuyên bố thông tin phi y khoa",
+          "body": [
+            "Khung giờ thức theo độ tuổi và các đường bách phân vị tăng trưởng tham chiếu của WHO từ 0–24 tháng (P3, trung vị P50, P97) chỉ là công cụ tham khảo thông tin và không cấu thành lời khuyên y khoa nhi khoa, sàng lọc hay chẩn đoán. Luôn tham khảo bác sĩ nhi khoa có chuyên môn về việc ăn uống, giấc ngủ hoặc sự phát triển của trẻ."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Giao dịch StoreKit 2, xuất dữ liệu & xóa",
+          "body": [
+            "CribNote Pro (Trọn đời hỗ trợ Family Sharing hoặc gói đăng ký Hằng năm tự động gia hạn) được xử lý duy nhất qua Apple StoreKit 2. Gói đăng ký hằng năm tự động gia hạn trừ khi được hủy ít nhất 24 giờ trước ngày gia hạn trong Cài đặt tài khoản Apple ID.",
+            "Báo cáo PDF cho bác sĩ nhi khoa, nhật ký CSV và bản sao lưu JSON được tạo ngay trên thiết bị khi bạn xuất. Bạn có thể xóa toàn bộ hồ sơ của bé bất cứ lúc nào trong Cài đặt hoặc bằng cách gỡ cài đặt ứng dụng."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Liên hệ",
+          "body": [
+            "Có câu hỏi về quyền riêng tư của CribNote? Hãy gửi email tới support@helpfulbench.com và chúng tôi sẽ phản hồi trong vòng 2 ngày làm việc."
+          ]
+        }
+      ]
+    },
+    "aegisvault": {
+      "updated": "10 tháng 12, 2026",
+      "summary": [
+        "Két mã hóa CryptoKit AES-256-GCM",
+        "Face ID, mã PIN & Không gian mồi",
+        "Không máy chủ đám mây hay theo dõi"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Két mã hóa cục bộ & không theo dõi",
+          "body": [
+            "AegisVault hoạt động 100% cục bộ trên iPhone của bạn, không tài khoản người dùng, không máy chủ két đám mây, không SDK phân tích và không trình theo dõi quảng cáo.",
+            "Mọi ảnh và video nhập vào đều được mã hóa trên thiết bị bằng mật mã Apple OS CryptoKit AES-256-GCM với khóa được bảo vệ bởi mã PIN của bạn và Keychain thiết bị. Mã PIN mồi tùy chọn ở bản Pro sẽ mở một không gian phụ tách biệt hoàn toàn với khóa mã hóa riêng biệt. Trạng thái khóa trên tiện ích và thiết lập ngôn ngữ được lưu cục bộ trong Apple UserDefaults và vùng chứa App Group của AegisVault (group.com.helpfulbench.photovault)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Face ID, Thư viện ảnh & tệp tạm xuất Share Sheet",
+          "body": [
+            "Face ID / Touch ID (LocalAuthentication) dùng để mở khóa két cục bộ của bạn. Quyền Thư viện ảnh chỉ được sử dụng để nhập ảnh hoặc video bạn chọn và, chỉ khi bạn xác nhận, xóa bản gốc chưa mã hóa khỏi Apple Photos.",
+            "Khi bạn chia sẻ một mục qua iOS Share Sheet, AegisVault chuẩn bị một bản sao tạm bên trong thư mục được bảo vệ bằng FileProtectionType.complete và tự động dọn sạch các bản sao tạm ngay khi Share Sheet đóng lại hoặc két bị khóa. Các gói sao lưu .aegisvault tùy chọn được mã hóa bằng mật khẩu do bạn tự đặt."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Giao dịch StoreKit 2 & xóa dữ liệu",
+          "body": [
+            "AegisVault Pro (Trọn đời hỗ trợ Family Sharing hoặc gói đăng ký Hằng năm tự động gia hạn) được xử lý độc quyền bởi Apple StoreKit 2. Gói đăng ký hằng năm tự động gia hạn trừ khi được hủy ít nhất 24 giờ trước ngày gia hạn trong Cài đặt tài khoản Apple ID.",
+            "Vì AegisVault không có máy chủ nên không thể đặt lại mã PIN hay mật khẩu bản sao lưu bị quên; hãy lưu giữ bản sao an toàn của mã PIN và mật khẩu cho mọi tệp lưu trữ .aegisvault đã xuất. Gỡ cài đặt ứng dụng sẽ xóa toàn bộ két mã hóa cục bộ."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Liên hệ",
+          "body": [
+            "Có câu hỏi về mã hóa hoặc quyền riêng tư của AegisVault? Hãy gửi email tới support@helpfulbench.com và chúng tôi sẽ phản hồi trong vòng 2 ngày làm việc."
+          ]
+        }
+      ]
+    },
+    "cuelens": {
+      "updated": "10 tháng 12, 2026",
+      "summary": [
+        "Đồng bộ giọng nói Speech trên thiết bị",
+        "Lưu cảnh quay 1080p/4K cục bộ",
+        "Không OAuth đám mây hay theo dõi"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lưu trữ dữ liệu cục bộ & không theo dõi",
+          "body": [
+            "CueLens không yêu cầu đăng ký, không cần mã xác thực lưu trữ đám mây và không có SDK theo dõi hay quảng cáo. Kịch bản, điểm đánh dấu và các cảnh quay video của bạn đều nằm cục bộ trên iPhone.",
+            "Tùy chọn phòng thu, siêu dữ liệu mở nhanh kịch bản trên tiện ích và ngôn ngữ ứng dụng đã chọn được lưu hoàn toàn trên thiết bị trong Apple UserDefaults và vùng chứa App Group của CueLens (group.com.helpfulbench.teleprompter)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Quyền Camera, Micro, Giọng nói & Ảnh",
+          "body": [
+            "Quyền Camera và Micro dùng để quay video 1080p hoặc 4K kèm âm thanh trực tiếp trên iPhone ngay phía sau khung nhắc chữ nổi.",
+            "Quyền Nhận dạng giọng nói vận hành tính năng khớp lời nói Apple SFSpeechRecognizer ngay trên thiết bị để kịch bản cuộn theo nhịp nói của bạn mà không gửi âm thanh giọng nói tới máy chủ bên thứ ba. Quyền Thư viện ảnh chỉ-lưu (NSPhotoLibraryAddUsageDescription) cho phép bạn xuất cảnh quay hoàn chỉnh sang Ảnh mà không cần quét thư viện Ảnh hiện có."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Giao dịch StoreKit 2, xuất dữ liệu & xóa",
+          "body": [
+            "CueLens Pro (Trọn đời hỗ trợ Family Sharing hoặc gói đăng ký Hằng năm tự động gia hạn) được thanh toán độc quyền qua Apple StoreKit 2. Gói hằng năm tự động gia hạn trừ khi được hủy ít nhất 24 giờ trước ngày gia hạn trong Cài đặt tài khoản Apple ID.",
+            "Kịch bản có thể xuất cục bộ dưới dạng Markdown hoặc bản sao lưu JSON, và từng cảnh quay có thể xuất sang Ảnh hoặc xóa riêng lẻ bất cứ lúc nào."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Liên hệ",
+          "body": [
+            "Có câu hỏi về quyền riêng tư của CueLens? Hãy gửi email tới support@helpfulbench.com và chúng tôi sẽ phản hồi trong vòng 2 ngày làm việc."
           ]
         }
       ]
@@ -149,7 +711,7 @@
   },
   "support": {
     "pulselog": {
-      "intro": "Hướng dẫn quét máy đo, xuất báo cáo PDF cho bác sĩ, đồng bộ Apple Health và khôi phục gói Pro.",
+      "intro": "Hướng dẫn quét máy đo, xuất báo cáo PDF cho bác sĩ, đồng bộ Apple Health, 23 ngôn ngữ và khôi phục gói Pro.",
       "groups": [
         {
           "title": "Bắt đầu & quét máy đo",
@@ -163,8 +725,8 @@
               "a": "Không. Không có camera iPhone hay cảm biến quang học nào đo được huyết áp chính xác. PulseLog dùng để ghi lại chỉ số từ máy đo vòng bít vật lý."
             },
             {
-              "q": "Làm sao để chuyển ngôn ngữ sang tiếng Việt?",
-              "a": "Mở Cài đặt (Settings) trong PulseLog → Ngôn ngữ (Language), rồi chuyển ngay giữa Mặc định hệ thống (System Default), English và Tiếng Việt mà không cần khởi động lại ứng dụng."
+              "q": "Làm sao để đổi ngôn ngữ ứng dụng?",
+              "a": "Mở Cài đặt (Settings) trong PulseLog → Ngôn ngữ (Language) để tìm kiếm và chuyển đổi trực tiếp giữa Mặc định hệ thống và 23 ngôn ngữ được hỗ trợ ngay lập tức mà không cần khởi động lại."
             }
           ]
         },
@@ -188,10 +750,10 @@
       ]
     },
     "closetcraft": {
-      "intro": "Hướng dẫn tách nền miễn phí, bảng phối đồ Canvas, lập danh sách hành lý và sao lưu tủ đồ.",
+      "intro": "Hướng dẫn tách nền miễn phí, bảng phối đồ Canvas, lập danh sách hành lý, 23 ngôn ngữ và sao lưu tủ đồ.",
       "groups": [
         {
-          "title": "Tách nền & Tủ đồ",
+          "title": "Tách nền, Tủ đồ & Ngôn ngữ",
           "items": [
             {
               "q": "Vì sao ảnh tách nền quần áo vẫn dính một phần phông nền?",
@@ -200,6 +762,10 @@
             {
               "q": "Làm sao chỉnh sửa bộ đồ trên Canvas?",
               "a": "Mở mục Trang phục (Outfits), chạm vào một bộ đồ rồi chọn Edit Canvas. Kéo để di chuyển, chụm hai ngón để phóng to/thu nhỏ hoặc xoay, và dùng Bring Forward / Send Back để xếp lớp trang phục."
+            },
+            {
+              "q": "Làm sao để đổi ngôn ngữ ứng dụng?",
+              "a": "Mở Cài đặt (Settings) trong ClosetCraft → Ngôn ngữ (Language) để tìm kiếm và chuyển đổi trực tiếp giữa Mặc định hệ thống và 23 ngôn ngữ được hỗ trợ mà không cần khởi động lại."
             }
           ]
         },
@@ -244,6 +810,347 @@
             {
               "q": "Làm sao để khôi phục Kanso Pro?",
               "a": "Mở Cài đặt → Restore Purchases khi đang đăng nhập đúng Apple ID đã dùng để mua gói."
+            }
+          ]
+        }
+      ]
+    },
+    "cleanroll": {
+      "intro": "Hướng dẫn phát hiện ảnh trùng lặp, khôi phục từ Thùng xem lại, quyền Thư viện ảnh và khôi phục gói Pro.",
+      "groups": [
+        {
+          "title": "Quét ảnh & An toàn Thùng xem lại",
+          "items": [
+            {
+              "q": "Ảnh đã xóa có biến mất ngay lập tức không?",
+              "a": "Không. CleanRoll trước tiên giữ các lựa chọn trong Thùng xem lại ngay trong ứng dụng, nơi bạn có thể hoàn tác miễn phí bất cứ lúc nào. Kể cả sau khi bạn xác nhận xóa, Apple Photos vẫn chuyển các mục đó vào album Đã xóa gần đây trong 30 ngày."
+            },
+            {
+              "q": "Gói Miễn phí bao gồm những gì?",
+              "a": "Quét toàn bộ thư viện để tìm ảnh trùng lặp, ảnh chụp liên tiếp, ảnh mờ, ảnh chụp màn hình và video dung lượng lớn, cùng tính năng khôi phục từ Thùng xem lại và 50 lượt dọn dẹp mỗi ngày hoàn toàn miễn phí, không quảng cáo."
+            }
+          ]
+        },
+        {
+          "title": "Quyền riêng tư, Ngôn ngữ & Giao dịch mua",
+          "items": [
+            {
+              "q": "CleanRoll có tải ảnh của tôi lên để tìm ảnh trùng lặp hoặc ảnh mờ không?",
+              "a": "Không bao giờ. Mọi bước kiểm tra độ tương đồng bằng Vision, độ nét và dung lượng tệp đều chạy 100% cục bộ trên iPhone của bạn."
+            },
+            {
+              "q": "Làm sao đổi ngôn ngữ hoặc khôi phục CleanRoll Pro?",
+              "a": "Mở Cài đặt → Ngôn ngữ để chọn Mặc định hệ thống hoặc bất kỳ ngôn ngữ nào trong 23 ngôn ngữ, và chạm Khôi phục giao dịch mua (Restore Purchases) bằng Apple ID ban đầu để mở khóa Pro trên thiết bị mới."
+            }
+          ]
+        }
+      ]
+    },
+    "vaultscan": {
+      "intro": "Hướng dẫn quét tài liệu ngoại tuyến, OCR trên thiết bị, mật khẩu PDF, khóa Face ID và gói Pro.",
+      "groups": [
+        {
+          "title": "Quét tài liệu, OCR & Xuất tệp",
+          "items": [
+            {
+              "q": "Tệp PDF xuất ở bản miễn phí có bị chèn hình mờ không?",
+              "a": "Không. VaultScan cho phép bạn quét, áp bộ lọc và xuất PDF nhiều trang, JPEG, TXT và Markdown không hình mờ cho tối đa 10 tài liệu và 3 trang OCR mỗi tài liệu hoàn toàn miễn phí."
+            },
+            {
+              "q": "Tính năng OCR có hoạt động khi không có Wi-Fi hay dữ liệu di động không?",
+              "a": "Có. VaultScan sử dụng nhận dạng văn bản trên thiết bị Apple Vision, nên việc quét và tìm kiếm tài liệu hoạt động hoàn toàn ngoại tuyến ngay cả ở Chế độ máy bay."
+            }
+          ]
+        },
+        {
+          "title": "Bảo mật, Ngôn ngữ & Giao dịch mua",
+          "items": [
+            {
+              "q": "Làm sao khóa tài liệu của tôi bằng Face ID?",
+              "a": "Mở Cài đặt trong VaultScan và bật Khóa Face ID / Touch ID. Tài liệu của bạn còn được bảo vệ bởi cơ chế mã hóa sandbox iOS FileProtectionType.complete."
+            },
+            {
+              "q": "Làm sao đổi ngôn ngữ hoặc khôi phục VaultScan Pro?",
+              "a": "Mở Cài đặt → Ngôn ngữ cho Mặc định hệ thống + 23 ngôn ngữ, và dùng Cài đặt → Khôi phục giao dịch mua (Restore Purchases) với Apple ID bạn đã dùng ban đầu."
+            }
+          ]
+        }
+      ]
+    },
+    "beamremote": {
+      "intro": "Hướng dẫn tìm TV qua Wi-Fi, quyền Mạng cục bộ, Wake-on-LAN và khôi phục gói Pro.",
+      "groups": [
+        {
+          "title": "Kết nối với TV của bạn",
+          "items": [
+            {
+              "q": "Vì sao Smart TV không hiện lên khi quét tìm?",
+              "a": "Hãy đảm bảo iPhone và TV đang dùng chung một mạng Wi-Fi gia đình (không phải VLAN khách) và quyền Mạng cục bộ đã được bật trong Cài đặt iOS → BeamRemote. Một số TV cũng yêu cầu bật IP / Mobile Device Control trong phần cài đặt của TV."
+            },
+            {
+              "q": "Tôi có thể dùng miễn phí những gì trước khi nâng cấp?",
+              "a": "Đầy đủ các nút điều khiển cốt lõi (Nguồn, Âm lượng, Tắt tiếng, Kênh, Phím điều hướng D-Pad, Chọn, Quay lại, Trang chủ, Nguồn vào và Phát/Tạm dừng) hoạt động hoàn toàn miễn phí, không quảng cáo cho 1 TV để bạn kiểm tra độ tương thích trước."
+            }
+          ]
+        },
+        {
+          "title": "Wake-on-LAN & Giao dịch mua",
+          "items": [
+            {
+              "q": "Làm sao thiết lập Wake-on-LAN?",
+              "a": "Mở Cài đặt thiết bị của TV trong BeamRemote và nhập địa chỉ MAC Ethernet hoặc Wi-Fi của TV (đồng thời bật Wake on Wireless / Mobile Power On trên TV nếu cần)."
+            },
+            {
+              "q": "Làm sao đổi ngôn ngữ hoặc khôi phục BeamRemote Pro?",
+              "a": "Mở Cài đặt → Ngôn ngữ để chọn từ Mặc định hệ thống + 23 ngôn ngữ, hoặc chạm Khôi phục giao dịch mua (Restore Purchases) khi đang đăng nhập Apple ID đã mua."
+            }
+          ]
+        }
+      ]
+    },
+    "signalping": {
+      "intro": "Hướng dẫn theo dõi radar Bluetooth, hiệu chuẩn công suất TX, ghim vị trí thấy lần cuối tùy chọn và gói Pro.",
+      "groups": [
+        {
+          "title": "Tìm thiết bị Bluetooth bị thất lạc",
+          "items": [
+            {
+              "q": "Vì sao tai nghe bị mất hiện tên chung chung hoặc biến mất khi nằm trong hộp sạc?",
+              "a": "Đa số tai nghe sẽ chuyển sang chế độ ngủ khi đóng nắp hộp sạc, và iOS CoreBluetooth dùng các UUID cục bộ để bảo vệ quyền riêng tư. Hãy di chuyển chậm với nắp hộp đang mở hoặc khi thiết bị đang thức trong phạm vi khoảng 10 mét (30 feet)."
+            },
+            {
+              "q": "Tôi có bắt buộc phải cấp quyền Vị trí để quét không?",
+              "a": "Không. Quét BLE trực tiếp và theo dõi khoảng cách sonar chỉ cần quyền Bluetooth. Vị trí là tùy chọn và chỉ được dùng khi bạn chạm Thả ghim thấy lần cuối trên bản đồ."
+            }
+          ]
+        },
+        {
+          "title": "Hiệu chuẩn & Giao dịch mua",
+          "items": [
+            {
+              "q": "Hiệu chuẩn công suất phát TX ở 1m giúp ích như thế nào?",
+              "a": "Giữ thiết bị đã biết cách iPhone 1 mét rồi chạm Hiệu chuẩn (Calibrate) trong màn hình Chi tiết để ước lượng khoảng cách thích ứng chính xác với tai nghe, đồng hồ hoặc bút cảm ứng cụ thể của bạn."
+            },
+            {
+              "q": "Làm sao đổi ngôn ngữ hoặc khôi phục SignalPing Pro?",
+              "a": "Vào Cài đặt → Ngôn ngữ cho Mặc định hệ thống + 23 ngôn ngữ, hoặc chạm Khôi phục giao dịch mua (Restore Purchases) dưới Apple ID ban đầu của bạn."
+            }
+          ]
+        }
+      ]
+    },
+    "decibellab": {
+      "intro": "Hướng dẫn đo dBA/dBC/dBZ trực tiếp, hiệu chuẩn micro, giới hạn độ chính xác và báo cáo PDF.",
+      "groups": [
+        {
+          "title": "Đo lường & Hiệu chuẩn",
+          "items": [
+            {
+              "q": "Chỉ số từ DecibelLab có được chứng nhận cho mục đích pháp lý hay tuân thủ an toàn lao động OSHA không?",
+              "a": "Không. DecibelLab sử dụng micro MEMS tích hợp trên iPhone cộng với mức bù hiệu chuẩn bạn đặt. Ứng dụng được tạo cho mục đích tham khảo cá nhân, môi trường và thông tin, không thay thế thiết bị đo đạt chuẩn pháp lý Class 1 hay Class 2."
+            },
+            {
+              "q": "DecibelLab có ghi âm hay lưu lại âm thanh từ micro không?",
+              "a": "Không bao giờ. Các bộ đệm âm thanh được phân tích toán học trong bộ nhớ tạm để tính mức decibel và phổ FFT rồi hủy bỏ ngay lập tức."
+            }
+          ]
+        },
+        {
+          "title": "Hiệu chuẩn, Ngôn ngữ & Giao dịch mua",
+          "items": [
+            {
+              "q": "Làm sao hiệu chuẩn micro iPhone của tôi?",
+              "a": "So sánh với một máy đo tham chiếu trong căn phòng yên tĩnh ổn định và chỉnh mức bù Hiệu chuẩn Micro (-15 dB đến +15 dB) trong Cài đặt hoặc bảng Máy đo."
+            },
+            {
+              "q": "Làm sao đổi ngôn ngữ hoặc khôi phục DecibelLab Pro?",
+              "a": "Mở Cài đặt → Ngôn ngữ (Mặc định hệ thống + 23 ngôn ngữ) hoặc chạm Khôi phục giao dịch mua (Restore Purchases) với Apple ID đã dùng để mua."
+            }
+          ]
+        }
+      ]
+    },
+    "clipslim": {
+      "intro": "Hướng dẫn nén video đơn lẻ và hàng loạt, cấu hình sẵn, bảo toàn tệp gốc và khôi phục gói Pro.",
+      "groups": [
+        {
+          "title": "Nén video & An toàn tệp gốc",
+          "items": [
+            {
+              "q": "ClipSlim có ghi đè hoặc xóa video gốc của tôi không?",
+              "a": "Không. ClipSlim nén ra một bản sao mới ngay trên máy bằng Apple AVFoundation rồi lưu bản đã nén về Ảnh, đồng thời giữ nguyên video gốc trừ khi bạn chủ động chọn xóa."
+            },
+            {
+              "q": "Vì sao một clip rất ngắn hoặc đã nén trước đó lại giảm dung lượng ít hơn?",
+              "a": "Video đã mã hóa ở bitrate thấp hoặc thời lượng ngắn có ít dữ liệu dư thừa để cắt giảm hơn. Hãy xem ước lượng dung lượng đầu ra trước khi xuất để kiểm tra."
+            }
+          ]
+        },
+        {
+          "title": "Dùng ngoại tuyến, Ngôn ngữ & Giao dịch mua",
+          "items": [
+            {
+              "q": "Tất cả cấu hình nén một video có miễn phí không?",
+              "a": "Có. Toàn bộ 4 cấu hình nén một video hoạt động hoàn toàn miễn phí ngoại tuyến, không quảng cáo và không hình mờ. Bản Pro mở khóa hàng đợi nén hàng loạt và tùy chỉnh xuất nâng cao."
+            },
+            {
+              "q": "Làm sao đổi ngôn ngữ hoặc khôi phục ClipSlim Pro?",
+              "a": "Mở Cài đặt → Ngôn ngữ cho Mặc định hệ thống + 23 ngôn ngữ, và chạm Khôi phục giao dịch mua (Restore Purchases) bằng Apple ID ban đầu bất cứ lúc nào."
+            }
+          ]
+        }
+      ]
+    },
+    "hushdrift": {
+      "intro": "Hướng dẫn bộ tạo âm thanh theo thuật toán, phối nhiều lớp âm thanh, hẹn giờ ngủ, phát nền và gói Pro.",
+      "groups": [
+        {
+          "title": "Âm thanh thuật toán & Hẹn giờ ngủ",
+          "items": [
+            {
+              "q": "Vì sao HushDrift không có khớp nối lặp lại nghe thấy được?",
+              "a": "Thay vì phát lặp lại các đoạn MP3 ngắn, HushDrift tổng hợp trực tiếp trong RAM các âm thanh tiếng ồn Trắng, Hồng, Nâu, Xanh lá, Quạt, Mưa, Đại dương, Khoang máy bay và Nhịp tim."
+            },
+            {
+              "q": "Âm thanh có tiếp tục phát khi tôi khóa màn hình iPhone không?",
+              "a": "Có. HushDrift sử dụng chế độ phát âm thanh nền của iOS và hỗ trợ điều khiển trên Màn hình khóa cùng hẹn giờ ngủ giảm âm lượng êm ái."
+            }
+          ]
+        },
+        {
+          "title": "Quyền riêng tư, Ngôn ngữ & Giao dịch mua",
+          "items": [
+            {
+              "q": "HushDrift có cần quyền Micro hay bất kỳ quyền phần cứng nào không?",
+              "a": "Không. HushDrift không yêu cầu quyền phần cứng hay theo dõi nào và hoạt động 100% ngoại tuyến."
+            },
+            {
+              "q": "Làm sao đổi ngôn ngữ hoặc khôi phục HushDrift Pro?",
+              "a": "Mở Cài đặt → Ngôn ngữ (Mặc định hệ thống + 23 ngôn ngữ) hoặc chạm Khôi phục giao dịch mua (Restore Purchases) dưới Apple ID đã mua."
+            }
+          ]
+        }
+      ]
+    },
+    "shiftledger": {
+      "intro": "Hướng dẫn chấm công, ước tính tăng ca & thuế, hàng rào địa lý tùy chọn, bảng chấm công CSV/PDF và gói Pro.",
+      "groups": [
+        {
+          "title": "Ca làm, Hàng rào địa lý & Ước tính",
+          "items": [
+            {
+              "q": "Tôi có cần bật quyền Vị trí để chấm công vào và ra ca không?",
+              "a": "Không. Thao tác vào/ra ca thủ công, ghi giờ nghỉ và tính tăng ca đều hoạt động mà không cần quyền Vị trí. Vị trí là tùy chọn và chỉ dùng nếu bạn bật nhắc chấm công theo hàng rào địa lý nơi làm việc trong Pro."
+            },
+            {
+              "q": "Số tiền thực lĩnh và thuế có phải số liệu bảng lương chính thức không?",
+              "a": "Không. Số liệu tăng ca và thuế chỉ là ước tính tính từ mức lương và khoản khấu trừ bạn cài đặt. Luôn đối chiếu phiếu lương với chứng từ chính thức từ đơn vị sử dụng lao động."
+            }
+          ]
+        },
+        {
+          "title": "Sao lưu, Ngôn ngữ & Giao dịch mua",
+          "items": [
+            {
+              "q": "Làm sao xuất bảng chấm công dạng PDF hoặc CSV?",
+              "a": "Trong Pro, mở Thống kê lương hoặc Bảng chấm công rồi chạm Xuất bảng chấm công PDF hoặc Xuất CSV, hoặc tạo bản sao lưu JSON đầy đủ trong Cài đặt."
+            },
+            {
+              "q": "Làm sao đổi ngôn ngữ hoặc khôi phục ShiftLedger Pro?",
+              "a": "Mở Cài đặt → Ngôn ngữ cho Mặc định hệ thống + 23 ngôn ngữ, và chạm Khôi phục giao dịch mua (Restore Purchases) bằng Apple ID ban đầu."
+            }
+          ]
+        }
+      ]
+    },
+    "cribnote": {
+      "intro": "Hướng dẫn bộ đếm giờ ăn/ngủ, biểu đồ tăng trưởng WHO, Đồng bộ người thân không máy chủ, PDF cho bác sĩ nhi và Pro.",
+      "groups": [
+        {
+          "title": "Theo dõi, Biểu đồ WHO & Đồng bộ người thân",
+          "items": [
+            {
+              "q": "Các bách phân vị tăng trưởng WHO và khung giờ thức có phải là tư vấn y khoa không?",
+              "a": "Không. Các đường bách phân vị WHO 0–24 tháng (P3, P50, P97) và khung giờ thức theo độ tuổi chỉ là công cụ tham khảo thông tin. Hãy tham vấn bác sĩ nhi khoa để được tư vấn y khoa hoặc chẩn đoán."
+            },
+            {
+              "q": "Tính năng Đồng bộ người thân không máy chủ hoạt động ra sao?",
+              "a": "Với CribNote Pro, hãy xuất gói đồng bộ di động .cribnote và gửi qua AirDrop, Tin nhắn hoặc iCloud Drive. Người chăm sóc cùng bạn chỉ cần mở hoặc nhập tệp để gộp các mục gọn gàng mà không cần tài khoản đám mây."
+            }
+          ]
+        },
+        {
+          "title": "Bản miễn phí, Ngôn ngữ & Giao dịch mua",
+          "items": [
+            {
+              "q": "Những gì được miễn phí trọn đời trong CribNote?",
+              "a": "Ghi chép không giới hạn số lần cho ăn, giấc ngủ, thay tã, hút sữa và chỉ số phát triển cho 1 hồ sơ bé luôn miễn phí mãi mãi và không có quảng cáo."
+            },
+            {
+              "q": "Làm sao đổi ngôn ngữ hoặc khôi phục CribNote Pro?",
+              "a": "Mở Cài đặt → Ngôn ngữ (Mặc định hệ thống + 23 ngôn ngữ) hoặc chạm Khôi phục giao dịch mua (Restore Purchases) bằng Apple ID đã mua."
+            }
+          ]
+        }
+      ]
+    },
+    "aegisvault": {
+      "intro": "Hướng dẫn mã hóa AES-256, Face ID, mã PIN mồi Két kép, bản sao lưu .aegisvault và khôi phục gói Pro.",
+      "groups": [
+        {
+          "title": "Mã hóa, Mã PIN mồi & Sao lưu",
+          "items": [
+            {
+              "q": "Tính năng Mã PIN mồi Két kép hoạt động như thế nào?",
+              "a": "Trong bản Pro, việc đặt một Mã PIN mồi riêng (cùng độ dài với PIN chính) sẽ mở ra một két phụ tách biệt với khóa mã hóa riêng và hoàn toàn không thể truy cập các mục trong két chính."
+            },
+            {
+              "q": "HelpfulBench có thể đặt lại mã PIN nếu tôi quên không?",
+              "a": "Không. Vì AegisVault mã hóa mọi thứ cục bộ và không có máy chủ hay tài khoản, chúng tôi không thể khôi phục mã PIN bị quên hoặc mật khẩu bản sao lưu .aegisvault. Hãy lưu giữ bản sao lưu an toàn cho thông tin đăng nhập và tệp lưu trữ của bạn."
+            }
+          ]
+        },
+        {
+          "title": "Bản miễn phí, Ngôn ngữ & Giao dịch mua",
+          "items": [
+            {
+              "q": "Những tính năng nào miễn phí trong AegisVault?",
+              "a": "Tối đa 50 mục mã hóa, 2 album, khóa Face ID / PIN và Màn che bảo mật tức thì khi chuyển ứng dụng đều miễn phí trọn đời và không quảng cáo."
+            },
+            {
+              "q": "Làm sao đổi ngôn ngữ hoặc khôi phục AegisVault Pro?",
+              "a": "Mở Cài đặt → Ngôn ngữ (Mặc định hệ thống + 23 ngôn ngữ) hoặc chạm Khôi phục giao dịch mua (Restore Purchases) với Apple ID đã dùng để mua."
+            }
+          ]
+        }
+      ]
+    },
+    "cuelens": {
+      "intro": "Hướng dẫn cuộn chữ Đồng bộ giọng nói, quay video 1080p/4K, nhập kịch bản, điều khiển Bluetooth và gói Pro.",
+      "groups": [
+        {
+          "title": "Máy nhắc chữ & Đồng bộ giọng nói",
+          "items": [
+            {
+              "q": "Đồng bộ giọng nói có gửi âm thanh của tôi lên máy chủ phiên âm đám mây không?",
+              "a": "Không. CueLens sử dụng tính năng khớp lời nói trên thiết bị Apple SFSpeechRecognizer nên kịch bản bám theo tốc độ nói của bạn ngay trên máy và tự tạm dừng khi bạn ngừng nói."
+            },
+            {
+              "q": "Tôi có thể nhập những định dạng tệp nào cục bộ?",
+              "a": "Bạn có thể nhập các kịch bản .txt, .md, .rtf và .pdf trực tiếp từ Tệp hoặc iCloud Drive, kèm quay video 1080p, lưu cảnh quay và chỉnh tốc độ từng 1 WPM miễn phí cho tối đa 5 kịch bản."
+            }
+          ]
+        },
+        {
+          "title": "Xuất sang Ảnh, Ngôn ngữ & Giao dịch mua",
+          "items": [
+            {
+              "q": "Vì sao CueLens chỉ xin quyền Chỉ-lưu Ảnh?",
+              "a": "CueLens chỉ cần quyền để lưu các cảnh quay video đã hoàn thành vào Thư viện ảnh của bạn — ứng dụng không bao giờ đọc các ảnh sẵn có của bạn."
+            },
+            {
+              "q": "Làm sao đổi ngôn ngữ hoặc khôi phục CueLens Pro?",
+              "a": "Mở Cài đặt → Ngôn ngữ cho Mặc định hệ thống + 23 ngôn ngữ, và chạm Khôi phục giao dịch mua (Restore Purchases) bằng Apple ID ban đầu bất cứ lúc nào."
             }
           ]
         }

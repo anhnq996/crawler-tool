@@ -7,6 +7,7 @@ import SwiftUI
 struct OutfitCalendarView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
     @Environment(ClosetStoreManager.self) private var storeManager
@@ -121,7 +122,7 @@ struct OutfitCalendarView: View {
                     if router.planSegment == .calendar && !calendar.isDateInToday(selectedDate) {
                         Button(L10n.tr("Today", locale: locale)) {
                             HapticEngine.selection()
-                            withAnimation(.spring(response: 0.32, dampingFraction: 0.84)) {
+                            withAnimation(reduceMotion ? nil : .spring(response: 0.32, dampingFraction: 0.84)) {
                                 selectedDate = Date()
                                 displayedMonth = calendar.startOfMonth(for: Date())
                             }
@@ -202,6 +203,7 @@ struct OutfitCalendarView: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(L10n.tr("Previous month", locale: locale))
 
                 Spacer()
 
@@ -223,6 +225,7 @@ struct OutfitCalendarView: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(L10n.tr("Next month", locale: locale))
             }
 
             LazyVGrid(columns: columns, spacing: 6) {
@@ -256,7 +259,7 @@ struct OutfitCalendarView: View {
 
         return Button {
             HapticEngine.selection()
-            withAnimation(.spring(response: 0.28, dampingFraction: 0.84)) {
+            withAnimation(reduceMotion ? nil : .spring(response: 0.28, dampingFraction: 0.84)) {
                 selectedDate = date
             }
         } label: {
@@ -277,7 +280,7 @@ struct OutfitCalendarView: View {
                     }
                     if dayLogs.count > 3 {
                         Text("+")
-                            .font(.system(size: 8, weight: .bold))
+                            .font(.caption2.weight(.bold))
                             .foregroundStyle(isSelected ? .white : ThemeColors.accentPrimary)
                     }
                 }
@@ -501,7 +504,7 @@ struct OutfitCalendarView: View {
     private func shiftMonth(by delta: Int) {
         HapticEngine.selection()
         if let next = calendar.date(byAdding: .month, value: delta, to: displayedMonth) {
-            withAnimation(.spring(response: 0.34, dampingFraction: 0.84)) {
+            withAnimation(reduceMotion ? nil : .spring(response: 0.34, dampingFraction: 0.84)) {
                 displayedMonth = calendar.startOfMonth(for: next)
             }
         }
@@ -553,12 +556,12 @@ struct OutfitCalendarView: View {
     }
 
     private func showToast(_ message: String) {
-        withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) {
+        withAnimation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.85)) {
             toastMessage = message
         }
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(2.2))
-            withAnimation {
+            withAnimation(reduceMotion ? nil : .default) {
                 if toastMessage == message {
                     toastMessage = nil
                 }

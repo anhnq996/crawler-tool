@@ -14,6 +14,7 @@ struct OutfitStudioView: View {
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
     @Environment(ClosetStoreManager.self) private var storeManager
@@ -270,6 +271,7 @@ struct OutfitStudioView: View {
                 }
             }
             .buttonStyle(ClosetCardPressStyle())
+            .accessibilityLabel(L10n.tr("Edit %@", locale: locale, arguments: [outfit.name]))
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(outfit.name)
@@ -508,6 +510,7 @@ struct OutfitStudioView: View {
                                                 .foregroundStyle(ThemeColors.textTertiary)
                                         }
                                         .buttonStyle(.plain)
+                                        .accessibilityLabel(L10n.tr("Unpin %@", locale: locale, arguments: [item.name]))
                                     }
                                     .padding(.horizontal, 10)
                                     .padding(.vertical, 6)
@@ -788,12 +791,12 @@ struct OutfitStudioView: View {
     }
 
     private func showToast(_ message: String) {
-        withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) {
+        withAnimation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.85)) {
             toastMessage = message
         }
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(2.2))
-            withAnimation {
+            withAnimation(reduceMotion ? nil : .default) {
                 if toastMessage == message {
                     toastMessage = nil
                 }

@@ -40,8 +40,9 @@ public enum AppConstants {
     public static let appleSubscriptionsManageURL = URL(string: "https://apps.apple.com/account/subscriptions")!
     public static let googlePlaySubscriptionsManageURL = URL(string: "https://play.google.com/store/account/subscriptions")!
     public static let appleStandardEULAURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
-    public static let privacyPolicyURL = URL(string: "https://kanso.app/privacy")!
-    public static let supportEmail = "support@kanso.app"
+    public static let privacyPolicyURL = URL(string: "https://helpfulbench.com/apps/kanso/privacy")!
+    public static let supportURL = URL(string: "https://helpfulbench.com/apps/kanso/support")!
+    public static let supportEmail = "support@helpfulbench.com"
 
     public static func deepLinkURL(forItemID id: UUID) -> URL {
         URL(string: "\(urlScheme)://item/\(id.uuidString)")!

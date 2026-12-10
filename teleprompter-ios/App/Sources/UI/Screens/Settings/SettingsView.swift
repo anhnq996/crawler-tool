@@ -21,7 +21,7 @@ public struct SettingsView: View {
     @State private var shareFileURL: URL? = nil
     @State private var showBackupImporter = false
     @State private var showPrivacySheet = false
-    @State private var showEULASheet = false
+    @State private var activeSafariURL: URL? = nil
     @State private var showResetConfirm = false
     @State private var statusAlertMessage: String? = nil
     @State private var pendingImportAlertMessage: String? = nil
@@ -251,8 +251,16 @@ public struct SettingsView: View {
                         showPrivacySheet = true
                     }
 
+                    Button(L10n.tr("Online Privacy Policy", locale: locale)) {
+                        activeSafariURL = AppConstants.privacyPolicyURL
+                    }
+
                     Button(L10n.tr("Terms (EULA)", locale: locale)) {
-                        showEULASheet = true
+                        activeSafariURL = AppConstants.appleStandardEULAURL
+                    }
+
+                    Button(L10n.tr("Help & Support", locale: locale)) {
+                        activeSafariURL = AppConstants.supportURL
                     }
 
                     Button(L10n.tr("Contact Support", locale: locale)) {
@@ -281,9 +289,14 @@ public struct SettingsView: View {
                 PrivacyPolicySheetView()
                     .environment(\.locale, preferences.effectiveLocale)
             }
-            .sheet(isPresented: $showEULASheet) {
-                SafariView(url: AppConstants.appleStandardEULAURL)
-                    .ignoresSafeArea()
+            .sheet(isPresented: Binding(
+                get: { activeSafariURL != nil },
+                set: { if !$0 { activeSafariURL = nil } }
+            )) {
+                if let url = activeSafariURL {
+                    SafariView(url: url)
+                        .ignoresSafeArea()
+                }
             }
             .sheet(isPresented: $showBackupImporter, onDismiss: {
                 if let pending = pendingImportAlertMessage {

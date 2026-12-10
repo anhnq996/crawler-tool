@@ -1,7 +1,94 @@
 {
+  "appMeta": {
+    "pulselog": {
+      "category": "Terveys",
+      "short": "Verenpainepäiväkirja",
+      "tagline": "Kirjaa verenpaine sekunneissa ja näe trendit, joita lääkärisi voi lukea.",
+      "description": "Tallenna mittaukset, lisää muistiinpanot ja vie siisti PDF lääkärikäyntiä varten. Kaikki tallennetaan iPhonellesi, ei koskaan palvelimelle."
+    },
+    "closetcraft": {
+      "category": "Elämäntyyli",
+      "short": "Digitaalinen vaatekaappi ja asusuunnittelija",
+      "tagline": "Muuta omistamasi vaatteet asuiksi, joita todella käytät.",
+      "description": "Luetteloi vaatekaappisi, kokoa asukokonaisuuksia ja löydä uudelleen unohtamasi vaatteet. Vaatekaappisi pysyy yksityisenä."
+    },
+    "kanso": {
+      "category": "Talous",
+      "short": "Tilausten ja ilmaisten kokeilujen seuranta",
+      "tagline": "Nappaa jokainen uusiminen ja ilmainen kokeilu ennen kuin sinulta veloitetaan.",
+      "description": "Lisää tilaukset käsin, saa muistutus ennen jokaista uusimista ja näe, kuinka paljon säästät peruuttamalla. Ei pankkitunnuksia.",
+      "highlightLabel": "Seuraa säästöjä"
+    },
+    "cleanroll": {
+      "category": "Valokuvat ja videot",
+      "short": "Yksityinen kuvien ja videoiden puhdistaja",
+      "tagline": "Löydä kaksoiskappaleet, epätarkat kuvat ja suuret videot laitteella lähettämättä ainuttakaan kuvaa.",
+      "description": "Skannaa kuvakirjastosi paikallisesti Apple Visionilla, palauta poimitut kohteet Tarkastuskorista ilmaiseksi milloin tahansa ja vapauta tilaa täysin ilman mainoksia."
+    },
+    "vaultscan": {
+      "category": "Tuottavuus",
+      "short": "Offline PDF-skanneri ja tekstintunnistus",
+      "tagline": "Skannaa paperiasiakirjoja, aja tekstintunnistus laitteella ja vie vesileimattomia PDF-tiedostoja ilman verkkoyhteyttä.",
+      "description": "Kuvaa monisivuiset asiakirjat VisionKitillä, lukitse paikallinen kirjastosi Face ID:llä ja vie siistejä PDF-tiedostoja ilman pilvitilejä."
+    },
+    "beamremote": {
+      "category": "Apuohjelmat",
+      "short": "Yleiskäyttöinen Wi-Fi-TV-kaukosäädin",
+      "tagline": "Ohjaa älytelevisioita kotisi Wi-Fi-verkossa täysin ilman mainoksia, ilman kirjautumista ja perustoiminnot ilmaiseksi.",
+      "description": "Löydä Samsung-, LG-, Roku- ja Android TV -laitteet lähiverkostasi Bonjourin avulla ja lähetä komennot suoraan kotisi Wi-Fi-yhteyden kautta."
+    },
+    "signalping": {
+      "category": "Apuohjelmat",
+      "short": "Offline Bluetooth-laitteiden etsin",
+      "tagline": "Paikanna lähistöllä olevat nappikuulokkeet, kynät ja BLE-lisälaitteet ilman nettiä reaaliaikaisen signaalinvoimakkuuden avulla.",
+      "description": "Skannaa Bluetooth Low Energy -laitteita paikallisesti iPhonellasi reaaliaikaisten etäisyysvihjeiden ja valinnaisten laitteelle tallennettavien karttamerkkien avulla."
+    },
+    "decibellab": {
+      "category": "Apuohjelmat",
+      "short": "Reaaliaikainen desibeli- ja spektrimittari",
+      "tagline": "Mittaa reaaliaikaisia äänitasoja ja FFT-taajuusspektrejä keskusmuistissa tallentamatta ääntä.",
+      "description": "Seuraa dBA-, dBC- ja dBZ-äänenpainetasoja laitteella Accelerate vDSP -suodattimien avulla henkilökohtaiseen ja tiedolliseen käyttöön."
+    },
+    "clipslim": {
+      "category": "Valokuvat ja videot",
+      "short": "Laitteella toimiva videonpakkaus",
+      "tagline": "Pienennä suuria iPhone-videoita ilman verkkoyhteyttä Apple AVFoundationilla ja nollalla pilvilatauksella.",
+      "description": "Pakkaa yksittäisiä klippejä tai sarjoja paikallisesti iPhonessasi, esikatsele arvioitu tiedostokoko ja tallenna pakatut kopiot Kuvat-kirjastoon."
+    },
+    "hushdrift": {
+      "category": "Terveys",
+      "short": "Proseduraalinen valkoinen kohina ja uniäänet",
+      "tagline": "Syntetisoi saumattomia uniäänimaisemia paikallisesti reaaliajassa täysin ilman lupapyyntöjä.",
+      "description": "Sekoita proseduraalisesti tuotettua valkoista, vaaleanpunaista, ruskeaa ja vihreää kohinaa sekä sade-, valtameri- ja tuuletingeneraattoreita RAM-muistissa pehmeällä uniajastimen häivytyksellä."
+    },
+    "shiftledger": {
+      "category": "Tuottavuus",
+      "short": "Yksityinen työaikojen ja vuorojen seuranta",
+      "tagline": "Seuraa työvuoroja, taukoja, ylitöitä ja valinnaisia paikallisia työpaikan geoaitoja iPhonessasi.",
+      "description": "Kirjaa työtunnit ja arvioidut ansiot yksityisesti SwiftDataan valinnaisilla laitekohtaisilla geoaitamuistutuksilla sekä CSV- tai PDF-tuntilistoilla."
+    },
+    "cribnote": {
+      "category": "Elämäntyyli",
+      "short": "Yksityinen vauvan syöttö-, uni- ja kasvuloki",
+      "tagline": "Seuraa syöttöjä, unta, vaippoja ja WHO:n kasvupersentiilejä yksityisesti ilman tilejä tai mainoksia.",
+      "description": "Pidä jokainen syöttö, päiväuni, vaipanvaihto ja kasvumittaus paikallisesti iPhonessasi lääkäri-PDF-raporttien ja valinnaisen tiedostopohjaisen kumppanisynkronoinnin avulla."
+    },
+    "aegisvault": {
+      "category": "Apuohjelmat",
+      "short": "AES-256-salattu kuva- ja videoholvi",
+      "tagline": "Lukitse yksityiset kuvat ja videot Apple CryptoKit AES-GCM -salauksella ja Face ID:llä.",
+      "description": "Suojaa arkaluonteinen media paikallisesti Face ID:llä, sovelluksenvalitsimen yksityisyysverholla, valinnaisella harhautus-PIN-tilalla ja salatuilla varmuuskopioilla."
+    },
+    "cuelens": {
+      "category": "Valokuvat ja videot",
+      "short": "Laitteella toimiva teleprompteri ja äänisynkronointi",
+      "tagline": "Kuvaa 1080p- tai 4K-videota kelluvan käsikirjoituksen takaa laitteella toimivan puheohjatun vierityksen avulla.",
+      "description": "Tuo käsikirjoituksia paikallisesti, säädä vieritystä 1 WPM:n tarkkuudella ja vieritä kädet vapaana Applen laitteella toimivalla puheentunnistuksella."
+    }
+  },
   "privacy": {
     "pulselog": {
-      "updated": "1. joulukuuta 2026",
+      "updated": "10. joulukuuta 2026",
       "summary": [
         "Henkilötietoja ei kerätä",
         "Ei mainoksia tai analytiikka-SDK:ita",
@@ -10,40 +97,40 @@
       "sections": [
         {
           "id": "data-collection",
-          "title": "1. Keräämämme tiedot",
+          "title": "1. Paikallinen tietojen tallennus ja ei seurantaa",
           "body": [
-            "PulseLog ei vaadi tiliä, sähköpostiosoitetta tai kirjautumista. Emme ylläpidä palvelimia, jotka tallentaisivat verenpainelukemiasi, sykemerkintöjäsi, lääkityksiäsi, muistiinpanojasi tai perheprofiilejasi.",
-            "Kaikki lukemat ja profiilitiedot tallennetaan paikallisesti iPhonellesi Apple SwiftDatan avulla."
+            "PulseLog ei vaadi tiliä, sähköpostiosoitetta tai kirjautumista. Emme ylläpidä palvelimia, jotka tallentaisivat verenpainelukemiasi, sykemerkintöjäsi, lääkityksiäsi, muistiinpanojasi tai perheprofiilejasi, emmekä koskaan myy tietoja tai sisällytä mainos- tai analytiikka-SDK:ita.",
+            "Kaikki lukemat ja profiilitiedot tallennetaan paikallisesti iPhonellesi Apple SwiftDatan avulla. Paikalliset asetukset (mukaan lukien valitsemasi kieli) ja widgettien yhteenvetovedokset tallennetaan tiukasti laitteelle Apple UserDefaults -muistiin ja sovelluksen App Group -säiliöön (group.com.helpfulbench.bptracker), jotta koti- ja lukitusnäytön widgetit toimivat ilman verkkoyhteyttä."
           ]
         },
         {
           "id": "apple-health",
-          "title": "2. Apple Health -tiedot",
+          "title": "2. Apple Health -tiedot ja ilmoitukset",
           "body": [
             "Apple Health -integraatio on oletuksena pois päältä. Jos päätät ottaa kaksisuuntaisen synkronoinnin käyttöön Asetuksissa, PulseLog lukee ja kirjoittaa verenpaine- ja sykenäytteitä suoraan Apple HealthKitin kanssa laitteellasi.",
-            "Terveystietoja ei koskaan käytetä mainontaan tai analytiikkaan eikä jaeta kolmansille osapuolille."
+            "Terveystietoja ei koskaan käytetä mainontaan tai analytiikkaan eikä jaeta kolmansille osapuolille. Valinnaiset aamu-, ilta- ja lääkitysmuistutukset toimivat paikallisesti iOS UserNotifications -toiminnolla."
           ]
         },
         {
           "id": "camera-photos",
           "title": "3. Kamera ja kuvakirjasto (mittarin tekstintunnistus)",
           "body": [
-            "Kun skannaat verenpainemittarin näytön, kuvankäsittely tapahtuu 100 % laitteella Apple Visionin avulla. Mittaristasi otetut kuvat käsitellään muistissa numeroiden lukemiseksi, eikä niitä koskaan ladata tai säilytetä ulkoisilla palvelimilla."
+            "Kun skannaat verenpainemittarin näytön, kuvankäsittely tapahtuu 100 % laitteella Apple Visionin avulla. Mittaristasi otetut kuvat käsitellään muistissa numeroiden lukemiseksi, eikä niitä koskaan ladata tai säilytetä ulkoisilla palvelimilla. Valinnainen Face ID- / Touch ID -lukitus käyttää laitteella Apple LocalAuthentication -rajapintaa."
           ]
         },
         {
           "id": "purchases",
-          "title": "4. Ostot ja varmuuskopiot",
+          "title": "4. StoreKit 2 -ostot, viennit ja poistaminen",
           "body": [
-            "Sovelluksen sisäiset ostot (PulseLog Pro Elinikäinen tai Vuositilaus) käsitellään kokonaan Apple StoreKitin kautta. Emme koskaan näe maksukorttisi tietoja.",
-            "Jos viet lääkärin PDF-raportin, CSV-tiedoston tai JSON-varmuuskopion, tiedosto siirtyy vain sinne, minne sen itse lähetät iOS:n jakoikkunan kautta."
+            "Sovelluksen sisäiset ostot (PulseLog Pro Elinikäinen Family Sharing -tuella tai automaattisesti uusiutuva Pro-vuositilaus) käsitellään yksinomaan Apple StoreKit 2:n kautta. Emme koskaan näe maksukorttisi tietoja. Vuositilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen kuluvan kauden päättymistä Apple ID -tiliasetuksissasi.",
+            "Jos viet lääkärin PDF-raportin, CSV-tiedoston tai JSON-varmuuskopion, tiedosto siirtyy vain sinne, minne sen itse lähetät iOS:n jakoikkunan kautta. Voit poistaa kaikki merkinnät milloin tahansa Asetuksissa tai poistamalla sovelluksen."
           ]
         },
         {
           "id": "medical-note",
           "title": "5. Huomautus lääkintäapuvälineestä",
           "body": [
-            "PulseLog on henkilökohtainen lokikirja validoidulla olkavarsimittarilla mitatuille lukemille. Se ei mittaa verenpainetta puhelimen kameralla eikä anna lääketieteellisiä diagnooseja."
+            "PulseLog on henkilökohtainen lokikirja validoidulla olkavarsimittarilla mitatuille lukemille. Se ei mittaa verenpainetta puhelimen kameralla tai sormella eikä anna lääketieteellisiä diagnooseja."
           ]
         },
         {
@@ -56,7 +143,7 @@
       ]
     },
     "closetcraft": {
-      "updated": "1. joulukuuta 2026",
+      "updated": "10. joulukuuta 2026",
       "summary": [
         "Vaatekuvat pysyvät laitteella",
         "Ei someseurantaa tai mainoksia",
@@ -65,44 +152,44 @@
       "sections": [
         {
           "id": "data-collection",
-          "title": "1. Keräämämme tiedot",
+          "title": "1. Paikallinen tietojen tallennus ja ei seurantaa",
           "body": [
-            "ClosetCraft ei vaadi tilin luomista lainkaan eikä kerää henkilökohtaisia profiilitietoja, analytiikkatapahtumia tai mainostunnisteita.",
-            "Vaateluettelosi, leikekuvasi, asusi, käyttökalenterisi ja matkapakkauslistasi pysyvät paikallisesti iPhonessasi."
+            "ClosetCraft ei vaadi tilin luomista lainkaan eikä kerää henkilökohtaisia profiilitietoja, analytiikkatapahtumia tai mainostunnisteita, emmekä koskaan myy tietoja tai sisällytä kolmannen osapuolen seuranta-SDK:ita.",
+            "Vaateluettelosi, leikekuvasi, asusi, käyttökalenterisi ja matkapakkauslistasi pysyvät paikallisesti iPhonessasi SwiftDatassa. Paikalliset asetukset sekä koti- ja lukitusnäytön widgettien yhteenvedot pysyvät tiukasti laitteella Apple UserDefaults -muistissa ja sovelluksen App Group -säiliössä (group.com.helpfulbench.outfitplanner)."
           ]
         },
         {
           "id": "camera-photos",
-          "title": "2. Kuvat ja laitekohtainen taustan poisto",
+          "title": "2. Kamera, Kuvat ja laitekohtainen taustan poisto",
           "body": [
-            "Vaatteiden leikkauskäsittely toimii suoraan iPhonessasi Apple Visionin (VNGenerateForegroundInstanceMaskRequest) avulla. Kuvia ei koskaan ladata pilvipalvelimille tai ulkoisiin tekoälyrajapintoihin."
+            "Kameran ja kuvakirjaston käyttöoikeutta käytetään yksinomaan silloin, kun päätät lisätä vaatekuvia. Vaatteiden leikkauskäsittely toimii suoraan iPhonessasi Apple Visionin (VNGenerateForegroundInstanceMaskRequest) avulla. Kuvia ei koskaan ladata pilvipalvelimille tai ulkoisiin tekoälyrajapintoihin."
           ]
         },
         {
           "id": "backups",
-          "title": "3. Automaattiset paikalliset vedokset ja viennit",
+          "title": "3. Automaattiset paikalliset vedokset, viennit ja poistaminen",
           "body": [
-            "ClosetCraft ylläpitää laitteella kiertäviä paikallisia palautusvedoksia vahingossa tapahtuvan tietojen menetyksen estämiseksi. CSV-viennit ja JSON-varmuuskopiot luodaan paikallisesti ja tallennetaan vain valitsemaasi paikkaan."
+            "ClosetCraft ylläpitää laitteella kiertäviä paikallisia palautusvedoksia vahingossa tapahtuvan tietojen menetyksen estämiseksi. CSV-viennit ja JSON-varmuuskopiot luodaan paikallisesti ja tallennetaan vain valitsemaasi paikkaan iOS:n jakoikkunan kautta. Voit poistaa kaikki vaatekaappitiedot milloin tahansa Asetuksissa tai poistamalla sovelluksen."
           ]
         },
         {
           "id": "purchases",
-          "title": "4. Ostot",
+          "title": "4. StoreKit 2 -ostot ja peruuttaminen",
           "body": [
-            "ClosetCraft Pro (Elinikäinen tai Vuositilaus) käsitellään turvallisesti Apple App Storen / StoreKit 2:n kautta, ja elinikäiseen versioon sisältyy valinnainen Family Sharing."
+            "ClosetCraft Pro (Elinikäinen valinnaisella Family Sharing -tuella tai automaattisesti uusiutuva vuositilaus) käsitellään turvallisesti Apple App Storen / StoreKit 2:n kautta. Emme koskaan näe maksutietojasi. Vuositilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen uusimista Apple ID -tiliasetuksissasi."
           ]
         },
         {
           "id": "contact",
           "title": "5. Yhteydenotto",
           "body": [
-            "Tarvitsetko apua tietojesi tai varmuuskopioidesi kanssa? Lähetä sähköpostia osoitteeseen support@helpfulbench.com."
+            "Tarvitsetko apua tietojesi tai varmuuskopioidesi kanssa? Lähetä sähköpostia osoitteeseen support@helpfulbench.com, niin vastaamme 2 arkipäivän kuluessa."
           ]
         }
       ]
     },
     "kanso": {
-      "updated": "1. joulukuuta 2026",
+      "updated": "10. joulukuuta 2026",
       "summary": [
         "Nolla pankkitunnusta",
         "Nolla mainosta tai seurainta",
@@ -111,37 +198,512 @@
       "sections": [
         {
           "id": "data-collection",
-          "title": "1. Keräämämme tiedot",
+          "title": "1. Paikallinen tietojen tallennus ja ei seurantaa",
           "body": [
-            "Kanso ei koskaan yhdisty pankkiisi, ei koskaan kysy korttitietoja eikä koskaan vaadi tiliä. Tilauksesi, ilmaiset kokeilusi, hintasi ja säästöhistoriasi tallennetaan paikallisesti iPhonellesi."
+            "Kanso ei koskaan yhdisty pankkiisi, ei koskaan kysy korttitietoja eikä koskaan vaadi tiliä. Emme sisällytä mainos- tai analytiikka-SDK:ita emmekä koskaan myy käyttäjätietoja.",
+            "Tilauksesi, ilmaiset kokeilusi, hintasi ja säästöhistoriasi tallennetaan paikallisesti iPhonellesi. Paikalliset widget-vedokset ja kieliasetukset pysyvät laitteella Apple UserDefaults -muistissa ja Kanson App Group -säiliössä (group.com.helpfulbench.subtracker)."
           ]
         },
         {
           "id": "receipt-scan",
-          "title": "2. Kuitti- ja kuvakaappausskanneri",
+          "title": "2. Kamera ja laitteella toimiva kuittiskanneri",
           "body": [
-            "Kun skannaat App Store -kuvakaappauksen tai kuitin, tekstintunnistus toimii 100 % paikallisesti iPhonessasi Apple Vision OCR:n avulla. Kuittikuvia ei ladata minnekään."
+            "Kun käytät kameraa tai valitset App Store -kuvakaappauksen tai kuitin, tekstintunnistus toimii 100 % paikallisesti iPhonessasi Apple Vision OCR:n avulla. Kuittikuvia ei ladata minnekään."
           ]
         },
         {
           "id": "notifications",
-          "title": "3. Ilmoitukset",
+          "title": "3. Paikalliset ilmoitukset",
           "body": [
             "Kokeilu- ja uusimishälytykset ajastetaan paikallisesti laitteellasi iOS UserNotifications -toiminnolla — yksikään etäpalvelin ei vastaanota tilauslistaasi."
           ]
         },
         {
           "id": "purchases",
-          "title": "4. Ostot ja viennit",
+          "title": "4. StoreKit 2 -ostot, viennit ja poistaminen",
           "body": [
-            "Kanso Pro -ostot käsitellään yksinomaan Apple StoreKitin kautta. CSV- ja JSON-viennit luodaan laitteella, kun käynnistät ne."
+            "Kanso Pro -ostot (Elinikäinen Family Sharing -tuella tai automaattisesti uusiutuva vuositilaus) käsitellään yksinomaan Apple StoreKit 2:n kautta. Vuositilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen uusimispäivää Apple ID -tiliasetuksissa.",
+            "CSV- ja JSON-viennit luodaan laitteella vain silloin, kun käynnistät ne. Voit poistaa kaikki merkinnät milloin tahansa Asetuksista tai poistamalla sovelluksen."
           ]
         },
         {
           "id": "contact",
           "title": "5. Yhteydenotto",
           "body": [
-            "Kysymyksiä tai tietosuojapyyntöjä? Lähetä sähköpostia osoitteeseen support@helpfulbench.com."
+            "Kysymyksiä tai tietosuojapyyntöjä? Lähetä sähköpostia osoitteeseen support@helpfulbench.com, niin vastaamme 2 arkipäivän kuluessa."
+          ]
+        }
+      ]
+    },
+    "cleanroll": {
+      "updated": "10. joulukuuta 2026",
+      "summary": [
+        "100 % laitteella tapahtuva kuvien skannaus",
+        "Ei mainoksia, seuraimia tai latauksia",
+        "30 päivän turvakori Apple Kuvissa"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Paikallinen tallennus ja ei seurantaa",
+          "body": [
+            "CleanRoll ei vaadi tiliä, kirjautumista tai sähköpostiosoitetta. Emme ylläpidä palvelimia, emme myy tietoja emmekä sisällytä mainos-, telemetria- tai analytiikka-SDK:ita.",
+            "Puhdistushistoria, skannausvälimuistit ja päivittäiset kiintiölaskurit sijaitsevat paikallisesti iPhonessasi. Widgettien yhteenvetotiedot ja kieliasetukset pysyvät tiukasti laitteella Apple UserDefaults -muistissa ja CleanRollin App Group -säiliössä (group.com.helpfulbench.photocleaner)."
+          ]
+        },
+        {
+          "id": "photo-library",
+          "title": "2. Kuvakirjaston käyttöoikeus ja laitteella tapahtuva analyysi",
+          "body": [
+            "CleanRoll pyytää kuvakirjaston käyttöoikeutta yksinomaan tarkistaakseen kirjastosi paikallisesti iPhonellasi Apple Visionin, CoreGraphicsin ja AVFoundationin avulla ryhmitelläkseen kaksoiskappaleet, samankaltaiset kuvasarjat, epätarkat kuvat, kuvakaappaukset ja suuret videot.",
+            "Yksikään kuva, pikkukuva tai videoruutu ei koskaan poistu laitteeltasi. Poistettu media siirtyy ensin Apple Kuvat -sovelluksen omaan Äskettäin poistetut -kansioon 30 päiväksi, ja CleanRollin sisäinen Tarkastuskori antaa sinun palauttaa kohteet milloin tahansa ennen poiston vahvistamista."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2 -ostot, viennit ja poistaminen",
+          "body": [
+            "CleanRoll Pro (Elinikäinen Family Sharing -tuella tai automaattisesti uusiutuva vuositilaus) käsitellään yksinomaan Apple StoreKit 2:n kautta. Emme koskaan näe maksukorttisi tietoja. Vuositilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen uusimista Apple ID -tiliasetuksissa.",
+            "CSV-puhdistuslokit ja JSON-varmuuskopiot luodaan paikallisesti vain silloin, kun viet ne iOS:n jakoikkunan kautta. Voit tyhjentää kaikki sovellustiedot milloin tahansa Asetuksissa tai poistamalla sovelluksen."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Yhteydenotto",
+          "body": [
+            "Kysymyksiä CleanRollin tietosuojasta? Lähetä sähköpostia osoitteeseen support@helpfulbench.com, niin vastaamme 2 arkipäivän kuluessa."
+          ]
+        }
+      ]
+    },
+    "vaultscan": {
+      "updated": "10. joulukuuta 2026",
+      "summary": [
+        "Offline-holvi täydellä tiedostosuojalla",
+        "Laitteella toimiva Vision OCR ja Face ID",
+        "Ei pilvilatauksia tai vesileimoja"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Paikallinen salattu tallennus ja ei seurantaa",
+          "body": [
+            "VaultScan toimii täysin ilman verkkoyhteyttä ilman tilejä, analytiikka-SDK:ita, mainosseuraimia ja tietojen myyntiä.",
+            "Skannatut asiakirjat, kansiot, allekirjoitukset ja OCR-tekstihakemistot tallennetaan paikallisesti iPhonellesi iOS FileProtectionType.complete -suojatun eristyksen sisälle. Widget-yhteenvedot ja sovelluksen kieliasetukset tallennetaan laitteelle Apple UserDefaults -muistiin ja VaultScanin App Group -säiliöön (group.com.helpfulbench.pdfscanner)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Kameran, Kuvakirjaston ja Face ID:n käyttöoikeudet",
+          "body": [
+            "Kameran käyttöoikeus mahdollistaa asiakirjojen reunantunnistuksen VisionKitillä; Kuvakirjaston käyttöoikeudella voit tuoda olemassa olevia asiakirjakuvia paikallisiin PDF-tiedostoihin; Face ID / Touch ID (LocalAuthentication) suojaa pääsyn asiakirjaholviisi laitteella.",
+            "Tekstintunnistus (Apple Vision OCR) ja valinnainen PDF-salasanasalaus toimivat 100 % paikallisesti iPhonessasi — skannattuja asiakirjoja ei koskaan ladata ulkoisiin OCR-rajapintoihin tai pilvipalvelimille."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2 -ostot, viennit ja poistaminen",
+          "body": [
+            "VaultScan Pro (Elinikäinen Family Sharing -tuella tai automaattisesti uusiutuva vuositilaus) käsitellään yksinomaan Apple StoreKit 2:n kautta. Vuositilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen uusimista Apple ID -tiliasetuksissa.",
+            "Vesileimattomat PDF-, JPEG-, TXT-, Markdown-, CSV- ja JSON-viennit luodaan paikallisesti ja jaetaan vain valitsemaasi paikkaan iOS:n jakoikkunan kautta. Asiakirjojen tai sovelluksen poistaminen poistaa pysyvästi paikalliset kopiot sovelluksen eristetystä tallennustilasta."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Yhteydenotto",
+          "body": [
+            "Kysymyksiä tietosuojasta tai turvallisuudesta? Lähetä sähköpostia osoitteeseen support@helpfulbench.com, niin vastaamme 2 arkipäivän kuluessa."
+          ]
+        }
+      ]
+    },
+    "beamremote": {
+      "updated": "10. joulukuuta 2026",
+      "summary": [
+        "TV-ohjaus vain paikallisessa Wi-Fi-verkossa",
+        "Ei etäpalvelimia tai seuraimia",
+        "Peruskaukosäädin ilmainen ilman mainoksia"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Paikallinen tietojen tallennus ja ei seurantaa",
+          "body": [
+            "BeamRemote ei vaadi rekisteröitymistä, tiliä tai pilvisiltaa. Emme kerää käyttötelemetriaa, emme sisällytä mainos-SDK:ita emmekä myy käyttäjätietoja.",
+            "Tallennetut TV-profiilit, valinnaiset Wake-on-LAN MAC-osoitteet ja kaukosäädinmakrot pysyvät tiukasti iPhonessasi. Widgetin pikakaukosäätimen tila ja kieliasetukset tallennetaan paikallisesti Apple UserDefaults -muistiin ja BeamRemoten App Group -säiliöön (group.com.helpfulbench.tvremote)."
+          ]
+        },
+        {
+          "id": "local-network",
+          "title": "2. Paikallinen verkko ja Bonjour-löytäminen",
+          "body": [
+            "BeamRemote pyytää iOS:n Paikallinen verkko -käyttöoikeutta ja käyttää Bonjour / SSDP -palveluhakua yksinomaan löytääkseen ja lähettääkseen ohjauskomentoja (kuten Samsung Tizen, LG webOS, Roku ECP, Wake-on-LAN ja Android TV:n paikalliset tavoitettavuustarkistukset) suoraan kotisi Wi-Fi-verkossa oleviin älytelevisioihin.",
+            "Mitkään verkkoskannauksen tulokset, TV-tunnisteet tai näppäinpainallukset eivät koskaan poistu lähiverkostasi tai päädy HelpfulBenchin palvelimille."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2 -ostot, viennit ja poistaminen",
+          "body": [
+            "BeamRemote Pro (Elinikäinen Family Sharing -tuella tai automaattisesti uusiutuva vuositilaus) laskutetaan yksinomaan Apple StoreKit 2:n kautta. Vuositilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen uusimista Apple ID -tiliasetuksissasi.",
+            "CSV- ja JSON-laitevarmuuskopiot luodaan laitteella vain pyynnöstäsi. Voit poistaa kaikki tallennetut televisiot milloin tahansa Asetuksissa tai poistamalla sovelluksen."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Yhteydenotto",
+          "body": [
+            "Kysymyksiä lähiverkon tietosuojasta? Lähetä sähköpostia osoitteeseen support@helpfulbench.com, niin vastaamme 2 arkipäivän kuluessa."
+          ]
+        }
+      ]
+    },
+    "signalping": {
+      "updated": "10. joulukuuta 2026",
+      "summary": [
+        "Offline Bluetooth BLE -tutka",
+        "Valinnaiset karttamerkit laitteella",
+        "Ei mainoksia tai sijainnin seurantaa"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Paikallinen tietojen tallennus ja ei seurantaa",
+          "body": [
+            "SignalPing ei tarvitse tiliä tai internetyhteyttä. Emme koskaan ylläpidä seurantapalvelimia, myy käyttäjätietoja tai sisällytä mainos- tai analytiikka-SDK:ita.",
+            "Tallennetut Bluetooth-lisälaitteet, 1 metrin TX-tehokalibroinnit, havaintomerkinnät ja valinnaiset viimeksi nähty -koordinaatit pysyvät tiukasti SwiftDatassa iPhonellasi. Widget-yhteenvedot ja kieliasetukset tallennetaan laitteelle Apple UserDefaults -muistiin ja SignalPingin App Group -säiliöön (group.com.helpfulbench.bluetoothfinder)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Bluetooth ja valinnainen Sijainti-käyttöoikeus",
+          "body": [
+            "Bluetooth-käyttöoikeutta (CoreBluetooth) käytetään tiukasti laitteella lähistön Bluetooth Low Energy -signaalien skannaamiseen ja reaaliaikaisen signaalinvoimakkuuden (RSSI) mittaamiseen. Apple iOS näyttää vaihtuvia paikallisia UUID-tunnisteita laitteiston raakojen MAC-osoitteiden sijaan.",
+            "Käytettäessä-sijaintilupa on täysin valinnainen ja sitä käytetään vain, jos napautat Lisää viimeksi nähty -merkki merkitäksesi laitteen kartalle, missä laite viimeksi havaittiin. Reaaliaikainen BLE-skannaus toimii moitteettomasti myös sijaintilupa hylättynä, eikä sijaintihistoriaa koskaan ladata minnekään."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2 -ostot, viennit ja poistaminen",
+          "body": [
+            "SignalPing Pro (Elinikäinen Family Sharing -tuella tai automaattisesti uusiutuva vuositilaus) käsitellään yksinomaan Apple StoreKit 2:n kautta. Vuositilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen uusimista Apple ID -tiliasetuksissa.",
+            "Valinnaiset CSV- ja JSON-laiteviennit luodaan paikallisesti iOS:n jakoikkunan kautta. Voit tyhjentää kaikki tallennetut laitteet ja havaintolokit milloin tahansa Asetuksissa tai poistamalla sovelluksen."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Yhteydenotto",
+          "body": [
+            "Kysymyksiä Bluetooth- tai sijaintitietosuojasta? Lähetä sähköpostia osoitteeseen support@helpfulbench.com, niin vastaamme 2 arkipäivän kuluessa."
+          ]
+        }
+      ]
+    },
+    "decibellab": {
+      "updated": "10. joulukuuta 2026",
+      "summary": [
+        "Ääntä ei koskaan tallenneta",
+        "Reaaliaikainen FFT-mittaus laitteella",
+        "Tiedollinen kalibroimaton ilmoitus"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Paikallinen tietojen tallennus ja ei seurantaa",
+          "body": [
+            "DecibelLab ei vaadi tilin rekisteröintiä eikä sisällä mainos-SDK:ita, analytiikkaseuraimia tai tietojen myyntiä.",
+            "Tallennetut mittausjaksot, dB-tilastot, kalibrointipoikkeamat ja muistiinpanot pysyvät paikallisesti iPhonessasi SwiftDatassa. Widgettien yhteenvetovedokset ja sovelluksen kieliasetukset pysyvät laitteella Apple UserDefaults -muistissa ja DecibelLabin App Group -säiliössä (group.com.helpfulbench.decibelmeter)."
+          ]
+        },
+        {
+          "id": "microphone",
+          "title": "2. Mikrofonin käyttöoikeus ja ei äänen tallennusta",
+          "body": [
+            "DecibelLab käyttää mikrofoniasi yksinomaan reaaliaikaisten äänenpainetasojen (dBA, dBC, dBZ) ja Accelerate vDSP FFT -taajuusspektrien laskemiseen tiukasti väliaikaisessa keskusmuistissa.",
+            "Mitään ääninäytteitä ei koskaan kirjoiteta tallennustilaan, tallenneta äänitteiksi, analysoida puheen varalta tai lähetetä verkon yli."
+          ]
+        },
+        {
+          "id": "calibration-disclaimer",
+          "title": "3. Akustinen kalibrointi ja ei-ammatillinen vastuuvapauslauseke",
+          "body": [
+            "DecibelLab laskee tasot iOS-laitteen sisäänrakennetulla MEMS-mikrofonilla sekä mahdollisella määrittämälläsi manuaalisella kalibrointipoikkeamalla (-15 dB – +15 dB). Lukemat on tarkoitettu tiukasti henkilökohtaiseen, ympäristön ja tiedolliseen käyttöön.",
+            "DecibelLab ei ole sertifioitu luokan 1 tai luokan 2 äänenpainemittari, eikä sitä saa käyttää lakisääteiseen meluvalvontaan, viranomaisvaatimuksiin tai työpaikan työturvallisuussertifiointiin."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. StoreKit 2 -ostot, viennit ja poistaminen",
+          "body": [
+            "DecibelLab Pro (Elinikäinen Family Sharing -tuella tai automaattisesti uusiutuva vuositilaus) käsitellään yksinomaan Apple StoreKit 2:n kautta. Vuositilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen uusimista Apple ID -tiliasetuksissa.",
+            "PDF-todisteraportit, CSV-lokit ja JSON-varmuuskopiot luodaan laitteella, kun viet ne. Poista mittausjaksot milloin tahansa sovelluksessa tai poistamalla sovellus."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Yhteydenotto",
+          "body": [
+            "Kysymyksiä akustisesta tietosuojasta? Lähetä sähköpostia osoitteeseen support@helpfulbench.com, niin vastaamme 2 arkipäivän kuluessa."
+          ]
+        }
+      ]
+    },
+    "clipslim": {
+      "updated": "10. joulukuuta 2026",
+      "summary": [
+        "100 % offline AVFoundation-pakkaus",
+        "Alkuperäiset videot pysyvät koskemattomina",
+        "Ei mainoksia, tilejä tai latauksia"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Paikallinen tietojen tallennus ja ei seurantaa",
+          "body": [
+            "ClipSlim ei vaadi tiliä tai kirjautumista, ei sisällä mainos- tai analytiikka-SDK:ita eikä koskaan myy tai lähetä käyttäjätietoja.",
+            "Pakkaushistorian metatiedot, tallennetut esiasetukset ja säästetyn tallennustilan kokonaismäärä pysyvät paikallisesti iPhonessasi SwiftDatassa. Widgetin tila ja kieliasetukset pysyvät tiukasti laitteella Apple UserDefaults -muistissa ja ClipSlimin App Group -säiliössä (group.com.helpfulbench.videocompressor)."
+          ]
+        },
+        {
+          "id": "photos",
+          "title": "2. Kuvakirjaston käyttöoikeudet ja paikallinen käsittely",
+          "body": [
+            "ClipSlim pyytää kuvakirjaston käyttöoikeutta vain valitsemiesi videoiden lataamiseen ja pelkän tallennusoikeuden (NSPhotoLibraryAddUsageDescription) kirjoittaakseen pakatut videot takaisin kuvakirjastoosi pyynnöstäsi.",
+            "Kaikki uudelleenkoodaus tapahtuu 100 % paikallisesti Apple AVFoundationin (AVAssetExportSession) kautta iPhonellasi. Alkuperäisiä videoita ei koskaan muokata tai poisteta, ellet nimenomaisesti vahvista poistamista."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2 -ostot, viennit ja poistaminen",
+          "body": [
+            "ClipSlim Pro (Elinikäinen Family Sharing -tuella tai automaattisesti uusiutuva vuositilaus) käsitellään yksinomaan Apple StoreKit 2:n kautta. Vuositilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen uusimista Apple ID -tiliasetuksissa.",
+            "CSV-historiaviennit ja JSON-varmuuskopiot luodaan paikallisesti vain käynnistyksestäsi. Tyhjennä paikallinen historiasi milloin tahansa Asetuksissa tai poistamalla sovellus."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Yhteydenotto",
+          "body": [
+            "Kysymyksiä ClipSlimin tietosuojasta? Lähetä sähköpostia osoitteeseen support@helpfulbench.com, niin vastaamme 2 arkipäivän kuluessa."
+          ]
+        }
+      ]
+    },
+    "hushdrift": {
+      "updated": "10. joulukuuta 2026",
+      "summary": [
+        "Laitteistolupia ei tarvita",
+        "100 % RAM-muistissa tuotettu ääni",
+        "Ei mainoksia, seuraimia tai ponnahdusikkunoita"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Paikallinen tietojen tallennus ja ei seurantaa",
+          "body": [
+            "HushDrift ei vaadi tiliä, kirjautumista tai internetyhteyttä. Emme koskaan sisällytä mainos-SDK:ita, analytiikkaseuraimia tai etätelemetriaa, emmekä koskaan myy tietoja.",
+            "Mukautetut äänimiksaukset ja uniajastimen historia tallennetaan paikallisesti iPhonellesi SwiftDataan. Widgettien pikavalintatila ja sovelluksen kieliasetukset pysyvät tiukasti laitteella Apple UserDefaults -muistissa ja HushDriftin App Group -säiliössä (group.com.helpfulbench.whitenoise)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Nolla laitteisto- tai seurantalupaa",
+          "body": [
+            "HushDrift ei pyydä lainkaan arkaluonteisia laitteisto- tai henkilötietolupia — ei pääsyä mikrofoniin, kameraan, sijaintiin, yhteystietoihin, HealthKitiin tai kuvakirjastoon.",
+            "Kaikki kohinavärit (valkoinen, vaaleanpunainen, ruskea ja vihreä) sekä taustakerrokset syntetisoidaan matemaattisesti reaaliajassa laitteen muistissa AVAudioEnginen ja AVAudioSourceNoden avulla tavanomaisella iOS-taustaäänentoistolla, joten äänimaisemat jatkuvat näytön ollessa lukittuna."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2 -ostot, varmuuskopiot ja poistaminen",
+          "body": [
+            "HushDrift Pro (Elinikäinen Family Sharing -tuella tai automaattisesti uusiutuva vuositilaus) käsitellään yksinomaan Apple StoreKit 2:n kautta. Vuositilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen uusimista Apple ID -tiliasetuksissa.",
+            "Valinnaiset CSV-unilokit ja JSON-miksausvarmuuskopiot luodaan paikallisesti iOS:n jakoikkunan kautta. Poista miksaukset tai historia milloin tahansa Asetuksissa tai poistamalla sovellus."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Yhteydenotto",
+          "body": [
+            "Kysymyksiä HushDriftin tietosuojasta? Lähetä sähköpostia osoitteeseen support@helpfulbench.com, niin vastaamme 2 arkipäivän kuluessa."
+          ]
+        }
+      ]
+    },
+    "shiftledger": {
+      "updated": "10. joulukuuta 2026",
+      "summary": [
+        "Vuorot ja palkka pysyvät iPhonessasi",
+        "Täysin valinnainen paikallinen geoaita",
+        "Ei mainoksia tai palkkapalvelimia"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Paikallinen tietojen tallennus ja ei seurantaa",
+          "body": [
+            "ShiftLedger ei vaadi työnantajakirjautumista, tiliä tai pilvisynkronointia. Emme koskaan ylläpidä palvelimia, jotka tallentaisivat tuntejasi tai palkkojasi, emme myy tietoja emmekä sisällytä mainos- tai analytiikka-SDK:ita.",
+            "Työprofiilit, sisään- ja ulosleimausmerkinnät, taukolokit sekä ylityölaskelmat sijaitsevat paikallisesti iPhonessasi SwiftDatassa. Aktiivisen vuoron widget-vedokset ja kielivalinnat pysyvät laitteella Apple UserDefaults -muistissa ja ShiftLedgerin App Group -säiliössä (group.com.helpfulbench.workhours)."
+          ]
+        },
+        {
+          "id": "location-notifications",
+          "title": "2. Valinnaiset sijaintigeoaidat ja muistutukset",
+          "body": [
+            "Sijainnin käyttöoikeus (Käytettäessä tai valinnainen Aina) on täysin valinnainen ja sitä käytetään vain, jos otat työpaikan geoaitamuistutukset käyttöön Pro-versiossa. iOS arvioi pyöreät alueet paikallisesti laitteellasi ilmoittaakseen sinulle UserNotificationsin kautta, kun saavut tallennetulle työpaikalle tai poistut sieltä.",
+            "ShiftLedger ei koskaan tallenna jatkuvaa GPS-reittiä, ei seuraa taustaliikkumista määrittämäsi työpaikkamerkin ulkopuolella eikä koskaan lähetä koordinaatteja iPhonestasi."
+          ]
+        },
+        {
+          "id": "estimates-disclaimer",
+          "title": "3. Huomautus palkka- ja veroarvioista",
+          "body": [
+            "Ylityökertoimet, taukovähennykset ja nettopalkan veroarviot ovat suuntaa-antavia laskelmia, jotka perustuvat yksinomaan syöttämiisi tuntipalkkoihin ja prosentteihin. Tarkista viralliset palkat ja ennakonpidätykset aina työnantajasi palkkalaskelmista."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. StoreKit 2 -ostot, viennit ja poistaminen",
+          "body": [
+            "ShiftLedger Pro (Elinikäinen Family Sharing -tuella tai automaattisesti uusiutuva vuositilaus) käsitellään yksinomaan Apple StoreKit 2:n kautta. Vuositilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen uusimista Apple ID -tiliasetuksissa.",
+            "PDF-tuntilistat, CSV-taulukot ja JSON-varmuuskopiot luodaan paikallisesti ja lähetetään vain valitsemaasi paikkaan iOS:n jakoikkunan kautta. Poista kaikki vuorotiedot milloin tahansa Asetuksissa tai poistamalla sovellus."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Yhteydenotto",
+          "body": [
+            "Kysymyksiä ShiftLedgerin tietosuojasta? Lähetä sähköpostia osoitteeseen support@helpfulbench.com, niin vastaamme 2 arkipäivän kuluessa."
+          ]
+        }
+      ]
+    },
+    "cribnote": {
+      "updated": "10. joulukuuta 2026",
+      "summary": [
+        "Laitteistolupia ei käytetä",
+        "Vauvalokit pysyvät iPhonessasi",
+        "Tiedollinen WHO-kasvuhuomautus"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Paikallinen tietojen tallennus ja ei seurantaa",
+          "body": [
+            "CribNote ei vaadi tiliä, sähköpostiosoitetta tai pilvirekisteröintiä. Emme ylläpidä palvelimia, jotka tallentaisivat vauvasi syöttö-, uni-, vaippa-, pumppaus- tai kasvulokeja, emmekä sisällytä mainoksia, analytiikka-SDK:ita tai kolmannen osapuolen seuraimia.",
+            "Kaikki vauvaprofiilit ja hoitolokit tallennetaan tiukasti laitteelle SwiftDataan. Lukitus- ja kotinäytön ajastinyhteenvedot sekä kieliasetukset pysyvät paikallisesti Apple UserDefaults -muistissa ja CribNoten App Group -säiliössä (group.com.helpfulbench.babytracker)."
+          ]
+        },
+        {
+          "id": "permissions-sync",
+          "title": "2. Nolla laitteistolupaa ja paikallinen kumppanisynkronointi",
+          "body": [
+            "CribNote ei vaadi lainkaan laitteisto- tai seurantalupia — ei pääsyä kameraan, mikrofoniin, sijaintiin, yhteystietoihin, kuvakirjastoon tai HealthKitiin. Valinnaiset syöttö- ja hereilläolojakson muistutukset toimivat paikallisesti iOS UserNotifications -toiminnolla.",
+            "Kumppanisynkronointi toimii ilman palvelimiamme luomalla siirrettävän .cribnote-synkronointipaketin, jonka jaat käsin toiselle huoltajalle AirDropin, Viestien, Tiedostojen tai iCloud Driven kautta."
+          ]
+        },
+        {
+          "id": "pediatric-disclaimer",
+          "title": "3. Ei-lääketieteellinen tiedollinen vastuuvapauslauseke",
+          "body": [
+            "Ikäkohtaiset hereilläolojaksot ja WHO:n 0–24 kuukauden kasvun viitepersentiilit (P3, P50 mediaani, P97) ovat vain tiedollisia viitetyökaluja eivätkä muodosta lastenlääketieteellistä neuvontaa, seulontaa tai diagnoosia. Keskustele aina pätevän lastenlääkärin tai neuvolan kanssa lapsesi ruokinnasta, unesta tai kasvusta."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. StoreKit 2 -ostot, viennit ja poistaminen",
+          "body": [
+            "CribNote Pro (Elinikäinen Family Sharing -tuella tai automaattisesti uusiutuva vuositilaus) käsitellään yksinomaan Apple StoreKit 2:n kautta. Vuositilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen uusimista Apple ID -tiliasetuksissa.",
+            "Lääkäri-PDF-raportit, CSV-lokit ja JSON-varmuuskopiot luodaan laitteella, kun viet ne. Voit poistaa kaikki vauvatiedot milloin tahansa Asetuksissa tai poistamalla sovelluksen."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Yhteydenotto",
+          "body": [
+            "Kysymyksiä CribNoten tietosuojasta? Lähetä sähköpostia osoitteeseen support@helpfulbench.com, niin vastaamme 2 arkipäivän kuluessa."
+          ]
+        }
+      ]
+    },
+    "aegisvault": {
+      "updated": "10. joulukuuta 2026",
+      "summary": [
+        "AES-256-GCM CryptoKit -holvi",
+        "Face ID, PIN ja harhautustila",
+        "Ei pilvipalvelimia tai seuraimia"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Paikallinen salattu holvi ja ei seurantaa",
+          "body": [
+            "AegisVault toimii 100 % paikallisesti iPhonessasi ilman käyttäjätilejä, ilman pilviholvipalvelimia, ilman analytiikka-SDK:ita ja ilman mainosseuraimia.",
+            "Jokainen tuotu kuva ja video salataan laitteella Apple OS CryptoKitin AES-256-GCM-salauksella käyttäen avaimia, jotka on suojattu PIN-koodillasi ja laitteen avainnipulla (Keychain). Valinnainen Pro-harhautus-PIN avaa täysin eristetyn toissijaisen tilan omalla erillisellä salausavaimellaan. Widgetin lukitustila ja kieliasetukset pysyvät paikallisesti Apple UserDefaults -muistissa ja AegisVaultin App Group -säiliössä (group.com.helpfulbench.photovault)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Face ID, Kuvakirjasto ja väliaikaiset jakoviennit",
+          "body": [
+            "Face ID / Touch ID (LocalAuthentication) avaa paikallisen holvisi. Kuvakirjaston käyttöoikeutta käytetään tiukasti valitsemiesi kuvien tai videoiden tuomiseen ja, vain vahvistuksesi jälkeen, salaamattomien alkuperäisten poistamiseen Apple Kuvista.",
+            "Kun jaat kohteen iOS:n jakoikkunan kautta, AegisVault valmistelee väliaikaisen kopion FileProtectionType.complete-suojatun kansion sisälle ja poistaa väliaikaiset kopiot automaattisesti, kun jakoikkuna suljetaan tai holvi lukitaan. Valinnaiset .aegisvault-varmuuskopioarkistot salataan valitsemallasi salasanalla."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2 -ostot ja poistaminen",
+          "body": [
+            "AegisVault Pro (Elinikäinen Family Sharing -tuella tai automaattisesti uusiutuva vuositilaus) käsitellään yksinomaan Apple StoreKit 2:n kautta. Vuositilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen uusimista Apple ID -tiliasetuksissa.",
+            "Koska AegisVaultilla ei ole palvelimia eikä se voi nollata unohtunutta PIN-koodia tai varmuuskopion salasanaa, säilytä turvallinen kopio PIN-koodistasi ja mahdollisten vietyjen .aegisvault-arkistojen salasanoista. Sovelluksen poistaminen poistaa paikallisen salatun holvin."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Yhteydenotto",
+          "body": [
+            "Kysymyksiä AegisVaultin salauksesta tai tietosuojasta? Lähetä sähköpostia osoitteeseen support@helpfulbench.com, niin vastaamme 2 arkipäivän kuluessa."
+          ]
+        }
+      ]
+    },
+    "cuelens": {
+      "updated": "10. joulukuuta 2026",
+      "summary": [
+        "Laitteella toimiva Voice Sync",
+        "Paikalliset 1080p/4K-video-otot",
+        "Ei pilvi-OAuthia tai seuraimia"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Paikallinen tietojen tallennus ja ei seurantaa",
+          "body": [
+            "CueLens ei vaadi rekisteröitymistä, ei pilvitallennustunnuksia eikä seuranta- tai mainos-SDK:ita. Käsikirjoituksesi, vihjemerkkisi ja kuvatut video-ottosi pysyvät paikallisesti iPhonessasi.",
+            "Studioasetukset, widgetin pikakäynnistyskäsikirjoituksen metatiedot ja valittu sovelluksen kieli tallennetaan tiukasti laitteelle Apple UserDefaults -muistiin ja CueLensin App Group -säiliöön (group.com.helpfulbench.teleprompter)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Kameran, Mikrofonin, Puheen ja Kuvien käyttöoikeudet",
+          "body": [
+            "Kameran ja mikrofonin käyttöoikeuksilla kuvataan 1080p- tai 4K-videota ja ääntä suoraan iPhonellasi kelluvan teleprompterin takaa.",
+            "Puheentunnistuksen käyttöoikeus käyttää laitteella toimivaa Apple SFSpeechRecognizer -kohdistusta, jotta käsikirjoitus vierii puheesi tahdissa paikallisesti lähettämättä ääntä kolmansien osapuolten palvelimille. Kuvakirjaston pelkkä tallennusoikeus (NSPhotoLibraryAddUsageDescription) antaa sinun viedä valmiit otot Kuvat-kirjastoon skannaamatta olemassa olevaa kuvakirjastoasi."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2 -ostot, viennit ja poistaminen",
+          "body": [
+            "CueLens Pro (Elinikäinen Family Sharing -tuella tai automaattisesti uusiutuva vuositilaus) laskutetaan yksinomaan Apple StoreKit 2:n kautta. Vuositilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen uusimista Apple ID -tiliasetuksissa.",
+            "Käsikirjoitukset voidaan viedä paikallisesti Markdown- tai JSON-varmuuskopioina, ja otot voidaan viedä Kuvat-kirjastoon tai poistaa yksitellen milloin tahansa."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Yhteydenotto",
+          "body": [
+            "Kysymyksiä CueLensin tietosuojasta? Lähetä sähköpostia osoitteeseen support@helpfulbench.com, niin vastaamme 2 arkipäivän kuluessa."
           ]
         }
       ]
@@ -149,7 +711,7 @@
   },
   "support": {
     "pulselog": {
-      "intro": "Apua mittarin skannaukseen, lääkärin PDF-raportteihin, Apple Health -synkronointiin ja Pro-ostojen palauttamiseen.",
+      "intro": "Apua mittarin skannaukseen, lääkärin PDF-raportteihin, Apple Health -synkronointiin, 23 kieleen ja Pro-ostojen palauttamiseen.",
       "groups": [
         {
           "title": "Aloittaminen ja skannaus",
@@ -163,8 +725,8 @@
               "a": "Ei. Mikään iPhonen kamera tai optinen sensori ei pysty mittaamaan verenpainetta luotettavasti. PulseLog kirjaa lukemia fyysisestä mansettimittarista."
             },
             {
-              "q": "Miten vaihdan kielen vietnamiksi?",
-              "a": "Avaa PulseLogissa Asetukset → Kieli ja vaihda heti vaihtoehtojen System Default, English ja Tiếng Việt välillä ilman uudelleenkäynnistystä."
+              "q": "Miten vaihdan sovelluksen kielen?",
+              "a": "Avaa PulseLogissa Asetukset → Kieli hakeaksesi ja vaihtaaksesi heti Järjestelmän oletuksen ja 23 tuetun kielen välillä ilman uudelleenkäynnistystä."
             }
           ]
         },
@@ -177,7 +739,7 @@
             },
             {
               "q": "Miten palautan Pro-ostoni uudessa iPhonessa?",
-              "a": "Avaa Asetukset → napauta ”Restore Purchases” ollessasi kirjautuneena samalla Apple ID:llä, jota käytit alun perin. Tiliä tai kirjautumista ei tarvita."
+              "a": "Avaa Asetukset → napauta ”Palauta ostot” ollessasi kirjautuneena samalla Apple ID:llä, jota käytit alun perin. Tiliä tai kirjautumista ei tarvita."
             },
             {
               "q": "Miten vien tai varmuuskopioin lukemani?",
@@ -188,10 +750,10 @@
       ]
     },
     "closetcraft": {
-      "intro": "Apua ilmaiseen taustan poistoon, asupohjaan, matkapakkaukseen ja vaatekaapin varmuuskopioihin.",
+      "intro": "Apua ilmaiseen taustan poistoon, asupohjaan, matkapakkaukseen, 23 kieleen ja vaatekaapin varmuuskopioihin.",
       "groups": [
         {
-          "title": "Taustan poisto ja vaatekaappi",
+          "title": "Taustan poisto, vaatekaappi ja kieli",
           "items": [
             {
               "q": "Miksi vaatteen leikkeeseen jäi mukaan osa taustaa?",
@@ -200,6 +762,10 @@
             {
               "q": "Miten muokkaan asua asupohjalla?",
               "a": "Avaa Asut, napauta asua ja valitse Edit Canvas. Vedä siirtääksesi, nipistä muuttaaksesi kokoa tai kiertääksesi ja käytä Bring Forward / Send Back -valintoja vaatteiden kerrostamiseen."
+            },
+            {
+              "q": "Miten vaihdan sovelluksen kielen?",
+              "a": "Avaa ClosetCraftissa Asetukset → Kieli hakeaksesi ja vaihtaaksesi heti Järjestelmän oletuksen ja 23 tuetun kielen välillä ilman uudelleenkäynnistystä."
             }
           ]
         },
@@ -212,7 +778,7 @@
             },
             {
               "q": "Miten palautan ClosetCraft Pron?",
-              "a": "Avaa Asetukset sovelluksen sisällä ja napauta ”Restore Purchases” käyttäen Apple ID:tä, jolla ostit Elinikäisen tai Vuositilaus-Pron."
+              "a": "Avaa Asetukset sovelluksen sisällä ja napauta ”Palauta ostot” käyttäen Apple ID:tä, jolla ostit Elinikäisen tai Vuositilaus-Pron."
             }
           ]
         }
@@ -243,7 +809,348 @@
             },
             {
               "q": "Miten palautan Kanso Pron?",
-              "a": "Avaa Asetukset → Restore Purchases ollessasi kirjautuneena Apple ID:hen, jota käytit ostossa."
+              "a": "Avaa Asetukset → Palauta ostot ollessasi kirjautuneena Apple ID:hen, jota käytit ostossa."
+            }
+          ]
+        }
+      ]
+    },
+    "cleanroll": {
+      "intro": "Apua kaksoiskappaleiden tunnistukseen, Tarkastuskorin palautukseen, kuvakirjaston käyttöoikeuksiin ja Pron palauttamiseen.",
+      "groups": [
+        {
+          "title": "Skannaus ja Tarkastuskorin suoja",
+          "items": [
+            {
+              "q": "Katoavatko poistetut kuvat välittömästi?",
+              "a": "Eivät. CleanRoll säilyttää valinnat ensin sovelluksen sisäisessä Tarkastuskorissa, jossa voit perua valinnat milloin tahansa ilmaiseksi. Poiston vahvistamisen jälkeenkin Apple Kuvat siirtää poistetut kohteet Äskettäin poistetut -kansioon 30 päiväksi."
+            },
+            {
+              "q": "Mitä ilmaisversioon sisältyy?",
+              "a": "Koko kirjaston skannaus kaksoiskappaleiden, kuvasarjojen, epätarkkojen kuvien, kuvakaappausten ja suurten videoiden löytämiseksi sekä Tarkastuskorista palautus ja 50 puhdistusta päivässä ovat ilmaisia täysin ilman mainoksia."
+            }
+          ]
+        },
+        {
+          "title": "Tietosuoja, kielet ja ostot",
+          "items": [
+            {
+              "q": "Lataako CleanRoll kuviani kaksoiskappaleiden tai epätarkkojen kuvien löytämiseksi?",
+              "a": "Ei koskaan. Kaikki Vision-samankaltaisuus-, terävyys- ja tiedostokokotarkistukset suoritetaan 100 % paikallisesti iPhonellasi."
+            },
+            {
+              "q": "Miten vaihdan kielen tai palautan CleanRoll Pron?",
+              "a": "Avaa Asetukset → Kieli valitaksesi Järjestelmän oletuksen tai minkä tahansa 23 kielestä, ja napauta Palauta ostot alkuperäisellä Apple ID:lläsi avataksesi Pron uudella laitteella."
+            }
+          ]
+        }
+      ]
+    },
+    "vaultscan": {
+      "intro": "Apua offline-asiakirjaskannaukseen, laitteella toimivaan tekstintunnistukseen, PDF-salasanoihin, Face ID -lukitukseen ja Prohon.",
+      "groups": [
+        {
+          "title": "Skannaus, tekstintunnistus ja viennit",
+          "items": [
+            {
+              "q": "Sisältävätkö ilmaiset PDF-viennit vesileimoja?",
+              "a": "Eivät. VaultScan antaa sinun skannata, käyttää suodattimia ja viedä vesileimattomia monisivuisia PDF-, JPEG-, TXT- ja Markdown-tiedostoja jopa 10 asiakirjalle ja 3 tekstintunnistussivulle asiakirjaa kohti täysin ilmaiseksi."
+            },
+            {
+              "q": "Toimiiko tekstintunnistus ilman Wi-Fiä tai mobiilidataa?",
+              "a": "Kyllä. VaultScan käyttää Applen laitteella toimivaa Vision-tekstintunnistusta, joten asiakirjojen skannaus ja hakeminen toimivat täysin offline-tilassa Lentotilassa."
+            }
+          ]
+        },
+        {
+          "title": "Turvallisuus, kielet ja ostot",
+          "items": [
+            {
+              "q": "Miten lukitsen asiakirjani Face ID:llä?",
+              "a": "Avaa Asetukset VaultScanissa ja ota käyttöön Face ID- / Touch ID -lukitus. Asiakirjasi on suojattu myös iOS FileProtectionType.complete -eristyssalauksella."
+            },
+            {
+              "q": "Miten vaihdan kielen tai palautan VaultScan Pron?",
+              "a": "Avaa Asetukset → Kieli saadaksesi Järjestelmän oletuksen + 23 kieltä, ja käytä kohtaa Asetukset → Palauta ostot alun perin käyttämälläsi Apple ID:llä."
+            }
+          ]
+        }
+      ]
+    },
+    "beamremote": {
+      "intro": "Apua Wi-Fi-TV:n löytämiseen, Paikallinen verkko -käyttöoikeuksiin, Wake-on-LANiin ja Pron palauttamiseen.",
+      "groups": [
+        {
+          "title": "Yhdistäminen televisioosi",
+          "items": [
+            {
+              "q": "Miksi älytelevisioni ei näy haun aikana?",
+              "a": "Varmista, että iPhonesi ja televisiosi ovat samassa kotisi Wi-Fi-verkossa (ei vieras-VLANissa) ja että Paikallinen verkko -lupa on päällä kohdassa iOS Asetukset → BeamRemote. Jotkin televisiot edellyttävät myös IP- tai mobiiliohjauksen ottamista käyttöön television asetuksista."
+            },
+            {
+              "q": "Mitä voin käyttää ilmaiseksi ennen päivittämistä?",
+              "a": "Täydet peruskaukosäätimen painikkeet (Virta, Äänenvoimakkuus, Mykistys, Kanava, Suuntapainikkeet, Valitse, Takaisin, Koti, Lähde ja Toisto) toimivat täysin ilmaiseksi ja ilman mainoksia 1 televisiolla, jotta voit varmistaa yhteensopivuuden ensin."
+            }
+          ]
+        },
+        {
+          "title": "Wake-on-LAN ja ostot",
+          "items": [
+            {
+              "q": "Miten otan Wake-on-LANin käyttöön?",
+              "a": "Avaa televisiosi Laiteasetukset BeamRemotessa ja syötä sen Ethernet- tai Wi-Fi-MAC-osoite (sekä ota televisiostasi tarvittaessa käyttöön Wake on Wireless / Mobile Power On)."
+            },
+            {
+              "q": "Miten vaihdan kielen tai palautan BeamRemote Pron?",
+              "a": "Avaa Asetukset → Kieli valitaksesi Järjestelmän oletuksen + 23 kielen välillä, tai napauta Palauta ostot ollessasi kirjautuneena oston tehneellä Apple ID:llä."
+            }
+          ]
+        }
+      ]
+    },
+    "signalping": {
+      "intro": "Apua Bluetooth-tutkaseurantaan, lähetystehon kalibrointiin, valinnaisiin Viimeksi nähty -karttamerkkeihin ja Prohon.",
+      "groups": [
+        {
+          "title": "Kadonneiden Bluetooth-laitteiden etsiminen",
+          "items": [
+            {
+              "q": "Miksi kadonnut nappikuulokkeeni näyttää yleisen nimen tai katoaa kotelonsa sisällä?",
+              "a": "Useimmat kuulokkeet siirtyvät lepotilaan latauskotelon sulkeutuessa, ja iOS CoreBluetooth käyttää yksityisyyttä suojaavia paikallisia UUID-tunnisteita. Kävele hitaasti kadonneen laitteen kotelo auki tai laite hereillä noin 10 metrin säteellä."
+            },
+            {
+              "q": "Pitääkö minun antaa Sijainti-lupa skannatakseni?",
+              "a": "Ei. Reaaliaikainen BLE-skannaus ja kaikuluotaimen kaltainen etäisyysseuranta tarvitsevat vain Bluetooth-luvan. Sijainti on valinnainen ja sitä käytetään vain, kun napautat kartalla Lisää viimeksi nähty -merkki."
+            }
+          ]
+        },
+        {
+          "title": "Kalibrointi ja ostot",
+          "items": [
+            {
+              "q": "Miten 1 metrin TX-tehon kalibrointi auttaa?",
+              "a": "Pidä tunnettua laitettasi 1 metrin päässä ja napauta Kalibroi Tarkastajassa, jotta etäisyysarviot mukautuvat juuri sinun kuulokkeisiisi, kelloosi tai kynääsi."
+            },
+            {
+              "q": "Miten vaihdan kielen tai palautan SignalPing Pron?",
+              "a": "Siirry kohtaan Asetukset → Kieli saadaksesi Järjestelmän oletuksen + 23 kieltä, tai napauta Palauta ostot alkuperäisellä Apple ID:lläsi."
+            }
+          ]
+        }
+      ]
+    },
+    "decibellab": {
+      "intro": "Apua reaaliaikaiseen dBA/dBC/dBZ-mittaukseen, mikrofonin kalibrointiin, tarkkuusrajoihin ja PDF-todisteraportteihin.",
+      "groups": [
+        {
+          "title": "Mittaus ja kalibrointi",
+          "items": [
+            {
+              "q": "Ovatko DecibelLabin lukemat sertifioituja lakisääteiseen tai työturvallisuuden (kuten OSHA) mukaiseen käyttöön?",
+              "a": "Eivät. DecibelLab käyttää iPhonesi sisäänrakennettua MEMS-mikrofonia sekä määrittämääsi kalibrointipoikkeamaa. Se on tehty henkilökohtaiseen, ympäristön ja tiedolliseen käyttöön, ei sertifioitua luokan 1 tai luokan 2 lakisääteistä noudattamista varten."
+            },
+            {
+              "q": "Tallentaako tai säilyttääkö DecibelLab mikrofonin ääntä?",
+              "a": "Ei koskaan. Äänipuskurit analysoidaan matemaattisesti väliaikaisessa muistissa desibelitasoja ja FFT-spektrejä varten ja hylätään välittömästi."
+            }
+          ]
+        },
+        {
+          "title": "Kalibrointi, kielet ja ostot",
+          "items": [
+            {
+              "q": "Miten kalibroin iPhoneni mikrofonin?",
+              "a": "Vertaa vertailumittariin tasaisessa äänitilassa ja säädä mikrofonin kalibrointipoikkeamaa (-15 dB – +15 dB) Asetuksissa tai mittaripaneelissa."
+            },
+            {
+              "q": "Miten vaihdan kielen tai palautan DecibelLab Pron?",
+              "a": "Avaa Asetukset → Kieli (Järjestelmän oletus + 23 kieltä) tai napauta Palauta ostot ostossa käytetyllä Apple ID:llä."
+            }
+          ]
+        }
+      ]
+    },
+    "clipslim": {
+      "intro": "Apua yksittäisten ja erävideoiden pakkaamiseen, esiasetuksiin, alkuperäistiedostojen turvallisuuteen ja Pron palauttamiseen.",
+      "groups": [
+        {
+          "title": "Pakkaus ja videoiden turvallisuus",
+          "items": [
+            {
+              "q": "Korvaako tai poistaako ClipSlim alkuperäisen videoni?",
+              "a": "Ei. ClipSlim pakkaa uuden kopion paikallisesti Apple AVFoundationin avulla ja tallentaa pakatun tiedoston Kuvat-kirjastoon pitäen alkuperäisen koskemattomana, ellet nimenomaisesti valitse poistaa sitä."
+            },
+            {
+              "q": "Miksi hyvin lyhyt tai jo pakattu klippi pieneni vähemmän?",
+              "a": "Pienellä bittinopeudella jo koodatuissa tai lyhytkestoisissa videoissa on vähemmän karsittavaa dataa. Tarkista arvioitu tulostiedoston koko ennen pakkaamista."
+            }
+          ]
+        },
+        {
+          "title": "Offline-käyttö, kielet ja ostot",
+          "items": [
+            {
+              "q": "Ovatko kaikki yhden videon esiasetukset ilmaisia?",
+              "a": "Kyllä. Kaikki 4 yhden videon esiasetusta toimivat täysin ilmaiseksi ilman nettiä, mainoksia tai vesileimoja. Pro avaa eräjonot ja mukautetut vientiasetukset."
+            },
+            {
+              "q": "Miten vaihdan kielen tai palautan ClipSlim Pron?",
+              "a": "Avaa Asetukset → Kieli saadaksesi Järjestelmän oletuksen + 23 kieltä, ja napauta Palauta ostot alkuperäisellä Apple ID:lläsi milloin tahansa."
+            }
+          ]
+        }
+      ]
+    },
+    "hushdrift": {
+      "intro": "Apua proseduraalisiin äänigeneraattoreihin, monikerrosmiksauksiin, uniajastimiin, taustaääneen ja Prohon.",
+      "groups": [
+        {
+          "title": "Proseduraalinen ääni ja uniajastin",
+          "items": [
+            {
+              "q": "Miksi HushDriftissä ei ole kuultavia silmukkasaumoja?",
+              "a": "Lyhyiden MP3-tiedostojen toistamisen sijaan HushDrift syntetisoi valkoista, vaaleanpunaista, ruskeaa ja vihreää kohinaa sekä tuuletin-, sade-, valtameri-, matkustamo- ja sydämenlyöntiääniä reaaliajassa RAM-muistissa."
+            },
+            {
+              "q": "Jatkuuko äänen toisto, kun lukitsen iPhoneni?",
+              "a": "Kyllä. HushDrift käyttää iOS-taustaääntä ja tukee lukitusnäytön mediasäätimiä sekä pehmeästi häipyviä uniajastimia."
+            }
+          ]
+        },
+        {
+          "title": "Tietosuoja, kielet ja ostot",
+          "items": [
+            {
+              "q": "Vaatiiko HushDrift mikrofonin tai mitään laitteistolupia?",
+              "a": "Ei. HushDrift ei pyydä mitään laitteisto- tai seurantalupia ja toimii 100 % ilman nettiä."
+            },
+            {
+              "q": "Miten vaihdan kielen tai palautan HushDrift Pron?",
+              "a": "Avaa Asetukset → Kieli (Järjestelmän oletus + 23 kieltä) tai napauta Palauta ostot oston tehneellä Apple ID:llä."
+            }
+          ]
+        }
+      ]
+    },
+    "shiftledger": {
+      "intro": "Apua työaikaleimauksen seurantaan, ylityö- ja veroarvioihin, valinnaisiin geoaitoihin, CSV/PDF-tuntilistoihin ja Prohon.",
+      "groups": [
+        {
+          "title": "Vuorot, geoaidat ja arviot",
+          "items": [
+            {
+              "q": "Pitääkö minun ottaa Sijainti käyttöön leimatakseni sisään ja ulos?",
+              "a": "Ei. Manuaalinen sisään- ja ulosleimaus, tauot ja ylityölaskelmat toimivat ilman sijaintilupaa. Sijainti on valinnainen ja sitä käytetään vain, jos otat työpaikan geoaitaleimausmuistutukset käyttöön Pro-versiossa."
+            },
+            {
+              "q": "Ovatko nettopalkka- ja veroluvut virallisia palkanlaskentalukuja?",
+              "a": "Eivät. Ylityö- ja veroluvut ovat arvioita, jotka lasketaan antamistasi palkoista ja vähennyksistä. Tarkista palkkakuitit aina työnantajasi virallisista laskelmista."
+            }
+          ]
+        },
+        {
+          "title": "Varmuuskopiot, kielet ja ostot",
+          "items": [
+            {
+              "q": "Miten vien tuntilistan PDF:nä tai CSV:nä?",
+              "a": "Avaa Pro-versiossa Palkkanäkymät tai Tuntilistat ja napauta Vie PDF-tuntilista tai Vie CSV, tai luo häviötön JSON-varmuuskopio Asetuksissa."
+            },
+            {
+              "q": "Miten vaihdan kielen tai palautan ShiftLedger Pron?",
+              "a": "Avaa Asetukset → Kieli saadaksesi Järjestelmän oletuksen + 23 kieltä, ja napauta Palauta ostot alkuperäisellä Apple ID:lläsi."
+            }
+          ]
+        }
+      ]
+    },
+    "cribnote": {
+      "intro": "Apua syöttö- ja uniajastimiin, WHO-kasvukäyriin, palvelimettomaan kumppanisynkronointiin, lääkäri-PDF:iin ja Prohon.",
+      "groups": [
+        {
+          "title": "Seuranta, WHO-käyrät ja kumppanisynkronointi",
+          "items": [
+            {
+              "q": "Ovatko WHO:n kasvupersentiilit ja hereilläolojaksot lääketieteellisiä ohjeita?",
+              "a": "Eivät. WHO:n 0–24 kuukauden persentiilit (P3, P50, P97) ja ikäkohtaiset hereilläolojaksot ovat vain tiedollisia viitetyökaluja. Kysy lastenlääkäriltäsi tai neuvolasta lääketieteellisiä neuvoja tai diagnoosia varten."
+            },
+            {
+              "q": "Miten palvelimeton kumppanisynkronointi toimii?",
+              "a": "CribNote Prolla viet siirrettävän .cribnote-synkronointipaketin ja lähetät sen AirDropin, Viestien tai iCloud Driven kautta. Kumppanisi avaa tai tuo tiedoston yhdistääkseen merkinnät siististi ilman pilvitilejä."
+            }
+          ]
+        },
+        {
+          "title": "Ilmaisversio, kielet ja ostot",
+          "items": [
+            {
+              "q": "Mikä pysyy CribNotessa ilmaisena ikuisesti?",
+              "a": "Rajaton syöttöjen, unen, vaippojen, pumppauksen ja kasvumerkintöjen seuranta yhdelle vauvaprofiilille pysyy ilmaisena ikuisesti ilman mainoksia."
+            },
+            {
+              "q": "Miten vaihdan kielen tai palautan CribNote Pron?",
+              "a": "Avaa Asetukset → Kieli (Järjestelmän oletus + 23 kieltä) tai napauta Palauta ostot oston tehneellä Apple ID:llä."
+            }
+          ]
+        }
+      ]
+    },
+    "aegisvault": {
+      "intro": "Apua AES-256-salaukseen, Face ID:hen, kaksoisholvin harhautus-PINiin, .aegisvault-varmuuskopioihin ja Pron palauttamiseen.",
+      "groups": [
+        {
+          "title": "Salaus, harhautus-PIN ja varmuuskopiot",
+          "items": [
+            {
+              "q": "Miten kaksoisholvin harhautus-PIN toimii?",
+              "a": "Pro-versiossa erillisen harhautus-PIN-koodin asettaminen (samanpituisena kuin ensisijainen PIN) avaa eristetyn toissijaisen holvin omalla salausavaimellaan ilman pääsyä ensisijaisiin kohteisiisi."
+            },
+            {
+              "q": "Voiko HelpfulBench nollata PIN-koodini, jos unohdan sen?",
+              "a": "Ei. Koska AegisVault salaa kaiken paikallisesti ilman palvelimia tai tilejä, emme voi palauttaa unohtuneita PIN-koodeja tai .aegisvault-varmuuskopioiden salasanoja. Säilytä turvallinen kopio tunnuksistasi ja arkistoistasi."
+            }
+          ]
+        },
+        {
+          "title": "Ilmaisversio, kielet ja ostot",
+          "items": [
+            {
+              "q": "Mikä pysyy AegisVaultissa ilmaisena?",
+              "a": "Jopa 50 salattua kohdetta, 2 albumia, Face ID / PIN -lukitus ja välitön sovelluksenvalitsimen yksityisyysverho pysyvät ilmaisina ikuisesti ilman mainoksia."
+            },
+            {
+              "q": "Miten vaihdan kielen tai palautan AegisVault Pron?",
+              "a": "Avaa Asetukset → Kieli (Järjestelmän oletus + 23 kieltä) tai napauta Palauta ostot ostossa käytetyllä Apple ID:llä."
+            }
+          ]
+        }
+      ]
+    },
+    "cuelens": {
+      "intro": "Apua Voice Sync -vieritykseen, 1080p/4K-video-ottoihin, käsikirjoitusten tuontiin, Bluetooth-kauko-ohjaimiin ja Prohon.",
+      "groups": [
+        {
+          "title": "Teleprompteri ja Voice Sync",
+          "items": [
+            {
+              "q": "Lähettääkö Voice Sync ääntäni pilvipalvelimille tekstitystä varten?",
+              "a": "Ei. CueLens käyttää Applen laitteella toimivaa SFSpeechRecognizer-kohdistusta, joten käsikirjoitus seuraa puhenopeuttasi paikallisesti ja keskeytyy automaattisesti hiljaisuuden aikana."
+            },
+            {
+              "q": "Mitä tiedostomuotoja voin tuoda paikallisesti?",
+              "a": "Voit tuoda .txt-, .md-, .rtf- ja .pdf-käsikirjoituksia suoraan Tiedostoista tai iCloud Drivestä, ja 1080p-tallennus, ottojen tallentaminen sekä 1 WPM:n nopeussäätö ovat ilmaisia jopa 5 käsikirjoitukselle."
+            }
+          ]
+        },
+        {
+          "title": "Kuvat-vienti, kielet ja ostot",
+          "items": [
+            {
+              "q": "Miksi CueLens pyytää vain tallennusoikeutta Kuvat-kirjastoon?",
+              "a": "CueLens tarvitsee luvan vain valmiiden video-ottojesi tallentamiseen kuvakirjastoosi — se ei koskaan lue olemassa olevia kuviasi."
+            },
+            {
+              "q": "Miten vaihdan kielen tai palautan CueLens Pron?",
+              "a": "Avaa Asetukset → Kieli saadaksesi Järjestelmän oletuksen + 23 kieltä, ja napauta Palauta ostot alkuperäisellä Apple ID:lläsi milloin tahansa."
             }
           ]
         }

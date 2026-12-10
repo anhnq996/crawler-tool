@@ -1,7 +1,94 @@
 {
+  "appMeta": {
+    "pulselog": {
+      "category": "Sağlık",
+      "short": "Tansiyon günlüğü",
+      "tagline": "Tansiyonunuzu saniyeler içinde kaydedin ve doktorunuzun okuyabileceği eğilimleri görün.",
+      "description": "Ölçümleri kaydedin, notlar ekleyin ve randevular için temiz bir PDF dışa aktarın. Her şey sunucularda değil, iPhone'unuzda saklanır."
+    },
+    "closetcraft": {
+      "category": "Yaşam Tarzı",
+      "short": "Dijital dolap ve kombin planlayıcı",
+      "tagline": "Sahip olduğunuz kıyafetleri gerçekten giyeceğiniz kombinlere dönüştürün.",
+      "description": "Gardırobunuzu kataloglayın, kombinler oluşturun ve unuttuğunuz parçaları yeniden keşfedin. Dolabınız gizli kalır."
+    },
+    "kanso": {
+      "category": "Finans",
+      "short": "Abonelik ve ücretsiz deneme takipçisi",
+      "tagline": "Her yenilemeyi ve ücretsiz denemeyi ücret kesilmeden önce yakalayın.",
+      "description": "Abonelikleri manuel ekleyin, her yenilemeden önce hatırlatıcı alın ve iptal ederek ne kadar tasarruf ettiğinizi görün. Banka girişi gerekmez.",
+      "highlightLabel": "Tasarrufu takip eder"
+    },
+    "cleanroll": {
+      "category": "Fotoğraf ve Video",
+      "short": "Gizli fotoğraf ve video temizleyici",
+      "tagline": "Tek bir fotoğraf bile yüklemeden yinelenenleri, bulanık çekimleri ve büyük videoları cihazda bulun.",
+      "description": "Fotoğraf Arşivinizi Apple Vision ile yerel olarak tarayın, bekletilen öğeleri İnceleme Kutusu'ndan istediğiniz zaman ücretsiz kurtarın ve reklamsız alan açın."
+    },
+    "vaultscan": {
+      "category": "Üretkenlik",
+      "short": "Çevrimdışı PDF tarayıcı ve OCR",
+      "tagline": "Kağıt belgeleri tarayın, cihaz içinde OCR çalıştırın ve çevrimdışı olarak filigransız PDF'ler dışa aktarın.",
+      "description": "VisionKit ile çok sayfalı belgeler tarayın, yerel arşivinizi Face ID ile kilitleyin ve bulut hesapları olmadan temiz PDF'ler dışa aktarın."
+    },
+    "beamremote": {
+      "category": "Araçlar",
+      "short": "Evrensel Wi-Fi TV kumandası",
+      "tagline": "Ev Wi-Fi ağınız üzerinden Smart TV'leri sıfır reklam, giriş gerektirmeyen yapı ve ücretsiz tam temel kontrollerle yönetin.",
+      "description": "Ev ağınızdaki Samsung, LG, Roku ve Android TV'leri Bonjour aracılığıyla bulun ve komutları doğrudan ev Wi-Fi ağınız üzerinden gönderin."
+    },
+    "signalping": {
+      "category": "Araçlar",
+      "short": "Çevrimdışı Bluetooth cihaz bulucu",
+      "tagline": "Canlı sinyal gücünü kullanarak yakındaki kulaklıkları, kalemleri ve BLE aksesuarlarını çevrimdışı bulun.",
+      "description": "iPhone'unuzda Bluetooth Low Energy cihazlarını canlı mesafe ipuçları ve isteğe bağlı cihaz içi son görülme harita raptiyeleriyle yerel olarak tarayın."
+    },
+    "decibellab": {
+      "category": "Araçlar",
+      "short": "Gerçek zamanlı desibel ve spektrum ölçer",
+      "tagline": "Ses kaydı yapmadan canlı ses düzeylerini ve FFT frekans spektrumlarını doğrudan bellekte ölçün.",
+      "description": "Kişisel ve bilgilendirici referans amacıyla Accelerate vDSP filtrelerini kullanarak cihazda dBA, dBC ve dBZ ses basıncı düzeylerini izleyin."
+    },
+    "clipslim": {
+      "category": "Fotoğraf ve Video",
+      "short": "Cihaz içi video sıkıştırıcı",
+      "tagline": "Büyük iPhone videolarını Apple AVFoundation ile çevrimdışı ve sıfır bulut yüklemesiyle küçültün.",
+      "description": "Tekli klipleri veya toplu videoları iPhone'unuzda yerel olarak sıkıştırın, tahmini çıktı boyutlarını önizleyin ve sıkıştırılmış kopyaları Fotoğraflar'a kaydedin."
+    },
+    "hushdrift": {
+      "category": "Sağlık",
+      "short": "Prosedürel beyaz gürültü ve uyku sesleri",
+      "tagline": "Hiçbir izin gerektirmeden, gerçek zamanlı olarak cihazda kesintisiz uyku ses ortamları sentezleyin.",
+      "description": "RAM içinde prosedürel beyaz, pembe, kahverengi ve yeşil gürültüyü yağmur, okyanus ve fan üreteçleriyle harmanlayın; yumuşak kısılan uyku zamanlayıcıları kullanın."
+    },
+    "shiftledger": {
+      "category": "Üretkenlik",
+      "short": "Gizli çalışma saatleri ve vardiya takipçisi",
+      "tagline": "iPhone'unuzda vardiyaları, molaları, fazla mesaiyi ve isteğe bağlı yerel iş yeri konum sınırlarını takip edin.",
+      "description": "Çalışma saatlerini ve tahmini kazançları SwiftData'da gizli tutun; isteğe bağlı cihaz içi konum sınırı hatırlatıcıları ve CSV ya da PDF çalışma çizelgeleri edinin."
+    },
+    "cribnote": {
+      "category": "Yaşam Tarzı",
+      "short": "Gizli bebek beslenme, uyku ve büyüme günlüğü",
+      "tagline": "Beslenmeleri, uykuları, bez değişimlerini ve WHO büyüme yüzdeliklerini hesap veya reklam olmadan gizlice takip edin.",
+      "description": "Her beslenme, şekerleme, bez ve büyüme kaydını çocuk doktoru PDF raporları ve isteğe bağlı dosya tabanlı eş eşzamanlama ile iPhone'unuzda yerel tutun."
+    },
+    "aegisvault": {
+      "category": "Araçlar",
+      "short": "AES-256 şifreli fotoğraf ve video kasası",
+      "tagline": "Özel fotoğrafları ve videoları Apple CryptoKit AES-GCM şifrelemesi ve Face ID ile kilitleyin.",
+      "description": "Hassas medyayı Face ID, Uygulama Değiştirici Gizlilik Perdesi, isteğe bağlı Sahte PIN alanı ve şifreli yedeklerle yerel olarak koruyun."
+    },
+    "cuelens": {
+      "category": "Fotoğraf ve Video",
+      "short": "Cihaz içi teleprompter ve ses eşzamanlama",
+      "tagline": "Cihaz içi konuşma kaydırmalı yüzen bir metnin arkasında 1080p veya 4K video kaydedin.",
+      "description": "Metinleri yerel olarak içe aktarın, kaydırmayı 1 WPM hassasiyetle ayarlayın ve Apple'ın cihaz içi Konuşma Tanıma özelliğiyle eller serbest kaydırın."
+    }
+  },
   "privacy": {
     "pulselog": {
-      "updated": "1 Aralık 2026",
+      "updated": "10 Aralık 2026",
       "summary": [
         "Kişisel veri toplanmaz",
         "Reklam veya analitik SDK'sı yok",
@@ -10,40 +97,40 @@
       "sections": [
         {
           "id": "data-collection",
-          "title": "1. Topladığımız veriler",
+          "title": "1. Yerel veri depolama ve sıfır izleme",
           "body": [
-            "PulseLog hesap, e-posta adresi veya oturum açma gerektirmez. Tansiyon ölçümlerinizi, nabız kayıtlarınızı, ilaçlarınızı, notlarınızı veya aile profillerinizi depolayan sunucular çalıştırmıyoruz.",
-            "Tüm ölçümler ve profil ayrıntıları, Apple SwiftData kullanılarak iPhone'unuzda yerel olarak saklanır."
+            "PulseLog hesap, e-posta adresi veya oturum açma gerektirmez. Tansiyon ölçümlerinizi, nabız kayıtlarınızı, ilaçlarınızı, notlarınızı veya aile profillerinizi depolayan sunucular çalıştırmıyoruz; asla veri satmıyor, reklam veya analitik SDK'ları gömmüyoruz.",
+            "Tüm ölçümler ve profil ayrıntıları, Apple SwiftData kullanılarak iPhone'unuzda yerel olarak saklanır. Yerel tercihler (seçtiğiniz dil dahil) ve özet araç takımı (widget) anlık görüntüleri, Ana Ekran ve Kilit Ekranı araç takımlarının çevrimdışı çalışması için yalnızca cihazınızda Apple UserDefaults ve uygulamanın App Group kapsayıcısında (group.com.helpfulbench.bptracker) saklanır."
           ]
         },
         {
           "id": "apple-health",
-          "title": "2. Apple Sağlık verileri",
+          "title": "2. Apple Sağlık verileri ve bildirimler",
           "body": [
             "Apple Sağlık entegrasyonu varsayılan olarak kapalıdır. Ayarlar'dan çift yönlü eşzamanlamayı etkinleştirmeyi seçerseniz PulseLog, cihazınızda doğrudan Apple HealthKit ile kan basıncı ve kalp atış hızı örneklerini okur ve yazar.",
-            "Sağlık verileri asla reklam veya analitik amacıyla kullanılmaz ve üçüncü taraflarla paylaşılmaz."
+            "Sağlık verileri asla reklam veya analitik amacıyla kullanılmaz ve üçüncü taraflarla paylaşılmaz. İsteğe bağlı sabah, akşam ve ilaç hatırlatıcıları iOS UserNotifications üzerinden cihazda yerel olarak çalışır."
           ]
         },
         {
           "id": "camera-photos",
           "title": "3. Kamera ve fotoğraf arşivi (cihaz ekranı OCR)",
           "body": [
-            "Bir tansiyon cihazı ekranını taradığınızda görüntü işleme Apple Vision kullanılarak %100 cihaz üzerinde çalışır. Cihazınızın fotoğrafları sayıları okumak için bellekte işlenir ve asla harici sunuculara yüklenmez veya saklanmaz."
+            "Bir tansiyon cihazı ekranını taradığınızda görüntü işleme Apple Vision kullanılarak %100 cihaz üzerinde çalışır. Cihazınızın fotoğrafları sayıları okumak için bellekte işlenir ve asla harici sunuculara yüklenmez veya saklanmaz. İsteğe bağlı Face ID / Touch ID kilidi cihazda Apple LocalAuthentication kullanır."
           ]
         },
         {
           "id": "purchases",
-          "title": "4. Satın alımlar ve yedeklemeler",
+          "title": "4. StoreKit 2 satın alımları, dışa aktarım ve silme",
           "body": [
-            "Uygulama içi satın alımlar (PulseLog Pro Ömür Boyu veya Yıllık) tamamen Apple StoreKit tarafından işlenir. Ödeme kartı bilgilerinizi asla görmeyiz.",
-            "Bir Doktor PDF raporu, CSV veya JSON yedeği dışa aktarırsanız, dosya yalnızca iOS Paylaşım Sayfası aracılığıyla açıkça gönderdiğiniz yere gider."
+            "Uygulama içi satın alımlar (Family Sharing destekli PulseLog Pro Ömür Boyu veya otomatik yenilenen Yıllık Pro aboneliği) yalnızca Apple StoreKit 2 tarafından işlenir. Ödeme kartı bilgilerinizi asla görmeyiz. Yıllık abonelikler, Apple ID Hesap Ayarlarınızda mevcut dönemin bitiminden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir.",
+            "Bir Doktor PDF raporu, CSV veya JSON yedeği dışa aktarırsanız, dosya yalnızca iOS Paylaşım Sayfası aracılığıyla açıkça gönderdiğiniz yere gider. Tüm kayıtları istediğiniz zaman Ayarlar'dan veya uygulamayı silerek kaldırabilirsiniz."
           ]
         },
         {
           "id": "medical-note",
           "title": "5. Tıbbi yardımcı bildirimi",
           "body": [
-            "PulseLog, doğrulanmış bir manşonlu tansiyon cihazıyla yapılan ölçümler için kişisel bir kayıt defteridir. Telefon kameranızla tansiyon ölçmez ve tıbbi tanı sağlamaz."
+            "PulseLog, doğrulanmış bir manşonlu tansiyon cihazıyla yapılan ölçümler için kişisel bir kayıt defteridir. Telefon kameranızla veya parmağınızla tansiyon ölçmez ve tıbbi tanı sağlamaz."
           ]
         },
         {
@@ -56,7 +143,7 @@
       ]
     },
     "closetcraft": {
-      "updated": "1 Aralık 2026",
+      "updated": "10 Aralık 2026",
       "summary": [
         "Kıyafet fotoğrafları cihazda kalır",
         "Sosyal izleme veya reklam yok",
@@ -65,44 +152,44 @@
       "sections": [
         {
           "id": "data-collection",
-          "title": "1. Topladığımız veriler",
+          "title": "1. Yerel veri depolama ve sıfır izleme",
           "body": [
-            "ClosetCraft sıfır hesap oluşturma gerektirir ve hiçbir kişisel profil verisi, analitik olayı veya reklam tanımlayıcısı toplamaz.",
-            "Kıyafet kataloğunuz, kesilmiş görselleriniz, kombinleriniz, giyim takviminiz ve seyahat valiz listeleriniz iPhone'unuzda yerel olarak saklanır."
+            "ClosetCraft sıfır hesap oluşturma gerektirir ve hiçbir kişisel profil verisi, analitik olayı veya reklam tanımlayıcısı toplamaz; asla veri satmaz ve üçüncü taraf izleme SDK'ları içermez.",
+            "Kıyafet kataloğunuz, kesilmiş görselleriniz, kombinleriniz, giyim takviminiz ve seyahat valiz listeleriniz iPhone'unuzda SwiftData içinde yerel olarak saklanır. Yerel tercihler ve Ana/Kilit Ekranı araç takımı özetleri yalnızca cihazınızda Apple UserDefaults ve uygulamanın App Group kapsayıcısında (group.com.helpfulbench.outfitplanner) kalır."
           ]
         },
         {
           "id": "camera-photos",
-          "title": "2. Fotoğraflar ve cihaz içi arka plan kaldırma",
+          "title": "2. Kamera, Fotoğraflar ve cihaz içi arka plan kaldırma",
           "body": [
-            "Giysi kesme işlemi Apple Vision (VNGenerateForegroundInstanceMaskRequest) kullanılarak doğrudan iPhone'unuzda çalışır. Fotoğraflar asla bulut sunucularına veya harici yapay zeka API'lerine yüklenmez."
+            "Kamera ve Fotoğraf Arşivi erişimi yalnızca kıyafet fotoğrafı eklemeyi seçtiğinizde kullanılır. Giysi kesme işlemi Apple Vision (VNGenerateForegroundInstanceMaskRequest) kullanılarak doğrudan iPhone'unuzda çalışır. Fotoğraflar asla bulut sunucularına veya harici yapay zeka API'lerine yüklenmez."
           ]
         },
         {
           "id": "backups",
-          "title": "3. Otomatik yerel anlık görüntüler ve dışa aktarımlar",
+          "title": "3. Otomatik yerel anlık görüntüler, dışa aktarım ve silme",
           "body": [
-            "ClosetCraft, kazara veri kaybını önlemek için cihazda dönüşümlü yerel kurtarma anlık görüntüleri tutar. CSV dışa aktarımları ve JSON yedeklemeleri yerel olarak oluşturulur ve yalnızca seçtiğiniz yere kaydedilir."
+            "ClosetCraft, kazara veri kaybını önlemek için cihazda dönüşümlü yerel kurtarma anlık görüntüleri tutar. CSV dışa aktarımları ve JSON yedeklemeleri yerel olarak oluşturulur ve yalnızca iOS Paylaşım Sayfası aracılığıyla seçtiğiniz yere kaydedilir. Tüm dolap verilerini istediğiniz zaman Ayarlar'dan veya uygulamayı kaldırarak silebilirsiniz."
           ]
         },
         {
           "id": "purchases",
-          "title": "4. Satın alımlar",
+          "title": "4. StoreKit 2 satın alımları ve iptal",
           "body": [
-            "ClosetCraft Pro (Ömür Boyu veya Yıllık), Ömür Boyu sürüm için isteğe bağlı Family Sharing ile Apple App Store / StoreKit 2 üzerinden güvenli bir şekilde işlenir."
+            "ClosetCraft Pro (isteğe bağlı Family Sharing özellikli Ömür Boyu veya otomatik yenilenen Yıllık abonelik), Apple App Store / StoreKit 2 üzerinden güvenli biçimde işlenir. Ödeme bilgilerinizi asla görmeyiz. Yıllık planlar, Apple ID Hesap Ayarlarınızda yenilemeden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir."
           ]
         },
         {
           "id": "contact",
           "title": "5. İletişim",
           "body": [
-            "Verileriniz veya yedeklemeleriniz konusunda yardıma mı ihtiyacınız var? support@helpfulbench.com adresine e-posta gönderin."
+            "Verileriniz veya yedeklemeleriniz konusunda yardıma mı ihtiyacınız var? support@helpfulbench.com adresine e-posta gönderin; 2 iş günü içinde yanıt veririz."
           ]
         }
       ]
     },
     "kanso": {
-      "updated": "1 Aralık 2026",
+      "updated": "10 Aralık 2026",
       "summary": [
         "Sıfır banka girişi",
         "Sıfır reklam veya izleyici",
@@ -111,37 +198,512 @@
       "sections": [
         {
           "id": "data-collection",
-          "title": "1. Topladığımız veriler",
+          "title": "1. Yerel veri depolama ve sıfır izleme",
           "body": [
-            "Kanso asla bankanıza bağlanmaz, asla kart bilgilerinizi istemez ve asla hesap gerektirmez. Abonelikleriniz, ücretsiz denemeleriniz, fiyatlarınız ve tasarruf geçmişiniz iPhone'unuzda yerel olarak saklanır."
+            "Kanso asla bankanıza bağlanmaz, asla kart bilgilerinizi istemez ve asla hesap gerektirmez. Sıfır reklam veya analitik SDK'sı gömer ve kullanıcı verilerini asla satmayız.",
+            "Abonelikleriniz, ücretsiz denemeleriniz, fiyatlarınız ve tasarruf geçmişiniz iPhone'unuzda yerel olarak saklanır. Yerel araç takımı anlık görüntüleri ve dil tercihleri cihazda Apple UserDefaults ve Kanso'nun App Group kapsayıcısında (group.com.helpfulbench.subtracker) kalır."
           ]
         },
         {
           "id": "receipt-scan",
-          "title": "2. Fiş ve ekran görüntüsü tarayıcı",
+          "title": "2. Kamera ve cihaz içi fiş tarayıcı",
           "body": [
-            "Bir App Store ekran görüntüsü veya fiş taradığınızda metin tanıma Apple Vision OCR kullanılarak %100 yerel olarak iPhone'unuzda çalışır. Fiş görüntüleri hiçbir yere yüklenmez."
+            "Kamerayı kullandığınızda veya bir App Store ekran görüntüsü ya da fiş seçtiğinizde metin tanıma Apple Vision OCR kullanılarak %100 yerel olarak iPhone'unuzda çalışır. Fiş görüntüleri hiçbir yere yüklenmez."
           ]
         },
         {
           "id": "notifications",
-          "title": "3. Bildirimler",
+          "title": "3. Yerel bildirimler",
           "body": [
             "Deneme ve yenileme uyarıları iOS UserNotifications kullanılarak cihazınızda yerel olarak planlanır — hiçbir uzak anlık bildirim sunucusu abonelik listenizi almaz."
           ]
         },
         {
           "id": "purchases",
-          "title": "4. Satın alımlar ve dışa aktarımlar",
+          "title": "4. StoreKit 2 satın alımları, dışa aktarım ve silme",
           "body": [
-            "Kanso Pro satın alımları yalnızca Apple StoreKit tarafından işlenir. CSV ve JSON dışa aktarımları siz tetiklediğinizde cihaz üzerinde oluşturulur."
+            "Kanso Pro satın alımları (Family Sharing destekli Ömür Boyu veya otomatik yenilenen Yıllık abonelik) yalnızca Apple StoreKit 2 tarafından işlenir. Yıllık planlar, Apple ID Hesap Ayarları'nda yenileme tarihinden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir.",
+            "CSV ve JSON dışa aktarımları yalnızca siz tetiklediğinizde cihaz üzerinde oluşturulur. Tüm kayıtları istediğiniz zaman Ayarlar'dan veya uygulamayı silerek kaldırabilirsiniz."
           ]
         },
         {
           "id": "contact",
           "title": "5. İletişim",
           "body": [
-            "Sorularınız veya gizlilik talepleriniz mi var? support@helpfulbench.com adresine e-posta gönderin."
+            "Sorularınız veya gizlilik talepleriniz mi var? support@helpfulbench.com adresine e-posta gönderin; 2 iş günü içinde yanıt veririz."
+          ]
+        }
+      ]
+    },
+    "cleanroll": {
+      "updated": "10 Aralık 2026",
+      "summary": [
+        "%100 cihaz içi fotoğraf tarama",
+        "Sıfır reklam, izleyici veya yükleme",
+        "30 günlük Apple Photos güvenlik kutusu"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Yerel depolama ve sıfır izleme",
+          "body": [
+            "CleanRoll hesap, oturum açma veya e-posta adresi gerektirmez. Sunucu çalıştırmaz, veri satmaz ve hiçbir reklam, telemetri veya analitik SDK'sı içermeyiz.",
+            "Temizleme geçmişi, tarama önbellekleri ve günlük kota sayaçları iPhone'unuzda yerel olarak tutulur. Araç takımı özet metrikleri ve dil tercihleri yalnızca cihazınızda Apple UserDefaults ve CleanRoll'un App Group kapsayıcısında (group.com.helpfulbench.photocleaner) kalır."
+          ]
+        },
+        {
+          "id": "photo-library",
+          "title": "2. Fotoğraf Arşivi izni ve cihaz içi analiz",
+          "body": [
+            "CleanRoll, Fotoğraf Arşivi erişimini yalnızca yinelenenleri, benzer seri çekimleri, bulanık fotoğrafları, ekran görüntülerini ve büyük videoları gruplandırmak amacıyla Apple Vision, CoreGraphics ve AVFoundation kullanarak arşivinizi iPhone'unuzda yerel olarak incelemek için ister.",
+            "Hiçbir fotoğraf, küçük resim veya video karesi cihazınızdan ayrılmaz. Silinen medya önce 30 gün boyunca Apple Photos'un yerleşik Son Silinenler albümüne taşınır ve CleanRoll'un uygulama içi İnceleme Kutusu, silmeyi onaylamadan önce öğeleri istediğiniz zaman kurtarmanızı sağlar."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2 satın alımları, dışa aktarım ve silme",
+          "body": [
+            "CleanRoll Pro (Family Sharing destekli Ömür Boyu veya otomatik yenilenen Yıllık abonelik) yalnızca Apple StoreKit 2 üzerinden işlenir. Ödeme kartı bilgilerinizi asla görmeyiz. Yıllık planlar, Apple ID Hesap Ayarları'nda yenilemeden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir.",
+            "CSV temizleme günlükleri ve JSON yedeklemeleri yalnızca iOS Paylaşım Sayfası üzerinden dışa aktardığınızda yerel olarak oluşturulur. Tüm uygulama kayıtlarını istediğiniz zaman Ayarlar'dan veya uygulamayı silerek temizleyebilirsiniz."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. İletişim",
+          "body": [
+            "CleanRoll gizliliği hakkında sorularınız mı var? support@helpfulbench.com adresine e-posta gönderin; 2 iş günü içinde yanıt veririz."
+          ]
+        }
+      ]
+    },
+    "vaultscan": {
+      "updated": "10 Aralık 2026",
+      "summary": [
+        "Tam korumalı çevrimdışı kasa",
+        "Cihaz içi Vision OCR ve Face ID",
+        "Sıfır bulut yüklemesi veya filigran"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Yerel şifreli depolama ve sıfır izleme",
+          "body": [
+            "VaultScan sıfır hesap, sıfır analitik SDK'sı, sıfır reklam izleyicisi ve sıfır veri satışıyla tamamen çevrimdışı çalışır.",
+            "Taranan belgeler, klasörler, imzalar ve OCR metin dizinleri iPhone'unuzda iOS FileProtectionType.complete korumalı bir korumalı alan (sandbox) içinde yerel olarak saklanır. Araç takımı özetleri ve uygulama dil ayarları cihazda Apple UserDefaults ve VaultScan'in App Group kapsayıcısında (group.com.helpfulbench.pdfscanner) saklanır."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Kamera, Fotoğraf Arşivi ve Face ID izinleri",
+          "body": [
+            "Kamera erişimi VisionKit belge kenarı yakalamayı çalıştırır; Fotoğraf Arşivi erişimi mevcut belge görsellerini yerel PDF'lere aktarmanızı sağlar; Face ID / Touch ID (LocalAuthentication) cihazda belge kasanıza erişimi korur.",
+            "Metin tanıma (Apple Vision OCR) ve isteğe bağlı PDF parola şifrelemesi iPhone'unuzda %100 yerel olarak çalışır — taranan belgeler asla harici OCR API'lerine veya bulut sunucularına yüklenmez."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2 satın alımları, dışa aktarım ve silme",
+          "body": [
+            "VaultScan Pro (Family Sharing destekli Ömür Boyu veya otomatik yenilenen Yıllık abonelik) yalnızca Apple StoreKit 2 tarafından yürütülür. Yıllık abonelikler, Apple ID Hesap Ayarları'nda yenilemeden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir.",
+            "Filigransız PDF, JPEG, TXT, Markdown, CSV ve JSON dışa aktarımları yerel olarak oluşturulur ve yalnızca iOS Paylaşım Sayfası aracılığıyla seçtiğiniz yere paylaşılır. Belgeleri silmek veya uygulamayı kaldırmak yerel korumalı alandaki kopyaları kalıcı olarak siler."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. İletişim",
+          "body": [
+            "Gizlilik veya güvenlikle ilgili sorularınız mı var? support@helpfulbench.com adresine e-posta gönderin; 2 iş günü içinde yanıt veririz."
+          ]
+        }
+      ]
+    },
+    "beamremote": {
+      "updated": "10 Aralık 2026",
+      "summary": [
+        "Yalnızca yerel Wi-Fi TV kontrolü",
+        "Sıfır uzak sunucu veya izleyici",
+        "Temel kumanda reklamsız ve ücretsiz"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Yerel veri depolama ve sıfır izleme",
+          "body": [
+            "BeamRemote kayıt, hesap veya bulut köprüsü gerektirmez. Kullanım telemetrisi toplamaz, reklam SDK'ları gömmez veya hiçbir kullanıcı bilgisini satmayız.",
+            "Kaydedilen TV profilleri, isteğe bağlı Wake-on-LAN MAC adresleri ve kumanda makroları yalnızca iPhone'unuzda kalır. Araç takımı hızlı kumanda durumu ve dil tercihleri Apple UserDefaults ve BeamRemote'un App Group kapsayıcısında (group.com.helpfulbench.tvremote) yerel olarak kaydedilir."
+          ]
+        },
+        {
+          "id": "local-network",
+          "title": "2. Yerel Ağ ve Bonjour keşfi",
+          "body": [
+            "BeamRemote, iOS Yerel Ağ iznini ister ve Bonjour / SSDP hizmet keşfini yalnızca ev Wi-Fi ağınızdaki Smart TV'leri bulup doğrudan kontrol komutları (Samsung Tizen, LG webOS, Roku ECP, Wake-on-LAN ve Android TV yerel kullanılabilirlik denetimleri gibi) göndermek için kullanır.",
+            "Hiçbir ağ tarama sonucu, TV tanımlayıcısı veya kumanda tuş basımı yerel ağınızdan dışarı çıkmaz ya da HelpfulBench sunucularına ulaşmaz."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2 satın alımları, dışa aktarım ve silme",
+          "body": [
+            "BeamRemote Pro (Family Sharing destekli Ömür Boyu veya otomatik yenilenen Yıllık abonelik) yalnızca Apple StoreKit 2 üzerinden faturalandırılır. Yıllık planlar, Apple ID Hesap Ayarlarınızda yenilemeden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir.",
+            "CSV ve JSON cihaz yedekleri yalnızca istendiğinde cihaz üzerinde oluşturulur. Kayıtlı tüm TV'leri istediğiniz zaman Ayarlar'dan veya uygulamayı silerek temizleyebilirsiniz."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. İletişim",
+          "body": [
+            "Yerel ağ gizliliği hakkında sorularınız mı var? support@helpfulbench.com adresine e-posta gönderin; 2 iş günü içinde yanıt veririz."
+          ]
+        }
+      ]
+    },
+    "signalping": {
+      "updated": "10 Aralık 2026",
+      "summary": [
+        "Çevrimdışı Bluetooth BLE radarı",
+        "İsteğe bağlı cihaz içi harita raptiyeleri",
+        "Sıfır reklam veya konum takibi"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Yerel veri depolama ve sıfır izleme",
+          "body": [
+            "SignalPing hesap veya internet bağlantısı gerektirmez. Asla izleme sunucusu çalıştırmaz, kullanıcı verisi satmaz veya reklam ya da analitik SDK'ları gömmeyiz.",
+            "Kaydedilen Bluetooth aksesuarları, 1 metrelik TX güç kalibrasyonları, görülme kayıtları ve isteğe bağlı son görülme koordinatları yalnızca iPhone'unuzdaki SwiftData içinde kalır. Araç takımı özetleri ve dil tercihleri cihazda Apple UserDefaults ve SignalPing'in App Group kapsayıcısında (group.com.helpfulbench.bluetoothfinder) saklanır."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Bluetooth ve isteğe bağlı Konum izinleri",
+          "body": [
+            "Bluetooth izni (CoreBluetooth), yalnızca cihaz üzerinde yakındaki Bluetooth Low Energy sinyallerini taramak ve canlı sinyal gücünü (RSSI) ölçmek için kullanılır. Apple iOS, ham donanım MAC adresleri yerine dönen yerel UUID'ler sunar.",
+            "Kullanırken Konum izni tamamen isteğe bağlıdır ve yalnızca bir öğenin son algılandığı yeri cihaz içi haritaya kaydetmek için Son Görülme Raptiyesi Bırak'a dokunduğunuzda kullanılır. Konum reddedildiğinde bile canlı BLE taraması sorunsuz çalışır ve hiçbir konum geçmişi asla yüklenmez."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2 satın alımları, dışa aktarım ve silme",
+          "body": [
+            "SignalPing Pro (Family Sharing destekli Ömür Boyu veya otomatik yenilenen Yıllık abonelik) yalnızca Apple StoreKit 2 tarafından işlenir. Yıllık planlar, Apple ID Hesap Ayarları'nda yenilemeden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir.",
+            "İsteğe bağlı CSV ve JSON cihaz dışa aktarımları iOS Paylaşım Sayfası aracılığıyla yerel olarak oluşturulur. Kayıtlı tüm cihazları ve görülme günlüklerini istediğiniz zaman Ayarlar'dan veya uygulamayı silerek temizleyebilirsiniz."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. İletişim",
+          "body": [
+            "Bluetooth veya konum gizliliği hakkında sorularınız mı var? support@helpfulbench.com adresine e-posta gönderin; 2 iş günü içinde yanıt veririz."
+          ]
+        }
+      ]
+    },
+    "decibellab": {
+      "updated": "10 Aralık 2026",
+      "summary": [
+        "Hiçbir zaman ses kaydedilmez",
+        "Gerçek zamanlı cihaz içi FFT ölçümü",
+        "Kalibrasyonsuz bilgilendirme uyarısı"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Yerel veri depolama ve sıfır izleme",
+          "body": [
+            "DecibelLab sıfır hesap kaydı gerektirir ve sıfır reklam SDK'sı, sıfır analitik izleyicisi ve sıfır veri satışı içerir.",
+            "Kaydedilen ölçüm oturumları, dB istatistikleri, kalibrasyon sapmaları ve notlar iPhone'unuzda SwiftData içinde yerel olarak tutulur. Araç takımı özet anlık görüntüleri ve uygulama dil tercihleri cihazda Apple UserDefaults ve DecibelLab'in App Group kapsayıcısında (group.com.helpfulbench.decibelmeter) kalır."
+          ]
+        },
+        {
+          "id": "microphone",
+          "title": "2. Mikrofon izni ve sıfır ses kaydı",
+          "body": [
+            "DecibelLab, mikrofonunuzu yalnızca geçici bellekte gerçek zamanlı ses basıncı düzeylerini (dBA, dBC, dBZ) ve Accelerate vDSP FFT frekans spektrumlarını hesaplamak için kullanır.",
+            "Hiçbir ses örneği asla diske yazılmaz, kayıt olarak saklanmaz, konuşma açısından analiz edilmez veya ağ üzerinden iletilmez."
+          ]
+        },
+        {
+          "id": "calibration-disclaimer",
+          "title": "3. Akustik kalibrasyon ve mesleki olmayan kullanım uyarısı",
+          "body": [
+            "DecibelLab, düzeyleri yerleşik iOS MEMS mikrofon donanımı ile yapılandırdığınız manuel kalibrasyon sapmasını (-15 dB ile +15 dB arası) kullanarak hesaplar. Ölçümler yalnızca kişisel, çevresel ve bilgilendirici referans amaçlıdır.",
+            "DecibelLab sertifikalı Sınıf 1 (Class 1) veya Sınıf 2 (Class 2) bir ses düzeyi ölçer değildir ve yasal gürültü denetimi, mevzuat uyumu veya iş yeri mesleki güvenlik sertifikasyonu için kullanılmamalıdır."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. StoreKit 2 satın alımları, dışa aktarım ve silme",
+          "body": [
+            "DecibelLab Pro (Family Sharing destekli Ömür Boyu veya otomatik yenilenen Yıllık abonelik) yalnızca Apple StoreKit 2 tarafından yürütülür. Yıllık planlar, Apple ID Hesap Ayarları'nda yenilemeden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir.",
+            "PDF kanıt özetleri, CSV günlükleri ve JSON yedekleri siz dışa aktardığınızda cihaz üzerinde oluşturulur. Oturumları istediğiniz zaman uygulama içinden veya uygulamayı kaldırarak silebilirsiniz."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. İletişim",
+          "body": [
+            "Akustik gizlilikle ilgili sorularınız mı var? support@helpfulbench.com adresine e-posta gönderin; 2 iş günü içinde yanıt veririz."
+          ]
+        }
+      ]
+    },
+    "clipslim": {
+      "updated": "10 Aralık 2026",
+      "summary": [
+        "%100 çevrimdışı AVFoundation sıkıştırma",
+        "Orijinal videolara dokunulmaz",
+        "Sıfır reklam, hesap veya yükleme"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Yerel veri depolama ve sıfır izleme",
+          "body": [
+            "ClipSlim hesap veya oturum açma gerektirmez, sıfır reklam veya analitik SDK'sı gömer ve kullanıcı verilerini asla satmaz ya da iletmez.",
+            "Sıkıştırma geçmişi meta verileri, kayıtlı ön ayarlar ve toplam depolama tasarrufu iPhone'unuzda SwiftData içinde yerel olarak tutulur. Araç takımı durumu ve dil tercihleri yalnızca cihazınızda Apple UserDefaults ve ClipSlim'in App Group kapsayıcısında (group.com.helpfulbench.videocompressor) kalır."
+          ]
+        },
+        {
+          "id": "photos",
+          "title": "2. Fotoğraf Arşivi izinleri ve yerel işleme",
+          "body": [
+            "ClipSlim, Fotoğraf Arşivi erişimini yalnızca seçtiğiniz videoları yüklemek için ve yalnızca kaydetme erişimini (NSPhotoLibraryAddUsageDescription) istediğinizde sıkıştırılmış çıktı kliplerini Fotoğraf Arşivinize geri yazmak için ister.",
+            "Tüm kod dönüştürme işlemleri iPhone'unuzda Apple AVFoundation (AVAssetExportSession) aracılığıyla %100 yerel olarak çalışır. Silmeyi açıkça onaylamadığınız sürece orijinal videolar asla değiştirilmez veya kaldırılmaz."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2 satın alımları, dışa aktarım ve silme",
+          "body": [
+            "ClipSlim Pro (Family Sharing destekli Ömür Boyu veya otomatik yenilenen Yıllık abonelik) yalnızca Apple StoreKit 2 tarafından işlenir. Yıllık planlar, Apple ID Hesap Ayarları'nda yenilemeden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir.",
+            "CSV geçmiş dışa aktarımları ve JSON yedekleri yalnızca siz başlattığınızda yerel olarak oluşturulur. Yerel geçmişinizi istediğiniz zaman Ayarlar'dan veya uygulamayı silerek temizleyebilirsiniz."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. İletişim",
+          "body": [
+            "ClipSlim gizliliği hakkında sorularınız mı var? support@helpfulbench.com adresine e-posta gönderin; 2 iş günü içinde yanıt veririz."
+          ]
+        }
+      ]
+    },
+    "hushdrift": {
+      "updated": "10 Aralık 2026",
+      "summary": [
+        "Hiçbir donanım izni gerekmez",
+        "%100 RAM içinde prosedürel ses",
+        "Sıfır reklam, izleyici veya açılır pencere"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Yerel veri depolama ve sıfır izleme",
+          "body": [
+            "HushDrift hesap, oturum açma veya internet bağlantısı gerektirmez. Asla reklam SDK'ları, analitik izleyicileri veya uzak telemetri gömmeyiz ve asla veri satmayız.",
+            "Özel ses ortamı karışımları ve uyku zamanlayıcısı geçmişi iPhone'unuzda SwiftData içinde yerel olarak kaydedilir. Hızlı ön ayar araç takımı durumu ve uygulama dil tercihleri yalnızca cihazınızda Apple UserDefaults ve HushDrift'in App Group kapsayıcısında (group.com.helpfulbench.whitenoise) kalır."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Sıfır donanım veya izleme izni",
+          "body": [
+            "HushDrift hiçbir hassas donanım veya kişisel veri izni istemez — Mikrofon, Kamera, Konum, Kişiler, HealthKit veya Fotoğraf Arşivi erişimi yoktur.",
+            "Tüm gürültü renkleri (White, Pink, Brown, Green) ve ortam katmanları, ekranınız kilitliyken ses ortamlarının çalmaya devam etmesi için standart iOS arka plan ses oynatmasıyla birlikte AVAudioEngine ve AVAudioSourceNode kullanılarak cihaz belleği içinde gerçek zamanlı olarak matematiksel biçimde sentezlenir."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2 satın alımları, yedekler ve silme",
+          "body": [
+            "HushDrift Pro (Family Sharing destekli Ömür Boyu veya otomatik yenilenen Yıllık abonelik) yalnızca Apple StoreKit 2 tarafından yürütülür. Yıllık planlar, Apple ID Hesap Ayarları'nda yenilemeden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir.",
+            "İsteğe bağlı CSV uyku günlükleri ve JSON karışım yedekleri iOS Paylaşım Sayfası aracılığıyla yerel olarak oluşturulur. Karışımları veya geçmişi istediğiniz zaman Ayarlar içinden veya uygulamayı kaldırarak silebilirsiniz."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. İletişim",
+          "body": [
+            "HushDrift gizliliği hakkında sorularınız mı var? support@helpfulbench.com adresine e-posta gönderin; 2 iş günü içinde yanıt veririz."
+          ]
+        }
+      ]
+    },
+    "shiftledger": {
+      "updated": "10 Aralık 2026",
+      "summary": [
+        "Vardiyalar ve ücret iPhone'unuzda kalır",
+        "Tamamen isteğe bağlı yerel konum sınırı",
+        "Sıfır reklam veya bordro sunucusu"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Yerel veri depolama ve sıfır izleme",
+          "body": [
+            "ShiftLedger işveren girişi, hesap veya bulut eşzamanlaması gerektirmez. Çalışma saatlerinizi veya ücretlerinizi depolayan sunucular asla çalıştırmaz, veri satmaz ve sıfır reklam veya analitik SDK'sı içeririz.",
+            "İş profilleri, işe giriş/çıkış kayıtları, mola günlükleri ve fazla mesai hesaplamaları iPhone'unuzda SwiftData içinde yerel olarak yer alır. Etkin vardiya araç takımı anlık görüntüleri ve dil seçimleri cihazda Apple UserDefaults ve ShiftLedger'ın App Group kapsayıcısında (group.com.helpfulbench.workhours) kalır."
+          ]
+        },
+        {
+          "id": "location-notifications",
+          "title": "2. İsteğe bağlı Konum sınırları (geofence) ve hatırlatıcılar",
+          "body": [
+            "Konum erişimi (Kullanırken veya isteğe bağlı Her Zaman) tamamen isteğe bağlıdır ve yalnızca Pro'da iş yeri konum sınırı hatırlatıcılarını etkinleştirirseniz kullanılır. iOS, kayıtlı bir iş yerine vardığınızda veya ayrıldığınızda UserNotifications aracılığıyla sizi bilgilendirmek için dairesel bölgeleri cihazınızda yerel olarak değerlendirir.",
+            "ShiftLedger asla kesintisiz GPS izleri kaydetmez, yapılandırdığınız iş yeri raptiyesi dışındaki arka plan hareketlerini izlemez ve koordinatları asla iPhone'unuz dışına iletmez."
+          ]
+        },
+        {
+          "id": "estimates-disclaimer",
+          "title": "3. Maaş ve vergi tahmini bildirimi",
+          "body": [
+            "Fazla mesai çarpanları, mola kesintileri ve net ücret vergi tahminleri yalnızca sizin girdiğiniz oran ve yüzdelere dayanan bilgilendirici hesaplamalardır. Resmi ücretleri ve kesintileri her zaman işvereninizin bordro belgeleriyle doğrulayın."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. StoreKit 2 satın alımları, dışa aktarım ve silme",
+          "body": [
+            "ShiftLedger Pro (Family Sharing destekli Ömür Boyu veya otomatik yenilenen Yıllık abonelik) yalnızca Apple StoreKit 2 tarafından işlenir. Yıllık abonelikler, Apple ID Hesap Ayarları'nda yenilemeden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir.",
+            "PDF çalışma çizelgeleri, CSV elektronik tabloları ve JSON yedekleri yerel olarak oluşturulur ve yalnızca iOS Paylaşım Sayfası aracılığıyla seçtiğiniz yere gönderilir. Tüm vardiya verilerini istediğiniz zaman Ayarlar'dan veya uygulamayı silerek kaldırabilirsiniz."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. İletişim",
+          "body": [
+            "ShiftLedger gizliliği hakkında sorularınız mı var? support@helpfulbench.com adresine e-posta gönderin; 2 iş günü içinde yanıt veririz."
+          ]
+        }
+      ]
+    },
+    "cribnote": {
+      "updated": "10 Aralık 2026",
+      "summary": [
+        "Hiçbir donanım izni kullanılmaz",
+        "Bebek kayıtları iPhone'unuzda kalır",
+        "Bilgilendirici WHO büyüme uyarısı"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Yerel veri depolama ve sıfır izleme",
+          "body": [
+            "CribNote hesap, e-posta adresi veya bulut kaydı gerektirmez. Bebeğinizin beslenme, uyku, bez, süt sağma veya büyüme kayıtlarını depolayan sunucular çalıştırmıyoruz; sıfır reklam, sıfır analitik SDK'sı ve sıfır üçüncü taraf izleyicisi gömüyoruz.",
+            "Tüm bebek profilleri ve bakım günlükleri yalnızca cihazda SwiftData içinde saklanır. Kilit/Ana Ekran zamanlayıcı özetleri ve dil tercihleri Apple UserDefaults ve CribNote'un App Group kapsayıcısında (group.com.helpfulbench.babytracker) yerel olarak kalır."
+          ]
+        },
+        {
+          "id": "permissions-sync",
+          "title": "2. Sıfır donanım izni ve yerel Eş Eşzamanlama (Partner Sync)",
+          "body": [
+            "CribNote hiçbir donanım veya izleme izni gerektirmez — Kamera, Mikrofon, Konum, Kişiler, Fotoğraf Arşivi veya HealthKit erişimi yoktur. İsteğe bağlı beslenme ve uyanıklık penceresi hatırlatıcıları iOS UserNotifications üzerinden yerel olarak çalışır.",
+            "Eş Eşzamanlama (Partner Sync), AirDrop, Mesajlar, Dosyalar veya iCloud Drive üzerinden bir bakım verene manuel olarak paylaştığınız taşınabilir bir .cribnote eşzamanlama paketi oluşturarak sunucularımız olmadan çalışır."
+          ]
+        },
+        {
+          "id": "pediatric-disclaimer",
+          "title": "3. Tıbbi olmayan bilgilendirme uyarısı",
+          "body": [
+            "Yaşa duyarlı uyanıklık pencereleri ve WHO 0–24 ay büyüme referans yüzdelikleri (P3, P50 medyan, P97) yalnızca bilgilendirici referans araçlarıdır; pediatrik tıbbi tavsiye, tarama veya tanı teşkil etmez. Çocuğunuzun beslenmesi, uykusu veya büyümesiyle ilgili olarak her zaman yetkili bir çocuk doktoruna danışın."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. StoreKit 2 satın alımları, dışa aktarım ve silme",
+          "body": [
+            "CribNote Pro (Family Sharing destekli Ömür Boyu veya otomatik yenilenen Yıllık abonelik) yalnızca Apple StoreKit 2 üzerinden işlenir. Yıllık abonelikler, Apple ID Hesap Ayarları'nda yenilemeden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir.",
+            "Çocuk doktoru PDF raporları, CSV günlükleri ve JSON yedekleri siz dışa aktardığınızda cihaz üzerinde oluşturulur. Tüm bebek kayıtlarını istediğiniz zaman Ayarlar'dan veya uygulamayı kaldırarak silebilirsiniz."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. İletişim",
+          "body": [
+            "CribNote gizliliği hakkında sorularınız mı var? support@helpfulbench.com adresine e-posta gönderin; 2 iş günü içinde yanıt veririz."
+          ]
+        }
+      ]
+    },
+    "aegisvault": {
+      "updated": "10 Aralık 2026",
+      "summary": [
+        "AES-256-GCM CryptoKit kasası",
+        "Face ID, PIN ve Sahte Alan",
+        "Sıfır bulut sunucusu veya izleyici"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Yerel şifreli kasa ve sıfır izleme",
+          "body": [
+            "AegisVault, kullanıcı hesabı, bulut kasa sunucusu, analitik SDK'sı ve reklam izleyicisi olmadan iPhone'unuzda %100 yerel olarak çalışır.",
+            "İçe aktarılan her fotoğraf ve video, PIN'iniz ve cihaz Keychain'i ile korunan anahtarlarla Apple OS CryptoKit AES-256-GCM şifrelemesi kullanılarak cihaz üzerinde şifrelenir. İsteğe bağlı Pro Sahte PIN (Decoy PIN), kendi ayrı şifreleme anahtarına sahip tamamen yalıtılmış ikincil bir alanı açar. Araç takımı kilit durumu ve dil ayarları Apple UserDefaults ve AegisVault'un App Group kapsayıcısında (group.com.helpfulbench.photovault) yerel olarak kalır."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Face ID, Fotoğraf Arşivi ve geçici Paylaşım Sayfası dışa aktarımları",
+          "body": [
+            "Face ID / Touch ID (LocalAuthentication) yerel kasanızın kilidini açar. Fotoğraf Arşivi erişimi yalnızca seçtiğiniz fotoğraf veya videoları içe aktarmak ve sadece siz onaylarsanız şifrelenmemiş orijinalleri Apple Photos'tan kaldırmak için kullanılır.",
+            "iOS Paylaşım Sayfası üzerinden bir öğe paylaştığınızda AegisVault, FileProtectionType.complete korumalı bir klasör içinde geçici bir kopya hazırlar ve Paylaşım Sayfası kapandığında veya kasa kilitlendiğinde geçici kopyaları otomatik olarak temizler. İsteğe bağlı .aegisvault yedekleme arşivleri seçtiğiniz bir parolayla şifrelenir."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2 satın alımları ve silme",
+          "body": [
+            "AegisVault Pro (Family Sharing destekli Ömür Boyu veya otomatik yenilenen Yıllık abonelik) yalnızca Apple StoreKit 2 tarafından yürütülür. Yıllık abonelikler, Apple ID Hesap Ayarları'nda yenilemeden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir.",
+            "AegisVault'un sunucuları olmadığından ve unutulan bir PIN'i veya yedekleme parolasını sıfırlayamadığından, PIN'inizin ve dışa aktarılan tüm .aegisvault arşiv parolalarının güvenli bir kopyasını saklayın. Uygulamayı kaldırmak yerel şifreli kasayı siler."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. İletişim",
+          "body": [
+            "AegisVault şifrelemesi veya gizliliği hakkında sorularınız mı var? support@helpfulbench.com adresine e-posta gönderin; 2 iş günü içinde yanıt veririz."
+          ]
+        }
+      ]
+    },
+    "cuelens": {
+      "updated": "10 Aralık 2026",
+      "summary": [
+        "Cihaz içi Konuşma Ses Eşzamanlama",
+        "Yerel 1080p/4K video çekimleri",
+        "Sıfır bulut OAuth veya izleyici"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Yerel veri depolama ve sıfır izleme",
+          "body": [
+            "CueLens sıfır kayıt, sıfır bulut depolama belirteci ve sıfır izleme veya reklam SDK'sı gerektirir. Metinleriniz, ipucu işaretçileriniz ve kaydedilen video çekimleriniz iPhone'unuzda yerel olarak kalır.",
+            "Stüdyo tercihleri, araç takımı hızlı başlatma metni meta verileri ve seçilen uygulama dili yalnızca cihazınızda Apple UserDefaults ve CueLens'in App Group kapsayıcısında (group.com.helpfulbench.teleprompter) saklanır."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Kamera, Mikrofon, Konuşma ve Fotoğraflar izinleri",
+          "body": [
+            "Kamera ve Mikrofon izinleri, yüzen teleprompterin arkasında doğrudan iPhone'unuzda 1080p veya 4K video ve ses kaydeder.",
+            "Konuşma Tanıma izni, sesinizi üçüncü taraf sunuculara göndermeden siz konuştukça metninizin kayması için cihaz içi Apple SFSpeechRecognizer eşleştirmesini çalıştırır. Yalnızca Kaydetme amaçlı Fotoğraf Arşivi erişimi (NSPhotoLibraryAddUsageDescription), mevcut Fotoğraf Arşivinizi taramadan bitmiş çekimleri Fotoğraflar'a dışa aktarmanızı sağlar."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2 satın alımları, dışa aktarım ve silme",
+          "body": [
+            "CueLens Pro (Family Sharing destekli Ömür Boyu veya otomatik yenilenen Yıllık abonelik) yalnızca Apple StoreKit 2 üzerinden faturalandırılır. Yıllık planlar, Apple ID Hesap Ayarları'nda yenilemeden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir.",
+            "Metinler yerel olarak Markdown veya JSON yedekleri biçiminde dışa aktarılabilir ve çekimler istediğiniz zaman Fotoğraflar'a aktarılabilir veya tek tek silinebilir."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. İletişim",
+          "body": [
+            "CueLens gizliliği hakkında sorularınız mı var? support@helpfulbench.com adresine e-posta gönderin; 2 iş günü içinde yanıt veririz."
           ]
         }
       ]
@@ -149,7 +711,7 @@
   },
   "support": {
     "pulselog": {
-      "intro": "Cihaz ekranı tarama, Doktor PDF raporları, Apple Sağlık eşzamanlama ve Pro satın alımlarını geri yükleme konusunda yardım.",
+      "intro": "Cihaz ekranı tarama, Doktor PDF raporları, Apple Sağlık eşzamanlama, 23 dil ve Pro satın alımlarını geri yükleme konusunda yardım.",
       "groups": [
         {
           "title": "Başlarken ve tarama",
@@ -163,8 +725,8 @@
               "a": "Hayır. Hiçbir iPhone kamerası veya optik sensör tansiyonu güvenilir biçimde ölçemez. PulseLog, fiziksel bir manşonlu cihazdan alınan ölçümleri kaydeder."
             },
             {
-              "q": "Dili Vietnamca olarak nasıl değiştiririm?",
-              "a": "PulseLog içinde Ayarlar → Dil bölümünü açın ve yeniden başlatmaya gerek kalmadan System Default, English ve Tiếng Việt arasında anında geçiş yapın."
+              "q": "Uygulama dilini nasıl değiştiririm?",
+              "a": "Uygulamayı yeniden başlatmaya gerek kalmadan System Default ile desteklenen 23 dil arasında arama yapıp anında geçiş yapmak için PulseLog içinde Ayarlar → Dil bölümünü açın."
             }
           ]
         },
@@ -188,10 +750,10 @@
       ]
     },
     "closetcraft": {
-      "intro": "Ücretsiz arka plan kaldırma, kombin tuvali, seyahat valizi hazırlama ve dolap yedeklemeleri konusunda yardım.",
+      "intro": "Ücretsiz arka plan kaldırma, kombin tuvali, seyahat valizi hazırlama, 23 dil ve dolap yedeklemeleri konusunda yardım.",
       "groups": [
         {
-          "title": "Arka plan kaldırma ve Dolap",
+          "title": "Arka plan kaldırma, Dolap ve Dil",
           "items": [
             {
               "q": "Bir giysi kesimi neden arka planın bir kısmını da dahil etti?",
@@ -200,6 +762,10 @@
             {
               "q": "Tuval üzerinde bir kombini nasıl düzenlerim?",
               "a": "Kombinler'i açın, bir kombine dokunun ve Tuvali Düzenle'yi seçin. Taşımak için sürükleyin, yeniden boyutlandırmak veya döndürmek için iki parmakla kıstırın ve parçaları katmanlamak için Öne Getir / Arkaya Gönder'i kullanın."
+            },
+            {
+              "q": "Uygulama dilini nasıl değiştiririm?",
+              "a": "Uygulamayı yeniden başlatmadan System Default ile desteklenen 23 dil arasında arama yapıp anında geçiş yapmak için ClosetCraft içinde Ayarlar → Dil bölümünü açın."
             }
           ]
         },
@@ -244,6 +810,347 @@
             {
               "q": "Kanso Pro'yu nasıl geri yüklerim?",
               "a": "Satın alımınız için kullandığınız Apple ID ile oturum açmış durumdayken Ayarlar → Satın Alımları Geri Yükle yolunu izleyin."
+            }
+          ]
+        }
+      ]
+    },
+    "cleanroll": {
+      "intro": "Yinelenen algılama, İnceleme Kutusu (Review Bin) kurtarma, Fotoğraf Arşivi izinleri ve Pro'yu geri yükleme konusunda yardım.",
+      "groups": [
+        {
+          "title": "Tarama ve İnceleme Kutusu güvenliği",
+          "items": [
+            {
+              "q": "Silinen fotoğraflar hemen kalıcı olarak gider mi?",
+              "a": "Hayır. CleanRoll önce seçimlerinizi uygulama içi İnceleme Kutusu'nda (Review Bin) tutar ve buradan istediğiniz zaman ücretsiz geri alabilirsiniz. Silmeyi onayladıktan sonra bile Apple Photos silinen öğeleri 30 gün boyunca Son Silinenler'e taşır."
+            },
+            {
+              "q": "Ücretsiz sürümde neler dahildir?",
+              "a": "Yinelenenler, seri çekimler, bulanık fotoğraflar, ekran görüntüleri ve büyük videolar için tam arşiv taraması, ayrıca İnceleme Kutusu kurtarma ve günde 50 temizleme işlemi sıfır reklamla ücretsizdir."
+            }
+          ]
+        },
+        {
+          "title": "Gizlilik, Diller ve Satın Alımlar",
+          "items": [
+            {
+              "q": "CleanRoll yinelenenleri veya bulanık çekimleri bulmak için fotoğraflarımı yükler mi?",
+              "a": "Asla. Tüm Vision benzerlik, netlik ve dosya boyutu denetimleri iPhone'unuzda %100 yerel olarak çalışır."
+            },
+            {
+              "q": "Dilleri nasıl değiştiririm veya CleanRoll Pro'yu nasıl geri yüklerim?",
+              "a": "System Default veya 23 dilden birini seçmek için Ayarlar → Dil'i açın ve yeni bir cihazda Pro kilidini açmak için orijinal Apple ID'nizle \"Satın Alımları Geri Yükle\"ye dokunun."
+            }
+          ]
+        }
+      ]
+    },
+    "vaultscan": {
+      "intro": "Çevrimdışı belge tarama, cihaz içi OCR, PDF parolaları, Face ID kilidi ve Pro konusunda yardım.",
+      "groups": [
+        {
+          "title": "Tarama, OCR ve Dışa Aktarım",
+          "items": [
+            {
+              "q": "Ücretsiz PDF dışa aktarımları filigran içerir mi?",
+              "a": "Hayır. VaultScan, 10 belgeye ve belge başına 3 OCR sayfasına kadar tamamen ücretsiz olarak taramanıza, filtre uygulamanıza ve filigransız çok sayfalı PDF, JPEG, TXT ve Markdown dışa aktarmanıza olanak tanır."
+            },
+            {
+              "q": "OCR, Wi-Fi veya hücresel veri olmadan çalışır mı?",
+              "a": "Evet. VaultScan, Apple Vision cihaz içi metin tanıma kullanır; böylece belge tarama ve arama Uçak Modu'nda tamamen çevrimdışı çalışır."
+            }
+          ]
+        },
+        {
+          "title": "Güvenlik, Diller ve Satın Alımlar",
+          "items": [
+            {
+              "q": "Belgelerimi Face ID ile nasıl kilitlerim?",
+              "a": "VaultScan içinde Ayarlar'ı açın ve Face ID / Touch ID Kilidi'ni etkinleştirin. Belgeleriniz ayrıca iOS FileProtectionType.complete korumalı alan şifrelemesiyle de korunur."
+            },
+            {
+              "q": "Dilleri nasıl değiştiririm veya VaultScan Pro'yu nasıl geri yüklerim?",
+              "a": "System Default + 23 dil için Ayarlar → Dil'i açın ve ilk kullandığınız Apple ID ile Ayarlar → Satın Alımları Geri Yükle yolunu kullanın."
+            }
+          ]
+        }
+      ]
+    },
+    "beamremote": {
+      "intro": "Wi-Fi TV keşfi, Yerel Ağ izinleri, Wake-on-LAN ve Pro'yu geri yükleme konusunda yardım.",
+      "groups": [
+        {
+          "title": "TV'nize bağlanma",
+          "items": [
+            {
+              "q": "Smart TV'm neden keşif sırasında görünmüyor?",
+              "a": "iPhone'unuzun ve TV'nizin aynı ev Wi-Fi ağında (konuk VLAN'ı değil) olduğundan ve iOS Ayarları → BeamRemote bölümünde Yerel Ağ izninin etkinleştirildiğinden emin olun. Bazı TV'lerde ayrıca TV ayarlarında IP / Mobil Cihaz Kontrolü'nün açılması gerekir."
+            },
+            {
+              "q": "Yükseltmeden önce neleri ücretsiz kullanabilirim?",
+              "a": "Önce uyumluluğu doğrulayabilmeniz için 1 TV adına tüm temel kumanda kontrolleri (Güç, Ses, Sessiz, Kanal, D-Pad, Seç, Geri, Ana Ekran, Kaynak ve Oynatma) tamamen ücretsiz ve reklamsız çalışır."
+            }
+          ]
+        },
+        {
+          "title": "Wake-on-LAN ve Satın Alımlar",
+          "items": [
+            {
+              "q": "Wake-on-LAN'ı nasıl kurarım?",
+              "a": "BeamRemote içinde TV'niz için Cihaz Ayarları'nı açın ve Ethernet ya da Wi-Fi MAC adresini girin (gerekirse TV'nizde Wake on Wireless / Mobile Power On özelliğini de açın)."
+            },
+            {
+              "q": "Dilleri nasıl değiştiririm veya BeamRemote Pro'yu nasıl geri yüklerim?",
+              "a": "System Default + 23 dil arasından seçim yapmak için Ayarlar → Dil'i açın veya satın alan Apple ID'nizle oturum açmış durumdayken \"Satın Alımları Geri Yükle\"ye dokunun."
+            }
+          ]
+        }
+      ]
+    },
+    "signalping": {
+      "intro": "Bluetooth radar takibi, TX gücü kalibrasyonu, isteğe bağlı Son Görülme harita raptiyeleri ve Pro konusunda yardım.",
+      "groups": [
+        {
+          "title": "Kayıp Bluetooth cihazları bulma",
+          "items": [
+            {
+              "q": "Kayıp kulaklığım neden genel bir ad gösteriyor veya kutusunun içindeyken kayboluyor?",
+              "a": "Çoğu kulaklık şarj kutusu kapatıldığında uyku moduna geçer ve iOS CoreBluetooth gizliliği koruyan yerel UUID'ler kullanır. Kayıp öğenin kutusu açık veya cihaz uyanıkken yaklaşık 30 fit (10 metre) içinde yavaşça yürüyün."
+            },
+            {
+              "q": "Tarama yapmak için Konum izni vermem gerekir mi?",
+              "a": "Hayır. Canlı BLE taraması ve sonar mesafe takibi yalnızca Bluetooth izni gerektirir. Konum isteğe bağlıdır ve yalnızca haritada Son Görülme Raptiyesi Bırak'a dokunduğunuzda kullanılır."
+            }
+          ]
+        },
+        {
+          "title": "Kalibrasyon ve Satın Alımlar",
+          "items": [
+            {
+              "q": "1m TX Gücü kalibrasyonu nasıl yardımcı olur?",
+              "a": "Bilinen cihazınızı 1 metre uzakta tutun ve Denetçi'de (Inspector) Kalibre Et'e (Calibrate) dokunun; böylece mesafe tahminleri kulaklığınıza, saatinize veya kaleminize özel olarak uyarlanır."
+            },
+            {
+              "q": "Dilleri nasıl değiştiririm veya SignalPing Pro'yu nasıl geri yüklerim?",
+              "a": "System Default + 23 dil için Ayarlar → Dil'e gidin veya orijinal Apple ID'nizle \"Satın Alımları Geri Yükle\"ye dokunun."
+            }
+          ]
+        }
+      ]
+    },
+    "decibellab": {
+      "intro": "Canlı dBA/dBC/dBZ ölçümü, mikrofon kalibrasyonu, doğruluk sınırları ve PDF kanıt raporları konusunda yardım.",
+      "groups": [
+        {
+          "title": "Ölçüm ve Kalibrasyon",
+          "items": [
+            {
+              "q": "DecibelLab ölçümleri yasal veya OSHA iş güvenliği uyumluluğu için sertifikalı mı?",
+              "a": "Hayır. DecibelLab, iPhone'unuzun yerleşik MEMS mikrofonunu ve ayarladığınız kalibrasyon sapmasını kullanır. Sertifikalı Sınıf 1 veya Sınıf 2 yasal uyumluluktan ziyade kişisel, çevresel ve bilgilendirici referans için tasarlanmıştır."
+            },
+            {
+              "q": "DecibelLab mikrofon sesini kaydeder veya saklar mı?",
+              "a": "Asla. Ses arabellekleri desibel düzeyleri ve FFT spektrumları için geçici bellekte matematiksel olarak analiz edilir ve hemen atılır."
+            }
+          ]
+        },
+        {
+          "title": "Kalibrasyon, Diller ve Satın Alımlar",
+          "items": [
+            {
+              "q": "iPhone mikrofonumu nasıl kalibre ederim?",
+              "a": "Sabit sesli bir odada bir referans ölçerle karşılaştırın ve Ayarlar'da veya Ölçüm (Meter) panelinde Mikrofon Kalibrasyonu sapmasını (-15 dB ile +15 dB arası) ayarlayın."
+            },
+            {
+              "q": "Dilleri nasıl değiştiririm veya DecibelLab Pro'yu nasıl geri yüklerim?",
+              "a": "Ayarlar → Dil'i (System Default + 23 dil) açın veya satın alımınız için kullandığınız Apple ID ile \"Satın Alımları Geri Yükle\"ye dokunun."
+            }
+          ]
+        }
+      ]
+    },
+    "clipslim": {
+      "intro": "Tekli ve toplu video sıkıştırma, ön ayarlar, orijinal dosya güvenliği ve Pro'yu geri yükleme konusunda yardım.",
+      "groups": [
+        {
+          "title": "Sıkıştırma ve Video güvenliği",
+          "items": [
+            {
+              "q": "ClipSlim orijinal videomun üzerine yazar veya onu siler mi?",
+              "a": "Hayır. ClipSlim, Apple AVFoundation kullanarak yeni bir kopyayı yerel olarak sıkıştırır ve sıkıştırılmış çıktıyı Fotoğraflar'a kaydederken siz açıkça silmeyi seçmediğiniz sürece orijinalinizi dokunulmadan bırakır."
+            },
+            {
+              "q": "Çok kısa veya zaten sıkıştırılmış bir klip neden daha az küçüldü?",
+              "a": "Düşük bit hızlarında zaten kodlanmış veya kısa süreli videolarda kırpılacak fazla gereksiz veri daha azdır. Sıkıştırmadan önce dışa aktarım öncesi tahmini çıktı boyutunu kontrol edin."
+            }
+          ]
+        },
+        {
+          "title": "Çevrimdışı Kullanım, Diller ve Satın Alımlar",
+          "items": [
+            {
+              "q": "Tüm tekli video ön ayarları ücretsiz mi?",
+              "a": "Evet. 4 tekli video ön ayarının tümü sıfır reklam veya filigranla tamamen ücretsiz çevrimdışı çalışır. Pro, toplu kuyrukları ve özel dışa aktarım kontrollerini açar."
+            },
+            {
+              "q": "Dilleri nasıl değiştiririm veya ClipSlim Pro'yu nasıl geri yüklerim?",
+              "a": "System Default + 23 dil için Ayarlar → Dil'i açın ve istediğiniz zaman orijinal Apple ID'nizle \"Satın Alımları Geri Yükle\"ye dokunun."
+            }
+          ]
+        }
+      ]
+    },
+    "hushdrift": {
+      "intro": "Prosedürel ses üreteçleri, çok katmanlı karışımlar, uyku zamanlayıcıları, arka plan sesi ve Pro konusunda yardım.",
+      "groups": [
+        {
+          "title": "Prosedürel Ses ve Uyku Zamanlayıcısı",
+          "items": [
+            {
+              "q": "HushDrift'te neden hiç duyulabilir döngü eki yok?",
+              "a": "Kısa MP3 kliplerini döngüye almak yerine HushDrift; White, Pink, Brown, Green gürültü ile Fan, Yağmur, Okyanus, Kabin ve Kalp Atışı seslerini canlı olarak RAM'de sentezler."
+            },
+            {
+              "q": "iPhone'umu kilitlediğimde ses çalmaya devam edecek mi?",
+              "a": "Evet. HushDrift, iOS arka plan sesini kullanır ve yumuşak kısılmalı uyku zamanlayıcılarıyla birlikte Kilit Ekranı medya kontrollerini destekler."
+            }
+          ]
+        },
+        {
+          "title": "Gizlilik, Diller ve Satın Alımlar",
+          "items": [
+            {
+              "q": "HushDrift Mikrofon veya herhangi bir donanım izni gerektirir mi?",
+              "a": "Hayır. HushDrift sıfır donanım veya izleme izni ister ve %100 çevrimdışı çalışır."
+            },
+            {
+              "q": "Dilleri nasıl değiştiririm veya HushDrift Pro'yu nasıl geri yüklerim?",
+              "a": "Ayarlar → Dil'i (System Default + 23 dil) açın veya satın alan Apple ID'nizle \"Satın Alımları Geri Yükle\"ye dokunun."
+            }
+          ]
+        }
+      ]
+    },
+    "shiftledger": {
+      "intro": "Saat takibi, fazla mesai ve vergi tahminleri, isteğe bağlı konum sınırları, CSV/PDF çalışma çizelgeleri ve Pro konusunda yardım.",
+      "groups": [
+        {
+          "title": "Vardiyalar, Konum Sınırları ve Tahminler",
+          "items": [
+            {
+              "q": "Giriş ve çıkış yapmak için Konum'u etkinleştirmem gerekiyor mu?",
+              "a": "Hayır. Manuel giriş/çıkış, molalar ve fazla mesai hesaplamaları Konum izni olmadan çalışır. Konum isteğe bağlıdır ve yalnızca Pro'da iş yeri konum sınırı (geofence) saat hatırlatıcılarını açarsanız kullanılır."
+            },
+            {
+              "q": "Net ücret ve vergi rakamları resmi bordro rakamları mıdır?",
+              "a": "Hayır. Fazla mesai ve vergi rakamları, belirlediğiniz oran ve kesintilerden hesaplanan tahminlerdir. Maaş bordrolarını her zaman resmi işveren beyanlarıyla doğrulayın."
+            }
+          ]
+        },
+        {
+          "title": "Yedeklemeler, Diller ve Satın Alımlar",
+          "items": [
+            {
+              "q": "Çalışma çizelgesi PDF'si veya CSV'sini nasıl dışa aktarırım?",
+              "a": "Pro'da Bordro İçgörüleri (Payroll Insights) veya Çalışma Çizelgeleri'ni (Timesheets) açın ve PDF Çalışma Çizelgesini Dışa Aktar ya da CSV Dışa Aktar'a dokunun veya Ayarlar'da kayıpsız bir JSON yedeği oluşturun."
+            },
+            {
+              "q": "Dilleri nasıl değiştiririm veya ShiftLedger Pro'yu nasıl geri yüklerim?",
+              "a": "System Default + 23 dil için Ayarlar → Dil'i açın ve orijinal Apple ID'nizle \"Satın Alımları Geri Yükle\"ye dokunun."
+            }
+          ]
+        }
+      ]
+    },
+    "cribnote": {
+      "intro": "Beslenme/uyku zamanlayıcıları, WHO büyüme grafikleri, sunucusuz Eş Eşzamanlama (Partner Sync), çocuk doktoru PDF'leri ve Pro konusunda yardım.",
+      "groups": [
+        {
+          "title": "Takip, WHO Grafikleri ve Partner Sync",
+          "items": [
+            {
+              "q": "WHO büyüme yüzdelikleri ve uyanıklık pencereleri tıbbi tavsiye midir?",
+              "a": "Hayır. WHO 0–24 ay yüzdelikleri (P3, P50, P97) ve yaşa duyarlı uyanıklık pencereleri yalnızca bilgilendirici referans araçlarıdır. Tıbbi tavsiye veya tanı için çocuk doktorunuza danışın."
+            },
+            {
+              "q": "Sunucusuz Partner Sync nasıl çalışır?",
+              "a": "CribNote Pro ile taşınabilir bir .cribnote eşzamanlama paketi dışa aktarın ve AirDrop, Mesajlar veya iCloud Drive üzerinden gönderin. Eşiniz sıfır bulut hesabıyla kayıtları temiz biçimde birleştirmek için dosyayı açar veya içe aktarır."
+            }
+          ]
+        },
+        {
+          "title": "Ücretsiz Sürüm, Diller ve Satın Alımlar",
+          "items": [
+            {
+              "q": "CribNote'ta neler sonsuza dek ücretsiz kalır?",
+              "a": "1 bebek profili için sınırsız beslenme, uyku, bez, süt sağma ve büyüme kaydı tutmak sıfır reklamla sonsuza dek ücretsiz kalır."
+            },
+            {
+              "q": "Dilleri nasıl değiştiririm veya CribNote Pro'yu nasıl geri yüklerim?",
+              "a": "Ayarlar → Dil'i (System Default + 23 dil) açın veya satın alan Apple ID'nizle \"Satın Alımları Geri Yükle\"ye dokunun."
+            }
+          ]
+        }
+      ]
+    },
+    "aegisvault": {
+      "intro": "AES-256 şifreleme, Face ID, Çift Kasalı Sahte PIN, .aegisvault yedeklemeleri ve Pro'yu geri yükleme konusunda yardım.",
+      "groups": [
+        {
+          "title": "Şifreleme, Sahte PIN ve Yedeklemeler",
+          "items": [
+            {
+              "q": "Çift Kasalı Sahte PIN (Dual-Vault Decoy PIN) nasıl çalışır?",
+              "a": "Pro'da ayrı bir Sahte PIN (birincil PIN uzunluğunuzla eşleşen) ayarlamak, kendi şifreleme anahtarına sahip ve birincil öğelerinize sıfır erişimli yalıtılmış ikincil bir kasa açar."
+            },
+            {
+              "q": "Unutursam HelpfulBench PIN'imi sıfırlayabilir mi?",
+              "a": "Hayır. AegisVault her şeyi sıfır sunucu ve sıfır hesapla yerel olarak şifrelediğinden, unutulan PIN'leri veya .aegisvault yedekleme parolalarını kurtaramayız. Kimlik bilgilerinizin ve arşivlerinizin güvenli bir yedeğini saklayın."
+            }
+          ]
+        },
+        {
+          "title": "Ücretsiz Sürüm, Diller ve Satın Alımlar",
+          "items": [
+            {
+              "q": "AegisVault'ta neler ücretsiz kalır?",
+              "a": "50 adede kadar şifreli öğe, 2 albüm, Face ID / PIN kilidi ve anlık Uygulama Değiştirici Gizlilik Perdesi sıfır reklamla sonsuza dek ücretsiz kalır."
+            },
+            {
+              "q": "Dilleri nasıl değiştiririm veya AegisVault Pro'yu nasıl geri yüklerim?",
+              "a": "Ayarlar → Dil'i (System Default + 23 dil) açın veya satın alımınız için kullandığınız Apple ID ile \"Satın Alımları Geri Yükle\"ye dokunun."
+            }
+          ]
+        }
+      ]
+    },
+    "cuelens": {
+      "intro": "Ses Eşzamanlama (Voice Sync) kaydırma, 1080p/4K video çekimleri, metin içe aktarma, Bluetooth kumandalar ve Pro konusunda yardım.",
+      "groups": [
+        {
+          "title": "Teleprompter ve Ses Eşzamanlama",
+          "items": [
+            {
+              "q": "Ses Eşzamanlama sesimi bulut transkripsiyon sunucularına gönderir mi?",
+              "a": "Hayır. CueLens, Apple'ın cihaz içi SFSpeechRecognizer eşleştirmesini kullanır; böylece metniniz sessizlikte otomatik duraklamayla konuşma temponuzu yerel olarak izler."
+            },
+            {
+              "q": "Yerel olarak hangi dosya biçimlerini içe aktarabilirim?",
+              "a": "5 metne kadar 1080p kayıt, çekimleri kaydetme ve 1 WPM hız adımları ücretsiz olarak .txt, .md, .rtf ve .pdf metinlerini doğrudan Dosyalar'dan veya iCloud Drive'dan içe aktarabilirsiniz."
+            }
+          ]
+        },
+        {
+          "title": "Fotoğraflar Dışa Aktarımı, Diller ve Satın Alımlar",
+          "items": [
+            {
+              "q": "CueLens neden yalnızca Yalnızca Kaydet (Save-Only) Fotoğraflar izni ister?",
+              "a": "CueLens yalnızca bitmiş video çekimlerinizi Fotoğraf Arşivinize kaydetmek için izne ihtiyaç duyar — mevcut Fotoğraflarınızı asla okumaz."
+            },
+            {
+              "q": "Dilleri nasıl değiştiririm veya CueLens Pro'yu nasıl geri yüklerim?",
+              "a": "System Default + 23 dil için Ayarlar → Dil'i açın ve istediğiniz zaman orijinal Apple ID'nizle \"Satın Alımları Geri Yükle\"ye dokunun."
             }
           ]
         }

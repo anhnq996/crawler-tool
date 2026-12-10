@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 public struct MainTabView: View {
+    @Environment(\.locale) private var locale
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
     @Environment(VCStoreManager.self) private var storeManager
@@ -15,25 +16,25 @@ public struct MainTabView: View {
         TabView(selection: $bindableRouter.selectedTab) {
             SingleCompressView()
                 .tabItem {
-                    Label(L10n.tr("Compress"), systemImage: "film.stack.fill")
+                    Label(L10n.tr("Compress", locale: locale), systemImage: "film.stack.fill")
                 }
                 .tag(AppRouter.Tab.compress)
 
             BatchCompressView()
                 .tabItem {
-                    Label(L10n.tr("Batch"), systemImage: "square.stack.3d.up.fill")
+                    Label(L10n.tr("Batch", locale: locale), systemImage: "square.stack.3d.up.fill")
                 }
                 .tag(AppRouter.Tab.batch)
 
             CompressionHistoryView()
                 .tabItem {
-                    Label(L10n.tr("History"), systemImage: "chart.bar.doc.horizontal.fill")
+                    Label(L10n.tr("History", locale: locale), systemImage: "chart.bar.doc.horizontal.fill")
                 }
                 .tag(AppRouter.Tab.history)
 
             SettingsView()
                 .tabItem {
-                    Label(L10n.tr("Settings"), systemImage: "gearshape.fill")
+                    Label(L10n.tr("Settings", locale: locale), systemImage: "gearshape.fill")
                 }
                 .tag(AppRouter.Tab.settings)
         }
@@ -58,6 +59,7 @@ public struct MainTabView: View {
 
 public struct PrivacyInfoSheetView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     public init() {}
 
@@ -65,31 +67,31 @@ public struct PrivacyInfoSheetView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Text(L10n.tr("100% On-Device Architecture"))
+                    Text(L10n.tr("100% On-Device Architecture", locale: locale))
                         .font(AppTypography.sectionHeader)
-                    Text(L10n.tr("ClipSlim transcodes videos locally on your iPhone using Apple AVFoundation and VideoToolbox. No videos, thumbnails, file names, or metadata ever leave your device."))
+                    Text(L10n.tr("ClipSlim transcodes videos locally on your iPhone using Apple AVFoundation and VideoToolbox. No videos, thumbnails, file names, or metadata ever leave your device.", locale: locale))
                         .font(AppTypography.body)
                         .foregroundStyle(ThemeColors.textSecondary)
 
-                    Text(L10n.tr("Why Photo Library Access Is Requested"))
+                    Text(L10n.tr("Why Photo Library Access Is Requested", locale: locale))
                         .font(AppTypography.sectionHeader)
-                    Text(L10n.tr("PhotosPicker grants access strictly to the clips you select, and Save to Photos requests Add-Only permission only when you choose to save compressed results back to your library."))
+                    Text(L10n.tr("PhotosPicker grants access strictly to the clips you select, and Save to Photos requests Add-Only permission only when you choose to save compressed results back to your library.", locale: locale))
                         .font(AppTypography.body)
                         .foregroundStyle(ThemeColors.textSecondary)
 
-                    Text(L10n.tr("Zero Ads & Zero Tracking"))
+                    Text(L10n.tr("Zero Ads & Zero Tracking", locale: locale))
                         .font(AppTypography.sectionHeader)
-                    Text(L10n.tr("ClipSlim includes zero ad networks, zero analytics SDKs, and zero remote servers. Compression history is stored solely in SwiftData on your device."))
+                    Text(L10n.tr("ClipSlim includes zero ad networks, zero analytics SDKs, and zero remote servers. Compression history is stored solely in SwiftData on your device.", locale: locale))
                         .font(AppTypography.body)
                         .foregroundStyle(ThemeColors.textSecondary)
                 }
                 .padding(20)
             }
-            .navigationTitle(L10n.tr("Privacy Policy"))
+            .navigationTitle(L10n.tr("Privacy Policy", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L10n.tr("Done")) {
+                    Button(L10n.tr("Done", locale: locale)) {
                         dismiss()
                     }
                 }
@@ -100,6 +102,7 @@ public struct PrivacyInfoSheetView: View {
 
 private struct PresetGuideSheetView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @Environment(AppRouter.self) private var router
 
     let isPro: Bool
@@ -118,22 +121,32 @@ private struct PresetGuideSheetView: View {
 
                                 VStack(alignment: .leading, spacing: 4) {
                                     HStack(spacing: 8) {
-                                        Text(preset.displayName)
+                                        Text(preset.localizedTitle(locale: locale))
                                             .font(AppTypography.sectionHeader)
                                         if preset.requiresPro {
-                                            StatusPillBadge(text: L10n.tr("PRO"), color: ThemeColors.customAmber)
+                                            StatusPillBadge(text: L10n.tr("PRO", locale: locale), color: ThemeColors.customAmber)
                                         } else {
-                                            StatusPillBadge(text: L10n.tr("FREE"), color: ThemeColors.savingsEmerald)
+                                            StatusPillBadge(text: L10n.tr("FREE", locale: locale), color: ThemeColors.savingsEmerald)
                                         }
                                     }
 
-                                    Text(preset.shortDescription)
+                                    Text(preset.localizedSubtitle(locale: locale))
                                         .font(AppTypography.caption)
                                         .foregroundStyle(ThemeColors.textSecondary)
 
-                                    Text(L10n.tr("Default: %@ · %@ · %@", preset.defaultCodec.shortName, preset.defaultResolutionScale.displayName, preset.defaultFrameRateCap.displayName))
-                                        .font(AppTypography.monoMetric)
-                                        .foregroundStyle(ThemeColors.textSecondary)
+                                    Text(
+                                        L10n.tr(
+                                            "Default: %@ · %@ · %@",
+                                            locale: locale,
+                                            arguments: [
+                                                preset.defaultCodec.shortName,
+                                                preset.defaultResolutionScale.localizedTitle(locale: locale),
+                                                preset.defaultFrameRateCap.localizedTitle(locale: locale)
+                                            ]
+                                        )
+                                    )
+                                    .font(AppTypography.monoMetric)
+                                    .foregroundStyle(ThemeColors.textSecondary)
                                 }
 
                                 Spacer(minLength: 0)
@@ -147,7 +160,7 @@ private struct PresetGuideSheetView: View {
                             router.pendingPaywallAfterSheetDismiss = true
                             dismiss()
                         } label: {
-                            Text(L10n.tr("Unlock Custom Target MB & Batch Queue"))
+                            Text(L10n.tr("Unlock Custom Target MB & Batch Queue", locale: locale))
                                 .font(AppTypography.sectionHeader)
                                 .foregroundStyle(.white)
                                 .frame(maxWidth: .infinity)
@@ -158,11 +171,11 @@ private struct PresetGuideSheetView: View {
                 }
                 .padding(20)
             }
-            .navigationTitle(L10n.tr("Preset Guide"))
+            .navigationTitle(L10n.tr("Preset Guide", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L10n.tr("Done")) {
+                    Button(L10n.tr("Done", locale: locale)) {
                         dismiss()
                     }
                 }

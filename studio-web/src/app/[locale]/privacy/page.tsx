@@ -7,8 +7,8 @@ import Breadcrumb from '@/components/Breadcrumb'
 import AppIcon from '@/components/AppIcon'
 import { CheckIcon } from '@/components/Icons'
 import { buildAlternates, interpolate, isValidLocale, localePath } from '@/i18n/config'
-import { getUi } from '@/i18n/loader'
-import { getLocalizedApps } from '@/i18n/builders'
+import { getLegalContent, getUi } from '@/i18n/loader'
+import { getLocalizedLegalApps } from '@/i18n/builders'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
@@ -25,8 +25,8 @@ export default async function StudioPrivacyPage({ params }: { params: Promise<{ 
   const { locale } = await params
   if (!isValidLocale(locale)) notFound()
 
-  const ui = await getUi(locale)
-  const apps = getLocalizedApps(ui, locale)
+  const [ui, legal] = await Promise.all([getUi(locale), getLegalContent(locale)])
+  const apps = getLocalizedLegalApps(ui, locale, legal)
   const [secWeb, secEmail, secApps] = ui.privacyPage.sections
 
   return (

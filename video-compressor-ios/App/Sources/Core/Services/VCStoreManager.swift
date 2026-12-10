@@ -40,6 +40,7 @@ public final class VCStoreManager {
 
     public var isPro: Bool = false
     public var isLoading: Bool = false
+    public private(set) var hasLoadedProducts: Bool = false
     public var errorMessage: String? = nil
     public var packages: [VCPaywallPackage] = []
 
@@ -50,6 +51,14 @@ public final class VCStoreManager {
 
     private enum Keys {
         static let cachedProStatus = "clipslim.iap.cachedProStatus"
+    }
+
+    public var lifetimePriceDisplay: String {
+        packages.first(where: \.isLifetime)?.localizedPriceString ?? "$8.99"
+    }
+
+    public var annualPriceDisplay: String {
+        packages.first(where: { !$0.isLifetime })?.localizedPriceString ?? "$4.99"
     }
 
     public func canUsePreset(_ preset: CompressionPreset) -> Bool {
@@ -99,6 +108,7 @@ public final class VCStoreManager {
             if !storeProducts.isEmpty {
                 var mapped: [VCPaywallPackage] = []
                 productsByID = [:]
+                let locale = L10n.activeLocale
 
                 for product in storeProducts {
                     productsByID[product.id] = product
@@ -109,19 +119,20 @@ public final class VCStoreManager {
                             productID: product.id,
                             isLifetime: isLifetime,
                             localizedTitle: isLifetime
-                                ? L10n.tr("Lifetime Pro")
-                                : L10n.tr("Annual Pro"),
+                                ? L10n.tr("Lifetime Pro", locale: locale)
+                                : L10n.tr("Annual Pro", locale: locale),
                             localizedPriceString: product.displayPrice,
                             localizedSubtitle: isLifetime
-                                ? L10n.tr("One-time purchase · Keep forever · Family Sharing")
-                                : L10n.tr("Billed yearly · Cancel anytime"),
-                            badgeText: isLifetime ? L10n.tr("Best Value · Pay Once") : nil
+                                ? L10n.tr("One-time purchase · Keep forever · Family Sharing", locale: locale)
+                                : L10n.tr("1 Year · Auto-renewable · Cancel anytime", locale: locale),
+                            badgeText: isLifetime ? L10n.tr("Best Value · Pay Once", locale: locale) : nil
                         )
                     )
                 }
 
                 mapped.sort { $0.isLifetime && !$1.isLifetime }
                 packages = mapped
+                hasLoadedProducts = true
             } else if packages.isEmpty {
                 packages = Self.deterministicFallbackPackages()
             }
@@ -200,6 +211,9 @@ public final class VCStoreManager {
         }
 
         await refreshEntitlements()
+        if isPro {
+            errorMessage = nil
+        }
         return isPro
     }
 
@@ -213,6 +227,7 @@ public final class VCStoreManager {
         for await verificationResult in Transaction.currentEntitlements {
             if case .verified(let transaction) = verificationResult,
                transaction.revocationDate == nil,
+               !transaction.isUpgraded,
                AppConstants.allProductIDs.contains(transaction.productID) {
                 if let expirationDate = transaction.expirationDate, expirationDate < Date() {
                     continue
@@ -230,9 +245,9 @@ public final class VCStoreManager {
         setProStatus(enabled)
     }
 
-    public func refreshLocalizedCopy() {
+    public func refreshLocalizedCopy(locale: Locale = L10n.activeLocale) {
         if packages.isEmpty {
-            packages = Self.deterministicFallbackPackages()
+            packages = Self.deterministicFallbackPackages(locale: locale)
             return
         }
         packages = packages.map { pkg in
@@ -241,35 +256,35 @@ public final class VCStoreManager {
                 productID: pkg.productID,
                 isLifetime: pkg.isLifetime,
                 localizedTitle: pkg.isLifetime
-                    ? L10n.tr("Lifetime Pro")
-                    : L10n.tr("Annual Pro"),
+                    ? L10n.tr("Lifetime Pro", locale: locale)
+                    : L10n.tr("Annual Pro", locale: locale),
                 localizedPriceString: pkg.localizedPriceString,
                 localizedSubtitle: pkg.isLifetime
-                    ? L10n.tr("One-time purchase · Keep forever · Family Sharing")
-                    : L10n.tr("Billed yearly · Cancel anytime"),
-                badgeText: pkg.isLifetime ? L10n.tr("Best Value · Pay Once") : nil
+                    ? L10n.tr("One-time purchase · Keep forever · Family Sharing", locale: locale)
+                    : L10n.tr("1 Year · Auto-renewable · Cancel anytime", locale: locale),
+                badgeText: pkg.isLifetime ? L10n.tr("Best Value · Pay Once", locale: locale) : nil
             )
         }
     }
 
-    public static func deterministicFallbackPackages() -> [VCPaywallPackage] {
+    public static func deterministicFallbackPackages(locale: Locale = L10n.activeLocale) -> [VCPaywallPackage] {
         [
             VCPaywallPackage(
                 id: AppConstants.lifetimeProductID,
                 productID: AppConstants.lifetimeProductID,
                 isLifetime: true,
-                localizedTitle: L10n.tr("Lifetime Pro"),
+                localizedTitle: L10n.tr("Lifetime Pro", locale: locale),
                 localizedPriceString: "$8.99",
-                localizedSubtitle: L10n.tr("One-time purchase · Keep forever · Family Sharing"),
-                badgeText: L10n.tr("Best Value · Pay Once")
+                localizedSubtitle: L10n.tr("One-time purchase · Keep forever · Family Sharing", locale: locale),
+                badgeText: L10n.tr("Best Value · Pay Once", locale: locale)
             ),
             VCPaywallPackage(
                 id: AppConstants.annualProductID,
                 productID: AppConstants.annualProductID,
                 isLifetime: false,
-                localizedTitle: L10n.tr("Annual Pro"),
+                localizedTitle: L10n.tr("Annual Pro", locale: locale),
                 localizedPriceString: "$4.99",
-                localizedSubtitle: L10n.tr("Billed yearly · Cancel anytime"),
+                localizedSubtitle: L10n.tr("1 Year · Auto-renewable · Cancel anytime", locale: locale),
                 badgeText: nil
             )
         ]

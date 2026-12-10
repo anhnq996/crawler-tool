@@ -12,6 +12,7 @@ struct SettingsView: View {
         let url: URL
     }
 
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(\.openURL) private var openURL
     @Environment(AppPreferences.self) private var preferences
@@ -23,6 +24,7 @@ struct SettingsView: View {
     @State private var showCurrencySheet = false
     @State private var showFXOverridesSheet = false
     @State private var showPrivacySheet = false
+    @State private var activeSafariURL: URL? = nil
     @State private var showDeleteAllConfirm = false
     @State private var showJSONImporter = false
     @State private var exportedShareFile: ShareableExportFile? = nil
@@ -287,11 +289,39 @@ struct SettingsView: View {
                 }
 
                 // Privacy & Support
-                Section("Privacy & Support") {
+                Section(L10n.tr("Privacy & Support", locale: locale)) {
                     Button {
                         showPrivacySheet = true
                     } label: {
-                        Label("Privacy Pledge & Policy", systemImage: "lock.shield.fill")
+                        Label(L10n.tr("Privacy Pledge & Policy", locale: locale), systemImage: "lock.shield.fill")
+                            .foregroundStyle(ThemeColors.textPrimary)
+                    }
+
+                    Button {
+                        activeSafariURL = AppConstants.privacyPolicyURL
+                    } label: {
+                        Label(L10n.tr("Online Privacy Policy", locale: locale), systemImage: "safari")
+                            .foregroundStyle(ThemeColors.textPrimary)
+                    }
+
+                    Button {
+                        activeSafariURL = AppConstants.appleStandardEULAURL
+                    } label: {
+                        Label(L10n.tr("Terms of Use (EULA)", locale: locale), systemImage: "doc.text")
+                            .foregroundStyle(ThemeColors.textPrimary)
+                    }
+
+                    Button {
+                        activeSafariURL = AppConstants.supportURL
+                    } label: {
+                        Label(L10n.tr("Help & Support", locale: locale), systemImage: "questionmark.circle")
+                            .foregroundStyle(ThemeColors.textPrimary)
+                    }
+
+                    Button {
+                        openURL(AppConstants.appleSubscriptionsManageURL)
+                    } label: {
+                        Label(L10n.tr("Manage Subscriptions", locale: locale), systemImage: "creditcard")
                             .foregroundStyle(ThemeColors.textPrimary)
                     }
 
@@ -303,9 +333,9 @@ struct SettingsView: View {
                                 .foregroundStyle(ThemeColors.brandPrimary)
                                 .frame(width: 24)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Restore Purchases")
+                                Text(L10n.tr("Restore Purchases", locale: locale))
                                     .foregroundStyle(ThemeColors.textPrimary)
-                                Text("No login needed · Linked to Apple ID")
+                                Text(L10n.tr("No login needed · Linked to Apple ID", locale: locale))
                                     .font(.caption)
                                     .foregroundStyle(ThemeColors.textSecondary)
                             }
@@ -322,12 +352,12 @@ struct SettingsView: View {
                     Button {
                         contactSupport()
                     } label: {
-                        Label("Contact Support", systemImage: "envelope")
+                        Label(L10n.tr("Contact Support", locale: locale), systemImage: "envelope")
                             .foregroundStyle(ThemeColors.textPrimary)
                     }
 
                     HStack {
-                        Text("Version")
+                        Text(L10n.tr("Version", locale: locale))
                             .foregroundStyle(ThemeColors.textSecondary)
                         Spacer()
                         Text(appVersionString)
@@ -366,6 +396,15 @@ struct SettingsView: View {
             .sheet(isPresented: $showPrivacySheet) {
                 PrivacyPolicySheetView()
                     .environment(\.locale, preferences.effectiveLocale)
+            }
+            .sheet(isPresented: Binding(
+                get: { activeSafariURL != nil },
+                set: { if !$0 { activeSafariURL = nil } }
+            )) {
+                if let url = activeSafariURL {
+                    SafariView(url: url)
+                        .ignoresSafeArea()
+                }
             }
             .sheet(item: $exportedShareFile) { file in
                 ActivityShareSheet(items: [file.url])

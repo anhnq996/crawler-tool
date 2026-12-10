@@ -3,8 +3,7 @@ import SwiftUI
 /// Accessible, senior-legible Dynamic Type and tabular numeric typography for PulseLog.
 enum PulseTypography {
     static let heroReading = Font.system(.largeTitle, design: .rounded).weight(.bold)
-    static let heroReadingLarge = Font.system(size: 44, weight: .bold, design: .rounded)
-    static let inputVital = Font.system(size: 32, weight: .bold, design: .rounded)
+    static let inputVital = Font.system(.title, design: .rounded).weight(.bold)
     static let metricValue = Font.system(.title2, design: .rounded).weight(.bold)
     static let sectionTitle = Font.title3.weight(.semibold)
     static let cardTitle = Font.headline.weight(.semibold)
@@ -24,11 +23,18 @@ extension View {
     /// Hero blood pressure reading display that scales gracefully on small devices and large text sizes.
     func pulseHeroReadingStyle() -> some View {
         self
-            .font(PulseTypography.heroReadingLarge)
+            .font(PulseTypography.heroReading)
             .monospacedDigit()
             .lineLimit(1)
             .minimumScaleFactor(0.65)
             .contentTransition(.numericText())
+    }
+
+    /// Oversized vital field typography scaled with Dynamic Type.
+    func pulseInputVitalStyle() -> some View {
+        self
+            .font(PulseTypography.inputVital)
+            .monospacedDigit()
     }
 
     /// Row blood pressure value styling resilient under Dynamic Type & Vietnamese strings.

@@ -39,6 +39,7 @@ public final class RevenueCatManager {
     public var isPro: Bool = false
     public var isPlaceholderMode: Bool = true
     public var isLoading: Bool = false
+    public private(set) var hasLoadedStoreProducts: Bool = false
     public var errorMessage: String? = nil
     public var packages: [PaywallPackage] = []
     public var freeSmartScansUsed: Int = 0
@@ -48,6 +49,8 @@ public final class RevenueCatManager {
     private var rcPackagesByID: [String: Package] = [:]
     private var storeKitProductsByID: [String: Product] = [:]
     private var customerInfoTask: Task<Void, Never>?
+    private var transactionListenerTask: Task<Void, Never>?
+    private var uiTestOverrideEnabled: Bool? = nil
 
     private enum Keys {
         static let localProUnlocked = "kanso.iap.localProUnlocked"
@@ -73,6 +76,7 @@ public final class RevenueCatManager {
         let apiKey = AppConstants.revenueCatAPIKey
         if AppConstants.isPlaceholderRevenueCatKey(apiKey) {
             isPlaceholderMode = true
+            startListeningForTransactions()
             if packages.isEmpty {
                 packages = Self.deterministicFallbackPackages()
             }
@@ -93,6 +97,19 @@ public final class RevenueCatManager {
         }
     }
 
+    public func startListeningForTransactions() {
+        guard transactionListenerTask == nil else { return }
+        transactionListenerTask = Task { @MainActor [weak self] in
+            for await verificationResult in Transaction.updates {
+                guard let self else { return }
+                if case .verified(let transaction) = verificationResult {
+                    await transaction.finish()
+                    await self.refreshLocalStoreKitEntitlements()
+                }
+            }
+        }
+    }
+
     public func loadOfferings() async {
         configureIfNeeded()
         isLoading = true
@@ -101,9 +118,11 @@ public final class RevenueCatManager {
 
         if isPlaceholderMode {
             await loadLocalStoreKitOrFallbackPackages()
+            await refreshLocalStoreKitEntitlements()
             return
         }
 
+        let locale = L10n.activeLocale
         do {
             let offerings = try await Purchases.shared.offerings()
             let offering = offerings.offering(identifier: AppConstants.defaultOfferingID) ?? offerings.current
@@ -121,19 +140,20 @@ public final class RevenueCatManager {
                             productID: productID,
                             isLifetime: isLifetime,
                             localizedTitle: isLifetime
-                                ? L10n.tr("Lifetime Pro")
-                                : L10n.tr("Annual Pro"),
+                                ? L10n.tr("Lifetime Pro", locale: locale)
+                                : L10n.tr("Annual Pro", locale: locale),
                             localizedPriceString: pkg.localizedPriceString,
                             localizedSubtitle: isLifetime
-                                ? L10n.tr("One-time purchase · Family Sharing included")
-                                : L10n.tr("Billed yearly · Cancel anytime"),
-                            badgeText: isLifetime ? L10n.tr("Best Value · Pay Once") : nil
+                                ? L10n.tr("One-time purchase · Family Sharing included", locale: locale)
+                                : L10n.tr("Billed yearly · Cancel anytime", locale: locale),
+                            badgeText: isLifetime ? L10n.tr("Best Value · Pay Once", locale: locale) : nil
                         )
                     )
                 }
 
                 mapped.sort { $0.isLifetime && !$1.isLifetime }
                 packages = mapped
+                hasLoadedStoreProducts = !mapped.isEmpty
             } else {
                 await loadLocalStoreKitOrFallbackPackages()
             }
@@ -156,36 +176,55 @@ public final class RevenueCatManager {
         defer { isLoading = false }
 
         if isPlaceholderMode {
-            if let product = storeKitProductsByID[package.productID] {
-                do {
-                    let result = try await product.purchase()
-                    switch result {
-                    case .success(let verification):
-                        switch verification {
-                        case .verified(let transaction):
+            if storeKitProductsByID[package.productID] == nil {
+                if let products = try? await Product.products(for: [
+                    AppConstants.lifetimeProductID,
+                    AppConstants.annualProductID
+                ]) {
+                    for product in products {
+                        storeKitProductsByID[product.id] = product
+                    }
+                    if !products.isEmpty {
+                        hasLoadedStoreProducts = true
+                    }
+                }
+            }
+
+            guard let product = storeKitProductsByID[package.productID] else {
+                errorMessage = L10n.tr("Selected plan is temporarily unavailable. Please check your connection and try again.")
+                return false
+            }
+
+            do {
+                let result = try await product.purchase()
+                switch result {
+                case .success(let verification):
+                    switch verification {
+                    case .verified(let transaction):
+                        guard transaction.revocationDate == nil else {
                             await transaction.finish()
-                            setLocalPro(true)
-                            return true
-                        case .unverified:
-                            errorMessage = L10n.tr("Purchase could not be verified.")
+                            errorMessage = L10n.tr("This purchase is no longer active.")
+                            await refreshLocalStoreKitEntitlements()
                             return false
                         }
-                    case .userCancelled:
-                        return false
-                    case .pending:
-                        errorMessage = L10n.tr("Purchase is pending approval.")
-                        return false
-                    @unknown default:
+                        await transaction.finish()
+                        setLocalPro(true)
+                        return true
+                    case .unverified:
+                        errorMessage = L10n.tr("Purchase could not be verified.")
                         return false
                     }
-                } catch {
-                    errorMessage = error.localizedDescription
+                case .userCancelled:
+                    return false
+                case .pending:
+                    errorMessage = L10n.tr("Purchase is pending approval.")
+                    return false
+                @unknown default:
                     return false
                 }
-            } else {
-                // Deterministic Simulator fallback when StoreKit test session is unavailable
-                setLocalPro(true)
-                return true
+            } catch {
+                errorMessage = error.localizedDescription
+                return false
             }
         }
 
@@ -214,17 +253,16 @@ public final class RevenueCatManager {
         defer { isLoading = false }
 
         if isPlaceholderMode {
-            try? await AppStore.sync()
-            var foundEntitlement = defaults.bool(forKey: Keys.localProUnlocked)
-            for await result in Transaction.currentEntitlements {
-                if case .verified(let transaction) = result,
-                   transaction.revocationDate == nil,
-                   transaction.productID == AppConstants.lifetimeProductID || transaction.productID == AppConstants.annualProductID {
-                    foundEntitlement = true
-                }
+            do {
+                try await AppStore.sync()
+            } catch {
+                errorMessage = error.localizedDescription
             }
-            setLocalPro(foundEntitlement)
-            return foundEntitlement
+            await refreshLocalStoreKitEntitlements()
+            if isPro {
+                errorMessage = nil
+            }
+            return isPro
         }
 
         do {
@@ -235,6 +273,27 @@ public final class RevenueCatManager {
             errorMessage = error.localizedDescription
             return false
         }
+    }
+
+    public func refreshLocalStoreKitEntitlements() async {
+        if let uiTestOverrideEnabled {
+            setLocalPro(uiTestOverrideEnabled)
+            return
+        }
+
+        var foundEntitlement = false
+        for await result in Transaction.currentEntitlements {
+            if case .verified(let transaction) = result,
+               transaction.revocationDate == nil,
+               transaction.productID == AppConstants.lifetimeProductID || transaction.productID == AppConstants.annualProductID {
+                if let expirationDate = transaction.expirationDate, expirationDate < Date() {
+                    continue
+                }
+                foundEntitlement = true
+                break
+            }
+        }
+        setLocalPro(foundEntitlement)
     }
 
     public func canAddActiveSubscription(currentActiveCount: Int) -> Bool {
@@ -248,13 +307,14 @@ public final class RevenueCatManager {
     }
 
     public func applyUITestProOverride(_ enabled: Bool) {
+        uiTestOverrideEnabled = enabled
         isPro = enabled
         defaults.set(enabled, forKey: Keys.localProUnlocked)
     }
 
-    public func refreshLocalizedCopy() {
+    public func refreshLocalizedCopy(locale: Locale = L10n.activeLocale) {
         if packages.isEmpty {
-            packages = Self.deterministicFallbackPackages()
+            packages = Self.deterministicFallbackPackages(locale: locale)
             return
         }
         packages = packages.map { pkg in
@@ -263,13 +323,13 @@ public final class RevenueCatManager {
                 productID: pkg.productID,
                 isLifetime: pkg.isLifetime,
                 localizedTitle: pkg.isLifetime
-                    ? L10n.tr("Lifetime Pro")
-                    : L10n.tr("Annual Pro"),
+                    ? L10n.tr("Lifetime Pro", locale: locale)
+                    : L10n.tr("Annual Pro", locale: locale),
                 localizedPriceString: pkg.localizedPriceString,
                 localizedSubtitle: pkg.isLifetime
-                    ? L10n.tr("One-time purchase · Family Sharing included")
-                    : L10n.tr("Billed yearly · Cancel anytime"),
-                badgeText: pkg.isLifetime ? L10n.tr("Best Value · Pay Once") : nil
+                    ? L10n.tr("One-time purchase · Family Sharing included", locale: locale)
+                    : L10n.tr("Billed yearly · Cancel anytime", locale: locale),
+                badgeText: pkg.isLifetime ? L10n.tr("Best Value · Pay Once", locale: locale) : nil
             )
         }
     }
@@ -278,6 +338,7 @@ public final class RevenueCatManager {
 
     private func loadLocalStoreKitOrFallbackPackages() async {
         storeKitProductsByID = [:]
+        let locale = L10n.activeLocale
         do {
             let products = try await Product.products(for: [
                 AppConstants.lifetimeProductID,
@@ -294,51 +355,58 @@ public final class RevenueCatManager {
                             productID: product.id,
                             isLifetime: isLifetime,
                             localizedTitle: isLifetime
-                                ? L10n.tr("Lifetime Pro")
-                                : L10n.tr("Annual Pro"),
+                                ? L10n.tr("Lifetime Pro", locale: locale)
+                                : L10n.tr("Annual Pro", locale: locale),
                             localizedPriceString: product.displayPrice,
                             localizedSubtitle: isLifetime
-                                ? L10n.tr("One-time purchase · Family Sharing included")
-                                : L10n.tr("Billed yearly · Cancel anytime"),
-                            badgeText: isLifetime ? L10n.tr("Best Value · Pay Once") : nil
+                                ? L10n.tr("One-time purchase · Family Sharing included", locale: locale)
+                                : L10n.tr("Billed yearly · Cancel anytime", locale: locale),
+                            badgeText: isLifetime ? L10n.tr("Best Value · Pay Once", locale: locale) : nil
                         )
                     )
                 }
                 mapped.sort { $0.isLifetime && !$1.isLifetime }
                 packages = mapped
+                hasLoadedStoreProducts = true
                 return
             }
         } catch {
-            // Fall through to deterministic mock packages
+            errorMessage = error.localizedDescription
         }
 
-        packages = Self.deterministicFallbackPackages()
+        if packages.isEmpty {
+            packages = Self.deterministicFallbackPackages(locale: locale)
+        }
     }
 
-    public static func deterministicFallbackPackages() -> [PaywallPackage] {
+    public static func deterministicFallbackPackages(locale: Locale = L10n.activeLocale) -> [PaywallPackage] {
         [
             PaywallPackage(
                 id: "$rc_lifetime",
                 productID: AppConstants.lifetimeProductID,
                 isLifetime: true,
-                localizedTitle: L10n.tr("Lifetime Pro"),
+                localizedTitle: L10n.tr("Lifetime Pro", locale: locale),
                 localizedPriceString: "$14.99",
-                localizedSubtitle: L10n.tr("One-time purchase · Family Sharing included"),
-                badgeText: L10n.tr("Best Value · Pay Once")
+                localizedSubtitle: L10n.tr("One-time purchase · Family Sharing included", locale: locale),
+                badgeText: L10n.tr("Best Value · Pay Once", locale: locale)
             ),
             PaywallPackage(
                 id: "$rc_annual",
                 productID: AppConstants.annualProductID,
                 isLifetime: false,
-                localizedTitle: L10n.tr("Annual Pro"),
+                localizedTitle: L10n.tr("Annual Pro", locale: locale),
                 localizedPriceString: "$10.00",
-                localizedSubtitle: L10n.tr("Billed yearly · Cancel anytime"),
+                localizedSubtitle: L10n.tr("Billed yearly · Cancel anytime", locale: locale),
                 badgeText: nil
             )
         ]
     }
 
     private func applyCustomerInfo(_ info: CustomerInfo) {
+        if let uiTestOverrideEnabled {
+            setLocalPro(uiTestOverrideEnabled)
+            return
+        }
         let active = info.entitlements[AppConstants.proEntitlementID]?.isActive == true
         isPro = active
         defaults.set(active, forKey: Keys.localProUnlocked)

@@ -53,16 +53,16 @@ public final class BLEScannerService: NSObject, CBCentralManagerDelegate {
             )
         }
 
-        if let manager = centralManager, manager.state == .poweredOn {
-            beginCentralScan(manager)
-        } else if centralManager?.state == .unsupported {
-            isScanning = false
-            lastErrorMessage = L10n.tr("Bluetooth Low Energy hardware is unavailable on this simulator. Enable Demo Radar to test.")
-        } else if centralManager?.state == .unauthorized {
-            isScanning = false
-            lastErrorMessage = L10n.tr("Bluetooth permission is denied. Enable Bluetooth for SignalPing in iOS Settings.")
-        } else {
-            isScanning = true
+        if let manager = centralManager {
+            bluetoothState = manager.state
+            switch manager.state {
+            case .poweredOn:
+                beginCentralScan(manager)
+            case .unknown:
+                isScanning = true
+            default:
+                handleBluetoothStateUpdate(manager.state)
+            }
         }
 
         startPruneLoopIfNeeded()
@@ -95,6 +95,22 @@ public final class BLEScannerService: NSObject, CBCentralManagerDelegate {
     public func updateSavedRegistry(peripheralUUIDs: Set<UUID>, txOverrides: [UUID: Int]) {
         self.savedPeripheralUUIDs = peripheralUUIDs
         self.txPowerOverrides = txOverrides
+        rebuildSortedDevices()
+    }
+
+    public func refreshLocalizedMessages(locale: Locale = L10n.activeLocale) {
+        switch bluetoothState {
+        case .poweredOff:
+            lastErrorMessage = L10n.tr("Bluetooth is turned off. Turn on Bluetooth in Control Center to scan nearby devices.", locale: locale)
+        case .unauthorized:
+            lastErrorMessage = L10n.tr("Bluetooth permission is denied. Enable Bluetooth for SignalPing in iOS Settings.", locale: locale)
+        case .unsupported:
+            lastErrorMessage = L10n.tr("Bluetooth Low Energy hardware is unavailable on this simulator. Enable Demo Radar to test.", locale: locale)
+        case .resetting:
+            lastErrorMessage = L10n.tr("Bluetooth radio is resetting…", locale: locale)
+        default:
+            break
+        }
         rebuildSortedDevices()
     }
 

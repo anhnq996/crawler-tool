@@ -8,6 +8,11 @@ import WidgetKit
 
 // MARK: - Safe In-App Safari Sheet
 
+struct SafariLinkItem: Identifiable {
+    let id = UUID()
+    let url: URL
+}
+
 struct SafariView: UIViewControllerRepresentable {
     let url: URL
 
@@ -430,7 +435,8 @@ struct BPProfileAvatar: View {
             Circle()
                 .fill(Color(hex: accentHex))
             Text(initials.prefix(2).uppercased())
-                .font(.system(size: max(11, size * 0.40), weight: .bold, design: .rounded))
+                .font(.caption.weight(.bold))
+                .minimumScaleFactor(0.7)
                 .foregroundStyle(.white)
         }
         .frame(width: size, height: size)

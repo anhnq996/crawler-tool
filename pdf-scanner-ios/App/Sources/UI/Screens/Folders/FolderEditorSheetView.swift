@@ -3,6 +3,7 @@ import SwiftUI
 
 public struct FolderEditorSheetView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
 
     public let folder: ScanFolder?
@@ -21,14 +22,14 @@ public struct FolderEditorSheetView: View {
     public var body: some View {
         NavigationStack {
             Form {
-                Section(L10n.tr("Folder Name")) {
-                    TextField(L10n.tr("e.g., Tax & Receipts"), text: $name)
+                Section(L10n.tr("Folder Name", locale: locale)) {
+                    TextField(L10n.tr("e.g., Tax & Receipts", locale: locale), text: $name)
                         .focused($isNameFocused)
                 }
 
-                Section(L10n.tr("Color")) {
+                Section(L10n.tr("Color", locale: locale)) {
                     HStack(spacing: 14) {
-                        ForEach(FolderAppearancePresets.colorHexes, id: \.self) { hex in
+                        ForEach(Array(FolderAppearancePresets.colorHexes.enumerated()), id: \.element) { idx, hex in
                             Button {
                                 HapticEngine.impact(.light)
                                 selectedColorHex = hex
@@ -41,16 +42,19 @@ public struct FolderEditorSheetView: View {
                                             Image(systemName: "checkmark")
                                                 .font(.caption.weight(.bold))
                                                 .foregroundStyle(.white)
+                                                .accessibilityHidden(true)
                                         }
                                     }
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel(colorLabel(for: hex, index: idx))
+                            .accessibilityAddTraits(selectedColorHex == hex ? [.isSelected] : [])
                         }
                     }
                     .padding(.vertical, 4)
                 }
 
-                Section(L10n.tr("Icon")) {
+                Section(L10n.tr("Icon", locale: locale)) {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 4), spacing: 12) {
                         ForEach(FolderAppearancePresets.iconNames, id: \.self) { symbol in
                             let isSelected = selectedIcon == symbol
@@ -71,21 +75,23 @@ public struct FolderEditorSheetView: View {
                                     )
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel(iconLabel(for: symbol))
+                            .accessibilityAddTraits(isSelected ? [.isSelected] : [])
                         }
                     }
                     .padding(.vertical, 4)
                 }
             }
-            .navigationTitle(folder == nil ? L10n.tr("New Folder") : L10n.tr("Edit Folder"))
+            .navigationTitle(folder == nil ? L10n.tr("New Folder", locale: locale) : L10n.tr("Edit Folder", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(L10n.tr("Cancel")) {
+                    Button(L10n.tr("Cancel", locale: locale)) {
                         dismiss()
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L10n.tr("Save")) {
+                    Button(L10n.tr("Save", locale: locale)) {
                         saveFolder()
                     }
                     .fontWeight(.semibold)
@@ -93,7 +99,7 @@ public struct FolderEditorSheetView: View {
                 }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
-                    Button(L10n.tr("Done")) {
+                    Button(L10n.tr("Done", locale: locale)) {
                         isNameFocused = false
                     }
                 }
@@ -107,6 +113,32 @@ public struct FolderEditorSheetView: View {
                     isNameFocused = true
                 }
             }
+        }
+    }
+
+    private func colorLabel(for hex: String, index: Int) -> String {
+        switch hex.uppercased() {
+        case "#1D4ED8": return L10n.tr("Cobalt Blue", locale: locale)
+        case "#059669": return L10n.tr("Emerald Green", locale: locale)
+        case "#D97706": return L10n.tr("Amber", locale: locale)
+        case "#7C3AED": return L10n.tr("Violet", locale: locale)
+        case "#DC2626": return L10n.tr("Crimson", locale: locale)
+        case "#0F766E": return L10n.tr("Teal", locale: locale)
+        default: return L10n.tr("Folder color %d", locale: locale, arguments: [index + 1])
+        }
+    }
+
+    private func iconLabel(for symbol: String) -> String {
+        switch symbol {
+        case "folder.fill": return L10n.tr("Folder icon", locale: locale)
+        case "briefcase.fill": return L10n.tr("Work briefcase icon", locale: locale)
+        case "person.text.rectangle.fill": return L10n.tr("ID card icon", locale: locale)
+        case "receipt.fill": return L10n.tr("Receipt icon", locale: locale)
+        case "building.columns.fill": return L10n.tr("Finance building icon", locale: locale)
+        case "heart.text.square.fill": return L10n.tr("Medical record icon", locale: locale)
+        case "graduationcap.fill": return L10n.tr("Education icon", locale: locale)
+        case "shield.checkered": return L10n.tr("Vault shield icon", locale: locale)
+        default: return symbol
         }
     }
 

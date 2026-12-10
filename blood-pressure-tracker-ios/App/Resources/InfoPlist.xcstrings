@@ -1,78 +1,582 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "CFBundleDisplayName" : {
-      "comment" : "Home screen display name for PulseLog",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PulseLog"
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "Home screen display name for PulseLog",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PulseLog"
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog"
           }
         }
       }
     },
-    "NSCameraUsageDescription" : {
-      "comment" : "Camera permission for on-device BP monitor screen OCR",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PulseLog uses your camera on-device to scan numbers from your blood pressure monitor screen. PulseLog does not measure blood pressure with the camera, and images never leave your device."
+    "NSCameraUsageDescription": {
+      "comment": "Camera permission for on-device BP monitor screen OCR",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog uses your camera on-device to scan numbers from your blood pressure monitor screen. PulseLog does not measure blood pressure with the camera, and images never leave your device."
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PulseLog chỉ dùng camera trên thiết bị để quét chỉ số từ màn hình máy đo huyết áp. Ứng dụng không đo huyết áp bằng camera và hình ảnh không bao giờ rời khỏi máy của bạn."
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog uses your camera on-device to scan numbers from your blood pressure monitor screen. PulseLog does not measure blood pressure with the camera, and images never leave your device."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog chỉ dùng camera trên thiết bị để quét chỉ số từ màn hình máy đo huyết áp. Ứng dụng không đo huyết áp bằng camera và hình ảnh không bao giờ rời khỏi máy của bạn."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLogは血圧計の画面から数値を読み取るために端末内でカメラを使用します。カメラで血圧を測定することはなく、画像が端末外へ送信されることもありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog는 혈압계 화면의 숫자를 기기 내에서 스캔하기 위해 카메라를 사용합니다. 카메라로 혈압을 측정하지 않으며 이미지는 기기 외부로 전송되지 않습니다."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog nutzt deine Kamera lokal auf dem Gerät, um Zahlen vom Display deines Blutdruckmessgeräts zu scannen. PulseLog misst keinen Blutdruck mit der Kamera, und Bilder verlassen niemals dein Gerät."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog utilise votre appareil photo localement sur l’appareil pour scanner les chiffres sur l’écran de votre tensiomètre. PulseLog ne mesure pas la tension artérielle avec l’appareil photo, et aucune image ne quitte votre appareil."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog usa tu cámara en el dispositivo para escanear los números de la pantalla de tu tensiómetro. PulseLog no mide la presión arterial con la cámara y las imágenes nunca salen de tu dispositivo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog usa la fotocamera sul dispositivo per scansionare i numeri dallo schermo del misuratore di pressione. PulseLog non misura la pressione arteriosa con la fotocamera e le immagini non lasciano mai il dispositivo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O PulseLog usa sua câmera no aparelho para ler os números da tela do seu monitor de pressão arterial. O PulseLog não mede a pressão pela câmera e as imagens nunca saem do seu aparelho."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A PulseLog utiliza a câmara no dispositivo para ler os números do ecrã do seu tensiómetro. A PulseLog não mede a tensão arterial com a câmara e as imagens nunca saem do seu dispositivo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog gebruikt je camera op het apparaat om cijfers van het scherm van je bloeddrukmeter te scannen. PulseLog meet geen bloeddruk met de camera en foto's verlaten je apparaat nooit."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog używa aparatu wyłącznie na urządzeniu do skanowania liczb z ekranu ciśnieniomierza. PulseLog nie mierzy ciśnienia aparatem, a zdjęcia nigdy nie opuszczają urządzenia."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog använder din kamera lokalt på enheten för att skanna siffror från skärmen på din blodtrycksmätare. PulseLog mäter inte blodtryck med kameran och bilder lämnar aldrig din enhet."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog bruger dit kamera lokalt på enheden til at scanne tal fra skærmen på din blodtryksmåler. PulseLog måler ikke blodtryk med kameraet, og billeder forlader aldrig din enhed."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog bruker kameraet ditt lokalt på enheten til å skanne tall fra skjermen på blodtrykksmåleren. PulseLog måler ikke blodtrykk med kameraet, og bilder forlater aldri enheten din."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog käyttää kameraasi paikallisesti laitteella numeroiden skannaamiseen verenpainemittarin näytöltä. PulseLog ei mittaa verenpainetta kameralla, eivätkä kuvat koskaan poistu laitteeltasi."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog používá váš fotoaparát lokálně v zařízení ke skenování čísel z displeje tlakoměru. PulseLog neměří krevní tlak fotoaparátem a snímky nikdy neopouštějí vaše zařízení."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog, tansiyon cihazınızın ekranındaki sayıları taramak için kameranızı yalnızca cihaz üzerinde kullanır. PulseLog kamerayla tansiyon ölçmez ve görüntüler cihazınızdan asla dışarı çıkmaz."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog 仅在设备本地使用相机扫描血压计屏幕上的数字。PulseLog 不会通过相机测量血压，照片也绝不会离开您的设备。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog 僅在裝置本機使用相機掃描血壓計螢幕上的數字。PulseLog 不會透過相機量測血壓，影像也絕不會離開您的裝置。"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog ใช้กล้องบนอุปกรณ์ของคุณเพื่อสแกนตัวเลขจากหน้าจอเครื่องวัดความดันโลหิตเท่านั้น แอปไม่ได้วัดความดันด้วยกล้อง และภาพจะไม่ถูกส่งออกจากอุปกรณ์ของคุณ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog menggunakan kamera Anda di perangkat untuk memindai angka dari layar monitor tekanan darah Anda. PulseLog tidak mengukur tekanan darah dengan kamera, dan gambar tidak pernah keluar dari perangkat Anda."
           }
         }
       }
     },
-    "NSHealthShareUsageDescription" : {
-      "comment" : "HealthKit read permission for blood pressure and heart rate history",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PulseLog reads your blood pressure and heart rate readings from Apple Health so your history stays organized in one private place on your device."
+    "NSHealthShareUsageDescription": {
+      "comment": "HealthKit read permission for blood pressure and heart rate history",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog reads your blood pressure and heart rate readings from Apple Health so your history stays organized in one private place on your device."
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PulseLog đọc các chỉ số huyết áp và nhịp tim từ Apple Health để tổng hợp lịch sử riêng tư ngay trên thiết bị của bạn."
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog reads your blood pressure and heart rate readings from Apple Health so your history stays organised in one private place on your device."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog đọc các chỉ số huyết áp và nhịp tim từ Apple Health để tổng hợp lịch sử riêng tư ngay trên thiết bị của bạn."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLogはApple Healthから血圧と心拍数の測定記録を読み込み、端末内のプライベートな環境に履歴をまとめて管理します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog는 기기 내 안전한 공간에 기록을 정리해 보관할 수 있도록 Apple Health에서 혈압 및 심박수 기록을 읽어옵니다."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog liest deine Blutdruck- und Herzfrequenzwerte aus Apple Health, damit dein Verlauf an einem privaten Ort auf deinem Gerät geordnet bleibt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog lit vos mesures de tension artérielle et de fréquence cardiaque depuis Apple Health afin de garder votre historique organisé au même endroit privé sur votre appareil."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog lee tus mediciones de presión arterial y frecuencia cardíaca desde Apple Health para mantener tu historial organizado en un lugar privado en tu dispositivo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog legge le tue misurazioni della pressione arteriosa e della frequenza cardiaca da Apple Health così la cronologia resta organizzata in un unico spazio privato sul tuo dispositivo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O PulseLog lê suas medições de pressão arterial e frequência cardíaca do Apple Health para manter seu histórico organizado em um só lugar privado no seu aparelho."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A PulseLog lê as suas medições de tensão arterial e frequência cardíaca do Apple Health para manter o seu histórico organizado num local privado no seu dispositivo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog leest je bloeddruk- en hartslagmetingen uit Apple Health zodat je geschiedenis overzichtelijk op één privéplek op je apparaat blijft."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog odczytuje pomiary ciśnienia krwi i tętna z Apple Health, aby Twoja historia była uporządkowana w jednym prywatnym miejscu na urządzeniu."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog läser dina blodtrycks- och pulsmätningar från Apple Health så att din historik hålls samlad på en privat plats på din enhet."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog læser dine blodtryks- og pulsmålinger fra Apple Health, så din historik holdes samlet ét privat sted på din enhed."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog leser blodtrykks- og pulsmålingene dine fra Apple Health slik at historikken holdes samlet på ett privat sted på enheten din."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog lukee verenpaine- ja sykemittauksesi Apple Healthista, jotta historiasi pysyy järjestyksessä yhdessä yksityisessä paikassa laitteellasi."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog čte vaše záznamy krevního tlaku a tepu z Apple Health, aby vaše historie zůstala přehledně uložena na jednom soukromém místě ve vašem zařízení."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog, geçmişinizin cihazınızda tek bir gizli alanda düzenli kalması için Apple Health'ten tansiyon ve kalp atış hızı ölçümlerinizi okur."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog 从 Apple Health 读取您的血压和心率记录，以便将历史数据私密整理并保存在您的设备上。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog 會從 Apple Health 讀取您的血壓與心率紀錄，以便將歷史資料私密整理並保存在您的裝置上。"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog อ่านข้อมูลความดันโลหิตและอัตราการเต้นของหัวใจจาก Apple Health เพื่อให้ประวัติของคุณจัดเก็บอย่างเป็นระเบียบและเป็นส่วนตัวบนอุปกรณ์ของคุณ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog membaca data tekanan darah dan detak jantung Anda dari Apple Health agar riwayat Anda tetap tersusun rapi di satu tempat pribadi di perangkat Anda."
           }
         }
       }
     },
-    "NSHealthUpdateUsageDescription" : {
-      "comment" : "HealthKit write permission for saving logged readings",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PulseLog saves the blood pressure and pulse readings you log into Apple Health when Health sync is enabled."
+    "NSHealthUpdateUsageDescription": {
+      "comment": "HealthKit write permission for saving logged readings",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog saves the blood pressure and pulse readings you log into Apple Health when Health sync is enabled."
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PulseLog lưu các lần đo huyết áp và nhịp tim bạn nhập vào Apple Health khi bật đồng bộ Sức khỏe."
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog saves the blood pressure and pulse readings you log into Apple Health when Health sync is enabled."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog lưu các lần đo huyết áp và nhịp tim bạn nhập vào Apple Health khi bật đồng bộ Sức khỏe."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Health同期が有効な場合、PulseLogで記録した血圧と脈拍のデータがApple Healthに保存されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "건강 동기화가 켜져 있을 때 PulseLog에 기록한 혈압 및 맥박 수치를 Apple Health에 저장합니다."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog speichert die von dir erfassten Blutdruck- und Pulswerte in Apple Health, wenn die Health-Synchronisation aktiviert ist."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog enregistre dans Apple Health les mesures de tension artérielle et de pouls que vous saisissez lorsque la synchronisation Santé est activée."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog guarda las mediciones de presión arterial y pulso que registras en Apple Health cuando la sincronización con Salud está activada."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog salva in Apple Health le misurazioni della pressione arteriosa e del battito che registri quando la sincronizzazione Salute è attiva."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O PulseLog salva as medições de pressão arterial e pulso registradas por você no Apple Health quando a sincronização com o Saúde está ativada."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A PulseLog guarda as medições de tensão arterial e pulsação que registar no Apple Health quando a sincronização estiver ativa."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog slaat de bloeddruk- en hartslagmetingen die je vastlegt op in Apple Health wanneer Gezondheidssynchronisatie is ingeschakeld."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog zapisuje wprowadzone pomiary ciśnienia krwi i tętna w Apple Health, gdy synchronizacja ze Zdrowiem jest włączona."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog sparar de blodtrycks- och pulsmätningar du loggar i Apple Health när hälsosynk är aktiverad."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog gemmer de blodtryks- og pulsmålinger, du logger, i Apple Health, når sundhedssynk er slået til."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog lagrer blodtrykks- og pulsmålingene du logger i Apple Health når helsesynk er aktivert."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog tallentaa kirjaamasi verenpaine- ja sykemittaukset Apple Healthiin, kun terveyssynkronointi on käytössä."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog ukládá měření krevního tlaku a tepu, která zapíšete, do Apple Health, pokud je zapnutá synchronizace zdraví."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog, sağlık eşzamanlaması etkinleştirildiğinde kaydettiğiniz tansiyon ve nabız ölçümlerini Apple Health'e kaydeder."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启健康同步后，PulseLog 会将您记录的血压和脉搏数据保存到 Apple Health。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟健康同步後，PulseLog 會將您記錄的血壓與脈搏數值儲存至 Apple Health。"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog จะบันทึกค่าความดันโลหิตและชีพจรที่คุณจดบันทึกไว้ลงใน Apple Health เมื่อเปิดใช้งานการซิงค์สุขภาพ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PulseLog menyimpan hasil ukur tekanan darah dan denyut nadi yang Anda catat ke Apple Health saat sinkronisasi Kesehatan diaktifkan."
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

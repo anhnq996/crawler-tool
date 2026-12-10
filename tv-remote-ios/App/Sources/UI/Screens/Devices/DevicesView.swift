@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 public struct DevicesView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -31,6 +32,7 @@ public struct DevicesView: View {
                         HStack(spacing: 8) {
                             Image(systemName: "checkmark.circle.fill")
                                 .foregroundStyle(ThemeColors.statusConnected)
+                                .accessibilityHidden(true)
                             Text(bannerMessage)
                                 .font(AppTypography.caption)
                         }
@@ -49,20 +51,21 @@ public struct DevicesView: View {
                             } else {
                                 Image(systemName: "dot.radiowaves.left.and.right")
                                     .foregroundStyle(ThemeColors.brandPrimary)
+                                    .accessibilityHidden(true)
                             }
                         }
 
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(discoveryService.isScanning ? L10n.tr("Scanning Home Wi-Fi…") : L10n.tr("Scan Wi-Fi for Smart TVs"))
+                            Text(discoveryService.isScanning ? L10n.tr("Scanning Home Wi-Fi…", locale: locale) : L10n.tr("Scan Wi-Fi for Smart TVs", locale: locale))
                                 .font(AppTypography.sectionHeader)
-                            Text(L10n.tr("Detects Samsung, LG, Roku & Android TVs via Bonjour & SSDP."))
+                            Text(L10n.tr("Detects Samsung, LG, Roku & Android TVs via Bonjour & SSDP.", locale: locale))
                                 .font(AppTypography.caption)
                                 .foregroundStyle(ThemeColors.textSecondary)
                         }
 
                         Spacer(minLength: 8)
 
-                        Button(discoveryService.isScanning ? L10n.tr("Stop") : L10n.tr("Scan")) {
+                        Button(discoveryService.isScanning ? L10n.tr("Stop", locale: locale) : L10n.tr("Scan", locale: locale)) {
                             HapticEngine.impact(.light)
                             preferences.hasRequestedLocalNetwork = true
                             if discoveryService.isScanning {
@@ -80,6 +83,7 @@ public struct DevicesView: View {
                             Image(systemName: candidate.brand.sfSymbol)
                                 .foregroundStyle(ThemeColors.fromHex(candidate.brand.accentColorHex))
                                 .frame(width: 28)
+                                .accessibilityHidden(true)
 
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(candidate.name)
@@ -92,11 +96,11 @@ public struct DevicesView: View {
                             Spacer()
 
                             if isAlreadySaved(candidate) {
-                                Text(L10n.tr("Saved"))
+                                Text(L10n.tr("Saved", locale: locale))
                                     .font(AppTypography.caption.weight(.semibold))
                                     .foregroundStyle(ThemeColors.statusConnected)
                             } else {
-                                Button(L10n.tr("Add")) {
+                                Button(L10n.tr("Add", locale: locale)) {
                                     addDiscoveredTV(candidate)
                                 }
                                 .buttonStyle(.bordered)
@@ -104,19 +108,19 @@ public struct DevicesView: View {
                         }
                     }
                 } header: {
-                    Text(L10n.tr("Wi-Fi Discovery"))
+                    Text(L10n.tr("Wi-Fi Discovery", locale: locale))
                 }
 
                 // Saved TVs Section
                 Section {
                     if devices.isEmpty {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text(L10n.tr("No TVs saved yet."))
+                            Text(L10n.tr("No TVs saved yet.", locale: locale))
                                 .font(AppTypography.cardTitle)
-                            Text(L10n.tr("Scan your Wi-Fi above, add a TV manually by IP, or load the Interactive Demo TV."))
+                            Text(L10n.tr("Scan your Wi-Fi above, add a TV manually by IP, or load the Interactive Demo TV.", locale: locale))
                                 .font(AppTypography.caption)
                                 .foregroundStyle(ThemeColors.textSecondary)
-                            Button(L10n.tr("Load Demo TV")) {
+                            Button(L10n.tr("Load Demo TV", locale: locale)) {
                                 DemoDataSeeder.seedIfNeeded(into: modelContext, locale: preferences.effectiveLocale)
                                 TVSyncService.syncAll(preferences: preferences, isPro: storeManager.isPro, modelContext: modelContext)
                             }
@@ -130,14 +134,14 @@ public struct DevicesView: View {
                                     Button(role: .destructive) {
                                         deleteDevice(device)
                                     } label: {
-                                        Label(L10n.tr("Delete"), systemImage: "trash")
+                                        Label(L10n.tr("Delete", locale: locale), systemImage: "trash")
                                     }
 
                                     if !device.isDemo {
                                         Button {
                                             editingDevice = device
                                         } label: {
-                                            Label(L10n.tr("Edit"), systemImage: "pencil")
+                                            Label(L10n.tr("Edit", locale: locale), systemImage: "pencil")
                                         }
                                         .tint(.orange)
                                     }
@@ -146,10 +150,10 @@ public struct DevicesView: View {
                     }
                 } header: {
                     HStack {
-                        Text(L10n.tr("Saved TVs"))
+                        Text(L10n.tr("Saved TVs", locale: locale))
                         Spacer()
                         if !storeManager.isPro {
-                            Text(L10n.tr("%d/%d Free TV", nonDemoDeviceCount, AppConstants.freeDeviceLimit))
+                            Text(L10n.tr("%d/%d Free TV", locale: locale, arguments: [nonDemoDeviceCount, AppConstants.freeDeviceLimit]))
                                 .font(AppTypography.caption)
                                 .foregroundStyle(ThemeColors.textSecondary)
                         }
@@ -157,7 +161,7 @@ public struct DevicesView: View {
                 }
 
                 // Brand Pairing Tips Section
-                Section(L10n.tr("TV Pairing Guides")) {
+                Section(L10n.tr("TV Pairing Guides", locale: locale)) {
                     ForEach([TVBrand.samsungTizen, .lgWebOS, .roku, .androidTV, .appleTV], id: \.self) { brand in
                         Button {
                             showPairingGuideBrand = brand
@@ -166,18 +170,20 @@ public struct DevicesView: View {
                                 Image(systemName: brand.sfSymbol)
                                     .foregroundStyle(ThemeColors.fromHex(brand.accentColorHex))
                                     .frame(width: 24)
+                                    .accessibilityHidden(true)
                                 Text(brand.displayName)
                                     .foregroundStyle(ThemeColors.textPrimary)
                                 Spacer()
                                 Image(systemName: "chevron.right")
                                     .font(.caption)
                                     .foregroundStyle(ThemeColors.textSecondary)
+                                    .accessibilityHidden(true)
                             }
                         }
                     }
                 }
             }
-            .navigationTitle(L10n.tr("Devices"))
+            .navigationTitle(L10n.tr("Devices", locale: locale))
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -187,7 +193,7 @@ public struct DevicesView: View {
                             router.showPaywall = true
                         }
                     } label: {
-                        Label(L10n.tr("Add by IP"), systemImage: "plus")
+                        Label(L10n.tr("Add by IP", locale: locale), systemImage: "plus")
                     }
                 }
             }
@@ -223,8 +229,8 @@ public struct DevicesView: View {
             .alert(item: $showPairingGuideBrand) { brand in
                 Alert(
                     title: Text(brand.displayName),
-                    message: Text(L10n.tr(brand.pairingInstructionsKey)),
-                    dismissButton: .default(Text(L10n.tr("OK")))
+                    message: Text(L10n.tr(brand.pairingInstructionsKey, locale: locale)),
+                    dismissButton: .default(Text(L10n.tr("OK", locale: locale)))
                 )
             }
         }
@@ -256,8 +262,8 @@ public struct DevicesView: View {
                             .font(AppTypography.cardTitle)
                             .foregroundStyle(ThemeColors.textPrimary)
                         if device.isDemo {
-                            Text(L10n.tr("DEMO"))
-                                .font(.system(size: 10, weight: .bold, design: .rounded))
+                            Text(L10n.tr("DEMO", locale: locale))
+                                .font(.caption2.weight(.bold))
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)
                                 .background(ThemeColors.brandAccent.opacity(0.2), in: Capsule())
@@ -304,7 +310,7 @@ public struct DevicesView: View {
         try? modelContext.save()
         preferences.activeDeviceID = device.id
         TVSyncService.syncAll(preferences: preferences, isPro: storeManager.isPro, modelContext: modelContext)
-        bannerMessage = L10n.tr("Added %@.", device.name)
+        bannerMessage = L10n.tr("Added %@.", locale: locale, arguments: [device.name])
         Task {
             await connectionManager.connect(to: device, modelContext: modelContext)
             router.selectedTab = .remote
@@ -334,6 +340,7 @@ public struct ManualTVSheetView: View {
     }
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @Environment(TVDiscoveryService.self) private var discoveryService
 
     public let existingDevice: TVDevice?
@@ -361,8 +368,8 @@ public struct ManualTVSheetView: View {
     public var body: some View {
         NavigationStack {
             Form {
-                Section(L10n.tr("TV Identity")) {
-                    Picker(L10n.tr("Brand"), selection: $brand) {
+                Section(L10n.tr("TV Identity", locale: locale)) {
+                    Picker(L10n.tr("Brand", locale: locale), selection: $brand) {
                         ForEach(TVBrand.allCases.filter { $0 != .demoTV }) { option in
                             Label(option.displayName, systemImage: option.sfSymbol)
                                 .tag(option)
@@ -374,16 +381,16 @@ public struct ManualTVSheetView: View {
                         }
                     }
 
-                    TextField(L10n.tr("TV Name (e.g. Living Room TV)"), text: $name)
+                    TextField(L10n.tr("TV Name (e.g. Living Room TV)", locale: locale), text: $name)
                         .focused($focusedField, equals: .name)
 
-                    TextField(L10n.tr("Room (optional)"), text: $roomName)
+                    TextField(L10n.tr("Room (optional)", locale: locale), text: $roomName)
                         .focused($focusedField, equals: .room)
 
-                    Toggle(L10n.tr("Favorite TV"), isOn: $isFavorite)
+                    Toggle(L10n.tr("Favorite TV", locale: locale), isOn: $isFavorite)
                 }
 
-                Section(L10n.tr("Local Network Connection")) {
+                Section(L10n.tr("Local Network Connection", locale: locale)) {
                     HStack {
                         TextField("192.168.1.42", text: $ipAddress)
                             .keyboardType(.URL)
@@ -397,17 +404,17 @@ public struct ManualTVSheetView: View {
                             if isProbing {
                                 ProgressView()
                             } else {
-                                Text(L10n.tr("Probe"))
+                                Text(L10n.tr("Probe", locale: locale))
                             }
                         }
                         .disabled(isProbing || ipAddress.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     }
 
-                    TextField(L10n.tr("Port (default: %d)", brand.defaultPort), text: $portText)
+                    TextField(L10n.tr("Port (default: %d)", locale: locale, arguments: [brand.defaultPort]), text: $portText)
                         .keyboardType(.numberPad)
                         .focused($focusedField, equals: .port)
 
-                    TextField(L10n.tr("MAC Address for Wake-on-LAN (optional)"), text: $macAddress)
+                    TextField(L10n.tr("MAC Address for Wake-on-LAN (optional)", locale: locale), text: $macAddress)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.characters)
                         .focused($focusedField, equals: .macAddress)
@@ -422,22 +429,22 @@ public struct ManualTVSheetView: View {
                 }
             }
             .scrollDismissesKeyboard(.interactively)
-            .navigationTitle(existingDevice == nil ? L10n.tr("Add TV Manually") : L10n.tr("Edit TV"))
+            .navigationTitle(existingDevice == nil ? L10n.tr("Add TV Manually", locale: locale) : L10n.tr("Edit TV", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(L10n.tr("Cancel")) {
+                    Button(L10n.tr("Cancel", locale: locale)) {
                         dismiss()
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(L10n.tr("Save")) {
+                    Button(L10n.tr("Save", locale: locale)) {
                         saveDevice()
                     }
                 }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
-                    Button(L10n.tr("Done")) {
+                    Button(L10n.tr("Done", locale: locale)) {
                         focusedField = nil
                     }
                 }
@@ -459,7 +466,7 @@ public struct ManualTVSheetView: View {
     private func probeEnteredIP() {
         let cleanIP = ipAddress.trimmingCharacters(in: .whitespacesAndNewlines)
         guard LANHostValidator.isValidLANTargetHost(cleanIP) else {
-            validationMessage = L10n.tr("Enter a valid local IPv4 address (e.g. 192.168.1.42) or .local hostname.")
+            validationMessage = L10n.tr("Enter a valid local IPv4 address (e.g. 192.168.1.42) or .local hostname.", locale: locale)
             return
         }
         validationMessage = nil
@@ -476,7 +483,7 @@ public struct ManualTVSheetView: View {
                     macAddress = detected.macAddress
                 }
             } else {
-                validationMessage = L10n.tr("No automatic response on %@. Check TV Wi-Fi or enter brand & port manually.", cleanIP)
+                validationMessage = L10n.tr("No automatic response on %@. Check TV Wi-Fi or enter brand & port manually.", locale: locale, arguments: [cleanIP])
             }
         }
     }
@@ -484,7 +491,7 @@ public struct ManualTVSheetView: View {
     private func saveDevice() {
         let cleanIP = ipAddress.trimmingCharacters(in: .whitespacesAndNewlines)
         guard LANHostValidator.isValidLANTargetHost(cleanIP) else {
-            validationMessage = L10n.tr("Enter a valid local IPv4 address (e.g. 192.168.1.42) or .local hostname.")
+            validationMessage = L10n.tr("Enter a valid local IPv4 address (e.g. 192.168.1.42) or .local hostname.", locale: locale)
             return
         }
 
@@ -495,7 +502,7 @@ public struct ManualTVSheetView: View {
         } else if let parsed = Int(trimmedPort), (1...65_535).contains(parsed) {
             resolvedPort = parsed
         } else {
-            validationMessage = L10n.tr("Port must be a number between 1 and 65535.")
+            validationMessage = L10n.tr("Port must be a number between 1 and 65535.", locale: locale)
             return
         }
 
@@ -503,7 +510,7 @@ public struct ManualTVSheetView: View {
         var formattedMAC = ""
         if !cleanMAC.isEmpty {
             guard let normalized = WakeOnLANService.formatMACAddress(cleanMAC) else {
-                validationMessage = L10n.tr("Enter a valid MAC address (e.g. AA:BB:CC:DD:EE:FF).")
+                validationMessage = L10n.tr("Enter a valid MAC address (e.g. AA:BB:CC:DD:EE:FF).", locale: locale)
                 return
             }
             formattedMAC = normalized

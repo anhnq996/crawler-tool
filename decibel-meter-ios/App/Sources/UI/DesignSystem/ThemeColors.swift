@@ -17,33 +17,51 @@ public enum ThemeColors {
 
     public static var appBackground: Color {
         Color(uiColor: UIColor { traits in
-            traits.userInterfaceStyle == .dark
-                ? UIColor(red: 0.043, green: 0.063, blue: 0.094, alpha: 1.0) // #0B1018
+            let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+            if traits.userInterfaceStyle == .dark {
+                return highContrast
+                    ? UIColor.black
+                    : UIColor(red: 0.043, green: 0.063, blue: 0.094, alpha: 1.0) // #0B1018
+            }
+            return highContrast
+                ? UIColor.systemGroupedBackground
                 : UIColor(red: 0.957, green: 0.969, blue: 0.980, alpha: 1.0) // #F4F7FA
         })
     }
 
     public static var cardBackground: Color {
         Color(uiColor: UIColor { traits in
-            traits.userInterfaceStyle == .dark
-                ? UIColor(red: 0.075, green: 0.106, blue: 0.149, alpha: 1.0) // #131B26
-                : UIColor.white
+            let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+            if traits.userInterfaceStyle == .dark {
+                return highContrast
+                    ? UIColor(red: 0.094, green: 0.133, blue: 0.188, alpha: 1.0)
+                    : UIColor(red: 0.075, green: 0.106, blue: 0.149, alpha: 1.0) // #131B26
+            }
+            return UIColor.white
         })
     }
 
     public static var elevatedSurface: Color {
         Color(uiColor: UIColor { traits in
-            traits.userInterfaceStyle == .dark
-                ? UIColor(red: 0.106, green: 0.149, blue: 0.212, alpha: 1.0) // #1B2636
+            let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+            if traits.userInterfaceStyle == .dark {
+                return highContrast
+                    ? UIColor(red: 0.137, green: 0.192, blue: 0.271, alpha: 1.0)
+                    : UIColor(red: 0.106, green: 0.149, blue: 0.212, alpha: 1.0) // #1B2636
+            }
+            return highContrast
+                ? UIColor(red: 0.859, green: 0.886, blue: 0.925, alpha: 1.0)
                 : UIColor(red: 0.922, green: 0.941, blue: 0.965, alpha: 1.0)
         })
     }
 
     public static var subtleBorder: Color {
         Color(uiColor: UIColor { traits in
-            traits.userInterfaceStyle == .dark
-                ? UIColor(white: 1.0, alpha: 0.09)
-                : UIColor(white: 0.0, alpha: 0.08)
+            let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+            if traits.userInterfaceStyle == .dark {
+                return UIColor(white: 1.0, alpha: highContrast ? 0.24 : 0.09)
+            }
+            return UIColor(white: 0.0, alpha: highContrast ? 0.22 : 0.08)
         })
     }
 

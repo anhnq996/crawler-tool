@@ -176,6 +176,9 @@ public final class AudioMeterEngine {
     private var meterStartDate: Date?
     private var lastSampleBucketSecond: Int = -1
     private var lastExceedanceAt: Date?
+    private var wasInterruptedWhileRunningLive: Bool = false
+    private var isRestartingAfterRouteChange: Bool = false
+    nonisolated(unsafe) private var audioSessionObservers: [NSObjectProtocol] = []
 
     // Live statistics accumulators
     private var allLiveDBValues: [Double] = []
@@ -191,6 +194,13 @@ public final class AudioMeterEngine {
 
     public init() {
         refreshPermissionStatus()
+        registerAudioSessionObservers()
+    }
+
+    deinit {
+        for observer in audioSessionObservers {
+            NotificationCenter.default.removeObserver(observer)
+        }
     }
 
     public func syncFromPreferences(_ preferences: AppPreferences) {
@@ -252,6 +262,8 @@ public final class AudioMeterEngine {
 
         stopDemoTaskOnly()
         isDemoMode = false
+        wasInterruptedWhileRunningLive = false
+        lastErrorMessage = nil
 
         do {
             #if os(iOS)
@@ -279,6 +291,16 @@ public final class AudioMeterEngine {
                 isRunning = false
                 lastErrorMessage = L10n.tr("Could not start live microphone input. Using Demo Audio Signal works offline in Simulator.")
             }
+        }
+    }
+
+    public func handleAppBecameActive() async {
+        refreshPermissionStatus()
+        guard authorizationStatus == .authorized, !isDemoMode else { return }
+        if lastErrorMessage != nil || (wasInterruptedWhileRunningLive && !isRunning) {
+            lastErrorMessage = nil
+            wasInterruptedWhileRunningLive = false
+            await startLiveMeter(preferDemoIfDenied: false)
         }
     }
 
@@ -321,6 +343,7 @@ public final class AudioMeterEngine {
         stopDemoTaskOnly()
         isRunning = false
         isDemoMode = false
+        wasInterruptedWhileRunningLive = false
         lastFrameDate = nil
 
         #if os(iOS)
@@ -344,8 +367,8 @@ public final class AudioMeterEngine {
 
     public func startRecordingSession() {
         if !isRunning {
-            if authorizationStatus == .authorized {
-                Task { [weak self] in
+            if authorizationStatus == .authorized || authorizationStatus == .notDetermined {
+                Task { @MainActor [weak self] in
                     await self?.startLiveMeter(preferDemoIfDenied: true)
                 }
             } else {
@@ -452,7 +475,96 @@ public final class AudioMeterEngine {
         return session
     }
 
-    // MARK: - Internal Frame Processing
+    // MARK: - Internal Frame Processing & Audio Interruption Recovery
+
+    private func registerAudioSessionObservers() {
+        #if os(iOS)
+        let center = NotificationCenter.default
+
+        let interruptionObserver = center.addObserver(
+            forName: AVAudioSession.interruptionNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] notification in
+            let typeRaw = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
+            let optionsRaw = notification.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt
+            Task { @MainActor [weak self] in
+                self?.handleAudioInterruption(typeRaw: typeRaw, optionsRaw: optionsRaw)
+            }
+        }
+
+        let routeObserver = center.addObserver(
+            forName: AVAudioSession.routeChangeNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] notification in
+            let reasonRaw = notification.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt
+            Task { @MainActor [weak self] in
+                self?.handleAudioRouteChange(reasonRaw: reasonRaw)
+            }
+        }
+
+        let configObserver = center.addObserver(
+            forName: Notification.Name.AVAudioEngineConfigurationChange,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                self?.scheduleTapRestartForRouteOrConfigChange()
+            }
+        }
+
+        audioSessionObservers = [interruptionObserver, routeObserver, configObserver]
+        #endif
+    }
+
+    #if os(iOS)
+    private func handleAudioInterruption(typeRaw: UInt?, optionsRaw: UInt?) {
+        guard let typeRaw, let type = AVAudioSession.InterruptionType(rawValue: typeRaw) else { return }
+        switch type {
+        case .began:
+            if isRunning && !isDemoMode {
+                wasInterruptedWhileRunningLive = true
+                tapBridge.stop()
+                isRunning = false
+                lastFrameDate = nil
+            }
+        case .ended:
+            let shouldResume = optionsRaw
+                .map { AVAudioSession.InterruptionOptions(rawValue: $0).contains(.shouldResume) } ?? false
+            if wasInterruptedWhileRunningLive {
+                wasInterruptedWhileRunningLive = false
+                if shouldResume && !isDemoMode && authorizationStatus == .authorized {
+                    Task { @MainActor [weak self] in
+                        await self?.startLiveMeter(preferDemoIfDenied: false)
+                    }
+                }
+            }
+        @unknown default:
+            break
+        }
+    }
+
+    private func handleAudioRouteChange(reasonRaw: UInt?) {
+        guard let reasonRaw, let reason = AVAudioSession.RouteChangeReason(rawValue: reasonRaw) else { return }
+        switch reason {
+        case .newDeviceAvailable, .oldDeviceUnavailable, .categoryChange, .override:
+            scheduleTapRestartForRouteOrConfigChange()
+        default:
+            break
+        }
+    }
+
+    private func scheduleTapRestartForRouteOrConfigChange() {
+        guard isRunning, !isDemoMode, !isRestartingAfterRouteChange, authorizationStatus == .authorized else { return }
+        isRestartingAfterRouteChange = true
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            defer { self.isRestartingAfterRouteChange = false }
+            await self.startLiveMeter(preferDemoIfDenied: false)
+        }
+    }
+    #endif
 
     private func stopDemoTaskOnly() {
         demoTask?.cancel()

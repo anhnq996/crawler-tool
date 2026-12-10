@@ -493,6 +493,7 @@ struct TripPackingDetailView: View {
                             .foregroundStyle(ThemeColors.textTertiary)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(L10n.tr("Remove %@", locale: locale, arguments: [extra.title]))
                 }
             }
 

@@ -9,8 +9,8 @@
 ## 1. Target & File Inventory
 
 ### Shared (`Shared/` — compiled into App & Widget)
-1. `Shared/AppConstants.swift` — Bundle IDs, App Group `group.com.helpfulbench.pdfscanner`, deep links `vaultscan://`, StoreKit IDs (`pro_lifetime_v1`, `pro_annual_v1`), free tier limits (`freeDocumentLimit = 10`, `freeOCRPageLimit = 3`, `freeFolderLimit = 2`), support email & legal URLs.
-2. `Shared/L10n.swift` — In-app live locale resolver (`system`, `en`, `vi`).
+1. `Shared/AppConstants.swift` — Bundle IDs, App Group `group.com.helpfulbench.pdfscanner`, deep links `vaultscan://`, StoreKit IDs (`pro_lifetime_v1`, `pro_annual_v1`), free tier limits (`freeDocumentLimit = 10`, `freeOCRPageLimit = 3`, `freeFolderLimit = 2`), support email (`support@helpfulbench.com`), and HelpfulBench legal/support URLs.
+2. `Shared/L10n.swift` — In-app live locale resolver (`system` + `23` locales with `"no" -> "nb"` fallback).
 3. `Shared/WidgetSnapshot.swift` — `WidgetDocumentSummary`, `WidgetSnapshot`, `WidgetSnapshotStore` over App Group `UserDefaults`.
 
 ### Core Models, State & Services (`App/Sources/Core/`)
@@ -36,11 +36,11 @@
 21. `UI/Screens/Library/DocumentLibraryView.swift`, `DocumentDetailView.swift`, `DocumentCameraScannerView.swift`, `SignaturePadSheetView.swift`, `ExportOptionsSheetView.swift`.
 22. `UI/Screens/Folders/FoldersTagsView.swift`, `FolderEditorSheetView.swift`, `MergeDocumentsSheetView.swift`.
 23. `UI/Screens/Search/OCRSearchView.swift`.
-24. `UI/Screens/Paywall/PaywallView.swift`, `UI/Screens/Settings/SettingsView.swift`.
+24. `UI/Screens/Paywall/PaywallView.swift`, `UI/Screens/Settings/SettingsView.swift`, `UI/Screens/Settings/LanguagePickerView.swift`.
 
 ### Widget Extension, Resources, Tests & Build Script
 25. `WidgetExtension/Sources/VaultScanWidgetBundle.swift` & `QuickScanWidget.swift`.
-26. `App/Info.plist`, `App/PDFScanner.entitlements`, `App/Configuration.storekit`, `WidgetExtension/Info.plist`, `WidgetExtension/WidgetExtension.entitlements`.
-27. `App/Resources/Assets.xcassets/` (Light/Dark/Tinted `1024×1024` AppIcons), `Localizable.xcstrings` (`en`/`vi`), `InfoPlist.xcstrings` (`en`/`vi`).
-28. `Tests/`: `PDFBuilderTests.swift`, `OCRTextIndexerTests.swift`, `DocumentFilterPipelineTests.swift`, `VaultBackupServiceTests.swift`.
+26. `App/Info.plist`, `App/PDFScanner.entitlements`, `App/Configuration.storekit`, `App/Resources/PrivacyInfo.xcprivacy`, `WidgetExtension/Info.plist`, `WidgetExtension/WidgetExtension.entitlements`, `WidgetExtension/PrivacyInfo.xcprivacy`.
+27. `App/Resources/Assets.xcassets/` (Light/Dark/Tinted `1024×1024` AppIcons), `Localizable.xcstrings` (`23` locales), `InfoPlist.xcstrings` (`23` locales).
+28. `Tests/`: `PDFBuilderTests.swift`, `OCRTextIndexerTests.swift`, `DocumentFilterPipelineTests.swift`, `VaultBackupServiceTests.swift`, `L10nTests.swift`.
 29. `scripts/generate_project.rb` -> generates `PDFScanner.xcodeproj` + `PDFScanner.xcscheme`.

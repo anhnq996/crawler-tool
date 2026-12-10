@@ -148,6 +148,9 @@ public final class VideoCompressionEngine {
         let audioTracks = try await asset.loadTracks(withMediaType: .audio)
 
         let naturalSize = try await videoTrack.load(.naturalSize)
+        guard naturalSize.width > 0, naturalSize.height > 0 else {
+            throw CompressionEngineError.noVideoTrack
+        }
         let preferredTransform = try await videoTrack.load(.preferredTransform)
         let nominalFrameRate = try await videoTrack.load(.nominalFrameRate)
         let estimatedDataRate = try await videoTrack.load(.estimatedDataRate)
@@ -191,9 +194,12 @@ public final class VideoCompressionEngine {
             }
         }
 
+        let rawDurationSeconds = CMTimeGetSeconds(duration)
+        let safeDurationSeconds = rawDurationSeconds.isFinite ? max(0, rawDurationSeconds) : 0
+
         return VideoInspectionMetadata(
             fileName: url.lastPathComponent,
-            durationSeconds: max(0, CMTimeGetSeconds(duration)),
+            durationSeconds: safeDurationSeconds,
             fileSizeBytes: fileSize,
             naturalWidth: displayWidth,
             naturalHeight: displayHeight,
@@ -259,7 +265,7 @@ public final class VideoCompressionEngine {
         let inspection = try await inspectVideo(at: sourceURL)
         try Task.checkCancellation()
 
-        guard inspection.durationSeconds > 0.05 else {
+        guard inspection.durationSeconds.isFinite, inspection.durationSeconds > 0.05 else {
             throw CompressionEngineError.invalidDuration
         }
 
@@ -293,6 +299,9 @@ public final class VideoCompressionEngine {
         }
         let audioTracks = try await asset.loadTracks(withMediaType: .audio)
         let naturalSize = try await videoTrack.load(.naturalSize)
+        guard naturalSize.width > 0, naturalSize.height > 0 else {
+            throw CompressionEngineError.noVideoTrack
+        }
         let preferredTransform = try await videoTrack.load(.preferredTransform)
 
         let preservedMetadata: [AVMetadataItem]
@@ -331,6 +340,11 @@ public final class VideoCompressionEngine {
         let videoComposition = AVMutableVideoComposition()
         videoComposition.renderSize = CGSize(width: alignedSize.width, height: alignedSize.height)
         videoComposition.frameDuration = CMTime(value: 1, timescale: CMTimeScale(targetFPS))
+        // Tone-map HDR / wide-color iPhone clips cleanly to Rec.709 SDR for 8-bit 4:2:0 encoding
+        // so Discord, WhatsApp, Email, and older players avoid washed-out highlights.
+        videoComposition.colorPrimaries = AVVideoColorPrimaries_ITU_R_709_2
+        videoComposition.colorTransferFunction = AVVideoTransferFunction_ITU_R_709_2
+        videoComposition.colorYCbCrMatrix = AVVideoYCbCrMatrix_ITU_R_709_2
         videoComposition.instructions = [instruction]
 
         let reader: AVAssetReader
@@ -398,19 +412,45 @@ public final class VideoCompressionEngine {
             width: alignedSize.width,
             height: alignedSize.height,
             bitrateBps: estimate.targetVideoBitrateBps,
-            fps: targetFPS
+            fps: targetFPS,
+            includeColorProperties: true
         )
 
-        if !writer.canApply(outputSettings: videoSettings, forMediaType: .video), avCodec == .hevc {
-            selectedCodec = .h264
-            avCodec = .h264
-            videoSettings = Self.makeVideoOutputSettings(
+        if !writer.canApply(outputSettings: videoSettings, forMediaType: .video) {
+            let fallbackNoColor = Self.makeVideoOutputSettings(
                 codec: avCodec,
                 width: alignedSize.width,
                 height: alignedSize.height,
                 bitrateBps: estimate.targetVideoBitrateBps,
-                fps: targetFPS
+                fps: targetFPS,
+                includeColorProperties: false
             )
+            if writer.canApply(outputSettings: fallbackNoColor, forMediaType: .video) {
+                videoSettings = fallbackNoColor
+            } else if avCodec == .hevc {
+                selectedCodec = .h264
+                avCodec = .h264
+                let h264WithColor = Self.makeVideoOutputSettings(
+                    codec: avCodec,
+                    width: alignedSize.width,
+                    height: alignedSize.height,
+                    bitrateBps: estimate.targetVideoBitrateBps,
+                    fps: targetFPS,
+                    includeColorProperties: true
+                )
+                if writer.canApply(outputSettings: h264WithColor, forMediaType: .video) {
+                    videoSettings = h264WithColor
+                } else {
+                    videoSettings = Self.makeVideoOutputSettings(
+                        codec: avCodec,
+                        width: alignedSize.width,
+                        height: alignedSize.height,
+                        bitrateBps: estimate.targetVideoBitrateBps,
+                        fps: targetFPS,
+                        includeColorProperties: false
+                    )
+                }
+            }
         }
 
         guard writer.canApply(outputSettings: videoSettings, forMediaType: .video) else {
@@ -643,7 +683,8 @@ public final class VideoCompressionEngine {
         width: Int,
         height: Int,
         bitrateBps: Int,
-        fps: Int
+        fps: Int,
+        includeColorProperties: Bool = true
     ) -> [String: Any] {
         var compressionProperties: [String: Any] = [
             AVVideoAverageBitRateKey: bitrateBps,
@@ -653,12 +694,20 @@ public final class VideoCompressionEngine {
         if codec == .h264 {
             compressionProperties[AVVideoProfileLevelKey] = AVVideoProfileLevelH264HighAutoLevel
         }
-        return [
+        var output: [String: Any] = [
             AVVideoCodecKey: codec,
             AVVideoWidthKey: width,
             AVVideoHeightKey: height,
             AVVideoCompressionPropertiesKey: compressionProperties
         ]
+        if includeColorProperties {
+            output[AVVideoColorPropertiesKey] = [
+                AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2,
+                AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2,
+                AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2
+            ]
+        }
+        return output
     }
 
     nonisolated private static func extractPreservedMetadata(from asset: AVURLAsset) async -> [AVMetadataItem] {
@@ -718,13 +767,16 @@ public final class VideoCompressionEngine {
     }
 
     nonisolated public static func fileSizeBytes(at url: URL) -> Int64 {
-        if let resourceValues = try? url.resourceValues(forKeys: [.fileSizeKey]),
+        var mutableURL = url
+        mutableURL.removeCachedResourceValue(forKey: .fileSizeKey)
+        mutableURL.removeCachedResourceValue(forKey: .totalFileSizeKey)
+        if let resourceValues = try? mutableURL.resourceValues(forKeys: [.fileSizeKey]),
            let size = resourceValues.fileSize {
             return Int64(size)
         }
-        if let attrs = try? FileManager.default.attributesOfItem(atPath: url.path),
-           let size = attrs[.size] as? NSNumber {
-            return size.int64Value
+        if let resourceValues = try? mutableURL.resourceValues(forKeys: [.totalFileSizeKey]),
+           let totalSize = resourceValues.totalFileSize {
+            return Int64(totalSize)
         }
         return 0
     }

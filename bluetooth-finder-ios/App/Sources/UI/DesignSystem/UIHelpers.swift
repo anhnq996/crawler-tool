@@ -82,6 +82,7 @@ public struct SignalBarsView: View {
 }
 
 public struct ProximityZoneBadge: View {
+    @Environment(\.locale) private var locale
     public let zone: ProximityZone
 
     public init(zone: ProximityZone) {
@@ -90,7 +91,7 @@ public struct ProximityZoneBadge: View {
 
     public var body: some View {
         let color = ThemeColors.color(for: zone)
-        Label(zone.localizedTitle, systemImage: zone.sfSymbol)
+        Label(zone.localizedTitle(locale: locale), systemImage: zone.sfSymbol)
             .font(AppTypography.badge)
             .foregroundStyle(color)
             .padding(.horizontal, 8)

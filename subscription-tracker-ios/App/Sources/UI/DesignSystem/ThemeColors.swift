@@ -7,15 +7,30 @@ enum ThemeColors {
     static let bgPrimary = Color(lightHex: "#F6F8FB", darkHex: "#0B0E14")
     static let bgElevated = Color(lightHex: "#FFFFFF", darkHex: "#151922")
     static let bgSubtle = Color(lightHex: "#ECEFF5", darkHex: "#1E2430")
-    static let hairlineBorder = Color(
-        light: UIColor(hex: "#0F172A").withAlphaComponent(0.07),
-        dark: UIColor(hex: "#FFFFFF").withAlphaComponent(0.10)
-    )
+    static let hairlineBorder = Color(light: UIColor { traits in
+        let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+        return UIColor(hex: "#0F172A").withAlphaComponent(highContrast ? 0.22 : 0.07)
+    }, dark: UIColor { traits in
+        let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+        return UIColor(hex: "#FFFFFF").withAlphaComponent(highContrast ? 0.26 : 0.10)
+    })
 
     // MARK: - Typography
     static let textPrimary = Color(lightHex: "#0F172A", darkHex: "#F8FAFC")
-    static let textSecondary = Color(lightHex: "#475569", darkHex: "#94A3B8")
-    static let textTertiary = Color(lightHex: "#64748B", darkHex: "#64748B")
+    static let textSecondary = Color(light: UIColor { traits in
+        let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+        return UIColor(hex: highContrast ? "#1E293B" : "#475569")
+    }, dark: UIColor { traits in
+        let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+        return UIColor(hex: highContrast ? "#CBD5E1" : "#94A3B8")
+    })
+    static let textTertiary = Color(light: UIColor { traits in
+        let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+        return UIColor(hex: highContrast ? "#334155" : "#64748B")
+    }, dark: UIColor { traits in
+        let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+        return UIColor(hex: highContrast ? "#94A3B8" : "#64748B")
+    })
 
     // MARK: - Brand
     static let brandPrimary = Color(lightHex: "#1D4ED8", darkHex: "#60A5FA")

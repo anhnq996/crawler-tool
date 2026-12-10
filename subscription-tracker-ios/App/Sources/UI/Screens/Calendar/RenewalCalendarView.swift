@@ -12,6 +12,7 @@ struct RenewalCalendarView: View {
     }
 
     @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
 
@@ -168,9 +169,14 @@ struct RenewalCalendarView: View {
                     if !calendar.isDate(displayedMonth, equalTo: Date(), toGranularity: .month) || selectedDate != nil {
                         Button("Today") {
                             HapticEngine.selection()
-                            withAnimation(.spring(response: 0.34, dampingFraction: 0.84)) {
+                            if reduceMotion {
                                 displayedMonth = calendar.startOfMonth(for: Date())
                                 selectedDate = nil
+                            } else {
+                                withAnimation(.spring(response: 0.34, dampingFraction: 0.84)) {
+                                    displayedMonth = calendar.startOfMonth(for: Date())
+                                    selectedDate = nil
+                                }
                             }
                         }
                         .font(.subheadline.weight(.semibold))
@@ -318,11 +324,19 @@ struct RenewalCalendarView: View {
 
         return Button {
             HapticEngine.selection()
-            withAnimation(.spring(response: 0.28, dampingFraction: 0.84)) {
+            if reduceMotion {
                 if isSelected {
                     selectedDate = nil
                 } else {
                     selectedDate = date
+                }
+            } else {
+                withAnimation(.spring(response: 0.28, dampingFraction: 0.84)) {
+                    if isSelected {
+                        selectedDate = nil
+                    } else {
+                        selectedDate = date
+                    }
                 }
             }
         } label: {
@@ -346,7 +360,7 @@ struct RenewalCalendarView: View {
                     }
                     if occs.count > 3 {
                         Text("+")
-                            .font(.system(size: 8, weight: .bold))
+                            .font(.caption2.weight(.bold))
                             .foregroundStyle(isSelected ? .white : ThemeColors.textTertiary)
                     }
                 }
@@ -425,7 +439,7 @@ struct RenewalCalendarView: View {
                                 // Date pillar
                                 VStack(spacing: 1) {
                                     Text(occ.date.formatted(.dateTime.month(.abbreviated).locale(locale)).uppercased())
-                                        .font(.system(size: 10, weight: .bold))
+                                        .font(.caption2.weight(.bold))
                                         .foregroundStyle(occ.isTrialDeadline ? ThemeColors.urgencyCritical : ThemeColors.textTertiary)
                                     Text(occ.date.formatted(.dateTime.day().locale(locale)))
                                         .font(.system(.headline, design: .rounded).weight(.bold))
@@ -471,9 +485,14 @@ struct RenewalCalendarView: View {
     private func shiftMonth(by delta: Int) {
         HapticEngine.selection()
         if let next = calendar.date(byAdding: .month, value: delta, to: displayedMonth) {
-            withAnimation(.spring(response: 0.34, dampingFraction: 0.84)) {
+            if reduceMotion {
                 displayedMonth = calendar.startOfMonth(for: next)
                 selectedDate = nil
+            } else {
+                withAnimation(.spring(response: 0.34, dampingFraction: 0.84)) {
+                    displayedMonth = calendar.startOfMonth(for: next)
+                    selectedDate = nil
+                }
             }
         }
     }

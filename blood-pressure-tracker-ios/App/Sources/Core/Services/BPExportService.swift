@@ -649,7 +649,7 @@ public enum BPExportService {
                 )
 
                 let pulseValue = overall.roundedPulse.map { BPFormatting.formatPulse($0, locale: locale) } ?? "—"
-                let hemoSubtitle = "PP \(Int(overall.avgPulsePressure.rounded())) · MAP \(Int(overall.avgMAP.rounded()))"
+                let hemoSubtitle = "\(L10n.tr("PP", locale: locale)) \(Int(overall.avgPulsePressure.rounded())) · \(L10n.tr("MAP", locale: locale)) \(Int(overall.avgMAP.rounded()))"
                 drawKPICard(
                     rect: CGRect(x: margin + (kpiWidth + cardGap) * 2, y: cursorY, width: kpiWidth, height: kpiHeight),
                     title: L10n.tr("Average Pulse", locale: locale),

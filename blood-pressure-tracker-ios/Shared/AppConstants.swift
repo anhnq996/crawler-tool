@@ -30,9 +30,10 @@ public enum AppConstants {
     // MARK: - External & Legal URLs
     public static let appleSubscriptionsManageURL = URL(string: "https://apps.apple.com/account/subscriptions")!
     public static let appleStandardEULAURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
-    public static let privacyPolicyURL = URL(string: "https://pulselog.app/privacy")!
+    public static let privacyPolicyURL = URL(string: "https://helpfulbench.com/apps/pulselog/privacy")!
+    public static let supportURL = URL(string: "https://helpfulbench.com/apps/pulselog/support")!
     public static let ahaGuidelinesURL = URL(string: "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings")!
-    public static let supportEmail = "support@pulselog.app"
+    public static let supportEmail = "support@helpfulbench.com"
 
     // MARK: - Deep Links
     public static var deepLinkLogURL: URL {

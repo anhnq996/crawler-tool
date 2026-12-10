@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 public struct OnboardingFlowView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
@@ -44,8 +45,12 @@ public struct OnboardingFlowView: View {
                     if currentPage < 2 {
                         Button {
                             HapticEngine.impact(.light)
-                            withAnimation {
+                            if reduceMotion {
                                 currentPage += 1
+                            } else {
+                                withAnimation {
+                                    currentPage += 1
+                                }
                             }
                         } label: {
                             Text(L10n.tr("Continue", locale: locale))
@@ -104,8 +109,10 @@ public struct OnboardingFlowView: View {
                     .fill(ThemeColors.brandPrimary.opacity(0.16))
                     .frame(width: 120, height: 120)
                 Image(systemName: "waveform.circle.fill")
-                    .font(.system(size: 58, weight: .semibold))
+                    .font(.largeTitle.weight(.semibold))
+                    .imageScale(.large)
                     .foregroundStyle(ThemeColors.brandPrimary)
+                    .accessibilityHidden(true)
             }
 
             VStack(spacing: 12) {
@@ -148,7 +155,7 @@ public struct OnboardingFlowView: View {
                 icon: "doc.richtext.fill",
                 color: ThemeColors.zoneLoud,
                 title: L10n.tr("Pay Once. Keep Forever.", locale: locale),
-                detail: L10n.tr("Optional $8.99 Lifetime unlock for PDF Noise Evidence Reports, unlimited sessions, custom alerts, and Widgets — verified by StoreKit 2.", locale: locale)
+                detail: L10n.tr("Optional %@ Lifetime unlock for PDF Noise Evidence Reports, unlimited sessions, custom alerts, and Widgets — verified by StoreKit 2.", locale: locale, arguments: [storeManager.lifetimePriceDisplay])
             )
             Spacer()
         }
@@ -163,8 +170,10 @@ public struct OnboardingFlowView: View {
                     .fill(ThemeColors.zoneQuiet.opacity(0.16))
                     .frame(width: 112, height: 112)
                 Image(systemName: "lock.shield.fill")
-                    .font(.system(size: 48, weight: .semibold))
+                    .font(.largeTitle.weight(.semibold))
+                    .imageScale(.large)
                     .foregroundStyle(ThemeColors.zoneQuiet)
+                    .accessibilityHidden(true)
             }
 
             VStack(spacing: 12) {
@@ -179,11 +188,18 @@ public struct OnboardingFlowView: View {
             }
 
             CardSurface {
-                HStack(spacing: 12) {
-                    Image(systemName: "waveform.path.ecg")
-                        .foregroundStyle(ThemeColors.brandPrimary)
-                    Text(L10n.tr("On iOS Simulator or without mic permission, Demo Audio Signal lets you test every chart, alert, and PDF report offline.", locale: locale))
-                        .font(AppTypography.caption)
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 12) {
+                        Image(systemName: "waveform.path.ecg")
+                            .foregroundStyle(ThemeColors.brandPrimary)
+                            .accessibilityHidden(true)
+                        Text(L10n.tr("On iOS Simulator or without mic permission, Demo Audio Signal lets you test every chart, alert, and PDF report offline.", locale: locale))
+                            .font(AppTypography.caption)
+                            .foregroundStyle(ThemeColors.textSecondary)
+                    }
+                    Divider()
+                    Text(L10n.tr("iPhone microphone readings are indicative estimates only — not a certified Type 1 or Type 2 sound level meter, an official NIOSH/OSHA occupational safety compliance instrument, or a medical hearing device.", locale: locale))
+                        .font(.caption2)
                         .foregroundStyle(ThemeColors.textSecondary)
                 }
             }

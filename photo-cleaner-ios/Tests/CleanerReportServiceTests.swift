@@ -18,7 +18,7 @@ final class CleanerReportServiceTests: XCTestCase {
         )
         let csv = CleanerReportService.makeCSVString(historyEntries: [maliciousEntry, tabEntry])
         XCTAssertTrue(csv.contains("\"'=CMD"))
-        XCTAssertTrue(csv.contains("\"'\t+SUM"))
+        XCTAssertTrue(csv.contains("\"'+SUM"))
     }
 
     @MainActor

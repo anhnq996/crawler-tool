@@ -1,42 +1,294 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "CFBundleDisplayName" : {
-      "comment" : "Home screen display name for DecibelLab",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DecibelLab"
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "Home screen display name for DecibelLab",
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DecibelLab"
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab"
           }
         }
       }
     },
-    "NSMicrophoneUsageDescription" : {
-      "comment" : "Microphone permission for measuring real-time ambient decibel levels",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DecibelLab uses your microphone solely to measure real-time sound pressure levels (dB) on your device. No audio is ever recorded, stored, or transmitted."
+    "NSMicrophoneUsageDescription": {
+      "comment": "Microphone permission for measuring real-time ambient decibel levels",
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab používá mikrofon výhradně k měření hladiny akustického tlaku (dB) v reálném čase na vašem zařízení. Zvuk se nikdy nenahrává, neukládá ani neodesílá."
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DecibelLab chỉ dùng micro để đo cường độ âm thanh (dB) theo thời gian thực ngay trên thiết bị. Không ghi âm, lưu trữ hay gửi âm thanh ra ngoài."
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab bruger udelukkende din mikrofon til at måle lydtryksniveauer (dB) i realtid på din enhed. Der optages, gemmes eller sendes aldrig lyd."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab nutzt Ihr Mikrofon ausschließlich, um Schalldruckpegel (dB) in Echtzeit direkt auf Ihrem Gerät zu messen. Es werden niemals Audiodaten aufgezeichnet, gespeichert oder übertragen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab uses your microphone solely to measure real-time sound pressure levels (dB) on your device. No audio is ever recorded, stored, or transmitted."
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab uses your microphone solely to measure real-time sound pressure levels (dB) on your device. No audio is ever recorded, stored, or transmitted."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab utiliza el micrófono únicamente para medir los niveles de presión sonora (dB) en tiempo real en tu dispositivo. Nunca se graba, almacena ni transmite ningún audio."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab käyttää mikrofoniasi ainoastaan reaaliaikaisten äänenpainetasojen (dB) mittaamiseen laitteellasi. Ääntä ei koskaan tallenneta, säilytetä eikä lähetetä eteenpäin."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab utilise votre microphone uniquement pour mesurer les niveaux de pression acoustique (dB) en temps réel sur votre appareil. Aucun son n’est jamais enregistré, stocké ou transmis."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab hanya menggunakan mikrofon Anda untuk mengukur tingkat tekanan suara (dB) waktu nyata di perangkat Anda. Tidak ada audio yang pernah direkam, disimpan, atau dikirimkan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab utilizza il microfono esclusivamente per misurare i livelli di pressione sonora (dB) in tempo reale sul tuo dispositivo. Nessun audio viene mai registrato, archiviato o trasmesso."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab はデバイス上でリアルタイムの音圧レベル（dB）を計測するためだけにマイクを使用します。音声が録音、保存、送信されることは一切ありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab은 기기에서 실시간 음압 수준(dB)을 측정하기 위해서만 마이크를 사용합니다. 어떠한 오디오도 녹음, 저장 또는 전송되지 않습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab bruker mikrofonen din utelukkende til å måle lydtrykknivåer (dB) i sanntid på enheten din. Ingen lyd blir noen gang tatt opp, lagret eller sendt videre."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab gebruikt je microfoon uitsluitend om realtime geluidsdrukniveaus (dB) op je apparaat te meten. Er wordt nooit audio opgenomen, opgeslagen of verzonden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab używa mikrofonu wyłącznie do pomiaru poziomu ciśnienia akustycznego (dB) w czasie rzeczywistym na Twoim urządzeniu. Dźwięk nigdy nie jest nagrywany, przechowywany ani przesyłany."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O DecibelLab usa seu microfone apenas para medir níveis de pressão sonora (dB) em tempo real no dispositivo. Nenhum áudio é gravado, armazenado ou transmitido."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O DecibelLab utiliza o seu microfone exclusivamente para medir níveis de pressão sonora (dB) em tempo real no dispositivo. Nenhum áudio é gravado, armazenado ou transmitido."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab använder din mikrofon enbart för att mäta ljudtrycksnivåer (dB) i realtid på din enhet. Inget ljud spelas någonsin in, lagras eller skickas vidare."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab ใช้ไมโครโฟนของคุณเพื่อวัดระดับความดันเสียง (dB) แบบเรียลไทม์บนอุปกรณ์เท่านั้น ไม่มีการบันทึก จัดเก็บ หรือส่งเสียงออกไปแต่อย่างใด"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab mikrofonunuzu yalnızca cihazınızda gerçek zamanlı ses basıncı düzeylerini (dB) ölçmek için kullanır. Hiçbir ses kaydı alınmaz, saklanmaz veya iletilmez."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab chỉ dùng micro để đo cường độ âm thanh (dB) theo thời gian thực ngay trên thiết bị. Không ghi âm, lưu trữ hay gửi âm thanh ra ngoài."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab 仅使用麦克风在您的设备上实时测量声压级（dB）。绝不会录制、存储或传输任何音频。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DecibelLab 僅使用麥克風在您的裝置上即時測量聲壓級（dB）。絕不會錄製、儲存或傳輸任何音訊。"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

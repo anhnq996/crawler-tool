@@ -4,6 +4,7 @@ public enum AppConstants {
     public static let appName = "DecibelLab"
     public static let bundleIdentifier = "com.helpfulbench.decibelmeter"
     public static let widgetBundleIdentifier = "com.helpfulbench.decibelmeter.widgets"
+    public static let testBundleIdentifier = "com.helpfulbench.decibelmeter.tests"
     public static let appGroupID = "group.com.helpfulbench.decibelmeter"
     public static let urlScheme = "decibellab"
 
@@ -36,8 +37,9 @@ public enum AppConstants {
     // External URLs
     public static let appleSubscriptionsManageURL = URL(string: "https://apps.apple.com/account/subscriptions")!
     public static let appleStandardEULAURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
-    public static let privacyPolicyURL = URL(string: "https://github.com/anhnq996/crawler-tool/blob/main/decibel-meter-ios/docs/01-product-strategy.md")!
-    public static let supportEmail = "support@decibellab.app"
+    public static let privacyPolicyURL = URL(string: "https://helpfulbench.com/apps/decibellab/privacy")!
+    public static let supportURL = URL(string: "https://helpfulbench.com/apps/decibellab/support")!
+    public static let supportEmail = "support@helpfulbench.com"
 
     // Deep Links
     public static let deepLinkMeterURL = URL(string: "\(urlScheme)://meter")!

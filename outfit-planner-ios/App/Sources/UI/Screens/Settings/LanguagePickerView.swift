@@ -1,25 +1,98 @@
 import SwiftData
 import SwiftUI
 
-/// Instant in-app language switcher (`System Default`, `English`, `Tiếng Việt`)
-/// that updates SwiftUI views, StoreKit copy, notifications, and Widget timelines live.
+/// Searchable in-app language picker supporting System Default + all 23 ClosetCraft locales.
+/// Selecting a language persists immediately and re-renders all views, StoreKit copy,
+/// morning reminders, and Home Screen widgets live without restart.
 struct LanguagePickerView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.locale) private var locale
     @Environment(AppPreferences.self) private var preferences
     @Environment(ClosetStoreManager.self) private var storeManager
 
+    @State private var searchText = ""
+
+    private var systemOption: AppLanguageOption {
+        AppLanguages.option(for: AppLanguages.systemCode)
+    }
+
+    private var explicitLanguages: [AppLanguageOption] {
+        AppLanguages.all.filter { !$0.isSystemDefault }
+    }
+
+    private var isSearching: Bool {
+        !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    private var filteredLanguages: [AppLanguageOption] {
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !query.isEmpty else { return AppLanguages.all }
+
+        let systemLocalized = L10n.tr("System Default", locale: locale).lowercased()
+        return AppLanguages.all.filter { option in
+            if option.isSystemDefault {
+                return systemLocalized.contains(query)
+                    || option.englishName.lowercased().contains(query)
+                    || option.nativeName.lowercased().contains(query)
+            }
+            let localizedInActive = locale
+                .localizedString(forIdentifier: option.code)?
+                .lowercased() ?? ""
+            return option.nativeName.lowercased().contains(query)
+                || option.englishName.lowercased().contains(query)
+                || option.code.lowercased().contains(query)
+                || localizedInActive.contains(query)
+        }
+    }
+
     var body: some View {
         List {
-            Section {
-                ForEach(AppLanguages.all) { option in
-                    languageRow(option)
+            if isSearching {
+                if filteredLanguages.isEmpty {
+                    Section {
+                        VStack(spacing: 8) {
+                            Image(systemName: "globe")
+                                .font(.title2)
+                                .foregroundStyle(ThemeColors.textTertiary)
+                            Text(L10n.tr("No matching languages", locale: locale))
+                                .font(ClosetTypography.cardTitle)
+                                .foregroundStyle(ThemeColors.textPrimary)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 20)
+                    }
+                } else {
+                    Section {
+                        ForEach(filteredLanguages) { option in
+                            languageRow(option)
+                        }
+                    }
+                }
+            } else {
+                Section {
+                    languageRow(systemOption)
+                } footer: {
+                    Text(L10n.tr("Changes apply immediately across ClosetCraft—no restart required.", locale: locale))
+                }
+
+                Section {
+                    ForEach(explicitLanguages) { option in
+                        languageRow(option)
+                    }
+                } header: {
+                    Text(L10n.tr("Languages", locale: locale))
                 }
             }
         }
         .scrollContentBackground(.hidden)
+        .scrollDismissesKeyboard(.interactively)
         .background(ThemeColors.bgPrimary)
-        .navigationTitle(L10n.tr("Language", locale: locale))
+        .searchable(
+            text: $searchText,
+            placement: .navigationBarDrawer(displayMode: .always),
+            prompt: Text(L10n.tr("Search languages", locale: locale))
+        )
+        .navigationTitle(L10n.tr("App Language", locale: locale))
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -39,14 +112,22 @@ struct LanguagePickerView: View {
                     )
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(option.nativeName)
-                        .font(.body.weight(isSelected ? .semibold : .regular))
-                        .foregroundStyle(ThemeColors.textPrimary)
-
-                    if option.englishName != option.nativeName {
-                        Text(option.englishName)
+                    if option.isSystemDefault {
+                        Text(L10n.tr("System Default", locale: locale))
+                            .font(.body.weight(isSelected ? .semibold : .regular))
+                            .foregroundStyle(ThemeColors.textPrimary)
+                        Text(L10n.tr("Follows your iPhone language", locale: locale))
                             .font(.caption)
                             .foregroundStyle(ThemeColors.textSecondary)
+                    } else {
+                        Text(option.nativeName)
+                            .font(.body.weight(isSelected ? .semibold : .regular))
+                            .foregroundStyle(ThemeColors.textPrimary)
+                        if option.englishName != option.nativeName {
+                            Text(option.englishName)
+                                .font(.caption)
+                                .foregroundStyle(ThemeColors.textSecondary)
+                        }
                     }
                 }
 
@@ -61,13 +142,16 @@ struct LanguagePickerView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isSelected ? [.isSelected] : [])
     }
 
     private func selectLanguage(_ option: AppLanguageOption) {
         guard preferences.selectedLanguageCode != option.code else { return }
         HapticEngine.selection()
         preferences.selectedLanguageCode = option.code
-        storeManager.refreshLocalizedCopy()
+        let updatedLocale = preferences.effectiveLocale
+        storeManager.refreshLocalizedCopy(locale: updatedLocale)
         ClosetSyncService.syncAll(
             modelContext: modelContext,
             preferences: preferences,

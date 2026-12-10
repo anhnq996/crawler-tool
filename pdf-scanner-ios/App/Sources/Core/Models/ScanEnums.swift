@@ -31,11 +31,19 @@ public enum ScanFilterPreset: String, Codable, CaseIterable, Identifiable, Senda
     }
 
     public var localizedTitle: String {
-        L10n.tr(localizedTitleKey)
+        localizedTitle(locale: L10n.activeLocale)
+    }
+
+    public func localizedTitle(locale: Locale) -> String {
+        L10n.tr(localizedTitleKey, locale: locale)
     }
 
     public var shortLabel: String {
-        L10n.tr(shortLabelKey)
+        shortLabel(locale: L10n.activeLocale)
+    }
+
+    public func shortLabel(locale: Locale) -> String {
+        L10n.tr(shortLabelKey, locale: locale)
     }
 
     public var sfSymbol: String {
@@ -65,7 +73,11 @@ public enum PDFPageSize: String, Codable, CaseIterable, Identifiable, Sendable {
     }
 
     public var localizedTitle: String {
-        L10n.tr(localizedTitleKey)
+        localizedTitle(locale: L10n.activeLocale)
+    }
+
+    public func localizedTitle(locale: Locale) -> String {
+        L10n.tr(localizedTitleKey, locale: locale)
     }
 
     /// Standard 72-pt/inch page size for fixed paper formats; nil for `.auto`.
@@ -92,7 +104,11 @@ public enum PDFExportDPI: Int, Codable, CaseIterable, Identifiable, Sendable {
     }
 
     public var localizedTitle: String {
-        L10n.tr(localizedTitleKey)
+        localizedTitle(locale: L10n.activeLocale)
+    }
+
+    public func localizedTitle(locale: Locale) -> String {
+        L10n.tr(localizedTitleKey, locale: locale)
     }
 
     public var maxPixelDimension: CGFloat {
@@ -174,7 +190,11 @@ public enum DocumentSortOrder: String, Codable, CaseIterable, Identifiable, Send
     }
 
     public var localizedTitle: String {
-        L10n.tr(localizedTitleKey)
+        localizedTitle(locale: L10n.activeLocale)
+    }
+
+    public func localizedTitle(locale: Locale) -> String {
+        L10n.tr(localizedTitleKey, locale: locale)
     }
 }
 
@@ -212,7 +232,11 @@ public enum SignaturePlacement: String, Codable, CaseIterable, Identifiable, Sen
     }
 
     public var localizedTitle: String {
-        L10n.tr(localizedTitleKey)
+        localizedTitle(locale: L10n.activeLocale)
+    }
+
+    public func localizedTitle(locale: Locale) -> String {
+        L10n.tr(localizedTitleKey, locale: locale)
     }
 
     /// Top-left normalized coordinates [0, 1] inside the page bounds.

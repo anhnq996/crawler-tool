@@ -18,6 +18,7 @@ struct HeroSpendCard: View {
     let hasCurrencyConversion: Bool
 
     @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Binding var selectedPeriod: SpendPeriod
 
     private var displayedAmount: String {
@@ -115,8 +116,12 @@ struct HeroSpendCard: View {
                 Button {
                     guard selectedPeriod != period else { return }
                     HapticEngine.selection()
-                    withAnimation(.spring(response: 0.32, dampingFraction: 0.84)) {
+                    if reduceMotion {
                         selectedPeriod = period
+                    } else {
+                        withAnimation(.spring(response: 0.32, dampingFraction: 0.84)) {
+                            selectedPeriod = period
+                        }
                     }
                 } label: {
                     Text(period == .monthly ? "Monthly" : "Yearly")

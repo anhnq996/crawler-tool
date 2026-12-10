@@ -8,5 +8,5 @@ public enum AppTypography {
     public static let caption = Font.system(.caption, design: .rounded)
     public static let badge = Font.system(.caption2, design: .rounded).weight(.bold)
     public static let monoMetric = Font.system(.caption, design: .monospaced)
-    public static let distanceHero = Font.system(size: 40, weight: .bold, design: .rounded)
+    public static let distanceHero = Font.system(.largeTitle, design: .rounded).weight(.bold).monospacedDigit()
 }

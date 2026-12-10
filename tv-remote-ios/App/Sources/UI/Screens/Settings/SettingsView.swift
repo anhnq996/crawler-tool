@@ -3,6 +3,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 public struct SettingsView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(\.openURL) private var openURL
     @Environment(AppPreferences.self) private var preferences
@@ -16,9 +17,23 @@ public struct SettingsView: View {
     @Query(sort: [SortDescriptor(\TVMacro.createdAt)])
     private var macros: [TVMacro]
 
-    @State private var shareFileURL: URL? = nil
+    private enum ActiveModal: Identifiable {
+        case shareFile(URL)
+        case privacySheet
+        case webURL(URL)
+
+        var id: String {
+            switch self {
+            case .shareFile(let url): return "share-\(url.lastPathComponent)"
+            case .privacySheet: return "privacy"
+            case .webURL(let url): return "web-\(url.absoluteString)"
+            }
+        }
+    }
+
+    @State private var activeModal: ActiveModal? = nil
+    @State private var pendingShareFileURL: URL? = nil
     @State private var showBackupImporter = false
-    @State private var showPrivacySheet = false
     @State private var showResetConfirm = false
     @State private var statusAlertMessage: String? = nil
 
@@ -30,127 +45,159 @@ public struct SettingsView: View {
         NavigationStack {
             Form {
                 // Pro Status Section
-                Section(L10n.tr("Membership")) {
+                Section(L10n.tr("Membership", locale: locale)) {
                     HStack {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(storeManager.isPro ? L10n.tr("BeamRemote Pro Active") : L10n.tr("Free Plan (1 TV + Demo TV)"))
+                            Text(storeManager.isPro
+                                 ? L10n.tr("BeamRemote Pro Active", locale: locale)
+                                 : L10n.tr("Free Plan (1 TV + Demo TV)", locale: locale))
                                 .font(AppTypography.sectionHeader)
                             Text(storeManager.isPro
-                                 ? L10n.tr("All Pro features unlocked via Apple StoreKit 2.")
-                                 : L10n.tr("Essential controls are free. Upgrade once for Keyboard, Touchpad, Apps & Wake-on-LAN."))
+                                 ? L10n.tr("All Pro features unlocked via Apple StoreKit 2.", locale: locale)
+                                 : L10n.tr("Essential controls are free. Upgrade once for Keyboard, Touchpad, Apps & Wake-on-LAN.", locale: locale))
                                 .font(AppTypography.caption)
                                 .foregroundStyle(ThemeColors.textSecondary)
                         }
                         Spacer()
                         if !storeManager.isPro {
-                            Button(L10n.tr("Upgrade")) {
+                            Button(L10n.tr("Upgrade", locale: locale)) {
+                                HapticEngine.impact(.light)
                                 router.showPaywall = true
                             }
                             .buttonStyle(.borderedProminent)
                         }
                     }
 
-                    Button(L10n.tr("Restore Purchases")) {
+                    Button(L10n.tr("Restore Purchases", locale: locale)) {
+                        HapticEngine.impact(.light)
                         Task {
                             let restored = await storeManager.restorePurchases()
                             TVSyncService.syncAll(preferences: preferences, isPro: storeManager.isPro, modelContext: modelContext)
                             statusAlertMessage = restored
-                                ? L10n.tr("Pro purchase restored successfully.")
-                                : L10n.tr("No active App Store purchases found for this Apple ID.")
+                                ? L10n.tr("Pro purchase restored successfully.", locale: locale)
+                                : L10n.tr("No active App Store purchases found for this Apple ID.", locale: locale)
                         }
                     }
 
-                    Button(L10n.tr("Manage Apple Subscriptions")) {
+                    Button(L10n.tr("Manage Apple Subscriptions", locale: locale)) {
                         openURL(AppConstants.appleSubscriptionsManageURL)
                     }
                 }
 
                 // Remote Feel & Controls
-                Section(L10n.tr("Remote Feel")) {
-                    Toggle(L10n.tr("Haptic Feedback"), isOn: $bindablePrefs.hapticsEnabled)
+                Section(L10n.tr("Remote Feel", locale: locale)) {
+                    Toggle(L10n.tr("Haptic Feedback", locale: locale), isOn: $bindablePrefs.hapticsEnabled)
 
-                    Toggle(L10n.tr("Keep Screen Awake While Using Remote"), isOn: $bindablePrefs.keepScreenAwake)
+                    Toggle(L10n.tr("Keep Screen Awake While Using Remote", locale: locale), isOn: $bindablePrefs.keepScreenAwake)
 
-                    Picker(L10n.tr("Touchpad Sensitivity"), selection: $bindablePrefs.touchpadSensitivity) {
+                    Picker(L10n.tr("Touchpad Sensitivity", locale: locale), selection: $bindablePrefs.touchpadSensitivity) {
                         ForEach(TouchpadSensitivity.allCases) { sensitivity in
-                            Text(sensitivity.localizedTitle).tag(sensitivity)
+                            Text(sensitivity.localizedTitle(locale: locale)).tag(sensitivity)
                         }
                     }
                 }
 
                 // Language Section
-                Section(L10n.tr("Language")) {
-                    Picker(L10n.tr("App Language"), selection: $bindablePrefs.selectedLanguageCode) {
-                        ForEach(AppLanguages.all) { option in
-                            Text("\(option.flag) \(option.nativeName)").tag(option.code)
+                Section(L10n.tr("Language", locale: locale)) {
+                    NavigationLink {
+                        LanguagePickerView()
+                    } label: {
+                        HStack {
+                            Label(L10n.tr("App Language", locale: locale), systemImage: "globe")
+                                .foregroundStyle(ThemeColors.textPrimary)
+                            Spacer(minLength: 8)
+                            let currentLang = preferences.currentLanguageOption
+                            HStack(spacing: 5) {
+                                Text(currentLang.flag)
+                                    .accessibilityHidden(true)
+                                Text(
+                                    currentLang.isSystemDefault
+                                        ? L10n.tr("System Default", locale: locale)
+                                        : currentLang.nativeName
+                                )
+                                .font(.subheadline)
+                                .foregroundStyle(ThemeColors.textSecondary)
+                                .lineLimit(1)
+                            }
                         }
                     }
                 }
 
                 // Data & Backup Section
-                Section(L10n.tr("Devices & Backup")) {
-                    Button(L10n.tr("Load Interactive Demo TV & Macros")) {
+                Section(L10n.tr("Devices & Backup", locale: locale)) {
+                    Button(L10n.tr("Load Interactive Demo TV & Macros", locale: locale)) {
+                        HapticEngine.impact(.light)
                         let inserted = DemoDataSeeder.seedIfNeeded(into: modelContext, locale: preferences.effectiveLocale)
                         TVSyncService.syncAll(preferences: preferences, isPro: storeManager.isPro, modelContext: modelContext)
                         statusAlertMessage = inserted > 0
-                            ? L10n.tr("Demo TV and starter macros loaded.")
-                            : L10n.tr("Demo TV and macros are already present.")
+                            ? L10n.tr("Demo TV and starter macros loaded.", locale: locale)
+                            : L10n.tr("Demo TV and macros are already present.", locale: locale)
                     }
 
-                    Button(L10n.tr("Export Saved TVs (CSV)")) {
+                    Button(L10n.tr("Export Saved TVs (CSV)", locale: locale)) {
+                        cleanupTempShareFile()
                         do {
-                            shareFileURL = try TVBackupService.writeTemporaryCSV(devices: devices)
+                            let url = try TVBackupService.writeTemporaryCSV(devices: devices)
+                            pendingShareFileURL = url
+                            activeModal = .shareFile(url)
                         } catch {
                             statusAlertMessage = error.localizedDescription
                         }
                     }
 
-                    Button(L10n.tr("Export JSON Backup")) {
+                    Button(L10n.tr("Export JSON Backup", locale: locale)) {
+                        cleanupTempShareFile()
                         do {
-                            shareFileURL = try TVBackupService.writeTemporaryJSON(devices: devices, macros: macros)
+                            let url = try TVBackupService.writeTemporaryJSON(devices: devices, macros: macros)
+                            pendingShareFileURL = url
+                            activeModal = .shareFile(url)
                         } catch {
                             statusAlertMessage = error.localizedDescription
                         }
                     }
 
-                    Button(L10n.tr("Import JSON Backup")) {
+                    Button(L10n.tr("Import JSON Backup", locale: locale)) {
                         showBackupImporter = true
                     }
 
-                    Button(L10n.tr("Reset All Saved Data"), role: .destructive) {
+                    Button(L10n.tr("Reset All Saved Data", locale: locale), role: .destructive) {
                         showResetConfirm = true
                     }
                 }
 
                 // Privacy & Support
-                Section(L10n.tr("Privacy & Support")) {
-                    Button(L10n.tr("Local Network Privacy Policy")) {
-                        showPrivacySheet = true
+                Section(L10n.tr("Privacy & Support", locale: locale)) {
+                    Button(L10n.tr("Local Network Privacy Policy", locale: locale)) {
+                        activeModal = .privacySheet
                     }
 
-                    Button(L10n.tr("Replay Onboarding")) {
+                    Button(L10n.tr("Privacy Policy", locale: locale)) {
+                        activeModal = .webURL(AppConstants.privacyPolicyURL)
+                    }
+
+                    Button(L10n.tr("Support", locale: locale)) {
+                        activeModal = .webURL(AppConstants.supportURL)
+                    }
+
+                    Button(L10n.tr("Terms (EULA)", locale: locale)) {
+                        activeModal = .webURL(AppConstants.appleStandardEULAURL)
+                    }
+
+                    Button(L10n.tr("Replay Onboarding", locale: locale)) {
                         preferences.hasCompletedOnboarding = false
                     }
                 }
             }
-            .navigationTitle(L10n.tr("Settings"))
-            .sheet(isPresented: Binding(
-                get: { shareFileURL != nil },
-                set: {
-                    if !$0 {
-                        if let staleURL = shareFileURL {
-                            try? FileManager.default.removeItem(at: staleURL)
-                        }
-                        shareFileURL = nil
-                    }
-                }
-            )) {
-                if let url = shareFileURL {
+            .navigationTitle(L10n.tr("Settings", locale: locale))
+            .sheet(item: $activeModal, onDismiss: cleanupTempShareFile) { modal in
+                switch modal {
+                case .shareFile(let url):
                     ShareSheet(items: [url])
+                case .privacySheet:
+                    PrivacyInfoSheetView()
+                case .webURL(let url):
+                    SafariView(url: url)
                 }
-            }
-            .sheet(isPresented: $showPrivacySheet) {
-                PrivacyInfoSheetView()
             }
             .fileImporter(
                 isPresented: $showBackupImporter,
@@ -158,23 +205,30 @@ public struct SettingsView: View {
             ) { result in
                 handleJSONImport(result)
             }
-            .alert(L10n.tr("Reset All Saved Data?"), isPresented: $showResetConfirm) {
-                Button(L10n.tr("Reset"), role: .destructive) {
+            .alert(L10n.tr("Reset All Saved Data?", locale: locale), isPresented: $showResetConfirm) {
+                Button(L10n.tr("Reset", locale: locale), role: .destructive) {
                     deleteAllSavedData()
                 }
-                Button(L10n.tr("Cancel"), role: .cancel) {}
+                Button(L10n.tr("Cancel", locale: locale), role: .cancel) {}
             } message: {
-                Text(L10n.tr("This removes all saved TVs, pairing tokens, and custom macros from this device."))
+                Text(L10n.tr("This removes all saved TVs, pairing tokens, and custom macros from this device.", locale: locale))
             }
-            .alert(L10n.tr("BeamRemote"), isPresented: Binding(
+            .alert(L10n.tr("BeamRemote", locale: locale), isPresented: Binding(
                 get: { statusAlertMessage != nil },
                 set: { if !$0 { statusAlertMessage = nil } }
             )) {
-                Button(L10n.tr("OK"), role: .cancel) {}
+                Button(L10n.tr("OK", locale: locale), role: .cancel) {}
             } message: {
                 Text(statusAlertMessage ?? "")
             }
         }
+    }
+
+    private func cleanupTempShareFile() {
+        if let staleURL = pendingShareFileURL {
+            try? FileManager.default.removeItem(at: staleURL)
+        }
+        pendingShareFileURL = nil
     }
 
     private func handleJSONImport(_ result: Result<URL, Error>) {
@@ -191,8 +245,8 @@ public struct SettingsView: View {
                 TVSyncService.syncAll(preferences: preferences, isPro: storeManager.isPro, modelContext: modelContext)
                 statusAlertMessage = L10n.tr(
                     "Imported %d TV(s) and %d macro(s).",
-                    counts.devicesInserted,
-                    counts.macrosInserted
+                    locale: locale,
+                    arguments: [counts.devicesInserted, counts.macrosInserted]
                 )
             } catch {
                 statusAlertMessage = error.localizedDescription
@@ -221,36 +275,37 @@ public struct SettingsView: View {
 
 private struct PrivacyInfoSheetView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Text(L10n.tr("Zero-Server Local Wi-Fi Architecture"))
+                    Text(L10n.tr("Zero-Server Local Wi-Fi Architecture", locale: locale))
                         .font(AppTypography.sectionHeader)
-                    Text(L10n.tr("BeamRemote communicates solely with Smart TVs on your local Wi-Fi network. Your saved TV IP addresses, MAC addresses, pairing tokens, and custom macros remain stored exclusively in SwiftData on your device."))
+                    Text(L10n.tr("BeamRemote communicates solely with Smart TVs on your local Wi-Fi network. Your saved TV IP addresses, MAC addresses, pairing tokens, and custom macros remain stored exclusively in SwiftData on your device.", locale: locale))
                         .font(AppTypography.body)
                         .foregroundStyle(ThemeColors.textSecondary)
 
-                    Text(L10n.tr("Why Local Network Access Is Requested"))
+                    Text(L10n.tr("Why Local Network Access Is Requested", locale: locale))
                         .font(AppTypography.sectionHeader)
-                    Text(L10n.tr("iOS requires explicit Local Network permission to discover TVs over Bonjour/SSDP and send WebSocket, HTTP ECP, or Wake-on-LAN commands to TVs on your LAN."))
+                    Text(L10n.tr("iOS requires explicit Local Network permission to discover TVs over Bonjour/SSDP and send WebSocket, HTTP ECP, or Wake-on-LAN commands to TVs on your LAN.", locale: locale))
                         .font(AppTypography.body)
                         .foregroundStyle(ThemeColors.textSecondary)
 
-                    Text(L10n.tr("Zero Ads & Zero Tracking"))
+                    Text(L10n.tr("Zero Ads & Zero Tracking", locale: locale))
                         .font(AppTypography.sectionHeader)
-                    Text(L10n.tr("BeamRemote contains no advertising SDKs, no analytics trackers, and never uploads home network details."))
+                    Text(L10n.tr("BeamRemote contains no advertising SDKs, no analytics trackers, and never uploads home network details.", locale: locale))
                         .font(AppTypography.body)
                         .foregroundStyle(ThemeColors.textSecondary)
                 }
                 .padding(20)
             }
-            .navigationTitle(L10n.tr("Privacy Policy"))
+            .navigationTitle(L10n.tr("Privacy Policy", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L10n.tr("Done")) {
+                    Button(L10n.tr("Done", locale: locale)) {
                         dismiss()
                     }
                 }

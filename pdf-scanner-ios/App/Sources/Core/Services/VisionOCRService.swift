@@ -25,14 +25,33 @@ public enum VisionOCRError: LocalizedError {
 }
 
 public enum VisionOCRService {
+    public static func defaultPreferredLanguages(for locale: Locale = L10n.activeLocale) -> [String] {
+        var langs: [String] = []
+        let raw = locale.identifier.replacingOccurrences(of: "_", with: "-")
+        if !raw.isEmpty, raw != AppLanguages.systemCode {
+            langs.append(raw)
+        }
+        if let langCode = locale.language.languageCode?.identifier {
+            let mapped = (langCode == "no") ? "nb" : langCode
+            if !langs.contains(mapped) {
+                langs.append(mapped)
+            }
+        }
+        for fallback in ["en-US", "vi-VN"] where !langs.contains(fallback) {
+            langs.append(fallback)
+        }
+        return langs
+    }
+
     public static func recognizeText(
         in image: UIImage,
-        preferredLanguages: [String] = ["en-US", "vi-VN"]
+        preferredLanguages: [String]? = nil
     ) async throws -> OCRRecognitionResult {
         let prepared = DocumentImageProcessor.normalizedUpImage(image)
         guard let cgImage = prepared.cgImage else {
             throw VisionOCRError.invalidImage
         }
+        let targetLanguages = preferredLanguages ?? defaultPreferredLanguages()
 
         return try await Task.detached(priority: .userInitiated) {
             let request = VNRecognizeTextRequest()
@@ -42,9 +61,17 @@ public enum VisionOCRService {
 
             if let supported = try? request.supportedRecognitionLanguages(), !supported.isEmpty {
                 let supportedSet = Set(supported)
-                let chosen = preferredLanguages.filter { supportedSet.contains($0) }
+                let chosen = targetLanguages.filter { candidate in
+                    if supportedSet.contains(candidate) { return true }
+                    let prefix = candidate.split(separator: "-").first.map(String.init) ?? candidate
+                    return supported.contains(where: { $0 == prefix || $0.hasPrefix("\(prefix)-") })
+                }.compactMap { candidate -> String? in
+                    if supportedSet.contains(candidate) { return candidate }
+                    let prefix = candidate.split(separator: "-").first.map(String.init) ?? candidate
+                    return supported.first(where: { $0 == prefix || $0.hasPrefix("\(prefix)-") })
+                }
                 if !chosen.isEmpty {
-                    request.recognitionLanguages = chosen
+                    request.recognitionLanguages = Array(NSOrderedSet(array: chosen)) as? [String] ?? chosen
                 }
             }
 

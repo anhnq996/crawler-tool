@@ -41,6 +41,7 @@ public struct StorageCleanerWidget: Widget {
 }
 
 private struct StorageCleanerWidgetEntryView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.widgetFamily) private var family
     let entry: StorageCleanerTimelineEntry
 
@@ -85,6 +86,7 @@ private struct StorageCleanerWidgetEntryView: View {
                 Image(systemName: "sparkles.rectangle.stack.fill")
                     .font(.headline)
                     .foregroundStyle(Color(red: 0.063, green: 0.725, blue: 0.506))
+                    .accessibilityHidden(true)
                 Spacer()
                 Text("\(summary.usedPercentInt)%")
                     .font(.caption2.weight(.bold))
@@ -100,14 +102,15 @@ private struct StorageCleanerWidgetEntryView: View {
 
             Text(
                 summary.stagedCount > 0
-                    ? L10n.tr("%d staged in Bin", summary.stagedCount)
-                    : L10n.tr("Reclaimable now")
+                    ? L10n.tr("%lld staged in Bin", locale: locale, arguments: [summary.stagedCount])
+                    : L10n.tr("Reclaimable now", locale: locale)
             )
             .font(.caption2)
             .foregroundStyle(.white.opacity(0.78))
             .lineLimit(1)
         }
         .widgetURL(summary.stagedCount > 0 ? AppConstants.deepLinkBinURL : AppConstants.deepLinkDashboardURL)
+        .accessibilityElement(children: .combine)
     }
 
     private var mediumView: some View {
@@ -116,12 +119,14 @@ private struct StorageCleanerWidgetEntryView: View {
                 Image(systemName: "sparkles.rectangle.stack.fill")
                     .font(.title3)
                     .foregroundStyle(Color(red: 0.063, green: 0.725, blue: 0.506))
+                    .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(
                         L10n.tr(
                             "%@ Reclaimable",
-                            ByteFormatting.formatCompactMB(summary.reclaimableBytes)
+                            locale: locale,
+                            arguments: [ByteFormatting.formatCompactMB(summary.reclaimableBytes)]
                         )
                     )
                     .font(.system(.headline, design: .rounded).weight(.bold))
@@ -130,9 +135,12 @@ private struct StorageCleanerWidgetEntryView: View {
 
                     Text(
                         L10n.tr(
-                            "%d duplicates · %d large items",
-                            summary.duplicateCount + summary.similarCount,
-                            summary.largeVideoCount + summary.screenshotCount
+                            "%lld duplicates · %lld large items",
+                            locale: locale,
+                            arguments: [
+                                summary.duplicateCount + summary.similarCount,
+                                summary.largeVideoCount + summary.screenshotCount
+                            ]
                         )
                     )
                     .font(.caption2)
@@ -152,17 +160,17 @@ private struct StorageCleanerWidgetEntryView: View {
 
             HStack(spacing: 8) {
                 quickLinkTile(
-                    title: L10n.tr("Smart Clean"),
+                    title: L10n.tr("Smart Clean", locale: locale),
                     symbol: "square.on.square.fill",
                     url: AppConstants.deepLinkCleanURL
                 )
                 quickLinkTile(
-                    title: L10n.tr("Swipe"),
+                    title: L10n.tr("Swipe", locale: locale),
                     symbol: "hand.draw.fill",
                     url: AppConstants.deepLinkSwipeURL
                 )
                 quickLinkTile(
-                    title: L10n.tr("Bin (%d)", summary.stagedCount),
+                    title: L10n.tr("Bin (%lld)", locale: locale, arguments: [summary.stagedCount]),
                     symbol: "trash.circle.fill",
                     url: AppConstants.deepLinkBinURL
                 )
@@ -175,6 +183,7 @@ private struct StorageCleanerWidgetEntryView: View {
             VStack(spacing: 4) {
                 Image(systemName: symbol)
                     .font(.subheadline.weight(.semibold))
+                    .accessibilityHidden(true)
                 Text(title)
                     .font(.caption2.weight(.medium))
                     .lineLimit(1)
@@ -184,6 +193,7 @@ private struct StorageCleanerWidgetEntryView: View {
             .padding(.vertical, 10)
             .background(Color.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
+        .accessibilityLabel(title)
     }
 
     private var accessoryCircularView: some View {
@@ -192,11 +202,14 @@ private struct StorageCleanerWidgetEntryView: View {
             VStack(spacing: 1) {
                 Image(systemName: "sparkles")
                     .font(.caption2)
+                    .accessibilityHidden(true)
                 Text("\(summary.usedPercentInt)%")
                     .font(.caption2.weight(.bold))
             }
         }
         .widgetURL(AppConstants.deepLinkDashboardURL)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(AppConstants.appName), \(summary.usedPercentInt)%")
     }
 
     private var accessoryRectangularView: some View {
@@ -206,9 +219,9 @@ private struct StorageCleanerWidgetEntryView: View {
                 .lineLimit(1)
             Text(
                 L10n.tr(
-                    "%@ reclaimable · %d bin",
-                    ByteFormatting.formatCompactMB(summary.reclaimableBytes),
-                    summary.stagedCount
+                    "%@ reclaimable · %lld bin",
+                    locale: locale,
+                    arguments: [ByteFormatting.formatCompactMB(summary.reclaimableBytes), summary.stagedCount]
                 )
             )
             .font(.caption2)
@@ -216,5 +229,6 @@ private struct StorageCleanerWidgetEntryView: View {
             .lineLimit(1)
         }
         .widgetURL(summary.stagedCount > 0 ? AppConstants.deepLinkBinURL : AppConstants.deepLinkDashboardURL)
+        .accessibilityElement(children: .combine)
     }
 }

@@ -1,11 +1,12 @@
 import SwiftUI
 
-/// Trustworthy, App Store Guideline 3.1.1 / 3.1.2 compliant RevenueCat paywall.
-/// Preselects Hero Pay-Once Lifetime ($14.99) alongside Annual ($10.00/yr) anchor,
-/// displays localized prices from RevenueCatManager, Restore Purchases, EULA, and bundled Privacy Policy.
+/// Trustworthy, App Store Guideline 3.1.1 / 3.1.2 compliant RevenueCat / StoreKit 2 paywall.
+/// Preselects Hero Pay-Once Lifetime alongside Annual anchor, displays dynamic localized prices,
+/// full auto-renewal & 24h cancellation disclosures, Restore Purchases, EULA, Support, and offline + online Privacy Policy.
 struct PaywallView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
+    @Environment(\.openURL) private var openURL
     @Environment(RevenueCatManager.self) private var revenueCat
 
     @State private var selectedPackageID: String = ""
@@ -13,7 +14,7 @@ struct PaywallView: View {
     @State private var isRestoring = false
     @State private var statusBanner: String? = nil
     @State private var showPrivacySheet = false
-    @State private var showEULASafari = false
+    @State private var activeSafariURL: URL? = nil
 
     private var selectedPackage: PaywallPackage? {
         revenueCat.packages.first { $0.id == selectedPackageID }
@@ -63,7 +64,10 @@ struct PaywallView: View {
                 }
             }
             .task {
-                await revenueCat.loadOfferings()
+                if !revenueCat.hasLoadedStoreProducts {
+                    await revenueCat.loadOfferings()
+                }
+                revenueCat.refreshLocalizedCopy(locale: locale)
                 if selectedPackageID.isEmpty {
                     selectedPackageID = revenueCat.packages.first(where: \.isLifetime)?.id
                         ?? revenueCat.packages.first?.id
@@ -74,9 +78,14 @@ struct PaywallView: View {
                 PrivacyPolicySheetView()
                     .environment(\.locale, locale)
             }
-            .sheet(isPresented: $showEULASafari) {
-                SafariView(url: AppConstants.appleStandardEULAURL)
-                    .ignoresSafeArea()
+            .sheet(isPresented: Binding(
+                get: { activeSafariURL != nil },
+                set: { if !$0 { activeSafariURL = nil } }
+            )) {
+                if let url = activeSafariURL {
+                    SafariView(url: url)
+                        .ignoresSafeArea()
+                }
             }
         }
     }
@@ -96,12 +105,12 @@ struct PaywallView: View {
                     )
                     .frame(width: 72, height: 72)
                 Image(systemName: "crown.fill")
-                    .font(.system(size: 32, weight: .bold))
+                    .font(.largeTitle.weight(.bold))
                     .foregroundStyle(ThemeColors.proGold)
             }
 
             Text("Stop subscription fatigue—pay once")
-                .font(.system(size: 26, weight: .bold, design: .rounded))
+                .font(.system(.title2, design: .rounded).weight(.bold))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(ThemeColors.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -305,32 +314,74 @@ struct PaywallView: View {
     // MARK: - Legal & Restore Links
 
     private var legalLinksSection: some View {
-        VStack(spacing: 10) {
-            if let pkg = selectedPackage, !pkg.isLifetime {
-                Text("Annual subscription (\(pkg.localizedPriceString)/year) automatically renews unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in your Apple Account Settings.")
-                    .font(.caption2)
-                    .foregroundStyle(ThemeColors.textTertiary)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
+        let lifetimePkg = revenueCat.packages.first(where: \.isLifetime)
+        let annualPkg = revenueCat.packages.first(where: { !$0.isLifetime })
+
+        return VStack(spacing: 10) {
+            if let lifetimePkg, let annualPkg {
+                Text(
+                    L10n.tr(
+                        "Payment is charged to your Apple Account at confirmation. %@ (%@) is a one-time non-consumable purchase with Family Sharing included. %@ (1 Year, %@/year) automatically renews unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in your Apple Account Settings.",
+                        locale: locale,
+                        arguments: [
+                            lifetimePkg.localizedTitle,
+                            lifetimePkg.localizedPriceString,
+                            annualPkg.localizedTitle,
+                            annualPkg.localizedPriceString
+                        ]
+                    )
+                )
+                .font(.caption2)
+                .foregroundStyle(ThemeColors.textTertiary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            } else if let pkg = selectedPackage, !pkg.isLifetime {
+                Text(
+                    L10n.tr(
+                        "Annual subscription (%@/year) automatically renews unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in your Apple Account Settings.",
+                        locale: locale,
+                        arguments: [pkg.localizedPriceString]
+                    )
+                )
+                .font(.caption2)
+                .foregroundStyle(ThemeColors.textTertiary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
             } else {
-                Text("One-time purchase billed to your Apple Account. Family Sharing supported. No recurring subscription charges.")
+                Text(L10n.tr("One-time purchase billed to your Apple Account. Family Sharing supported. No recurring subscription charges.", locale: locale))
                     .font(.caption2)
                     .foregroundStyle(ThemeColors.textTertiary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            HStack(spacing: 16) {
-                Button("Restore Purchases") {
+            HStack(spacing: 12) {
+                Button(L10n.tr("Restore Purchases", locale: locale)) {
                     Task { await handleRestore() }
                 }
                 Text("·").foregroundStyle(ThemeColors.textTertiary)
-                Button("Terms of Use") {
-                    showEULASafari = true
+                Button(L10n.tr("Terms of Use", locale: locale)) {
+                    activeSafariURL = AppConstants.appleStandardEULAURL
                 }
                 Text("·").foregroundStyle(ThemeColors.textTertiary)
-                Button("Privacy Policy") {
+                Button(L10n.tr("Privacy Policy", locale: locale)) {
                     showPrivacySheet = true
+                }
+            }
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(ThemeColors.textSecondary)
+
+            HStack(spacing: 12) {
+                Button(L10n.tr("Online Privacy Policy", locale: locale)) {
+                    activeSafariURL = AppConstants.privacyPolicyURL
+                }
+                Text("·").foregroundStyle(ThemeColors.textTertiary)
+                Button(L10n.tr("Help & Support", locale: locale)) {
+                    activeSafariURL = AppConstants.supportURL
+                }
+                Text("·").foregroundStyle(ThemeColors.textTertiary)
+                Button(L10n.tr("Manage Subscriptions", locale: locale)) {
+                    openURL(AppConstants.appleSubscriptionsManageURL)
                 }
             }
             .font(.caption.weight(.semibold))

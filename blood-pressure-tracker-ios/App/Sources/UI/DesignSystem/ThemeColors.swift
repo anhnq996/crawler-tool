@@ -40,7 +40,7 @@ enum ThemeColors {
         dark: UIColor(hex: "#78350F").withAlphaComponent(0.32)
     )
 
-    // MARK: - AHA / ACC Blood Pressure Category Tokens (High-Contrast)
+    // MARK: - AHA / ACC Blood Pressure Category Colors (High-Contrast)
     static let bpNormal = Color(lightHex: "#15803D", darkHex: "#4ADE80")
     static let bpNormalBg = Color(
         light: UIColor(hex: "#DCFCE7"),
@@ -148,7 +148,16 @@ extension Color {
 
     init(light: UIColor, dark: UIColor) {
         self.init(uiColor: UIColor { traits in
-            traits.userInterfaceStyle == .dark ? dark : light
+            let isDark = traits.userInterfaceStyle == .dark
+            let isHighContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+            let base = isDark ? dark : light
+            guard isHighContrast else { return base }
+            var h: CGFloat = 0, s: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+            if base.getHue(&h, saturation: &s, brightness: &b, alpha: &a) {
+                let adjustedBrightness = isDark ? min(1.0, b * 1.12) : max(0.0, b * 0.85)
+                return UIColor(hue: h, saturation: min(1.0, s * 1.08), brightness: adjustedBrightness, alpha: max(a, isDark ? 0.92 : a))
+            }
+            return base
         })
     }
 

@@ -35,6 +35,7 @@ struct RadarDashboardView: View {
     }
 
     @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -500,8 +501,12 @@ struct RadarDashboardView: View {
         let isSelected = selectedFilter == option
         return Button {
             HapticEngine.selection()
-            withAnimation(.spring(response: 0.34, dampingFraction: 0.84)) {
+            if reduceMotion {
                 selectedFilter = option
+            } else {
+                withAnimation(.spring(response: 0.34, dampingFraction: 0.84)) {
+                    selectedFilter = option
+                }
             }
         } label: {
             HStack(spacing: 5) {
@@ -540,8 +545,12 @@ struct RadarDashboardView: View {
         VStack(alignment: .leading, spacing: 10) {
             Button {
                 HapticEngine.selection()
-                withAnimation(.spring(response: 0.34, dampingFraction: 0.84)) {
+                if reduceMotion {
                     showCanceledSection.toggle()
+                } else {
+                    withAnimation(.spring(response: 0.34, dampingFraction: 0.84)) {
+                        showCanceledSection.toggle()
+                    }
                 }
             } label: {
                 HStack(spacing: 8) {
@@ -604,7 +613,7 @@ struct RadarDashboardView: View {
                         .fill(ThemeColors.brandTint)
                         .frame(width: 96, height: 96)
                     Image(systemName: "dot.radiowaves.left.and.right")
-                        .font(.system(size: 42, weight: .semibold))
+                        .font(.largeTitle.weight(.semibold))
                         .foregroundStyle(ThemeColors.brandPrimary)
                 }
 

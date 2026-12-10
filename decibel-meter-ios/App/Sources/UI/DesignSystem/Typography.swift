@@ -1,7 +1,7 @@
 import SwiftUI
 
 public enum AppTypography {
-    public static let meterHero = Font.system(size: 56, weight: .bold, design: .rounded).monospacedDigit()
+    public static let meterHero = Font.system(.largeTitle, design: .rounded).weight(.bold).monospacedDigit()
     public static let screenTitle = Font.system(.title2, design: .rounded).weight(.bold)
     public static let sectionHeader = Font.system(.headline, design: .rounded).weight(.semibold)
     public static let cardTitle = Font.system(.subheadline, design: .rounded).weight(.semibold)

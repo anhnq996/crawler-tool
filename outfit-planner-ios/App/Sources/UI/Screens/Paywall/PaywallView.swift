@@ -13,7 +13,7 @@ struct PaywallView: View {
     @State private var isRestoring = false
     @State private var statusBanner: String? = nil
     @State private var showPrivacySheet = false
-    @State private var showEULASafari = false
+    @State private var activeSafariURL: URL? = nil
 
     private var selectedPackage: PaywallPackage? {
         storeManager.packages.first { $0.id == selectedPackageID }
@@ -63,7 +63,10 @@ struct PaywallView: View {
                 }
             }
             .task {
-                await storeManager.loadProducts()
+                if !storeManager.hasLoadedProducts {
+                    await storeManager.loadProducts()
+                }
+                storeManager.refreshLocalizedCopy(locale: locale)
                 if selectedPackageID.isEmpty {
                     selectedPackageID = storeManager.packages.first(where: \.isLifetime)?.id
                         ?? storeManager.packages.first?.id
@@ -74,9 +77,14 @@ struct PaywallView: View {
                 PrivacyPolicySheetView()
                     .environment(\.locale, locale)
             }
-            .sheet(isPresented: $showEULASafari) {
-                SafariView(url: AppConstants.appleStandardEULAURL)
-                    .ignoresSafeArea()
+            .sheet(isPresented: Binding(
+                get: { activeSafariURL != nil },
+                set: { if !$0 { activeSafariURL = nil } }
+            )) {
+                if let url = activeSafariURL {
+                    SafariView(url: url)
+                        .ignoresSafeArea()
+                }
             }
         }
     }
@@ -96,7 +104,7 @@ struct PaywallView: View {
                     )
                     .frame(width: 72, height: 72)
                 Image(systemName: "crown.fill")
-                    .font(.system(size: 32, weight: .bold))
+                    .font(.largeTitle.weight(.bold))
                     .foregroundStyle(ThemeColors.proGold)
             }
 
@@ -333,18 +341,39 @@ struct PaywallView: View {
     // MARK: - Legal & Restore Links
 
     private var legalLinksSection: some View {
-        VStack(spacing: 10) {
-            HStack(spacing: 14) {
+        let lifetimeTitle = L10n.tr("Lifetime Pro", locale: locale)
+        let annualTitle = L10n.tr("Annual Pro", locale: locale)
+        let lifetimePrice = storeManager.lifetimePriceDisplay
+        let annualPrice = storeManager.annualPriceDisplay
+
+        return VStack(spacing: 12) {
+            Text(
+                L10n.tr(
+                    "Payment is charged to your Apple Account at confirmation. %@ (%@) is a one-time non-consumable purchase verified via StoreKit 2 with Family Sharing. %@ (1 Year, %@/year) automatically renews unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in your Apple Account Settings.",
+                    locale: locale,
+                    arguments: [lifetimeTitle, lifetimePrice, annualTitle, annualPrice]
+                )
+            )
+            .font(.caption2)
+            .foregroundStyle(ThemeColors.textSecondary)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+
+            FlowLayout(spacing: 14) {
                 Button(L10n.tr("Restore Purchases", locale: locale)) {
                     Task { await handleRestore() }
                 }
-                Text("·").foregroundStyle(ThemeColors.textTertiary)
                 Button(L10n.tr("Terms of Use", locale: locale)) {
-                    showEULASafari = true
+                    activeSafariURL = AppConstants.appleStandardEULAURL
                 }
-                Text("·").foregroundStyle(ThemeColors.textTertiary)
                 Button(L10n.tr("Privacy Policy", locale: locale)) {
                     showPrivacySheet = true
+                }
+                Button(L10n.tr("Online Privacy Policy", locale: locale)) {
+                    activeSafariURL = AppConstants.privacyPolicyURL
+                }
+                Button(L10n.tr("Support", locale: locale)) {
+                    activeSafariURL = AppConstants.supportURL
                 }
             }
             .font(.caption.weight(.semibold))
@@ -373,7 +402,7 @@ struct PaywallView: View {
                 .disabled(isPurchasing || isRestoring)
             } else {
                 Button(L10n.tr("Continue with Selected Plan", locale: locale)) {
-                    Task { await storeManager.loadProducts() }
+                    Task { await storeManager.loadProducts(forceReload: true) }
                 }
                 .buttonStyle(ClosetPrimaryButtonStyle())
             }

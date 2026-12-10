@@ -25,8 +25,9 @@ public enum AppConstants {
     // External & Support URLs
     public static let appleSubscriptionsManageURL = URL(string: "https://apps.apple.com/account/subscriptions")!
     public static let appleStandardEULAURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
-    public static let privacyPolicyURL = URL(string: "https://closetcraft.app/privacy")!
-    public static let supportEmail = "support@closetcraft.app"
+    public static let privacyPolicyURL = URL(string: "https://helpfulbench.com/apps/closetcraft/privacy")!
+    public static let supportURL = URL(string: "https://helpfulbench.com/apps/closetcraft/support")!
+    public static let supportEmail = "support@helpfulbench.com"
 
     // Deep Link URLs (closetcraft://...)
     public static var deepLinkTodayURL: URL {

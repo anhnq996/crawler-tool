@@ -1,42 +1,294 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "CFBundleDisplayName" : {
-      "comment" : "Home screen display name for BeamRemote",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BeamRemote"
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "Home screen display name for BeamRemote",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BeamRemote"
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote"
           }
         }
       }
     },
-    "NSLocalNetworkUsageDescription" : {
-      "comment" : "Local network permission for discovering and controlling Smart TVs on Wi-Fi",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BeamRemote uses your local Wi-Fi network only to discover and control Smart TVs in your home. No network data ever leaves your device."
+    "NSLocalNetworkUsageDescription": {
+      "comment": "Local network permission for discovering and controlling Smart TVs on Wi-Fi",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote uses your local Wi-Fi network only to discover and control Smart TVs in your home. No network data ever leaves your device."
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BeamRemote chỉ dùng mạng Wi-Fi nội bộ để tìm kiếm và điều khiển Smart TV trong nhà bạn. Không có dữ liệu mạng nào rời khỏi thiết bị."
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote uses your local Wi-Fi network only to discover and control Smart TVs in your home. No network data ever leaves your device."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote chỉ dùng mạng Wi-Fi nội bộ để tìm kiếm và điều khiển Smart TV trong nhà bạn. Không có dữ liệu mạng nào rời khỏi thiết bị."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemoteはご自宅のスマートTVを検出・操作するためにのみローカルWi-Fiネットワークを使用します。ネットワークデータが端末外に送信されることはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote는 집 안의 스마트 TV를 검색하고 제어하기 위해서만 로컬 Wi-Fi 네트워크를 사용합니다. 어떠한 네트워크 데이터도 기기 밖으로 전송되지 않습니다."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote nutzt dein lokales WLAN ausschließlich zum Finden und Steuern von Smart-TVs in deinem Zuhause. Es verlassen niemals Netzwerkdaten dein Gerät."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote utilise votre réseau Wi-Fi local uniquement pour détecter et contrôler vos Smart TV à domicile. Aucune donnée réseau ne quitte votre appareil."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote usa tu red Wi-Fi local solo para descubrir y controlar Smart TV en tu hogar. Ningún dato de red sale de tu dispositivo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote utilizza la rete Wi-Fi locale esclusivamente per rilevare e controllare le Smart TV di casa. Nessun dato di rete lascia mai il tuo dispositivo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O BeamRemote usa sua rede Wi-Fi local apenas para descobrir e controlar Smart TVs em casa. Nenhum dado de rede sai do seu dispositivo."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O BeamRemote utiliza a sua rede Wi-Fi local apenas para detetar e controlar Smart TVs em casa. Nenhum dado de rede sai do seu dispositivo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote gebruikt je lokale wifinetwerk alleen om Smart-tv's in huis te vinden en te bedienen. Er verlaten nooit netwerkgegevens je apparaat."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote używa Twojej lokalnej sieci Wi-Fi wyłącznie do wykrywania i sterowania telewizorami Smart TV w domu. Żadne dane sieciowe nie opuszczają urządzenia."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote använder endast ditt lokala Wi-Fi-nätverk för att hitta och styra Smart-TV-apparater i ditt hem. Ingen nätverksdata lämnar någonsin din enhet."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote bruger kun dit lokale Wi-Fi-netværk til at finde og styre Smart-TV i dit hjem. Ingen netværksdata forlader nogensinde din enhed."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote bruker det lokale Wi-Fi-nettverket ditt kun for å finne og styre Smart-TV-er hjemme. Ingen nettverksdata forlater noen gang enheten din."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote käyttää paikallista Wi-Fi-verkkoasi vain kotisi älytelevisioiden etsimiseen ja ohjaamiseen. Verkkotiedot eivät koskaan poistu laitteestasi."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote používá vaši místní síť Wi-Fi pouze k vyhledání a ovládání chytrých televizorů v domácnosti. Žádná síťová data nikdy neopouštějí vaše zařízení."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote, yerel Wi-Fi ağınızı yalnızca evinizdeki Smart TV'leri bulmak ve kontrol etmek için kullanır. Hiçbir ağ verisi cihazınızdan dışarı çıkmaz."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote 仅使用您的本地 Wi-Fi 网络来发现和控制家中的智能电视。任何网络数据都不会离开您的设备。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote 僅使用您的區域 Wi-Fi 網路來搜尋並控制家中的智慧電視。任何網路資料都不會離開您的裝置。"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote ใช้เครือข่าย Wi-Fi ภายในบ้านของคุณเพื่อค้นหาและควบคุม Smart TV เท่านั้น ไม่มีข้อมูลเครือข่ายใดถูกส่งออกจากอุปกรณ์ของคุณ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeamRemote hanya menggunakan jaringan Wi-Fi lokal Anda untuk menemukan dan mengontrol Smart TV di rumah. Tidak ada data jaringan yang pernah keluar dari perangkat Anda."
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

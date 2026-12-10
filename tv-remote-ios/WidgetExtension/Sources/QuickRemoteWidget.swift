@@ -44,6 +44,7 @@ public struct QuickRemoteWidget: Widget {
 }
 
 private struct QuickRemoteWidgetEntryView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.widgetFamily) private var family
     let entry: QuickRemoteTimelineEntry
 
@@ -88,6 +89,7 @@ private struct QuickRemoteWidgetEntryView: View {
                 Image(systemName: activeTV?.brand.sfSymbol ?? "appletvremote.gen4.fill")
                     .font(.headline)
                     .foregroundStyle(Color(red: 0.38, green: 0.74, blue: 0.98))
+                    .accessibilityHidden(true)
                 Spacer()
                 Text(activeTV?.brand.shortName ?? "TV")
                     .font(.caption2.weight(.semibold))
@@ -96,12 +98,12 @@ private struct QuickRemoteWidgetEntryView: View {
 
             Spacer(minLength: 0)
 
-            Text(activeTV?.name ?? L10n.tr("Pair a Smart TV"))
+            Text(activeTV?.name ?? L10n.tr("Pair a Smart TV", locale: locale))
                 .font(.system(.subheadline, design: .rounded).weight(.bold))
                 .foregroundStyle(.white)
                 .lineLimit(2)
 
-            Text(activeTV?.displaySubtitle ?? L10n.tr("Tap to open remote"))
+            Text(activeTV?.displaySubtitle ?? L10n.tr("Tap to open remote", locale: locale))
                 .font(.caption2)
                 .foregroundStyle(.white.opacity(0.72))
                 .lineLimit(1)
@@ -115,13 +117,14 @@ private struct QuickRemoteWidgetEntryView: View {
                 Image(systemName: activeTV?.brand.sfSymbol ?? "appletvremote.gen4.fill")
                     .font(.title3)
                     .foregroundStyle(Color(red: 0.38, green: 0.74, blue: 0.98))
+                    .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(activeTV?.name ?? L10n.tr("Pair a Smart TV"))
+                    Text(activeTV?.name ?? L10n.tr("Pair a Smart TV", locale: locale))
                         .font(.system(.headline, design: .rounded).weight(.bold))
                         .foregroundStyle(.white)
                         .lineLimit(1)
-                    Text(activeTV?.displaySubtitle ?? L10n.tr("%d saved TV(s)", entry.snapshot.savedDeviceCount))
+                    Text(activeTV?.displaySubtitle ?? L10n.tr("%d saved TV(s)", locale: locale, arguments: [entry.snapshot.savedDeviceCount]))
                         .font(.caption2)
                         .foregroundStyle(.white.opacity(0.72))
                         .lineLimit(1)
@@ -131,17 +134,17 @@ private struct QuickRemoteWidgetEntryView: View {
 
             HStack(spacing: 8) {
                 quickLinkTile(
-                    title: L10n.tr("Remote"),
+                    title: L10n.tr("Remote", locale: locale),
                     symbol: "appletvremote.gen4.fill",
                     url: activeTV.map { AppConstants.deepLinkTVURL(for: $0.id) } ?? AppConstants.deepLinkRemoteURL
                 )
                 quickLinkTile(
-                    title: L10n.tr("Keyboard"),
+                    title: L10n.tr("Keyboard", locale: locale),
                     symbol: "keyboard.fill",
                     url: AppConstants.deepLinkKeyboardURL
                 )
                 quickLinkTile(
-                    title: L10n.tr("Apps"),
+                    title: L10n.tr("Apps", locale: locale),
                     symbol: "square.grid.2x2.fill",
                     url: AppConstants.deepLinkAppsURL
                 )
@@ -154,6 +157,7 @@ private struct QuickRemoteWidgetEntryView: View {
             VStack(spacing: 4) {
                 Image(systemName: symbol)
                     .font(.subheadline.weight(.semibold))
+                    .accessibilityHidden(true)
                 Text(title)
                     .font(.caption2.weight(.medium))
                     .lineLimit(1)
@@ -170,7 +174,9 @@ private struct QuickRemoteWidgetEntryView: View {
             AccessoryWidgetBackground()
             Image(systemName: "appletvremote.gen4.fill")
                 .font(.title3)
+                .accessibilityHidden(true)
         }
+        .accessibilityLabel(activeTV?.name ?? L10n.tr("Quick TV Remote", locale: locale))
         .widgetURL(AppConstants.deepLinkRemoteURL)
     }
 
@@ -179,7 +185,7 @@ private struct QuickRemoteWidgetEntryView: View {
             Label(activeTV?.name ?? AppConstants.appName, systemImage: "tv.fill")
                 .font(.caption.weight(.bold))
                 .lineLimit(1)
-            Text(activeTV?.displaySubtitle ?? L10n.tr("Tap to open remote"))
+            Text(activeTV?.displaySubtitle ?? L10n.tr("Tap to open remote", locale: locale))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)

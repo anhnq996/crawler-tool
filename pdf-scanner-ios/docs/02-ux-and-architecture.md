@@ -24,8 +24,8 @@
    - Custom color-coded folders with SF Symbol picker, cross-folder tag filter pills, and multi-document **Merge PDFs** flow (export directly or save merged document into Vault).
 3. **`OCR Search` Tab (`OCRSearchView`)**
    - Dedicated offline full-text search across every page using case- and diacritic-insensitive normalization (English + Vietnamese), Amber Seal highlighted snippets, 1-tap text copy, jump straight to matched page, and **Batch OCR** runner for un-indexed pages.
-4. **`Settings` Tab (`SettingsView`)**
-   - Pro status, Restore Purchases, Manage Subscriptions, Default Filter, Default Page Size (`Auto`, `A4`, `US Letter`), Export DPI (`150` / `300`), Auto-OCR toggle, **Face ID / Touch ID Vault Lock** (Pro), Live Language Picker (`System`, `English`, `Tiếng Việt`), Sample Docs loader, CSV Document Index & JSON Metadata Backup/Import, Reset Vault, and Offline Privacy Policy sheet.
+4. **`Settings` Tab (`SettingsView` + `LanguagePickerView`)**
+   - Pro status, Restore Purchases, Manage Subscriptions, Default Filter, Default Page Size (`Auto`, `A4`, `US Letter`), Export DPI (`150` / `300`), Auto-OCR toggle, **Face ID / Touch ID Vault Lock** (Pro), Searchable Live Language Picker (`System Default` + `23` locales), Sample Docs loader, CSV Document Index & JSON Metadata Backup/Import, Reset Vault, Offline Privacy Guarantee sheet, and HelpfulBench Privacy/Support/EULA links.
 
 ---
 

@@ -1,7 +1,94 @@
 {
+  "appMeta": {
+    "pulselog": {
+      "category": "Zdraví",
+      "short": "Deník krevního tlaku",
+      "tagline": "Zapište krevní tlak během vteřin a sledujte trendy, které váš lékař snadno přečte.",
+      "description": "Ukládejte měření, přidávejte poznámky a exportujte přehledné PDF na kontrolu k lékaři. Vše zůstává ve vašem iPhonu, nikdy na serveru."
+    },
+    "closetcraft": {
+      "category": "Životní styl",
+      "short": "Digitální šatník a plánovač outfitů",
+      "tagline": "Proměňte oblečení, které už máte, v outfity, které budete skutečně nosit.",
+      "description": "Katalogizujte svůj šatník, sestavujte kombinace a znovu objevte kousky, na které jste zapomněli. Váš šatník zůstává soukromý."
+    },
+    "kanso": {
+      "category": "Finance",
+      "short": "Sledování předplatných a zkušebních verzí",
+      "tagline": "Zachyťte každé obnovení a bezplatnou zkušební verzi dřív, než vám strhnou peníze.",
+      "description": "Přidejte si předplatná ručně, získejte připomínku před každým obnovením a sledujte, kolik zrušením ušetříte. Bez přihlášení do banky.",
+      "highlightLabel": "Sleduje úspory"
+    },
+    "cleanroll": {
+      "category": "Foto a video",
+      "short": "Soukromý čistič fotek a videí",
+      "tagline": "Najděte duplicity, rozmazané snímky a velká videa přímo v zařízení bez nahrání jediné fotky.",
+      "description": "Prohledejte knihovnu fotek lokálně pomocí Apple Vision, kdykoli zdarma zachraňte položky z Koše kontroly a uvolněte místo bez reklam."
+    },
+    "vaultscan": {
+      "category": "Produktivita",
+      "short": "Offline PDF skener a OCR",
+      "tagline": "Skenujte papírové dokumenty, spouštějte OCR v zařízení a exportujte čistá PDF bez vodoznaků offline.",
+      "description": "Skenujte vícestránkové dokumenty pomocí VisionKit, uzamkněte lokální knihovnu pomocí Face ID a exportujte čistá PDF bez cloudových účtů."
+    },
+    "beamremote": {
+      "category": "Utility",
+      "short": "Univerzální Wi-Fi ovladač k TV",
+      "tagline": "Ovládejte chytré televize přes domácí Wi-Fi bez reklam, bez přihlášení a se všemi základními funkcemi zdarma.",
+      "description": "Vyhledejte televize Samsung, LG, Roku a Android TV v místní síti přes Bonjour a posílejte příkazy přímo po domácí Wi-Fi."
+    },
+    "signalping": {
+      "category": "Utility",
+      "short": "Offline vyhledávač Bluetooth zařízení",
+      "tagline": "Najděte blízká sluchátka, stylusy a BLE příslušenství offline podle aktuální síly signálu.",
+      "description": "Skenujte zařízení Bluetooth Low Energy lokálně na iPhonu s údaji o vzdálenosti v reálném čase a volitelnými špendlíky posledního výskytu na mapě."
+    },
+    "decibellab": {
+      "category": "Utility",
+      "short": "Měřič decibelů a spektra v reálném čase",
+      "tagline": "Měřte živou hladinu hluku a frekvenční spektra FFT přímo v paměti bez nahrávání zvuku.",
+      "description": "Sledujte hladiny akustického tlaku dBA, dBC a dBZ v zařízení pomocí filtrů Accelerate vDSP pro osobní a informační přehled."
+    },
+    "clipslim": {
+      "category": "Foto a video",
+      "short": "Kompresor videí v zařízení",
+      "tagline": "Zmenšete velká videa z iPhonu offline pomocí Apple AVFoundation a bez nahrávání do cloudu.",
+      "description": "Komprimujte jednotlivé klipy nebo celé dávky lokálně v iPhonu, prohlédněte si odhadovanou výslednou velikost a uložte zmenšené kopie do Fotek."
+    },
+    "hushdrift": {
+      "category": "Zdraví",
+      "short": "Procedurální bílý šum a zvuky na spaní",
+      "tagline": "Syntetizujte plynulé zvukové kulisy pro spánek lokálně v reálném čase bez jakýchkoli oprávnění.",
+      "description": "Kombinujte procedurální bílý, růžový, hnědý a zelený šum s generátory deště, oceánu a ventilátoru v paměti RAM s plynulým ztlumením časovače."
+    },
+    "shiftledger": {
+      "category": "Produktivita",
+      "short": "Soukromý záznam odpracovaných hodin a směn",
+      "tagline": "Sledujte směny, přestávky, přesčasy a volitelné místní geofency pracoviště ve svém iPhonu.",
+      "description": "Zaznamenávejte odpracované hodiny a odhadovaný výdělek soukromě ve SwiftData s volitelnými připomínkami geofence v zařízení a výkazy CSV nebo PDF."
+    },
+    "cribnote": {
+      "category": "Životní styl",
+      "short": "Soukromý deník krmení, spánku a růstu miminka",
+      "tagline": "Sledujte krmení, spánek, plenky a růstové percentily WHO soukromě bez účtů a reklam.",
+      "description": "Uchovávejte každý záznam o krmení, zdřímnutí, plenkách i růstu lokálně v iPhonu s PDF zprávami pro pediatra a volitelnou synchronizací mezi partnery přes soubory."
+    },
+    "aegisvault": {
+      "category": "Utility",
+      "short": "Trezor fotek a videí šifrovaný AES-256",
+      "tagline": "Zamkněte soukromé fotky a videa šifrováním Apple CryptoKit AES-GCM a pomocí Face ID.",
+      "description": "Chraňte citlivá média lokálně pomocí Face ID, clony soukromí v přepínači aplikací, volitelného prostoru s krycím PINem a šifrovaných záloh."
+    },
+    "cuelens": {
+      "category": "Foto a video",
+      "short": "Čtecí zařízení v iPhonu s hlasovou synchronizací",
+      "tagline": "Natáčejte video v 1080p nebo 4K za plovoucím scénářem s posouváním podle hlasu v zařízení.",
+      "description": "Importujte scénáře lokálně, upravujte rychlost posouvání s přesností na 1 WPM a posouvejte text bezdotykově pomocí rozpoznávání řeči Apple přímo v zařízení."
+    }
+  },
   "privacy": {
     "pulselog": {
-      "updated": "1. prosince 2026",
+      "updated": "10. prosince 2026",
       "summary": [
         "Žádné shromažďování osobních údajů",
         "Žádné reklamy ani analytické SDK",
@@ -10,40 +97,40 @@
       "sections": [
         {
           "id": "data-collection",
-          "title": "1. Údaje, které shromažďujeme",
+          "title": "1. Lokální ukládání dat a nulové sledování",
           "body": [
-            "PulseLog nevyžaduje žádný účet, e-mailovou adresu ani přihlášení. Neprovozujeme žádné servery, které by ukládaly vaše hodnoty krevního tlaku, záznamy tepu, léky, poznámky ani rodinné profily.",
-            "Všechna měření a podrobnosti profilů jsou uloženy lokálně ve vašem iPhonu pomocí Apple SwiftData."
+            "PulseLog nevyžaduje žádný účet, e-mailovou adresu ani přihlášení. Neprovozujeme žádné servery, které by ukládaly vaše hodnoty krevního tlaku, záznamy tepu, léky, poznámky ani rodinné profily, a nikdy neprodáváme data ani nevkládáme reklamní či analytické SDK.",
+            "Všechna měření a podrobnosti profilů jsou uloženy lokálně ve vašem iPhonu pomocí Apple SwiftData. Lokální předvolby (včetně zvoleného jazyka) a souhrnné snímky widgetů jsou uloženy výhradně v zařízení v Apple UserDefaults a v kontejneru App Group aplikace (group.com.helpfulbench.bptracker), aby widgety na ploše a zamčené obrazovce fungovaly offline."
           ]
         },
         {
           "id": "apple-health",
-          "title": "2. Data v Apple Health",
+          "title": "2. Data v Apple Health a oznámení",
           "body": [
             "Propojení s Apple Health je ve výchozím nastavení vypnuté. Pokud se rozhodnete zapnout obousměrnou synchronizaci v Nastavení, PulseLog čte a zapisuje hodnoty krevního tlaku a srdečního tepu přímo s Apple HealthKit ve vašem zařízení.",
-            "Zdravotní údaje se nikdy nepoužívají k reklamě, analytice ani se nesdílejí se třetími stranami."
+            "Zdravotní údaje se nikdy nepoužívají k reklamě, analytice ani se nesdílejí se třetími stranami. Volitelné ranní, večerní a lékové připomínky běží lokálně přes iOS UserNotifications."
           ]
         },
         {
           "id": "camera-photos",
           "title": "3. Fotoaparát a knihovna fotek (OCR tlakoměru)",
           "body": [
-            "Když naskenujete displej tlakoměru, zpracování obrazu probíhá ze 100 % přímo v zařízení pomocí Apple Vision. Fotografie vašeho tlakoměru se zpracovávají pouze v operační paměti pro přečtení čísel a nikdy se nenahrávají ani neukládají na externí servery."
+            "Když naskenujete displej tlakoměru, zpracování obrazu probíhá ze 100 % přímo v zařízení pomocí Apple Vision. Fotografie vašeho tlakoměru se zpracovávají pouze v operační paměti pro přečtení čísel a nikdy se nenahrávají ani neukládají na externí servery. Volitelné zamykání přes Face ID / Touch ID využívá Apple LocalAuthentication přímo v zařízení."
           ]
         },
         {
           "id": "purchases",
-          "title": "4. Nákupy a zálohy",
+          "title": "4. Nákupy StoreKit 2, exporty a mazání",
           "body": [
-            "Nákupy v aplikaci (PulseLog Pro doživotně nebo ročně) kompletně zpracovává Apple StoreKit. Údaje o vaší platební kartě nikdy nevidíme.",
-            "Pokud exportujete PDF zprávu pro lékaře, CSV nebo zálohu JSON, soubor putuje pouze tam, kam ho sami výslovně odešlete přes systémovou nabídku sdílení iOS."
+            "Nákupy v aplikaci (doživotní PulseLog Pro s funkcí Family Sharing nebo roční automaticky obnovované předplatné Pro) zpracovává výhradně Apple StoreKit 2. Údaje o vaší platební kartě nikdy nevidíme. Roční předplatné se automaticky obnovuje, pokud ho nezrušíte nejméně 24 hodin před koncem aktuálního období v Nastavení účtu Apple ID.",
+            "Pokud exportujete PDF zprávu pro lékaře, CSV nebo zálohu JSON, soubor putuje pouze tam, kam ho sami výslovně odešlete přes systémovou nabídku sdílení iOS. Všechny záznamy můžete kdykoli vymazat v Nastavení nebo smazáním aplikace."
           ]
         },
         {
           "id": "medical-note",
           "title": "5. Upozornění ke zdravotnímu doplňku",
           "body": [
-            "PulseLog je osobní deník pro záznamy změřené validovaným pažním tlakoměrem. Neměří krevní tlak fotoaparátem telefonu a neposkytuje lékařské diagnózy."
+            "PulseLog je osobní deník pro záznamy změřené validovaným pažním tlakoměrem. Neměří krevní tlak fotoaparátem telefonu ani prstem a neposkytuje lékařské diagnózy."
           ]
         },
         {
@@ -56,7 +143,7 @@
       ]
     },
     "closetcraft": {
-      "updated": "1. prosince 2026",
+      "updated": "10. prosince 2026",
       "summary": [
         "Fotky oblečení zůstávají v zařízení",
         "Žádné sociální sledování ani reklamy",
@@ -65,44 +152,44 @@
       "sections": [
         {
           "id": "data-collection",
-          "title": "1. Údaje, které shromažďujeme",
+          "title": "1. Lokální ukládání dat a nulové sledování",
           "body": [
-            "ClosetCraft nevyžaduje vytvoření účtu a neshromažďuje žádná osobní profilová data, analytické události ani reklamní identifikátory.",
-            "Váš katalog oblečení, vyříznuté obrázky, outfity, kalendář nošení i balicí seznamy na cesty žijí lokálně ve vašem iPhonu."
+            "ClosetCraft nevyžaduje vytvoření účtu a neshromažďuje žádná osobní profilová data, analytické události ani reklamní identifikátory; nikdy neprodáváme data ani nezahrnujeme sledovací SDK třetích stran.",
+            "Váš katalog oblečení, vyříznuté obrázky, outfity, kalendář nošení i balicí seznamy na cesty žijí lokálně ve vašem iPhonu ve SwiftData. Lokální předvolby a souhrny widgetů na ploše či zamčené obrazovce zůstávají výhradně v zařízení v Apple UserDefaults a v kontejneru App Group aplikace (group.com.helpfulbench.outfitplanner)."
           ]
         },
         {
           "id": "camera-photos",
-          "title": "2. Fotografie a odstranění pozadí v zařízení",
+          "title": "2. Fotoaparát, Fotky a odstranění pozadí v zařízení",
           "body": [
-            "Zpracování výřezů oblečení běží přímo ve vašem iPhonu pomocí Apple Vision (VNGenerateForegroundInstanceMaskRequest). Fotografie se nikdy nenahrávají na cloudové servery ani do externích AI rozhraní."
+            "Přístup k Fotoaparátu a Knihovně fotek se používá výhradně tehdy, když se rozhodnete přidat fotky oblečení. Zpracování výřezů oblečení běží přímo ve vašem iPhonu pomocí Apple Vision (VNGenerateForegroundInstanceMaskRequest). Fotografie se nikdy nenahrávají na cloudové servery ani do externích AI rozhraní."
           ]
         },
         {
           "id": "backups",
-          "title": "3. Automatické lokální snímky a exporty",
+          "title": "3. Automatické lokální snímky, exporty a mazání",
           "body": [
-            "ClosetCraft udržuje v zařízení průběžně obměňované lokální snímky obnovení, aby předešel nechtěné ztrátě dat. Exporty CSV a zálohy JSON vznikají lokálně a ukládají se pouze tam, kam sami zvolíte."
+            "ClosetCraft udržuje v zařízení průběžně obměňované lokální snímky obnovení, aby předešel nechtěné ztrátě dat. Exporty CSV a zálohy JSON vznikají lokálně a ukládají se pouze tam, kam sami zvolíte přes systémovou nabídku sdílení iOS. Všechna data šatníku můžete kdykoli smazat v Nastavení nebo odinstalováním aplikace."
           ]
         },
         {
           "id": "purchases",
-          "title": "4. Nákupy",
+          "title": "4. Nákupy StoreKit 2 a zrušení",
           "body": [
-            "ClosetCraft Pro (doživotní nebo roční) probíhá bezpečně přes Apple App Store / StoreKit 2 s volitelným Family Sharing u doživotní verze."
+            "ClosetCraft Pro (doživotní s volitelnou funkcí Family Sharing nebo roční automaticky obnovované předplatné) probíhá bezpečně přes Apple App Store / StoreKit 2. Údaje o vaší platbě nikdy nevidíme. Roční plány se automaticky obnovují, pokud je nezrušíte alespoň 24 hodin před obnovením v Nastavení účtu Apple ID."
           ]
         },
         {
           "id": "contact",
           "title": "5. Kontakt",
           "body": [
-            "Potřebujete pomoci se svými daty nebo zálohami? Napište na support@helpfulbench.com."
+            "Potřebujete pomoci se svými daty nebo zálohami? Napište na support@helpfulbench.com a odpovíme vám do 2 pracovních dnů."
           ]
         }
       ]
     },
     "kanso": {
-      "updated": "1. prosince 2026",
+      "updated": "10. prosince 2026",
       "summary": [
         "Žádná bankovní přihlášení",
         "Žádné reklamy ani trackery",
@@ -111,37 +198,512 @@
       "sections": [
         {
           "id": "data-collection",
-          "title": "1. Údaje, které shromažďujeme",
+          "title": "1. Lokální ukládání dat a nulové sledování",
           "body": [
-            "Kanso se nikdy nepřipojuje k vaší bance, nikdy nežádá údaje o kartě a nikdy nevyžaduje účet. Vaše předplatná, zkušební verze, ceny i historie úspor jsou uloženy lokálně ve vašem iPhonu."
+            "Kanso se nikdy nepřipojuje k vaší bance, nikdy nežádá údaje o kartě a nikdy nevyžaduje účet. Nevkládáme žádné reklamní ani analytické SDK a nikdy neprodáváme uživatelská data.",
+            "Vaše předplatná, zkušební verze, ceny i historie úspor jsou uloženy lokálně ve vašem iPhonu. Lokální snímky widgetů a jazykové předvolby zůstávají v zařízení v Apple UserDefaults a v kontejneru App Group aplikace Kanso (group.com.helpfulbench.subtracker)."
           ]
         },
         {
           "id": "receipt-scan",
-          "title": "2. Skener účtenek a snímků obrazovky",
+          "title": "2. Fotoaparát a skener účtenek v zařízení",
           "body": [
-            "Když naskenujete snímek obrazovky z App Store nebo účtenku, rozpoznávání textu běží ze 100 % lokálně ve vašem iPhonu pomocí Apple Vision OCR. Obrázky účtenek se nikam nenahrávají."
+            "Když použijete Fotoaparát nebo vyberete snímek obrazovky z App Store či účtenku, rozpoznávání textu běží ze 100 % lokálně ve vašem iPhonu pomocí Apple Vision OCR. Obrázky účtenek se nikam nenahrávají."
           ]
         },
         {
           "id": "notifications",
-          "title": "3. Oznámení",
+          "title": "3. Lokální oznámení",
           "body": [
             "Upozornění na konec zkušebních verzí a obnovení se plánují lokálně ve vašem zařízení pomocí iOS UserNotifications — žádný vzdálený push server váš seznam předplatných nedostává."
           ]
         },
         {
           "id": "purchases",
-          "title": "4. Nákupy a exporty",
+          "title": "4. Nákupy StoreKit 2, exporty a mazání",
           "body": [
-            "Nákupy Kanso Pro zpracovává výhradně Apple StoreKit. Exporty CSV a JSON se vytvářejí v zařízení ve chvíli, kdy je sami spustíte."
+            "Nákupy Kanso Pro (doživotní s funkcí Family Sharing nebo roční automaticky obnovované předplatné) zpracovává výhradně Apple StoreKit 2. Roční plány se automaticky obnovují, pokud je nezrušíte alespoň 24 hodin před datem obnovení v Nastavení účtu Apple ID.",
+            "Exporty CSV a JSON se vytvářejí v zařízení pouze tehdy, když je sami spustíte. Všechny záznamy můžete kdykoli vymazat v Nastavení nebo smazáním aplikace."
           ]
         },
         {
           "id": "contact",
           "title": "5. Kontakt",
           "body": [
-            "Dotazy nebo požadavky týkající se soukromí? Napište na support@helpfulbench.com."
+            "Dotazy nebo požadavky týkající se soukromí? Napište na support@helpfulbench.com a odpovíme vám do 2 pracovních dnů."
+          ]
+        }
+      ]
+    },
+    "cleanroll": {
+      "updated": "10. prosince 2026",
+      "summary": [
+        "100% lokální skenování fotek",
+        "Žádné reklamy, trackery ani nahrávání",
+        "30denní bezpečnostní koš Apple Fotek"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokální úložiště a nulové sledování",
+          "body": [
+            "CleanRoll nevyžaduje žádný účet, přihlášení ani e-mailovou adresu. Neprovozujeme servery, neprodáváme data a nezahrnujeme žádné reklamní, telemetrické ani analytické SDK.",
+            "Historie čištění, mezipaměti skenování a denní počítadla kvót zůstávají lokálně ve vašem iPhonu. Souhrnné metriky widgetů a jazykové předvolby zůstávají výhradně v zařízení v Apple UserDefaults a v kontejneru App Group aplikace CleanRoll (group.com.helpfulbench.photocleaner)."
+          ]
+        },
+        {
+          "id": "photo-library",
+          "title": "2. Oprávnění ke Knihovně fotek a analýza v zařízení",
+          "body": [
+            "CleanRoll žádá o přístup ke Knihovně fotek výhradně za účelem lokálního prověření vaší knihovny v iPhonu pomocí Apple Vision, CoreGraphics a AVFoundation pro seskupení duplicit, podobných sérií snímků, rozmazaných fotek, snímků obrazovky a velkých videí.",
+            "Žádné fotografie, miniatury ani snímky videí nikdy neopustí vaše zařízení. Smazaná média se nejprve na 30 dnů přesunou do vestavěného alba Nedávno smazané v Apple Fotkách a Koš kontroly (Review Bin) v aplikaci CleanRoll vám umožní položky kdykoli před potvrzením smazání zachránit."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Nákupy StoreKit 2, exporty a mazání",
+          "body": [
+            "CleanRoll Pro (doživotní s funkcí Family Sharing nebo roční automaticky obnovované předplatné) zpracovává výhradně Apple StoreKit 2. Údaje o vaší platební kartě nikdy nevidíme. Roční plány se automaticky obnovují, pokud je nezrušíte alespoň 24 hodin před obnovením v Nastavení účtu Apple ID.",
+            "Záznamy čištění CSV a zálohy JSON vznikají lokálně pouze při exportu přes systémovou nabídku sdílení iOS. Všechny záznamy aplikace můžete kdykoli vymazat v Nastavení nebo smazáním aplikace."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Kontakt",
+          "body": [
+            "Máte dotazy k soukromí v CleanRoll? Napište na support@helpfulbench.com a odpovíme vám do 2 pracovních dnů."
+          ]
+        }
+      ]
+    },
+    "vaultscan": {
+      "updated": "10. prosince 2026",
+      "summary": [
+        "Offline trezor s plnou ochranou",
+        "Vision OCR v zařízení a Face ID",
+        "Žádné nahrávání do cloudu ani vodoznaky"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokální šifrované úložiště a nulové sledování",
+          "body": [
+            "VaultScan funguje zcela offline bez účtů, bez analytických SDK, bez reklamních trackerů a bez prodeje dat.",
+            "Naskenované dokumenty, složky, podpisy a textové indexy OCR jsou uloženy lokálně ve vašem iPhonu uvnitř sandboxu iOS chráněného pomocí FileProtectionType.complete. Souhrny widgetů a nastavení jazyka aplikace jsou uloženy v zařízení v Apple UserDefaults a v kontejneru App Group aplikace VaultScan (group.com.helpfulbench.pdfscanner)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Oprávnění pro Fotoaparát, Knihovnu fotek a Face ID",
+          "body": [
+            "Přístup k Fotoaparátu pohání zachycení okrajů dokumentů pomocí VisionKit; přístup ke Knihovně fotek umožňuje importovat stávající obrázky dokumentů do lokálních PDF; Face ID / Touch ID (LocalAuthentication) chrání přístup k vašemu trezoru dokumentů přímo v zařízení.",
+            "Rozpoznávání textu (Apple Vision OCR) a volitelné šifrování PDF heslem probíhají ze 100 % lokálně ve vašem iPhonu — naskenované dokumenty se nikdy nenahrávají na externí OCR rozhraní ani cloudové servery."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Nákupy StoreKit 2, exporty a mazání",
+          "body": [
+            "VaultScan Pro (doživotní s funkcí Family Sharing nebo roční automaticky obnovované předplatné) zajišťuje výhradně Apple StoreKit 2. Roční předplatné se automaticky obnovuje, pokud ho nezrušíte alespoň 24 hodin před obnovením v Nastavení účtu Apple ID.",
+            "Exporty PDF, JPEG, TXT, Markdown, CSV a JSON bez vodoznaků vznikají lokálně a sdílejí se jen tam, kam sami zvolíte přes systémovou nabídku sdílení iOS. Smazáním dokumentů nebo odinstalováním aplikace trvale odstraníte lokální kopie ze sandboxu."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Kontakt",
+          "body": [
+            "Dotazy k soukromí nebo zabezpečení? Napište na support@helpfulbench.com a odpovíme vám do 2 pracovních dnů."
+          ]
+        }
+      ]
+    },
+    "beamremote": {
+      "updated": "10. prosince 2026",
+      "summary": [
+        "Ovládání TV pouze přes místní Wi-Fi",
+        "Žádné vzdálené servery ani trackery",
+        "Základní ovladač zdarma bez reklam"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokální ukládání dat a nulové sledování",
+          "body": [
+            "BeamRemote nevyžaduje registraci, účet ani cloudový můstek. Neshromažďujeme žádnou telemetrii používání, nevkládáme reklamní SDK a neprodáváme žádné údaje o uživatelích.",
+            "Uložené profily televizorů, volitelné MAC adresy pro Wake-on-LAN a makra ovladače zůstávají výhradně ve vašem iPhonu. Stav rychlého ovladače ve widgetu a jazykové předvolby jsou uloženy lokálně v Apple UserDefaults a v kontejneru App Group aplikace BeamRemote (group.com.helpfulbench.tvremote)."
+          ]
+        },
+        {
+          "id": "local-network",
+          "title": "2. Místní síť a vyhledávání přes Bonjour",
+          "body": [
+            "BeamRemote žádá o oprávnění Místní síť v iOS a využívá vyhledávání služeb Bonjour / SSDP výhradně k nalezení a odesílání příkazů ovládání (například pro Samsung Tizen, LG webOS, Roku ECP, Wake-on-LAN a lokální kontroly dostupnosti Android TV) přímo chytrým televizorům na vaší domácí Wi-Fi.",
+            "Žádné výsledky síťového skenování, identifikátory TV ani stisky tlačítek ovladače nikdy neopustí vaši místní síť a nedorazí na servery HelpfulBench."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Nákupy StoreKit 2, exporty a mazání",
+          "body": [
+            "BeamRemote Pro (doživotní s funkcí Family Sharing nebo roční automaticky obnovované předplatné) účtuje výhradně Apple StoreKit 2. Roční plány se automaticky obnovují, pokud je nezrušíte alespoň 24 hodin před obnovením v Nastavení účtu Apple ID.",
+            "Zálohy zařízení ve formátu CSV a JSON vznikají v zařízení pouze na vaše vyžádání. Všechny uložené televizory můžete kdykoli vymazat v Nastavení nebo smazáním aplikace."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Kontakt",
+          "body": [
+            "Dotazy k soukromí v místní síti? Napište na support@helpfulbench.com a odpovíme vám do 2 pracovních dnů."
+          ]
+        }
+      ]
+    },
+    "signalping": {
+      "updated": "10. prosince 2026",
+      "summary": [
+        "Bluetooth BLE radar bez připojení",
+        "Volitelné mapové špendlíky v zařízení",
+        "Žádné reklamy ani sledování polohy"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokální ukládání dat a nulové sledování",
+          "body": [
+            "SignalPing nepotřebuje účet ani připojení k internetu. Nikdy neprovozujeme sledovací servery, neprodáváme uživatelská data a nevkládáme reklamní ani analytické SDK.",
+            "Uložené Bluetooth příslušenství, kalibrace vysílacího výkonu TX na 1 metr, záznamy zachycení a volitelné souřadnice posledního výskytu zůstávají výhradně ve SwiftData ve vašem iPhonu. Souhrny widgetů a jazykové předvolby jsou uloženy v zařízení v Apple UserDefaults a v kontejneru App Group aplikace SignalPing (group.com.helpfulbench.bluetoothfinder)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Oprávnění Bluetooth a volitelné oprávnění Poloha",
+          "body": [
+            "Oprávnění Bluetooth (CoreBluetooth) slouží výhradně v zařízení ke skenování blízkých signálů Bluetooth Low Energy a měření aktuální síly signálu (RSSI). Systém Apple iOS zpřístupňuje pouze rotující lokální UUID namísto skutečných hardwarových MAC adres.",
+            "Oprávnění k poloze Při používání aplikace je zcela volitelné a použije se pouze tehdy, když klepnete na Umístit špendlík posledního výskytu pro uložení místa, kde bylo zařízení naposledy zachyceno, na mapu přímo v zařízení. Živé skenování BLE funguje bez problémů i při odepření polohy a žádná historie polohy se nikdy nikam nenahrává."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Nákupy StoreKit 2, exporty a mazání",
+          "body": [
+            "SignalPing Pro (doživotní s funkcí Family Sharing nebo roční automaticky obnovované předplatné) zpracovává výhradně Apple StoreKit 2. Roční plány se automaticky obnovují, pokud je nezrušíte alespoň 24 hodin před obnovením v Nastavení účtu Apple ID.",
+            "Volitelné exporty zařízení ve formátu CSV a JSON vznikají lokálně přes systémovou nabídku sdílení iOS. Všechna uložená zařízení a záznamy zachycení můžete kdykoli vymazat v Nastavení nebo smazáním aplikace."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Kontakt",
+          "body": [
+            "Dotazy k soukromí u Bluetooth nebo polohy? Napište na support@helpfulbench.com a odpovíme vám do 2 pracovních dnů."
+          ]
+        }
+      ]
+    },
+    "decibellab": {
+      "updated": "10. prosince 2026",
+      "summary": [
+        "Nikdy se nenahrává žádný zvuk",
+        "Měření FFT v zařízení v reálném čase",
+        "Upozornění na nekalibrovaný orientační provoz"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokální ukládání dat a nulové sledování",
+          "body": [
+            "DecibelLab nevyžaduje žádnou registraci účtu a neobsahuje žádné reklamní SDK, žádné analytické trackery ani žádný prodej dat.",
+            "Uložené relace měření, statistiky dB, korekce kalibrace a poznámky zůstávají lokálně ve vašem iPhonu ve SwiftData. Souhrnné snímky widgetů a jazykové předvolby aplikace zůstávají v zařízení v Apple UserDefaults a v kontejneru App Group aplikace DecibelLab (group.com.helpfulbench.decibelmeter)."
+          ]
+        },
+        {
+          "id": "microphone",
+          "title": "2. Oprávnění Mikrofon a nulové nahrávání zvuku",
+          "body": [
+            "DecibelLab využívá váš mikrofon výhradně k výpočtu hladin akustického tlaku v reálném čase (dBA, dBC, dBZ) a frekvenčních spekter Accelerate vDSP FFT přísně v dočasné operační paměti.",
+            "Žádné zvukové vzorky se nikdy nezapisují na disk, neukládají jako nahrávky, neanalyzují na řeč ani nepřenášejí po síti."
+          ]
+        },
+        {
+          "id": "calibration-disclaimer",
+          "title": "3. Akustická kalibrace a upozornění k neprofesionálnímu použití",
+          "body": [
+            "DecibelLab počítá hladiny pomocí vestavěného hardwaru MEMS mikrofonu v iOS a případného ručního posunu kalibrace, který nastavíte (-15 dB až +15 dB). Hodnoty slouží výhradně pro osobní, environmentální a informační orientaci.",
+            "DecibelLab není certifikovaný hlukoměr třídy Class 1 ani Class 2 a nesmí se používat pro právní vymáhání hlukových limitů, regulatorní shodu ani certifikaci bezpečnosti práce."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Nákupy StoreKit 2, exporty a mazání",
+          "body": [
+            "DecibelLab Pro (doživotní s funkcí Family Sharing nebo roční automaticky obnovované předplatné) zajišťuje výhradně Apple StoreKit 2. Roční plány se automaticky obnovují, pokud je nezrušíte alespoň 24 hodin před obnovením v Nastavení účtu Apple ID.",
+            "PDF přehledy důkazů, CSV záznamy a zálohy JSON vznikají v zařízení, když je sami exportujete. Relace můžete kdykoli smazat v aplikaci nebo jejím odebráním."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Kontakt",
+          "body": [
+            "Dotazy k akustickému soukromí? Napište na support@helpfulbench.com a odpovíme vám do 2 pracovních dnů."
+          ]
+        }
+      ]
+    },
+    "clipslim": {
+      "updated": "10. prosince 2026",
+      "summary": [
+        "100% offline komprese AVFoundation",
+        "Původní videa zůstávají nedotčena",
+        "Žádné reklamy, účty ani nahrávání"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokální ukládání dat a nulové sledování",
+          "body": [
+            "ClipSlim nevyžaduje žádný účet ani přihlášení, nevkládá žádné reklamní ani analytické SDK a nikdy neprodává ani nepřenáší uživatelská data.",
+            "Metadata historie komprese, uložené předvolby a souhrny ušetřeného místa zůstávají lokálně ve vašem iPhonu ve SwiftData. Stav widgetu a jazykové předvolby zůstávají výhradně v zařízení v Apple UserDefaults a v kontejneru App Group aplikace ClipSlim (group.com.helpfulbench.videocompressor)."
+          ]
+        },
+        {
+          "id": "photos",
+          "title": "2. Oprávnění ke Knihovně fotek a lokální zpracování",
+          "body": [
+            "ClipSlim žádá o přístup ke Knihovně fotek pouze pro načtení videí, která vyberete, a o oprávnění pouze k ukládání (NSPhotoLibraryAddUsageDescription) pro zápis zkomprimovaných klipů zpět do Knihovny fotek na váš pokyn.",
+            "Veškeré překódování probíhá ze 100 % lokálně pomocí Apple AVFoundation (AVAssetExportSession) ve vašem iPhonu. Původní videa se nikdy neupravují ani neodstraňují, pokud smazání výslovně nepotvrdíte."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Nákupy StoreKit 2, exporty a mazání",
+          "body": [
+            "ClipSlim Pro (doživotní s funkcí Family Sharing nebo roční automaticky obnovované předplatné) zpracovává výhradně Apple StoreKit 2. Roční plány se automaticky obnovují, pokud je nezrušíte alespoň 24 hodin před obnovením v Nastavení účtu Apple ID.",
+            "Exporty historie CSV a zálohy JSON vznikají lokálně pouze tehdy, když je sami spustíte. Svou lokální historii můžete kdykoli vymazat v Nastavení nebo smazáním aplikace."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Kontakt",
+          "body": [
+            "Máte dotazy k soukromí v ClipSlim? Napište na support@helpfulbench.com a odpovíme vám do 2 pracovních dnů."
+          ]
+        }
+      ]
+    },
+    "hushdrift": {
+      "updated": "10. prosince 2026",
+      "summary": [
+        "Nevyžaduje žádná hardwarová oprávnění",
+        "100% procedurální zvuk v RAM",
+        "Žádné reklamy, trackery ani vyskakovací okna"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokální ukládání dat a nulové sledování",
+          "body": [
+            "HushDrift nevyžaduje účet, přihlášení ani připojení k internetu. Nikdy nevkládáme reklamní SDK, analytické trackery ani vzdálenou telemetrii a nikdy neprodáváme data.",
+            "Vlastní zvukové mixy a historie časovače spánku se ukládají lokálně ve vašem iPhonu ve SwiftData. Stav widgetu rychlých předvoleb a jazykové předvolby aplikace zůstávají výhradně v zařízení v Apple UserDefaults a v kontejneru App Group aplikace HushDrift (group.com.helpfulbench.whitenoise)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Nulová hardwarová ani sledovací oprávnění",
+          "body": [
+            "HushDrift nevyžaduje žádná citlivá hardwarová oprávnění ani přístup k osobním údajům — žádný Mikrofon, Fotoaparát, Poloha, Kontakty, HealthKit ani Knihovna fotek.",
+            "Všechny barvy šumu (bílý, růžový, hnědý, zelený) i okolní zvukové vrstvy jsou matematicky syntetizovány v reálném čase přímo v paměti zařízení pomocí AVAudioEngine a AVAudioSourceNode se standardním přehráváním na pozadí v iOS, takže zvukové kulisy hrají i při zamčené obrazovce."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Nákupy StoreKit 2, zálohy a mazání",
+          "body": [
+            "HushDrift Pro (doživotní s funkcí Family Sharing nebo roční automaticky obnovované předplatné) zajišťuje výhradně Apple StoreKit 2. Roční plány se automaticky obnovují, pokud je nezrušíte alespoň 24 hodin před obnovením v Nastavení účtu Apple ID.",
+            "Volitelné záznamy spánku CSV a zálohy mixů JSON vznikají lokálně přes systémovou nabídku sdílení iOS. Mixy nebo historii můžete kdykoli smazat v Nastavení nebo odinstalováním aplikace."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Kontakt",
+          "body": [
+            "Máte dotazy k soukromí v HushDrift? Napište na support@helpfulbench.com a odpovíme vám do 2 pracovních dnů."
+          ]
+        }
+      ]
+    },
+    "shiftledger": {
+      "updated": "10. prosince 2026",
+      "summary": [
+        "Směny i výdělek zůstávají v iPhonu",
+        "Přísně volitelný lokální geofencing",
+        "Žádné reklamy ani mzdové servery"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokální ukládání dat a nulové sledování",
+          "body": [
+            "ShiftLedger nevyžaduje přihlášení přes zaměstnavatele, účet ani cloudovou synchronizaci. Nikdy neprovozujeme servery ukládající vaše hodiny nebo mzdy, nikdy neprodáváme data a neobsahujeme žádné reklamy ani analytické SDK.",
+            "Pracovní profily, záznamy příchodů/odchodů, záznamy přestávek a výpočty přesčasů jsou uloženy lokálně ve vašem iPhonu ve SwiftData. Snímky widgetu aktivní směny a volba jazyka zůstávají v zařízení v Apple UserDefaults a v kontejneru App Group aplikace ShiftLedger (group.com.helpfulbench.workhours)."
+          ]
+        },
+        {
+          "id": "location-notifications",
+          "title": "2. Volitelné geofency polohy a připomínky",
+          "body": [
+            "Přístup k poloze (Při používání nebo volitelně Vždy) je přísně volitelný a používá se jen tehdy, když v Pro zapnete připomínky geofence pracoviště. Systém iOS vyhodnocuje kruhové oblasti lokálně v zařízení, aby vás přes UserNotifications upozornil při příchodu na uložené pracoviště nebo odchodu z něj.",
+            "ShiftLedger nikdy nezaznamenává souvislé stopy GPS, nikdy nesleduje pohyb na pozadí mimo vámi nastavený špendlík pracoviště a nikdy nepřenáší souřadnice mimo váš iPhone."
+          ]
+        },
+        {
+          "id": "estimates-disclaimer",
+          "title": "3. Upozornění k odhadům mzdy a daní",
+          "body": [
+            "Násobitele přesčasů, odečty přestávek a odhady čisté mzdy a daní jsou informační výpočty vycházející výhradně ze sazeb a procent, která sami zadáte. Oficiální mzdu a srážky si vždy ověřte podle výplatních pásek od zaměstnavatele."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Nákupy StoreKit 2, exporty a mazání",
+          "body": [
+            "ShiftLedger Pro (doživotní s funkcí Family Sharing nebo roční automaticky obnovované předplatné) zpracovává výhradně Apple StoreKit 2. Roční předplatné se automaticky obnovuje, pokud ho nezrušíte alespoň 24 hodin před obnovením v Nastavení účtu Apple ID.",
+            "PDF výkazy hodin, tabulky CSV a zálohy JSON vznikají lokálně a odesílají se pouze tam, kam sami zvolíte přes systémovou nabídku sdílení iOS. Všechna data směn můžete kdykoli vymazat v Nastavení nebo smazáním aplikace."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Kontakt",
+          "body": [
+            "Máte dotazy k soukromí v ShiftLedger? Napište na support@helpfulbench.com a odpovíme vám do 2 pracovních dnů."
+          ]
+        }
+      ]
+    },
+    "cribnote": {
+      "updated": "10. prosince 2026",
+      "summary": [
+        "Bez použití hardwarových oprávnění",
+        "Záznamy o miminku zůstávají v iPhonu",
+        "Informační růstové referenční hodnoty WHO"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokální ukládání dat a nulové sledování",
+          "body": [
+            "CribNote nevyžaduje účet, e-mailovou adresu ani cloudovou registraci. Neprovozujeme servery ukládající záznamy o krmení, spánku, plenkách, odstříkávání nebo růstu vašeho miminka a nevkládáme žádné reklamy, žádné analytické SDK ani žádné trackery třetích stran.",
+            "Všechny profily miminek a záznamy péče jsou uloženy výhradně v zařízení ve SwiftData. Souhrny časovačů na zamčené obrazovce / ploše a jazykové předvolby zůstávají lokálně v Apple UserDefaults a v kontejneru App Group aplikace CribNote (group.com.helpfulbench.babytracker)."
+          ]
+        },
+        {
+          "id": "permissions-sync",
+          "title": "2. Nulová hardwarová oprávnění a lokální Partnerská synchronizace",
+          "body": [
+            "CribNote nevyžaduje žádná hardwarová ani sledovací oprávnění — žádný Fotoaparát, Mikrofon, Poloha, Kontakty, Knihovna fotek ani HealthKit. Volitelné připomínky krmení a oken bdění běží lokálně přes iOS UserNotifications.",
+            "Partnerská synchronizace (Partner Sync) funguje bez našich serverů vytvořením přenosného synchronizačního balíčku .cribnote, který ručně sdílíte s druhým pečujícím přes AirDrop, Zprávy, Soubory nebo iCloud Drive."
+          ]
+        },
+        {
+          "id": "pediatric-disclaimer",
+          "title": "3. Nelékařské informační upozornění",
+          "body": [
+            "Okna bdění podle věku a referenční růstové percentily WHO pro věk 0–24 měsíců (P3, medián P50, P97) jsou pouze informační orientační pomůcky a nepředstavují pediatrickou lékařskou radu, screening ani diagnózu. Ohledně krmení, spánku či růstu vašeho dítěte se vždy poraďte s kvalifikovaným pediatrem."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Nákupy StoreKit 2, exporty a mazání",
+          "body": [
+            "CribNote Pro (doživotní s funkcí Family Sharing nebo roční automaticky obnovované předplatné) zpracovává výhradně Apple StoreKit 2. Roční předplatné se automaticky obnovuje, pokud ho nezrušíte alespoň 24 hodin před obnovením v Nastavení účtu Apple ID.",
+            "PDF zprávy pro pediatra, CSV záznamy a zálohy JSON vznikají v zařízení, když je sami exportujete. Všechny záznamy o miminku můžete kdykoli smazat v Nastavení nebo odinstalováním aplikace."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Kontakt",
+          "body": [
+            "Máte dotazy k soukromí v CribNote? Napište na support@helpfulbench.com a odpovíme vám do 2 pracovních dnů."
+          ]
+        }
+      ]
+    },
+    "aegisvault": {
+      "updated": "10. prosince 2026",
+      "summary": [
+        "Trezor Apple CryptoKit AES-256-GCM",
+        "Face ID, PIN a krycí prostor",
+        "Žádné cloudové servery ani trackery"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokální šifrovaný trezor a nulové sledování",
+          "body": [
+            "AegisVault pracuje ze 100 % lokálně ve vašem iPhonu bez uživatelských účtů, bez cloudových trezorových serverů, bez analytických SDK a bez reklamních trackerů.",
+            "Každá importovaná fotka a video se v zařízení šifruje pomocí kryptografie Apple OS CryptoKit AES-256-GCM s klíči chráněnými vaším PINem a Klíčenkou (Keychain) zařízení. Volitelný krycí PIN (Decoy PIN) v Pro odemkne zcela izolovaný vedlejší prostor s vlastním samostatným šifrovacím klíčem. Stav uzamčení widgetu a jazyková nastavení zůstávají lokálně v Apple UserDefaults a v kontejneru App Group aplikace AegisVault (group.com.helpfulbench.photovault)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Face ID, Knihovna fotek a dočasné exporty přes Nabídku sdílení",
+          "body": [
+            "Face ID / Touch ID (LocalAuthentication) odemyká váš lokální trezor. Přístup ke Knihovně fotek se používá výhradně k importu fotek či videí, které si vyberete, a jen pokud to potvrdíte, k odstranění nešifrovaných originálů z Apple Fotek.",
+            "Když položku sdílíte přes systémovou nabídku sdílení iOS, AegisVault připraví dočasnou kopii uvnitř složky chráněné pomocí FileProtectionType.complete a dočasné kopie automaticky vymaže po zavření nabídky sdílení nebo zamknutí trezoru. Volitelné záložní archivy .aegisvault jsou šifrovány heslem, které si sami zvolíte."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Nákupy StoreKit 2 a mazání",
+          "body": [
+            "AegisVault Pro (doživotní s funkcí Family Sharing nebo roční automaticky obnovované předplatné) zajišťuje výhradně Apple StoreKit 2. Roční předplatné se automaticky obnovuje, pokud ho nezrušíte alespoň 24 hodin před obnovením v Nastavení účtu Apple ID.",
+            "Protože AegisVault nemá žádné servery a nemůže obnovit zapomenutý PIN ani heslo zálohy, bezpečně si uschovejte kopii svého PINu a hesel ke všem exportovaným archivům .aegisvault. Odinstalováním aplikace se lokální šifrovaný trezor smaže."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Kontakt",
+          "body": [
+            "Dotazy k šifrování nebo soukromí v AegisVault? Napište na support@helpfulbench.com a odpovíme vám do 2 pracovních dnů."
+          ]
+        }
+      ]
+    },
+    "cuelens": {
+      "updated": "10. prosince 2026",
+      "summary": [
+        "Hlasová synchronizace v zařízení",
+        "Lokální videozáznamy v 1080p/4K",
+        "Žádné cloudové OAuth ani trackery"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokální ukládání dat a nulové sledování",
+          "body": [
+            "CueLens nevyžaduje žádnou registraci, žádné tokeny cloudových úložišť a žádné sledovací ani reklamní SDK. Vaše scénáře, značky pokynů i natočené videozáznamy zůstávají lokálně ve vašem iPhonu.",
+            "Předvolby studia, metadata scénářů pro rychlé spuštění z widgetu a zvolený jazyk aplikace jsou uloženy výhradně v zařízení v Apple UserDefaults a v kontejneru App Group aplikace CueLens (group.com.helpfulbench.teleprompter)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Oprávnění pro Fotoaparát, Mikrofon, Řeč a Fotky",
+          "body": [
+            "Oprávnění pro Fotoaparát a Mikrofon slouží k nahrávání videa v 1080p nebo 4K a zvuku přímo do vašeho iPhonu za plovoucím čtecím zařízením.",
+            "Oprávnění Rozpoznávání řeči pohání lokální párování Apple SFSpeechRecognizer přímo v zařízení, takže se scénář posouvá podle toho, jak mluvíte, bez odesílání hlasu na servery třetích stran. Přístup ke Knihovně fotek pouze pro ukládání (NSPhotoLibraryAddUsageDescription) umožňuje exportovat hotové záběry do Fotek bez skenování vaší stávající knihovny."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Nákupy StoreKit 2, exporty a mazání",
+          "body": [
+            "CueLens Pro (doživotní s funkcí Family Sharing nebo roční automaticky obnovované předplatné) účtuje výhradně Apple StoreKit 2. Roční plány se automaticky obnovují, pokud je nezrušíte alespoň 24 hodin před obnovením v Nastavení účtu Apple ID.",
+            "Scénáře lze lokálně exportovat jako zálohy Markdown nebo JSON a záběry lze kdykoli exportovat do Fotek nebo jednotlivě smazat."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Kontakt",
+          "body": [
+            "Máte dotazy k soukromí v CueLens? Napište na support@helpfulbench.com a odpovíme vám do 2 pracovních dnů."
           ]
         }
       ]
@@ -149,7 +711,7 @@
   },
   "support": {
     "pulselog": {
-      "intro": "Nápověda ke skenování tlakoměru, PDF zprávám pro lékaře, synchronizaci Apple Health a obnově nákupů Pro.",
+      "intro": "Nápověda ke skenování tlakoměru, PDF zprávám pro lékaře, synchronizaci Apple Health, 23 jazykům a obnově nákupů Pro.",
       "groups": [
         {
           "title": "Začínáme a skenování",
@@ -163,8 +725,8 @@
               "a": "Ne. Žádný fotoaparát ani optický senzor iPhonu nedokáže spolehlivě změřit krevní tlak. PulseLog ukládá hodnoty naměřené fyzickým pažním tlakoměrem."
             },
             {
-              "q": "Jak přepnu jazyk do vietnamštiny?",
-              "a": "Otevřete v PulseLog Nastavení → Jazyk a okamžitě přepněte mezi možnostmi System Default, English a Tiếng Việt bez nutnosti restartu."
+              "q": "Jak změním jazyk aplikace?",
+              "a": "Otevřete v PulseLog Nastavení → Jazyk a bez nutnosti restartu okamžitě vyhledejte a přepněte mezi možností System Default a 23 podporovanými jazyky."
             }
           ]
         },
@@ -188,10 +750,10 @@
       ]
     },
     "closetcraft": {
-      "intro": "Nápověda k bezplatnému odstranění pozadí, plátnu pro outfity, balení na cesty a zálohám šatníku.",
+      "intro": "Nápověda k bezplatnému odstranění pozadí, plátnu pro outfity, balení na cesty, 23 jazykům a zálohám šatníku.",
       "groups": [
         {
-          "title": "Odstranění pozadí a šatník",
+          "title": "Odstranění pozadí, šatník a jazyk",
           "items": [
             {
               "q": "Proč výřez oblečení zachytil i část pozadí?",
@@ -200,6 +762,10 @@
             {
               "q": "Jak upravím outfit na plátně?",
               "a": "Otevřete Outfity, klepněte na vybraný outfit a zvolte Upravit plátno. Přetažením položky přesunete, sevřením/roztáhnutím změníte velikost nebo je otočíte a pomocí Přenést dopředu / Odeslat dozadu upravíte pořadí vrstev."
+            },
+            {
+              "q": "Jak změním jazyk aplikace?",
+              "a": "Otevřete v ClosetCraft Nastavení → Jazyk a bez nutnosti restartu okamžitě vyhledejte a přepněte mezi možností System Default a 23 podporovanými jazyky."
             }
           ]
         },
@@ -244,6 +810,347 @@
             {
               "q": "Jak obnovím Kanso Pro?",
               "a": "Otevřete Nastavení → Obnovit nákupy, zatímco jste přihlášeni k Apple ID použitému při nákupu."
+            }
+          ]
+        }
+      ]
+    },
+    "cleanroll": {
+      "intro": "Nápověda k vyhledávání duplicit, záchraně z Koše kontroly (Review Bin), oprávněním ke Knihovně fotek a obnově Pro.",
+      "groups": [
+        {
+          "title": "Skenování a bezpečnost Koše kontroly",
+          "items": [
+            {
+              "q": "Zmizí smazané fotky okamžitě?",
+              "a": "Ne. CleanRoll nejdříve uloží vybrané položky do vestavěného Koše kontroly (Review Bin), odkud můžete akci kdykoli zdarma vrátit zpět. I po potvrzení smazání přesune Apple Fotky smazané položky na 30 dnů do alba Nedávno smazané."
+            },
+            {
+              "q": "Co je zahrnuto v bezplatné verzi?",
+              "a": "Úplné prohledání knihovny na duplicity, série snímků, rozmazané fotky, snímky obrazovky a velká videa, dále záchrana z Koše kontroly a 50 vyčištění denně jsou zcela zdarma a bez reklam."
+            }
+          ]
+        },
+        {
+          "title": "Soukromí, jazyky a nákupy",
+          "items": [
+            {
+              "q": "Nahrává CleanRoll moje fotky, aby našel duplicity nebo rozmazané snímky?",
+              "a": "Nikdy. Veškeré kontroly podobnosti, ostrosti a velikosti souborů přes Vision běží ze 100 % lokálně ve vašem iPhonu."
+            },
+            {
+              "q": "Jak přepnu jazyk nebo obnovím CleanRoll Pro?",
+              "a": "Otevřete Nastavení → Jazyk pro výběr System Default nebo kteréhokoli z 23 jazyků a klepněte na „Obnovit nákupy“ pod původním Apple ID pro odemknutí Pro na novém zařízení."
+            }
+          ]
+        }
+      ]
+    },
+    "vaultscan": {
+      "intro": "Nápověda k offline skenování dokumentů, OCR v zařízení, heslům k PDF, zámku Face ID a Pro.",
+      "groups": [
+        {
+          "title": "Skenování, OCR a exporty",
+          "items": [
+            {
+              "q": "Obsahují bezplatné exporty PDF vodoznak?",
+              "a": "Ne. VaultScan vám umožní zcela zdarma skenovat, aplikovat filtry a exportovat vícestránková PDF, JPEG, TXT a Markdown bez vodoznaku až pro 10 dokumentů a 3 stránky OCR na dokument."
+            },
+            {
+              "q": "Funguje OCR bez Wi-Fi nebo mobilních dat?",
+              "a": "Ano. VaultScan využívá rozpoznávání textu Apple Vision v zařízení, takže skenování i vyhledávání v dokumentech funguje kompletně offline v Režimu letadlo."
+            }
+          ]
+        },
+        {
+          "title": "Zabezpečení, jazyky a nákupy",
+          "items": [
+            {
+              "q": "Jak zamknu své dokumenty pomocí Face ID?",
+              "a": "Otevřete Nastavení ve VaultScan a zapněte Zámek Face ID / Touch ID. Vaše dokumenty navíc chrání šifrování sandboxu iOS FileProtectionType.complete."
+            },
+            {
+              "q": "Jak změním jazyk nebo obnovím VaultScan Pro?",
+              "a": "Otevřete Nastavení → Jazyk pro System Default + 23 jazyků a použijte Nastavení → Obnovit nákupy se stejným Apple ID, které jste použili původně."
+            }
+          ]
+        }
+      ]
+    },
+    "beamremote": {
+      "intro": "Nápověda k vyhledávání TV přes Wi-Fi, oprávněním Místní sítě, Wake-on-LAN a obnově Pro.",
+      "groups": [
+        {
+          "title": "Připojení k televizoru",
+          "items": [
+            {
+              "q": "Proč se moje chytrá TV při vyhledávání neobjevuje?",
+              "a": "Ujistěte se, že jsou iPhone a TV ve stejné domácí Wi-Fi síti (nikoli v síti VLAN pro hosty) a že je zapnuté oprávnění Místní síť v Nastavení iOS → BeamRemote. Některé televizory také vyžadují zapnutí ovládání přes IP / mobilní zařízení v nastavení TV."
+            },
+            {
+              "q": "Co mohu před upgradem používat zdarma?",
+              "a": "Všechny základní ovládací prvky (Napájení, Hlasitost, Ztlumení, Kanály, D-Pad, Výběr, Zpět, Domů, Zdroj a Přehrávání) fungují pro 1 TV zcela zdarma a bez reklam, abyste si nejprve ověřili kompatibilitu."
+            }
+          ]
+        },
+        {
+          "title": "Wake-on-LAN a nákupy",
+          "items": [
+            {
+              "q": "Jak nastavím Wake-on-LAN?",
+              "a": "Otevřete Nastavení zařízení pro svou TV uvnitř BeamRemote a zadejte její ethernetovou nebo Wi-Fi MAC adresu (a případně v TV povolte Wake on Wireless / Mobile Power On)."
+            },
+            {
+              "q": "Jak přepnu jazyk nebo obnovím BeamRemote Pro?",
+              "a": "Otevřete Nastavení → Jazyk a vyberte ze System Default + 23 jazyků, nebo klepněte na „Obnovit nákupy“ při přihlášení k Apple ID použitému k nákupu."
+            }
+          ]
+        }
+      ]
+    },
+    "signalping": {
+      "intro": "Nápověda k Bluetooth radarovému sledování, kalibraci výkonu TX, volitelným mapovým špendlíkům posledního výskytu a Pro.",
+      "groups": [
+        {
+          "title": "Hledání ztracených Bluetooth zařízení",
+          "items": [
+            {
+              "q": "Proč moje ztracené sluchátko ukazuje obecný název nebo zmizí, když je v pouzdře?",
+              "a": "Většina sluchátek se po zavření nabíjecího pouzdra uspí a iOS CoreBluetooth kvůli ochraně soukromí používá lokální UUID. Choďte pomalu s otevřeným pouzdrem ztraceného předmětu nebo probuzeným zařízením v okruhu zhruba 10 metrů (30 stop)."
+            },
+            {
+              "q": "Musím pro skenování udělit oprávnění k Polohovým službám?",
+              "a": "Ne. Živé skenování BLE a sonarové určování vzdálenosti vyžadují pouze oprávnění Bluetooth. Poloha je volitelná a využije se jen tehdy, když na mapě klepnete na Umístit špendlík posledního výskytu."
+            }
+          ]
+        },
+        {
+          "title": "Kalibrace a nákupy",
+          "items": [
+            {
+              "q": "Jak pomáhá kalibrace 1m TX Power?",
+              "a": "Podržte známé zařízení ve vzdálenosti 1 metr a klepněte na Kalibrovat v Inspektoru, aby se odhady vzdálenosti přizpůsobily konkrétně vašim sluchátkům, hodinkám nebo stylusu."
+            },
+            {
+              "q": "Jak změním jazyk nebo obnovím SignalPing Pro?",
+              "a": "Přejděte do Nastavení → Jazyk pro System Default + 23 jazyků, nebo klepněte na „Obnovit nákupy“ pod původním Apple ID."
+            }
+          ]
+        }
+      ]
+    },
+    "decibellab": {
+      "intro": "Nápověda k živému měření dBA/dBC/dBZ, kalibraci mikrofonu, limitům přesnosti a PDF zprávám s důkazy.",
+      "groups": [
+        {
+          "title": "Měření a kalibrace",
+          "items": [
+            {
+              "q": "Jsou měření DecibelLab certifikována pro právní účely nebo shodu bezpečnosti práce OSHA?",
+              "a": "Ne. DecibelLab používá vestavěný MEMS mikrofon iPhonu spolu s případným posunem kalibrace, který nastavíte. Slouží pro osobní, environmentální a informační orientaci, nikoli pro certifikované právní měření třídy Class 1 nebo Class 2."
+            },
+            {
+              "q": "Nahrává nebo ukládá DecibelLab zvuk z mikrofonu?",
+              "a": "Nikdy. Zvukové buffery se v dočasné paměti matematicky analyzují na hladiny decibelů a spektra FFT a okamžitě se zahazují."
+            }
+          ]
+        },
+        {
+          "title": "Kalibrace, jazyky a nákupy",
+          "items": [
+            {
+              "q": "Jak zkalibruji mikrofon svého iPhonu?",
+              "a": "Porovnejte hodnoty s referenčním měřičem v tiché místnosti se stálým zvukem a upravte korekci Kalibrace mikrofonu (-15 dB až +15 dB) v Nastavení nebo na panelu Měřiče."
+            },
+            {
+              "q": "Jak přepnu jazyk nebo obnovím DecibelLab Pro?",
+              "a": "Otevřete Nastavení → Jazyk (System Default + 23 jazyků) nebo klepněte na „Obnovit nákupy“ s Apple ID použitým při nákupu."
+            }
+          ]
+        }
+      ]
+    },
+    "clipslim": {
+      "intro": "Nápověda k jednotlivé i dávkové kompresi videa, předvolbám, bezpečnosti původních souborů a obnově Pro.",
+      "groups": [
+        {
+          "title": "Komprese a bezpečnost videa",
+          "items": [
+            {
+              "q": "Přepíše nebo smaže ClipSlim moje původní video?",
+              "a": "Ne. ClipSlim zkomprimuje novou kopii lokálně pomocí Apple AVFoundation a uloží výsledný klip zpět do Fotek, přičemž originál zůstane nedotčený, pokud ho sami výslovně nesmažete."
+            },
+            {
+              "q": "Proč se velmi krátký nebo již komprimovaný klip zmenšil méně?",
+              "a": "Videa již zakódovaná s nízkým datovým tokem nebo krátkou délkou obsahují méně nadbytečných dat k oříznutí. Před zahájením komprese si zkontrolujte odhadovanou velikost před exportem."
+            }
+          ]
+        },
+        {
+          "title": "Offline použití, jazyky a nákupy",
+          "items": [
+            {
+              "q": "Jsou všechny předvolby pro jednotlivé video zdarma?",
+              "a": "Ano. Všechny 4 předvolby pro jednotlivé video fungují zcela zdarma offline bez reklam a vodoznaků. Pro odemyká dávkové fronty a vlastní nastavení exportu."
+            },
+            {
+              "q": "Jak přepnu jazyk nebo obnovím ClipSlim Pro?",
+              "a": "Otevřete Nastavení → Jazyk pro System Default + 23 jazyků a kdykoli klepněte na „Obnovit nákupy“ pod svým původním Apple ID."
+            }
+          ]
+        }
+      ]
+    },
+    "hushdrift": {
+      "intro": "Nápověda k procedurálním generátorům zvuku, vícevrstvým mixům, časovačům spánku, přehrávání na pozadí a Pro.",
+      "groups": [
+        {
+          "title": "Procedurální zvuk a časovač spánku",
+          "items": [
+            {
+              "q": "Proč nemá HushDrift žádné slyšitelné přechody smyček?",
+              "a": "Místo přehrávání krátkých MP3 souborů ve smyčce syntetizuje HushDrift bílý, růžový, hnědý a zelený šum i zvuky ventilátoru, deště, oceánu, kabiny a srdečního tepu živě v paměti RAM."
+            },
+            {
+              "q": "Bude zvuk hrát dál, když iPhone zamknu?",
+              "a": "Ano. HushDrift využívá přehrávání zvuku na pozadí v iOS a podporuje ovládací prvky médií na zamčené obrazovce i časovače spánku s plynulým ztlumením."
+            }
+          ]
+        },
+        {
+          "title": "Soukromí, jazyky a nákupy",
+          "items": [
+            {
+              "q": "Vyžaduje HushDrift mikrofon nebo jakákoli hardwarová oprávnění?",
+              "a": "Ne. HushDrift nežádá o žádná hardwarová ani sledovací oprávnění a funguje ze 100 % offline."
+            },
+            {
+              "q": "Jak změním jazyk nebo obnovím HushDrift Pro?",
+              "a": "Otevřete Nastavení → Jazyk (System Default + 23 jazyků) nebo klepněte na „Obnovit nákupy“ pod svým nákupním Apple ID."
+            }
+          ]
+        }
+      ]
+    },
+    "shiftledger": {
+      "intro": "Nápověda k evidenci pracovní doby, odhadům přesčasů a daní, volitelným geofencům, výkazům CSV/PDF a Pro.",
+      "groups": [
+        {
+          "title": "Směny, geofency a odhady",
+          "items": [
+            {
+              "q": "Musím pro zaznamenání příchodu a odchodu zapnout Polohu?",
+              "a": "Ne. Ruční záznam příchodu/odchodu, přestávky i výpočty přesčasů fungují bez oprávnění Poloha. Poloha je volitelná a využije se jen tehdy, když v Pro zapnete připomínky příchodu/odchodu pomocí geofencu pracoviště."
+            },
+            {
+              "q": "Jsou částky čisté mzdy a daní oficiálními mzdovými údaji?",
+              "a": "Ne. Údaje o přesčasech a daních jsou odhady vypočtené ze sazeb a srážek, které jste zadali. Výplatní pásky vždy ověřujte podle oficiálních dokumentů zaměstnavatele."
+            }
+          ]
+        },
+        {
+          "title": "Zálohy, jazyky a nákupy",
+          "items": [
+            {
+              "q": "Jak exportuji výkaz hodin do PDF nebo CSV?",
+              "a": "V Pro otevřete Mzdové přehledy nebo Výkazy hodin a klepněte na Exportovat výkaz PDF nebo Exportovat CSV, případně v Nastavení vytvořte bezztrátovou zálohu JSON."
+            },
+            {
+              "q": "Jak přepnu jazyk nebo obnovím ShiftLedger Pro?",
+              "a": "Otevřete Nastavení → Jazyk pro System Default + 23 jazyků a klepněte na „Obnovit nákupy“ pod původním Apple ID."
+            }
+          ]
+        }
+      ]
+    },
+    "cribnote": {
+      "intro": "Nápověda k časovačům krmení a spánku, růstovým grafům WHO, bezserverové partnerské synchronizaci, PDF pro pediatra a Pro.",
+      "groups": [
+        {
+          "title": "Sledování, grafy WHO a Partner Sync",
+          "items": [
+            {
+              "q": "Jsou růstové percentily WHO a okna bdění lékařskou radou?",
+              "a": "Ne. Percentily WHO pro věk 0–24 měsíců (P3, P50, P97) a okna bdění podle věku jsou pouze informační orientační pomůcky. Pro lékařskou radu nebo diagnózu se obraťte na svého pediatra."
+            },
+            {
+              "q": "Jak funguje bezserverová partnerská synchronizace (Partner Sync)?",
+              "a": "S CribNote Pro exportujete přenosný synchronizační balíček .cribnote a odešlete ho přes AirDrop, Zprávy nebo iCloud Drive. Partner soubor otevře nebo importuje a záznamy se čistě sloučí bez cloudových účtů."
+            }
+          ]
+        },
+        {
+          "title": "Bezplatná verze, jazyky a nákupy",
+          "items": [
+            {
+              "q": "Co zůstává v CribNote navždy zdarma?",
+              "a": "Sledování neomezeného počtu krmení, spánků, plenek, odstříkávání a záznamů růstu pro 1 profil miminka zůstává navždy zdarma a bez reklam."
+            },
+            {
+              "q": "Jak změním jazyk nebo obnovím CribNote Pro?",
+              "a": "Otevřete Nastavení → Jazyk (System Default + 23 jazyků) nebo klepněte na „Obnovit nákupy“ pod svým nákupním Apple ID."
+            }
+          ]
+        }
+      ]
+    },
+    "aegisvault": {
+      "intro": "Nápověda k šifrování AES-256, Face ID, duálnímu trezoru s krycím PINem, zálohám .aegisvault a obnově Pro.",
+      "groups": [
+        {
+          "title": "Šifrování, krycí PIN a zálohy",
+          "items": [
+            {
+              "q": "Jak funguje duální trezor s krycím PINem (Dual-Vault Decoy PIN)?",
+              "a": "V Pro nastavení samostatného krycího PINu (se stejnou délkou jako váš hlavní PIN) otevře izolovaný vedlejší trezor s vlastním šifrovacím klíčem a nulovým přístupem k vašim hlavním položkám."
+            },
+            {
+              "q": "Může HelpfulBench obnovit můj PIN, když ho zapomenu?",
+              "a": "Ne. Protože AegisVault vše šifruje lokálně bez serverů a účtů, nemůžeme obnovit zapomenuté PINy ani hesla k zálohám .aegisvault. Uchovávejte si bezpečnou zálohu svých přihlašovacích údajů a archivů."
+            }
+          ]
+        },
+        {
+          "title": "Bezplatná verze, jazyky a nákupy",
+          "items": [
+            {
+              "q": "Co zůstává v AegisVault zdarma?",
+              "a": "Až 50 šifrovaných položek, 2 alba, zámek Face ID / PIN a okamžitá clona soukromí v přepínači aplikací zůstávají navždy zdarma bez reklam."
+            },
+            {
+              "q": "Jak přepnu jazyk nebo obnovím AegisVault Pro?",
+              "a": "Otevřete Nastavení → Jazyk (System Default + 23 jazyků) nebo klepněte na „Obnovit nákupy“ s Apple ID použitým při nákupu."
+            }
+          ]
+        }
+      ]
+    },
+    "cuelens": {
+      "intro": "Nápověda k posouvání podle hlasu (Voice Sync), natáčení videa v 1080p/4K, importu scénářů, Bluetooth ovladačům a Pro.",
+      "groups": [
+        {
+          "title": "Čtecí zařízení a Voice Sync",
+          "items": [
+            {
+              "q": "Posílá Voice Sync můj zvuk na cloudové přepisovací servery?",
+              "a": "Ne. CueLens používá lokální rozpoznávání Apple SFSpeechRecognizer přímo v zařízení, takže scénář sleduje tempo vaší řeči lokálně s automatickým pozastavením při tichu."
+            },
+            {
+              "q": "Jaké formáty souborů mohu lokálně importovat?",
+              "a": "Můžete importovat scénáře .txt, .md, .rtf a .pdf přímo ze Souborů nebo iCloud Drive, s natáčením v 1080p, ukládáním záběrů a krokováním rychlosti po 1 WPM zdarma až pro 5 scénářů."
+            }
+          ]
+        },
+        {
+          "title": "Export do Fotek, jazyky a nákupy",
+          "items": [
+            {
+              "q": "Proč CueLens žádá pouze o oprávnění k Fotkám jen pro ukládání (Save-Only)?",
+              "a": "CueLens potřebuje oprávnění pouze k uložení vašich hotových videozáznamů do Knihovny fotek — vaše stávající Fotky nikdy nečte."
+            },
+            {
+              "q": "Jak změním jazyk nebo obnovím CueLens Pro?",
+              "a": "Otevřete Nastavení → Jazyk pro System Default + 23 jazyků a kdykoli klepněte na „Obnovit nákupy“ pod svým původním Apple ID."
             }
           ]
         }

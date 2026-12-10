@@ -49,6 +49,7 @@
 ---
 
 ## 4. Target Audience & Localization
-- **Primary Audience:** Privacy-conscious professionals, freelancers, students, and everyday iPhone/iPad users scanning invoices, contracts, IDs, and receipts (`en` + `vi` localized).
-- **Privacy Policy URL:** `https://github.com/anhnq996/crawler-tool/blob/main/pdf-scanner-ios/docs/01-product-strategy.md`
-- **Support Contact:** `support@vaultscan.app`
+- **Primary Audience:** Privacy-conscious professionals, freelancers, students, and everyday iPhone/iPad users scanning invoices, contracts, IDs, and receipts (localized across `23` languages + System Default).
+- **Privacy Policy URL:** `https://helpfulbench.com/apps/vaultscan/privacy`
+- **Support URL:** `https://helpfulbench.com/apps/vaultscan/support`
+- **Support Contact:** `support@helpfulbench.com`

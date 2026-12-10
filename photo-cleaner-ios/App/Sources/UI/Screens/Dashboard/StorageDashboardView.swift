@@ -3,6 +3,7 @@ import SwiftUI
 import UIKit
 
 public struct StorageDashboardView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -53,7 +54,7 @@ public struct StorageDashboardView: View {
                         Button {
                             router.showPaywall = true
                         } label: {
-                            Label(L10n.tr("Pro"), systemImage: "sparkles")
+                            Label(L10n.tr("Pro", locale: locale), systemImage: "sparkles")
                                 .font(AppTypography.badge)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 5)
@@ -70,15 +71,16 @@ public struct StorageDashboardView: View {
             HStack(spacing: 10) {
                 Image(systemName: "sparkles.tv.fill")
                     .foregroundStyle(ThemeColors.brandPrimary)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(L10n.tr("Demo Library Active"))
+                    Text(L10n.tr("Demo Library Active", locale: locale))
                         .font(AppTypography.cardTitle)
-                    Text(L10n.tr("Exploring synthetic photos & videos safely offline."))
+                    Text(L10n.tr("Exploring synthetic photos & videos safely offline.", locale: locale))
                         .font(AppTypography.caption)
                         .foregroundStyle(ThemeColors.textSecondary)
                 }
                 Spacer()
-                Button(L10n.tr("Use Photos")) {
+                Button(L10n.tr("Use Photos", locale: locale)) {
                     Task {
                         let status = await scanner.requestPhotosPermission()
                         if status.isReadable {
@@ -103,14 +105,15 @@ public struct StorageDashboardView: View {
                 HStack(spacing: 8) {
                     Image(systemName: "photo.badge.exclamationmark")
                         .foregroundStyle(ThemeColors.warningAmber)
-                    Text(L10n.tr("Photos Access Needed to Scan Your Roll"))
+                        .accessibilityHidden(true)
+                    Text(L10n.tr("Photos Access Needed to Scan Your Roll", locale: locale))
                         .font(AppTypography.cardTitle)
                 }
-                Text(L10n.tr("CleanRoll runs 100% offline. Grant Photos access or explore the built-in Demo Library."))
+                Text(L10n.tr("CleanRoll runs 100% offline. Grant Photos access or explore the built-in Demo Library.", locale: locale))
                     .font(AppTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
                 HStack(spacing: 10) {
-                    Button(L10n.tr("Allow Photos Access")) {
+                    Button(L10n.tr("Allow Photos Access", locale: locale)) {
                         Task {
                             let status = await scanner.requestPhotosPermission()
                             if status.isReadable {
@@ -127,9 +130,9 @@ public struct StorageDashboardView: View {
                     }
                     .buttonStyle(.borderedProminent)
 
-                    Button(L10n.tr("Try Demo Library")) {
+                    Button(L10n.tr("Try Demo Library", locale: locale)) {
                         preferences.useDemoLibrary = true
-                        DemoDataSeeder.seedIfNeeded(into: modelContext)
+                        DemoDataSeeder.seedIfNeeded(into: modelContext, locale: locale)
                         scanner.startScan(
                             preferences: preferences,
                             storeManager: storeManager,
@@ -173,15 +176,16 @@ public struct StorageDashboardView: View {
                     VStack(spacing: 2) {
                         Text("\(usedPct)%")
                             .font(.system(.title3, design: .rounded).weight(.bold))
-                        Text(L10n.tr("Used"))
+                        Text(L10n.tr("Used", locale: locale))
                             .font(.caption2)
                             .foregroundStyle(ThemeColors.textSecondary)
                     }
                 }
                 .frame(width: 104, height: 104)
+                .accessibilityElement(children: .combine)
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(L10n.tr("Reclaimable Space"))
+                    Text(L10n.tr("Reclaimable Space", locale: locale))
                         .font(AppTypography.caption)
                         .foregroundStyle(ThemeColors.textSecondary)
 
@@ -198,7 +202,7 @@ public struct StorageDashboardView: View {
                         .foregroundStyle(ThemeColors.textSecondary)
 
                         if scanner.allAssets.count > 0 {
-                            Text(L10n.tr("%d items", scanner.allAssets.count))
+                            Text(L10n.tr("%lld items", locale: locale, arguments: [scanner.allAssets.count]))
                                 .font(AppTypography.caption)
                                 .foregroundStyle(ThemeColors.textSecondary)
                         }
@@ -214,7 +218,7 @@ public struct StorageDashboardView: View {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(scanner.isScanning ? phaseTitle : L10n.tr("On-Device Library Scan"))
+                        Text(scanner.isScanning ? phaseTitle : L10n.tr("On-Device Library Scan", locale: locale))
                             .font(AppTypography.sectionHeader)
                         Text(scanSubtitle)
                             .font(AppTypography.caption)
@@ -223,7 +227,7 @@ public struct StorageDashboardView: View {
                     Spacer()
 
                     if scanner.isScanning {
-                        Button(L10n.tr("Cancel"), role: .destructive) {
+                        Button(L10n.tr("Cancel", locale: locale), role: .destructive) {
                             scanner.cancelScan()
                         }
                         .font(AppTypography.cardTitle)
@@ -238,7 +242,9 @@ public struct StorageDashboardView: View {
                             )
                         } label: {
                             Label(
-                                scanner.lastScanDate == nil ? L10n.tr("Scan Now") : L10n.tr("Rescan"),
+                                scanner.lastScanDate == nil
+                                    ? L10n.tr("Scan Now", locale: locale)
+                                    : L10n.tr("Rescan", locale: locale),
                                 systemImage: "arrow.triangle.2.circlepath"
                             )
                             .font(AppTypography.cardTitle)
@@ -257,33 +263,40 @@ public struct StorageDashboardView: View {
 
     private var phaseTitle: String {
         switch scanner.phase {
-        case .loadingAssets: return L10n.tr("Loading Photo Library…")
-        case .analyzingPhotos: return L10n.tr("Hashing & Checking Sharpness…")
-        case .clustering: return L10n.tr("Grouping Duplicates & Bursts…")
-        default: return L10n.tr("Scanning…")
+        case .loadingAssets: return L10n.tr("Loading Photo Library…", locale: locale)
+        case .analyzingPhotos: return L10n.tr("Hashing & Checking Sharpness…", locale: locale)
+        case .clustering: return L10n.tr("Grouping Duplicates & Bursts…", locale: locale)
+        default: return L10n.tr("Scanning…", locale: locale)
         }
     }
 
     private var scanSubtitle: String {
         if scanner.isScanning {
             if scanner.totalCount > 0 {
-                return L10n.tr("%d / %d items analyzed", scanner.scannedCount, scanner.totalCount)
+                return L10n.tr(
+                    "%lld / %lld items analyzed",
+                    locale: locale,
+                    arguments: [scanner.scannedCount, scanner.totalCount]
+                )
             }
-            return L10n.tr("Preparing chunks locally…")
+            return L10n.tr("Preparing chunks locally…", locale: locale)
         }
         if let lastScan = scanner.lastScanDate {
             return L10n.tr(
                 "Last scan: %@ · Sensitivity: %@",
-                lastScan.formatted(date: .omitted, time: .shortened),
-                preferences.sensitivityPreset.localizedTitle
+                locale: locale,
+                arguments: [
+                    lastScan.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(locale)),
+                    preferences.sensitivityPreset.localizedTitle(locale: locale)
+                ]
             )
         }
-        return L10n.tr("100% offline perceptual hash & sharpness scan.")
+        return L10n.tr("100% offline perceptual hash & sharpness scan.", locale: locale)
     }
 
     private var categoryBreakdownSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(L10n.tr("Cleanup Opportunities"))
+            Text(L10n.tr("Cleanup Opportunities", locale: locale))
                 .font(AppTypography.sectionHeader)
                 .padding(.horizontal, 4)
 
@@ -305,13 +318,14 @@ public struct StorageDashboardView: View {
                                 Image(systemName: category.sfSymbol)
                                     .font(.title3)
                                     .foregroundStyle(accent)
+                                    .accessibilityHidden(true)
                             }
 
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(category.localizedLongTitle)
+                                Text(category.localizedLongTitle(locale: locale))
                                     .font(AppTypography.cardTitle)
                                     .foregroundStyle(ThemeColors.textPrimary)
-                                Text(L10n.tr("%d item(s) ready", count))
+                                Text(L10n.tr("%lld item(s) ready", locale: locale, arguments: [count]))
                                     .font(AppTypography.caption)
                                     .foregroundStyle(ThemeColors.textSecondary)
                             }
@@ -325,6 +339,7 @@ public struct StorageDashboardView: View {
                             Image(systemName: "chevron.right")
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(ThemeColors.textSecondary)
+                                .accessibilityHidden(true)
                         }
                     }
                 }
@@ -337,13 +352,13 @@ public struct StorageDashboardView: View {
         HStack(spacing: 12) {
             CardSurface(padding: 14, cornerRadius: 18) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Label(L10n.tr("Lifetime Reclaimed"), systemImage: "leaf.fill")
+                    Label(L10n.tr("Lifetime Reclaimed", locale: locale), systemImage: "leaf.fill")
                         .font(AppTypography.caption)
                         .foregroundStyle(ThemeColors.keepEmerald)
                     Text(ByteFormatting.formatCompactMB(lifetimeReclaimedBytes))
                         .font(AppTypography.screenTitle)
                         .foregroundStyle(ThemeColors.textPrimary)
-                    Text(L10n.tr("%d items cleaned", lifetimeCleanedCount))
+                    Text(L10n.tr("%lld items cleaned", locale: locale, arguments: [lifetimeCleanedCount]))
                         .font(.caption2)
                         .foregroundStyle(ThemeColors.textSecondary)
                 }
@@ -353,7 +368,9 @@ public struct StorageDashboardView: View {
             CardSurface(padding: 14, cornerRadius: 18) {
                 VStack(alignment: .leading, spacing: 6) {
                     Label(
-                        storeManager.isPro ? L10n.tr("Pro Active") : L10n.tr("Free Daily Quota"),
+                        storeManager.isPro
+                            ? L10n.tr("Pro Active", locale: locale)
+                            : L10n.tr("Free Daily Quota", locale: locale),
                         systemImage: storeManager.isPro ? "checkmark.seal.fill" : "gauge.with.dots.needle.33percent"
                     )
                     .font(AppTypography.caption)
@@ -361,7 +378,7 @@ public struct StorageDashboardView: View {
 
                     Text(
                         storeManager.isPro
-                            ? L10n.tr("Unlimited")
+                            ? L10n.tr("Unlimited", locale: locale)
                             : "\(storeManager.remainingFreeDeletionsToday)/\(AppConstants.freeDailyDeleteLimit)"
                     )
                     .font(AppTypography.screenTitle)
@@ -369,8 +386,8 @@ public struct StorageDashboardView: View {
 
                     Text(
                         storeManager.isPro
-                            ? L10n.tr("All features unlocked")
-                            : L10n.tr("Rescue is always free")
+                            ? L10n.tr("All features unlocked", locale: locale)
+                            : L10n.tr("Rescue is always free", locale: locale)
                     )
                     .font(.caption2)
                     .foregroundStyle(ThemeColors.textSecondary)

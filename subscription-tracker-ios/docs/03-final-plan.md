@@ -154,8 +154,9 @@ To guarantee **first-try compilation** when `ios-core` and `ios-ui` work in para
   - `AppConstants.appleSubscriptionsManageURL = URL(string: "https://apps.apple.com/account/subscriptions")!`
   - `AppConstants.googlePlaySubscriptionsManageURL = URL(string: "https://play.google.com/store/account/subscriptions")!`
   - `AppConstants.appleStandardEULAURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!`
-  - `AppConstants.privacyPolicyURL = URL(string: "https://kanso.app/privacy")!` *(Note: in-app Privacy Policy button opens bundled `PrivacyPolicySheetView` so it NEVER 404s; URL is updated before ASC submission)*
-  - `AppConstants.supportEmail = "support@kanso.app"`
+  - `AppConstants.privacyPolicyURL = URL(string: "https://helpfulbench.com/apps/kanso/privacy")!` *(Note: Settings & Paywall wire both online HelpfulBench links via `SafariView` and the offline bundled `PrivacyPolicySheetView`)*
+  - `AppConstants.supportURL = URL(string: "https://helpfulbench.com/apps/kanso/support")!`
+  - `AppConstants.supportEmail = "support@helpfulbench.com"`
 - **`CurrencyFormatting.swift`**:
   - `enum CurrencyFormatting`:
     - `static let zeroDecimalInputCurrencies: Set<String> = ["JPY", "KRW", "VND", "CLP", "ISK"]`

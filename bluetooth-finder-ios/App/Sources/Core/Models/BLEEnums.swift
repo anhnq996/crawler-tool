@@ -7,9 +7,13 @@ public enum DistanceUnit: String, Codable, CaseIterable, Identifiable, Sendable 
     public var id: String { rawValue }
 
     public var localizedTitle: String {
+        localizedTitle(locale: L10n.activeLocale)
+    }
+
+    public func localizedTitle(locale: Locale) -> String {
         switch self {
-        case .meters: return L10n.tr("Meters (m)")
-        case .feet: return L10n.tr("Feet (ft)")
+        case .meters: return L10n.tr("Meters (m)", locale: locale)
+        case .feet: return L10n.tr("Feet (ft)", locale: locale)
         }
     }
 
@@ -33,10 +37,14 @@ public enum TrendDirection: String, Codable, CaseIterable, Identifiable, Sendabl
     public var id: String { rawValue }
 
     public var localizedTitle: String {
+        localizedTitle(locale: L10n.activeLocale)
+    }
+
+    public func localizedTitle(locale: Locale) -> String {
         switch self {
-        case .gettingCloser: return L10n.tr("Getting Closer")
-        case .movingAway: return L10n.tr("Moving Away")
-        case .steady: return L10n.tr("Steady")
+        case .gettingCloser: return L10n.tr("Getting Closer", locale: locale)
+        case .movingAway: return L10n.tr("Moving Away", locale: locale)
+        case .steady: return L10n.tr("Steady", locale: locale)
         }
     }
 

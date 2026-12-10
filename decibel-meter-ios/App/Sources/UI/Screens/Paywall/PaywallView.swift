@@ -2,6 +2,18 @@ import SwiftData
 import SwiftUI
 
 public struct PaywallView: View {
+    private enum ActiveModal: Identifiable {
+        case privacySheet
+        case safari(URL)
+
+        var id: String {
+            switch self {
+            case .privacySheet: return "privacy-sheet"
+            case .safari(let url): return "safari-\(url.absoluteString)"
+            }
+        }
+    }
+
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
@@ -10,7 +22,7 @@ public struct PaywallView: View {
     @Environment(AppPreferences.self) private var preferences
 
     @State private var selectedProductID: String = AppConstants.lifetimeProductID
-    @State private var activeSafariURL: URL? = nil
+    @State private var activeModal: ActiveModal? = nil
     @State private var statusBanner: String? = nil
 
     public init() {}
@@ -48,16 +60,16 @@ public struct PaywallView: View {
                 }
             }
             .task {
-                if storeManager.packages.isEmpty {
+                if !storeManager.hasLoadedProducts {
                     await storeManager.loadProducts()
                 }
-                storeManager.refreshLocalizedCopy()
+                storeManager.refreshLocalizedCopy(locale: locale)
             }
-            .sheet(isPresented: Binding(
-                get: { activeSafariURL != nil },
-                set: { if !$0 { activeSafariURL = nil } }
-            )) {
-                if let url = activeSafariURL {
+            .sheet(item: $activeModal) { modal in
+                switch modal {
+                case .privacySheet:
+                    LocalPrivacySheetView()
+                case .safari(let url):
                     SafariView(url: url)
                 }
             }
@@ -71,8 +83,9 @@ public struct PaywallView: View {
                     .fill(ThemeColors.brandPrimary.opacity(0.16))
                     .frame(width: 72, height: 72)
                 Image(systemName: "waveform.badge.plus")
-                    .font(.system(size: 32, weight: .bold))
+                    .font(.largeTitle.weight(.bold))
                     .foregroundStyle(ThemeColors.brandPrimary)
+                    .accessibilityHidden(true)
             }
 
             Text(L10n.tr("Pay Once. Keep Forever. Zero Ads.", locale: locale))
@@ -132,9 +145,11 @@ public struct PaywallView: View {
                 Image(systemName: free ? "checkmark.circle.fill" : "minus")
                     .foregroundStyle(free ? ThemeColors.zoneQuiet : ThemeColors.textSecondary.opacity(0.45))
                     .frame(width: 38)
+                    .accessibilityLabel(free ? L10n.tr("Included in Free", locale: locale) : L10n.tr("Not in Free", locale: locale))
                 Image(systemName: pro ? "checkmark.circle.fill" : "minus")
                     .foregroundStyle(ThemeColors.brandPrimary)
                     .frame(width: 38)
+                    .accessibilityLabel(pro ? L10n.tr("Included in Pro", locale: locale) : L10n.tr("Not in Pro", locale: locale))
             }
             .font(.subheadline)
         }
@@ -153,6 +168,7 @@ public struct PaywallView: View {
                         Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                             .font(.title3)
                             .foregroundStyle(isSelected ? ThemeColors.brandPrimary : ThemeColors.textSecondary)
+                            .accessibilityHidden(true)
 
                         VStack(alignment: .leading, spacing: 4) {
                             HStack(spacing: 8) {
@@ -161,7 +177,7 @@ public struct PaywallView: View {
                                     .foregroundStyle(ThemeColors.textPrimary)
                                 if let badge = pkg.badgeText {
                                     Text(badge)
-                                        .font(.system(size: 11, weight: .bold, design: .rounded))
+                                        .font(AppTypography.badge)
                                         .padding(.horizontal, 8)
                                         .padding(.vertical, 3)
                                         .background(ThemeColors.brandPrimary.opacity(0.18), in: Capsule())
@@ -175,9 +191,13 @@ public struct PaywallView: View {
 
                         Spacer()
 
-                        Text(pkg.localizedPriceString)
-                            .font(.system(.title3, design: .rounded).weight(.bold))
-                            .foregroundStyle(ThemeColors.textPrimary)
+                        Text(
+                            pkg.isLifetime
+                                ? pkg.localizedPriceString
+                                : L10n.tr("%@/yr", locale: locale, arguments: [pkg.localizedPriceString])
+                        )
+                        .font(.system(.title3, design: .rounded).weight(.bold))
+                        .foregroundStyle(ThemeColors.textPrimary)
                     }
                     .padding(16)
                     .background(
@@ -193,6 +213,8 @@ public struct PaywallView: View {
                     )
                 }
                 .buttonStyle(.plain)
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(isSelected ? [.isSelected] : [])
             }
         }
     }
@@ -208,8 +230,9 @@ public struct PaywallView: View {
 
             Button {
                 guard let pkg = selectedPackage else { return }
+                statusBanner = nil
                 HapticEngine.impact(.medium)
-                Task {
+                Task { @MainActor in
                     let success = await storeManager.purchase(pkg)
                     if success {
                         HapticEngine.success()
@@ -241,8 +264,9 @@ public struct PaywallView: View {
             .disabled(storeManager.isLoading)
 
             Button {
+                statusBanner = nil
                 HapticEngine.impact(.light)
-                Task {
+                Task { @MainActor in
                     let restored = await storeManager.restorePurchases()
                     if restored {
                         HapticEngine.success()
@@ -270,24 +294,44 @@ public struct PaywallView: View {
     }
 
     private var legalSection: some View {
-        VStack(spacing: 8) {
-            Text(L10n.tr("Payment is charged to your Apple ID at confirmation. Lifetime Pro ($8.99) is a one-time non-consumable purchase verified via StoreKit 2 and eligible for Family Sharing. Annual Pro ($4.99/yr) renews unless canceled 24 hours before renewal.", locale: locale))
-                .font(.caption2)
-                .foregroundStyle(ThemeColors.textSecondary)
-                .multilineTextAlignment(.center)
+        let lifetimeTitle = L10n.tr("Lifetime Pro", locale: locale)
+        let annualTitle = L10n.tr("Annual Pro", locale: locale)
+        let lifetimePrice = storeManager.lifetimePriceDisplay
+        let annualPrice = storeManager.annualPriceDisplay
 
-            HStack(spacing: 16) {
+        return VStack(spacing: 10) {
+            Text(
+                L10n.tr(
+                    "Payment is charged to your Apple Account at confirmation. %@ (%@) is a one-time non-consumable purchase verified via StoreKit 2 with Family Sharing. %@ (1 Year, %@/year) automatically renews unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in your Apple Account Settings.",
+                    locale: locale,
+                    arguments: [lifetimeTitle, lifetimePrice, annualTitle, annualPrice]
+                )
+            )
+            .font(.caption2)
+            .foregroundStyle(ThemeColors.textSecondary)
+            .multilineTextAlignment(.center)
+
+            HStack(spacing: 14) {
                 Button(L10n.tr("Privacy Policy", locale: locale)) {
-                    activeSafariURL = AppConstants.privacyPolicyURL
+                    activeModal = .safari(AppConstants.privacyPolicyURL)
+                }
+                Button(L10n.tr("Support", locale: locale)) {
+                    activeModal = .safari(AppConstants.supportURL)
                 }
                 Button(L10n.tr("Terms (EULA)", locale: locale)) {
-                    activeSafariURL = AppConstants.appleStandardEULAURL
+                    activeModal = .safari(AppConstants.appleStandardEULAURL)
                 }
                 Button(L10n.tr("Manage Subscriptions", locale: locale)) {
                     openURL(AppConstants.appleSubscriptionsManageURL)
                 }
             }
             .font(.caption)
+            .foregroundStyle(ThemeColors.textSecondary)
+
+            Button(L10n.tr("Local Acoustic Privacy Policy", locale: locale)) {
+                activeModal = .privacySheet
+            }
+            .font(.caption2)
             .foregroundStyle(ThemeColors.textSecondary)
         }
         .padding(.top, 4)

@@ -9,15 +9,16 @@ public struct RemoteControlView: View {
 
         var id: String { rawValue }
 
-        var title: String {
+        func title(locale: Locale) -> String {
             switch self {
-            case .dpad: return L10n.tr("D-Pad")
-            case .touchpad: return L10n.tr("Touchpad")
-            case .numpad: return L10n.tr("123")
+            case .dpad: return L10n.tr("D-Pad", locale: locale)
+            case .touchpad: return L10n.tr("Touchpad", locale: locale)
+            case .numpad: return L10n.tr("123", locale: locale)
             }
         }
     }
 
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -29,6 +30,7 @@ public struct RemoteControlView: View {
 
     @State private var deckMode: DeckMode = .dpad
     @State private var accumulatedDrag: CGSize = .zero
+    @State private var lastTouchpadStepAt: Date = .distantPast
     @State private var feedbackMessage: String? = nil
     @State private var feedbackIsError: Bool = false
     @State private var showNoDeviceAlert = false
@@ -70,7 +72,7 @@ public struct RemoteControlView: View {
                     .padding(.vertical, 12)
                 }
             }
-            .navigationTitle(L10n.tr("Remote"))
+            .navigationTitle(L10n.tr("Remote", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -78,7 +80,7 @@ public struct RemoteControlView: View {
                         Button {
                             router.showPaywall = true
                         } label: {
-                            Label(L10n.tr("Pro"), systemImage: "sparkles")
+                            Label(L10n.tr("Pro", locale: locale), systemImage: "sparkles")
                                 .font(AppTypography.caption.weight(.semibold))
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 5)
@@ -92,22 +94,22 @@ public struct RemoteControlView: View {
                     } label: {
                         Image(systemName: "plus.circle")
                     }
-                    .accessibilityLabel(L10n.tr("Manage TVs"))
+                    .accessibilityLabel(L10n.tr("Manage TVs", locale: locale))
                 }
             }
-            .alert(L10n.tr("No TV Selected"), isPresented: $showNoDeviceAlert) {
-                Button(L10n.tr("Find a TV")) {
+            .alert(L10n.tr("No TV Selected", locale: locale), isPresented: $showNoDeviceAlert) {
+                Button(L10n.tr("Find a TV", locale: locale)) {
                     router.selectedTab = .devices
                 }
-                Button(L10n.tr("Load Demo TV")) {
+                Button(L10n.tr("Load Demo TV", locale: locale)) {
                     DemoDataSeeder.seedIfNeeded(into: modelContext, locale: preferences.effectiveLocale)
                     if let first = fetchFirstDevice() {
                         selectDevice(first)
                     }
                 }
-                Button(L10n.tr("Cancel"), role: .cancel) {}
+                Button(L10n.tr("Cancel", locale: locale), role: .cancel) {}
             } message: {
-                Text(L10n.tr("Add your Smart TV on Wi-Fi or load the Interactive Demo TV to start sending commands."))
+                Text(L10n.tr("Add your Smart TV on Wi-Fi or load the Interactive Demo TV to start sending commands.", locale: locale))
             }
         }
     }
@@ -117,7 +119,7 @@ public struct RemoteControlView: View {
             HStack(spacing: 12) {
                 Menu {
                     if devices.isEmpty {
-                        Button(L10n.tr("Add a TV…")) {
+                        Button(L10n.tr("Add a TV…", locale: locale)) {
                             router.selectedTab = .devices
                         }
                     } else {
@@ -132,7 +134,7 @@ public struct RemoteControlView: View {
                             }
                         }
                         Divider()
-                        Button(L10n.tr("Manage Devices…")) {
+                        Button(L10n.tr("Manage Devices…", locale: locale)) {
                             router.selectedTab = .devices
                         }
                     }
@@ -144,17 +146,19 @@ public struct RemoteControlView: View {
                                 .frame(width: 42, height: 42)
                             Image(systemName: activeDevice?.brand.sfSymbol ?? "tv")
                                 .foregroundStyle(ThemeColors.fromHex(activeDevice?.brand.accentColorHex ?? "#2563EB"))
+                                .accessibilityHidden(true)
                         }
 
                         VStack(alignment: .leading, spacing: 3) {
                             HStack(spacing: 6) {
-                                Text(activeDevice?.name ?? L10n.tr("No TV Selected"))
+                                Text(activeDevice?.name ?? L10n.tr("No TV Selected", locale: locale))
                                     .font(AppTypography.sectionHeader)
                                     .foregroundStyle(ThemeColors.textPrimary)
                                     .lineLimit(1)
                                 Image(systemName: "chevron.down")
                                     .font(.caption.weight(.bold))
                                     .foregroundStyle(ThemeColors.textSecondary)
+                                    .accessibilityHidden(true)
                             }
 
                             HStack(spacing: 6) {
@@ -183,7 +187,7 @@ public struct RemoteControlView: View {
                             }
                         }
                     } label: {
-                        Text(isActiveDeviceConnected ? L10n.tr("Disconnect") : L10n.tr("Connect"))
+                        Text(isActiveDeviceConnected ? L10n.tr("Disconnect", locale: locale) : L10n.tr("Connect", locale: locale))
                             .font(AppTypography.caption.weight(.semibold))
                             .padding(.horizontal, 12)
                             .padding(.vertical, 8)
@@ -211,14 +215,15 @@ public struct RemoteControlView: View {
                 Image(systemName: state.isPoweredOn ? "sparkles.tv.fill" : "tv.slash")
                     .font(.title3)
                     .foregroundStyle(state.isPoweredOn ? ThemeColors.brandAccent : ThemeColors.textSecondary)
+                    .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 8) {
-                        Text(state.isPoweredOn ? L10n.tr("Demo TV On") : L10n.tr("Demo TV Standby"))
+                        Text(state.isPoweredOn ? L10n.tr("Demo TV On", locale: locale) : L10n.tr("Demo TV Standby", locale: locale))
                             .font(AppTypography.cardTitle)
                         Text("·")
                             .foregroundStyle(ThemeColors.textSecondary)
-                        Text(state.isMuted ? L10n.tr("Muted") : L10n.tr("Vol %d", state.volume))
+                        Text(state.isMuted ? L10n.tr("Muted", locale: locale) : L10n.tr("Vol %d", locale: locale, arguments: [state.volume]))
                             .font(AppTypography.caption)
                             .foregroundStyle(ThemeColors.textSecondary)
                         if let app = state.activeApp {
@@ -233,7 +238,7 @@ public struct RemoteControlView: View {
                     }
 
                     if !state.lastActionLabel.isEmpty {
-                        Text(L10n.tr("Last signal: %@", state.lastActionLabel))
+                        Text(L10n.tr("Last signal: %@", locale: locale, arguments: [state.lastActionLabel]))
                             .font(AppTypography.caption)
                             .foregroundStyle(ThemeColors.textSecondary)
                             .lineLimit(1)
@@ -254,7 +259,8 @@ public struct RemoteControlView: View {
                     Image(systemName: "power")
                         .font(.title3.weight(.bold))
                         .foregroundStyle(ThemeColors.powerRed)
-                    Text(L10n.tr("Power"))
+                        .accessibilityHidden(true)
+                    Text(L10n.tr("Power", locale: locale))
                         .font(AppTypography.keySubLabel)
                         .foregroundStyle(ThemeColors.textPrimary)
                 }
@@ -276,13 +282,15 @@ public struct RemoteControlView: View {
                         Image(systemName: "bolt.horizontal.fill")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(ThemeColors.statusConnected)
+                            .accessibilityHidden(true)
                         if !storeManager.isPro {
                             Image(systemName: "lock.fill")
                                 .font(.caption2)
                                 .foregroundStyle(ThemeColors.textSecondary)
+                                .accessibilityHidden(true)
                         }
                     }
-                    Text(L10n.tr("Wake LAN"))
+                    Text(L10n.tr("Wake LAN", locale: locale))
                         .font(AppTypography.keySubLabel)
                         .foregroundStyle(ThemeColors.textPrimary)
                 }
@@ -297,7 +305,8 @@ public struct RemoteControlView: View {
                 VStack(spacing: 4) {
                     Image(systemName: "rectangle.connected.to.line.below")
                         .font(.subheadline.weight(.semibold))
-                    Text(L10n.tr("Source"))
+                        .accessibilityHidden(true)
+                    Text(L10n.tr("Source", locale: locale))
                         .font(AppTypography.keySubLabel)
                 }
                 .foregroundStyle(ThemeColors.textPrimary)
@@ -319,13 +328,15 @@ public struct RemoteControlView: View {
                         Image(systemName: "keyboard.fill")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(ThemeColors.brandPrimary)
+                            .accessibilityHidden(true)
                         if !storeManager.isPro {
                             Image(systemName: "lock.fill")
                                 .font(.caption2)
                                 .foregroundStyle(ThemeColors.textSecondary)
+                                .accessibilityHidden(true)
                         }
                     }
-                    Text(L10n.tr("Keyboard"))
+                    Text(L10n.tr("Keyboard", locale: locale))
                         .font(AppTypography.keySubLabel)
                         .foregroundStyle(ThemeColors.textPrimary)
                 }
@@ -337,9 +348,9 @@ public struct RemoteControlView: View {
     }
 
     private var deckModePicker: some View {
-        Picker(L10n.tr("Input Mode"), selection: $deckMode) {
+        Picker(L10n.tr("Input Mode", locale: locale), selection: $deckMode) {
             ForEach(DeckMode.allCases) { mode in
-                Text(mode.title).tag(mode)
+                Text(mode.title(locale: locale)).tag(mode)
             }
         }
         .pickerStyle(.segmented)
@@ -384,6 +395,7 @@ public struct RemoteControlView: View {
                                 .frame(width: 72, height: 58)
                         }
                         .buttonStyle(RemoteCircleButtonStyle(fillColor: .clear))
+                        .accessibilityLabel(L10n.tr("Navigate Up", locale: locale))
 
                         HStack(spacing: 0) {
                             Button {
@@ -394,16 +406,18 @@ public struct RemoteControlView: View {
                                     .frame(width: 58, height: 72)
                             }
                             .buttonStyle(RemoteCircleButtonStyle(fillColor: .clear))
+                            .accessibilityLabel(L10n.tr("Navigate Left", locale: locale))
 
                             Button {
                                 trigger(.select, style: .medium)
                             } label: {
-                                Text(L10n.tr("OK"))
+                                Text(L10n.tr("OK", locale: locale))
                                     .font(.system(.title3, design: .rounded).weight(.bold))
                                     .foregroundStyle(.white)
                                     .frame(width: 82, height: 82)
                             }
                             .buttonStyle(RemoteCircleButtonStyle(fillColor: ThemeColors.brandPrimary))
+                            .accessibilityLabel(L10n.tr("OK / Select", locale: locale))
 
                             Button {
                                 trigger(.right)
@@ -413,6 +427,7 @@ public struct RemoteControlView: View {
                                     .frame(width: 58, height: 72)
                             }
                             .buttonStyle(RemoteCircleButtonStyle(fillColor: .clear))
+                            .accessibilityLabel(L10n.tr("Navigate Right", locale: locale))
                         }
 
                         Button {
@@ -423,14 +438,15 @@ public struct RemoteControlView: View {
                                 .frame(width: 72, height: 58)
                         }
                         .buttonStyle(RemoteCircleButtonStyle(fillColor: .clear))
+                        .accessibilityLabel(L10n.tr("Navigate Down", locale: locale))
                     }
                     .foregroundStyle(ThemeColors.textPrimary)
                 }
 
                 HStack(spacing: 12) {
-                    smallDeckButton(title: L10n.tr("Back"), symbol: "arrow.uturn.backward", command: .back)
-                    smallDeckButton(title: L10n.tr("Home"), symbol: "house.fill", command: .home)
-                    smallDeckButton(title: L10n.tr("Menu"), symbol: "line.3.horizontal", command: .menu)
+                    smallDeckButton(title: L10n.tr("Back", locale: locale), symbol: "arrow.uturn.backward", command: .back)
+                    smallDeckButton(title: L10n.tr("Home", locale: locale), symbol: "house.fill", command: .home)
+                    smallDeckButton(title: L10n.tr("Menu", locale: locale), symbol: "line.3.horizontal", command: .menu)
                 }
             }
         }
@@ -451,19 +467,28 @@ public struct RemoteControlView: View {
 
                     VStack(spacing: 10) {
                         Image(systemName: "hand.draw.fill")
-                            .font(.system(size: 36))
+                            .font(.largeTitle)
                             .foregroundStyle(ThemeColors.brandAccent)
-                        Text(L10n.tr("Swipe to Navigate · Tap to Select"))
+                            .accessibilityHidden(true)
+                        Text(L10n.tr("Swipe to Navigate · Tap to Select", locale: locale))
                             .font(AppTypography.cardTitle)
                             .foregroundStyle(ThemeColors.textPrimary)
-                        Text(L10n.tr("Sensitivity: %@", preferences.touchpadSensitivity.localizedTitle))
-                            .font(AppTypography.caption)
-                            .foregroundStyle(ThemeColors.textSecondary)
+                        Text(
+                            L10n.tr(
+                                "Sensitivity: %@",
+                                locale: locale,
+                                arguments: [preferences.touchpadSensitivity.localizedTitle(locale: locale)]
+                            )
+                        )
+                        .font(AppTypography.caption)
+                        .foregroundStyle(ThemeColors.textSecondary)
                     }
                     .padding()
                 }
                 .frame(height: 220)
                 .contentShape(Rectangle())
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isButton)
                 .onTapGesture {
                     trigger(.select, style: .medium)
                 }
@@ -472,25 +497,29 @@ public struct RemoteControlView: View {
                         .onChanged { value in
                             let dx = value.translation.width - accumulatedDrag.width
                             let dy = value.translation.height - accumulatedDrag.height
+                            let now = Date()
 
-                            if abs(dx) >= stepThreshold || abs(dy) >= stepThreshold {
+                            if (abs(dx) >= stepThreshold || abs(dy) >= stepThreshold),
+                               now.timeIntervalSince(lastTouchpadStepAt) >= 0.08 {
                                 if abs(dx) > abs(dy) {
                                     trigger(dx > 0 ? .right : .left, style: .soft)
                                 } else {
                                     trigger(dy > 0 ? .down : .up, style: .soft)
                                 }
+                                lastTouchpadStepAt = now
                                 accumulatedDrag = value.translation
                             }
                         }
                         .onEnded { _ in
                             accumulatedDrag = .zero
+                            lastTouchpadStepAt = .distantPast
                         }
                 )
 
                 HStack(spacing: 12) {
-                    smallDeckButton(title: L10n.tr("Back"), symbol: "arrow.uturn.backward", command: .back)
-                    smallDeckButton(title: L10n.tr("Home"), symbol: "house.fill", command: .home)
-                    smallDeckButton(title: L10n.tr("Info"), symbol: "info.circle", command: .info)
+                    smallDeckButton(title: L10n.tr("Back", locale: locale), symbol: "arrow.uturn.backward", command: .back)
+                    smallDeckButton(title: L10n.tr("Home", locale: locale), symbol: "house.fill", command: .home)
+                    smallDeckButton(title: L10n.tr("Info", locale: locale), symbol: "info.circle", command: .info)
                 }
             }
         }
@@ -518,6 +547,7 @@ public struct RemoteControlView: View {
                                     .frame(height: 52)
                             }
                             .buttonStyle(RemoteTactileButtonStyle())
+                            .accessibilityLabel(L10n.tr("Number %d", locale: locale, arguments: [digit]))
                         }
                     }
                 }
@@ -526,7 +556,7 @@ public struct RemoteControlView: View {
                     Button {
                         trigger(.info)
                     } label: {
-                        Text(L10n.tr("Info"))
+                        Text(L10n.tr("Info", locale: locale))
                             .font(AppTypography.keyLabel)
                             .foregroundStyle(ThemeColors.textPrimary)
                             .frame(maxWidth: .infinity)
@@ -544,6 +574,7 @@ public struct RemoteControlView: View {
                             .frame(height: 52)
                     }
                     .buttonStyle(RemoteTactileButtonStyle())
+                    .accessibilityLabel(L10n.tr("Number %d", locale: locale, arguments: [0]))
 
                     Button {
                         trigger(.back)
@@ -555,6 +586,7 @@ public struct RemoteControlView: View {
                             .frame(height: 52)
                     }
                     .buttonStyle(RemoteTactileButtonStyle())
+                    .accessibilityLabel(L10n.tr("Back", locale: locale))
                 }
             }
         }
@@ -575,8 +607,9 @@ public struct RemoteControlView: View {
                                 .frame(height: 48)
                         }
                         .buttonStyle(RemoteTactileButtonStyle())
+                        .accessibilityLabel(L10n.tr("Volume Up", locale: locale))
 
-                        Text(L10n.tr("VOL"))
+                        Text(L10n.tr("VOL", locale: locale))
                             .font(AppTypography.keySubLabel)
                             .foregroundStyle(ThemeColors.textSecondary)
 
@@ -589,6 +622,7 @@ public struct RemoteControlView: View {
                                 .frame(height: 48)
                         }
                         .buttonStyle(RemoteTactileButtonStyle())
+                        .accessibilityLabel(L10n.tr("Volume Down", locale: locale))
                     }
                     .foregroundStyle(ThemeColors.textPrimary)
                 }
@@ -601,7 +635,8 @@ public struct RemoteControlView: View {
                         VStack(spacing: 6) {
                             Image(systemName: "speaker.slash.fill")
                                 .font(.title3)
-                            Text(L10n.tr("Mute"))
+                                .accessibilityHidden(true)
+                            Text(L10n.tr("Mute", locale: locale))
                                 .font(AppTypography.keySubLabel)
                         }
                         .foregroundStyle(ThemeColors.textPrimary)
@@ -616,7 +651,8 @@ public struct RemoteControlView: View {
                         VStack(spacing: 6) {
                             Image(systemName: "slider.horizontal.3")
                                 .font(.title3)
-                            Text(L10n.tr("TV Menu"))
+                                .accessibilityHidden(true)
+                            Text(L10n.tr("TV Menu", locale: locale))
                                 .font(AppTypography.keySubLabel)
                         }
                         .foregroundStyle(ThemeColors.textPrimary)
@@ -638,8 +674,9 @@ public struct RemoteControlView: View {
                                 .frame(height: 48)
                         }
                         .buttonStyle(RemoteTactileButtonStyle())
+                        .accessibilityLabel(L10n.tr("Channel Up", locale: locale))
 
-                        Text(L10n.tr("CH"))
+                        Text(L10n.tr("CH", locale: locale))
                             .font(AppTypography.keySubLabel)
                             .foregroundStyle(ThemeColors.textSecondary)
 
@@ -652,6 +689,7 @@ public struct RemoteControlView: View {
                                 .frame(height: 48)
                         }
                         .buttonStyle(RemoteTactileButtonStyle())
+                        .accessibilityLabel(L10n.tr("Channel Down", locale: locale))
                     }
                     .foregroundStyle(ThemeColors.textPrimary)
                 }
@@ -668,6 +706,7 @@ public struct RemoteControlView: View {
                         .frame(height: 52)
                 }
                 .buttonStyle(RemoteTactileButtonStyle())
+                .accessibilityLabel(L10n.tr("Rewind", locale: locale))
 
                 Button {
                     trigger(.playPause, style: .medium)
@@ -678,6 +717,7 @@ public struct RemoteControlView: View {
                         .frame(height: 52)
                 }
                 .buttonStyle(RemoteTactileButtonStyle())
+                .accessibilityLabel(L10n.tr("Play / Pause", locale: locale))
 
                 Button {
                     trigger(.fastForward)
@@ -688,6 +728,7 @@ public struct RemoteControlView: View {
                         .frame(height: 52)
                 }
                 .buttonStyle(RemoteTactileButtonStyle())
+                .accessibilityLabel(L10n.tr("Fast Forward", locale: locale))
             }
             .foregroundStyle(ThemeColors.textPrimary)
         }
@@ -700,6 +741,7 @@ public struct RemoteControlView: View {
             HStack(spacing: 6) {
                 Image(systemName: symbol)
                     .font(.subheadline.weight(.semibold))
+                    .accessibilityHidden(true)
                 Text(title)
                     .font(AppTypography.keyLabel)
             }
@@ -714,6 +756,7 @@ public struct RemoteControlView: View {
         HStack(spacing: 8) {
             Image(systemName: isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
                 .foregroundStyle(isError ? ThemeColors.statusConnecting : ThemeColors.statusConnected)
+                .accessibilityHidden(true)
             Text(message)
                 .font(AppTypography.caption)
                 .foregroundStyle(ThemeColors.textPrimary)
@@ -745,15 +788,15 @@ public struct RemoteControlView: View {
 
     private var statusText: String {
         guard let device = activeDevice else {
-            return L10n.tr("Tap Devices to pair a TV")
+            return L10n.tr("Tap Devices to pair a TV", locale: locale)
         }
         guard connectionManager.activeDeviceID == device.id else {
-            return "\(device.brand.shortName) · \(L10n.tr("Disconnected"))"
+            return "\(device.brand.shortName) · \(L10n.tr("Disconnected", locale: locale))"
         }
         if case .disconnected = connectionManager.connectionState {
-            return "\(device.brand.shortName) · \(L10n.tr("Disconnected"))"
+            return "\(device.brand.shortName) · \(L10n.tr("Disconnected", locale: locale))"
         }
-        return "\(device.brand.shortName) · \(connectionManager.connectionState.localizedLabel)"
+        return "\(device.brand.shortName) · \(connectionManager.connectionState.localizedLabel(locale: locale))"
     }
 
     private func selectDevice(_ device: TVDevice) {
@@ -787,11 +830,7 @@ public struct RemoteControlView: View {
                 if case .powerOn = command {
                     // Wake-on-LAN works even while TV is in standby/disconnected.
                     if connectionManager.activeDeviceID != device.id {
-                        connectionManager.activeDeviceID = device.id
-                        connectionManager.activeDeviceName = device.name
-                        connectionManager.activeBrand = device.brand
-                        connectionManager.activeIPAddress = device.ipAddress
-                        connectionManager.activeMACAddress = device.macAddress
+                        connectionManager.syncActiveDeviceMetadata(device)
                     }
                 } else {
                     await connectionManager.connect(to: device, modelContext: modelContext)
@@ -801,13 +840,13 @@ public struct RemoteControlView: View {
             let ok = await connectionManager.send(command)
             if ok {
                 if case .powerOn = command {
-                    showTemporaryFeedback(L10n.tr("Wake signal sent to %@", device.name), isError: false)
+                    showTemporaryFeedback(L10n.tr("Wake signal sent to %@", locale: locale, arguments: [device.name]), isError: false)
                 } else {
                     feedbackMessage = nil
                 }
             } else {
                 HapticEngine.warning()
-                let msg = connectionManager.lastErrorMessage ?? L10n.tr("Command failed.")
+                let msg = connectionManager.lastErrorMessage ?? L10n.tr("Command failed.", locale: locale)
                 showTemporaryFeedback(msg, isError: true)
             }
         }

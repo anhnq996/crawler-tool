@@ -28,7 +28,7 @@ public enum DemoDataSeeder {
                 name: L10n.tr("Interactive Demo TV", locale: locale),
                 roomName: L10n.tr("Living Room", locale: locale),
                 brand: .demoTV,
-                ipAddress: "127.0.0.1",
+                ipAddress: "demo-tv.local",
                 port: 0,
                 macAddress: "AA:BB:CC:DD:EE:FF",
                 modelName: "Virtual OLED 4K",

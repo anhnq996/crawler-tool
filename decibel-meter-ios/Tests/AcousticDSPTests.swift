@@ -85,4 +85,18 @@ final class AcousticDSPTests: XCTestCase {
         XCTAssertEqual(zFrame.waveformBars.count, 28)
         XCTAssertGreaterThan(zFrame.instantaneousDB, aFrame.instantaneousDB + 15.0)
     }
+
+    func testShortBufferAndHelpfulBenchURLs() {
+        let shortFrame = AcousticDSP.analyzeFrame(samples: [0.05, -0.05, 0.05], sampleRate: 48_000.0, weighting: .cWeighted)
+        XCTAssertEqual(shortFrame.bandLevels.count, 9)
+        XCTAssertTrue(shortFrame.instantaneousDB.isFinite)
+
+        let emptyFrame = AcousticDSP.analyzeFrame(samples: [], sampleRate: 48_000.0, weighting: .aWeighted)
+        XCTAssertEqual(emptyFrame.instantaneousDB, AppConstants.minDisplayDB, accuracy: 1e-6)
+
+        XCTAssertEqual(AppConstants.privacyPolicyURL.absoluteString, "https://helpfulbench.com/apps/decibellab/privacy")
+        XCTAssertEqual(AppConstants.supportURL.absoluteString, "https://helpfulbench.com/apps/decibellab/support")
+        XCTAssertEqual(AppConstants.appleStandardEULAURL.absoluteString, "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")
+        XCTAssertEqual(AppConstants.supportEmail, "support@helpfulbench.com")
+    }
 }

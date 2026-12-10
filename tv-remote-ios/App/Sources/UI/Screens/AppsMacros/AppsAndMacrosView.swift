@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 public struct AppsAndMacrosView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -37,6 +38,7 @@ public struct AppsAndMacrosView: View {
                                 HStack(spacing: 8) {
                                     Image(systemName: "checkmark.circle.fill")
                                         .foregroundStyle(ThemeColors.statusConnected)
+                                        .accessibilityHidden(true)
                                     Text(feedbackMessage)
                                         .font(AppTypography.caption)
                                     Spacer()
@@ -47,11 +49,11 @@ public struct AppsAndMacrosView: View {
                         // Streaming Apps Section
                         VStack(alignment: .leading, spacing: 10) {
                             HStack {
-                                Text(L10n.tr("Streaming Apps"))
+                                Text(L10n.tr("Streaming Apps", locale: locale))
                                     .font(AppTypography.sectionHeader)
                                 Spacer()
                                 if !storeManager.canLaunchApps() {
-                                    Button(L10n.tr("Pro")) {
+                                    Button(L10n.tr("Pro", locale: locale)) {
                                         router.showPaywall = true
                                     }
                                     .font(AppTypography.caption.weight(.semibold))
@@ -73,6 +75,7 @@ public struct AppsAndMacrosView: View {
                                                     .frame(width: 38, height: 38)
                                                 Image(systemName: app.sfSymbol)
                                                     .foregroundStyle(ThemeColors.fromHex(app.brandColorHex))
+                                                    .accessibilityHidden(true)
                                             }
                                             Text(app.displayName)
                                                 .font(AppTypography.cardTitle)
@@ -82,6 +85,7 @@ public struct AppsAndMacrosView: View {
                                                 Image(systemName: "lock.fill")
                                                     .font(.caption2)
                                                     .foregroundStyle(ThemeColors.textSecondary)
+                                                    .accessibilityHidden(true)
                                             }
                                         }
                                         .padding(12)
@@ -94,7 +98,7 @@ public struct AppsAndMacrosView: View {
                         // Macros Section
                         VStack(alignment: .leading, spacing: 10) {
                             HStack {
-                                Text(L10n.tr("One-Tap Macros"))
+                                Text(L10n.tr("One-Tap Macros", locale: locale))
                                     .font(AppTypography.sectionHeader)
                                 Spacer()
                                 Button {
@@ -104,7 +108,7 @@ public struct AppsAndMacrosView: View {
                                         router.showPaywall = true
                                     }
                                 } label: {
-                                    Label(L10n.tr("New Macro"), systemImage: "plus")
+                                    Label(L10n.tr("New Macro", locale: locale), systemImage: "plus")
                                         .font(AppTypography.caption.weight(.semibold))
                                 }
                             }
@@ -112,11 +116,11 @@ public struct AppsAndMacrosView: View {
                             if macros.isEmpty {
                                 CardSurface {
                                     VStack(spacing: 10) {
-                                        Text(L10n.tr("No macros yet. Create routines like Movie Night (Wake TV + Launch Netflix) or Bedtime Off."))
+                                        Text(L10n.tr("No macros yet. Create routines like Movie Night (Wake TV + Launch Netflix) or Bedtime Off.", locale: locale))
                                             .font(AppTypography.caption)
                                             .foregroundStyle(ThemeColors.textSecondary)
                                             .multilineTextAlignment(.center)
-                                        Button(L10n.tr("Load Starter Macros")) {
+                                        Button(L10n.tr("Load Starter Macros", locale: locale)) {
                                             DemoDataSeeder.seedIfNeeded(into: modelContext, locale: preferences.effectiveLocale)
                                         }
                                         .buttonStyle(.borderedProminent)
@@ -134,13 +138,14 @@ public struct AppsAndMacrosView: View {
                                                     .frame(width: 42, height: 42)
                                                 Image(systemName: macro.symbolName)
                                                     .foregroundStyle(ThemeColors.fromHex(macro.accentHex))
+                                                    .accessibilityHidden(true)
                                             }
 
                                             VStack(alignment: .leading, spacing: 3) {
                                                 Text(macro.name)
                                                     .font(AppTypography.cardTitle)
                                                     .foregroundStyle(ThemeColors.textPrimary)
-                                                Text(L10n.tr("%d steps", macro.steps.count))
+                                                Text(L10n.tr("%d steps", locale: locale, arguments: [macro.steps.count]))
                                                     .font(AppTypography.caption)
                                                     .foregroundStyle(ThemeColors.textSecondary)
                                             }
@@ -156,7 +161,8 @@ public struct AppsAndMacrosView: View {
                                             } label: {
                                                 HStack(spacing: 4) {
                                                     Image(systemName: allowed ? "play.fill" : "lock.fill")
-                                                    Text(allowed ? L10n.tr("Run") : L10n.tr("Pro"))
+                                                        .accessibilityHidden(true)
+                                                    Text(allowed ? L10n.tr("Run", locale: locale) : L10n.tr("Pro", locale: locale))
                                                 }
                                                 .font(AppTypography.caption.weight(.semibold))
                                                 .padding(.horizontal, 12)
@@ -176,6 +182,7 @@ public struct AppsAndMacrosView: View {
                                                     .font(.subheadline)
                                                     .foregroundStyle(ThemeColors.textSecondary)
                                             }
+                                            .accessibilityLabel(L10n.tr("Delete", locale: locale))
                                             .padding(.leading, 4)
                                         }
                                     }
@@ -186,7 +193,7 @@ public struct AppsAndMacrosView: View {
                     .padding(18)
                 }
             }
-            .navigationTitle(L10n.tr("Apps & Macros"))
+            .navigationTitle(L10n.tr("Apps & Macros", locale: locale))
             .sheet(isPresented: $showMacroEditor) {
                 MacroEditorSheetView(onSave: { newMacro in
                     modelContext.insert(newMacro)
@@ -206,8 +213,8 @@ public struct AppsAndMacrosView: View {
             await ensureConnectedIfNeeded()
             let ok = await connectionManager.send(.launchApp(app))
             feedbackMessage = ok
-                ? L10n.tr("Sent launch command for %@.", app.displayName)
-                : (connectionManager.lastErrorMessage ?? L10n.tr("Could not launch %@.", app.displayName))
+                ? L10n.tr("Sent launch command for %@.", locale: locale, arguments: [app.displayName])
+                : (connectionManager.lastErrorMessage ?? L10n.tr("Could not launch %@.", locale: locale, arguments: [app.displayName]))
         }
     }
 
@@ -217,7 +224,7 @@ public struct AppsAndMacrosView: View {
             let startsWithPowerOn = macro.steps.first?.command == .powerOn
             await ensureConnectedIfNeeded(skipConnectIfFirstStepIsPowerOn: startsWithPowerOn)
             connectionManager.runMacro(macro)
-            feedbackMessage = L10n.tr("Running macro \"%@\"…", macro.name)
+            feedbackMessage = L10n.tr("Running macro \"%@\"…", locale: locale, arguments: [macro.name])
         }
     }
 
@@ -253,6 +260,7 @@ public struct MacroEditorSheetView: View {
     }
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     @State private var name: String = ""
     @State private var symbolName: String = "sparkles"
@@ -269,49 +277,51 @@ public struct MacroEditorSheetView: View {
         self.onSave = onSave
     }
 
-    private let iconOptions = [
-        "sparkles",
-        "popcorn.fill",
-        "moon.stars.fill",
-        "sportscourt.fill",
-        "music.note",
-        "gamecontroller.fill"
+    private let iconOptions: [(symbol: String, titleKey: String)] = [
+        ("sparkles", "Sparkles"),
+        ("popcorn.fill", "Movie Night"),
+        ("moon.stars.fill", "Sleep"),
+        ("sportscourt.fill", "Sports"),
+        ("music.note", "Music"),
+        ("gamecontroller.fill", "Gaming")
     ]
 
     public var body: some View {
         NavigationStack {
             Form {
-                Section(L10n.tr("Macro Details")) {
-                    TextField(L10n.tr("Macro name (e.g. Movie Night)"), text: $name)
+                Section(L10n.tr("Macro Details", locale: locale)) {
+                    TextField(L10n.tr("Macro name (e.g. Movie Night)", locale: locale), text: $name)
                         .focused($focusedField, equals: .name)
 
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 12) {
-                            ForEach(iconOptions, id: \.self) { symbol in
+                            ForEach(iconOptions, id: \.symbol) { option in
                                 Button {
-                                    symbolName = symbol
+                                    symbolName = option.symbol
                                 } label: {
-                                    Image(systemName: symbol)
+                                    Image(systemName: option.symbol)
                                         .font(.title3)
                                         .frame(width: 42, height: 42)
                                         .background(
-                                            symbolName == symbol
+                                            symbolName == option.symbol
                                                 ? ThemeColors.brandPrimary.opacity(0.22)
                                                 : ThemeColors.remoteKeySurface,
                                             in: Circle()
                                         )
                                 }
                                 .buttonStyle(.plain)
+                                .accessibilityLabel(L10n.tr(option.titleKey, locale: locale))
+                                .accessibilityAddTraits(symbolName == option.symbol ? .isSelected : [])
                             }
                         }
                         .padding(.vertical, 4)
                     }
                 }
 
-                Section(L10n.tr("Add Step")) {
-                    Picker(L10n.tr("Command"), selection: $selectedCommand) {
+                Section(L10n.tr("Add Step", locale: locale)) {
+                    Picker(L10n.tr("Command", locale: locale), selection: $selectedCommand) {
                         ForEach(TVCommand.macroPresetCommands, id: \.self) { command in
-                            Label(command.localizedTitle, systemImage: command.sfSymbol)
+                            Label(command.localizedTitle(locale: locale), systemImage: command.sfSymbol)
                                 .tag(command)
                         }
                     }
@@ -319,16 +329,17 @@ public struct MacroEditorSheetView: View {
                     Button {
                         selectedSteps.append(TVMacroStep(command: selectedCommand, delayMilliseconds: 400))
                     } label: {
-                        Label(L10n.tr("Add Command Step"), systemImage: "plus.circle.fill")
+                        Label(L10n.tr("Add Command Step", locale: locale), systemImage: "plus.circle.fill")
                     }
                 }
 
-                Section(L10n.tr("Sequence (%d steps)", selectedSteps.count)) {
+                Section(L10n.tr("Sequence (%d steps)", locale: locale, arguments: [selectedSteps.count])) {
                     ForEach(selectedSteps) { step in
                         HStack {
                             Image(systemName: step.command.sfSymbol)
                                 .foregroundStyle(ThemeColors.brandPrimary)
-                            Text(step.command.localizedTitle)
+                                .accessibilityHidden(true)
+                            Text(step.command.localizedTitle(locale: locale))
                             Spacer()
                             Text("\(step.delayMilliseconds) ms")
                                 .font(AppTypography.caption)
@@ -341,16 +352,16 @@ public struct MacroEditorSheetView: View {
                 }
             }
             .scrollDismissesKeyboard(.interactively)
-            .navigationTitle(L10n.tr("New Macro"))
+            .navigationTitle(L10n.tr("New Macro", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(L10n.tr("Cancel")) {
+                    Button(L10n.tr("Cancel", locale: locale)) {
                         dismiss()
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(L10n.tr("Save")) {
+                    Button(L10n.tr("Save", locale: locale)) {
                         let cleanName = TVMacro.sanitizeName(name)
                         let macro = TVMacro(
                             name: cleanName,
@@ -365,7 +376,7 @@ public struct MacroEditorSheetView: View {
                 }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
-                    Button(L10n.tr("Done")) {
+                    Button(L10n.tr("Done", locale: locale)) {
                         focusedField = nil
                     }
                 }

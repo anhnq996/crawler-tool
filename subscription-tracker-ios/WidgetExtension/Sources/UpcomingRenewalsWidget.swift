@@ -38,8 +38,8 @@ struct UpcomingRenewalsWidget: Widget {
         StaticConfiguration(kind: kind, provider: KansoTimelineProvider()) { entry in
             UpcomingRenewalsWidgetEntryView(entry: entry)
         }
-        .configurationDisplayName("Upcoming Renewals")
-        .description("Track your monthly recurring total and upcoming free-trial deadlines at a glance.")
+        .configurationDisplayName(L10n.tr("Upcoming Renewals"))
+        .description(L10n.tr("Track your monthly recurring total and upcoming free-trial deadlines at a glance."))
         .supportedFamilies([
             .systemSmall,
             .systemMedium,
@@ -56,6 +56,7 @@ struct UpcomingRenewalsWidgetEntryView: View {
     let entry: KansoTimelineEntry
 
     private var snapshot: WidgetSnapshot { entry.snapshot }
+    private var activeLocale: Locale { L10n.activeLocale }
 
     private var defaultDeepLinkURL: URL {
         if !snapshot.isPro {
@@ -83,7 +84,7 @@ struct UpcomingRenewalsWidgetEntryView: View {
             }
         }
         .widgetURL(defaultDeepLinkURL)
-        .environment(\.locale, L10n.activeLocale)
+        .environment(\.locale, activeLocale)
         .containerBackground(for: .widget) {
             widgetBackground
         }
@@ -118,12 +119,13 @@ struct UpcomingRenewalsWidgetEntryView: View {
                         Image(systemName: "dot.radiowaves.left.and.right")
                             .font(.caption2.weight(.bold))
                             .foregroundStyle(WidgetPalette.brandPrimary)
-                        Text("Kanso")
+                            .accessibilityHidden(true)
+                        Text(L10n.tr("Kanso", locale: activeLocale))
                             .font(.caption.weight(.bold))
                             .foregroundStyle(WidgetPalette.textSecondary)
                         Spacer()
                         if snapshot.trialCount > 0 {
-                            Text("\(snapshot.trialCount)T")
+                            Text(L10n.tr("%lldT", locale: activeLocale, arguments: [Int64(snapshot.trialCount)]))
                                 .font(.caption2.weight(.bold))
                                 .monospacedDigit()
                                 .foregroundStyle(WidgetPalette.urgencyWarning)
@@ -135,12 +137,12 @@ struct UpcomingRenewalsWidgetEntryView: View {
 
                     VStack(alignment: .leading, spacing: 1) {
                         Text(snapshot.monthlyTotalFormatted)
-                            .font(.system(size: 22, weight: .bold, design: .rounded))
+                            .font(.system(.title2, design: .rounded).weight(.bold))
                             .monospacedDigit()
                             .foregroundStyle(WidgetPalette.textPrimary)
                             .lineLimit(1)
                             .minimumScaleFactor(0.65)
-                        Text("per month · \(snapshot.activeCount) active")
+                        Text(L10n.tr("per month · %lld active", locale: activeLocale, arguments: [Int64(snapshot.activeCount)]))
                             .font(.caption2)
                             .foregroundStyle(WidgetPalette.textSecondary)
                             .lineLimit(1)
@@ -164,7 +166,7 @@ struct UpcomingRenewalsWidgetEntryView: View {
                                     .foregroundStyle(WidgetPalette.textSecondary)
                                     .lineLimit(1)
                                 Spacer(minLength: 4)
-                                WidgetCountdownBadge(item: next, referenceDate: entry.date)
+                                WidgetCountdownBadge(item: next, referenceDate: entry.date, locale: activeLocale)
                             }
                         }
                         .padding(8)
@@ -173,7 +175,7 @@ struct UpcomingRenewalsWidgetEntryView: View {
                                 .fill(WidgetPalette.bgSubtle)
                         )
                     } else {
-                        Text("No upcoming bills")
+                        Text(L10n.tr("No upcoming bills", locale: activeLocale))
                             .font(.caption)
                             .foregroundStyle(WidgetPalette.textSecondary)
                     }
@@ -196,7 +198,8 @@ struct UpcomingRenewalsWidgetEntryView: View {
                             Image(systemName: "dot.radiowaves.left.and.right")
                                 .font(.caption2.weight(.bold))
                                 .foregroundStyle(WidgetPalette.brandPrimary)
-                            Text("Kanso Radar")
+                                .accessibilityHidden(true)
+                            Text(L10n.tr("Kanso Radar", locale: activeLocale))
                                 .font(.caption.weight(.bold))
                                 .foregroundStyle(WidgetPalette.textSecondary)
                         }
@@ -204,25 +207,25 @@ struct UpcomingRenewalsWidgetEntryView: View {
                         Spacer(minLength: 2)
 
                         Text(snapshot.monthlyTotalFormatted)
-                            .font(.system(size: 24, weight: .bold, design: .rounded))
+                            .font(.system(.title2, design: .rounded).weight(.bold))
                             .monospacedDigit()
                             .foregroundStyle(WidgetPalette.textPrimary)
                             .lineLimit(1)
                             .minimumScaleFactor(0.6)
 
-                        Text("Monthly total")
+                        Text(L10n.tr("Monthly total", locale: activeLocale))
                             .font(.caption2.weight(.medium))
                             .foregroundStyle(WidgetPalette.textSecondary)
 
                         Spacer(minLength: 2)
 
                         HStack(spacing: 6) {
-                            Text("\(snapshot.activeCount) active")
+                            Text(L10n.tr("%lld active", locale: activeLocale, arguments: [Int64(snapshot.activeCount)]))
                                 .font(.caption2.weight(.semibold))
                                 .monospacedDigit()
                                 .foregroundStyle(WidgetPalette.brandPrimary)
                             if snapshot.trialCount > 0 {
-                                Text("· \(snapshot.trialCount) trials")
+                                Text(L10n.tr("· %lld trials", locale: activeLocale, arguments: [Int64(snapshot.trialCount)]))
                                     .font(.caption2.weight(.semibold))
                                     .monospacedDigit()
                                     .foregroundStyle(WidgetPalette.urgencyWarning)
@@ -237,7 +240,7 @@ struct UpcomingRenewalsWidgetEntryView: View {
                     VStack(alignment: .leading, spacing: 7) {
                         if snapshot.upcomingItems.isEmpty {
                             Spacer()
-                            Text("All clear! Tap to add a subscription.")
+                            Text(L10n.tr("All clear! Tap to add a subscription.", locale: activeLocale))
                                 .font(.caption)
                                 .foregroundStyle(WidgetPalette.textSecondary)
                             Spacer()
@@ -258,7 +261,7 @@ struct UpcomingRenewalsWidgetEntryView: View {
                                                 .lineLimit(1)
                                         }
                                         Spacer(minLength: 4)
-                                        WidgetCountdownBadge(item: item, referenceDate: entry.date)
+                                        WidgetCountdownBadge(item: item, referenceDate: entry.date, locale: activeLocale)
                                     }
                                 }
                             }
@@ -276,9 +279,9 @@ struct UpcomingRenewalsWidgetEntryView: View {
         Group {
             if !snapshot.isPro {
                 VStack(alignment: .leading, spacing: 2) {
-                    Label("Kanso Pro", systemImage: "crown.fill")
+                    Label(L10n.tr("Kanso Pro", locale: activeLocale), systemImage: "crown.fill")
                         .font(.caption.weight(.bold))
-                    Text("Tap to unlock live widgets")
+                    Text(L10n.tr("Tap to unlock live widgets", locale: activeLocale))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
@@ -287,6 +290,7 @@ struct UpcomingRenewalsWidgetEntryView: View {
                     HStack(spacing: 4) {
                         Image(systemName: next.isTrial ? "clock.badge.exclamationmark" : "calendar")
                             .font(.caption2)
+                            .accessibilityHidden(true)
                         Text(next.name)
                             .font(.caption.weight(.bold))
                             .lineLimit(1)
@@ -303,9 +307,9 @@ struct UpcomingRenewalsWidgetEntryView: View {
                 }
             } else {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Kanso")
+                    Text(L10n.tr("Kanso", locale: activeLocale))
                         .font(.caption.weight(.bold))
-                    Text("\(snapshot.monthlyTotalFormatted)/mo")
+                    Text(L10n.tr("%@/mo", locale: activeLocale, arguments: [snapshot.monthlyTotalFormatted]))
                         .font(.caption2)
                         .monospacedDigit()
                 }
@@ -320,16 +324,22 @@ struct UpcomingRenewalsWidgetEntryView: View {
                     AccessoryWidgetBackground()
                     Image(systemName: "crown.fill")
                         .font(.title3)
+                        .accessibilityHidden(true)
                 }
             } else if let next = snapshot.upcomingItems.first {
                 let liveHours = liveHoursRemaining(for: next)
                 let liveDays = max(0, liveDaysRemaining(for: next))
                 let progress = max(0.08, min(1.0, 1.0 - (Double(liveDays) / 14.0)))
                 Gauge(value: progress) {
-                    Text(next.isTrial ? "TRIAL" : "BILL")
-                        .font(.system(size: 8, weight: .bold))
+                    Text(L10n.tr(next.isTrial ? "TRIAL" : "BILL", locale: activeLocale))
+                        .font(.caption2.weight(.bold))
+                        .minimumScaleFactor(0.75)
                 } currentValueLabel: {
-                    Text(liveHours < 24 ? "\(max(0, liveHours))h" : "\(liveDays)d")
+                    Text(
+                        liveHours < 24
+                            ? L10n.tr("%lldh", locale: activeLocale, arguments: [Int64(max(0, liveHours))])
+                            : L10n.tr("%lldd", locale: activeLocale, arguments: [Int64(liveDays)])
+                    )
                         .font(.system(.caption, design: .rounded).weight(.bold))
                         .monospacedDigit()
                 }
@@ -339,6 +349,7 @@ struct UpcomingRenewalsWidgetEntryView: View {
                     AccessoryWidgetBackground()
                     Image(systemName: "checkmark")
                         .font(.headline)
+                        .accessibilityHidden(true)
                 }
             }
         }
@@ -351,8 +362,9 @@ struct UpcomingRenewalsWidgetEntryView: View {
             HStack {
                 Image(systemName: "crown.fill")
                     .foregroundStyle(WidgetPalette.proGold)
+                    .accessibilityHidden(true)
                 Spacer()
-                Text("PRO")
+                Text(L10n.tr("PRO", locale: activeLocale))
                     .font(.caption2.weight(.bold))
                     .foregroundStyle(WidgetPalette.proGold)
                     .padding(.horizontal, 6)
@@ -362,12 +374,12 @@ struct UpcomingRenewalsWidgetEntryView: View {
 
             Spacer()
 
-            Text("Live Renewal Radar")
+            Text(L10n.tr("Live Renewal Radar", locale: activeLocale))
                 .font(.subheadline.weight(.bold))
                 .foregroundStyle(WidgetPalette.textPrimary)
                 .lineLimit(2)
 
-            Text("Tap to unlock Home & Lock Screen widgets")
+            Text(L10n.tr("Tap to unlock Home & Lock Screen widgets", locale: activeLocale))
                 .font(.caption2)
                 .foregroundStyle(WidgetPalette.textSecondary)
                 .lineLimit(2)
@@ -383,13 +395,14 @@ struct UpcomingRenewalsWidgetEntryView: View {
                 Image(systemName: "crown.fill")
                     .font(.title2.weight(.bold))
                     .foregroundStyle(WidgetPalette.proGold)
+                    .accessibilityHidden(true)
             }
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("Kanso Pro Widgets")
+                Text(L10n.tr("Kanso Pro Widgets", locale: activeLocale))
                     .font(.headline.weight(.bold))
                     .foregroundStyle(WidgetPalette.textPrimary)
-                Text("See your monthly spend and free-trial countdowns live on your Home & Lock Screen. Pay once, own forever.")
+                Text(L10n.tr("See your monthly spend and free-trial countdowns live on your Home & Lock Screen. Pay once, own forever.", locale: activeLocale))
                     .font(.caption)
                     .foregroundStyle(WidgetPalette.textSecondary)
                     .lineLimit(3)
@@ -413,11 +426,11 @@ struct UpcomingRenewalsWidgetEntryView: View {
         let hours = liveHoursRemaining(for: item)
         let days = liveDaysRemaining(for: item)
         if hours <= 0 {
-            return L10n.tr("Today")
+            return L10n.tr("Today", locale: activeLocale)
         } else if hours < 24 {
-            return "\(hours)h"
+            return L10n.tr("%lldh", locale: activeLocale, arguments: [Int64(hours)])
         } else {
-            return "\(max(1, days))d"
+            return L10n.tr("%lldd", locale: activeLocale, arguments: [Int64(max(1, days))])
         }
     }
 }
@@ -451,6 +464,7 @@ private struct WidgetAvatar: View {
 private struct WidgetCountdownBadge: View {
     let item: WidgetUpcomingItem
     let referenceDate: Date
+    let locale: Locale
 
     private var liveHours: Int {
         Int(ceil(item.deadlineDate.timeIntervalSince(referenceDate) / 3600.0))
@@ -477,11 +491,11 @@ private struct WidgetCountdownBadge: View {
 
     private var text: String {
         if liveHours <= 0 {
-            return L10n.tr("Today")
+            return L10n.tr("Today", locale: locale)
         } else if liveHours < 24 {
-            return "\(liveHours)h"
+            return L10n.tr("%lldh", locale: locale, arguments: [Int64(liveHours)])
         } else {
-            return "\(max(1, liveDays))d"
+            return L10n.tr("%lldd", locale: locale, arguments: [Int64(max(1, liveDays))])
         }
     }
 
@@ -497,17 +511,59 @@ private struct WidgetCountdownBadge: View {
 }
 
 private enum WidgetPalette {
-    static let bgPrimary = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.043, green: 0.055, blue: 0.078, alpha: 1) : UIColor(red: 0.965, green: 0.973, blue: 0.984, alpha: 1) })
-    static let bgElevated = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.082, green: 0.098, blue: 0.133, alpha: 1) : .white })
-    static let bgSubtle = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.118, green: 0.141, blue: 0.188, alpha: 1) : UIColor(red: 0.925, green: 0.937, blue: 0.961, alpha: 1) })
-    static let textPrimary = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.973, green: 0.980, blue: 0.988, alpha: 1) : UIColor(red: 0.059, green: 0.090, blue: 0.165, alpha: 1) })
-    static let textSecondary = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.580, green: 0.639, blue: 0.722, alpha: 1) : UIColor(red: 0.278, green: 0.333, blue: 0.412, alpha: 1) })
-    static let brandPrimary = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.376, green: 0.647, blue: 0.980, alpha: 1) : UIColor(red: 0.114, green: 0.306, blue: 0.847, alpha: 1) })
-    static let urgencyCritical = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.973, green: 0.443, blue: 0.443, alpha: 1) : UIColor(red: 0.863, green: 0.149, blue: 0.149, alpha: 1) })
-    static let urgencyWarning = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.984, green: 0.749, blue: 0.141, alpha: 1) : UIColor(red: 0.851, green: 0.467, blue: 0.024, alpha: 1) })
-    static let urgencyUpcoming = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.220, green: 0.741, blue: 0.973, alpha: 1) : UIColor(red: 0.008, green: 0.518, blue: 0.780, alpha: 1) })
-    static let urgencySafe = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.204, green: 0.827, blue: 0.600, alpha: 1) : UIColor(red: 0.020, green: 0.588, blue: 0.412, alpha: 1) })
-    static let proGold = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.961, green: 0.620, blue: 0.043, alpha: 1) : UIColor(red: 0.706, green: 0.325, blue: 0.035, alpha: 1) })
+    static let bgPrimary = Color(UIColor { traits in
+        let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+        if traits.userInterfaceStyle == .dark {
+            return highContrast ? .black : UIColor(red: 0.043, green: 0.055, blue: 0.078, alpha: 1)
+        }
+        return highContrast ? .systemGroupedBackground : UIColor(red: 0.965, green: 0.973, blue: 0.984, alpha: 1)
+    })
+    static let bgElevated = Color(UIColor { traits in
+        let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+        if traits.userInterfaceStyle == .dark {
+            return highContrast ? UIColor(red: 0.098, green: 0.118, blue: 0.161, alpha: 1) : UIColor(red: 0.082, green: 0.098, blue: 0.133, alpha: 1)
+        }
+        return .white
+    })
+    static let bgSubtle = Color(UIColor { traits in
+        let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+        if traits.userInterfaceStyle == .dark {
+            return highContrast ? UIColor(red: 0.157, green: 0.188, blue: 0.251, alpha: 1) : UIColor(red: 0.118, green: 0.141, blue: 0.188, alpha: 1)
+        }
+        return highContrast ? UIColor(red: 0.875, green: 0.894, blue: 0.933, alpha: 1) : UIColor(red: 0.925, green: 0.937, blue: 0.961, alpha: 1)
+    })
+    static let textPrimary = Color(UIColor { traits in
+        traits.userInterfaceStyle == .dark ? UIColor(red: 0.973, green: 0.980, blue: 0.988, alpha: 1) : UIColor(red: 0.059, green: 0.090, blue: 0.165, alpha: 1)
+    })
+    static let textSecondary = Color(UIColor { traits in
+        let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+        if traits.userInterfaceStyle == .dark {
+            return highContrast ? UIColor(red: 0.796, green: 0.835, blue: 0.882, alpha: 1) : UIColor(red: 0.580, green: 0.639, blue: 0.722, alpha: 1)
+        }
+        return highContrast ? UIColor(red: 0.118, green: 0.161, blue: 0.231, alpha: 1) : UIColor(red: 0.278, green: 0.333, blue: 0.412, alpha: 1)
+    })
+    static let brandPrimary = Color(UIColor { traits in
+        let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+        if traits.userInterfaceStyle == .dark {
+            return highContrast ? UIColor(red: 0.529, green: 0.745, blue: 1.0, alpha: 1) : UIColor(red: 0.376, green: 0.647, blue: 0.980, alpha: 1)
+        }
+        return highContrast ? UIColor(red: 0.075, green: 0.220, blue: 0.706, alpha: 1) : UIColor(red: 0.114, green: 0.306, blue: 0.847, alpha: 1)
+    })
+    static let urgencyCritical = Color(UIColor { traits in
+        traits.userInterfaceStyle == .dark ? UIColor(red: 0.973, green: 0.443, blue: 0.443, alpha: 1) : UIColor(red: 0.863, green: 0.149, blue: 0.149, alpha: 1)
+    })
+    static let urgencyWarning = Color(UIColor { traits in
+        traits.userInterfaceStyle == .dark ? UIColor(red: 0.984, green: 0.749, blue: 0.141, alpha: 1) : UIColor(red: 0.851, green: 0.467, blue: 0.024, alpha: 1)
+    })
+    static let urgencyUpcoming = Color(UIColor { traits in
+        traits.userInterfaceStyle == .dark ? UIColor(red: 0.220, green: 0.741, blue: 0.973, alpha: 1) : UIColor(red: 0.008, green: 0.518, blue: 0.780, alpha: 1)
+    })
+    static let urgencySafe = Color(UIColor { traits in
+        traits.userInterfaceStyle == .dark ? UIColor(red: 0.204, green: 0.827, blue: 0.600, alpha: 1) : UIColor(red: 0.020, green: 0.588, blue: 0.412, alpha: 1)
+    })
+    static let proGold = Color(UIColor { traits in
+        traits.userInterfaceStyle == .dark ? UIColor(red: 0.961, green: 0.620, blue: 0.043, alpha: 1) : UIColor(red: 0.706, green: 0.325, blue: 0.035, alpha: 1)
+    })
 
     static func color(hex: String) -> Color {
         let cleaned = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)

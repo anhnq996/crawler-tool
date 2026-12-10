@@ -1,8 +1,8 @@
 import SwiftUI
 
 /// Honest, App Store Guideline 3.1.1 / 3.1.2 compliant native StoreKit 2 paywall.
-/// Highlights Pay-Once Lifetime ($12.99) alongside optional Annual ($6.99/yr) with zero dark patterns,
-/// full Free vs Pro table, Apple ID trust note, Restore Purchases, EULA, and Privacy Policy.
+/// Highlights Pay-Once Lifetime alongside optional Annual with zero dark patterns,
+/// full Free vs Pro table, dynamic StoreKit pricing, Apple ID trust note, Restore Purchases, EULA, Support, and Privacy Policy.
 struct PaywallView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -13,7 +13,7 @@ struct PaywallView: View {
     @State private var isRestoring = false
     @State private var statusBanner: String? = nil
     @State private var showPrivacySheet = false
-    @State private var showEULASafari = false
+    @State private var activeSafariLink: SafariLinkItem? = nil
 
     private var selectedPackage: BPPaywallPackage? {
         storeManager.packages.first { $0.id == selectedPackageID }
@@ -63,7 +63,10 @@ struct PaywallView: View {
                 }
             }
             .task {
-                await storeManager.loadProducts()
+                if !storeManager.hasLoadedProducts {
+                    await storeManager.loadProducts()
+                }
+                storeManager.refreshLocalizedCopy(locale: locale)
                 if selectedPackageID.isEmpty {
                     selectedPackageID = storeManager.packages.first(where: \.isLifetime)?.id
                         ?? storeManager.packages.first?.id
@@ -74,8 +77,8 @@ struct PaywallView: View {
                 PrivacyMedicalNoticeSheet()
                     .environment(\.locale, locale)
             }
-            .sheet(isPresented: $showEULASafari) {
-                SafariView(url: AppConstants.appleStandardEULAURL)
+            .sheet(item: $activeSafariLink) { item in
+                SafariView(url: item.url)
                     .ignoresSafeArea()
             }
         }
@@ -96,12 +99,13 @@ struct PaywallView: View {
                     )
                     .frame(width: 72, height: 72)
                 Image(systemName: "crown.fill")
-                    .font(.system(size: 32, weight: .bold))
+                    .font(.largeTitle.weight(.bold))
                     .foregroundStyle(ThemeColors.proGold)
+                    .accessibilityHidden(true)
             }
 
             Text(L10n.tr("Pay Once. Own It Forever.", locale: locale))
-                .font(.system(size: 26, weight: .bold, design: .rounded))
+                .font(.system(.title, design: .rounded).weight(.bold))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(ThemeColors.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -301,31 +305,46 @@ struct PaywallView: View {
     // MARK: - Legal & Restore Links
 
     private var legalLinksSection: some View {
-        VStack(spacing: 10) {
-            if let pkg = selectedPackage, !pkg.isLifetime {
-                Text(L10n.tr("Annual plan renews automatically unless canceled at least 24 hours before the end of the current period in Apple Account Settings.", locale: locale))
-                    .font(.caption2)
-                    .foregroundStyle(ThemeColors.textTertiary)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-            } else {
-                Text(L10n.tr("One-time purchase · Family Sharing included", locale: locale))
-                    .font(.caption2)
-                    .foregroundStyle(ThemeColors.textTertiary)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
+        let lifetimeTitle = L10n.tr("Lifetime Pro", locale: locale)
+        let annualTitle = L10n.tr("Annual Pro", locale: locale)
+        let lifetimePrice = storeManager.lifetimePriceDisplay
+        let annualPrice = storeManager.annualPriceDisplay
 
-            HStack(spacing: 14) {
+        return VStack(spacing: 10) {
+            Text(
+                L10n.tr(
+                    "Payment is charged to your Apple Account at confirmation. %@ (%@) is a one-time non-consumable purchase verified via StoreKit 2 with Family Sharing. %@ (1 Year, %@/year) automatically renews unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in your Apple Account Settings.",
+                    locale: locale,
+                    arguments: [lifetimeTitle, lifetimePrice, annualTitle, annualPrice]
+                )
+            )
+            .font(.caption2)
+            .foregroundStyle(ThemeColors.textTertiary)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+
+            HStack(spacing: 12) {
                 Button(L10n.tr("Restore Purchases", locale: locale)) {
                     Task { await handleRestore() }
                 }
                 Text("·").foregroundStyle(ThemeColors.textTertiary)
                 Button(L10n.tr("Terms of Use", locale: locale)) {
-                    showEULASafari = true
+                    activeSafariLink = SafariLinkItem(url: AppConstants.appleStandardEULAURL)
                 }
                 Text("·").foregroundStyle(ThemeColors.textTertiary)
                 Button(L10n.tr("Privacy Policy", locale: locale)) {
+                    activeSafariLink = SafariLinkItem(url: AppConstants.privacyPolicyURL)
+                }
+            }
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(ThemeColors.textSecondary)
+
+            HStack(spacing: 12) {
+                Button(L10n.tr("Help & Support", locale: locale)) {
+                    activeSafariLink = SafariLinkItem(url: AppConstants.supportURL)
+                }
+                Text("·").foregroundStyle(ThemeColors.textTertiary)
+                Button(L10n.tr("Privacy & Medical Notice", locale: locale)) {
                     showPrivacySheet = true
                 }
             }

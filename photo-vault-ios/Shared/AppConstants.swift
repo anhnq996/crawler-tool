@@ -38,8 +38,9 @@ public enum AppConstants {
     // External URLs
     public static let appleSubscriptionsManageURL = URL(string: "https://apps.apple.com/account/subscriptions")!
     public static let appleStandardEULAURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
-    public static let privacyPolicyURL = URL(string: "https://github.com/anhnq996/crawler-tool/blob/main/photo-vault-ios/docs/01-product-strategy.md")!
-    public static let supportEmail = "support@aegisvault.app"
+    public static let privacyPolicyURL = URL(string: "https://helpfulbench.com/apps/aegisvault/privacy")!
+    public static let supportURL = URL(string: "https://helpfulbench.com/apps/aegisvault/support")!
+    public static let supportEmail = "support@helpfulbench.com"
 
     // Deep Links
     public static let deepLinkVaultURL = URL(string: "\(urlScheme)://vault")!

@@ -41,6 +41,7 @@
 - **Guideline `3.1.2` Auto-Renewable Disclosures (`PaywallView.swift`):**
   - Annual plan subtitle explicitly notes `"Billed annually · Auto-renews · Cancel anytime"`.
   - `legalSection` presents dynamic pricing for Lifetime Pro (one-time non-consumable, Family Sharing eligible) and Annual Pro (auto-renewable subscription renewing automatically unless canceled at least `24` hours before the end of the current period), alongside active `Restore Purchases`, `Manage Subscriptions`, in-app `Privacy Policy` (`CribNotePrivacySheetView`), and `Terms (EULA)` (`SafariView` pointing to Apple's standard EULA) actions.
+  - `Shared/AppConstants.swift` & `SettingsView.swift` unify `privacyPolicyURL` (`https://helpfulbench.com/apps/cribnote/privacy`) and `supportURL` (`https://helpfulbench.com/apps/cribnote/support`) opened via in-app `SafariView` (**Online Privacy Policy** & **Help & Support**, `347` keys × `23` locales) while preserving the offline `CribNotePrivacySheetView` sheet.
 
 ---
 

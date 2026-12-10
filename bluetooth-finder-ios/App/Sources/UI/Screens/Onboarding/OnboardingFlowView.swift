@@ -2,6 +2,8 @@ import SwiftData
 import SwiftUI
 
 public struct OnboardingFlowView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -21,7 +23,8 @@ public struct OnboardingFlowView: View {
             VStack(spacing: 0) {
                 HStack {
                     Spacer()
-                    Button(L10n.tr("Try Demo Radar")) {
+                    Button(L10n.tr("Try Demo Radar", locale: locale)) {
+                        HapticEngine.impact(.light)
                         launchWithDemoRadar()
                     }
                     .font(AppTypography.cardTitle)
@@ -41,11 +44,15 @@ public struct OnboardingFlowView: View {
                     if currentPage < 2 {
                         Button {
                             HapticEngine.impact(.light)
-                            withAnimation {
+                            if reduceMotion {
                                 currentPage += 1
+                            } else {
+                                withAnimation {
+                                    currentPage += 1
+                                }
                             }
                         } label: {
-                            Text(L10n.tr("Continue"))
+                            Text(L10n.tr("Continue", locale: locale))
                                 .font(AppTypography.sectionHeader)
                                 .foregroundStyle(.white)
                                 .frame(maxWidth: .infinity)
@@ -57,7 +64,7 @@ public struct OnboardingFlowView: View {
                             HapticEngine.success()
                             startLiveBluetoothScan()
                         } label: {
-                            Label(L10n.tr("Start Live Bluetooth Scan"), systemImage: "dot.radiowaves.left.and.right")
+                            Label(L10n.tr("Start Live Bluetooth Scan", locale: locale), systemImage: "dot.radiowaves.left.and.right")
                                 .font(AppTypography.sectionHeader)
                                 .foregroundStyle(.white)
                                 .frame(maxWidth: .infinity)
@@ -69,7 +76,7 @@ public struct OnboardingFlowView: View {
                             HapticEngine.impact(.light)
                             launchWithDemoRadar()
                         } label: {
-                            Text(L10n.tr("Try Interactive Demo Radar"))
+                            Text(L10n.tr("Try Interactive Demo Radar", locale: locale))
                                 .font(AppTypography.cardTitle)
                                 .foregroundStyle(ThemeColors.textPrimary)
                                 .frame(maxWidth: .infinity)
@@ -96,17 +103,19 @@ public struct OnboardingFlowView: View {
                     .fill(ThemeColors.brandPrimary.opacity(0.16))
                     .frame(width: 120, height: 120)
                 Image(systemName: "dot.radiowaves.left.and.right")
-                    .font(.system(size: 52, weight: .semibold))
+                    .font(.largeTitle.weight(.semibold))
+                    .imageScale(.large)
                     .foregroundStyle(ThemeColors.brandPrimary)
             }
+            .accessibilityHidden(true)
 
             VStack(spacing: 12) {
-                Text(L10n.tr("Find Lost Bluetooth Devices Without Ads"))
+                Text(L10n.tr("Find Lost Bluetooth Devices Without Ads", locale: locale))
                     .font(.system(.title, design: .rounded).weight(.bold))
                     .multilineTextAlignment(.center)
                     .foregroundStyle(ThemeColors.textPrimary)
 
-                Text(L10n.tr("Track down misplaced AirPods, Apple Pencil, Fitbit, headphones, and tags with live signal sonar — no weekly subscription trap."))
+                Text(L10n.tr("Track down misplaced AirPods, Apple Pencil, Fitbit, headphones, and tags with live signal sonar — no weekly subscription trap.", locale: locale))
                     .font(AppTypography.body)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(ThemeColors.textSecondary)
@@ -120,27 +129,27 @@ public struct OnboardingFlowView: View {
     private var privacyPage: some View {
         VStack(alignment: .leading, spacing: 18) {
             Spacer()
-            Text(L10n.tr("Built Around Honest Privacy"))
+            Text(L10n.tr("Built Around Honest Privacy", locale: locale))
                 .font(.system(.title2, design: .rounded).weight(.bold))
                 .foregroundStyle(ThemeColors.textPrimary)
 
             onboardingRow(
                 icon: "checkmark.seal.fill",
                 color: ThemeColors.zoneFound,
-                title: L10n.tr("Unlimited Live Scan Free Forever"),
-                detail: L10n.tr("Scan nearby Bluetooth signals, view distance in meters or feet, use Geiger audio/haptics, and save up to 2 devices free.")
+                title: L10n.tr("Unlimited Live Scan Free Forever", locale: locale),
+                detail: L10n.tr("Scan nearby Bluetooth signals, view distance in meters or feet, use Geiger audio/haptics, and save up to 2 devices free.", locale: locale)
             )
             onboardingRow(
                 icon: "location.slash.fill",
                 color: ThemeColors.brandPrimary,
-                title: L10n.tr("No Location Required to Scan"),
-                detail: L10n.tr("SignalPing scans BLE radios directly without GPS. Location is strictly optional only when you choose to drop a Last-Seen Map Pin.")
+                title: L10n.tr("No Location Required to Scan", locale: locale),
+                detail: L10n.tr("SignalPing scans BLE radios directly without GPS. Location is strictly optional only when you choose to drop a Last-Seen Map Pin.", locale: locale)
             )
             onboardingRow(
                 icon: "shield.checkered",
                 color: ThemeColors.zoneWarm,
-                title: L10n.tr("Offline-First & Zero Ads"),
-                detail: L10n.tr("All device data, RSSI history, and Unknown Tracker Watch checks stay 100% on your iPhone.")
+                title: L10n.tr("Offline-First & Zero Ads", locale: locale),
+                detail: L10n.tr("All device data, RSSI history, and Unknown Tracker Watch checks stay 100% on your iPhone.", locale: locale)
             )
             Spacer()
         }
@@ -155,16 +164,18 @@ public struct OnboardingFlowView: View {
                     .fill(ThemeColors.brandSecondary.opacity(0.16))
                     .frame(width: 112, height: 112)
                 Image(systemName: "antenna.radiowaves.left.and.right")
-                    .font(.system(size: 46, weight: .semibold))
+                    .font(.largeTitle.weight(.semibold))
+                    .imageScale(.large)
                     .foregroundStyle(ThemeColors.brandPrimary)
             }
+            .accessibilityHidden(true)
 
             VStack(spacing: 12) {
-                Text(L10n.tr("Ready to Ping Your Gear"))
+                Text(L10n.tr("Ready to Ping Your Gear", locale: locale))
                     .font(.system(.title2, design: .rounded).weight(.bold))
                     .foregroundStyle(ThemeColors.textPrimary)
 
-                Text(L10n.tr("Tap Start Live Bluetooth Scan to allow Bluetooth access and detect nearby devices immediately, or try Demo Radar without hardware."))
+                Text(L10n.tr("Tap Start Live Bluetooth Scan to allow Bluetooth access and detect nearby devices immediately, or try Demo Radar without hardware.", locale: locale))
                     .font(AppTypography.body)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(ThemeColors.textSecondary)
@@ -174,7 +185,8 @@ public struct OnboardingFlowView: View {
                 HStack(spacing: 12) {
                     Image(systemName: "info.circle.fill")
                         .foregroundStyle(ThemeColors.brandPrimary)
-                    Text(L10n.tr("Keep your lost earbuds or stylus awake within ~30 ft (10 m) while walking slowly."))
+                        .accessibilityHidden(true)
+                    Text(L10n.tr("Keep your lost earbuds or stylus awake within ~30 ft (10 m) while walking slowly.", locale: locale))
                         .font(AppTypography.caption)
                         .foregroundStyle(ThemeColors.textSecondary)
                 }
@@ -191,6 +203,7 @@ public struct OnboardingFlowView: View {
                     .font(.title3)
                     .foregroundStyle(color)
                     .frame(width: 28)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title)
                         .font(AppTypography.sectionHeader)
@@ -201,6 +214,7 @@ public struct OnboardingFlowView: View {
                 }
                 Spacer(minLength: 0)
             }
+            .accessibilityElement(children: .combine)
         }
     }
 

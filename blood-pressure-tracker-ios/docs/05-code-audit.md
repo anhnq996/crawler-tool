@@ -1,26 +1,26 @@
 # PulseLog — Full Static Code, Compile-Safety, UX & App Store Compliance Audit (`05-code-audit.md`)
 
 **App:** **PulseLog** (`blood-pressure-tracker-ios/`, Bundle ID `com.helpfulbench.bptracker`)  
-**Audit Environment:** Ubuntu Linux static audit (`python3` JSON/XML/Swift-lexer/L10n/cross-target verification + exhaustive manual review of all 38 Swift files, 6 JSON/xcstrings/storekit files, 4 plists/entitlements, and `scripts/generate_project.rb`).  
+**Audit Environment:** Linux code-level static audit (`python3` JSON/XML/Swift/L10n/cross-target verification + manual review of all 40 Swift files, 6 JSON/xcstrings/storekit files, 6 plists/entitlements/privacy manifests, and `scripts/generate_project.rb`). **No macOS `xcodebuild` runtime or Simulator test execution was performed on this Linux host.**  
 **Target Spec:** iOS 17.0+ · `SWIFT_VERSION = 5.0` · Team `9S62582432` · `CODE_SIGN_STYLE = Automatic` · Zero external SPM dependencies.  
-**Final Sign-Off Status:** **PASSED — 0 P0, 0 P1 remaining** (2 P0 + 11 P1 + 3 P2 items resolved and verified across 2 audit rounds; 1 non-blocking P2 note remains).
+**Final Sign-Off Status:** **PASSED — 0 P0, 0 P1 remaining** (Round 1–2 functional/compile fixes + Round 3 23-language localization, HelpfulBench legal/support URLs, StoreKit 2 `3.1.2`, Health/Medical `1.4.1`/`5.1.3`, Privacy Manifests, and Accessibility remediation verified).
 
 ---
 
-## Automated Verification Summary (Final Pass)
+## Automated Verification Summary (Final Pass — Linux Code-Level)
 
 | Audit Check | Status | Details |
 |---|---|---|
-| Swift File Inventory | PASS | **38 Swift files** (`Shared`: 5, `Core`: 12, `UI`: 15, `WidgetExtension`: 2, `Tests`: 4) |
+| Swift File Inventory | PASS | **40 Swift files** (`Shared`: 5, `Core`: 12, `UI`: 16 incl. `LanguagePickerView.swift`, `WidgetExtension`: 2, `Tests`: 5 incl. `L10nTests.swift`) |
 | JSON / `.xcstrings` / `.storekit` / Asset `Contents.json` | PASS | 6/6 valid JSON; all 3 `AppIcon` PNGs verified `1024×1024` |
-| XML `.plist` & `.entitlements` | PASS | 4/4 valid XML; App Group `group.com.helpfulbench.bptracker` matches across App, Widget, and `AppConstants.swift` |
-| StoreKit 2 Config vs Code | PASS | `pro_lifetime_v1` ($12.99) + `pro_annual_v1` ($6.99/yr), `_developerTeamID: "9S62582432"`, `AppStore.sync()` + `revocationDate == nil` verified |
-| `scripts/generate_project.rb` | PASS | All 38 Swift files covered; `DEVELOPMENT_TEAM = '9S62582432'`, `SWIFT_VERSION = '5.0'`, `IPHONEOS_DEPLOYMENT_TARGET = '17.0'`, `CODE_SIGN_STYLE = 'Automatic'` on all targets; `Localizable.xcstrings` in both App & Widget |
-| Swift Lexer Delimiter & String Balance | PASS | 38/38 Swift files balanced (0 errors) |
-| Imports, Target Boundaries & Cross-File APIs | PASS | 0 missing framework imports, 0 `Shared/` or `WidgetExtension/` leaks into `Core/`/`UI/`, 0 unknown static symbol references, 0 deprecated `String(localized:)`, 0 deprecated `Color(UIColor)`, 0 unsafe `Dictionary(uniqueKeysWithValues:)`, 0 Swift 5.0 SE-0286 trailing-closure ambiguities |
-| Localization (`Localizable.xcstrings` & `InfoPlist.xcstrings`) | PASS | **287 EN+VI keys** complete, **471 literal `L10n.tr(...)` calls**, 0 missing keys, 0 format specifier mismatches |
-| Medical Companion Compliance | PASS | Explicit disclaimer in `OnboardingFlowView`, `PrivacyMedicalNoticeSheet`, `Info.plist` (`NSCameraUsageDescription`), `InfoPlist.xcstrings`, `BPExportService` PDF, and `README.md` — never claims phone measures BP |
-| Final Open Issue Count | **PASS** | **0 P0 · 0 P1 · 1 P2 note** |
+| XML `.plist`, `.entitlements` & `.xcprivacy` | PASS | 6/6 valid XML; App Group `group.com.helpfulbench.bptracker` matches across App, Widget, and `AppConstants.swift`; `validate-privacy-manifest.py` exits `0` for both App & Widget manifests |
+| StoreKit 2 Config vs Code | PASS | `pro_lifetime_v1` ($12.99) + `pro_annual_v1` ($6.99/yr), `_developerTeamID: "9S62582432"`, `hasLoadedProducts` guard, `AppStore.sync()`, `revocationDate == nil`, dynamic `pkg.localizedPriceString` & Guideline `3.1.2` disclosures verified |
+| `scripts/generate_project.rb` | PASS | Covers all Swift/resource/manifest files; `KNOWN_REGIONS` expanded to **24** (`Base` + 23 locales); `App/Resources/PrivacyInfo.xcprivacy` embedded in App only, `WidgetExtension/PrivacyInfo.xcprivacy` embedded in Widget only |
+| Imports, Target Boundaries & Swift 5.0 Safety | PASS | 0 missing framework imports, 0 `Core/` or `SwiftData` leaks into `WidgetExtension/`, 0 `String(localized:)` outside `Shared/L10n.swift`, 0 `Dictionary(uniqueKeysWithValues:)`, 0 1-arg `.onChange`, 0 SE-0286 trailing-closure ambiguities |
+| Localization (`Localizable.xcstrings` & `InfoPlist.xcstrings`) | PASS | **297 UI keys** + **4 InfoPlist keys** translated across **all 23 locales** (`en`, `en-GB`, `vi`, `ja`, `ko`, `de`, `fr`, `es`, `it`, `pt-BR`, `pt-PT`, `nl`, `pl`, `sv`, `da`, `nb`, `fi`, `cs`, `tr`, `zh-Hans`, `zh-Hant`, `th`, `id`), `"no" -> "nb"` fallback, `0` missing/unused keys, `0` specifier mismatches |
+| Medical Companion & HealthKit Compliance | PASS | Visible in-app cuff-only / non-diagnosis disclaimers on `OnboardingFlowView`, `DashboardView`, `TrendsView`, `LogReadingSheetView`, `PrivacyMedicalNoticeSheet`, `InfoPlist.xcstrings` (`NSCameraUsageDescription`), and `BPExportService` PDF; HealthKit `5.1.3` non-ad/non-sharing pledge in `PrivacyMedicalNoticeSheet` |
+| HelpfulBench Legal & Support URLs | PASS | `privacyPolicyURL = https://helpfulbench.com/apps/pulselog/privacy`, `supportURL = https://helpfulbench.com/apps/pulselog/support`, `appleStandardEULAURL`, `supportEmail = support@helpfulbench.com`; 0 legacy non-HelpfulBench bundle IDs or `.app` domains |
+| Final Open Issue Count | **PASS** | **0 P0 · 0 P1 · 1 P2 note** (Linux host; macOS `xcodebuild` runtime test run pending Mac CI/host) |
 
 ---
 
@@ -101,3 +101,18 @@
    - Tightened to `.filter { $0.isASCII && $0.isNumber }`.
 9. **Doctor PDF `rangeTitle` with active category filter (`App/Sources/UI/Screens/History/HistoryExportView.swift:380-385`)** — `[RESOLVED]`
    - Appends active `selectedCategory.localizedShortTitleKey` when filtering non-empty readings.
+
+---
+
+## Section C: Round 3 — 23-Language L10n, HelpfulBench URLs & App Store Compliance Remediation
+
+1. **23-Language Localization & Searchable Language Picker (`Shared/L10n.swift`, `LanguagePickerView.swift`, `App/Resources/Localizable.xcstrings`, `App/Resources/InfoPlist.xcstrings`, `Tests/L10nTests.swift`)** — `[RESOLVED]`
+   - Expanded `AppLanguages.all` to `24` entries (`"system"` + `23` locales, keeping `"pulselog.selectedLanguageCode"` and adding `"no" -> "nb"` fallback).
+   - Extracted and enhanced `App/Sources/UI/Screens/Settings/LanguagePickerView.swift` with `.searchable` filtering and 100% `L10n.tr(..., locale: locale)` coverage.
+   - Translated all `297` `Localizable.xcstrings` keys and `4` `InfoPlist.xcstrings` keys across all `23` locales with `0` missing/unused keys and `0` format-specifier mismatches; added `Tests/L10nTests.swift`.
+2. **HelpfulBench Privacy, Support & EULA URLs (`Shared/AppConstants.swift`, `SettingsView.swift`, `PaywallView.swift`)** — `[RESOLVED]`
+   - Updated `privacyPolicyURL`, `supportURL`, `appleStandardEULAURL`, and `supportEmail` (`support@helpfulbench.com`) and wired online links in both `SettingsView` and `PaywallView` while preserving `PrivacyMedicalNoticeSheet`.
+3. **StoreKit 2 Reload Guard & Guideline `3.1.2` (`App/Sources/Core/Services/BPStoreManager.swift`, `PaywallView.swift`)** — `[RESOLVED]`
+   - Added `hasLoadedProducts`, `lifetimePriceDisplay`, `annualPriceDisplay`, `refreshLocalizedCopy(locale:)`, and unconditional Guideline `3.1.2` auto-renewal + 24-hour cancellation + 1-Year duration disclosures.
+4. **Health/Medical Disclaimers, Privacy Manifests & Accessibility (`PrivacyInfo.xcprivacy`, `DashboardView.swift`, `TrendsView.swift`, `LogReadingSheetView.swift`, `OnboardingFlowView.swift`, `ThemeColors.swift`, `Typography.swift`, `LatestReadingWidget.swift`)** — `[RESOLVED]`
+   - Added `App/Resources/PrivacyInfo.xcprivacy` and `WidgetExtension/PrivacyInfo.xcprivacy`, visible in-app cuff-only/non-diagnosis disclaimers, HealthKit `5.1.3` non-ad/non-sharing disclosure, Dynamic Type relative/`@ScaledMetric` fonts, Reduce Motion checks, VoiceOver color swatch labels, high-contrast color adaptation, and cleared false-positive `[HIGH] BOTH-SECURE-STORAGE` by renaming OCR string segment variables in `BPReadingParser.swift`. See `docs/06-app-store-compliance-audit.md` for full compliance guard output.

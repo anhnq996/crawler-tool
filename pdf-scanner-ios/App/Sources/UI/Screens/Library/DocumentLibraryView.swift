@@ -10,6 +10,7 @@ private struct DocumentRoute: Hashable {
 }
 
 public struct DocumentLibraryView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -92,8 +93,8 @@ public struct DocumentLibraryView: View {
 
                 floatingScanButton
             }
-            .navigationTitle(L10n.tr("VaultScan"))
-            .searchable(text: $searchText, prompt: L10n.tr("Search titles, tags, or OCR text"))
+            .navigationTitle(L10n.tr("VaultScan", locale: locale))
+            .searchable(text: $searchText, prompt: L10n.tr("Search titles, tags, or OCR text", locale: locale))
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     Menu {
@@ -104,7 +105,7 @@ public struct DocumentLibraryView: View {
                                 showScannerFallbackSheet = true
                             }
                         } label: {
-                            Label(L10n.tr("Scan Document"), systemImage: "camera.viewfinder")
+                            Label(L10n.tr("Scan Document", locale: locale), systemImage: "camera.viewfinder")
                         }
 
                         Button {
@@ -112,7 +113,7 @@ public struct DocumentLibraryView: View {
                                 showPhotoPicker = true
                             }
                         } label: {
-                            Label(L10n.tr("Import Photos"), systemImage: "photo.on.rectangle")
+                            Label(L10n.tr("Import Photos", locale: locale), systemImage: "photo.on.rectangle")
                         }
 
                         Button {
@@ -120,19 +121,20 @@ public struct DocumentLibraryView: View {
                                 showFileImporter = true
                             }
                         } label: {
-                            Label(L10n.tr("Import PDF / Image"), systemImage: "folder.badge.plus")
+                            Label(L10n.tr("Import PDF / Image", locale: locale), systemImage: "folder.badge.plus")
                         }
 
                         Divider()
 
-                        Picker(L10n.tr("Sort Order"), selection: $bindablePrefs.sortOrder) {
+                        Picker(L10n.tr("Sort Order", locale: locale), selection: $bindablePrefs.sortOrder) {
                             ForEach(DocumentSortOrder.allCases) { order in
-                                Text(order.localizedTitle).tag(order)
+                                Text(order.localizedTitle(locale: locale)).tag(order)
                             }
                         }
                     } label: {
                         Image(systemName: "ellipsis.circle")
                     }
+                    .accessibilityLabel(L10n.tr("More Actions", locale: locale))
 
                     Button {
                         HapticEngine.impact(.light)
@@ -140,13 +142,18 @@ public struct DocumentLibraryView: View {
                     } label: {
                         Image(systemName: preferences.libraryGridView ? "list.bullet" : "square.grid.2x2")
                     }
+                    .accessibilityLabel(
+                        preferences.libraryGridView
+                            ? L10n.tr("Switch to List View", locale: locale)
+                            : L10n.tr("Switch to Grid View", locale: locale)
+                    )
                 }
             }
             .navigationDestination(for: DocumentRoute.self) { route in
                 if let doc = documents.first(where: { $0.id == route.id }) {
                     DocumentDetailView(document: doc, initialPageIndex: route.initialPageIndex)
                 } else {
-                    Text(L10n.tr("Document no longer exists."))
+                    Text(L10n.tr("Document no longer exists.", locale: locale))
                         .foregroundStyle(ThemeColors.textSecondary)
                 }
             }
@@ -205,7 +212,8 @@ public struct DocumentLibraryView: View {
                 allowedContentTypes: [.pdf, .image],
                 allowsMultipleSelection: true
             ) { result in
-                if case .success(let urls) = result {
+                switch result {
+                case .success(let urls):
                     Task {
                         let images = await Task.detached(priority: .userInitiated) {
                             DocumentImportHelper.imagesFromFileURLs(urls)
@@ -213,13 +221,15 @@ public struct DocumentLibraryView: View {
                         let baseName = urls.first?.deletingPathExtension().lastPathComponent
                         await createDocument(from: images, suggestedTitle: baseName)
                     }
+                case .failure(let error):
+                    statusBanner = error.localizedDescription
                 }
             }
-            .alert(L10n.tr("VaultScan"), isPresented: Binding(
+            .alert(AppConstants.appName, isPresented: Binding(
                 get: { statusBanner != nil },
                 set: { if !$0 { statusBanner = nil } }
             )) {
-                Button(L10n.tr("OK"), role: .cancel) {}
+                Button(L10n.tr("OK", locale: locale), role: .cancel) {}
             } message: {
                 Text(statusBanner ?? "")
             }
@@ -228,7 +238,7 @@ public struct DocumentLibraryView: View {
 
     private var topStatusStrip: some View {
         HStack(spacing: 8) {
-            OfflineBadgePill(text: L10n.tr("Offline Encrypted"))
+            OfflineBadgePill(text: L10n.tr("Offline Encrypted", locale: locale))
 
             Spacer()
 
@@ -236,7 +246,7 @@ public struct DocumentLibraryView: View {
                 Button {
                     router.showPaywall = true
                 } label: {
-                    Text(L10n.tr("%d/%d Free Docs", nonDemoDocumentCount, AppConstants.freeDocumentLimit))
+                    Text(L10n.tr("%d/%d Free Docs", locale: locale, arguments: [nonDemoDocumentCount, AppConstants.freeDocumentLimit]))
                         .font(AppTypography.badge)
                         .foregroundStyle(
                             nonDemoDocumentCount >= AppConstants.freeDocumentLimit
@@ -248,7 +258,7 @@ public struct DocumentLibraryView: View {
                         .background(ThemeColors.brandPrimary.opacity(0.12), in: Capsule())
                 }
             } else {
-                Text(L10n.tr("%d document(s)", documents.count))
+                Text(L10n.tr("%d document(s)", locale: locale, arguments: [documents.count]))
                     .font(AppTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
             }
@@ -260,7 +270,7 @@ public struct DocumentLibraryView: View {
     private var folderFilterBar: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                folderFilterChip(id: nil, title: L10n.tr("All Docs"), colorHex: nil)
+                folderFilterChip(id: nil, title: L10n.tr("All Docs", locale: locale), colorHex: nil)
                 ForEach(folders) { folder in
                     folderFilterChip(id: folder.id, title: folder.name, colorHex: folder.colorHex)
                 }
@@ -295,6 +305,7 @@ public struct DocumentLibraryView: View {
             )
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? [.isSelected] : [])
     }
 
     private var gridLibraryView: some View {
@@ -305,7 +316,7 @@ public struct DocumentLibraryView: View {
             ) {
                 ForEach(filteredDocuments) { doc in
                     NavigationLink(value: DocumentRoute(id: doc.id, initialPageIndex: nil)) {
-                        DocumentGridCard(document: doc)
+                        DocumentGridCard(document: doc, locale: locale)
                     }
                     .buttonStyle(.plain)
                     .contextMenu {
@@ -323,13 +334,13 @@ public struct DocumentLibraryView: View {
         List {
             ForEach(filteredDocuments) { doc in
                 NavigationLink(value: DocumentRoute(id: doc.id, initialPageIndex: nil)) {
-                    DocumentListRow(document: doc)
+                    DocumentListRow(document: doc, locale: locale)
                 }
                 .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                     Button(role: .destructive) {
                         deleteDocument(doc)
                     } label: {
-                        Label(L10n.tr("Delete"), systemImage: "trash")
+                        Label(L10n.tr("Delete", locale: locale), systemImage: "trash")
                     }
                 }
                 .swipeActions(edge: .leading, allowsFullSwipe: true) {
@@ -338,7 +349,7 @@ public struct DocumentLibraryView: View {
                         doc.updatedAt = Date()
                         try? modelContext.save()
                     } label: {
-                        Label(L10n.tr("Favorite"), systemImage: doc.isFavorite ? "star.slash" : "star.fill")
+                        Label(L10n.tr("Favorite", locale: locale), systemImage: doc.isFavorite ? "star.slash" : "star.fill")
                     }
                     .tint(ThemeColors.amberSeal)
                 }
@@ -359,18 +370,19 @@ public struct DocumentLibraryView: View {
                     .fill(ThemeColors.brandPrimary.opacity(0.12))
                     .frame(width: 92, height: 92)
                 Image(systemName: "doc.viewfinder.fill")
-                    .font(.system(size: 40, weight: .semibold))
+                    .font(.largeTitle.weight(.semibold))
                     .foregroundStyle(ThemeColors.brandPrimary)
+                    .accessibilityHidden(true)
             }
 
             VStack(spacing: 6) {
-                Text(searchText.isEmpty ? L10n.tr("Your Offline Vault Is Ready") : L10n.tr("No Matching Documents"))
+                Text(searchText.isEmpty ? L10n.tr("Your Offline Vault Is Ready", locale: locale) : L10n.tr("No Matching Documents", locale: locale))
                     .font(AppTypography.sectionHeader)
                     .foregroundStyle(ThemeColors.textPrimary)
 
                 Text(searchText.isEmpty
-                     ? L10n.tr("Scan paper documents, import photos or PDFs, or load sample documents to test OCR and exports.")
-                     : L10n.tr("Try another keyword or clear your active folder filter."))
+                     ? L10n.tr("Scan paper documents, import photos or PDFs, or load sample documents to test OCR and exports.", locale: locale)
+                     : L10n.tr("Try another keyword or clear your active folder filter.", locale: locale))
                     .font(AppTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
                     .multilineTextAlignment(.center)
@@ -382,7 +394,7 @@ public struct DocumentLibraryView: View {
                     DemoDataSeeder.seedIfNeeded(into: modelContext, locale: preferences.effectiveLocale)
                     syncWidgets()
                 } label: {
-                    Label(L10n.tr("Load Sample Documents"), systemImage: "doc.on.doc")
+                    Label(L10n.tr("Load Sample Documents", locale: locale), systemImage: "doc.on.doc")
                         .font(AppTypography.cardTitle)
                         .foregroundStyle(ThemeColors.brandPrimary)
                         .padding(.horizontal, 18)
@@ -399,7 +411,7 @@ public struct DocumentLibraryView: View {
             HapticEngine.impact(.medium)
             triggerPrimaryScanAction()
         } label: {
-            Label(L10n.tr("Scan"), systemImage: "doc.viewfinder.fill")
+            Label(L10n.tr("Scan", locale: locale), systemImage: "doc.viewfinder.fill")
                 .font(AppTypography.sectionHeader)
                 .foregroundStyle(.white)
                 .padding(.horizontal, 22)
@@ -419,7 +431,7 @@ public struct DocumentLibraryView: View {
             try? modelContext.save()
         } label: {
             Label(
-                doc.isFavorite ? L10n.tr("Remove Favorite") : L10n.tr("Mark Favorite"),
+                doc.isFavorite ? L10n.tr("Remove Favorite", locale: locale) : L10n.tr("Mark Favorite", locale: locale),
                 systemImage: doc.isFavorite ? "star.slash" : "star"
             )
         }
@@ -427,7 +439,7 @@ public struct DocumentLibraryView: View {
         Button(role: .destructive) {
             deleteDocument(doc)
         } label: {
-            Label(L10n.tr("Delete Document"), systemImage: "trash")
+            Label(L10n.tr("Delete Document", locale: locale), systemImage: "trash")
         }
     }
 
@@ -478,7 +490,8 @@ public struct DocumentLibraryView: View {
     private func createQuickSampleAndOpen() {
         let doc = DemoDataSeeder.createQuickSampleDocument(
             into: modelContext,
-            filter: preferences.defaultFilter
+            filter: preferences.defaultFilter,
+            locale: preferences.effectiveLocale
         )
         syncWidgets()
         navigationPath = [DocumentRoute(id: doc.id, initialPageIndex: 0)]
@@ -489,8 +502,9 @@ public struct DocumentLibraryView: View {
         guard !images.isEmpty else { return }
 
         let formatter = DateFormatter()
-        formatter.dateFormat = "MMM d, HH:mm"
-        let defaultTitle = L10n.tr("Scan — %@", formatter.string(from: Date()))
+        formatter.locale = locale
+        formatter.setLocalizedDateFormatFromTemplate("MMMdHm")
+        let defaultTitle = L10n.tr("Scan — %@", locale: locale, arguments: [formatter.string(from: Date())])
         let cleanTitle = suggestedTitle.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 } ?? defaultTitle
 
         let targetFolder = selectedFolderID.flatMap { id in folders.first(where: { $0.id == id }) }
@@ -520,6 +534,13 @@ public struct DocumentLibraryView: View {
             modelContext.insert(page)
             doc.pages.append(page)
             createdPages.append(page)
+        }
+
+        guard !createdPages.isEmpty else {
+            modelContext.delete(doc)
+            try? modelContext.save()
+            statusBanner = L10n.tr("Could not encode scanned page image.", locale: locale)
+            return
         }
 
         try? modelContext.save()
@@ -589,6 +610,7 @@ public struct DocumentLibraryView: View {
 
 private struct DocumentGridCard: View {
     let document: ScannedDocument
+    let locale: Locale
 
     private var firstPage: ScannedPage? {
         document.sortedPages.first
@@ -614,6 +636,7 @@ private struct DocumentGridCard: View {
                                 .foregroundStyle(.white)
                                 .padding(5)
                                 .background(ThemeColors.amberSeal, in: Circle())
+                                .accessibilityLabel(L10n.tr("OCR Ready", locale: locale))
                         }
                         if document.isFavorite {
                             Image(systemName: "star.fill")
@@ -621,6 +644,7 @@ private struct DocumentGridCard: View {
                                 .foregroundStyle(.white)
                                 .padding(5)
                                 .background(ThemeColors.brandPrimary, in: Circle())
+                                .accessibilityLabel(L10n.tr("Favorite", locale: locale))
                         }
                     }
                     .padding(6)
@@ -633,7 +657,7 @@ private struct DocumentGridCard: View {
                         .lineLimit(2)
 
                     HStack {
-                        Text(L10n.tr("%d page(s)", document.pages.count))
+                        Text(L10n.tr("%d page(s)", locale: locale, arguments: [document.pages.count]))
                             .font(AppTypography.monoMetadata)
                             .foregroundStyle(ThemeColors.textSecondary)
 
@@ -643,6 +667,7 @@ private struct DocumentGridCard: View {
                             Circle()
                                 .fill(ThemeColors.fromHex(folder.colorHex))
                                 .frame(width: 8, height: 8)
+                                .accessibilityHidden(true)
                         }
                     }
                 }
@@ -653,6 +678,7 @@ private struct DocumentGridCard: View {
 
 private struct DocumentListRow: View {
     let document: ScannedDocument
+    let locale: Locale
 
     private var firstPage: ScannedPage? {
         document.sortedPages.first
@@ -678,6 +704,7 @@ private struct DocumentListRow: View {
                         Image(systemName: "star.fill")
                             .font(.caption2)
                             .foregroundStyle(ThemeColors.amberSeal)
+                            .accessibilityLabel(L10n.tr("Favorite", locale: locale))
                     }
                 }
 
@@ -686,12 +713,12 @@ private struct DocumentListRow: View {
                     .foregroundStyle(ThemeColors.textSecondary)
 
                 HStack(spacing: 8) {
-                    Text(L10n.tr("%d page(s)", document.pages.count))
+                    Text(L10n.tr("%d page(s)", locale: locale, arguments: [document.pages.count]))
                         .font(AppTypography.monoMetadata)
                         .foregroundStyle(ThemeColors.textSecondary)
 
                     if document.hasOCRText {
-                        Text(L10n.tr("OCR"))
+                        Text(L10n.tr("OCR", locale: locale))
                             .font(AppTypography.badge)
                             .foregroundStyle(ThemeColors.amberSeal)
                             .padding(.horizontal, 6)

@@ -9,6 +9,7 @@ struct CancelGuideSheetView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(\.openURL) private var openURL
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(RevenueCatManager.self) private var revenueCat
@@ -355,9 +356,14 @@ struct CancelGuideSheetView: View {
 
     private func markItemCanceled() {
         HapticEngine.success()
-        withAnimation(.spring(response: 0.36, dampingFraction: 0.82)) {
+        if reduceMotion {
             item.markAsCanceled(at: Date())
             didMarkCanceled = true
+        } else {
+            withAnimation(.spring(response: 0.36, dampingFraction: 0.82)) {
+                item.markAsCanceled(at: Date())
+                didMarkCanceled = true
+            }
         }
         try? modelContext.save()
         KansoSyncService.syncAll(

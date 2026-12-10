@@ -1,57 +1,46 @@
-# Static Code Audit Report — DecibelLab (`decibel-meter-ios`)
+# Code Audit Report — DecibelLab (`decibel-meter-ios`)
 
-- **Scope:** Full static audit across all 31 Swift source/test files (`4` `Shared/`, `8` `App/Sources/Core/`, `14` `App/Sources/UI/`, `2` `WidgetExtension/Sources/`, `3` `Tests/`), `App/Info.plist`, `App/DecibelMeter.entitlements`, `WidgetExtension/Info.plist`, `WidgetExtension/WidgetExtension.entitlements`, `App/Configuration.storekit`, `App/Resources/Localizable.xcstrings`, `App/Resources/InfoPlist.xcstrings`, `Assets.xcassets`, and `scripts/generate_project.rb`.
-- **Host Environment Note:** Audited on Ubuntu Linux without Xcode/`swiftc`/`ruby`; runtime compilation, simulator UI tests, and physical iPhone microphone/StoreKit tests must run on macOS (`ruby scripts/generate_project.rb` then `xcodebuild test`).
+- **Scope:** Full code-level audit across all `33` Swift source/test files (`4` `Shared/`, `8` `App/Sources/Core/`, `15` `App/Sources/UI/`, `2` `WidgetExtension/Sources/`, `4` `Tests/`), `App/Info.plist`, `App/DecibelMeter.entitlements`, `App/Resources/PrivacyInfo.xcprivacy`, `WidgetExtension/Info.plist`, `WidgetExtension/WidgetExtension.entitlements`, `WidgetExtension/PrivacyInfo.xcprivacy`, `App/Configuration.storekit`, `App/Resources/Localizable.xcstrings`, `App/Resources/InfoPlist.xcstrings`, `Assets.xcassets`, and `scripts/generate_project.rb`.
+- **Host Environment Note:** Code-level audit and static compliance checks were performed on Ubuntu Linux without macOS Xcode/`xcodebuild` or `ruby` installed. Project generation (`ruby -c scripts/generate_project.rb && ruby scripts/generate_project.rb`), unit/UI test execution (`xcodebuild test`), StoreKit 2 sandbox testing, and physical iPhone microphone/interruption testing must run on macOS.
 
 ---
 
-## Summary of P0 / P1 Issues Found & Resolved
+## 1. Summary of Resolved P0 / P1 Findings
 
 ### P0 — Blocking / Correctness Issues
+- **0 P0 issues** remaining (`0` missing symbols, `0` unbalanced delimiters across all `33` `.swift` files, `0` Widget target isolation violations, `0` JSON/XML syntax failures).
 
-- **0 P0 issues** identified (`0` missing symbols, `0` unbalanced delimiters, `0` Widget target isolation violations, `0` JSON/XML syntax failures).
+### P1 — Concurrency, Audio Lifecycle, StoreKit 2, Localization & Compliance Fixes
 
----
+1. **`AVAudioSession` Interruption, Route-Change & Settings-Return Recovery (`App/Sources/Core/Services/AudioMeterEngine.swift`, `App/Sources/UI/DecibelLabApp.swift`)**
+   - **Finding:** `AudioMeterEngine` previously did not observe `AVAudioSession.interruptionNotification`, `AVAudioSession.routeChangeNotification`, or `AVAudioEngineConfigurationChange`, leaving `isRunning == true` on frozen audio hardware after phone calls/Siri interruptions or headphone/Bluetooth route changes. Additionally, `startRecordingSession()` skipped permission checks when `authorizationStatus == .notDetermined`, and returning from iOS Settings after granting microphone permission left `lastErrorMessage` populated.
+   - **Fix:** Registered main-queue observers (`audioSessionObservers` cleaned up in `deinit`) handling `.began`/`.ended` interruptions (preserving active `isRecordingSession` state across interruptions and resuming via `.shouldResume`), route/configuration changes (`scheduleTapRestartForRouteOrConfigChange`), `.notDetermined` permission prompt path in `startRecordingSession()`, and `handleAppBecameActive()` invoked from `DecibelLabApp` when `scenePhase == .active`.
 
-### P1 — High-Priority Concurrency, State, Resource & Rendering Fixes
+2. **`startLiveMeter(preferDemoIfDenied: false)` & Dangling Tap Cleanup (`App/Sources/Core/Services/AudioMeterEngine.swift`)**
+   - Resolved early return on denied mic permission so `tapBridge.stop()`, `stopDemoTaskOnly()`, `isDemoMode = false`, and `isRunning = false` execute before surfacing `lastErrorMessage`.
+   - Wrapped `audioEngine.prepare()` / `try audioEngine.start()` in `do/catch` removing the bus `0` tap if startup throws.
 
-1. **`startLiveMeter(preferDemoIfDenied: false)` Left Demo Mode Running on Denied Mic Permission (`App/Sources/Core/Services/AudioMeterEngine.swift`)**
-   - **Finding:** When Demo Mode was active (`isRunning == true`, `isDemoMode == true`) and the user tapped `Use Mic` in `LiveMeterView` or turned off `Demo Audio Signal` in `SettingsView` while `authorizationStatus != .authorized`, `startLiveMeter(preferDemoIfDenied: false)` previously set `lastErrorMessage` and returned early before stopping `demoTask`, clearing `isDemoMode`, or setting `isRunning = false`. Demo Mode remained active out of sync with `preferences.isDemoSignalEnabled == false`, and `LiveMeterView`'s `microphoneUnavailableBanner` (`!meterEngine.isRunning`) never displayed.
-   - **Fix (`AudioMeterEngine.swift` lines 240–251):** In the `!preferDemoIfDenied` branch of `guard authorizationStatus == .authorized else`, added `tapBridge.stop()`, `stopDemoTaskOnly()`, `isDemoMode = false`, and `isRunning = false` before setting `lastErrorMessage`.
+3. **StoreKit 2 Reload Guard & Dynamic Pricing (`App/Sources/Core/Services/DMStoreManager.swift`, `PaywallView.swift`, `LiveMeterView.swift`, `RoomMonitorView.swift`, `OnboardingFlowView.swift`)**
+   - **Finding:** `PaywallView` `.task` only checked `storeManager.packages.isEmpty`, which prevented retrying `Product.products(for:)` after an offline cold launch populated deterministic fallback packages. Hardcoded `"$8.99"` / `"$4.99"` strings appeared in `PaywallView`, `RoomMonitorView`, `OnboardingFlowView`, and `SaveSessionSheetView`.
+   - **Fix:** Added `hasLoadedProducts` (set `true` in `loadProducts()` only when `!storeProducts.isEmpty`), `lifetimePriceDisplay` / `annualPriceDisplay`, locale-aware `refreshLocalizedCopy(locale:)`, and `PaywallView` `.task` guard `if !storeManager.hasLoadedProducts`. Replaced hardcoded USD prices in all views with dynamic localized values.
 
-2. **Dangling Tap Cleanup if `AVAudioEngine.start()` Throws (`App/Sources/Core/Services/AudioMeterEngine.swift`)**
-   - **Finding:** `AudioTapBridge.start(onSamples:)` installed the bus `0` tap on `inputNode` before calling `try audioEngine.start()`. If `audioEngine.start()` threw, `self.engine` and `self.hasInstalledTap` were not yet assigned, preventing `tapBridge.stop()` from removing the tap.
-   - **Fix (`AudioMeterEngine.swift` lines 88–94):** Wrapped `audioEngine.prepare()` and `try audioEngine.start()` in a `do/catch` block that calls `inputNode.removeTap(onBus: 0)` before rethrowing on startup failure.
+4. **23-Language Live Localization & Catalog Parity (`Shared/L10n.swift`, `LanguagePickerView.swift`, `SettingsView.swift`, `App/Resources/*.xcstrings`, `Tests/L10nTests.swift`)**
+   - Expanded `AppLanguages.all` to `24` entries (`"system"` + `23` locales, keeping `"decibellab.selectedLanguageCode"` and adding `"no" -> "nb"` fallback).
+   - Added searchable `LanguagePickerView.swift` using `L10n.tr(..., locale: locale)` for all visible text, wired via `NavigationLink` in `SettingsView.swift`, and updated `DecibelLabApp` to pass `preferences.effectiveLocale` to `storeManager.refreshLocalizedCopy(locale:)`.
+   - Translated `100%` of `App/Resources/Localizable.xcstrings` (`317` keys) and `App/Resources/InfoPlist.xcstrings` (`2` keys: `CFBundleDisplayName`, `NSMicrophoneUsageDescription`) across all `23` locales with `0` missing/unused keys and `0` specifier mismatches; added `Tests/L10nTests.swift`.
 
-3. **Save Session Sheet Displayed Cumulative Live Stats Instead of Recorded Session Metrics (`App/Sources/Core/Services/AudioMeterEngine.swift` & `App/Sources/UI/Screens/Meter/LiveMeterView.swift`)**
-   - **Finding:** `SaveSessionSheetView` previously displayed `meterEngine.laeqDB` and `meterEngine.maxDB` (cumulative live stats since launch or last reset) rather than the actual recorded session values saved by `finishAndSaveSession(...)`.
-   - **Fix:** Added `recordingLAeqDB` (`AcousticDSP.laeq(fromSamples: sessionSamples.map(\.db) + sessionBucketValues)` falling back to `currentDB`) and `recordingMaxDB` (max over `sessionSamples.map(\.peakDB)` and `currentSecondPeakDB` falling back to `currentDB`) on `AudioMeterEngine` (`lines 159–171`), and updated `SaveSessionSheetView` (`LiveMeterView.swift` lines 866 & 872) to display `meterEngine.recordingLAeqDB` and `meterEngine.recordingMaxDB`.
+5. **HelpfulBench Privacy/Support URLs & Non-Calibrated Disclaimer (`Shared/AppConstants.swift`, `UIHelpers.swift`, `LiveMeterView.swift`, `RoomMonitorView.swift`, `OnboardingFlowView.swift`, `SettingsView.swift`, `PaywallView.swift`, `NoiseReportPDFService.swift`)**
+   - Updated `AppConstants` to `privacyPolicyURL = https://helpfulbench.com/apps/decibellab/privacy`, `supportURL = https://helpfulbench.com/apps/decibellab/support`, `appleStandardEULAURL`, and `supportEmail = "support@helpfulbench.com"`; wired online links in `SettingsView` and `PaywallView` while keeping the offline `LocalPrivacySheetView` sheet intact.
+   - Added visible localized indicative-only / non-certified Type 1/2 SLM / non-occupational-safety / non-medical disclaimers across `LiveMeterView`, `RoomMonitorView`, `OnboardingFlowView`, `SettingsView`, `LocalPrivacySheetView`, and PDF exports.
 
-4. **Onboarding Dismantled View Before Async Microphone Permission & Startup Completed (`App/Sources/UI/Screens/Onboarding/OnboardingFlowView.swift`)**
-   - **Finding:** `startWithMicrophonePermission()` previously set `preferences.hasCompletedOnboarding = true` *before* `await meterEngine.requestMicrophonePermission()` and `await meterEngine.startLiveMeter(preferDemoIfDenied: true)`. Setting `hasCompletedOnboarding = true` immediately caused `RootContainerView` to swap out `OnboardingFlowView`, leaving post-`await` lines reading `@Environment` properties on a torn-down view struct behind the iOS permission prompt.
-   - **Fix (`OnboardingFlowView.swift` lines 13, 215–256):** Added `@State private var isStarting = false` with `.disabled(isStarting)` on onboarding action buttons, captured local references (`prefs`, `context`, `engine`, `store`, `appRouter`) before awaiting, and moved `prefs.hasCompletedOnboarding = true` strictly *after* all `await` calls complete.
-
-5. **Background-Thread `@State` Mutation in Timeline Replay & Async View Helpers (`App/Sources/UI/Screens/History/SessionDetailView.swift`, `LiveMeterView.swift`, `RoomMonitorView.swift`, `DecibelLabApp.swift`)**
-   - **Finding:** Under `SWIFT_VERSION = 5.0` / iOS 17 SDK, `View` isolates `body`—not helper methods—to `@MainActor`. In `SessionDetailView.toggleReplay()`, `Task { ... }` resumed after `Task.sleep(for: .milliseconds(250))` off the main actor and mutated `@State` (`selectedIndex`, `isReplaying`).
-   - **Fix:** Annotated `@MainActor` on `toggleReplay()` and `stopReplay()` and updated `replayTask = Task { @MainActor in ... }` (`SessionDetailView.swift` lines 445–475), and applied explicit `@MainActor` / `Task { @MainActor in ... }` annotations across async helper methods in `LiveMeterView.swift`, `RoomMonitorView.swift`, and `DecibelLabApp.swift`.
-
-6. **`DecibelArcGaugeView` `AngularGradient` Double Rotation & Spectrum Floor (`App/Sources/UI/Screens/Meter/LiveMeterView.swift`)**
-   - **Finding:** `DecibelArcGaugeView` applied `.stroke(AngularGradient(..., startAngle: .degrees(150), endAngle: .degrees(390)))` in unrotated `Circle().trim(from: 0, to: ...)` space (`0°..240°`) *before* `.rotationEffect(.degrees(150))`, clamping `0°..150°` to `zoneQuiet` green and preventing the arc from reaching `zoneExtreme` red at `130 dB`. Additionally, the 9-band FFT `BarMark` lacked an explicit `yStart:` anchor for the `20 dB` chart floor.
-   - **Fix (`LiveMeterView.swift` lines 560–567 & 739–759):** Changed `AngularGradient` to `startAngle: .degrees(0), endAngle: .degrees(240)` before `.rotationEffect(.degrees(150))`, and updated `BarMark` to use `yStart: .value("Floor", AppConstants.minDisplayDB), yEnd: .value("dB", band.decibels)`.
+6. **Accessibility, Sheet Safety & Export Temp Cleanup (`ThemeColors.swift`, `Typography.swift`, `OnboardingFlowView.swift`, `SessionHistoryView.swift`, `SessionDetailView.swift`, `SettingsView.swift`, `PaywallView.swift`, `QuickMeterWidget.swift`)**
+   - Added `accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled` support in `ThemeColors.swift`, `@Environment(\.accessibilityReduceMotion)` guards in `OnboardingFlowView.swift` and `DecibelArcGaugeView`, semantic Dynamic Type styles across all SwiftUI views and `QuickMeterWidget`, VoiceOver labels/hidden attributes, single-enum `.sheet(item:)` presentation in `SettingsView`/`PaywallView`, and pre-export temp file cleanup (`cleanupTempShareFile()`).
 
 ---
 
-## Architecture & Security Checks Verified
+## 2. Static Verification Checklist (Post-Final-Edit)
 
-- **`AVAudioEngine` & `Accelerate`/`vDSP` Safety:** `AudioTapBridge` (`@unchecked Sendable` + `NSLock`) copies PCM buffers into `[Float]` on the audio thread and hops via `Task { @MainActor [weak self] in ... }` without mutating `@MainActor` state inside the render tap; `removeTap(onBus: 0)` runs before `activeEngine.stop()`. `AcousticDSP` uses `vDSP_rmsqv`, `vDSP_hann_window`, `vDSP_vmul`, `vDSP_create_fftsetup`, `vDSP_ctoz`, `vDSP_fft_zrip`, and `vDSP_zvmags` with `defer { vDSP_destroy_fftsetup(fftSetup) }`.
-- **SwiftData, PDF/CSV/JSON & StoreKit 2:** `NoiseSession` and `NoiseSamplePoint` define default values and cascading relationships; `NoiseReportPDFService` uses `UIGraphicsPDFRenderer` (`612x792` bounds with pagination & footer), per-call `ISO8601DateFormatter` instances, RFC-4180 CSV quoting with leading `=,+,-,@,\t,\r` formula-injection escaping (checked raw and whitespace-trimmed), and UUID-deduplicated JSON backup/restore. `DMStoreManager` verifies `Transaction.currentEntitlements` (`revocationDate == nil` + expiration check) and `AppStore.sync()` restore; `PaywallView` injects `@Environment(\.modelContext)` into `DMSyncService.syncAll`; `ShareSheet` deletes temporary exported PDF/CSV/JSON files on dismiss; `AppRouter` uses `pendingPaywallAfterSheetDismiss` to avoid SwiftUI sheet collisions; unit tests use distinct named in-memory `ModelConfiguration` stores.
-
----
-
-## Static Verification Checklist (Post-Final-Edit)
-
-All checks passed via `python3` static verification on Ubuntu Linux after the final edits (**0 errors**):
-- **JSON & Assets (`6` JSON, `3` PNG):** Validated `App/Resources/Localizable.xcstrings`, `App/Resources/InfoPlist.xcstrings`, `App/Configuration.storekit`, `Assets.xcassets/Contents.json`, `AccentColor.colorset/Contents.json`, `AppIcon.appiconset/Contents.json`, and verified 3 `1024x1024` PNG icons (`AppIcon-Light-1024.png`, `AppIcon-Dark-1024.png`, `AppIcon-Tinted-1024.png`).
-- **XML & Project Config (`4` XML/plist + `<Scheme>` heredoc):** Validated `App/Info.plist`, `App/DecibelMeter.entitlements`, `WidgetExtension/Info.plist`, `WidgetExtension/WidgetExtension.entitlements`, and the `textwrap.dedent`-cleaned `<Scheme>` heredoc in `scripts/generate_project.rb`.
-- **Swift Delimiters & Rules (`31` `.swift` files):** Verified comment- and string-aware `{}`/`()`/`[]` balance across `4` `Shared/`, `8` `Core/`, `14` `UI/`, `2` `WidgetExtension/`, and `3` `Tests/` files; confirmed `0` `Dictionary(uniqueKeysWithValues:)`, `0` `String(localized:)` outside `Shared/L10n.swift`, `0` `TODO`/`FIXME`, `0` 1-arg `.onChange` usages, clean Widget isolation (`Shared/` symbols only, `Color.clear` for `.accessoryCircular` & `.accessoryRectangular`), and consistent identifiers (`com.helpfulbench.decibelmeter`, `com.helpfulbench.decibelmeter.widgets`, `group.com.helpfulbench.decibelmeter`, `decibellab`, `9S62582432`, `pro_lifetime_v1`, `pro_annual_v1`, `DecibelMeter.xcodeproj`).
-- **Localization (`295` keys / `352` calls):** Verified 100% EN+VI coverage, non-empty UTF-8 values, `0` unused/missing keys, and 100% matching format specifiers & argument counts across all `L10n.tr(...)` calls and `App/Resources/Localizable.xcstrings`.
+All checks passed via `python3` and compliance scripts on Ubuntu Linux after the final edits:
+- **Swift Files (`33` `.swift` files):** Verified lexer-backed delimiter balance across `4` `Shared/`, `8` `Core/`, `15` `UI/`, `2` `WidgetExtension/`, and `4` `Tests/` files; confirmed `0` `Dictionary(uniqueKeysWithValues:)`, `0` `String(localized:)` outside `Shared/L10n.swift`, `0` `TODO`/`FIXME`, `0` 1-arg `.onChange`, strict Widget isolation (`SwiftUI` + `WidgetKit` + `Shared/` only, `Color.clear` for Lock Screen widgets), and zero legacy non-HelpfulBench bundle IDs or `.app` domains.
+- **Localization (`317` UI keys + `2` InfoPlist keys × `23` locales):** `0` missing keys, `0` unused keys, `0` empty values, `0` format-specifier mismatches.
+- **Privacy Manifests & Compliance Scripts:** `validate-privacy-manifest.py` exited `0` for both `App/Resources/PrivacyInfo.xcprivacy` and `WidgetExtension/PrivacyInfo.xcprivacy`; `app-store-compliance-guard.sh decibel-meter-ios` reported `CLEAR.` (`critical=0 high=1 medium=1`); `accessibility-audit.py decibel-meter-ios` reported `critical=0 high=0` (`medium=42` strictly in `NoiseReportPDFService.swift` print PDF renderer, `0` UI/Widget medium findings).

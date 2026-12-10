@@ -192,10 +192,16 @@ private struct RootContainerView: View {
                     storeManager: storeManager,
                     modelContext: modelContext
                 )
+            } else if newPhase == .background {
+                WidgetSyncService.syncAll(
+                    scanner: scanner,
+                    storeManager: storeManager,
+                    modelContext: modelContext
+                )
             }
         }
         .onChange(of: preferences.selectedLanguageCode) { _, _ in
-            storeManager.refreshLocalizedCopy()
+            storeManager.refreshLocalizedCopy(locale: preferences.effectiveLocale)
             WidgetSyncService.syncAll(
                 scanner: scanner,
                 storeManager: storeManager,
@@ -214,7 +220,7 @@ private struct RootContainerView: View {
 
         if shouldSeedDemoData {
             preferences.useDemoLibrary = true
-            DemoDataSeeder.seedIfNeeded(into: modelContext, forceReset: true)
+            DemoDataSeeder.seedIfNeeded(into: modelContext, forceReset: true, locale: preferences.effectiveLocale)
             scanner.startScan(
                 preferences: preferences,
                 storeManager: storeManager,

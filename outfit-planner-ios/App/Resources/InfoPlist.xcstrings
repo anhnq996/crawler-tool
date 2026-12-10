@@ -5,13 +5,139 @@
       "comment" : "Home screen display name for ClosetCraft",
       "extractionState" : "manual",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ClosetCraft"
           }
         },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
         "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ClosetCraft"
@@ -23,16 +149,142 @@
       "comment" : "Camera permission prompt for photographing garments and on-device cutout",
       "extractionState" : "manual",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft používá fotoaparát k fotografování oblečení a soukromému odstranění pozadí přímo v zařízení. Fotografie se nikam neodesílají."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft bruger dit kamera til at fotografere tøj og fjerne baggrunde privat på din enhed. Billeder bliver aldrig uploadet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft verwendet deine Kamera, um Kleidungsstücke zu fotografieren und Hintergründe privat auf dem Gerät zu entfernen. Fotos werden niemals hochgeladen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ClosetCraft uses your camera to photograph garments and remove backgrounds privately on your device. Photos are never uploaded."
           }
         },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft uses your camera to photograph garments and remove backgrounds privately on your device. Photos are never uploaded."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft usa tu cámara para fotografiar prendas y quitar fondos de forma privada en tu dispositivo. Las fotos nunca se suben."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft käyttää kameraasi vaatteiden kuvaamiseen ja taustan poistamiseen yksityisesti laitteellasi. Kuvia ei koskaan ladata pilveen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft utilise votre appareil photo pour photographier vos vêtements et supprimer l'arrière-plan en toute confidentialité sur l'appareil. Les photos ne sont jamais envoyées."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft menggunakan kamera Anda untuk memotret pakaian dan menghapus latar belakang secara pribadi di perangkat. Foto tidak pernah diunggah."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft usa la fotocamera per fotografare i capi e rimuovere gli sfondi privatamente sul dispositivo. Le foto non vengono mai caricate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraftは衣類を撮影し、端末上でプライベートに背景を切り抜くためにカメラを使用します。写真がアップロードされることはありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft는 의류를 촬영하고 기기에서 안전하게 배경을 제거하기 위해 카메라를 사용합니다. 사진은 절대 업로드되지 않습니다."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft bruker kameraet ditt til å fotografere plagg og fjerne bakgrunner privat på enheten din. Bilder blir aldri lastet opp."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft gebruikt je camera om kleding te fotograferen en achtergronden privé op je apparaat te verwijderen. Foto's worden nooit geüpload."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft używa aparatu do fotografowania ubrań i prywatnego usuwania tła na urządzeniu. Zdjęcia nigdy nie są nigdzie wysyłane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ClosetCraft usa sua câmera para fotografar roupas e remover o fundo com privacidade no aparelho. Suas fotos nunca são enviadas."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ClosetCraft utiliza a câmara para fotografar peças e remover fundos de forma privada no dispositivo. As fotografias nunca são carregadas."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft använder din kamera för att fotografera plagg och ta bort bakgrunder privat på enheten. Foton laddas aldrig upp."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft ใช้กล้องของคุณเพื่อถ่ายภาพเสื้อผ้าและลบพื้นหลังอย่างเป็นส่วนตัวบนอุปกรณ์ของคุณ รูปภาพจะไม่ถูกอัปโหลด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft, kıyafetlerin fotoğrafını çekmek ve arka planları cihazınızda gizlilikle kaldırmak için kameranızı kullanır. Fotoğraflar asla yüklenmez."
+          }
+        },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ClosetCraft chỉ dùng camera để chụp trang phục và tách nền trực tiếp trên thiết bị. Ảnh không bao giờ được tải lên máy chủ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft 使用相机拍摄衣物并在设备本地私密抠图。照片绝不会上传。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft 使用相機拍攝衣物並在裝置本地私密去背。照片絕不會上傳。"
           }
         }
       }
@@ -41,16 +293,142 @@
       "comment" : "Photo library permission prompt for importing garment photos",
       "extractionState" : "manual",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft přistupuje k vámi vybraným fotografiím, aby přidal oblečení do místního šatníku. Vaše knihovna se nikdy neprohledává ani neodesílá."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft får adgang til dine valgte fotos for at tilføje tøj til dit lokale digitale klædeskab. Dit bibliotek bliver aldrig scannet eller uploadet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft greift auf ausgewählte Fotos zu, um Kleidungsstücke zu deinem lokalen Kleiderschrank hinzuzufügen. Deine Mediathek wird nie gescannt oder hochgeladen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ClosetCraft accesses your selected photos to add garments to your local digital closet. Your library is never scanned or uploaded."
           }
         },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft accesses your selected photos to add garments to your local digital wardrobe. Your library is never scanned or uploaded."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft accede a las fotos que elijas para añadir prendas a tu armario digital local. Tu fototeca nunca se escanea ni se sube."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft käyttää valitsemiasi kuvia lisätäkseen vaatteita paikalliseen vaatekaappiisi. Kirjastoasi ei koskaan skannata tai ladata pilveen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft accède aux photos sélectionnées pour ajouter des vêtements à votre garde-robe locale. Votre photothèque n'est jamais analysée ni envoyée."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft mengakses foto pilihan Anda untuk menambahkan pakaian ke lemari digital lokal. Galeri Anda tidak pernah dipindai atau diunggah."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft accede alle foto selezionate per aggiungere capi al tuo guardaroba digitale locale. La libreria non viene mai scansionata né caricata."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraftは選択した写真にアクセスし、ローカルのデジタルクローゼットに衣類を追加します。ライブラリがスキャン・アップロードされることはありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft는 선택한 사진에 접근하여 로컬 디지털 옷장에 의류를 추가합니다. 보관함은 절대 스캔되거나 업로드되지 않습니다."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft får tilgang til valgte bilder for å legge plagg til i ditt lokale digitale klesskap. Biblioteket ditt blir aldri skannet eller lastet opp."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft opent door jou gekozen foto's om kleding aan je lokale digitale kledingkast toe te voegen. Je bibliotheek wordt nooit gescand of geüpload."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft uzyskuje dostęp tylko do wybranych zdjęć, aby dodać ubrania do lokalnej szafy. Twoja biblioteka nigdy nie jest skanowana ani wysyłana."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ClosetCraft acessa apenas as fotos selecionadas para adicionar peças ao seu guarda-roupa digital local. Sua biblioteca nunca é escaneada nem enviada."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ClosetCraft acede às fotografias selecionadas para adicionar peças ao seu guarda-roupa digital local. A sua biblioteca nunca é analisada nem carregada."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft kommer åt dina valda foton för att lägga till plagg i din lokala digitala garderob. Ditt bibliotek skannas eller laddas aldrig upp."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft เข้าถึงเฉพาะรูปภาพที่คุณเลือกเพื่อเพิ่มเสื้อผ้าลงในตู้เสื้อผ้าดิจิทัลบนเครื่อง คลังภาพของคุณจะไม่ถูกสแกนหรืออัปโหลด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft, yerel dijital gardırobunuza kıyafet eklemek için yalnızca seçtiğiniz fotoğraflara erişir. Arşiviniz asla taranmaz veya yüklenmez."
+          }
+        },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ClosetCraft chỉ truy cập ảnh bạn chọn để thêm trang phục vào tủ đồ trên thiết bị. Thư viện ảnh của bạn không bao giờ bị quét hay tải lên."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft 仅访问您选定的照片以将衣物添加到本地数字衣橱。绝不会扫描或上传您的相册。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft 僅存取您選取的照片以將衣物新增至本機數位衣櫥。絕不會掃描或上傳您的相簿。"
           }
         }
       }

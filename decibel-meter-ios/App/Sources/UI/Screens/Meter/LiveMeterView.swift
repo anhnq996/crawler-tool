@@ -43,6 +43,7 @@ public struct LiveMeterView: View {
 
                         gaugeCard
                         safetyGuidanceCard
+                        informationalDisclaimerCard
                         weightingAndResponseCard
                         metricsGridCard
                         liveTimelineChartCard
@@ -315,6 +316,27 @@ public struct LiveMeterView: View {
         }
     }
 
+    private var informationalDisclaimerCard: some View {
+        CardSurface(padding: 12, cornerRadius: 14) {
+            HStack(alignment: .top, spacing: 10) {
+                Image(systemName: "info.circle.fill")
+                    .font(.subheadline)
+                    .foregroundStyle(ThemeColors.brandPrimary)
+                    .accessibilityHidden(true)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(L10n.tr("Indicative Acoustic Measurements Only", locale: locale))
+                        .font(AppTypography.captionBold)
+                        .foregroundStyle(ThemeColors.textPrimary)
+                    Text(L10n.tr("iPhone microphone readings are indicative estimates only — not a certified Type 1 or Type 2 sound level meter, an official NIOSH/OSHA occupational safety compliance instrument, or a medical hearing device.", locale: locale))
+                        .font(.caption2)
+                        .foregroundStyle(ThemeColors.textSecondary)
+                }
+            }
+            .accessibilityElement(children: .combine)
+        }
+    }
+
     // MARK: - Weighting & Response Speed Toggles
 
     private var weightingAndResponseCard: some View {
@@ -555,6 +577,7 @@ public struct LiveMeterView: View {
                 .padding(.horizontal, 4)
                 .padding(.vertical, 6)
                 .background(ThemeColors.elevatedSurface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .accessibilityHidden(true)
 
                 // 9-Band Octave Spectrum Chart
                 Chart(meterEngine.bandLevels) { band in
@@ -701,6 +724,7 @@ public struct LiveMeterView: View {
 
 private struct DecibelArcGaugeView: View {
     @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     let decibels: Double
     let thresholdDB: Double
@@ -756,7 +780,7 @@ private struct DecibelArcGaugeView: View {
                     .rotationEffect(.degrees(150))
                     .frame(width: ringSize, height: ringSize)
                     .position(center)
-                    .animation(.easeOut(duration: 0.14), value: normalized)
+                    .animation(reduceMotion ? nil : .easeOut(duration: 0.14), value: normalized)
 
                 // Threshold reference marker on arc
                 Circle()
@@ -794,6 +818,9 @@ private struct DecibelArcGaugeView: View {
                 .position(x: center.x, y: center.y + radius * 0.72)
             }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(L10n.tr("Sound Level Gauge", locale: locale))
+        .accessibilityValue(String(format: "%.1f %@", decibels, unit))
     }
 }
 
@@ -835,7 +862,7 @@ public struct SaveSessionSheetView: View {
                             Label(L10n.tr("Free Limit Reached (5/5 Saved Sessions)", locale: locale), systemImage: "lock.fill")
                                 .font(AppTypography.cardTitle)
                                 .foregroundStyle(ThemeColors.zoneLoud)
-                            Text(L10n.tr("Unlock DecibelLab Pro once ($8.99 Lifetime) for unlimited session logs, PDF Evidence Reports, and Monitor alerts.", locale: locale))
+                            Text(L10n.tr("Unlock DecibelLab Pro once (%@ Lifetime) for unlimited session logs, PDF Evidence Reports, and Monitor alerts.", locale: locale, arguments: [storeManager.lifetimePriceDisplay]))
                                 .font(AppTypography.caption)
                                 .foregroundStyle(ThemeColors.textSecondary)
                             Button {

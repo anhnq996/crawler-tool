@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// Accessible editorial Dynamic Type and tabular numeric typography tokens for ClosetCraft.
+/// Accessible editorial Dynamic Type and tabular numeric typography styles for ClosetCraft.
 enum ClosetTypography {
-    static let editorialHero = Font.system(size: 30, weight: .bold, design: .serif)
-    static let editorialTitle = Font.system(size: 22, weight: .semibold, design: .serif)
-    static let heroMetric = Font.system(size: 32, weight: .bold, design: .rounded)
-    static let compactMetric = Font.system(size: 22, weight: .bold, design: .rounded)
+    static let editorialHero = Font.system(.title, design: .serif).weight(.bold)
+    static let editorialTitle = Font.system(.title2, design: .serif).weight(.semibold)
+    static let heroMetric = Font.system(.largeTitle, design: .rounded).weight(.bold)
+    static let compactMetric = Font.system(.title2, design: .rounded).weight(.bold)
     static let sectionTitle = Font.title3.weight(.semibold)
     static let cardTitle = Font.headline.weight(.semibold)
     static let garmentTitle = Font.subheadline.weight(.semibold)

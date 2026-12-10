@@ -90,9 +90,17 @@ public enum DocumentImportHelper {
     public static func imagesFromPhotoPickerItems(_ items: [PhotosPickerItem]) async -> [UIImage] {
         var result: [UIImage] = []
         for item in items {
-            if let data = try? await item.loadTransferable(type: Data.self),
-               let image = UIImage(data: data) {
-                result.append(DocumentImageProcessor.normalizedUpImage(image))
+            if let data = try? await item.loadTransferable(type: Data.self) {
+                autoreleasepool {
+                    if let image = UIImage(data: data) {
+                        let normalized = DocumentImageProcessor.normalizedUpImage(image)
+                        let bounded = DocumentImageProcessor.downsample(
+                            normalized,
+                            maxDimension: PDFExportDPI.archival300.maxPixelDimension
+                        )
+                        result.append(bounded)
+                    }
+                }
             }
         }
         return result
@@ -110,14 +118,24 @@ public enum DocumentImportHelper {
                let pdfDoc = PDFDocument(url: url) {
                 let pageLimit = min(pdfDoc.pageCount, maxPagesPerPDF)
                 for idx in 0..<pageLimit {
-                    guard let page = pdfDoc.page(at: idx) else { continue }
-                    if let rendered = renderPDFPage(page) {
-                        result.append(rendered)
+                    autoreleasepool {
+                        guard let page = pdfDoc.page(at: idx) else { return }
+                        if let rendered = renderPDFPage(page) {
+                            result.append(rendered)
+                        }
                     }
                 }
-            } else if let data = try? Data(contentsOf: url),
-                      let image = UIImage(data: data) {
-                result.append(DocumentImageProcessor.normalizedUpImage(image))
+            } else if let data = try? Data(contentsOf: url) {
+                autoreleasepool {
+                    if let image = UIImage(data: data) {
+                        let normalized = DocumentImageProcessor.normalizedUpImage(image)
+                        let bounded = DocumentImageProcessor.downsample(
+                            normalized,
+                            maxDimension: PDFExportDPI.archival300.maxPixelDimension
+                        )
+                        result.append(bounded)
+                    }
+                }
             }
         }
         return result
@@ -158,6 +176,7 @@ public enum ScannerSourceAction: Sendable {
 
 public struct ScannerFallbackSheetView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     public let canUseCamera: Bool
     public let onSelectAction: @MainActor (ScannerSourceAction) -> Void
@@ -179,17 +198,18 @@ public struct ScannerFallbackSheetView: View {
                             onSelectAction(.camera)
                             dismiss()
                         } label: {
-                            Label(L10n.tr("Scan with Camera"), systemImage: "camera.viewfinder")
+                            Label(L10n.tr("Scan with Camera", locale: locale), systemImage: "camera.viewfinder")
                                 .foregroundStyle(ThemeColors.brandPrimary)
                         }
                     } else {
                         HStack(spacing: 12) {
                             Image(systemName: "camera.metering.unknown")
                                 .foregroundStyle(ThemeColors.amberSeal)
+                                .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 3) {
-                                Text(L10n.tr("Camera Scanner Unavailable Here"))
+                                Text(L10n.tr("Camera Scanner Unavailable Here", locale: locale))
                                     .font(AppTypography.cardTitle)
-                                Text(L10n.tr("Document camera requires a physical iPhone or iPad camera. Import photos, PDFs, or generate a sample scan below."))
+                                Text(L10n.tr("Document camera requires a physical iPhone or iPad camera. Import photos, PDFs, or generate a sample scan below.", locale: locale))
                                     .font(AppTypography.caption)
                                     .foregroundStyle(ThemeColors.textSecondary)
                             }
@@ -201,33 +221,33 @@ public struct ScannerFallbackSheetView: View {
                         onSelectAction(.photos)
                         dismiss()
                     } label: {
-                        Label(L10n.tr("Import from Photos"), systemImage: "photo.on.rectangle.angled")
+                        Label(L10n.tr("Import from Photos", locale: locale), systemImage: "photo.on.rectangle.angled")
                     }
 
                     Button {
                         onSelectAction(.files)
                         dismiss()
                     } label: {
-                        Label(L10n.tr("Import PDF or Image File"), systemImage: "folder.badge.plus")
+                        Label(L10n.tr("Import PDF or Image File", locale: locale), systemImage: "folder.badge.plus")
                     }
 
                     Button {
                         onSelectAction(.sample)
                         dismiss()
                     } label: {
-                        Label(L10n.tr("Create Sample Scanned Document"), systemImage: "doc.badge.plus")
+                        Label(L10n.tr("Create Sample Scanned Document", locale: locale), systemImage: "doc.badge.plus")
                     }
                 } header: {
-                    Text(L10n.tr("Add Document Source"))
+                    Text(L10n.tr("Add Document Source", locale: locale))
                 } footer: {
-                    Text(L10n.tr("All imported images and PDFs are processed 100% locally on your device."))
+                    Text(L10n.tr("All imported images and PDFs are processed 100% locally on your device.", locale: locale))
                 }
             }
-            .navigationTitle(L10n.tr("New Scan"))
+            .navigationTitle(L10n.tr("New Scan", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L10n.tr("Cancel")) {
+                    Button(L10n.tr("Cancel", locale: locale)) {
                         dismiss()
                     }
                 }

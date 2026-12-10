@@ -4,6 +4,7 @@ import SwiftUI
 /// Calm 3-step onboarding with explicit medical companion disclaimer (never implies camera/finger BP sensing),
 /// zero forced login, and optional reminder & sample data setup.
 struct OnboardingFlowView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.modelContext) private var modelContext
     @Environment(\.locale) private var locale
     @Environment(AppPreferences.self) private var preferences
@@ -28,7 +29,7 @@ struct OnboardingFlowView: View {
                             Capsule(style: .continuous)
                                 .fill(index == currentPage ? ThemeColors.brandPrimary : ThemeColors.bgSubtle)
                                 .frame(width: index == currentPage ? 26 : 8, height: 6)
-                                .animation(.spring(response: 0.34, dampingFraction: 0.84), value: currentPage)
+                                .animation(reduceMotion ? nil : .spring(response: 0.34, dampingFraction: 0.84), value: currentPage)
                         }
                     }
 
@@ -37,8 +38,12 @@ struct OnboardingFlowView: View {
                     if currentPage < totalPages - 1 {
                         Button(L10n.tr("Skip", locale: locale)) {
                             HapticEngine.selection()
-                            withAnimation(.spring(response: 0.36, dampingFraction: 0.86)) {
+                            if reduceMotion {
                                 currentPage = totalPages - 1
+                            } else {
+                                withAnimation(.spring(response: 0.36, dampingFraction: 0.86)) {
+                                    currentPage = totalPages - 1
+                                }
                             }
                         }
                         .font(.subheadline.weight(.semibold))
@@ -62,8 +67,12 @@ struct OnboardingFlowView: View {
                     if currentPage < totalPages - 1 {
                         Button {
                             HapticEngine.impact(.light)
-                            withAnimation(.spring(response: 0.36, dampingFraction: 0.84)) {
+                            if reduceMotion {
                                 currentPage += 1
+                            } else {
+                                withAnimation(.spring(response: 0.36, dampingFraction: 0.84)) {
+                                    currentPage += 1
+                                }
                             }
                         } label: {
                             HStack(spacing: 8) {
@@ -150,7 +159,7 @@ struct OnboardingFlowView: View {
                 // Headline & Value Prop
                 VStack(spacing: 10) {
                     Text(L10n.tr("Calm, Private Blood Pressure Tracking", locale: locale))
-                        .font(.system(size: 28, weight: .bold, design: .rounded))
+                        .font(.system(.title, design: .rounded).weight(.bold))
                         .multilineTextAlignment(.center)
                         .foregroundStyle(ThemeColors.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -177,6 +186,11 @@ struct OnboardingFlowView: View {
                     Text(L10n.tr("PulseLog does NOT measure blood pressure through your phone's camera or finger. Use a validated upper-arm or wrist cuff monitor, then log manually or scan the monitor screen.", locale: locale))
                         .font(.caption)
                         .foregroundStyle(ThemeColors.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    Text(L10n.tr("AHA / ACC classifications are for informational reference only, not a medical diagnosis.", locale: locale))
+                        .font(.caption2)
+                        .foregroundStyle(ThemeColors.textTertiary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -231,7 +245,7 @@ struct OnboardingFlowView: View {
 
                 VStack(spacing: 10) {
                     Text(L10n.tr("Snap Your Monitor & Share With Your Doctor", locale: locale))
-                        .font(.system(size: 28, weight: .bold, design: .rounded))
+                        .font(.system(.title, design: .rounded).weight(.bold))
                         .multilineTextAlignment(.center)
                         .foregroundStyle(ThemeColors.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -296,7 +310,7 @@ struct OnboardingFlowView: View {
                     }
 
                     Text(L10n.tr("Daily Check-in Reminders", locale: locale))
-                        .font(.system(size: 28, weight: .bold, design: .rounded))
+                        .font(.system(.title, design: .rounded).weight(.bold))
                         .multilineTextAlignment(.center)
                         .foregroundStyle(ThemeColors.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -399,9 +413,14 @@ struct OnboardingFlowView: View {
         )
 
         HapticEngine.success()
-        withAnimation(.spring(response: 0.4, dampingFraction: 0.86)) {
+        if reduceMotion {
             preferences.hasAcknowledgedMedicalDisclaimer = true
             preferences.hasCompletedOnboarding = true
+        } else {
+            withAnimation(.spring(response: 0.4, dampingFraction: 0.86)) {
+                preferences.hasAcknowledgedMedicalDisclaimer = true
+                preferences.hasCompletedOnboarding = true
+            }
         }
     }
 }

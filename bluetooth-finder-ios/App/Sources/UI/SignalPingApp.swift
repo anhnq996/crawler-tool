@@ -245,7 +245,8 @@ private struct RootContainerView: View {
             )
         }
         .onChange(of: preferences.selectedLanguageCode) { _, _ in
-            storeManager.refreshLocalizedCopy()
+            storeManager.refreshLocalizedCopy(locale: preferences.effectiveLocale)
+            bleScanner.refreshLocalizedMessages(locale: preferences.effectiveLocale)
             SignalPingSyncService.syncAll(
                 preferences: preferences,
                 isPro: storeManager.isPro,

@@ -158,7 +158,7 @@ private struct QuickMeterWidgetEntryView: View {
                     if let db = primaryDB {
                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                             Text(String(format: "%.1f", db))
-                                .font(.system(size: 30, weight: .bold, design: .rounded))
+                                .font(.system(.title, design: .rounded).weight(.bold))
                                 .monospacedDigit()
                                 .foregroundStyle(.white)
                                 .lineLimit(1)
@@ -290,19 +290,27 @@ private struct QuickMeterWidgetEntryView: View {
             if snapshot.isPro, let db = primaryDB {
                 VStack(spacing: 0) {
                     Text(String(format: "%.0f", db))
-                        .font(.system(size: 17, weight: .bold, design: .rounded))
+                        .font(.system(.headline, design: .rounded).weight(.bold))
                         .monospacedDigit()
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                     Text("dB")
-                        .font(.system(size: 9, weight: .bold))
+                        .font(.caption2.weight(.bold))
                         .opacity(0.8)
+                        .minimumScaleFactor(0.7)
                 }
             } else {
                 Image(systemName: "waveform.circle.fill")
                     .font(.title3)
+                    .accessibilityHidden(true)
             }
         }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(
+            snapshot.isPro && primaryDB != nil
+                ? String(format: "%.0f %@", primaryDB ?? 0, snapshot.activeWeighting.shortUnit)
+                : AppConstants.appName
+        )
         .widgetURL(snapshot.isPro ? AppConstants.deepLinkMeterURL : AppConstants.deepLinkPaywallURL)
     }
 

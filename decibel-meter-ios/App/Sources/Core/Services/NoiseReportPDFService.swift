@@ -499,7 +499,7 @@ public enum NoiseReportPDFService {
                 cgContext.restoreGState()
 
                 let notice = L10n.tr(
-                    "Generated on-device by DecibelLab · Informational acoustic log; not a Type 1 legal sound meter.",
+                    "Generated on-device by DecibelLab · Indicative log only; not a Type 1/2 SLM, NIOSH/OSHA, or medical device.",
                     locale: locale
                 )
                 let noticeAttrs: [NSAttributedString.Key: Any] = [
@@ -878,7 +878,7 @@ public enum NoiseReportPDFService {
                 .paragraphStyle: leftWrapStyle
             ]
             L10n.tr(
-                "DecibelLab computes calibrated sound levels using built-in iOS MEMS microphone hardware and Accelerate vDSP filters. Readings are intended for personal, environmental, and informational documentation rather than certified Class 1 legal compliance.",
+                "DecibelLab computes indicative sound levels using built-in iOS MEMS microphone hardware and Accelerate vDSP filters. Readings are for personal and informational reference only — not a certified Type 1 or Type 2 sound level meter, official NIOSH/OSHA occupational safety compliance instrument, or medical hearing device.",
                 locale: locale
             ).draw(
                 in: CGRect(x: disclaimerRect.minX + 10, y: disclaimerRect.minY + 21, width: contentWidth - 20, height: 36),

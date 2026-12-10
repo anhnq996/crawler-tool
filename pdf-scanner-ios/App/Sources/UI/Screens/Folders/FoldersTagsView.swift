@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 public struct FoldersTagsView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -68,23 +69,24 @@ public struct FoldersTagsView: View {
                                 Image(systemName: "doc.on.doc.fill")
                                     .font(.title3)
                                     .foregroundStyle(ThemeColors.brandPrimary)
+                                    .accessibilityHidden(true)
                             }
 
                             VStack(alignment: .leading, spacing: 3) {
                                 HStack(spacing: 6) {
-                                    Text(L10n.tr("Merge Documents into One PDF"))
+                                    Text(L10n.tr("Merge Documents into One PDF", locale: locale))
                                         .font(AppTypography.sectionHeader)
                                         .foregroundStyle(ThemeColors.textPrimary)
                                     if !storeManager.canMergePDFs() {
-                                        Text(L10n.tr("PRO"))
-                                            .font(.system(size: 10, weight: .bold, design: .rounded))
+                                        Text(L10n.tr("PRO", locale: locale))
+                                            .font(AppTypography.badge)
                                             .padding(.horizontal, 6)
                                             .padding(.vertical, 2)
                                             .background(ThemeColors.brandPrimary.opacity(0.16), in: Capsule())
                                             .foregroundStyle(ThemeColors.brandPrimary)
                                     }
                                 }
-                                Text(L10n.tr("Combine 2 or more scanned documents in custom order with zero watermarks."))
+                                Text(L10n.tr("Combine 2 or more scanned documents in custom order with zero watermarks.", locale: locale))
                                     .font(AppTypography.caption)
                                     .foregroundStyle(ThemeColors.textSecondary)
                             }
@@ -93,19 +95,20 @@ public struct FoldersTagsView: View {
                             Image(systemName: "chevron.right")
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(ThemeColors.textSecondary)
+                                .accessibilityHidden(true)
                         }
                         .padding(.vertical, 4)
                     }
                     .buttonStyle(.plain)
                     .disabled(documents.count < 2)
                 } header: {
-                    Text(L10n.tr("PDF Tools"))
+                    Text(L10n.tr("PDF Tools", locale: locale))
                 }
 
                 // Folders Section
                 Section {
                     if folders.isEmpty {
-                        Text(L10n.tr("No folders yet. Create folders to organize invoices, IDs, and receipts."))
+                        Text(L10n.tr("No folders yet. Create folders to organize invoices, IDs, and receipts.", locale: locale))
                             .font(AppTypography.caption)
                             .foregroundStyle(ThemeColors.textSecondary)
                     } else {
@@ -116,12 +119,13 @@ public struct FoldersTagsView: View {
                                     .foregroundStyle(ThemeColors.fromHex(folder.colorHex))
                                     .frame(width: 34, height: 34)
                                     .background(ThemeColors.fromHex(folder.colorHex).opacity(0.14), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                                    .accessibilityHidden(true)
 
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(folder.name)
                                         .font(AppTypography.cardTitle)
                                         .foregroundStyle(ThemeColors.textPrimary)
-                                    Text(L10n.tr("%d document(s)", folder.documents.count))
+                                    Text(L10n.tr("%d document(s)", locale: locale, arguments: [folder.documents.count]))
                                         .font(AppTypography.caption)
                                         .foregroundStyle(ThemeColors.textSecondary)
                                 }
@@ -135,22 +139,23 @@ public struct FoldersTagsView: View {
                                         .foregroundStyle(ThemeColors.textSecondary)
                                 }
                                 .buttonStyle(.plain)
+                                .accessibilityLabel(L10n.tr("Edit %@", locale: locale, arguments: [folder.name]))
                             }
                             .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                                 Button(role: .destructive) {
                                     deleteFolder(folder)
                                 } label: {
-                                    Label(L10n.tr("Delete"), systemImage: "trash")
+                                    Label(L10n.tr("Delete", locale: locale), systemImage: "trash")
                                 }
                             }
                         }
                     }
                 } header: {
                     HStack {
-                        Text(L10n.tr("Folders"))
+                        Text(L10n.tr("Folders", locale: locale))
                         Spacer()
                         if !storeManager.isPro {
-                            Text(L10n.tr("%d/%d Free", folders.count, AppConstants.freeFolderLimit))
+                            Text(L10n.tr("%d/%d Free", locale: locale, arguments: [folders.count, AppConstants.freeFolderLimit]))
                                 .font(AppTypography.badge)
                                 .foregroundStyle(ThemeColors.textSecondary)
                         }
@@ -158,9 +163,9 @@ public struct FoldersTagsView: View {
                 }
 
                 // Tags Section
-                Section(L10n.tr("Tags")) {
+                Section(L10n.tr("Tags", locale: locale)) {
                     if tagCounts.isEmpty {
-                        Text(L10n.tr("Add tags inside Document Info to group scans across folders."))
+                        Text(L10n.tr("Add tags inside Document Info to group scans across folders.", locale: locale))
                             .font(AppTypography.caption)
                             .foregroundStyle(ThemeColors.textSecondary)
                     } else {
@@ -183,6 +188,7 @@ public struct FoldersTagsView: View {
                                             )
                                     }
                                     .buttonStyle(.plain)
+                                    .accessibilityAddTraits(isSelected ? [.isSelected] : [])
                                 }
                             }
                             .padding(.vertical, 4)
@@ -198,13 +204,14 @@ public struct FoldersTagsView: View {
                                             Text(doc.title)
                                                 .font(AppTypography.cardTitle)
                                                 .foregroundStyle(ThemeColors.textPrimary)
-                                            Text(L10n.tr("%d page(s)", doc.pages.count))
+                                            Text(L10n.tr("%d page(s)", locale: locale, arguments: [doc.pages.count]))
                                                 .font(AppTypography.caption)
                                                 .foregroundStyle(ThemeColors.textSecondary)
                                         }
                                         Spacer()
                                         Image(systemName: "arrow.up.right.square")
                                             .foregroundStyle(ThemeColors.brandPrimary)
+                                            .accessibilityHidden(true)
                                     }
                                 }
                             }
@@ -214,7 +221,7 @@ public struct FoldersTagsView: View {
             }
             .scrollContentBackground(.hidden)
             .background(ThemeColors.appBackground.ignoresSafeArea())
-            .navigationTitle(L10n.tr("Folders & Merge"))
+            .navigationTitle(L10n.tr("Folders & Merge", locale: locale))
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -224,7 +231,7 @@ public struct FoldersTagsView: View {
                             router.showPaywall = true
                         }
                     } label: {
-                        Label(L10n.tr("New Folder"), systemImage: "folder.badge.plus")
+                        Label(L10n.tr("New Folder", locale: locale), systemImage: "folder.badge.plus")
                     }
                 }
             }

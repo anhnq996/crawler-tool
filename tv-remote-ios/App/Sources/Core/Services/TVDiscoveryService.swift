@@ -15,6 +15,7 @@ public final class TVDiscoveryService {
     private var browsers: [NWBrowser] = []
     private var scanTask: Task<Void, Never>?
     private var resolveTasks: [Task<Void, Never>] = []
+    private var resolvedEndpoints = Set<NWEndpoint>()
 
     public init() {}
 
@@ -57,6 +58,7 @@ public final class TVDiscoveryService {
             browser.cancel()
         }
         browsers = []
+        resolvedEndpoints.removeAll()
         isScanning = false
     }
 
@@ -142,6 +144,7 @@ public final class TVDiscoveryService {
     }
 
     private func resolveBonjourEndpoint(_ endpoint: NWEndpoint, serviceName: String, brand: TVBrand) {
+        guard resolvedEndpoints.insert(endpoint).inserted else { return }
         let task = Task { [weak self] in
             guard let resolvedIP = await Self.resolveEndpointToIPv4(endpoint) else { return }
             guard let self, !Task.isCancelled else { return }
@@ -305,7 +308,7 @@ public final class TVDiscoveryService {
     }
 
     private static func performSSDPSearch(timeoutSeconds: Double) async -> [DiscoveredTV] {
-        await Task.detached(priority: .utility) {
+        let searchTask = Task.detached(priority: .utility) { () -> [DiscoveredTV] in
             let fd = Darwin.socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP)
             guard fd >= 0 else { return [] }
             defer { Darwin.close(fd) }
@@ -320,7 +323,9 @@ public final class TVDiscoveryService {
             addr.sin_len = UInt8(MemoryLayout<sockaddr_in>.size)
             addr.sin_family = sa_family_t(AF_INET)
             addr.sin_port = AppConstants.ssdpPort.bigEndian
-            addr.sin_addr.s_addr = inet_addr(AppConstants.ssdpMulticastHost)
+            guard inet_pton(AF_INET, AppConstants.ssdpMulticastHost, &addr.sin_addr) == 1 else {
+                return []
+            }
 
             let queries = [
                 "roku:ecp",
@@ -383,7 +388,12 @@ public final class TVDiscoveryService {
             }
 
             return results
-        }.value
+        }
+        return await withTaskCancellationHandler {
+            await searchTask.value
+        } onCancel: {
+            searchTask.cancel()
+        }
     }
 
     // MARK: - Pure Static SSDP Parser (Unit-Testable)

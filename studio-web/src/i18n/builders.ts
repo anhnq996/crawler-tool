@@ -6,9 +6,23 @@ import type { ComparisonContent } from '@/templates/ComparisonPage'
 import type { ToolContent } from '@/templates/ToolPage'
 import { SITE_URL, getLanguageOption, localePath, type Locale } from './config'
 import { getComparesContent, getLandings, getLegalContent, getToolsContent, getUi, type UiMessages } from './loader'
-import { getLocalizedApps, getLocalizedBrandValues, getLocalizedTools, localizedAppBySlug } from './shared'
+import {
+  getLocalizedApps,
+  getLocalizedBrandValues,
+  getLocalizedLegalApps,
+  getLocalizedTools,
+  legalAppBySlug,
+  localizedAppBySlug,
+} from './shared'
 
-export { getLocalizedApps, getLocalizedBrandValues, getLocalizedTools, localizedAppBySlug }
+export {
+  getLocalizedApps,
+  getLocalizedBrandValues,
+  getLocalizedLegalApps,
+  getLocalizedTools,
+  legalAppBySlug,
+  localizedAppBySlug,
+}
 
 function mergeCell(baseCell: Cell, text: string): Cell {
   if (typeof baseCell === 'string') return text
@@ -378,7 +392,7 @@ export async function getLocalizedPrivacyDoc(
   const loc = legal.privacy[slug as keyof typeof legal.privacy]
   if (!loc) return null
 
-  const app = localizedAppBySlug(slug, ui, locale)
+  const app = legalAppBySlug(slug, ui, locale, legal)
   const doc: PrivacyDoc = {
     app,
     updated: loc.updated,
@@ -399,7 +413,7 @@ export async function getLocalizedSupportDoc(
   const loc = legal.support[slug as keyof typeof legal.support]
   if (!loc) return null
 
-  const app = localizedAppBySlug(slug, ui, locale)
+  const app = legalAppBySlug(slug, ui, locale, legal)
   const doc: SupportDoc = {
     app,
     intro: loc.intro,

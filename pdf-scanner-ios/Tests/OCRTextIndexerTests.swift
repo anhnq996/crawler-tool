@@ -24,7 +24,7 @@ final class OCRTextIndexerTests: XCTestCase {
         doc1.pages.append(page1)
 
         let doc2 = ScannedDocument(
-            title: "Acme Cloud Invoice",
+            title: "Northstar Cloud Invoice",
             tags: ["Tax", "Work"],
             isDemo: false
         )

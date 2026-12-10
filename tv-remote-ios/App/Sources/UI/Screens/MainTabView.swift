@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 public struct MainTabView: View {
+    @Environment(\.locale) private var locale
     @Environment(AppRouter.self) private var router
     @Environment(TVStoreManager.self) private var storeManager
 
@@ -13,25 +14,25 @@ public struct MainTabView: View {
         TabView(selection: $bindableRouter.selectedTab) {
             RemoteControlView()
                 .tabItem {
-                    Label(L10n.tr("Remote"), systemImage: "appletvremote.gen4.fill")
+                    Label(L10n.tr("Remote", locale: locale), systemImage: "appletvremote.gen4.fill")
                 }
                 .tag(AppRouter.Tab.remote)
 
             AppsAndMacrosView()
                 .tabItem {
-                    Label(L10n.tr("Apps & Macros"), systemImage: "square.grid.2x2.fill")
+                    Label(L10n.tr("Apps & Macros", locale: locale), systemImage: "square.grid.2x2.fill")
                 }
                 .tag(AppRouter.Tab.apps)
 
             DevicesView()
                 .tabItem {
-                    Label(L10n.tr("Devices"), systemImage: "tv.and.hifispeaker.fill")
+                    Label(L10n.tr("Devices", locale: locale), systemImage: "tv.and.hifispeaker.fill")
                 }
                 .tag(AppRouter.Tab.devices)
 
             SettingsView()
                 .tabItem {
-                    Label(L10n.tr("Settings"), systemImage: "gearshape.fill")
+                    Label(L10n.tr("Settings", locale: locale), systemImage: "gearshape.fill")
                 }
                 .tag(AppRouter.Tab.settings)
         }

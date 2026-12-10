@@ -379,14 +379,15 @@ public enum DemoDataSeeder {
         format.opaque = false
 
         let rgb = color.rgb
+        let darkerSystemColors = UIAccessibility.isDarkerSystemColorsEnabled
         let baseColor = UIColor(red: rgb.r, green: rgb.g, blue: rgb.b, alpha: 1.0)
         let luminance = 0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b
         let iconTint: UIColor = luminance > 0.68
-            ? UIColor(red: 0.16, green: 0.15, blue: 0.14, alpha: 0.92)
-            : UIColor(red: 0.98, green: 0.97, blue: 0.95, alpha: 0.96)
+            ? UIColor(red: darkerSystemColors ? 0.08 : 0.16, green: darkerSystemColors ? 0.07 : 0.15, blue: darkerSystemColors ? 0.06 : 0.14, alpha: darkerSystemColors ? 1.0 : 0.92)
+            : UIColor(red: 0.98, green: 0.97, blue: 0.95, alpha: darkerSystemColors ? 1.0 : 0.96)
         let borderTint: UIColor = luminance > 0.78
-            ? UIColor(red: 0.18, green: 0.16, blue: 0.14, alpha: 0.16)
-            : UIColor.white.withAlphaComponent(0.18)
+            ? UIColor(red: 0.18, green: 0.16, blue: 0.14, alpha: darkerSystemColors ? 0.34 : 0.16)
+            : UIColor.white.withAlphaComponent(darkerSystemColors ? 0.34 : 0.18)
 
         return UIGraphicsImageRenderer(size: size, format: format).image { ctx in
             let cg = ctx.cgContext

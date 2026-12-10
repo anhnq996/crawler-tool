@@ -6,6 +6,7 @@ import SwiftUI
 struct OnboardingFlowView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(AppPreferences.self) private var preferences
     @Environment(ClosetStoreManager.self) private var storeManager
 
@@ -44,7 +45,7 @@ struct OnboardingFlowView: View {
                             Capsule(style: .continuous)
                                 .fill(index == currentPage ? ThemeColors.accentPrimary : ThemeColors.bgSubtle)
                                 .frame(width: index == currentPage ? 26 : 8, height: 6)
-                                .animation(.spring(response: 0.34, dampingFraction: 0.84), value: currentPage)
+                                .animation(reduceMotion ? nil : .spring(response: 0.34, dampingFraction: 0.84), value: currentPage)
                         }
                     }
 
@@ -53,7 +54,7 @@ struct OnboardingFlowView: View {
                     if currentPage < totalPages - 1 {
                         Button(L10n.tr("Skip", locale: locale)) {
                             HapticEngine.selection()
-                            withAnimation(.spring(response: 0.38, dampingFraction: 0.86)) {
+                            withAnimation(reduceMotion ? nil : .spring(response: 0.38, dampingFraction: 0.86)) {
                                 currentPage = totalPages - 1
                             }
                         }
@@ -77,7 +78,7 @@ struct OnboardingFlowView: View {
                     if currentPage < totalPages - 1 {
                         Button {
                             HapticEngine.impact(.light)
-                            withAnimation(.spring(response: 0.36, dampingFraction: 0.84)) {
+                            withAnimation(reduceMotion ? nil : .spring(response: 0.36, dampingFraction: 0.84)) {
                                 currentPage += 1
                             }
                         } label: {
@@ -361,7 +362,7 @@ struct OnboardingFlowView: View {
                     )
                     .frame(height: 82)
                 Image(systemName: symbol)
-                    .font(.system(size: 30, weight: .medium))
+                    .font(.title.weight(.medium))
                     .foregroundStyle(tint)
             }
             Text(label)
@@ -420,7 +421,7 @@ struct OnboardingFlowView: View {
         )
 
         HapticEngine.success()
-        withAnimation(.spring(response: 0.4, dampingFraction: 0.86)) {
+        withAnimation(reduceMotion ? nil : .spring(response: 0.4, dampingFraction: 0.86)) {
             preferences.hasCompletedOnboarding = true
         }
     }

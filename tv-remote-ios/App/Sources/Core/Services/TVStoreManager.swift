@@ -42,6 +42,15 @@ public final class TVStoreManager {
     public var isLoading: Bool = false
     public var errorMessage: String? = nil
     public var packages: [TVPaywallPackage] = []
+    public private(set) var hasLoadedProducts: Bool = false
+
+    public var lifetimePriceDisplay: String {
+        packages.first(where: \.isLifetime)?.localizedPriceString ?? "$9.99"
+    }
+
+    public var annualPriceDisplay: String {
+        packages.first(where: { !$0.isLifetime })?.localizedPriceString ?? "$4.99"
+    }
 
     private let defaults: UserDefaults
     private var productsByID: [String: Product] = [:]
@@ -100,7 +109,7 @@ public final class TVStoreManager {
         }
     }
 
-    public func loadProducts() async {
+    public func loadProducts(locale: Locale = L10n.activeLocale) async {
         startListeningForTransactions()
         isLoading = true
         errorMessage = nil
@@ -121,26 +130,27 @@ public final class TVStoreManager {
                             productID: product.id,
                             isLifetime: isLifetime,
                             localizedTitle: isLifetime
-                                ? L10n.tr("Lifetime Pro")
-                                : L10n.tr("Annual Pro"),
+                                ? L10n.tr("Lifetime Pro", locale: locale)
+                                : L10n.tr("Annual Pro", locale: locale),
                             localizedPriceString: product.displayPrice,
                             localizedSubtitle: isLifetime
-                                ? L10n.tr("One-time purchase · Keep forever · Family Sharing")
-                                : L10n.tr("Billed yearly · Cancel anytime"),
-                            badgeText: isLifetime ? L10n.tr("Best Value · Pay Once") : nil
+                                ? L10n.tr("One-time purchase · Keep forever · Family Sharing", locale: locale)
+                                : L10n.tr("Billed yearly · Auto-renews · Cancel anytime", locale: locale),
+                            badgeText: isLifetime ? L10n.tr("Best Value · Pay Once", locale: locale) : nil
                         )
                     )
                 }
 
                 mapped.sort { $0.isLifetime && !$1.isLifetime }
                 packages = mapped
+                hasLoadedProducts = true
             } else if packages.isEmpty {
-                packages = Self.deterministicFallbackPackages()
+                packages = Self.deterministicFallbackPackages(locale: locale)
             }
         } catch {
             errorMessage = error.localizedDescription
             if packages.isEmpty {
-                packages = Self.deterministicFallbackPackages()
+                packages = Self.deterministicFallbackPackages(locale: locale)
             }
         }
 
@@ -212,6 +222,9 @@ public final class TVStoreManager {
         }
 
         await refreshEntitlements()
+        if isPro {
+            errorMessage = nil
+        }
         return isPro
     }
 
@@ -242,9 +255,9 @@ public final class TVStoreManager {
         setProStatus(enabled)
     }
 
-    public func refreshLocalizedCopy() {
+    public func refreshLocalizedCopy(locale: Locale = L10n.activeLocale) {
         if packages.isEmpty {
-            packages = Self.deterministicFallbackPackages()
+            packages = Self.deterministicFallbackPackages(locale: locale)
             return
         }
         packages = packages.map { pkg in
@@ -253,35 +266,35 @@ public final class TVStoreManager {
                 productID: pkg.productID,
                 isLifetime: pkg.isLifetime,
                 localizedTitle: pkg.isLifetime
-                    ? L10n.tr("Lifetime Pro")
-                    : L10n.tr("Annual Pro"),
+                    ? L10n.tr("Lifetime Pro", locale: locale)
+                    : L10n.tr("Annual Pro", locale: locale),
                 localizedPriceString: pkg.localizedPriceString,
                 localizedSubtitle: pkg.isLifetime
-                    ? L10n.tr("One-time purchase · Keep forever · Family Sharing")
-                    : L10n.tr("Billed yearly · Cancel anytime"),
-                badgeText: pkg.isLifetime ? L10n.tr("Best Value · Pay Once") : nil
+                    ? L10n.tr("One-time purchase · Keep forever · Family Sharing", locale: locale)
+                    : L10n.tr("Billed yearly · Auto-renews · Cancel anytime", locale: locale),
+                badgeText: pkg.isLifetime ? L10n.tr("Best Value · Pay Once", locale: locale) : nil
             )
         }
     }
 
-    public static func deterministicFallbackPackages() -> [TVPaywallPackage] {
+    public static func deterministicFallbackPackages(locale: Locale = L10n.activeLocale) -> [TVPaywallPackage] {
         [
             TVPaywallPackage(
                 id: AppConstants.lifetimeProductID,
                 productID: AppConstants.lifetimeProductID,
                 isLifetime: true,
-                localizedTitle: L10n.tr("Lifetime Pro"),
+                localizedTitle: L10n.tr("Lifetime Pro", locale: locale),
                 localizedPriceString: "$9.99",
-                localizedSubtitle: L10n.tr("One-time purchase · Keep forever · Family Sharing"),
-                badgeText: L10n.tr("Best Value · Pay Once")
+                localizedSubtitle: L10n.tr("One-time purchase · Keep forever · Family Sharing", locale: locale),
+                badgeText: L10n.tr("Best Value · Pay Once", locale: locale)
             ),
             TVPaywallPackage(
                 id: AppConstants.annualProductID,
                 productID: AppConstants.annualProductID,
                 isLifetime: false,
-                localizedTitle: L10n.tr("Annual Pro"),
+                localizedTitle: L10n.tr("Annual Pro", locale: locale),
                 localizedPriceString: "$4.99",
-                localizedSubtitle: L10n.tr("Billed yearly · Cancel anytime"),
+                localizedSubtitle: L10n.tr("Billed yearly · Auto-renews · Cancel anytime", locale: locale),
                 badgeText: nil
             )
         ]

@@ -56,6 +56,8 @@ struct DashboardView: View {
                         morningEveningCard
                         recentReadingsSection
                     }
+
+                    medicalCompanionNoticeFooter
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
@@ -308,8 +310,9 @@ struct DashboardView: View {
                     .fill(ThemeColors.brandTint)
                     .frame(width: 64, height: 64)
                 Image(systemName: "heart.text.square.fill")
-                    .font(.system(size: 30, weight: .semibold))
+                    .font(.title.weight(.semibold))
                     .foregroundStyle(ThemeColors.brandPrimary)
+                    .accessibilityHidden(true)
             }
 
             VStack(spacing: 6) {
@@ -628,6 +631,24 @@ struct DashboardView: View {
             modelContext: modelContext
         )
         HapticEngine.success()
+    }
+
+    // MARK: - In-App Non-Medical / Cuff-Only Notice
+
+    private var medicalCompanionNoticeFooter: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "stethoscope")
+                .font(.subheadline)
+                .foregroundStyle(ThemeColors.brandPrimary)
+                .padding(.top, 1)
+                .accessibilityHidden(true)
+            Text(L10n.tr("Informational cuff logbook only—PulseLog does not measure blood pressure with your phone or camera and does not provide medical diagnoses.", locale: locale))
+                .font(.caption)
+                .foregroundStyle(ThemeColors.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .pulseCard(padding: 14, cornerRadius: 16, showsShadow: false)
     }
 }
 

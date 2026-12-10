@@ -155,8 +155,16 @@ public struct SettingsView: View {
                         showPrivacySheet = true
                     }
 
+                    Button(L10n.tr("Online Privacy Policy", locale: locale)) {
+                        activeSafariURL = AppConstants.privacyPolicyURL
+                    }
+
                     Button(L10n.tr("Terms of Use (EULA)", locale: locale)) {
                         activeSafariURL = AppConstants.appleStandardEULAURL
+                    }
+
+                    Button(L10n.tr("Help & Support", locale: locale)) {
+                        activeSafariURL = AppConstants.supportURL
                     }
 
                     Button(L10n.tr("Contact Support", locale: locale)) {

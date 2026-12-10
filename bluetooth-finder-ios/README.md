@@ -12,7 +12,7 @@ Built directly from PakTool niche & pain-point research (`data/exports/run_23_bl
 
 ## Project Structure
 
-- `Shared/` — Constants, `L10n` (`en`/`vi`), `BLEDeviceCategory`, `ProximityZone`, and `WidgetSnapshot` shared between App and Widget targets.
+- `Shared/` — Constants, `L10n` (`system` + 23 locales), `BLEDeviceCategory`, `ProximityZone`, and `WidgetSnapshot` shared between App and Widget targets.
 - `App/Sources/Core/` — SwiftData models (`SavedBLEDevice`, `SightingRecord`), `RSSISignalFilter` (1D Kalman + outlier rejection + log-distance path loss + OLS trend slope), `BLEManufacturerParser` (Apple Continuity, Sony, Bose, Garmin, Fitbit, Tile, Samsung, Microsoft, Google + GATT UUIDs), `BLEScannerService` (CoreBluetooth + Unknown Tracker Watch), `SimulatedBLEScanner`, `ProximityFeedbackEngine` (`AVAudioEngine` sonar beep + haptics), `LocationPinService`, `BLEStoreManager`, `BLEBackupService`, `DemoDataSeeder`, and `AppPreferences`.
 - `App/Sources/UI/` — Radar Sonar Design System, Onboarding, Live Radar Sweep & Device Finder (`DeviceFinderView`), Saved Devices + iOS 17 SwiftUI `LastSeenMapView`, BLE Advertisement Inspector & Unknown Tracker Watch, Paywall, and Settings.
 - `WidgetExtension/` — Home Screen (`.systemSmall`, `.systemMedium`) and Lock Screen (`.accessoryCircular`, `.accessoryRectangular`) widgets (`signalping://`).

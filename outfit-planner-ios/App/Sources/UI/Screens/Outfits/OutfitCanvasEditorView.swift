@@ -277,7 +277,7 @@ struct OutfitCanvasEditorView: View {
                     if placements.isEmpty {
                         VStack(spacing: 10) {
                             Image(systemName: "square.stack.3d.up")
-                                .font(.system(size: 36))
+                                .font(.largeTitle)
                                 .foregroundStyle(ThemeColors.textTertiary)
                             Text(L10n.tr("Add Pieces", locale: locale))
                                 .font(.subheadline.weight(.semibold))
@@ -341,16 +341,16 @@ struct OutfitCanvasEditorView: View {
             }
 
             HStack(spacing: 8) {
-                layerNudgeButton(icon: "minus.magnifyingglass") {
+                layerNudgeButton(icon: "minus.magnifyingglass", label: L10n.tr("Zoom out", locale: locale)) {
                     mutatePlacement(itemID: itemID) { $0.applyScale(0.90) }
                 }
-                layerNudgeButton(icon: "plus.magnifyingglass") {
+                layerNudgeButton(icon: "plus.magnifyingglass", label: L10n.tr("Zoom in", locale: locale)) {
                     mutatePlacement(itemID: itemID) { $0.applyScale(1.10) }
                 }
-                layerNudgeButton(icon: "rotate.left") {
+                layerNudgeButton(icon: "rotate.left", label: L10n.tr("Rotate left", locale: locale)) {
                     mutatePlacement(itemID: itemID) { $0.applyRotation(deltaDegrees: -12) }
                 }
-                layerNudgeButton(icon: "rotate.right") {
+                layerNudgeButton(icon: "rotate.right", label: L10n.tr("Rotate right", locale: locale)) {
                     mutatePlacement(itemID: itemID) { $0.applyRotation(deltaDegrees: 12) }
                 }
 
@@ -376,7 +376,7 @@ struct OutfitCanvasEditorView: View {
         .closetCard(padding: 12, cornerRadius: 16, showsShadow: false)
     }
 
-    private func layerNudgeButton(icon: String, action: @escaping () -> Void) -> some View {
+    private func layerNudgeButton(icon: String, label: String, action: @escaping () -> Void) -> some View {
         Button {
             HapticEngine.selection()
             action()
@@ -391,6 +391,7 @@ struct OutfitCanvasEditorView: View {
                 )
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(label)
     }
 
     // MARK: - Metadata Card
@@ -475,7 +476,10 @@ struct OutfitCanvasEditorView: View {
             season = existing.season
             isFavorite = existing.isFavorite
             notes = existing.notes
-            existing.syncPlacements(with: allItems)
+            let freshItems = (try? modelContext.fetch(FetchDescriptor<ClothingItem>())) ?? allItems
+            if !freshItems.isEmpty || existing.itemIDs.isEmpty {
+                existing.syncPlacements(with: freshItems)
+            }
             placements = existing.placements
         } else {
             outfitName = initialName

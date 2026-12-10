@@ -14,20 +14,41 @@ private enum SignatureInkColor: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 
     var uiColor: UIColor {
-        switch self {
-        case .black: return UIColor(red: 0.08, green: 0.09, blue: 0.11, alpha: 1.0)
-        case .cobalt: return UIColor(red: 0.11, green: 0.31, blue: 0.85, alpha: 1.0)
-        case .navy: return UIColor(red: 0.07, green: 0.16, blue: 0.38, alpha: 1.0)
+        UIColor { traits in
+            let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+            switch self {
+            case .black:
+                return highContrast
+                    ? UIColor.black
+                    : UIColor(red: 0.08, green: 0.09, blue: 0.11, alpha: 1.0)
+            case .cobalt:
+                return highContrast
+                    ? UIColor(red: 0.08, green: 0.24, blue: 0.69, alpha: 1.0)
+                    : UIColor(red: 0.11, green: 0.31, blue: 0.85, alpha: 1.0)
+            case .navy:
+                return highContrast
+                    ? UIColor(red: 0.04, green: 0.10, blue: 0.28, alpha: 1.0)
+                    : UIColor(red: 0.07, green: 0.16, blue: 0.38, alpha: 1.0)
+            }
         }
     }
 
     var color: Color {
         Color(uiColor: uiColor)
     }
+
+    func accessibilityName(locale: Locale) -> String {
+        switch self {
+        case .black: return L10n.tr("Black ink", locale: locale)
+        case .cobalt: return L10n.tr("Cobalt ink", locale: locale)
+        case .navy: return L10n.tr("Navy ink", locale: locale)
+        }
+    }
 }
 
 public struct SignaturePadSheetView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @Environment(AppPreferences.self) private var preferences
 
     public let hasExistingSignatureOnPage: Bool
@@ -66,7 +87,7 @@ public struct SignaturePadSheetView: View {
             VStack(spacing: 16) {
                 VStack(alignment: .leading, spacing: 8) {
                     HStack {
-                        Text(L10n.tr("Draw Your Signature"))
+                        Text(L10n.tr("Draw Your Signature", locale: locale))
                             .font(AppTypography.sectionHeader)
                         Spacer()
                         HStack(spacing: 10) {
@@ -86,6 +107,8 @@ public struct SignaturePadSheetView: View {
                                         }
                                 }
                                 .buttonStyle(.plain)
+                                .accessibilityLabel(ink.accessibilityName(locale: locale))
+                                .accessibilityAddTraits(selectedInk == ink ? [.isSelected] : [])
                             }
                         }
                     }
@@ -109,7 +132,7 @@ public struct SignaturePadSheetView: View {
                             }
 
                             if !hasDrawing {
-                                Text(L10n.tr("Sign above the line"))
+                                Text(L10n.tr("Sign above the line", locale: locale))
                                     .font(AppTypography.caption)
                                     .foregroundStyle(.gray.opacity(0.65))
                             }
@@ -122,6 +145,7 @@ public struct SignaturePadSheetView: View {
                                     drawStroke(currentStroke, in: &context)
                                 }
                             }
+                            .accessibilityLabel(L10n.tr("Signature drawing canvas", locale: locale))
                             .gesture(
                                 DragGesture(minimumDistance: 0)
                                     .onChanged { value in
@@ -149,7 +173,7 @@ public struct SignaturePadSheetView: View {
                     .frame(height: 200)
 
                     HStack {
-                        Button(L10n.tr("Undo")) {
+                        Button(L10n.tr("Undo", locale: locale)) {
                             if !strokes.isEmpty {
                                 strokes.removeLast()
                             }
@@ -158,7 +182,7 @@ public struct SignaturePadSheetView: View {
 
                         Spacer()
 
-                        Button(L10n.tr("Clear"), role: .destructive) {
+                        Button(L10n.tr("Clear", locale: locale), role: .destructive) {
                             strokes.removeAll()
                             currentStroke.removeAll()
                         }
@@ -168,17 +192,17 @@ public struct SignaturePadSheetView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(L10n.tr("Stamp Placement on Page"))
+                    Text(L10n.tr("Stamp Placement on Page", locale: locale))
                         .font(AppTypography.cardTitle)
-                    Picker(L10n.tr("Placement"), selection: $selectedPlacement) {
+                    Picker(L10n.tr("Placement", locale: locale), selection: $selectedPlacement) {
                         ForEach(SignaturePlacement.allCases) { placement in
-                            Text(placement.localizedTitle).tag(placement)
+                            Text(placement.localizedTitle(locale: locale)).tag(placement)
                         }
                     }
                     .pickerStyle(.segmented)
                 }
 
-                Toggle(L10n.tr("Save signature for reuse on other documents"), isOn: $saveAsReusable)
+                Toggle(L10n.tr("Save signature for reuse on other documents", locale: locale), isOn: $saveAsReusable)
                     .font(AppTypography.caption)
 
                 if let errorMessage {
@@ -191,7 +215,7 @@ public struct SignaturePadSheetView: View {
                     Button {
                         applyDrawnSignature()
                     } label: {
-                        Text(L10n.tr("Apply Signature Stamp"))
+                        Text(L10n.tr("Apply Signature Stamp", locale: locale))
                             .font(AppTypography.sectionHeader)
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)
@@ -209,7 +233,7 @@ public struct SignaturePadSheetView: View {
                             onApplySignature(savedName, selectedPlacement.normalizedRect)
                             dismiss()
                         } label: {
-                            Label(L10n.tr("Reuse Saved Signature"), systemImage: "signature")
+                            Label(L10n.tr("Reuse Saved Signature", locale: locale), systemImage: "signature")
                                 .font(AppTypography.cardTitle)
                                 .foregroundStyle(ThemeColors.brandPrimary)
                                 .frame(maxWidth: .infinity)
@@ -223,7 +247,7 @@ public struct SignaturePadSheetView: View {
                             onRemoveSignature()
                             dismiss()
                         } label: {
-                            Text(L10n.tr("Remove Stamp from This Page"))
+                            Text(L10n.tr("Remove Stamp from This Page", locale: locale))
                                 .font(AppTypography.caption)
                         }
                         .padding(.top, 4)
@@ -234,11 +258,11 @@ public struct SignaturePadSheetView: View {
             }
             .padding(20)
             .background(ThemeColors.appBackground.ignoresSafeArea())
-            .navigationTitle(L10n.tr("Signature Stamp"))
+            .navigationTitle(L10n.tr("Signature Stamp", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L10n.tr("Cancel")) {
+                    Button(L10n.tr("Cancel", locale: locale)) {
                         dismiss()
                     }
                 }
@@ -296,9 +320,6 @@ public struct SignaturePadSheetView: View {
         do {
             let fileName = try DocumentStorageService.shared.saveSignatureImage(signatureImage)
             if saveAsReusable {
-                if let oldReusable = preferences.savedSignatureFileName, oldReusable != fileName {
-                    // Leave existing page references intact; only replace pointer for future reuse.
-                }
                 preferences.savedSignatureFileName = fileName
             }
             HapticEngine.success()

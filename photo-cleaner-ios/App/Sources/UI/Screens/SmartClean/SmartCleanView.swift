@@ -8,6 +8,7 @@ private struct InspectedSelection: Identifiable {
 }
 
 public struct SmartCleanView: View {
+    @Environment(\.locale) private var locale
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
     @Environment(CleanerStoreManager.self) private var storeManager
@@ -30,7 +31,7 @@ public struct SmartCleanView: View {
                     contentForSelectedCategory
                 }
             }
-            .navigationTitle(L10n.tr("Smart Clean"))
+            .navigationTitle(L10n.tr("Smart Clean", locale: locale))
             .sheet(item: $inspectedSelection, onDismiss: {
                 if router.pendingPaywallAfterDetailDismiss {
                     router.pendingPaywallAfterDetailDismiss = false
@@ -69,7 +70,8 @@ public struct SmartCleanView: View {
                         HStack(spacing: 6) {
                             Image(systemName: category.sfSymbol)
                                 .font(.caption)
-                            Text(category.localizedTitle)
+                                .accessibilityHidden(true)
+                            Text(category.localizedTitle(locale: locale))
                                 .font(AppTypography.cardTitle)
                             if count > 0 {
                                 Text("\(count)")
@@ -95,6 +97,7 @@ public struct SmartCleanView: View {
                         )
                     }
                     .buttonStyle(.plain)
+                    .accessibilityAddTraits(isSelected ? [.isSelected] : [])
                 }
             }
             .padding(.horizontal, 16)
@@ -124,8 +127,8 @@ public struct SmartCleanView: View {
                 if clusters.isEmpty {
                     emptyStateCard(
                         icon: "checkmark.seal.fill",
-                        title: L10n.tr("No %@ Found", category.localizedLongTitle),
-                        subtitle: L10n.tr("Your library looks clean in this category. Try rescanning or adjusting sensitivity in Settings.")
+                        title: L10n.tr("No %@ Found", locale: locale, arguments: [category.localizedLongTitle(locale: locale)]),
+                        subtitle: L10n.tr("Your library looks clean in this category. Try rescanning or adjusting sensitivity in Settings.", locale: locale)
                     )
                 } else {
                     autoMarkBanner(clusters: clusters, category: category)
@@ -148,9 +151,9 @@ public struct SmartCleanView: View {
         return CardSurface(padding: 14, cornerRadius: 18) {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(L10n.tr("%d clusters · %d redundant", clusters.count, totalExtra))
+                    Text(L10n.tr("%lld clusters · %lld redundant", locale: locale, arguments: [clusters.count, totalExtra]))
                         .font(AppTypography.cardTitle)
-                    Text(L10n.tr("Potential savings: %@", ByteFormatting.formatCompactMB(totalBytes)))
+                    Text(L10n.tr("Potential savings: %@", locale: locale, arguments: [ByteFormatting.formatCompactMB(totalBytes)]))
                         .font(AppTypography.caption)
                         .foregroundStyle(ThemeColors.keepEmerald)
                 }
@@ -170,7 +173,8 @@ public struct SmartCleanView: View {
                     HStack(spacing: 5) {
                         Image(systemName: storeManager.canAutoMarkAllClusters() ? "wand.and.stars" : "lock.fill")
                             .font(.caption)
-                        Text(L10n.tr("Auto-Mark All"))
+                            .accessibilityHidden(true)
+                        Text(L10n.tr("Auto-Mark All", locale: locale))
                             .font(AppTypography.cardTitle)
                     }
                     .foregroundStyle(.white)
@@ -188,9 +192,15 @@ public struct SmartCleanView: View {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(L10n.tr("%d Photos · Save %@", cluster.items.count, ByteFormatting.formatCompactMB(cluster.reclaimableBytesIfKeepBest)))
-                            .font(AppTypography.cardTitle)
-                        Text(L10n.tr("Tap any photo for full-res inspection"))
+                        Text(
+                            L10n.tr(
+                                "%lld Photos · Save %@",
+                                locale: locale,
+                                arguments: [cluster.items.count, ByteFormatting.formatCompactMB(cluster.reclaimableBytesIfKeepBest)]
+                            )
+                        )
+                        .font(AppTypography.cardTitle)
+                        Text(L10n.tr("Tap any photo for full-res inspection", locale: locale))
                             .font(.caption2)
                             .foregroundStyle(ThemeColors.textSecondary)
                     }
@@ -201,20 +211,21 @@ public struct SmartCleanView: View {
                             HapticEngine.impact(.light)
                             scanner.stageKeepBest(cluster: cluster, protectFavorites: preferences.protectFavorites)
                         } label: {
-                            Label(L10n.tr("Keep Best & Stage Rest"), systemImage: "checkmark.shield")
+                            Label(L10n.tr("Keep Best & Stage Rest", locale: locale), systemImage: "checkmark.shield")
                         }
 
                         Button(role: .destructive) {
                             HapticEngine.impact(.medium)
                             scanner.stageAll(cluster: cluster)
                         } label: {
-                            Label(L10n.tr("Stage All Versions"), systemImage: "trash")
+                            Label(L10n.tr("Stage All Versions", locale: locale), systemImage: "trash")
                         }
                     } label: {
                         Image(systemName: "ellipsis.circle.fill")
                             .font(.title3)
                             .foregroundStyle(ThemeColors.textSecondary)
                     }
+                    .accessibilityLabel(L10n.tr("Cluster Actions", locale: locale))
                 }
 
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -230,7 +241,7 @@ public struct SmartCleanView: View {
                         HapticEngine.impact(.light)
                         scanner.stageKeepBest(cluster: cluster, protectFavorites: preferences.protectFavorites)
                     } label: {
-                        Label(L10n.tr("Keep Best"), systemImage: "checkmark.shield.fill")
+                        Label(L10n.tr("Keep Best", locale: locale), systemImage: "checkmark.shield.fill")
                             .font(AppTypography.badge)
                             .foregroundStyle(ThemeColors.keepEmerald)
                             .frame(maxWidth: .infinity)
@@ -243,7 +254,7 @@ public struct SmartCleanView: View {
                         HapticEngine.impact(.medium)
                         scanner.stageAll(cluster: cluster)
                     } label: {
-                        Label(L10n.tr("Stage All"), systemImage: "trash")
+                        Label(L10n.tr("Stage All", locale: locale), systemImage: "trash")
                             .font(AppTypography.badge)
                             .foregroundStyle(ThemeColors.stageCoral)
                             .frame(maxWidth: .infinity)
@@ -283,8 +294,8 @@ public struct SmartCleanView: View {
 
                     HStack(spacing: 4) {
                         if isBest {
-                            Label(L10n.tr("Best"), systemImage: "sparkles")
-                                .font(.system(size: 10, weight: .bold, design: .rounded))
+                            Label(L10n.tr("Best", locale: locale), systemImage: "sparkles")
+                                .font(AppTypography.badge)
                                 .padding(.horizontal, 7)
                                 .padding(.vertical, 3)
                                 .background(ThemeColors.keepEmerald, in: Capsule())
@@ -296,6 +307,7 @@ public struct SmartCleanView: View {
                                 .padding(4)
                                 .background(.black.opacity(0.55), in: Circle())
                                 .foregroundStyle(ThemeColors.stageCoral)
+                                .accessibilityHidden(true)
                         }
                     }
                     .padding(7)
@@ -304,7 +316,7 @@ public struct SmartCleanView: View {
                         Spacer()
                         HStack {
                             Text(item.formattedSize)
-                                .font(.system(size: 10, weight: .bold, design: .monospaced))
+                                .font(.caption2.monospaced().weight(.bold))
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 3)
                                 .background(.black.opacity(0.62), in: Capsule())
@@ -316,6 +328,8 @@ public struct SmartCleanView: View {
                 }
             }
             .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("\(item.title), \(item.formattedSize)")
 
             Button {
                 HapticEngine.impact(.light)
@@ -323,7 +337,8 @@ public struct SmartCleanView: View {
             } label: {
                 HStack(spacing: 4) {
                     Image(systemName: isStaged ? "trash.fill" : "checkmark.circle.fill")
-                    Text(isStaged ? L10n.tr("Staged") : L10n.tr("Keep"))
+                        .accessibilityHidden(true)
+                    Text(isStaged ? L10n.tr("Staged", locale: locale) : L10n.tr("Keep", locale: locale))
                 }
                 .font(AppTypography.badge)
                 .foregroundStyle(isStaged ? .white : ThemeColors.keepEmerald)
@@ -344,17 +359,17 @@ public struct SmartCleanView: View {
                 if scanner.blurryPhotos.isEmpty {
                     emptyStateCard(
                         icon: "camera.aperture",
-                        title: L10n.tr("No Blurry Photos Detected"),
-                        subtitle: L10n.tr("All scanned photos passed the sharpness threshold.")
+                        title: L10n.tr("No Blurry Photos Detected", locale: locale),
+                        subtitle: L10n.tr("All scanned photos passed the sharpness threshold.", locale: locale)
                     )
                 } else {
-                    let bytes = scanner.blurryPhotos.reduce(Int64(0)) { $0 + $1.fileSizeBytes }
+                    let bytes = scanner.blurryPhotos.reduce(Int64(0)) { $0 + max(0, $1.fileSizeBytes) }
                     CardSurface(padding: 14, cornerRadius: 18) {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(L10n.tr("%d Blurry Shots", scanner.blurryPhotos.count))
+                                Text(L10n.tr("%lld Blurry Shots", locale: locale, arguments: [scanner.blurryPhotos.count]))
                                     .font(AppTypography.cardTitle)
-                                Text(L10n.tr("Save %@", ByteFormatting.formatCompactMB(bytes)))
+                                Text(L10n.tr("Save %@", locale: locale, arguments: [ByteFormatting.formatCompactMB(bytes)]))
                                     .font(AppTypography.caption)
                                     .foregroundStyle(ThemeColors.warningAmber)
                             }
@@ -363,7 +378,7 @@ public struct SmartCleanView: View {
                                 HapticEngine.impact(.medium)
                                 scanner.stage(assetIDs: Set(scanner.blurryPhotos.map(\.id)))
                             } label: {
-                                Text(L10n.tr("Stage All"))
+                                Text(L10n.tr("Stage All", locale: locale))
                                     .font(AppTypography.cardTitle)
                                     .foregroundStyle(.white)
                                     .padding(.horizontal, 14)
@@ -400,9 +415,9 @@ public struct SmartCleanView: View {
     private var screenshotsGridView: some View {
         ScrollView {
             VStack(spacing: 14) {
-                Picker(L10n.tr("Screenshot Age"), selection: $screenshotAgeFilter) {
+                Picker(L10n.tr("Screenshot Age", locale: locale), selection: $screenshotAgeFilter) {
                     ForEach(ScreenshotAgeFilter.allCases) { filter in
-                        Text(filter.localizedTitle).tag(filter)
+                        Text(filter.localizedTitle(locale: locale)).tag(filter)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -411,17 +426,17 @@ public struct SmartCleanView: View {
                 if list.isEmpty {
                     emptyStateCard(
                         icon: "iphone",
-                        title: L10n.tr("No Screenshots Match Filter"),
-                        subtitle: L10n.tr("Switch the age filter above or rescan your library.")
+                        title: L10n.tr("No Screenshots Match Filter", locale: locale),
+                        subtitle: L10n.tr("Switch the age filter above or rescan your library.", locale: locale)
                     )
                 } else {
-                    let bytes = list.reduce(Int64(0)) { $0 + $1.fileSizeBytes }
+                    let bytes = list.reduce(Int64(0)) { $0 + max(0, $1.fileSizeBytes) }
                     CardSurface(padding: 14, cornerRadius: 18) {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(L10n.tr("%d Screenshots", list.count))
+                                Text(L10n.tr("%lld Screenshots", locale: locale, arguments: [list.count]))
                                     .font(AppTypography.cardTitle)
-                                Text(L10n.tr("Save %@", ByteFormatting.formatCompactMB(bytes)))
+                                Text(L10n.tr("Save %@", locale: locale, arguments: [ByteFormatting.formatCompactMB(bytes)]))
                                     .font(AppTypography.caption)
                                     .foregroundStyle(ThemeColors.skyBlue)
                             }
@@ -430,7 +445,7 @@ public struct SmartCleanView: View {
                                 HapticEngine.impact(.medium)
                                 scanner.stage(assetIDs: Set(list.map(\.id)))
                             } label: {
-                                Text(L10n.tr("Stage Filtered"))
+                                Text(L10n.tr("Stage Filtered", locale: locale))
                                     .font(AppTypography.cardTitle)
                                     .foregroundStyle(.white)
                                     .padding(.horizontal, 14)
@@ -472,7 +487,7 @@ public struct SmartCleanView: View {
                                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
 
                                 Text(item.formattedSize)
-                                    .font(.system(size: 10, weight: .bold, design: .monospaced))
+                                    .font(.caption2.monospaced().weight(.bold))
                                     .padding(.horizontal, 6)
                                     .padding(.vertical, 3)
                                     .background(.black.opacity(0.65), in: Capsule())
@@ -481,12 +496,16 @@ public struct SmartCleanView: View {
                             }
                         }
                         .buttonStyle(.plain)
+                        .accessibilityElement(children: .combine)
+                        .accessibilityLabel("\(item.title), \(item.formattedSize)")
 
                         HStack {
                             Text(
                                 showSharpness
-                                    ? L10n.tr("Sharp %d%%", Int(item.sharpnessScore.rounded()))
-                                    : item.creationDate.formatted(date: .abbreviated, time: .omitted)
+                                    ? L10n.tr("Sharp %lld%%", locale: locale, arguments: [Int(item.sharpnessScore.rounded())])
+                                    : item.creationDate.formatted(
+                                        Date.FormatStyle(date: .abbreviated, time: .omitted).locale(locale)
+                                    )
                             )
                             .font(.caption2)
                             .foregroundStyle(ThemeColors.textSecondary)
@@ -497,7 +516,7 @@ public struct SmartCleanView: View {
                             HapticEngine.impact(.light)
                             scanner.toggleStage(assetID: item.id)
                         } label: {
-                            Text(isStaged ? L10n.tr("Staged") : L10n.tr("Stage"))
+                            Text(isStaged ? L10n.tr("Staged", locale: locale) : L10n.tr("Stage", locale: locale))
                                 .font(AppTypography.badge)
                                 .foregroundStyle(isStaged ? .white : ThemeColors.stageCoral)
                                 .frame(maxWidth: .infinity)
@@ -520,8 +539,8 @@ public struct SmartCleanView: View {
                 if scanner.largeVideos.isEmpty {
                     emptyStateCard(
                         icon: "video.fill",
-                        title: L10n.tr("No Large Videos (≥ 20 MB)"),
-                        subtitle: L10n.tr("No oversized videos were found during your last scan.")
+                        title: L10n.tr("No Large Videos (≥ 20 MB)", locale: locale),
+                        subtitle: L10n.tr("No oversized videos were found during your last scan.", locale: locale)
                     )
                 } else {
                     ForEach(scanner.largeVideos) { item in
@@ -534,7 +553,7 @@ public struct SmartCleanView: View {
                                         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
 
                                     Text(item.formattedDuration)
-                                        .font(.system(size: 10, weight: .bold, design: .monospaced))
+                                        .font(.caption2.monospaced().weight(.bold))
                                         .padding(.horizontal, 6)
                                         .padding(.vertical, 2)
                                         .background(.black.opacity(0.72), in: Capsule())
@@ -568,8 +587,9 @@ public struct SmartCleanView: View {
                                             HStack(spacing: 4) {
                                                 if !storeManager.canCompressVideos() {
                                                     Image(systemName: "lock.fill")
+                                                        .accessibilityHidden(true)
                                                 }
-                                                Text(L10n.tr("Compress"))
+                                                Text(L10n.tr("Compress", locale: locale))
                                             }
                                             .font(AppTypography.badge)
                                             .foregroundStyle(ThemeColors.brandPrimary)
@@ -583,7 +603,7 @@ public struct SmartCleanView: View {
                                             HapticEngine.impact(.light)
                                             scanner.toggleStage(assetID: item.id)
                                         } label: {
-                                            Text(isStaged ? L10n.tr("Staged") : L10n.tr("Stage"))
+                                            Text(isStaged ? L10n.tr("Staged", locale: locale) : L10n.tr("Stage", locale: locale))
                                                 .font(AppTypography.badge)
                                                 .foregroundStyle(isStaged ? .white : ThemeColors.stageCoral)
                                                 .padding(.horizontal, 12)
@@ -612,8 +632,9 @@ public struct SmartCleanView: View {
         CardSurface(padding: 24, cornerRadius: 20) {
             VStack(spacing: 10) {
                 Image(systemName: icon)
-                    .font(.system(size: 36))
+                    .font(.largeTitle)
                     .foregroundStyle(ThemeColors.keepEmerald)
+                    .accessibilityHidden(true)
                 Text(title)
                     .font(AppTypography.sectionHeader)
                     .multilineTextAlignment(.center)

@@ -166,11 +166,12 @@ test_source_files.each do |rel|
   test_target.source_build_phase.add_file_reference(ref, true)
 end
 
-# 5. App Resources (Assets.xcassets, Localizable.xcstrings, InfoPlist.xcstrings)
+# 5. App Resources (Assets.xcassets, Localizable.xcstrings, InfoPlist.xcstrings, PrivacyInfo.xcprivacy)
 %w[
   App/Resources/Assets.xcassets
   App/Resources/Localizable.xcstrings
   App/Resources/InfoPlist.xcstrings
+  App/Resources/PrivacyInfo.xcprivacy
 ].each do |rel|
   abs = File.join(PROJECT_ROOT, rel)
   next unless File.exist?(abs)
@@ -180,6 +181,13 @@ end
   if rel.end_with?('Localizable.xcstrings')
     widget_target.resources_build_phase.add_file_reference(ref, true)
   end
+end
+
+# 5b. Widget Privacy Manifest -> Widget target ONLY (prevents duplicate bundle resource collision)
+widget_privacy_rel = 'WidgetExtension/PrivacyInfo.xcprivacy'
+if File.exist?(File.join(PROJECT_ROOT, widget_privacy_rel))
+  widget_privacy_ref = add_file_ref(project, widget_privacy_rel)
+  widget_target.resources_build_phase.add_file_reference(widget_privacy_ref, true)
 end
 
 # 6. Support files (Info.plist, entitlements, StoreKit config) visible in Xcode navigator

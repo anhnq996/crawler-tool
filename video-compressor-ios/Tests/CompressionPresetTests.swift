@@ -44,6 +44,13 @@ final class CompressionPresetTests: XCTestCase {
         XCTAssertEqual(AppConstants.appGroupID, "group.com.helpfulbench.videocompressor")
         XCTAssertEqual(AppConstants.urlScheme, "clipslim")
         XCTAssertEqual(AppConstants.allProductIDs, ["pro_lifetime_v1", "pro_annual_v1"])
+        XCTAssertEqual(AppConstants.privacyPolicyURL.absoluteString, "https://helpfulbench.com/apps/clipslim/privacy")
+        XCTAssertEqual(AppConstants.supportURL.absoluteString, "https://helpfulbench.com/apps/clipslim/support")
+        XCTAssertEqual(
+            AppConstants.appleStandardEULAURL.absoluteString,
+            "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+        )
+        XCTAssertEqual(AppConstants.supportEmail, "support@helpfulbench.com")
 
         let empty = WidgetSnapshot.empty(isPro: false)
         XCTAssertEqual(empty.totalJobsCount, 0)
@@ -54,5 +61,19 @@ final class CompressionPresetTests: XCTestCase {
         XCTAssertGreaterThan(placeholder.totalJobsCount, 0)
         XCTAssertGreaterThan(placeholder.totalSavedBytes, 0)
         XCTAssertNotNil(placeholder.lastJob)
+    }
+
+    @MainActor
+    func testStoreManagerInitialStateAndFallbackPackages() {
+        let suiteName = "clipslim.tests.store.\(UUID().uuidString)"
+        let isolatedDefaults = UserDefaults(suiteName: suiteName)!
+        defer { isolatedDefaults.removePersistentDomain(forName: suiteName) }
+
+        let store = VCStoreManager(defaults: isolatedDefaults)
+        XCTAssertFalse(store.hasLoadedProducts)
+        XCTAssertFalse(store.isPro)
+        XCTAssertEqual(store.packages.count, 2)
+        XCTAssertEqual(store.lifetimePriceDisplay, "$8.99")
+        XCTAssertEqual(store.annualPriceDisplay, "$4.99")
     }
 }

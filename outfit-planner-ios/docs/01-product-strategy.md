@@ -19,7 +19,7 @@
 | D4 | **Monetization** | Native StoreKit 2 (zero 3rd-party SDK). Hero: **Lifetime Pro** `pro_lifetime_v1` (**$19.99**, non-consumable, Family Sharing ON). Optional anchor: **Annual Pro** `pro_annual_v1` (**$9.99/yr**, no forced trial card) | Reviews explicitly say: *"I'd be more than willing to pay for the features if it was just a one time buy"*, *"when I see the word credits I uninstall"*, *"$35/year is nuts"* |
 | D5 | **Generous Free Tier** | Up to **60 clothing items** & **25 outfits**, **unlimited free on-device background removal**, zero ads, no credit card / forced trial wall, visual outfit canvas, daily wear calendar (multiple outfits/day), CSV wardrobe export | Answers *"only 7 days free"*, *"far too many ads"*, *"can't even put an outfit together without paying"* |
 | D6 | **Pro Tier** | **Unlimited items & outfits**, **Smart Outfit Generator** (with Lock/Pin garments + Include Accessories toggle), **Cost-Per-Wear & Unworn Insights**, **Trip Packing Lists** (deduplicated from outfits), **Full Lossless JSON Backup & Restore** | High-value power workflows worth a fair $19.99 pay-once license |
-| D7 | **Locales** | Full in-app instant switching: **English (`en`)** + **Vietnamese (`vi`)** + System Default | Live locale refresh without restart via `L10n` + `Localizable.xcstrings` |
+| D7 | **Locales** | Full in-app instant switching: **23 languages** + System Default | Live locale refresh without restart via `L10n` + `Localizable.xcstrings` |
 
 ---
 
@@ -42,7 +42,7 @@
 
 1. **Capsule Wardrobe Claire (29, US):** Owns ~80–120 curated pieces, hates morning decision fatigue, wants fast on-device background removal, cost-per-wear insights, and zero subscription fatigue.
 2. **Frequent Flyer Minh (31, VN):** Packs carry-on only for work and weekend trips, wants to pick 4 outfits for a trip and immediately get a deduplicated packing checklist (seeing which jacket or sneakers cover multiple outfits).
-3. **Privacy-First Elena (36, EU):** Refuses cloud closet accounts and intrusive permissions; wants a fast, offline-first digital closet with reliable local backups and Vietnamese/English clarity.
+3. **Privacy-First Elena (36, EU):** Refuses cloud closet accounts and intrusive permissions; wants a fast, offline-first digital closet with reliable local backups and native multilingual clarity.
 
 ---
 

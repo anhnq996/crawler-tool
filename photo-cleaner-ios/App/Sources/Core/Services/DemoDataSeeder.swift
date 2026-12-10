@@ -6,7 +6,8 @@ public enum DemoDataSeeder {
     @discardableResult
     public static func seedIfNeeded(
         into context: ModelContext,
-        forceReset: Bool = false
+        forceReset: Bool = false,
+        locale: Locale = L10n.activeLocale
     ) -> Int {
         if forceReset {
             let existingHistory = (try? context.fetch(FetchDescriptor<CleaningHistoryEntry>())) ?? []
@@ -31,7 +32,7 @@ public enum DemoDataSeeder {
                     itemsDeleted: 18,
                     bytesReclaimed: 74_500_000,
                     isDemo: true,
-                    notes: L10n.tr("Demo Library cleanup")
+                    notes: L10n.tr("Demo Library cleanup", locale: locale)
                 ),
                 CleaningHistoryEntry(
                     cleanedAt: now.addingTimeInterval(-86_400 * 1),
@@ -39,7 +40,7 @@ public enum DemoDataSeeder {
                     itemsDeleted: 11,
                     bytesReclaimed: 29_800_000,
                     isDemo: true,
-                    notes: L10n.tr("Demo Library cleanup")
+                    notes: L10n.tr("Demo Library cleanup", locale: locale)
                 )
             ]
             for entry in sampleEntries {

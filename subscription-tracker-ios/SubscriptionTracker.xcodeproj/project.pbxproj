@@ -41,11 +41,13 @@
 		8E13D732F3A800CC11E7F151 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = F7D10692E11A14201CBA31F3 /* RevenueCat */; };
 		8F617D7BE256780FEF26A835 /* OnboardingFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3981F91227E2CF6D9DAC6D29 /* OnboardingFlowView.swift */; };
 		957222604568C6998396AA52 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E0EF368E6181FCC039E34CF2 /* Foundation.framework */; };
+		A1B2C3D4E5F6012345678902 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6012345678901 /* PrivacyInfo.xcprivacy */; };
 		9B0A25DFDA97155D27D35334 /* BillingEnums.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12665BF4ED7AF7E126EB32D8 /* BillingEnums.swift */; };
 		A0245961EE33B344323BF960 /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ED01ED1058AD921070E6D0A /* InsightsView.swift */; };
 		A70AF42D1BEB6CE19075C7C8 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F934012E5141FD2F6B0E072 /* AppConstants.swift */; };
 		A8114254EFE8B6B53FE6F3D8 /* ServiceTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD129519D6CC17C02072525A /* ServiceTemplate.swift */; };
 		AEA0DD95D3EF4501B53F2724 /* HapticEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9A3265581AC0DF0814155EE /* HapticEngine.swift */; };
+		B1C2D3E4F5A6012345678902 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5A6012345678901 /* PrivacyInfo.xcprivacy */; };
 		B333827692C0A8B7FFCFF1F6 /* SubscriptionMathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F007E04BA5745155D3D07392 /* SubscriptionMathTests.swift */; };
 		B66E756069E276AA1489D5CF /* SubscriptionItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C74B3D7AD17A9F68136186A /* SubscriptionItem.swift */; };
 		B9FAC16205B68A6EB10B791F /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E5CF4EC55A41E6F45D9E528 /* L10n.swift */; };
@@ -136,10 +138,12 @@
 		9A26C5620801ED14CDA5E6BA /* CardSurface.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CardSurface.swift; sourceTree = "<group>"; };
 		9E5CF4EC55A41E6F45D9E528 /* L10n.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
 		9ED01ED1058AD921070E6D0A /* InsightsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InsightsView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6012345678901 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A247384165C97FDC57320AA3 /* MainTabView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		A48437949392C72AECD546DE /* DemoDataSeeder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DemoDataSeeder.swift; sourceTree = "<group>"; };
 		AD129519D6CC17C02072525A /* ServiceTemplate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ServiceTemplate.swift; sourceTree = "<group>"; };
 		B15F7137146EBC9280C21549 /* CurrencyFormatting.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CurrencyFormatting.swift; sourceTree = "<group>"; };
+		B1C2D3E4F5A6012345678901 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		B449C8A7E31F46E79681A2B9 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B9A3265581AC0DF0814155EE /* HapticEngine.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HapticEngine.swift; sourceTree = "<group>"; };
 		B9D4864BD61C49EAB3EF5DEC /* CancelGuideSheetView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CancelGuideSheetView.swift; sourceTree = "<group>"; };
@@ -325,6 +329,7 @@
 				E117C23C8D89759C1E97A6D6 /* Sources */,
 				CD49347E4DF1C9AD085464F9 /* Info.plist */,
 				6604806632FD2EA2A6B29D06 /* WidgetExtension.entitlements */,
+				B1C2D3E4F5A6012345678901 /* PrivacyInfo.xcprivacy */,
 			);
 			name = WidgetExtension;
 			path = WidgetExtension;
@@ -449,6 +454,7 @@
 				782F3577E5CDA6D3D1780AE3 /* Assets.xcassets */,
 				7E1AD4DF02358CE83B029036 /* Localizable.xcstrings */,
 				8C8029711C3C180550CD4894 /* InfoPlist.xcstrings */,
+				A1B2C3D4E5F6012345678901 /* PrivacyInfo.xcprivacy */,
 			);
 			name = Resources;
 			path = Resources;
@@ -619,6 +625,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BEF932AED4FB4D714468C37A /* Localizable.xcstrings in Resources */,
+				B1C2D3E4F5A6012345678902 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -629,6 +636,7 @@
 				1142074A1A6DB5B68796EDFD /* Assets.xcassets in Resources */,
 				8C4C8A8346E6821D4470B362 /* Localizable.xcstrings in Resources */,
 				5EDCE8963FD73BE4CDF0DACC /* InfoPlist.xcstrings in Resources */,
+				A1B2C3D4E5F6012345678902 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

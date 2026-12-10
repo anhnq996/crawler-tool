@@ -41,6 +41,24 @@ public enum VideoCompressionError: LocalizedError {
     }
 }
 
+private final class LockedStringBox: @unchecked Sendable {
+    private let lock = NSLock()
+    private var storage: String?
+
+    var value: String? {
+        get {
+            lock.lock()
+            defer { lock.unlock() }
+            return storage
+        }
+        set {
+            lock.lock()
+            storage = newValue
+            lock.unlock()
+        }
+    }
+}
+
 public enum VideoCompressorService {
     public static func avPreset(for preset: VideoCompressionPreset) -> String {
         switch preset {
@@ -107,13 +125,18 @@ public enum VideoCompressorService {
             throw VideoCompressionError.exportFailed(reason)
         }
 
-        let attrs = try? FileManager.default.attributesOfItem(atPath: outputURL.path)
-        let compressedBytes = (attrs?[.size] as? NSNumber)?.int64Value ?? estimateCompressedSize(originalBytes: item.fileSizeBytes, preset: preset)
+        let resourceValues = try? outputURL.resourceValues(forKeys: [.fileSizeKey])
+        let compressedBytes: Int64
+        if let fileSize = resourceValues?.fileSize, fileSize > 0 {
+            compressedBytes = Int64(fileSize)
+        } else {
+            compressedBytes = estimateCompressedSize(originalBytes: item.fileSizeBytes, preset: preset)
+        }
 
-        var createdID: String?
+        let createdIDBox = LockedStringBox()
         try await PHPhotoLibrary.shared().performChanges {
             let request = PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: outputURL)
-            createdID = request?.placeholderForCreatedAsset?.localIdentifier
+            createdIDBox.value = request?.placeholderForCreatedAsset?.localIdentifier
         }
 
         let savedBytes = max(0, item.fileSizeBytes - compressedBytes)
@@ -121,7 +144,7 @@ public enum VideoCompressorService {
             originalBytes: item.fileSizeBytes,
             compressedBytes: compressedBytes,
             savedBytes: savedBytes,
-            savedAssetIdentifier: createdID,
+            savedAssetIdentifier: createdIDBox.value,
             isSimulated: false
         )
     }

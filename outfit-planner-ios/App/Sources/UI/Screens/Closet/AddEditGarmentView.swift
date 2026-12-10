@@ -218,10 +218,15 @@ struct AddEditGarmentView: View {
                         .aspectRatio(contentMode: .fit)
                         .frame(maxHeight: 204)
                         .padding(8)
+                        .accessibilityLabel(
+                            name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                                ? L10n.tr("Garment Photo", locale: locale)
+                                : name
+                        )
                 } else {
                     VStack(spacing: 10) {
                         Image(systemName: category == .accessories ? accessoryType.symbolName : category.symbolName)
-                            .font(.system(size: 46, weight: .medium))
+                            .font(.largeTitle.weight(.medium))
                             .foregroundStyle(ThemeColors.textTertiary)
                         Text(L10n.tr("On-Device Background Removal", locale: locale))
                             .font(.caption.weight(.medium))
@@ -535,6 +540,7 @@ struct AddEditGarmentView: View {
                                     .foregroundStyle(ThemeColors.accentPrimary.opacity(0.75))
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel(L10n.tr("Remove %@", locale: locale, arguments: [tag]))
                         }
                         .padding(.horizontal, 10)
                         .padding(.vertical, 6)
@@ -687,7 +693,12 @@ struct AddEditGarmentView: View {
         notes = item.notes
 
         let loadedCutout = ClosetImageStorage.shared.loadImage(named: item.imageFilename)
-        let loadedOriginal = ClosetImageStorage.shared.loadImage(named: item.originalImageFilename)
+        let loadedOriginal: UIImage?
+        if item.originalImageFilename == item.imageFilename {
+            loadedOriginal = loadedCutout
+        } else {
+            loadedOriginal = ClosetImageStorage.shared.loadImage(named: item.originalImageFilename)
+        }
         if let loadedCutout {
             cutoutPhoto = loadedCutout
             originalPhoto = loadedOriginal ?? loadedCutout
@@ -757,15 +768,22 @@ struct AddEditGarmentView: View {
     }
 
     private func handlePickedPhoto(_ pickerItem: PhotosPickerItem) async {
+        guard !isProcessingImage else { return }
         isProcessingImage = true
-        defer { isProcessingImage = false }
+        var shouldResetProcessingFlag = true
+        defer {
+            if shouldResetProcessingFlag {
+                isProcessingImage = false
+            }
+        }
 
         do {
             guard let data = try await pickerItem.loadTransferable(type: Data.self),
-                  let uiImage = UIImage(data: data) else {
+                  let uiImage = GarmentImageService.downsampledUprightImage(from: data, maxDimension: 1200) else {
                 photoStatusMessage = L10n.tr("The selected image could not be processed.", locale: locale)
                 return
             }
+            shouldResetProcessingFlag = false
             await processCapturedImage(uiImage, autoRemoveBackground: true)
         } catch {
             photoStatusMessage = L10n.tr("The selected image could not be processed.", locale: locale)
@@ -781,7 +799,8 @@ struct AddEditGarmentView: View {
         // downscales safely to <= 1200px, removes background on-device, and extracts dominant color.
         let processed = await GarmentImageService.processGarmentPhoto(
             rawImage,
-            removeBackground: autoRemoveBackground
+            removeBackground: autoRemoveBackground,
+            locale: locale
         )
 
         originalPhoto = processed.originalImage
@@ -796,12 +815,12 @@ struct AddEditGarmentView: View {
             photoStatusMessage = L10n.tr("Background removed on-device", locale: locale)
             HapticEngine.success()
         } else {
-            photoStatusMessage = L10n.tr("Using original photo", locale: locale)
+            photoStatusMessage = processed.cutoutFailureReason ?? L10n.tr("Using original photo", locale: locale)
         }
     }
 
     private func runOneTapBackgroundRemoval() async {
-        guard let source = originalPhoto else { return }
+        guard !isProcessingImage, let source = originalPhoto else { return }
         await processCapturedImage(source, autoRemoveBackground: true)
     }
 
@@ -839,58 +858,58 @@ struct AddEditGarmentView: View {
         var savedOriginalFile = editingItem?.originalImageFilename
         var savedThumbFile = editingItem?.thumbnailFilename
 
-        if didModifyPhoto {
-            let oldFiles = [savedImageFile, savedOriginalFile, savedThumbFile]
-            let chosenDisplay = (useCutoutPreview ? cutoutPhoto : originalPhoto) ?? originalPhoto ?? cutoutPhoto
+        do {
+            if didModifyPhoto {
+                let oldFiles = [savedImageFile, savedOriginalFile, savedThumbFile]
+                let chosenDisplay = (useCutoutPreview ? cutoutPhoto : originalPhoto) ?? originalPhoto ?? cutoutPhoto
 
-            if let chosenDisplay {
-                savedImageFile = try? ClosetImageStorage.shared.saveImage(chosenDisplay, prefix: "cutout", maxDimension: 1200)
-                savedThumbFile = try? ClosetImageStorage.shared.saveThumbnail(from: chosenDisplay, prefix: "thumb", maxDimension: 360)
-            }
-            if let originalPhoto {
-                savedOriginalFile = try? ClosetImageStorage.shared.saveImage(originalPhoto, prefix: "orig", maxDimension: 1200)
-            } else {
-                savedOriginalFile = savedImageFile
-            }
-
-            for old in oldFiles {
-                if let old, old != savedImageFile && old != savedOriginalFile && old != savedThumbFile {
-                    ClosetImageStorage.shared.deleteImage(named: old)
-                    GarmentImageMemoryCache.shared.invalidate(filename: old)
+                if let chosenDisplay {
+                    savedImageFile = try ClosetImageStorage.shared.saveImage(chosenDisplay, prefix: "cutout", maxDimension: 1200)
+                    savedThumbFile = try ClosetImageStorage.shared.saveThumbnail(from: chosenDisplay, prefix: "thumb", maxDimension: 360)
                 }
-            }
-        } else if let existing = editingItem,
-                  useCutoutPreview != initialUseCutoutPreview,
-                  originalPhoto != nil && cutoutPhoto != nil {
-            // User explicitly toggled between existing Original and Cutout without picking a new photo
-            if useCutoutPreview, let cutoutPhoto {
-                let newMain = try? ClosetImageStorage.shared.saveImage(cutoutPhoto, prefix: "cutout", maxDimension: 1200)
-                let newThumb = try? ClosetImageStorage.shared.saveThumbnail(from: cutoutPhoto, prefix: "thumb", maxDimension: 360)
-                if let newMain {
+                if let originalPhoto {
+                    savedOriginalFile = try ClosetImageStorage.shared.saveImage(originalPhoto, prefix: "orig", maxDimension: 1200)
+                } else {
+                    savedOriginalFile = savedImageFile
+                }
+
+                for old in oldFiles {
+                    if let old, old != savedImageFile && old != savedOriginalFile && old != savedThumbFile {
+                        ClosetImageStorage.shared.deleteImage(named: old)
+                        GarmentImageMemoryCache.shared.invalidate(filename: old)
+                    }
+                }
+            } else if let existing = editingItem,
+                      useCutoutPreview != initialUseCutoutPreview,
+                      originalPhoto != nil && cutoutPhoto != nil {
+                // User explicitly toggled between existing Original and Cutout without picking a new photo
+                if useCutoutPreview, let cutoutPhoto {
+                    let newMain = try ClosetImageStorage.shared.saveImage(cutoutPhoto, prefix: "cutout", maxDimension: 1200)
+                    let newThumb = try ClosetImageStorage.shared.saveThumbnail(from: cutoutPhoto, prefix: "thumb", maxDimension: 360)
                     if existing.imageFilename != existing.originalImageFilename {
                         ClosetImageStorage.shared.deleteImage(named: existing.imageFilename)
                         GarmentImageMemoryCache.shared.invalidate(filename: existing.imageFilename)
                     }
                     savedImageFile = newMain
-                }
-                if let newThumb {
                     ClosetImageStorage.shared.deleteImage(named: existing.thumbnailFilename)
                     GarmentImageMemoryCache.shared.invalidate(filename: existing.thumbnailFilename)
                     savedThumbFile = newThumb
-                }
-            } else if !useCutoutPreview, let originalPhoto {
-                let newThumb = try? ClosetImageStorage.shared.saveThumbnail(from: originalPhoto, prefix: "thumb", maxDimension: 360)
-                if let oldCutout = existing.imageFilename, oldCutout != existing.originalImageFilename {
-                    ClosetImageStorage.shared.deleteImage(named: oldCutout)
-                    GarmentImageMemoryCache.shared.invalidate(filename: oldCutout)
-                }
-                savedImageFile = existing.originalImageFilename ?? existing.imageFilename
-                if let newThumb {
+                } else if !useCutoutPreview, let originalPhoto {
+                    let newThumb = try ClosetImageStorage.shared.saveThumbnail(from: originalPhoto, prefix: "thumb", maxDimension: 360)
+                    if let oldCutout = existing.imageFilename, oldCutout != existing.originalImageFilename {
+                        ClosetImageStorage.shared.deleteImage(named: oldCutout)
+                        GarmentImageMemoryCache.shared.invalidate(filename: oldCutout)
+                    }
+                    savedImageFile = existing.originalImageFilename ?? existing.imageFilename
                     ClosetImageStorage.shared.deleteImage(named: existing.thumbnailFilename)
                     GarmentImageMemoryCache.shared.invalidate(filename: existing.thumbnailFilename)
                     savedThumbFile = newThumb
                 }
             }
+        } catch {
+            validationError = error.localizedDescription
+            HapticEngine.warning()
+            return
         }
 
         let orderedSeasons = Season.allCases.filter { selectedSeasons.contains($0) }

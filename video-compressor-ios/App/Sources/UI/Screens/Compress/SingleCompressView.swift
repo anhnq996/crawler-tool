@@ -4,6 +4,7 @@ import SwiftData
 import SwiftUI
 
 public struct SingleCompressView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -361,10 +362,10 @@ public struct SingleCompressView: View {
         CardSurface {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text(L10n.tr("Compression Preset"))
+                    Text(L10n.tr("Compression Preset", locale: locale))
                         .font(AppTypography.sectionHeader)
                     Spacer()
-                    Text(selectedPreset.shortName)
+                    Text(selectedPreset.localizedShortName(locale: locale))
                         .font(AppTypography.caption.weight(.semibold))
                         .foregroundStyle(ThemeColors.fromHex(selectedPreset.accentHex))
                 }
@@ -387,14 +388,14 @@ public struct SingleCompressView: View {
 
                                 VStack(alignment: .leading, spacing: 2) {
                                     HStack(spacing: 6) {
-                                        Text(preset.displayName)
+                                        Text(preset.localizedTitle(locale: locale))
                                             .font(AppTypography.cardTitle)
                                             .foregroundStyle(ThemeColors.textPrimary)
                                         if isLocked {
-                                            StatusPillBadge(text: L10n.tr("PRO"), color: ThemeColors.customAmber)
+                                            StatusPillBadge(text: L10n.tr("PRO", locale: locale), color: ThemeColors.customAmber)
                                         }
                                     }
-                                    Text(preset.shortDescription)
+                                    Text(preset.localizedSubtitle(locale: locale))
                                         .font(AppTypography.caption)
                                         .foregroundStyle(ThemeColors.textSecondary)
                                         .lineLimit(2)
@@ -419,6 +420,7 @@ public struct SingleCompressView: View {
                             )
                         }
                         .buttonStyle(.plain)
+                        .accessibilityAddTraits(isSelected ? [.isSelected] : [])
                     }
                 }
             }
@@ -463,32 +465,32 @@ public struct SingleCompressView: View {
                     }
                 }
 
-                Picker(L10n.tr("Video Codec"), selection: $selectedCodec) {
+                Picker(L10n.tr("Video Codec", locale: locale), selection: $selectedCodec) {
                     ForEach(VideoCodecChoice.allCases) { codec in
-                        Text(codec.displayName).tag(codec)
+                        Text(codec.localizedTitle(locale: locale)).tag(codec)
                     }
                 }
                 .pickerStyle(.segmented)
 
                 HStack {
-                    Text(L10n.tr("Resolution"))
+                    Text(L10n.tr("Resolution", locale: locale))
                         .font(AppTypography.cardTitle)
                     Spacer()
-                    Picker(L10n.tr("Resolution"), selection: $selectedResolutionScale) {
+                    Picker(L10n.tr("Resolution", locale: locale), selection: $selectedResolutionScale) {
                         ForEach(ResolutionScaleOption.allCases) { scale in
-                            Text(scale.displayName).tag(scale)
+                            Text(scale.localizedTitle(locale: locale)).tag(scale)
                         }
                     }
                     .pickerStyle(.menu)
                 }
 
                 HStack {
-                    Text(L10n.tr("Frame Rate"))
+                    Text(L10n.tr("Frame Rate", locale: locale))
                         .font(AppTypography.cardTitle)
                     Spacer()
-                    Picker(L10n.tr("Frame Rate"), selection: $selectedFrameRateCap) {
+                    Picker(L10n.tr("Frame Rate", locale: locale), selection: $selectedFrameRateCap) {
                         ForEach(FrameRateCapOption.allCases) { fps in
-                            Text(fps.displayName).tag(fps)
+                            Text(fps.localizedTitle(locale: locale)).tag(fps)
                         }
                     }
                     .pickerStyle(.menu)
@@ -508,15 +510,21 @@ public struct SingleCompressView: View {
                         .font(.title3)
                         .foregroundStyle(ThemeColors.customAmber)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(L10n.tr("Custom Codec, Resolution & FPS"))
+                        Text(L10n.tr("Custom Codec, Resolution & FPS", locale: locale))
                             .font(AppTypography.cardTitle)
                             .foregroundStyle(ThemeColors.textPrimary)
-                        Text(L10n.tr("Unlock Pro ($8.99 once) for manual HEVC/H.264, 480p–Original scaling & Batch Queue."))
-                            .font(AppTypography.caption)
-                            .foregroundStyle(ThemeColors.textSecondary)
+                        Text(
+                            L10n.tr(
+                                "Unlock Pro (%@ once) for manual HEVC/H.264, 480p–Original scaling & Batch Queue.",
+                                locale: locale,
+                                arguments: [storeManager.lifetimePriceDisplay]
+                            )
+                        )
+                        .font(AppTypography.caption)
+                        .foregroundStyle(ThemeColors.textSecondary)
                     }
                     Spacer()
-                    StatusPillBadge(text: L10n.tr("PRO"), color: ThemeColors.customAmber)
+                    StatusPillBadge(text: L10n.tr("PRO", locale: locale), color: ThemeColors.customAmber)
                 }
             }
         }
@@ -651,8 +659,13 @@ public struct SingleCompressView: View {
                 Text(
                     L10n.tr(
                         "Encoded in %@ · %@",
-                        String(format: "%.1fs", result.elapsedSeconds),
-                        result.didPreserveMetadata ? L10n.tr("Metadata preserved") : L10n.tr("Clean metadata")
+                        locale: locale,
+                        arguments: [
+                            String(format: "%.1fs", locale: locale, result.elapsedSeconds),
+                            result.didPreserveMetadata
+                                ? L10n.tr("Metadata preserved", locale: locale)
+                                : L10n.tr("Clean metadata", locale: locale)
+                        ]
                     )
                 )
                 .font(AppTypography.caption)
@@ -741,6 +754,7 @@ public struct SingleCompressView: View {
                     .font(.caption2)
                     .foregroundStyle(ThemeColors.textSecondary)
             }
+            .accessibilityLabel(L10n.tr("Dismiss notice", locale: locale))
         }
         .padding(12)
         .background(

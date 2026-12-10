@@ -266,6 +266,7 @@ public struct SessionHistoryView: View {
         }
     }
 
+    @MainActor
     private func deleteSession(_ session: NoiseSession) {
         HapticEngine.impact(.light)
         modelContext.delete(session)
@@ -273,12 +274,14 @@ public struct SessionHistoryView: View {
         DMSyncService.syncAll(preferences: preferences, isPro: storeManager.isPro, modelContext: modelContext)
     }
 
+    @MainActor
     private func exportSummaryPDF() {
         HapticEngine.impact(.light)
         guard storeManager.canExportReports() else {
             router.showPaywall = true
             return
         }
+        cleanupTempShareFile()
         let rangeTitle = selectedPreset?.localizedTitle(locale: locale) ?? L10n.tr("All Recorded Sessions", locale: locale)
         do {
             shareFileURL = try NoiseReportPDFService.writeSummaryPDFFile(
@@ -291,6 +294,7 @@ public struct SessionHistoryView: View {
         }
     }
 
+    @MainActor
     private func cleanupTempShareFile() {
         if let staleURL = shareFileURL {
             try? FileManager.default.removeItem(at: staleURL)
@@ -298,6 +302,7 @@ public struct SessionHistoryView: View {
         shareFileURL = nil
     }
 
+    @MainActor
     private func consumePendingSessionDeepLink() {
         guard let pendingID = router.pendingSessionID else { return }
         router.pendingSessionID = nil
@@ -324,9 +329,11 @@ private struct SessionRowView: View {
                     Text(String(format: "%.0f", session.laeqDB))
                         .font(.system(.subheadline, design: .rounded).weight(.bold).monospacedDigit())
                         .foregroundStyle(zoneColor)
+                        .minimumScaleFactor(0.75)
                     Text(session.weighting.shortUnit)
-                        .font(.system(size: 9, weight: .bold))
+                        .font(.caption2.weight(.bold))
                         .foregroundStyle(zoneColor)
+                        .minimumScaleFactor(0.75)
                 }
             }
 
@@ -338,7 +345,7 @@ private struct SessionRowView: View {
                         .lineLimit(1)
                     if session.isDemo {
                         Text(L10n.tr("Demo", locale: locale))
-                            .font(.system(size: 10, weight: .bold))
+                            .font(AppTypography.badge)
                             .foregroundStyle(ThemeColors.brandPrimary)
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)

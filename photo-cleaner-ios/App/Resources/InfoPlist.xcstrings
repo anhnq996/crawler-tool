@@ -1,42 +1,294 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "CFBundleDisplayName" : {
-      "comment" : "Home screen display name for CleanRoll",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CleanRoll"
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CleanRoll"
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll"
           }
         }
-      }
+      },
+      "comment": "Home screen display name for CleanRoll"
     },
-    "NSPhotoLibraryUsageDescription" : {
-      "comment" : "Photo library permission for 100% on-device duplicate and clutter scanning",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CleanRoll scans your photo library 100% on-device to find duplicate photos, similar bursts, blurry shots, screenshots, and large videos. Nothing ever leaves your iPhone."
+    "NSPhotoLibraryUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll scans your photo library 100% on-device to find duplicate photos, similar bursts, blurry shots, screenshots, and large videos. Nothing ever leaves your iPhone."
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CleanRoll quét thư viện ảnh 100% trực tiếp trên thiết bị để tìm ảnh trùng lặp, ảnh chụp liên tiếp tương tự, ảnh mờ, ảnh chụp màn hình và video dung lượng lớn. Không có dữ liệu nào rời khỏi iPhone của bạn."
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll scans your photo library 100% on-device to find duplicate photos, similar bursts, blurry shots, screenshots, and large videos. Nothing ever leaves your iPhone."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll quét thư viện ảnh 100% trực tiếp trên thiết bị để tìm ảnh trùng lặp, ảnh chụp liên tiếp tương tự, ảnh mờ, ảnh chụp màn hình và video dung lượng lớn. Không có dữ liệu nào rời khỏi iPhone của bạn."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRollはフォトライブラリを100%端末内でスキャンし、重複写真、類似の連写、ピンボケ写真、スクリーンショット、大容量ビデオを見つけます。データがiPhoneの外へ送信されることは一切ありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll은 중복 사진, 유사한 연속 촬영, 흐린 사진, 스크린샷, 대용량 동영상을 찾기 위해 사진 보관함을 100% 기기 내에서 스캔합니다. 어떤 데이터도 iPhone 밖으로 전송되지 않습니다."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll scannt deine Fotomediathek zu 100 % auf dem Gerät, um doppelte Fotos, ähnliche Serien, unscharfe Aufnahmen, Bildschirmfotos und große Videos zu finden. Nichts verlässt jemals dein iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll analyse votre photothèque à 100 % sur l’appareil pour trouver les photos en double, les rafales similaires, les clichés flous, les captures d’écran et les vidéos volumineuses. Rien ne quitte jamais votre iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll escanea tu fototeca 100 % en el dispositivo para encontrar fotos duplicadas, ráfagas similares, fotos borrosas, capturas de pantalla y vídeos grandes. Nada sale jamás de tu iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll scansiona la tua libreria foto al 100 % sul dispositivo per trovare foto duplicate, scatti a raffica simili, foto sfocate, schermate e video di grandi dimensioni. Nulla lascia mai il tuo iPhone."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O CleanRoll analisa sua biblioteca de fotos 100% no dispositivo para encontrar fotos duplicadas, sequências similares, fotos desfocadas, capturas de tela e vídeos grandes. Nada sai do seu iPhone."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O CleanRoll analisa a sua biblioteca de fotografias 100% no dispositivo para encontrar fotografias duplicadas, rajadas semelhantes, fotografias desfocadas, capturas de ecrã e vídeos grandes. Nada sai do seu iPhone."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll scant je fotobibliotheek 100% op het apparaat om dubbele foto's, vergelijkbare bursts, onscherpe opnamen, schermafbeeldingen en grote video's te vinden. Er verlaat niets ooit je iPhone."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll skanuje Twoją bibliotekę zdjęć w 100% na urządzeniu, aby wyszukiwać duplikaty zdjęć, podobne serie, rozmazane ujęcia, zrzuty ekranu i duże wideo. Nic nigdy nie opuszcza Twojego iPhone'a."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll skannar ditt bildbibliotek 100 % på enheten för att hitta dubblettfoton, liknande bildserier, oskarpa bilder, skärmdumpar och stora videor. Inget lämnar någonsin din iPhone."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll scanner dit fotobibliotek 100 % på enheden for at finde dubletter, lignende billedserier, slørede billeder, skærmbilleder og store videoer. Intet forlader nogensinde din iPhone."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll skanner bildebiblioteket ditt 100 % på enheten for å finne duplikatbilder, lignende bildeserier, uskarpe bilder, skjermbilder og store videoer. Ingenting forlater noen gang iPhonen din."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll skannaa kuvakirjastosi 100 % laitteella löytääkseen kaksoiskuvat, samankaltaiset sarjakuvat, epätarkat otokset, näyttökuvat ja suuret videot. Mikään ei koskaan poistu iPhonestasi."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll skenuje vaši knihovnu fotek 100% v zařízení, aby našel duplicitní fotky, podobné série, rozmazané snímky, snímky obrazovky a velká videa. Nic nikdy neopustí váš iPhone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll; yinelenen fotoğrafları, benzer seri çekimleri, bulanık kareleri, ekran görüntülerini ve büyük videoları bulmak için fotoğraf arşivinizi %100 cihaz içinde tarar. Hiçbir veri iPhone'unuzdan dışarı çıkmaz."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll 100% 在设备端扫描您的照片图库，以查找重复照片、相似连拍、模糊照片、屏幕截图和大体积视频。任何内容都绝不会离开您的 iPhone。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll 100% 在裝置端掃描您的照片圖庫，以找出重複照片、相似連拍、模糊照片、螢幕截圖與大型影片。任何內容皆絕不會離開您的 iPhone。"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll สแกนคลังรูปภาพของคุณบนอุปกรณ์ 100% เพื่อค้นหารูปภาพที่ซ้ำกัน ภาพถ่ายต่อเนื่องที่คล้ายกัน ภาพเบลอ ภาพหน้าจอ และวิดีโอขนาดใหญ่ ไม่มีข้อมูลใดถูกส่งออกจาก iPhone ของคุณ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanRoll memindai pustaka foto Anda 100% di perangkat untuk menemukan foto duplikat, foto beruntun serupa, foto buram, tangkapan layar, dan video besar. Tidak ada data yang pernah keluar dari iPhone Anda."
           }
         }
-      }
+      },
+      "comment": "Photo library permission for 100% on-device duplicate and clutter scanning"
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

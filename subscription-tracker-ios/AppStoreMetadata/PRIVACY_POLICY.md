@@ -3,7 +3,7 @@
 **Effective Date:** December 9, 2026  
 **Last Updated:** December 9, 2026  
 **App Name:** Kanso (`com.helpfulbench.subtracker`)  
-**Contact:** [support@kanso.app](mailto:support@kanso.app)
+**Contact:** [support@helpfulbench.com](mailto:support@helpfulbench.com)
 
 ---
 
@@ -50,7 +50,7 @@ To unlock and restore **Kanso Pro** (Lifetime one-time purchase or Annual subscr
 
 - **Local Notifications:** Renewal and Free-Trial Radar reminders are scheduled locally on your device via iOS `UserNotifications`. Notification contents never leave your device.
 - **Cancel Guides:** When you tap "Open cancel page" in a Cancel Guide, Kanso opens Apple's Subscriptions settings (`apps.apple.com`), Google Play Subscriptions, or the service provider's official management website in Safari. Once you leave Kanso, that website's own privacy policy applies.
-- **Broken Link Reports & Support:** If you tap "Report broken link" or contact support, your Mail app opens a pre-filled email draft to `support@kanso.app` containing only what you see on screen (such as the service ID, locale, and app version). Nothing is sent unless you tap Send.
+- **Broken Link Reports & Support:** If you tap "Report broken link" or contact support, your Mail app opens a pre-filled email draft to `support@helpfulbench.com` containing only what you see on screen (such as the service ID, locale, and app version). Nothing is sent unless you tap Send.
 
 ---
 
@@ -85,4 +85,4 @@ If we update this Privacy Policy (for example, when optional iCloud sync is intr
 
 If you have any questions about this Privacy Policy or your privacy in Kanso, please contact us at:
 
-**Email:** [support@kanso.app](mailto:support@kanso.app)
+**Email:** [support@helpfulbench.com](mailto:support@helpfulbench.com)

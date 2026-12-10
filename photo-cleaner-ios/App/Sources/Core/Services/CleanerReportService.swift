@@ -51,7 +51,10 @@ public struct DecodedCleanerBackup: Sendable {
 }
 
 public enum CleanerReportService {
-    public static func makeCSVString(historyEntries: [CleaningHistoryEntry]) -> String {
+    public static func makeCSVString(
+        historyEntries: [CleaningHistoryEntry],
+        locale: Locale = L10n.activeLocale
+    ) -> String {
         var rows: [String] = [
             "Cleaned At,Category,Items Deleted,Space Reclaimed (MB),Demo Mode,Notes"
         ]
@@ -63,7 +66,7 @@ public enum CleanerReportService {
             let reclaimedMB = String(format: "%.2f", Double(max(0, entry.bytesReclaimed)) / (1024.0 * 1024.0))
             let cols = [
                 csvEscape(formatter.string(from: entry.cleanedAt)),
-                csvEscape(entry.category.localizedLongTitle),
+                csvEscape(entry.category.localizedLongTitle(locale: locale)),
                 String(max(0, entry.itemsDeleted)),
                 reclaimedMB,
                 entry.isDemo ? "true" : "false",
@@ -217,8 +220,11 @@ public enum CleanerReportService {
         return (historyInserted, sessionsInserted)
     }
 
-    public static func writeTemporaryCSV(historyEntries: [CleaningHistoryEntry]) throws -> URL {
-        let csv = makeCSVString(historyEntries: historyEntries)
+    public static func writeTemporaryCSV(
+        historyEntries: [CleaningHistoryEntry],
+        locale: Locale = L10n.activeLocale
+    ) throws -> URL {
+        let csv = makeCSVString(historyEntries: historyEntries, locale: locale)
         let url = FileManager.default.temporaryDirectory
             .appendingPathComponent("CleanRoll-Log-\(Int(Date().timeIntervalSince1970)).csv")
         try csv.write(to: url, atomically: true, encoding: .utf8)
@@ -238,7 +244,11 @@ public enum CleanerReportService {
 
     private static func csvEscape(_ raw: String) -> String {
         var sanitized = raw
-        if let first = sanitized.first, ["=", "+", "-", "@", "\t", "\r"].contains(String(first)) {
+        let triggers: Set<Character> = ["=", "+", "-", "@", "\t", "\r"]
+        let firstNonWhitespace = sanitized.drop(while: { $0 == " " || $0 == "\n" }).first
+        if let first = sanitized.first, triggers.contains(first) {
+            sanitized = "'" + sanitized
+        } else if let trigger = firstNonWhitespace, triggers.contains(trigger) {
             sanitized = "'" + sanitized
         }
         let escaped = sanitized.replacingOccurrences(of: "\"", with: "\"\"")

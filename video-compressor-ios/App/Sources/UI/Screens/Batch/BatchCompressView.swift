@@ -5,18 +5,23 @@ import SwiftUI
 
 public extension BatchItemStatus {
     var localizedTitle: String {
+        localizedTitle(locale: L10n.activeLocale)
+    }
+
+    func localizedTitle(locale: Locale) -> String {
         switch self {
-        case .pending: return L10n.tr("Pending")
-        case .inspecting: return L10n.tr("Inspecting")
-        case .compressing: return L10n.tr("Compressing")
-        case .completed: return L10n.tr("Completed")
-        case .failed: return L10n.tr("Failed")
-        case .cancelled: return L10n.tr("Cancelled")
+        case .pending: return L10n.tr("Pending", locale: locale)
+        case .inspecting: return L10n.tr("Inspecting", locale: locale)
+        case .compressing: return L10n.tr("Compressing", locale: locale)
+        case .completed: return L10n.tr("Completed", locale: locale)
+        case .failed: return L10n.tr("Failed", locale: locale)
+        case .cancelled: return L10n.tr("Cancelled", locale: locale)
         }
     }
 }
 
 public struct BatchCompressView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -28,6 +33,7 @@ public struct BatchCompressView: View {
     @State private var selectedPreset: CompressionPreset = .balancedHEVC
     @State private var customTargetMB: Double = AppConstants.defaultCustomTargetMB
     @State private var autoSaveToPhotos: Bool = false
+    @State private var didInitializeDefaults = false
 
     @State private var isPreparingQueue = false
     @State private var isRunningBatch = false
@@ -109,6 +115,16 @@ public struct BatchCompressView: View {
                     }
                 }
             }
+            .onAppear {
+                if !didInitializeDefaults {
+                    didInitializeDefaults = true
+                    selectedPreset = storeManager.canUsePreset(preferences.defaultPreset)
+                        ? preferences.defaultPreset
+                        : .balancedHEVC
+                    customTargetMB = preferences.customTargetMB
+                    autoSaveToPhotos = preferences.autoSaveToPhotos
+                }
+            }
             .onChange(of: selectedPickerItems) { _, newItems in
                 guard !newItems.isEmpty else { return }
                 Task {
@@ -155,12 +171,18 @@ public struct BatchCompressView: View {
                     HapticEngine.impact(.light)
                     router.presentPaywall()
                 } label: {
-                    Text(L10n.tr("Unlock Batch Queue — $8.99 Once"))
-                        .font(AppTypography.cardTitle)
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 13)
-                        .background(ThemeColors.brandPrimary, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    Text(
+                        L10n.tr(
+                            "Unlock Batch Queue — %@ Once",
+                            locale: locale,
+                            arguments: [storeManager.lifetimePriceDisplay]
+                        )
+                    )
+                    .font(AppTypography.cardTitle)
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 13)
+                    .background(ThemeColors.brandPrimary, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 }
             }
         }
@@ -206,9 +228,9 @@ public struct BatchCompressView: View {
                     Text(L10n.tr("Batch Settings"))
                         .font(AppTypography.sectionHeader)
                     Spacer()
-                    Picker(L10n.tr("Preset"), selection: $selectedPreset) {
+                    Picker(L10n.tr("Preset", locale: locale), selection: $selectedPreset) {
                         ForEach(CompressionPreset.allCases) { preset in
-                            Text(preset.displayName).tag(preset)
+                            Text(preset.localizedTitle(locale: locale)).tag(preset)
                         }
                     }
                     .pickerStyle(.menu)
@@ -369,9 +391,9 @@ public struct BatchCompressView: View {
                 if queueItems.isEmpty {
                     VStack(spacing: 10) {
                         Image(systemName: "square.stack.3d.up")
-                            .font(.system(size: 36))
+                            .font(.largeTitle)
                             .foregroundStyle(ThemeColors.textSecondary.opacity(0.6))
-                        Text(L10n.tr("Your batch queue is empty."))
+                        Text(L10n.tr("Your batch queue is empty.", locale: locale))
                             .font(AppTypography.cardTitle)
                         Text(L10n.tr("Select multiple videos from Photos or tap Sample Queue to test 3-clip batch compression in Simulator."))
                             .font(AppTypography.caption)
@@ -414,7 +436,7 @@ public struct BatchCompressView: View {
 
                 Spacer()
 
-                StatusPillBadge(text: item.status.localizedTitle, color: badgeColor(for: item.status))
+                StatusPillBadge(text: item.status.localizedTitle(locale: locale), color: badgeColor(for: item.status))
             }
 
             if item.status == .compressing {
@@ -443,6 +465,7 @@ public struct BatchCompressView: View {
                                 .font(.subheadline)
                                 .foregroundStyle(ThemeColors.brandPrimary)
                         }
+                        .accessibilityLabel(L10n.tr("Share compressed video", locale: locale))
                     }
                 }
             } else if let error = item.errorMessage {
@@ -508,6 +531,7 @@ public struct BatchCompressView: View {
                     .font(.caption2)
                     .foregroundStyle(ThemeColors.textSecondary)
             }
+            .accessibilityLabel(L10n.tr("Dismiss notice", locale: locale))
         }
         .padding(12)
         .background(
@@ -561,6 +585,7 @@ public struct BatchCompressView: View {
         defer { isPreparingQueue = false }
 
         let durations: [Double] = [2.0, 3.0, 4.0]
+        var generatedCount = 0
         for (index, dur) in durations.enumerated() {
             do {
                 let url = try await SampleVideoGenerator.generateSampleVideo(
@@ -571,21 +596,29 @@ public struct BatchCompressView: View {
                     targetBitrateBps: 9_000_000,
                     fileNamePrefix: "ClipSlim-Batch-\(index + 1)"
                 )
-                let metadata = try await engine.inspectVideo(at: url)
-                let item = BatchQueueItem(
-                    sourceURL: url,
-                    fileName: metadata.fileName,
-                    metadata: metadata,
-                    status: .pending
-                )
-                queueItems.append(item)
+                do {
+                    let metadata = try await engine.inspectVideo(at: url)
+                    let item = BatchQueueItem(
+                        sourceURL: url,
+                        fileName: metadata.fileName,
+                        metadata: metadata,
+                        status: .pending
+                    )
+                    queueItems.append(item)
+                    generatedCount += 1
+                } catch {
+                    PhotoLibraryVideoService.cleanupTemporaryFiles(urls: [url])
+                    throw error
+                }
             } catch {
                 isErrorBanner = true
                 statusBannerMessage = error.localizedDescription
                 break
             }
         }
-        HapticEngine.success()
+        if generatedCount > 0 && statusBannerMessage == nil {
+            HapticEngine.success()
+        }
     }
 
     private func startBatchCompression() {

@@ -179,8 +179,8 @@ private struct RootContainerView: View {
         .onChange(of: scenePhase) { _, newPhase in
             syncIdleTimer(isActive: newPhase == .active)
             if newPhase == .active {
-                meterEngine.refreshPermissionStatus()
                 Task { @MainActor in
+                    await meterEngine.handleAppBecameActive()
                     await storeManager.refreshEntitlements()
                     DMSyncService.syncAll(
                         preferences: preferences,
@@ -194,7 +194,7 @@ private struct RootContainerView: View {
             syncIdleTimer()
         }
         .onChange(of: preferences.selectedLanguageCode) { _, _ in
-            storeManager.refreshLocalizedCopy()
+            storeManager.refreshLocalizedCopy(locale: preferences.effectiveLocale)
             DMSyncService.syncAll(
                 preferences: preferences,
                 isPro: storeManager.isPro,

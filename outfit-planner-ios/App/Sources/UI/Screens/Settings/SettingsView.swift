@@ -28,7 +28,7 @@ struct SettingsView: View {
     let showsDismissButton: Bool
 
     @State private var showPrivacySheet = false
-    @State private var showManageSubscriptionsSafari = false
+    @State private var activeSafariURL: URL? = nil
     @State private var showDeleteAllConfirm = false
     @State private var showJSONImporter = false
     @State private var exportedShareFile: ShareableExportFile? = nil
@@ -95,10 +95,14 @@ struct SettingsView: View {
                         let currentLang = preferences.currentLanguageOption
                         HStack(spacing: 5) {
                             Text(currentLang.flag)
-                            Text(currentLang.nativeName)
-                                .font(.subheadline)
-                                .foregroundStyle(ThemeColors.textSecondary)
-                                .lineLimit(1)
+                            Text(
+                                currentLang.isSystemDefault
+                                    ? L10n.tr("System Default", locale: locale)
+                                    : currentLang.nativeName
+                            )
+                            .font(.subheadline)
+                            .foregroundStyle(ThemeColors.textSecondary)
+                            .lineLimit(1)
                         }
                     }
                 }
@@ -219,6 +223,20 @@ struct SettingsView: View {
                 }
 
                 Button {
+                    activeSafariURL = AppConstants.privacyPolicyURL
+                } label: {
+                    Label(L10n.tr("Online Privacy Policy", locale: locale), systemImage: "safari")
+                        .foregroundStyle(ThemeColors.textPrimary)
+                }
+
+                Button {
+                    activeSafariURL = AppConstants.appleStandardEULAURL
+                } label: {
+                    Label(L10n.tr("Terms of Use (EULA)", locale: locale), systemImage: "doc.text")
+                        .foregroundStyle(ThemeColors.textPrimary)
+                }
+
+                Button {
                     Task { await handleRestorePurchases() }
                 } label: {
                     HStack {
@@ -233,9 +251,16 @@ struct SettingsView: View {
                 .disabled(isRestoring)
 
                 Button {
-                    showManageSubscriptionsSafari = true
+                    openURL(AppConstants.appleSubscriptionsManageURL)
                 } label: {
                     Label(L10n.tr("Manage Subscriptions", locale: locale), systemImage: "creditcard")
+                        .foregroundStyle(ThemeColors.textPrimary)
+                }
+
+                Button {
+                    activeSafariURL = AppConstants.supportURL
+                } label: {
+                    Label(L10n.tr("Support & FAQ", locale: locale), systemImage: "questionmark.circle")
                         .foregroundStyle(ThemeColors.textPrimary)
                 }
 
@@ -283,9 +308,14 @@ struct SettingsView: View {
             PrivacyPolicySheetView()
                 .environment(\.locale, locale)
         }
-        .sheet(isPresented: $showManageSubscriptionsSafari) {
-            SafariView(url: AppConstants.appleSubscriptionsManageURL)
-                .ignoresSafeArea()
+        .sheet(isPresented: Binding(
+            get: { activeSafariURL != nil },
+            set: { if !$0 { activeSafariURL = nil } }
+        )) {
+            if let url = activeSafariURL {
+                SafariView(url: url)
+                    .ignoresSafeArea()
+            }
         }
         .sheet(item: $exportedShareFile) { file in
             ActivityShareSheet(items: [file.url])

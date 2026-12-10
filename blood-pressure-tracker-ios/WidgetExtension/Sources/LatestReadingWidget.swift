@@ -120,7 +120,7 @@ struct LatestReadingWidgetEntryView: View {
 
                 HStack(alignment: .firstTextBaseline, spacing: 3) {
                     Text(latest.formattedReading)
-                        .font(.system(size: 26, weight: .bold, design: .rounded))
+                        .font(.system(.title, design: .rounded).weight(.bold))
                         .monospacedDigit()
                         .foregroundStyle(WidgetPalette.textPrimary)
                         .lineLimit(1)
@@ -138,7 +138,7 @@ struct LatestReadingWidgetEntryView: View {
                     if let pulse = latest.pulse {
                         HStack(spacing: 2) {
                             Image(systemName: "heart.fill")
-                                .font(.system(size: 9))
+                                .font(.caption2)
                                 .foregroundStyle(WidgetPalette.pulseRose)
                             Text("\(pulse)")
                                 .font(.caption2.weight(.semibold))
@@ -201,7 +201,7 @@ struct LatestReadingWidgetEntryView: View {
 
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
                         Text(latest.formattedReading)
-                            .font(.system(size: 28, weight: .bold, design: .rounded))
+                            .font(.system(.title, design: .rounded).weight(.bold))
                             .monospacedDigit()
                             .foregroundStyle(WidgetPalette.textPrimary)
                             .lineLimit(1)
@@ -219,7 +219,7 @@ struct LatestReadingWidgetEntryView: View {
                         if let pulse = latest.pulse {
                             HStack(spacing: 3) {
                                 Image(systemName: "heart.fill")
-                                    .font(.system(size: 9))
+                                    .font(.caption2)
                                     .foregroundStyle(WidgetPalette.pulseRose)
                                 Text(BPFormatting.formatPulse(pulse, locale: activeLocale))
                                     .font(.caption2.weight(.semibold))
@@ -257,7 +257,7 @@ struct LatestReadingWidgetEntryView: View {
 
                     if let avgText = snapshot.sevenDayAverageText {
                         Text(avgText)
-                            .font(.system(size: 20, weight: .bold, design: .rounded))
+                            .font(.system(.title3, design: .rounded).weight(.bold))
                             .monospacedDigit()
                             .foregroundStyle(WidgetPalette.textPrimary)
                             .lineLimit(1)
@@ -271,7 +271,7 @@ struct LatestReadingWidgetEntryView: View {
                         }
                     } else {
                         Text("—")
-                            .font(.system(size: 20, weight: .bold, design: .rounded))
+                            .font(.system(.title3, design: .rounded).weight(.bold))
                             .foregroundStyle(WidgetPalette.textSecondary)
                     }
                 }
@@ -349,7 +349,7 @@ struct LatestReadingWidgetEntryView: View {
             if let latest = snapshot.latestReading {
                 VStack(spacing: 0) {
                     Text("\(latest.systolic)")
-                        .font(.system(size: 16, weight: .bold, design: .rounded))
+                        .font(.system(.callout, design: .rounded).weight(.bold))
                         .monospacedDigit()
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
@@ -357,7 +357,7 @@ struct LatestReadingWidgetEntryView: View {
                         .frame(width: 24, height: 1)
                         .opacity(0.45)
                     Text("\(latest.diastolic)")
-                        .font(.system(size: 14, weight: .semibold, design: .rounded))
+                        .font(.system(.subheadline, design: .rounded).weight(.semibold))
                         .monospacedDigit()
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
@@ -380,7 +380,7 @@ private struct WidgetCategoryPill: View {
         HStack(spacing: 4) {
             if UIImage(systemName: category.sfSymbol) != nil {
                 Image(systemName: category.sfSymbol)
-                    .font(.system(size: 10, weight: .bold))
+                    .font(.caption2.weight(.bold))
             }
             Text(L10n.tr(category.localizedShortTitleKey, locale: locale))
                 .font(.caption2.weight(.bold))
@@ -398,69 +398,73 @@ private struct WidgetCategoryPill: View {
 }
 
 private enum WidgetPalette {
-    static let bgPrimary = Color(uiColor: UIColor {
-        $0.userInterfaceStyle == .dark
-            ? UIColor(red: 0.043, green: 0.059, blue: 0.090, alpha: 1)
-            : UIColor(red: 0.961, green: 0.969, blue: 0.980, alpha: 1)
-    })
-    static let bgElevated = Color(uiColor: UIColor {
-        $0.userInterfaceStyle == .dark
-            ? UIColor(red: 0.082, green: 0.106, blue: 0.149, alpha: 1)
-            : .white
-    })
-    static let textPrimary = Color(uiColor: UIColor {
-        $0.userInterfaceStyle == .dark
-            ? UIColor(red: 0.973, green: 0.980, blue: 0.988, alpha: 1)
-            : UIColor(red: 0.059, green: 0.090, blue: 0.165, alpha: 1)
-    })
-    static let textSecondary = Color(uiColor: UIColor {
-        $0.userInterfaceStyle == .dark
-            ? UIColor(red: 0.580, green: 0.639, blue: 0.722, alpha: 1)
-            : UIColor(red: 0.278, green: 0.333, blue: 0.412, alpha: 1)
-    })
-    static let brandPrimary = Color(uiColor: UIColor {
-        $0.userInterfaceStyle == .dark
-            ? UIColor(red: 0.376, green: 0.647, blue: 0.980, alpha: 1)
-            : UIColor(red: 0.114, green: 0.306, blue: 0.847, alpha: 1)
-    })
-    static let pulseRose = Color(uiColor: UIColor {
-        $0.userInterfaceStyle == .dark
-            ? UIColor(red: 0.984, green: 0.443, blue: 0.522, alpha: 1)
-            : UIColor(red: 0.745, green: 0.071, blue: 0.235, alpha: 1)
-    })
+    private static func dynamicColor(light: UIColor, dark: UIColor) -> Color {
+        Color(uiColor: UIColor { traits in
+            let isDark = traits.userInterfaceStyle == .dark
+            let isHighContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+            let base = isDark ? dark : light
+            guard isHighContrast else { return base }
+            var h: CGFloat = 0, s: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+            if base.getHue(&h, saturation: &s, brightness: &b, alpha: &a) {
+                let adjustedBrightness = isDark ? min(1.0, b * 1.12) : max(0.0, b * 0.85)
+                return UIColor(hue: h, saturation: min(1.0, s * 1.08), brightness: adjustedBrightness, alpha: max(a, isDark ? 0.92 : a))
+            }
+            return base
+        })
+    }
+
+    static let bgPrimary = dynamicColor(
+        light: UIColor(red: 0.961, green: 0.969, blue: 0.980, alpha: 1),
+        dark: UIColor(red: 0.043, green: 0.059, blue: 0.090, alpha: 1)
+    )
+    static let bgElevated = dynamicColor(
+        light: .white,
+        dark: UIColor(red: 0.082, green: 0.106, blue: 0.149, alpha: 1)
+    )
+    static let textPrimary = dynamicColor(
+        light: UIColor(red: 0.059, green: 0.090, blue: 0.165, alpha: 1),
+        dark: UIColor(red: 0.973, green: 0.980, blue: 0.988, alpha: 1)
+    )
+    static let textSecondary = dynamicColor(
+        light: UIColor(red: 0.278, green: 0.333, blue: 0.412, alpha: 1),
+        dark: UIColor(red: 0.580, green: 0.639, blue: 0.722, alpha: 1)
+    )
+    static let brandPrimary = dynamicColor(
+        light: UIColor(red: 0.114, green: 0.306, blue: 0.847, alpha: 1),
+        dark: UIColor(red: 0.376, green: 0.647, blue: 0.980, alpha: 1)
+    )
+    static let pulseRose = dynamicColor(
+        light: UIColor(red: 0.745, green: 0.071, blue: 0.235, alpha: 1),
+        dark: UIColor(red: 0.984, green: 0.443, blue: 0.522, alpha: 1)
+    )
 
     static func foreground(for category: BPCategory) -> Color {
         switch category {
         case .normal:
-            return Color(uiColor: UIColor {
-                $0.userInterfaceStyle == .dark
-                    ? UIColor(red: 0.290, green: 0.871, blue: 0.502, alpha: 1)
-                    : UIColor(red: 0.082, green: 0.502, blue: 0.239, alpha: 1)
-            })
+            return dynamicColor(
+                light: UIColor(red: 0.082, green: 0.502, blue: 0.239, alpha: 1),
+                dark: UIColor(red: 0.290, green: 0.871, blue: 0.502, alpha: 1)
+            )
         case .elevated:
-            return Color(uiColor: UIColor {
-                $0.userInterfaceStyle == .dark
-                    ? UIColor(red: 0.980, green: 0.800, blue: 0.082, alpha: 1)
-                    : UIColor(red: 0.631, green: 0.384, blue: 0.027, alpha: 1)
-            })
+            return dynamicColor(
+                light: UIColor(red: 0.631, green: 0.384, blue: 0.027, alpha: 1),
+                dark: UIColor(red: 0.980, green: 0.800, blue: 0.082, alpha: 1)
+            )
         case .stage1:
-            return Color(uiColor: UIColor {
-                $0.userInterfaceStyle == .dark
-                    ? UIColor(red: 0.984, green: 0.573, blue: 0.235, alpha: 1)
-                    : UIColor(red: 0.761, green: 0.255, blue: 0.047, alpha: 1)
-            })
+            return dynamicColor(
+                light: UIColor(red: 0.761, green: 0.255, blue: 0.047, alpha: 1),
+                dark: UIColor(red: 0.984, green: 0.573, blue: 0.235, alpha: 1)
+            )
         case .stage2:
-            return Color(uiColor: UIColor {
-                $0.userInterfaceStyle == .dark
-                    ? UIColor(red: 0.973, green: 0.443, blue: 0.443, alpha: 1)
-                    : UIColor(red: 0.863, green: 0.149, blue: 0.149, alpha: 1)
-            })
+            return dynamicColor(
+                light: UIColor(red: 0.863, green: 0.149, blue: 0.149, alpha: 1),
+                dark: UIColor(red: 0.973, green: 0.443, blue: 0.443, alpha: 1)
+            )
         case .crisis:
-            return Color(uiColor: UIColor {
-                $0.userInterfaceStyle == .dark
-                    ? UIColor(red: 0.937, green: 0.267, blue: 0.267, alpha: 1)
-                    : UIColor(red: 0.600, green: 0.106, blue: 0.106, alpha: 1)
-            })
+            return dynamicColor(
+                light: UIColor(red: 0.600, green: 0.106, blue: 0.106, alpha: 1),
+                dark: UIColor(red: 0.937, green: 0.267, blue: 0.267, alpha: 1)
+            )
         }
     }
 }

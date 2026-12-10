@@ -1,8 +1,23 @@
 import SwiftData
 import SwiftUI
+import UIKit
 import UniformTypeIdentifiers
 
 public struct SettingsView: View {
+    private enum ActiveModal: Identifiable {
+        case shareFile(ShareableFileItem)
+        case privacySheet
+        case safari(URL)
+
+        var id: String {
+            switch self {
+            case .shareFile(let item): return "share-\(item.id.uuidString)"
+            case .privacySheet: return "privacy-sheet"
+            case .safari(let url): return "safari-\(url.absoluteString)"
+            }
+        }
+    }
+
     @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(\.openURL) private var openURL
@@ -14,13 +29,19 @@ public struct SettingsView: View {
     @Query(sort: \NoiseSession.startedAt, order: .reverse)
     private var sessions: [NoiseSession]
 
-    @State private var shareFileURL: URL? = nil
+    @State private var activeModal: ActiveModal? = nil
+    @State private var pendingShareFileURL: URL? = nil
     @State private var showBackupImporter = false
-    @State private var showPrivacySheet = false
     @State private var showResetConfirm = false
     @State private var statusAlertMessage: String? = nil
 
     public init() {}
+
+    private var appVersionString: String {
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
+        return "\(version) (\(build))"
+    }
 
     public var body: some View {
         @Bindable var bindablePrefs = preferences
@@ -55,7 +76,7 @@ public struct SettingsView: View {
                     }
 
                     Button(L10n.tr("Restore Purchases", locale: locale)) {
-                        Task {
+                        Task { @MainActor in
                             let restored = await storeManager.restorePurchases()
                             DMSyncService.syncAll(preferences: preferences, isPro: storeManager.isPro, modelContext: modelContext)
                             statusAlertMessage = restored
@@ -69,7 +90,7 @@ public struct SettingsView: View {
                     }
                 }
 
-                Section(L10n.tr("Meter & Calibration", locale: locale)) {
+                Section {
                     Picker(L10n.tr("Frequency Weighting", locale: locale), selection: $bindablePrefs.preferredWeighting) {
                         ForEach(FrequencyWeighting.allCases) { item in
                             Text(item.localizedTitle(locale: locale)).tag(item)
@@ -100,7 +121,9 @@ public struct SettingsView: View {
                             value: $bindablePrefs.calibrationOffsetDB,
                             in: AppConstants.minCalibrationOffsetDB...AppConstants.maxCalibrationOffsetDB,
                             step: 0.5
-                        )
+                        ) {
+                            Text(L10n.tr("Microphone Calibration", locale: locale))
+                        }
                         if abs(preferences.calibrationOffsetDB) >= 0.05 {
                             Button(L10n.tr("Reset to 0.0 dB", locale: locale)) {
                                 preferences.resetCalibration()
@@ -117,7 +140,7 @@ public struct SettingsView: View {
                             if enabled {
                                 meterEngine.startDemoMode(scenario: preferences.demoScenario)
                             } else {
-                                Task {
+                                Task { @MainActor in
                                     await meterEngine.startLiveMeter(preferDemoIfDenied: false)
                                 }
                             }
@@ -130,12 +153,33 @@ public struct SettingsView: View {
                             }
                         }
                     }
+                } header: {
+                    Text(L10n.tr("Meter & Calibration", locale: locale))
+                } footer: {
+                    Text(L10n.tr("iPhone microphone readings are indicative estimates only — not a certified Type 1 or Type 2 sound level meter, an official NIOSH/OSHA occupational safety compliance instrument, or a medical hearing device.", locale: locale))
                 }
 
                 Section(L10n.tr("Language", locale: locale)) {
-                    Picker(L10n.tr("App Language", locale: locale), selection: $bindablePrefs.selectedLanguageCode) {
-                        ForEach(AppLanguages.all) { option in
-                            Text("\(option.flag) \(option.nativeName)").tag(option.code)
+                    NavigationLink {
+                        LanguagePickerView()
+                    } label: {
+                        HStack {
+                            Label(L10n.tr("App Language", locale: locale), systemImage: "globe")
+                                .foregroundStyle(ThemeColors.textPrimary)
+                            Spacer(minLength: 8)
+                            let currentLang = preferences.currentLanguageOption
+                            HStack(spacing: 5) {
+                                Text(currentLang.flag)
+                                    .accessibilityHidden(true)
+                                Text(
+                                    currentLang.isSystemDefault
+                                        ? L10n.tr("System Default", locale: locale)
+                                        : currentLang.nativeName
+                                )
+                                .font(.subheadline)
+                                .foregroundStyle(ThemeColors.textSecondary)
+                                .lineLimit(1)
+                            }
                         }
                     }
                 }
@@ -184,30 +228,60 @@ public struct SettingsView: View {
                 }
 
                 Section(L10n.tr("Privacy & Support", locale: locale)) {
-                    Button(L10n.tr("Local Acoustic Privacy Policy", locale: locale)) {
-                        showPrivacySheet = true
+                    Button {
+                        activeModal = .privacySheet
+                    } label: {
+                        Label(L10n.tr("Local Acoustic Privacy Policy", locale: locale), systemImage: "lock.shield.fill")
+                    }
+
+                    Button {
+                        activeModal = .safari(AppConstants.privacyPolicyURL)
+                    } label: {
+                        Label(L10n.tr("Privacy Policy (Online)", locale: locale), systemImage: "hand.raised.fill")
+                    }
+
+                    Button {
+                        activeModal = .safari(AppConstants.supportURL)
+                    } label: {
+                        Label(L10n.tr("Help & Support", locale: locale), systemImage: "questionmark.circle")
+                    }
+
+                    Button {
+                        contactSupport()
+                    } label: {
+                        Label(L10n.tr("Contact Support", locale: locale), systemImage: "envelope")
+                    }
+
+                    Button {
+                        activeModal = .safari(AppConstants.appleStandardEULAURL)
+                    } label: {
+                        Label(L10n.tr("Terms of Use (EULA)", locale: locale), systemImage: "doc.text")
                     }
 
                     Button(L10n.tr("Replay Onboarding", locale: locale)) {
                         preferences.hasCompletedOnboarding = false
                     }
+
+                    HStack {
+                        Text(L10n.tr("Version", locale: locale))
+                            .foregroundStyle(ThemeColors.textSecondary)
+                        Spacer()
+                        Text(appVersionString)
+                            .monospacedDigit()
+                            .foregroundStyle(ThemeColors.textSecondary)
+                    }
                 }
             }
             .navigationTitle(L10n.tr("Settings", locale: locale))
-            .sheet(isPresented: Binding(
-                get: { shareFileURL != nil },
-                set: { isPresented in
-                    if !isPresented {
-                        cleanupTempShareFile()
-                    }
+            .sheet(item: $activeModal, onDismiss: cleanupTempShareFile) { modal in
+                switch modal {
+                case .shareFile(let item):
+                    ShareSheet(items: [item.url])
+                case .privacySheet:
+                    LocalPrivacySheetView()
+                case .safari(let url):
+                    SafariView(url: url)
                 }
-            )) {
-                if let url = shareFileURL {
-                    ShareSheet(items: [url])
-                }
-            }
-            .sheet(isPresented: $showPrivacySheet) {
-                LocalPrivacySheetView()
             }
             .fileImporter(
                 isPresented: $showBackupImporter,
@@ -234,25 +308,54 @@ public struct SettingsView: View {
         }
     }
 
+    @MainActor
     private func runProExport(_ builder: () throws -> URL) {
         guard storeManager.canExportReports() else {
             router.showPaywall = true
             return
         }
+        cleanupTempShareFile()
         do {
-            shareFileURL = try builder()
+            let url = try builder()
+            pendingShareFileURL = url
+            activeModal = .shareFile(ShareableFileItem(url: url))
         } catch {
             statusAlertMessage = error.localizedDescription
         }
     }
 
-    private func cleanupTempShareFile() {
-        if let staleURL = shareFileURL {
-            try? FileManager.default.removeItem(at: staleURL)
+    @MainActor
+    private func contactSupport() {
+        if let url = URL(string: "mailto:\(AppConstants.supportEmail)?subject=DecibelLab%20Support") {
+            openURL(url) { accepted in
+                if !accepted {
+                    UIPasteboard.general.string = AppConstants.supportEmail
+                    statusAlertMessage = L10n.tr(
+                        "Support email (%@) has been copied to your clipboard.",
+                        locale: locale,
+                        arguments: [AppConstants.supportEmail]
+                    )
+                }
+            }
+        } else {
+            UIPasteboard.general.string = AppConstants.supportEmail
+            statusAlertMessage = L10n.tr(
+                "Support email (%@) has been copied to your clipboard.",
+                locale: locale,
+                arguments: [AppConstants.supportEmail]
+            )
         }
-        shareFileURL = nil
     }
 
+    @MainActor
+    private func cleanupTempShareFile() {
+        if let staleURL = pendingShareFileURL {
+            try? FileManager.default.removeItem(at: staleURL)
+        }
+        pendingShareFileURL = nil
+    }
+
+    @MainActor
     private func handleJSONImport(_ result: Result<URL, Error>) {
         switch result {
         case .success(let url):
@@ -278,6 +381,7 @@ public struct SettingsView: View {
         }
     }
 
+    @MainActor
     private func deleteAllSavedData() {
         meterEngine.cancelRecordingSession()
         meterEngine.resetLiveStats()
@@ -287,46 +391,5 @@ public struct SettingsView: View {
         }
         try? modelContext.save()
         DMSyncService.syncAll(preferences: preferences, isPro: storeManager.isPro, modelContext: modelContext)
-    }
-}
-
-private struct LocalPrivacySheetView: View {
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.locale) private var locale
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    Text(L10n.tr("Zero-Server On-Device Processing", locale: locale))
-                        .font(AppTypography.sectionHeader)
-                    Text(L10n.tr("DecibelLab computes decibels, A/C/Z weighting, FFT octave bands, and NIOSH/OSHA dose 100% locally on your iPhone. Audio buffers exist only briefly in memory and are never written to audio files or uploaded.", locale: locale))
-                        .font(AppTypography.body)
-                        .foregroundStyle(ThemeColors.textSecondary)
-
-                    Text(L10n.tr("Why Microphone Access Is Requested", locale: locale))
-                        .font(AppTypography.sectionHeader)
-                    Text(L10n.tr("iOS requires explicit microphone permission to sample live ambient sound pressure levels via AVAudioEngine. You can also run Demo Audio Signal anytime without granting microphone access.", locale: locale))
-                        .font(AppTypography.body)
-                        .foregroundStyle(ThemeColors.textSecondary)
-
-                    Text(L10n.tr("Zero Ads & Calibration Disclaimer", locale: locale))
-                        .font(AppTypography.sectionHeader)
-                    Text(L10n.tr("DecibelLab contains zero advertising SDKs and zero analytics trackers. Readings reflect built-in iOS MEMS microphone hardware plus your calibration offset and are intended for informational documentation rather than certified Class 1 legal enforcement.", locale: locale))
-                        .font(AppTypography.body)
-                        .foregroundStyle(ThemeColors.textSecondary)
-                }
-                .padding(20)
-            }
-            .navigationTitle(L10n.tr("Privacy Policy", locale: locale))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button(L10n.tr("Done", locale: locale)) {
-                        dismiss()
-                    }
-                }
-            }
-        }
     }
 }

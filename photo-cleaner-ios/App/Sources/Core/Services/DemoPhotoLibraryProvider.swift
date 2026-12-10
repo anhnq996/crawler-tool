@@ -248,7 +248,7 @@ public final class DemoPhotoLibraryProvider: @unchecked Sendable {
                 UIColor(white: 0.96, alpha: 0.95).setFill()
                 let cup = CGRect(x: target.width * 0.24 + sx, y: target.height * 0.28, width: target.width * 0.52, height: target.height * 0.52)
                 UIBezierPath(ovalIn: cup).fill()
-                UIColor(red: 0.42, green: 0.25, blue: 0.13, alpha: 1).setFill()
+                UIColor(cgColor: CGColor(srgbRed: 0.42, green: 0.25, blue: 0.13, alpha: 1)).setFill()
                 UIBezierPath(ovalIn: cup.insetBy(dx: target.width * 0.07, dy: target.height * 0.07)).fill()
             } else if style == "city" {
                 UIColor(white: 0.12, alpha: 0.85).setFill()
@@ -260,7 +260,7 @@ public final class DemoPhotoLibraryProvider: @unchecked Sendable {
                 }
             } else {
                 // Sun + geometric peaks (mountain, coast, video)
-                UIColor(red: 0.99, green: 0.78, blue: 0.24, alpha: 0.95).setFill()
+                UIColor(cgColor: CGColor(srgbRed: 0.99, green: 0.78, blue: 0.24, alpha: 0.95)).setFill()
                 let sunSize = target.width * 0.20
                 UIBezierPath(ovalIn: CGRect(x: target.width * 0.66 + sx, y: target.height * 0.16, width: sunSize, height: sunSize)).fill()
 
@@ -286,13 +286,15 @@ public final class DemoPhotoLibraryProvider: @unchecked Sendable {
     private func uiColor(fromHex hex: String) -> UIColor {
         let cleaned = hex.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: "#", with: "")
         guard cleaned.count == 6, let val = UInt64(cleaned, radix: 16) else {
-            return UIColor(red: 0.31, green: 0.275, blue: 0.898, alpha: 1.0)
+            return UIColor(cgColor: CGColor(srgbRed: 0.31, green: 0.275, blue: 0.898, alpha: 1.0))
         }
         return UIColor(
-            red: CGFloat((val >> 16) & 0xFF) / 255.0,
-            green: CGFloat((val >> 8) & 0xFF) / 255.0,
-            blue: CGFloat(val & 0xFF) / 255.0,
-            alpha: 1.0
+            cgColor: CGColor(
+                srgbRed: CGFloat((val >> 16) & 0xFF) / 255.0,
+                green: CGFloat((val >> 8) & 0xFF) / 255.0,
+                blue: CGFloat(val & 0xFF) / 255.0,
+                alpha: 1.0
+            )
         )
     }
 }

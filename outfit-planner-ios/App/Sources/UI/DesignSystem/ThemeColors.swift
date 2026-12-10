@@ -5,18 +5,40 @@ import UIKit
 /// (Section 1.2 of docs/02-ux-and-architecture.md).
 enum ThemeColors {
     // MARK: - Surfaces
-    static let bgPrimary = Color(lightHex: "#FAF8F5", darkHex: "#11100F")
+    static let bgPrimary = Color(
+        light: UIColor(hex: "#FAF8F5"),
+        dark: UIColor(hex: "#11100F"),
+        highContrastLight: UIColor.systemBackground,
+        highContrastDark: UIColor.black
+    )
     static let bgElevated = Color(lightHex: "#FFFFFF", darkHex: "#1C1A18")
-    static let bgSubtle = Color(lightHex: "#F1ECE6", darkHex: "#272421")
+    static let bgSubtle = Color(
+        light: UIColor(hex: "#F1ECE6"),
+        dark: UIColor(hex: "#272421"),
+        highContrastLight: UIColor(hex: "#E4DDD5"),
+        highContrastDark: UIColor(hex: "#312D29")
+    )
     static let hairlineBorder = Color(
         light: UIColor(hex: "#1C1917").withAlphaComponent(0.08),
-        dark: UIColor(hex: "#FFFFFF").withAlphaComponent(0.10)
+        dark: UIColor(hex: "#FFFFFF").withAlphaComponent(0.10),
+        highContrastLight: UIColor(hex: "#1C1917").withAlphaComponent(0.24),
+        highContrastDark: UIColor(hex: "#FFFFFF").withAlphaComponent(0.26)
     )
 
     // MARK: - Typography
     static let textPrimary = Color(lightHex: "#1C1917", darkHex: "#F7F4EF")
-    static let textSecondary = Color(lightHex: "#57534E", darkHex: "#A8A29E")
-    static let textTertiary = Color(lightHex: "#78716C", darkHex: "#78716C")
+    static let textSecondary = Color(
+        light: UIColor(hex: "#57534E"),
+        dark: UIColor(hex: "#A8A29E"),
+        highContrastLight: UIColor(hex: "#292524"),
+        highContrastDark: UIColor(hex: "#E7E5E4")
+    )
+    static let textTertiary = Color(
+        light: UIColor(hex: "#78716C"),
+        dark: UIColor(hex: "#78716C"),
+        highContrastLight: UIColor(hex: "#44403C"),
+        highContrastDark: UIColor(hex: "#D6D3D1")
+    )
 
     // MARK: - Editorial Terracotta Accent
     static let accentPrimary = Color(lightHex: "#9A4D32", darkHex: "#E09172")
@@ -114,6 +136,21 @@ extension Color {
     init(light: UIColor, dark: UIColor) {
         self.init(uiColor: UIColor { traits in
             traits.userInterfaceStyle == .dark ? dark : light
+        })
+    }
+
+    init(
+        light: UIColor,
+        dark: UIColor,
+        highContrastLight: UIColor,
+        highContrastDark: UIColor
+    ) {
+        self.init(uiColor: UIColor { traits in
+            let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+            if traits.userInterfaceStyle == .dark {
+                return highContrast ? highContrastDark : dark
+            }
+            return highContrast ? highContrastLight : light
         })
     }
 

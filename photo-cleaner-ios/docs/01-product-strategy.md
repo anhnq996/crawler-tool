@@ -49,4 +49,4 @@
 
 ## 4. Privacy Policy (100% Local & Offline)
 
-CleanRoll processes all photos, videos, perceptual hashes, Vision feature prints, sharpness metrics, and video compression **exclusively on your device**. CleanRoll contains **zero analytics SDKs, zero ad networks, zero cloud storage, and zero user accounts**. Diagnostic logs or cleaning history JSON/CSV backups are exported only when you explicitly invoke the iOS Share Sheet. Support inquiries: `support@cleanroll.app`.
+CleanRoll processes all photos, videos, perceptual hashes, Vision feature prints, sharpness metrics, and video compression **exclusively on your device**. CleanRoll contains **zero analytics SDKs, zero ad networks, zero cloud storage, and zero user accounts**. Diagnostic logs or cleaning history JSON/CSV backups are exported only when you explicitly invoke the iOS Share Sheet. Support inquiries: `support@helpfulbench.com`.

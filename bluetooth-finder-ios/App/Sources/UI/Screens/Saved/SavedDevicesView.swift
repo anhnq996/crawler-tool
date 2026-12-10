@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 public struct SavedDevicesView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -39,6 +40,7 @@ public struct SavedDevicesView: View {
                         HStack(spacing: 8) {
                             Image(systemName: "checkmark.circle.fill")
                                 .foregroundStyle(ThemeColors.zoneFound)
+                                .accessibilityHidden(true)
                             Text(bannerMessage)
                                 .font(AppTypography.caption)
                         }
@@ -51,9 +53,9 @@ public struct SavedDevicesView: View {
                         .listRowBackground(Color.clear)
                 } header: {
                     HStack {
-                        Text(L10n.tr("Last-Seen Map Pins"))
+                        Text(L10n.tr("Last-Seen Map Pins", locale: locale))
                         Spacer()
-                        Text(L10n.tr("Optional GPS"))
+                        Text(L10n.tr("Optional GPS", locale: locale))
                             .font(AppTypography.badge)
                             .foregroundStyle(ThemeColors.brandPrimary)
                     }
@@ -62,19 +64,21 @@ public struct SavedDevicesView: View {
                 Section {
                     if savedDevices.isEmpty {
                         VStack(alignment: .leading, spacing: 10) {
-                            Text(L10n.tr("No Saved Devices Yet"))
+                            Text(L10n.tr("No Saved Devices Yet", locale: locale))
                                 .font(AppTypography.cardTitle)
-                            Text(L10n.tr("Save up to %d devices free forever from the Radar tab, or load demo saved devices to preview map pins.", AppConstants.freeDeviceLimit))
+                            Text(L10n.tr("Save up to %d devices free forever from the Radar tab, or load demo saved devices to preview map pins.", locale: locale, arguments: [AppConstants.freeDeviceLimit]))
                                 .font(AppTypography.caption)
                                 .foregroundStyle(ThemeColors.textSecondary)
 
                             HStack(spacing: 10) {
-                                Button(L10n.tr("Open Radar")) {
+                                Button(L10n.tr("Open Radar", locale: locale)) {
+                                    HapticEngine.impact(.light)
                                     router.selectedTab = .radar
                                 }
                                 .buttonStyle(.borderedProminent)
 
-                                Button(L10n.tr("Load Demo Devices")) {
+                                Button(L10n.tr("Load Demo Devices", locale: locale)) {
+                                    HapticEngine.impact(.light)
                                     DemoDataSeeder.seedIfNeeded(into: modelContext, locale: preferences.effectiveLocale)
                                     preferences.isDemoModeEnabled = true
                                     simulatedScanner.start()
@@ -91,13 +95,13 @@ public struct SavedDevicesView: View {
                                     Button(role: .destructive) {
                                         deleteDevice(device)
                                     } label: {
-                                        Label(L10n.tr("Delete"), systemImage: "trash")
+                                        Label(L10n.tr("Delete", locale: locale), systemImage: "trash")
                                     }
 
                                     Button {
                                         editingDevice = device
                                     } label: {
-                                        Label(L10n.tr("Edit"), systemImage: "pencil")
+                                        Label(L10n.tr("Edit", locale: locale), systemImage: "pencil")
                                     }
                                     .tint(.orange)
                                 }
@@ -105,7 +109,7 @@ public struct SavedDevicesView: View {
                                     Button {
                                         pinDeviceForWidget(device)
                                     } label: {
-                                        Label(L10n.tr("Pin"), systemImage: "pin.fill")
+                                        Label(L10n.tr("Pin", locale: locale), systemImage: "pin.fill")
                                     }
                                     .tint(ThemeColors.brandPrimary)
                                 }
@@ -113,17 +117,18 @@ public struct SavedDevicesView: View {
                     }
                 } header: {
                     HStack {
-                        Text(L10n.tr("Saved Devices"))
+                        Text(L10n.tr("Saved Devices", locale: locale))
                         Spacer()
                         if storeManager.isPro {
-                            Text(L10n.tr("Pro Unlimited"))
+                            Text(L10n.tr("Pro Unlimited", locale: locale))
                                 .font(AppTypography.badge)
                                 .foregroundStyle(ThemeColors.zoneFound)
                         } else {
                             Button {
+                                HapticEngine.impact(.light)
                                 router.showPaywall = true
                             } label: {
-                                Text(L10n.tr("%d/%d Free", min(savedDevices.count, AppConstants.freeDeviceLimit), AppConstants.freeDeviceLimit))
+                                Text(L10n.tr("%d/%d Free", locale: locale, arguments: [min(savedDevices.count, AppConstants.freeDeviceLimit), AppConstants.freeDeviceLimit]))
                                     .font(AppTypography.badge)
                                     .foregroundStyle(ThemeColors.brandPrimary)
                             }
@@ -142,19 +147,20 @@ public struct SavedDevicesView: View {
 
                         if !storeManager.canViewFullPinHistory() && sightings.count > 3 {
                             Button {
+                                HapticEngine.impact(.light)
                                 router.showPaywall = true
                             } label: {
-                                Label(L10n.tr("Unlock Full Sighting & Pin History (%d total)", sightings.count), systemImage: "sparkles")
+                                Label(L10n.tr("Unlock Full Sighting & Pin History (%d total)", locale: locale, arguments: [sightings.count]), systemImage: "sparkles")
                                     .font(AppTypography.caption.weight(.semibold))
                                     .foregroundStyle(ThemeColors.brandPrimary)
                             }
                         }
                     } header: {
-                        Text(L10n.tr("Recent Sightings & Pins"))
+                        Text(L10n.tr("Recent Sightings & Pins", locale: locale))
                     }
                 }
             }
-            .navigationTitle(L10n.tr("Saved Devices"))
+            .navigationTitle(L10n.tr("Saved Devices", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .sheet(item: $editingDevice) { device in
                 EditSavedDeviceSheet(device: device)
@@ -187,6 +193,7 @@ public struct SavedDevicesView: View {
                         .font(.body.weight(.semibold))
                         .foregroundStyle(ThemeColors.fromHex(device.category.accentColorHex))
                 }
+                .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 6) {
@@ -197,11 +204,12 @@ public struct SavedDevicesView: View {
                             Image(systemName: "pin.fill")
                                 .font(.caption2)
                                 .foregroundStyle(ThemeColors.brandPrimary)
+                                .accessibilityLabel(L10n.tr("Pin", locale: locale))
                         }
                     }
 
                     if let live {
-                        Text(L10n.tr("Nearby · %@ · %d dBm", preferences.distanceUnit.formatDistance(meters: live.estimatedDistanceMeters, locale: preferences.effectiveLocale), live.rawRSSI))
+                        Text(L10n.tr("Nearby · %@ · %d dBm", locale: locale, arguments: [preferences.distanceUnit.formatDistance(meters: live.estimatedDistanceMeters, locale: locale), live.rawRSSI]))
                             .font(AppTypography.caption)
                             .foregroundStyle(ThemeColors.zoneFound)
                     } else if !device.lastPinLabel.isEmpty {
@@ -209,11 +217,11 @@ public struct SavedDevicesView: View {
                             .font(AppTypography.caption)
                             .foregroundStyle(ThemeColors.textSecondary)
                     } else if let dist = device.lastKnownDistanceMeters {
-                        Text(L10n.tr("Last known: %@", preferences.distanceUnit.formatDistance(meters: dist, locale: preferences.effectiveLocale)))
+                        Text(L10n.tr("Last known: %@", locale: locale, arguments: [preferences.distanceUnit.formatDistance(meters: dist, locale: locale)]))
                             .font(AppTypography.caption)
                             .foregroundStyle(ThemeColors.textSecondary)
                     } else {
-                        Text(device.category.localizedTitle)
+                        Text(device.category.localizedTitle(locale: locale))
                             .font(AppTypography.caption)
                             .foregroundStyle(ThemeColors.textSecondary)
                     }
@@ -226,6 +234,7 @@ public struct SavedDevicesView: View {
                 }
             }
             .padding(.vertical, 4)
+            .accessibilityElement(children: .combine)
         }
     }
 
@@ -233,11 +242,12 @@ public struct SavedDevicesView: View {
         HStack(spacing: 10) {
             Image(systemName: sighting.isFoundEvent ? "checkmark.seal.fill" : (sighting.isManualPin ? "mappin.circle.fill" : "dot.radiowaves.left.and.right"))
                 .foregroundStyle(sighting.isFoundEvent ? ThemeColors.zoneFound : ThemeColors.brandPrimary)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(sighting.deviceNameSnapshot.isEmpty ? L10n.tr("BLE Device") : sighting.deviceNameSnapshot)
+                Text(sighting.deviceNameSnapshot.isEmpty ? L10n.tr("BLE Device", locale: locale) : sighting.deviceNameSnapshot)
                     .font(AppTypography.cardTitle)
                 Text(sighting.locationLabel.isEmpty
-                     ? preferences.distanceUnit.formatDistance(meters: sighting.estimatedDistanceMeters, locale: preferences.effectiveLocale)
+                     ? preferences.distanceUnit.formatDistance(meters: sighting.estimatedDistanceMeters, locale: locale)
                      : sighting.locationLabel)
                     .font(AppTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
@@ -247,6 +257,7 @@ public struct SavedDevicesView: View {
                 .font(AppTypography.caption)
                 .foregroundStyle(ThemeColors.textSecondary)
         }
+        .accessibilityElement(children: .combine)
     }
 
     private func pinDeviceForWidget(_ device: SavedBLEDevice) {
@@ -256,7 +267,7 @@ public struct SavedDevicesView: View {
         device.updatedAt = Date()
         try? modelContext.save()
         syncWidgetAndRegistry()
-        bannerMessage = L10n.tr("%@ pinned to Home & Lock Screen Widgets.", device.name)
+        bannerMessage = L10n.tr("%@ pinned to Home & Lock Screen Widgets.", locale: locale, arguments: [device.name])
     }
 
     private func deleteDevice(_ device: SavedBLEDevice) {

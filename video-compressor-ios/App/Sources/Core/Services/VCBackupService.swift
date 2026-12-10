@@ -66,7 +66,7 @@ public struct DecodedVCBackup: Sendable {
 }
 
 public enum VCBackupService {
-    public static func makeCSVString(jobs: [CompressionJobRecord]) -> String {
+    public static func makeCSVString(jobs: [CompressionJobRecord], locale: Locale = L10n.activeLocale) -> String {
         var rows: [String] = [
             "File Name,Preset,Codec,Resolution,Duration (s),Source Bytes,Output Bytes,Saved Bytes,Savings %,Metadata Preserved,Saved To Photos,Demo Sample,Created At"
         ]
@@ -77,7 +77,7 @@ public enum VCBackupService {
         for job in jobs {
             let cols = [
                 csvEscape(job.fileName),
-                csvEscape(job.preset.displayName),
+                csvEscape(job.preset.localizedTitle(locale: locale)),
                 csvEscape(job.codec.shortName),
                 csvEscape(job.resolutionLabel),
                 String(format: "%.1f", job.durationSeconds),
@@ -184,10 +184,10 @@ public enum VCBackupService {
         return inserted
     }
 
-    public static func writeTemporaryCSV(jobs: [CompressionJobRecord]) throws -> URL {
-        let csv = makeCSVString(jobs: jobs)
+    public static func writeTemporaryCSV(jobs: [CompressionJobRecord], locale: Locale = L10n.activeLocale) throws -> URL {
+        let csv = makeCSVString(jobs: jobs, locale: locale)
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ClipSlim-History-\(Int(Date().timeIntervalSince1970)).csv")
+            .appendingPathComponent("ClipSlim-History-\(UUID().uuidString.prefix(8)).csv")
         try csv.write(to: url, atomically: true, encoding: .utf8)
         return url
     }
@@ -195,7 +195,7 @@ public enum VCBackupService {
     public static func writeTemporaryJSON(jobs: [CompressionJobRecord]) throws -> URL {
         let data = try makeJSONData(jobs: jobs)
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ClipSlim-Backup-\(Int(Date().timeIntervalSince1970)).json")
+            .appendingPathComponent("ClipSlim-Backup-\(UUID().uuidString.prefix(8)).json")
         try data.write(to: url, atomically: true)
         return url
     }

@@ -54,11 +54,11 @@ public enum DemoDataSeeder {
         let now = Date()
         var insertedCount = 0
 
-        // 1. Acme Cloud Invoice (2 pages)
+        // 1. Northstar Cloud Invoice (2 pages)
         let invoiceDoc = ScannedDocument(
-            title: L10n.tr("Acme Cloud Invoice #INV-2026-0418", locale: locale),
+            title: L10n.tr("Northstar Cloud Invoice #INV-2026-0418", locale: locale),
             notes: L10n.tr("Q4 infrastructure billing & software audit receipt", locale: locale),
-            tags: ["Invoice", "Tax 2026", "Acme"],
+            tags: ["Invoice", "Tax 2026", "Northstar"],
             defaultFilter: .crispDocument,
             isDemo: true,
             isFavorite: true,
@@ -162,16 +162,18 @@ public enum DemoDataSeeder {
     public static func createQuickSampleDocument(
         into context: ModelContext,
         filter: ScanFilterPreset = .magicColor,
+        locale: Locale = L10n.activeLocale,
         storage: DocumentStorageService = .shared
     ) -> ScannedDocument {
         let now = Date()
         let formatter = DateFormatter()
-        formatter.dateFormat = "MMM d, HH:mm"
+        formatter.locale = locale
+        formatter.setLocalizedDateFormatFromTemplate("MMMdHm")
         let stamp = formatter.string(from: now)
 
         let doc = ScannedDocument(
-            title: L10n.tr("Sample Scan — %@", stamp),
-            notes: L10n.tr("Captured offline with VaultScan sample generator"),
+            title: L10n.tr("Sample Scan — %@", locale: locale, arguments: [stamp]),
+            notes: L10n.tr("Captured offline with VaultScan sample generator", locale: locale),
             tags: ["Sample", "Offline"],
             defaultFilter: filter,
             isDemo: false,
@@ -347,10 +349,10 @@ public enum DemoDataSeeder {
 
     private static func invoicePage1Lines() -> [SyntheticTextLine] {
         [
-            SyntheticTextLine(text: "ACME CLOUD INFRASTRUCTURE INC.", x: 90, y: 190, fontSize: 40, bold: true, color: .black),
+            SyntheticTextLine(text: "NORTHSTAR CLOUD INFRASTRUCTURE INC.", x: 90, y: 190, fontSize: 40, bold: true, color: .black),
             SyntheticTextLine(text: "Invoice Number: INV-2026-0418", x: 90, y: 265, fontSize: 28, bold: true, color: .darkGray),
             SyntheticTextLine(text: "Issue Date: December 10, 2026   |   Due: Net 30", x: 90, y: 315, fontSize: 26, bold: false, color: .darkGray),
-            SyntheticTextLine(text: "Bill To: PakTool Studio LLC · San Francisco, CA", x: 90, y: 405, fontSize: 28, bold: false, color: .black),
+            SyntheticTextLine(text: "Bill To: HelpfulBench Studio LLC · San Francisco, CA", x: 90, y: 405, fontSize: 28, bold: false, color: .black),
             SyntheticTextLine(text: "1. Dedicated Compute Cluster (Annual) .......... $890.00", x: 90, y: 530, fontSize: 28, bold: false, color: .black),
             SyntheticTextLine(text: "2. Encrypted Backup Storage 2TB ............... $210.00", x: 90, y: 590, fontSize: 28, bold: false, color: .black),
             SyntheticTextLine(text: "3. Security Compliance Audit .................. $140.00", x: 90, y: 650, fontSize: 28, bold: false, color: .black),
@@ -367,7 +369,7 @@ public enum DemoDataSeeder {
             SyntheticTextLine(text: "Reference: INV-2026-0418 / PO-88412", x: 90, y: 270, fontSize: 28, bold: false, color: .darkGray),
             SyntheticTextLine(text: "ACH Routing: 121000358   Account Ending: 7819", x: 90, y: 360, fontSize: 28, bold: false, color: .black),
             SyntheticTextLine(text: "All invoices include itemized tax breakdown.", x: 90, y: 450, fontSize: 26, bold: false, color: .black),
-            SyntheticTextLine(text: "Support Contact: billing@acmecloud.example", x: 90, y: 515, fontSize: 26, bold: false, color: .darkGray),
+            SyntheticTextLine(text: "Support Contact: billing@northstarcloud.net", x: 90, y: 515, fontSize: 26, bold: false, color: .darkGray),
             SyntheticTextLine(text: "Authorized Signature Required Below:", x: 90, y: 1260, fontSize: 26, bold: true, color: .darkGray)
         ]
     }

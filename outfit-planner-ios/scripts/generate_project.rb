@@ -10,8 +10,7 @@ PROJECT_PATH = File.join(PROJECT_ROOT, 'OutfitPlanner.xcodeproj')
 
 KNOWN_REGIONS = %w[
   Base
-  en
-  vi
+  en en-GB vi ja ko de fr es it pt-BR pt-PT nl pl sv da nb fi cs tr zh-Hans zh-Hant th id
 ].freeze
 
 FileUtils.rm_rf(PROJECT_PATH)
@@ -165,11 +164,12 @@ test_source_files.each do |rel|
   test_target.source_build_phase.add_file_reference(ref, true)
 end
 
-# 5. App Resources (Assets.xcassets, Localizable.xcstrings, InfoPlist.xcstrings)
+# 5. App & Widget Resources (Assets.xcassets, Localizable.xcstrings, InfoPlist.xcstrings, PrivacyInfo.xcprivacy)
 %w[
   App/Resources/Assets.xcassets
   App/Resources/Localizable.xcstrings
   App/Resources/InfoPlist.xcstrings
+  App/Resources/PrivacyInfo.xcprivacy
 ].each do |rel|
   abs = File.join(PROJECT_ROOT, rel)
   next unless File.exist?(abs)
@@ -179,6 +179,12 @@ end
   if rel.end_with?('Localizable.xcstrings')
     widget_target.resources_build_phase.add_file_reference(ref, true)
   end
+end
+
+widget_privacy = File.join(PROJECT_ROOT, 'WidgetExtension/PrivacyInfo.xcprivacy')
+if File.exist?(widget_privacy)
+  ref = add_file_ref(project, 'WidgetExtension/PrivacyInfo.xcprivacy')
+  widget_target.resources_build_phase.add_file_reference(ref, true)
 end
 
 # 6. Support files (Info.plist, entitlements, StoreKit config) visible in Xcode navigator
@@ -197,11 +203,17 @@ end
 project.root_object.attributes['TargetAttributes'] = {
   app_target.uuid => {
     'DevelopmentTeam' => '9S62582432',
-    'ProvisioningStyle' => 'Automatic'
+    'ProvisioningStyle' => 'Automatic',
+    'SystemCapabilities' => {
+      'com.apple.ApplicationGroups.iOS' => { 'enabled' => 1 }
+    }
   },
   widget_target.uuid => {
     'DevelopmentTeam' => '9S62582432',
-    'ProvisioningStyle' => 'Automatic'
+    'ProvisioningStyle' => 'Automatic',
+    'SystemCapabilities' => {
+      'com.apple.ApplicationGroups.iOS' => { 'enabled' => 1 }
+    }
   },
   test_target.uuid => {
     'DevelopmentTeam' => '9S62582432',

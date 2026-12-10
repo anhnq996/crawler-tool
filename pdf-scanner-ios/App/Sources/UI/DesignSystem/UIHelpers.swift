@@ -143,12 +143,14 @@ public struct PageThumbnailView: View {
                 Image(uiImage: renderedImage)
                     .resizable()
                     .scaledToFill()
+                    .accessibilityHidden(true)
             } else {
                 ZStack {
                     ThemeColors.secondarySurface
                     Image(systemName: "doc.text")
                         .font(.title2)
                         .foregroundStyle(ThemeColors.textSecondary)
+                        .accessibilityHidden(true)
                 }
             }
         }
@@ -205,6 +207,8 @@ public struct ProcessedPagePreviewView: View {
         "\(imageFileName)-\(filterPreset.rawValue)-\(rotationDegrees)-\(signatureImageFileName ?? "")-\(signatureRect?.x ?? 0)-\(signatureRect?.y ?? 0)"
     }
 
+    @Environment(\.locale) private var locale
+
     public var body: some View {
         ZStack {
             if let renderedImage {
@@ -213,6 +217,7 @@ public struct ProcessedPagePreviewView: View {
                     .scaledToFit()
                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .shadow(color: .black.opacity(0.14), radius: 10, y: 4)
+                    .accessibilityLabel(L10n.tr("Scanned page preview", locale: locale))
             } else {
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .fill(ThemeColors.secondarySurface)

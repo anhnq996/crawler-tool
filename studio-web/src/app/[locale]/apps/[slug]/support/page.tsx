@@ -6,7 +6,7 @@ import Footer from '@/components/Footer'
 import Breadcrumb from '@/components/Breadcrumb'
 import AppIcon from '@/components/AppIcon'
 import FaqAccordion from '@/components/FaqAccordion'
-import { SUPPORT_DOCS } from '@/content'
+import { LANDING_CONTENT, SUPPORT_DOCS } from '@/content'
 import { buildAlternates, interpolate, isValidLocale, localePath } from '@/i18n/config'
 import { getLocalizedSupportDoc } from '@/i18n/builders'
 
@@ -41,6 +41,19 @@ export default async function AppSupportPage({
   if (!data) notFound()
 
   const { doc, ui } = data
+  const hasLanding = Boolean(LANDING_CONTENT[slug])
+  const breadcrumbItems = hasLanding
+    ? [
+        { label: ui.common.home, href: localePath('/', locale) },
+        { label: ui.common.apps, href: localePath('/apps', locale) },
+        { label: doc.app.name, href: localePath(`/apps/${slug}`, locale) },
+        { label: ui.common.support, href: localePath(`/apps/${slug}/support`, locale) },
+      ]
+    : [
+        { label: ui.common.home, href: localePath('/', locale) },
+        { label: ui.common.apps, href: localePath('/apps', locale) },
+        { label: interpolate(ui.common.appSupport, { name: doc.app.name }), href: localePath(`/apps/${slug}/support`, locale) },
+      ]
 
   return (
     <div className="@container flex min-h-screen flex-col bg-canvas">
@@ -48,15 +61,7 @@ export default async function AppSupportPage({
 
       <main>
         <section className="mx-auto max-w-[1200px] px-5 pt-6 pb-12 @3xl:px-10 @3xl:pt-8">
-          <Breadcrumb
-            ariaLabel={ui.common.breadcrumbAria}
-            items={[
-              { label: ui.common.home, href: localePath('/', locale) },
-              { label: ui.common.apps, href: localePath('/apps', locale) },
-              { label: doc.app.name, href: localePath(`/apps/${slug}`, locale) },
-              { label: ui.common.support, href: localePath(`/apps/${slug}/support`, locale) },
-            ]}
-          />
+          <Breadcrumb ariaLabel={ui.common.breadcrumbAria} items={breadcrumbItems} />
 
           <div className="mt-10 grid gap-8 @5xl:grid-cols-[minmax(0,1fr)_340px] @5xl:items-start @3xl:mt-14">
             <div className="max-w-[700px]">

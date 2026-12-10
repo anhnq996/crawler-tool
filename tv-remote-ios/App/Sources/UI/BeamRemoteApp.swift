@@ -160,7 +160,7 @@ private struct RootContainerView: View {
         .tint(ThemeColors.brandPrimary)
         .task {
             await applyLaunchConfigurationIfNeeded()
-            await storeManager.loadProducts()
+            await storeManager.loadProducts(locale: preferences.effectiveLocale)
             await connectInitialDeviceIfNeeded()
             syncIdleTimer()
             TVSyncService.syncAll(
@@ -183,7 +183,7 @@ private struct RootContainerView: View {
             syncIdleTimer()
         }
         .onChange(of: preferences.selectedLanguageCode) { _, _ in
-            storeManager.refreshLocalizedCopy()
+            storeManager.refreshLocalizedCopy(locale: preferences.effectiveLocale)
             TVSyncService.syncAll(
                 preferences: preferences,
                 isPro: storeManager.isPro,

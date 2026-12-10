@@ -17,6 +17,7 @@ struct LogReadingSheetView: View {
         case notes
     }
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @Environment(\.openURL) private var openURL
@@ -238,8 +239,12 @@ struct LogReadingSheetView: View {
         return Button {
             HapticEngine.selection()
             focusedField = nil
-            withAnimation(.spring(response: 0.28, dampingFraction: 0.85)) {
+            if reduceMotion {
                 entryMode = mode
+            } else {
+                withAnimation(.spring(response: 0.28, dampingFraction: 0.85)) {
+                    entryMode = mode
+                }
             }
         } label: {
             HStack(spacing: 6) {
@@ -300,6 +305,11 @@ struct LogReadingSheetView: View {
                     Text(L10n.tr("Take a photo of your digital cuff display to pre-fill numbers. Always confirm before saving.", locale: locale))
                         .font(.caption)
                         .foregroundStyle(ThemeColors.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    Text(L10n.tr("Scans numbers from your external cuff monitor screen only—PulseLog does not measure blood pressure with your camera.", locale: locale))
+                        .font(.caption2.weight(.medium))
+                        .foregroundStyle(ThemeColors.textTertiary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -523,8 +533,7 @@ struct LogReadingSheetView: View {
             TextField(placeholder, text: text)
                 .keyboardType(.numberPad)
                 .focused($focusedField, equals: field)
-                .font(PulseTypography.inputVital)
-                .monospacedDigit()
+                .pulseInputVitalStyle()
                 .multilineTextAlignment(.center)
                 .foregroundStyle(ThemeColors.textPrimary)
                 .frame(maxWidth: .infinity, minHeight: 54)
@@ -992,6 +1001,7 @@ struct LogReadingSheetView: View {
 // MARK: - Safe Camera Image Picker
 
 private struct MonitorCameraPicker: UIViewControllerRepresentable {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dismiss) private var dismiss
     let onCapture: (UIImage) -> Void
 

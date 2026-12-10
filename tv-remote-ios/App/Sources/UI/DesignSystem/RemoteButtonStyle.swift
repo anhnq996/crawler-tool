@@ -1,6 +1,7 @@
 import SwiftUI
 
 public struct RemoteTactileButtonStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let cornerRadius: CGFloat
     private let fillColor: Color
 
@@ -19,12 +20,13 @@ public struct RemoteTactileButtonStyle: ButtonStyle {
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .strokeBorder(ThemeColors.subtleBorder, lineWidth: 1)
             )
-            .scaleEffect(configuration.isPressed ? 0.94 : 1.0)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+            .scaleEffect(reduceMotion ? 1.0 : (configuration.isPressed ? 0.94 : 1.0))
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }
 
 public struct RemoteCircleButtonStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let fillColor: Color
 
     public init(fillColor: Color = ThemeColors.remoteKeySurface) {
@@ -41,7 +43,7 @@ public struct RemoteCircleButtonStyle: ButtonStyle {
                 Circle()
                     .strokeBorder(ThemeColors.subtleBorder, lineWidth: 1)
             )
-            .scaleEffect(configuration.isPressed ? 0.93 : 1.0)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+            .scaleEffect(reduceMotion ? 1.0 : (configuration.isPressed ? 0.93 : 1.0))
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }

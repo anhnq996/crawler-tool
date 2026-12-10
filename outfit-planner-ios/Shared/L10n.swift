@@ -31,8 +31,29 @@ public enum AppLanguages {
 
     public static let all: [AppLanguageOption] = [
         AppLanguageOption(code: systemCode, nativeName: "System Default", englishName: "System Default", flag: "🌐"),
-        AppLanguageOption(code: "en", nativeName: "English", englishName: "English", flag: "🇺🇸"),
-        AppLanguageOption(code: "vi", nativeName: "Tiếng Việt", englishName: "Vietnamese", flag: "🇻🇳")
+        AppLanguageOption(code: "en", nativeName: "English (US)", englishName: "English (US)", flag: "🇺🇸"),
+        AppLanguageOption(code: "en-GB", nativeName: "English (UK)", englishName: "English (UK)", flag: "🇬🇧"),
+        AppLanguageOption(code: "vi", nativeName: "Tiếng Việt", englishName: "Vietnamese", flag: "🇻🇳"),
+        AppLanguageOption(code: "ja", nativeName: "日本語", englishName: "Japanese", flag: "🇯🇵"),
+        AppLanguageOption(code: "ko", nativeName: "한국어", englishName: "Korean", flag: "🇰🇷"),
+        AppLanguageOption(code: "de", nativeName: "Deutsch", englishName: "German", flag: "🇩🇪"),
+        AppLanguageOption(code: "fr", nativeName: "Français", englishName: "French", flag: "🇫🇷"),
+        AppLanguageOption(code: "es", nativeName: "Español", englishName: "Spanish", flag: "🇪🇸"),
+        AppLanguageOption(code: "it", nativeName: "Italiano", englishName: "Italian", flag: "🇮🇹"),
+        AppLanguageOption(code: "pt-BR", nativeName: "Português (Brasil)", englishName: "Portuguese (Brazil)", flag: "🇧🇷"),
+        AppLanguageOption(code: "pt-PT", nativeName: "Português (Portugal)", englishName: "Portuguese (Portugal)", flag: "🇵🇹"),
+        AppLanguageOption(code: "nl", nativeName: "Nederlands", englishName: "Dutch", flag: "🇳🇱"),
+        AppLanguageOption(code: "pl", nativeName: "Polski", englishName: "Polish", flag: "🇵🇱"),
+        AppLanguageOption(code: "sv", nativeName: "Svenska", englishName: "Swedish", flag: "🇸🇪"),
+        AppLanguageOption(code: "da", nativeName: "Dansk", englishName: "Danish", flag: "🇩🇰"),
+        AppLanguageOption(code: "nb", nativeName: "Norsk Bokmål", englishName: "Norwegian Bokmål", flag: "🇳🇴"),
+        AppLanguageOption(code: "fi", nativeName: "Suomi", englishName: "Finnish", flag: "🇫🇮"),
+        AppLanguageOption(code: "cs", nativeName: "Čeština", englishName: "Czech", flag: "🇨🇿"),
+        AppLanguageOption(code: "tr", nativeName: "Türkçe", englishName: "Turkish", flag: "🇹🇷"),
+        AppLanguageOption(code: "zh-Hans", nativeName: "简体中文", englishName: "Chinese (Simplified)", flag: "🇨🇳"),
+        AppLanguageOption(code: "zh-Hant", nativeName: "繁體中文", englishName: "Chinese (Traditional)", flag: "🇹🇼"),
+        AppLanguageOption(code: "th", nativeName: "ไทย", englishName: "Thai", flag: "🇹🇭"),
+        AppLanguageOption(code: "id", nativeName: "Bahasa Indonesia", englishName: "Indonesian", flag: "🇮🇩")
     ]
 
     public static let supportedCodes: [String] = all
@@ -125,7 +146,7 @@ public enum L10n {
     }
 
     /// Resolves the exact compiled `.lproj` bundle inside `Bundle.main` for the given `locale`
-    /// so in-app language switching takes effect immediately without restarting the app.
+    /// so in-app language changes take effect immediately across all 23 locales without restart.
     public static func localizationBundle(for locale: Locale) -> Bundle {
         let rawIdentifier = locale.identifier.replacingOccurrences(of: "_", with: "-")
 
@@ -152,6 +173,10 @@ public enum L10n {
             candidates.append("\(langCode)-\(regionCode)")
         }
         if let langCode {
+            // Map Norwegian macro-code "no" to bundled "nb"
+            if langCode == "no" {
+                candidates.append("nb")
+            }
             candidates.append(langCode)
         }
 

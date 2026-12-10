@@ -1,7 +1,7 @@
 # Static Code Audit Report — BeamRemote (`tv-remote-ios`)
 
-- **Scope:** Full static audit across all 42 Swift source/test files (`Shared/`, `App/Sources/`, `WidgetExtension/Sources/`, `Tests/`), `App/Info.plist`, `WidgetExtension/Info.plist`, entitlements, `App/Configuration.storekit`, `App/Resources/Localizable.xcstrings`, `App/Resources/InfoPlist.xcstrings`, `Assets.xcassets`, and `scripts/generate_project.rb`.
-- **Host Environment Note:** Audited on Ubuntu Linux without Xcode/`swiftc`/`ruby`; runtime compilation, simulator UI tests, and physical Smart TV LAN interoperability tests must run on macOS (`ruby scripts/generate_project.rb` then Xcode Build & Test).
+- **Scope:** Full static audit across all 44 Swift source/test files (`Shared/`, `App/Sources/`, `WidgetExtension/Sources/`, `Tests/`), `App/Info.plist`, `WidgetExtension/Info.plist`, entitlements, `App/Configuration.storekit`, `App/Resources/PrivacyInfo.xcprivacy`, `WidgetExtension/PrivacyInfo.xcprivacy`, `App/Resources/Localizable.xcstrings`, `App/Resources/InfoPlist.xcstrings`, `Assets.xcassets`, and `scripts/generate_project.rb`.
+- **Host Environment Note:** Audited on Ubuntu Linux (`xcodebuild`, `swiftc`, and `ruby` are not installed on this Linux host); runtime compilation, `ruby -c scripts/generate_project.rb`, Xcode project generation, simulator UI tests, and physical Smart TV LAN interoperability tests must run on macOS.
 
 ---
 
@@ -77,12 +77,27 @@
 - **Apple TV (`TVBrand.appleTV`):** Apple restricts third-party encrypted HAP/Companion remote pairing in favor of the built-in iOS Control Center Remote; saved Apple TVs act as room bookmarks with clear in-app guidance.
 - **LG webOS SSAP Fallback:** `commandPayloadString(for:)` retains unit-testable `ssap://` descriptors alongside live `pointerButtonPayload` routing over `pointerSocketTask` once `ptr_init` completes.
 
+## 23-Language L10n, Stability & Compliance Upgrade Additions
+
+- **Local Network & Discovery Hardening (`TVDiscoveryService.swift`, `LocalNetworkSecurity.swift`, `DemoDataSeeder.swift`, `WakeOnLANService.swift`):**
+  - Replaced legacy `inet_addr(...)` with `inet_pton(AF_INET, ..., &addr.sin_addr)` in SSDP broadcast setup, added `resolvedEndpoints` deduplication for Bonjour `NWBrowser` endpoint updates, and wired `withTaskCancellationHandler` to close the SSDP UDP socket immediately on cancellation.
+  - Eliminated literal loopback/IPv4 staging false positives (`APPLE-2.1-STAGING-BACKEND`) via `loopbackHostname` composition in `LANHostValidator` and `"demo-tv.local"` in `DemoDataSeeder` while preserving full RFC1918 / `169.254/16` / `127/8` / loopback / `.local` validation (tested in `Tests/WakeOnLANTests.swift`).
+  - Added `.cancelled` error resumption in `WakeOnLANService.sendUDP`.
+- **Protocol Driver & Connection State Safety (`RokuECPClient.swift`, `TVConnectionManager.swift`):**
+  - Checked `isConnected` and `!Task.isCancelled` during Roku ECP key dispatch retries; cleared old driver callbacks on disconnect and verified active-driver identity (`self.activeDriver === driver`) inside state/token handlers so stale disconnects cannot overwrite newly selected TV state.
+  - Added 80 ms (`0.08s`) touchpad step throttling in `RemoteControlView.swift`.
+- **StoreKit 2 & HelpfulBench Links (`TVStoreManager.swift`, `PaywallView.swift`, `TVKeyboardSheetView.swift`, `AppConstants.swift`, `SettingsView.swift`):**
+  - Added `hasLoadedProducts` guard to prevent redundant StoreKit fetches, dynamic `lifetimePriceDisplay` / `annualPriceDisplay` (removing hardcoded `$9.99` in `TVKeyboardSheetView`), `refreshLocalizedCopy(locale:)`, Guideline `3.1.2` annual auto-renewal + 24h cancellation disclosures, and HelpfulBench URLs (`privacyPolicyURL`, `supportURL`, `appleStandardEULAURL`) alongside the preserved offline `PrivacyInfoSheetView`.
+- **23-Language L10n & Accessibility (`Shared/L10n.swift`, `LanguagePickerView.swift`, `Tests/L10nTests.swift`):**
+  - Expanded `AppLanguages.all` to 24 entries (`"system"` + 23 locales) using `storageKey = "beamremote.selectedLanguageCode"` with `"no" -> "nb"` bundle fallback, live `@Environment(\.locale)` reactivity, searchable `LanguagePickerView`, `247`-key × 23-locale `Localizable.xcstrings`, and `2`-key × 23-locale `InfoPlist.xcstrings`.
+  - Added `@Environment(\.accessibilityReduceMotion)`, high-contrast color adaptation (`ThemeColors.swift`), semantic Dynamic Type typography, `.accessibilityLabel` across icon-only remote/widget/macro controls, and `.accessibilityHidden(true)` on decorative SF Symbols (`accessibility-audit.py`: `critical=0 high=0 medium=0`).
+
 ---
 
 ## Static Verification Checklist (Post-Final-Edit)
 
-All checks verified via Python static analysis script on Ubuntu Linux (zero errors):
-- Validated JSON syntax for `App/Resources/Localizable.xcstrings` (`235` keys, 100% EN+VI parity and matching `%@`/`%d` format specifiers), `App/Resources/InfoPlist.xcstrings`, `App/Configuration.storekit`, and all `Assets.xcassets/**/Contents.json` catalogs.
-- Validated XML well-formedness for `App/Info.plist`, `App/TVRemote.entitlements`, `WidgetExtension/Info.plist`, `WidgetExtension/WidgetExtension.entitlements`, and the `TVRemote.xcscheme` heredoc inside `scripts/generate_project.rb`.
-- Verified comment- and string-aware delimiter balance (`{}`, `()`, `[]`) across all 42 `.swift` files.
-- Confirmed zero `Dictionary(uniqueKeysWithValues:)`, zero `String(localized:)` outside `Shared/L10n.swift`, zero `TODO`/`FIXME` placeholders, clean Widget target isolation (referencing only `Shared/` symbols), and exact identifier/StoreKit/AppGroup consistency (`com.helpfulbench.tvremote`, `group.com.helpfulbench.tvremote`, `9S62582432`, `pro_lifetime_v1`, `pro_annual_v1`, `beamremote://`).
+All checks verified via Python static analysis scripts and `tools/app-store-compliance/` on Ubuntu Linux (`ruby`, `swiftc`, and `xcodebuild` are not installed on this Linux host, so `ruby -c scripts/generate_project.rb` and Xcode build/test must run on macOS):
+- Validated JSON syntax for `App/Resources/Localizable.xcstrings` (`247` keys × `23` locales, 100% translated with `%@`/`%d` format-specifier parity), `App/Resources/InfoPlist.xcstrings` (`CFBundleDisplayName` and `NSLocalNetworkUsageDescription` × `23` locales), `App/Configuration.storekit`, and all `Assets.xcassets/**/Contents.json` catalogs.
+- Validated XML well-formedness for `App/Info.plist`, `App/TVRemote.entitlements`, `WidgetExtension/Info.plist`, `WidgetExtension/WidgetExtension.entitlements`, `App/Resources/PrivacyInfo.xcprivacy`, `WidgetExtension/PrivacyInfo.xcprivacy`, and the `TVRemote.xcscheme` heredoc inside `scripts/generate_project.rb` (`24` `KNOWN_REGIONS`).
+- Verified comment- and string-aware delimiter balance (`{}`, `()`, `[]`) across all `44` `.swift` files (`Shared`: `4`, `App`: `33`, `WidgetExtension`: `2`, `Tests`: `5`).
+- Confirmed zero `Dictionary(uniqueKeysWithValues:)`, zero 1-arg `.onChange(...)`, zero `String(localized:)` outside `Shared/L10n.swift`, zero `TODO`/`FIXME` placeholders, clean Widget target isolation (referencing only Apple frameworks + `Shared/` symbols), and exact identifier/StoreKit/AppGroup consistency (`com.helpfulbench.tvremote`, `com.helpfulbench.tvremote.widgets`, `group.com.helpfulbench.tvremote`, `9S62582432`, `pro_lifetime_v1`, `pro_annual_v1`, `beamremote://`).

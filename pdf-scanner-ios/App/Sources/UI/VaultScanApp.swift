@@ -141,6 +141,8 @@ struct VaultScanApp: App {
 }
 
 private struct RootContainerView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @Environment(AppPreferences.self) private var preferences
@@ -168,20 +170,26 @@ private struct RootContainerView: View {
 
             if lockService.isLocked && preferences.biometricLockEnabled && storeManager.isPro {
                 VaultLockOverlayView()
-                    .transition(.opacity)
+                    .transition(reduceMotion ? .identity : .opacity)
             }
 
             if showPrivacyCurtain && preferences.biometricLockEnabled && storeManager.isPro {
                 PrivacyCurtainView()
-                    .transition(.opacity)
+                    .transition(reduceMotion ? .identity : .opacity)
             }
         }
         .tint(ThemeColors.brandPrimary)
         .task {
             await applyLaunchConfigurationIfNeeded()
-            await storeManager.loadProducts()
             if preferences.biometricLockEnabled && storeManager.isPro && !shouldSkipOnboarding {
                 lockService.lockIfNeeded(enabled: true, isPro: true)
+            }
+            await storeManager.loadProducts(locale: preferences.effectiveLocale)
+            lockService.lockIfNeeded(
+                enabled: preferences.biometricLockEnabled && !shouldSkipOnboarding,
+                isPro: storeManager.isPro
+            )
+            if lockService.isLocked {
                 await lockService.authenticate()
             }
             VaultSyncService.syncAll(
@@ -195,7 +203,7 @@ private struct RootContainerView: View {
             handleScenePhaseChange(newPhase)
         }
         .onChange(of: preferences.selectedLanguageCode) { _, _ in
-            storeManager.refreshLocalizedCopy()
+            storeManager.refreshLocalizedCopy(locale: preferences.effectiveLocale)
             VaultSyncService.syncAll(
                 preferences: preferences,
                 isPro: storeManager.isPro,
@@ -287,8 +295,9 @@ private struct PrivacyCurtainView: View {
                 .ignoresSafeArea()
             VStack(spacing: 14) {
                 Image(systemName: "lock.doc.fill")
-                    .font(.system(size: 48, weight: .semibold))
+                    .font(.largeTitle.weight(.semibold))
                     .foregroundStyle(ThemeColors.brandPrimary)
+                    .accessibilityHidden(true)
                 Text(AppConstants.appName)
                     .font(AppTypography.screenTitle)
                     .foregroundStyle(ThemeColors.textPrimary)
@@ -298,6 +307,7 @@ private struct PrivacyCurtainView: View {
 }
 
 private struct VaultLockOverlayView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(VaultStoreManager.self) private var storeManager
@@ -315,16 +325,17 @@ private struct VaultLockOverlayView: View {
                         .fill(ThemeColors.brandPrimary.opacity(0.14))
                         .frame(width: 96, height: 96)
                     Image(systemName: lockService.biometrySymbolName)
-                        .font(.system(size: 42, weight: .semibold))
+                        .font(.largeTitle.weight(.semibold))
                         .foregroundStyle(ThemeColors.brandPrimary)
+                        .accessibilityHidden(true)
                 }
 
                 VStack(spacing: 8) {
-                    Text(L10n.tr("VaultScan Locked"))
+                    Text(L10n.tr("VaultScan Locked", locale: locale))
                         .font(AppTypography.screenTitle)
                         .foregroundStyle(ThemeColors.textPrimary)
 
-                    Text(L10n.tr("Authenticate with %@ to view your offline documents.", lockService.biometryDisplayName))
+                    Text(L10n.tr("Authenticate with %@ to view your offline documents.", locale: locale, arguments: [lockService.biometryDisplayName(locale: locale)]))
                         .font(AppTypography.body)
                         .foregroundStyle(ThemeColors.textSecondary)
                         .multilineTextAlignment(.center)
@@ -354,7 +365,7 @@ private struct VaultLockOverlayView: View {
                     }
                 } label: {
                     Label(
-                        L10n.tr("Unlock with %@", lockService.biometryDisplayName),
+                        L10n.tr("Unlock with %@", locale: locale, arguments: [lockService.biometryDisplayName(locale: locale)]),
                         systemImage: lockService.biometrySymbolName
                     )
                     .font(AppTypography.sectionHeader)

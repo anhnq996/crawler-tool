@@ -5,13 +5,139 @@
       "comment" : "Home screen display name for SignalPing",
       "extractionState" : "manual",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "SignalPing"
           }
         },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
         "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "SignalPing"
@@ -23,16 +149,142 @@
       "comment" : "Bluetooth scanning permission for locating nearby BLE devices offline",
       "extractionState" : "manual",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing používá Bluetooth výhradně k vyhledávání blízkých zařízení BLE a měření síly signálu v reálném čase, abyste mohli offline najít ztracená sluchátka, stylusy, hodinky a lokátory."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing bruger udelukkende Bluetooth til at scanne efter BLE-enheder i nærheden og måle signalstyrke i realtid, så du kan finde mistede høretelefoner, styluspenne, ure og sporingsbrikker offline."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing verwendet Bluetooth ausschließlich, um BLE-Geräte in der Nähe zu scannen und die Live-Signalstärke zu messen, damit Sie verlorene Kopfhörer, Stifte, Uhren und Tracker offline wiederfinden."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "SignalPing uses Bluetooth solely to scan nearby BLE devices and measure live signal strength so you can locate lost earbuds, styluses, watches, and tags offline."
           }
         },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing uses Bluetooth solely to scan nearby BLE devices and measure live signal strength so you can locate lost earbuds, styluses, watches, and tags offline."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing usa Bluetooth únicamente para escanear dispositivos BLE cercanos y medir la intensidad de señal en vivo para que puedas localizar auriculares, lápices, relojes y etiquetas perdidos sin conexión."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing käyttää Bluetoothia yksinomaan lähellä olevien BLE-laitteiden skannaamiseen ja reaaliaikaisen signaalinvoimakkuuden mittaamiseen, jotta löydät kadonneet kuulokkeet, kynät, kellot ja paikantimet ilman verkkoa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing utilise le Bluetooth uniquement pour analyser les appareils BLE à proximité et mesurer la puissance du signal en direct afin de localiser écouteurs, stylets, montres et balises hors ligne."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing menggunakan Bluetooth hanya untuk memindai perangkat BLE terdekat dan mengukur kekuatan sinyal secara langsung agar Anda dapat menemukan earbud, stylus, jam tangan, dan tag yang hilang secara offline."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing utilizza il Bluetooth esclusivamente per cercare i dispositivi BLE vicini e misurare la potenza del segnale in tempo reale, così puoi ritrovare auricolari, stilo, orologi e tracker smarriti offline."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPingは近くのBLEデバイスをスキャンしてリアルタイムの信号強度を測定するためだけにBluetoothを使用し、紛失したイヤホン、スタイラス、スマートウォッチ、タグをオフラインで探せるようにします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing은 주변 BLE 기기를 스캔하고 실시간 신호 세기를 측정하기 위해서만 Bluetooth를 사용하므로 분실한 이어버드, 스타일러스, 워치 및 태그를 오프라인으로 찾을 수 있습니다."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing bruker Bluetooth utelukkende til å skanne etter BLE-enheter i nærheten og måle signalstyrke i sanntid slik at du kan finne tapte ørepropper, penner, klokker og sporingsbrikker frakoblet."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing gebruikt Bluetooth uitsluitend om BLE-apparaten in de buurt te scannen en de live signaalsterkte te meten, zodat je verloren oordopjes, stylussen, horloges en trackers offline kunt terugvinden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing używa Bluetooth wyłącznie do skanowania pobliskich urządzeń BLE i pomiaru siły sygnału na żywo, abyś mógł offline odnaleźć zgubione słuchawki, rysiki, zegarki i lokalizatory."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O SignalPing usa o Bluetooth exclusivamente para buscar dispositivos BLE próximos e medir a força do sinal ao vivo, permitindo localizar fones, canetas, relógios e rastreadores perdidos offline."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O SignalPing utiliza o Bluetooth exclusivamente para procurar dispositivos BLE próximos e medir a intensidade do sinal em tempo real, permitindo localizar auriculares, canetas, relógios e localizadores perdidos offline."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing använder Bluetooth enbart för att skanna efter närliggande BLE-enheter och mäta signalstyrka i realtid så att du kan hitta borttappade hörlurar, pennor, klockor och spårbrickor offline."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing ใช้ Bluetooth เพื่อสแกนอุปกรณ์ BLE ใกล้เคียงและวัดความแรงสัญญาณแบบเรียลไทม์เท่านั้น เพื่อให้คุณค้นหาหูฟัง ปากกาสไตลัส นาฬิกา และแท็กที่หายไปแบบออฟไลน์ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing, kaybolan kulaklık, kalem, saat ve takip etiketlerini çevrimdışı bulabilmeniz için Bluetooth'u yalnızca yakındaki BLE cihazlarını taramak ve anlık sinyal gücünü ölçmek için kullanır."
+          }
+        },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "SignalPing chỉ sử dụng Bluetooth để quét các thiết bị BLE xung quanh và đo cường độ tín hiệu trực tiếp giúp bạn tìm tai nghe, bút cảm ứng, đồng hồ và thẻ bị thất lạc ngoại tuyến."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing 仅使用蓝牙扫描附近的 BLE 设备并测量实时信号强度，帮助您离线找回丢失的耳机、手写笔、手表和追踪标签。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SignalPing 僅使用藍牙掃描附近的 BLE 裝置並測量即時訊號強度，協助您離線尋回遺失的耳機、觸控筆、手錶和追蹤標籤。"
           }
         }
       }
@@ -41,16 +293,142 @@
       "comment" : "Strictly optional When-In-Use location permission for Last-Seen Map Pins",
       "extractionState" : "manual",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poloha je zcela volitelná a použije se pouze tehdy, když klepnete na Připnout poslední polohu pro uložení místa na mapě, kde bylo zařízení naposledy zachyceno. Skenování BLE polohu nikdy nevyžaduje."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokalitet er helt valgfri og bruges kun, når du trykker på Sæt sidst sete pin for at huske på et kort, hvor din enhed sidst blev registreret. BLE-scanning kræver aldrig lokalitet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Standort ist vollkommen optional und wird nur verwendet, wenn Sie auf „Pin setzen“ tippen, um auf einer Karte zu speichern, wo Ihr Gerät zuletzt erkannt wurde. BLE-Scans erfordern niemals den Standort."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Location is strictly optional and only used when you tap Drop Last-Seen Pin to remember on a map where your device was last detected. BLE scanning never requires Location."
           }
         },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location is strictly optional and only used when you tap Drop Last-Seen Pin to remember on a map where your device was last detected. BLE scanning never requires Location."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ubicación es estrictamente opcional y solo se usa cuando tocas Fijar pin de última vista para recordar en un mapa dónde se detectó tu dispositivo por última vez. El escaneo BLE nunca requiere ubicación."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sijainti on täysin valinnainen, ja sitä käytetään vain, kun napautat Pudota viimeisin nasta tallentaaksesi kartalle paikan, jossa laite viimeksi havaittiin. BLE-skannaus ei koskaan vaadi sijaintia."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La localisation est strictement facultative et n’est utilisée que lorsque vous appuyez sur Placer un repère pour mémoriser sur une carte le dernier endroit où votre appareil a été détecté. L’analyse BLE n’exige jamais la localisation."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokasi bersifat sepenuhnya opsional dan hanya digunakan saat Anda mengetuk Pasang Pin Terakhir Terlihat untuk mengingat di peta di mana perangkat Anda terakhir terdeteksi. Pemindaian BLE tidak pernah memerlukan Lokasi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La posizione è strettamente facoltativa e viene utilizzata solo quando tocchi Salva segnaposto per ricordare su una mappa dove è stato rilevato l’ultima volta il tuo dispositivo. La scansione BLE non richiede mai la posizione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "位置情報は完全に任意であり、デバイスが最後に検出された場所を地図に記録するために「ピンをドロップ」をタップしたときにのみ使用されます。BLEスキャンに位置情報は一切不要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "위치 정보는 완전히 선택 사항이며 기기가 마지막으로 감지된 장소를 지도에 기록하기 위해 '핀 놓기'를 탭할 때만 사용됩니다. BLE 스캔에는 위치 권한이 필요하지 않습니다."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posisjon er helt valgfritt og brukes bare når du trykker på Slipp nål for å huske på et kart hvor enheten sist ble oppdaget. BLE-skanning krever aldri posisjon."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locatie is strikt optioneel en wordt alleen gebruikt wanneer je op Speld plaatsen tikt om op een kaart te onthouden waar je apparaat het laatst is gedetecteerd. BLE-scannen vereist nooit locatie."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokalizacja jest całkowicie opcjonalna i używana wyłącznie po stuknięciu Upuść pinezkę, aby zapisać na mapie miejsce ostatniego wykrycia urządzenia. Skanowanie BLE nigdy nie wymaga lokalizacji."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A localização é estritamente opcional e usada apenas quando você toca em Fixar alfinete para lembrar no mapa onde seu dispositivo foi detectado pela última vez. A busca BLE nunca exige localização."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A localização é estritamente opcional e só é utilizada quando toca em Colocar alfinete para guardar num mapa onde o seu dispositivo foi detetado pela última vez. A procura BLE nunca exige localização."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Platsåtkomst är helt valfri och används bara när du trycker på Sätt nål för att spara på en karta var din enhet senast upptäcktes. BLE-skanning kräver aldrig platsåtkomst."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตำแหน่งที่ตั้งเป็นทางเลือกโดยสมบูรณ์และใช้เฉพาะเมื่อคุณแตะปักหมุดตำแหน่งล่าสุดเพื่อบันทึกบนแผนที่ว่าตรวจพบอุปกรณ์ครั้งล่าสุดที่ใด การสแกน BLE ไม่เคยต้องการตำแหน่งที่ตั้ง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konum tamamen isteğe bağlıdır ve yalnızca cihazınızın son algılandığı yeri haritada kaydetmek için Son Konum İğnesi Bırak'a dokunduğunuzda kullanılır. BLE taraması hiçbir zaman Konum gerektirmez."
+          }
+        },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vị trí hoàn toàn tùy chọn và chỉ được dùng khi bạn nhấn Ghim vị trí cuối cùng để lưu lại nơi phát hiện thiết bị trên bản đồ. Quét BLE không bao giờ yêu cầu vị trí."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "位置权限完全可选，仅在您轻点“放置图钉”以在地图上记录设备最后被发现的位置时使用。BLE 扫描永远不需要位置权限。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "位置權限完全為選填，僅在您輕點「放置圖釘」以在地圖上記錄裝置最後被偵測到的位置時使用。BLE 掃描永遠不需要位置權限。"
           }
         }
       }

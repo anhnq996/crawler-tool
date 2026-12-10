@@ -1,10 +1,11 @@
 import SwiftData
 import SwiftUI
 
-/// In-app language switcher supporting System Default + all 23 Kanso locales.
+/// Searchable in-app language switcher supporting System Default + all 23 Kanso locales.
 /// Selecting a language persists immediately and re-renders the entire UI,
-/// RevenueCat fallback copy, notifications, and Home/Lock Screen widgets live.
+/// StoreKit/RevenueCat fallback copy, notifications, and Home/Lock Screen widgets live.
 struct LanguagePickerView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(RevenueCatManager.self) private var revenueCat
@@ -29,14 +30,16 @@ struct LanguagePickerView: View {
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         guard !query.isEmpty else { return AppLanguages.all }
 
-        let systemLocalized = L10n.tr("System Default", locale: preferences.effectiveLocale).lowercased()
+        let systemLocalized = L10n.tr("System Default", locale: locale).lowercased()
+        let systemSubtitleLocalized = L10n.tr("Follows your iPhone language", locale: locale).lowercased()
         return AppLanguages.all.filter { option in
             if option.isSystemDefault {
                 return systemLocalized.contains(query)
+                    || systemSubtitleLocalized.contains(query)
                     || option.englishName.lowercased().contains(query)
                     || option.nativeName.lowercased().contains(query)
             }
-            let localizedInActive = preferences.effectiveLocale
+            let localizedInActive = locale
                 .localizedString(forIdentifier: option.code)?
                 .lowercased() ?? ""
             return option.nativeName.lowercased().contains(query)
@@ -55,7 +58,8 @@ struct LanguagePickerView: View {
                             Image(systemName: "globe")
                                 .font(.title2)
                                 .foregroundStyle(ThemeColors.textTertiary)
-                            Text("No matching languages")
+                                .accessibilityHidden(true)
+                            Text(L10n.tr("No matching languages", locale: locale))
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(ThemeColors.textPrimary)
                         }
@@ -73,13 +77,15 @@ struct LanguagePickerView: View {
                 Section {
                     languageRow(systemOption)
                 } footer: {
-                    Text("Changes apply immediately across Kanso—no restart required.")
+                    Text(L10n.tr("Changes apply immediately across Kanso—no restart required.", locale: locale))
                 }
 
-                Section("Languages") {
+                Section {
                     ForEach(explicitLanguages) { option in
                         languageRow(option)
                     }
+                } header: {
+                    Text(L10n.tr("Languages", locale: locale))
                 }
             }
         }
@@ -89,9 +95,9 @@ struct LanguagePickerView: View {
         .searchable(
             text: $searchText,
             placement: .navigationBarDrawer(displayMode: .always),
-            prompt: Text("Search languages")
+            prompt: Text(L10n.tr("Search languages", locale: locale))
         )
-        .navigationTitle("App Language")
+        .navigationTitle(L10n.tr("App Language", locale: locale))
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -109,13 +115,14 @@ struct LanguagePickerView: View {
                         RoundedRectangle(cornerRadius: 8, style: .continuous)
                             .fill(ThemeColors.bgSubtle)
                     )
+                    .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 2) {
                     if option.isSystemDefault {
-                        Text("System Default")
+                        Text(L10n.tr("System Default", locale: locale))
                             .font(.body.weight(isSelected ? .semibold : .regular))
                             .foregroundStyle(ThemeColors.textPrimary)
-                        Text("Follows your iPhone language")
+                        Text(L10n.tr("Follows your iPhone language", locale: locale))
                             .font(.caption)
                             .foregroundStyle(ThemeColors.textSecondary)
                     } else {
@@ -136,18 +143,22 @@ struct LanguagePickerView: View {
                     Image(systemName: "checkmark.circle.fill")
                         .font(.title3)
                         .foregroundStyle(ThemeColors.brandPrimary)
+                        .accessibilityHidden(true)
                 }
             }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isSelected ? [.isSelected] : [])
     }
 
     private func selectLanguage(_ option: AppLanguageOption) {
         guard preferences.selectedLanguageCode != option.code else { return }
         HapticEngine.selection()
         preferences.selectedLanguageCode = option.code
-        revenueCat.refreshLocalizedCopy()
+        let updatedLocale = preferences.effectiveLocale
+        revenueCat.refreshLocalizedCopy(locale: updatedLocale)
         KansoSyncService.syncAll(
             items: allItems,
             preferences: preferences,

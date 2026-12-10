@@ -33,17 +33,19 @@ public struct QuickScanWidget: Widget {
     public init() {}
 
     public var body: some WidgetConfiguration {
-        StaticConfiguration(kind: kind, provider: QuickScanTimelineProvider()) { entry in
+        let activeLocale = L10n.activeLocale
+        return StaticConfiguration(kind: kind, provider: QuickScanTimelineProvider()) { entry in
             QuickScanWidgetEntryView(entry: entry)
                 .environment(\.locale, L10n.activeLocale)
         }
-        .configurationDisplayName(L10n.tr("Quick PDF Scan"))
-        .description(L10n.tr("Launch the offline document scanner, jump to OCR search, or open your latest scan."))
+        .configurationDisplayName(L10n.tr("Quick PDF Scan", locale: activeLocale))
+        .description(L10n.tr("Launch the offline document scanner, jump to OCR search, or open your latest scan.", locale: activeLocale))
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular])
     }
 }
 
 private struct QuickScanWidgetEntryView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.widgetFamily) private var family
     let entry: QuickScanTimelineEntry
 
@@ -93,8 +95,9 @@ private struct QuickScanWidgetEntryView: View {
                 Image(systemName: entry.snapshot.isLocked ? "lock.doc.fill" : "doc.viewfinder.fill")
                     .font(.headline)
                     .foregroundStyle(Color(red: 0.23, green: 0.51, blue: 0.96))
+                    .accessibilityHidden(true)
                 Spacer()
-                Text(entry.snapshot.isPro ? "PRO" : L10n.tr("OFFLINE"))
+                Text(entry.snapshot.isPro ? L10n.tr("PRO", locale: locale) : L10n.tr("OFFLINE", locale: locale))
                     .font(.caption2.weight(.bold))
                     .foregroundStyle(Color(red: 0.96, green: 0.62, blue: 0.04))
             }
@@ -102,19 +105,19 @@ private struct QuickScanWidgetEntryView: View {
             Spacer(minLength: 0)
 
             if entry.snapshot.isLocked {
-                Text(L10n.tr("Vault Locked"))
+                Text(L10n.tr("Vault Locked", locale: locale))
                     .font(.system(.subheadline, design: .default).weight(.bold))
                     .foregroundStyle(.white)
-                Text(L10n.tr("Tap to unlock VaultScan"))
+                Text(L10n.tr("Tap to unlock VaultScan", locale: locale))
                     .font(.caption2)
                     .foregroundStyle(.white.opacity(0.72))
             } else {
-                Text(recentDoc?.title ?? L10n.tr("Scan Document"))
+                Text(recentDoc?.title ?? L10n.tr("Scan Document", locale: locale))
                     .font(.system(.subheadline, design: .default).weight(.bold))
                     .foregroundStyle(.white)
                     .lineLimit(2)
 
-                Text(recentDoc?.displaySubtitle ?? L10n.tr("%d saved doc(s)", entry.snapshot.totalDocuments))
+                Text(recentDoc?.displaySubtitle(locale: locale) ?? L10n.tr("%d saved doc(s)", locale: locale, arguments: [entry.snapshot.totalDocuments]))
                     .font(.caption2)
                     .foregroundStyle(.white.opacity(0.72))
                     .lineLimit(1)
@@ -129,18 +132,19 @@ private struct QuickScanWidgetEntryView: View {
                 Image(systemName: entry.snapshot.isLocked ? "lock.doc.fill" : "doc.viewfinder.fill")
                     .font(.title3)
                     .foregroundStyle(Color(red: 0.23, green: 0.51, blue: 0.96))
+                    .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(entry.snapshot.isLocked
-                         ? L10n.tr("VaultScan Locked")
-                         : (recentDoc?.title ?? L10n.tr("VaultScan Offline Vault")))
+                         ? L10n.tr("VaultScan Locked", locale: locale)
+                         : (recentDoc?.title ?? L10n.tr("VaultScan Offline Vault", locale: locale)))
                         .font(.system(.headline, design: .default).weight(.bold))
                         .foregroundStyle(.white)
                         .lineLimit(1)
 
                     Text(entry.snapshot.isLocked
-                         ? L10n.tr("Protected by Face ID / Passcode")
-                         : L10n.tr("%d doc(s) · %d OCR page(s)", entry.snapshot.totalDocuments, entry.snapshot.indexedOCRPages))
+                         ? L10n.tr("Protected by Face ID / Passcode", locale: locale)
+                         : L10n.tr("%d doc(s) · %d OCR page(s)", locale: locale, arguments: [entry.snapshot.totalDocuments, entry.snapshot.indexedOCRPages]))
                         .font(.caption2)
                         .foregroundStyle(.white.opacity(0.72))
                         .lineLimit(1)
@@ -150,17 +154,17 @@ private struct QuickScanWidgetEntryView: View {
 
             HStack(spacing: 8) {
                 quickLinkTile(
-                    title: L10n.tr("Scan"),
+                    title: L10n.tr("Scan", locale: locale),
                     symbol: "camera.viewfinder",
                     url: quickScanURL
                 )
                 quickLinkTile(
-                    title: L10n.tr("Search"),
+                    title: L10n.tr("Search", locale: locale),
                     symbol: "doc.text.magnifyingglass",
                     url: entry.snapshot.isPro ? AppConstants.deepLinkSearchURL : AppConstants.deepLinkPaywallURL
                 )
                 quickLinkTile(
-                    title: recentDoc == nil ? L10n.tr("Library") : L10n.tr("Latest"),
+                    title: recentDoc == nil ? L10n.tr("Library", locale: locale) : L10n.tr("Latest", locale: locale),
                     symbol: "doc.richtext",
                     url: recentDoc.map { AppConstants.deepLinkDocumentURL(for: $0.id) } ?? AppConstants.deepLinkLibraryURL
                 )
@@ -173,6 +177,7 @@ private struct QuickScanWidgetEntryView: View {
             VStack(spacing: 4) {
                 Image(systemName: symbol)
                     .font(.subheadline.weight(.semibold))
+                    .accessibilityHidden(true)
                 Text(title)
                     .font(.caption2.weight(.medium))
                     .lineLimit(1)
@@ -189,6 +194,7 @@ private struct QuickScanWidgetEntryView: View {
             AccessoryWidgetBackground()
             Image(systemName: "doc.viewfinder.fill")
                 .font(.title3)
+                .accessibilityLabel(L10n.tr("Quick PDF Scan", locale: locale))
         }
         .widgetURL(quickScanURL)
     }
@@ -199,8 +205,8 @@ private struct QuickScanWidgetEntryView: View {
                 .font(.caption.weight(.bold))
                 .lineLimit(1)
             Text(entry.snapshot.isLocked
-                 ? L10n.tr("Vault Locked")
-                 : L10n.tr("%d doc(s) · Tap to scan", entry.snapshot.totalDocuments))
+                 ? L10n.tr("Vault Locked", locale: locale)
+                 : L10n.tr("%d doc(s) · Tap to scan", locale: locale, arguments: [entry.snapshot.totalDocuments]))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)

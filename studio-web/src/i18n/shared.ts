@@ -1,6 +1,7 @@
-import { APPS, BRAND_VALUES, TOOLS, type AppInfo, type ToolInfo } from '@/components/data'
+import { APPS, BRAND_VALUES, LEGAL_APPS, TOOLS, type AppInfo, type ToolInfo } from '@/components/data'
 import { localePath, type Locale } from './config'
 import type { UiMessages } from './I18nProvider'
+import type { LegalMessages } from './loader'
 
 export function localizedAppBySlug(slug: string, ui: UiMessages, locale: Locale): AppInfo {
   const base = APPS.find((a) => a.slug === slug) ?? APPS[0]
@@ -22,6 +23,31 @@ export function localizedAppBySlug(slug: string, ui: UiMessages, locale: Locale)
 
 export function getLocalizedApps(ui: UiMessages, locale: Locale): AppInfo[] {
   return APPS.map((a) => localizedAppBySlug(a.slug, ui, locale))
+}
+
+export function legalAppBySlug(slug: string, ui: UiMessages, locale: Locale, legal?: LegalMessages): AppInfo {
+  const base = LEGAL_APPS.find((a) => a.slug === slug) ?? LEGAL_APPS[0]
+  const meta = legal?.appMeta?.[base.slug as keyof LegalMessages['appMeta']]
+  const uiApp = ui.apps[base.slug as keyof UiMessages['apps']]
+  const highlightLabel =
+    meta && 'highlightLabel' in meta
+      ? meta.highlightLabel
+      : uiApp && 'highlightLabel' in uiApp
+        ? uiApp.highlightLabel
+        : undefined
+  return {
+    ...base,
+    category: meta?.category ?? uiApp?.category ?? base.category,
+    short: meta?.short ?? uiApp?.short ?? base.short,
+    tagline: meta?.tagline ?? uiApp?.tagline ?? base.tagline,
+    description: meta?.description ?? uiApp?.description ?? base.description,
+    href: localePath(base.href, locale),
+    highlight: base.highlight && highlightLabel ? { ...base.highlight, label: highlightLabel } : base.highlight,
+  }
+}
+
+export function getLocalizedLegalApps(ui: UiMessages, locale: Locale, legal?: LegalMessages): AppInfo[] {
+  return LEGAL_APPS.map((a) => legalAppBySlug(a.slug, ui, locale, legal))
 }
 
 export function getLocalizedTools(ui: UiMessages, locale: Locale): ToolInfo[] {

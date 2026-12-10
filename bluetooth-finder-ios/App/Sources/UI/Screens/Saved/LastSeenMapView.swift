@@ -3,6 +3,7 @@ import MapKit
 import SwiftUI
 
 public struct LastSeenMapView: View {
+    @Environment(\.locale) private var locale
     public let devices: [SavedBLEDevice]
 
     @State private var cameraPosition: MapCameraPosition = .automatic
@@ -22,9 +23,10 @@ public struct LastSeenMapView: View {
                     Image(systemName: "map.fill")
                         .font(.title2)
                         .foregroundStyle(ThemeColors.brandPrimary)
-                    Text(L10n.tr("No Last-Seen Map Pins Yet"))
+                        .accessibilityHidden(true)
+                    Text(L10n.tr("No Last-Seen Map Pins Yet", locale: locale))
                         .font(AppTypography.cardTitle)
-                    Text(L10n.tr("Open any device and tap Drop Pin to optionally record its last known location on the map. BLE scanning never requires Location."))
+                    Text(L10n.tr("Open any device and tap Drop Pin to optionally record its last known location on the map. BLE scanning never requires Location.", locale: locale))
                         .font(AppTypography.caption)
                         .foregroundStyle(ThemeColors.textSecondary)
                         .multilineTextAlignment(.center)

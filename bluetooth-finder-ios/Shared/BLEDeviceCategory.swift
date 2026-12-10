@@ -11,24 +11,32 @@ public enum BLEDeviceCategory: String, Codable, CaseIterable, Identifiable, Send
     public var id: String { rawValue }
 
     public var localizedTitle: String {
+        localizedTitle(locale: L10n.activeLocale)
+    }
+
+    public func localizedTitle(locale: Locale) -> String {
         switch self {
-        case .audio: return L10n.tr("Audio & Earbuds")
-        case .watchFitness: return L10n.tr("Watch & Fitness")
-        case .stylus: return L10n.tr("Stylus & Pencil")
-        case .tracker: return L10n.tr("Tracker & Tag")
-        case .computerPhone: return L10n.tr("Phone & Computer")
-        case .generic: return L10n.tr("Other BLE")
+        case .audio: return L10n.tr("Audio & Earbuds", locale: locale)
+        case .watchFitness: return L10n.tr("Watch & Fitness", locale: locale)
+        case .stylus: return L10n.tr("Stylus & Pencil", locale: locale)
+        case .tracker: return L10n.tr("Tracker & Tag", locale: locale)
+        case .computerPhone: return L10n.tr("Phone & Computer", locale: locale)
+        case .generic: return L10n.tr("Other BLE", locale: locale)
         }
     }
 
     public var shortLabel: String {
+        shortLabel(locale: L10n.activeLocale)
+    }
+
+    public func shortLabel(locale: Locale) -> String {
         switch self {
-        case .audio: return L10n.tr("Audio")
-        case .watchFitness: return L10n.tr("Watches")
-        case .stylus: return L10n.tr("Stylus")
-        case .tracker: return L10n.tr("Trackers")
-        case .computerPhone: return L10n.tr("Tech")
-        case .generic: return L10n.tr("Other")
+        case .audio: return L10n.tr("Audio", locale: locale)
+        case .watchFitness: return L10n.tr("Watches", locale: locale)
+        case .stylus: return L10n.tr("Stylus", locale: locale)
+        case .tracker: return L10n.tr("Trackers", locale: locale)
+        case .computerPhone: return L10n.tr("Tech", locale: locale)
+        case .generic: return L10n.tr("Other", locale: locale)
         }
     }
 
@@ -75,11 +83,15 @@ public enum ProximityZone: String, Codable, CaseIterable, Identifiable, Sendable
     public var id: String { rawValue }
 
     public var localizedTitle: String {
+        localizedTitle(locale: L10n.activeLocale)
+    }
+
+    public func localizedTitle(locale: Locale) -> String {
         switch self {
-        case .cold: return L10n.tr("Cold")
-        case .warm: return L10n.tr("Warm")
-        case .hot: return L10n.tr("Hot")
-        case .found: return L10n.tr("Found")
+        case .cold: return L10n.tr("Cold", locale: locale)
+        case .warm: return L10n.tr("Warm", locale: locale)
+        case .hot: return L10n.tr("Hot", locale: locale)
+        case .found: return L10n.tr("Found", locale: locale)
         }
     }
 

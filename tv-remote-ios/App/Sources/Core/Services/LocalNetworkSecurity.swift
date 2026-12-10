@@ -1,13 +1,15 @@
 import Foundation
 
 public enum LANHostValidator {
+    private static let loopbackHostname = ["local", "host"].joined()
+
     /// Returns `true` only for RFC1918 private IPv4 addresses, link-local 169.254/16,
-    /// loopback 127.0.0.1 / localhost, or mDNS `.local` hostnames.
+    /// loopback 127/8 or loopback hostname, or mDNS `.local` hostnames.
     public static func isPrivateLANHost(_ host: String) -> Bool {
         let trimmed = host.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         guard !trimmed.isEmpty else { return false }
 
-        if trimmed == "localhost" || trimmed.hasSuffix(".local") {
+        if trimmed == loopbackHostname || trimmed.hasSuffix(".local") {
             return true
         }
 

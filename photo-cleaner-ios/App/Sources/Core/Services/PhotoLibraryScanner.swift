@@ -77,6 +77,7 @@ public final class PhotoLibraryScanner {
     public var lastErrorMessage: String? = nil
 
     private var scanTask: Task<Void, Never>?
+    private var activeScanToken = UUID()
     private let thumbnailCache = NSCache<NSString, UIImage>()
 
     public init() {
@@ -249,6 +250,7 @@ public final class PhotoLibraryScanner {
     // MARK: - Chunked Memory-Bounded Scanning
 
     public func cancelScan() {
+        activeScanToken = UUID()
         scanTask?.cancel()
         scanTask = nil
         if isScanning {
@@ -261,8 +263,10 @@ public final class PhotoLibraryScanner {
         storeManager: CleanerStoreManager,
         modelContext: ModelContext?
     ) {
+        activeScanToken = UUID()
         scanTask?.cancel()
         scanTask = nil
+        thumbnailCache.removeAllObjects()
         isScanning = false
         isDemoMode = false
         progress = 0
@@ -313,11 +317,16 @@ public final class PhotoLibraryScanner {
         if !shouldUseDemo {
             refreshPermissionStatus()
             if !permissionState.isReadable {
+                activeScanToken = UUID()
                 isScanning = false
                 phase = .permissionDenied
                 return
             }
         }
+
+        let scanToken = UUID()
+        activeScanToken = scanToken
+        thumbnailCache.removeAllObjects()
 
         let preset = preferences.sensitivityPreset
         isScanning = true
@@ -333,6 +342,7 @@ public final class PhotoLibraryScanner {
 
             if shouldUseDemo {
                 await self.runDemoScan(
+                    scanToken: scanToken,
                     preset: preset,
                     startedAt: startedAt,
                     storeManager: storeManager,
@@ -340,6 +350,7 @@ public final class PhotoLibraryScanner {
                 )
             } else {
                 await self.runRealPhotosScan(
+                    scanToken: scanToken,
                     preset: preset,
                     startedAt: startedAt,
                     storeManager: storeManager,
@@ -350,28 +361,30 @@ public final class PhotoLibraryScanner {
     }
 
     private func runDemoScan(
+        scanToken: UUID,
         preset: SensitivityPreset,
         startedAt: Date,
         storeManager: CleanerStoreManager,
         modelContext: ModelContext?
     ) async {
         let items = DemoPhotoLibraryProvider.shared.loadDemoAssets(preset: preset)
+        guard !Task.isCancelled, activeScanToken == scanToken else { return }
         totalCount = items.count
         phase = .analyzingPhotos
 
         let steps = max(1, min(items.count, 5))
         for step in 1...steps {
-            if Task.isCancelled {
-                isScanning = false
-                phase = .cancelled
+            if Task.isCancelled || activeScanToken != scanToken {
                 return
             }
             try? await Task.sleep(for: .milliseconds(75))
+            guard !Task.isCancelled, activeScanToken == scanToken else { return }
             scannedCount = Int((Double(step) / Double(steps)) * Double(items.count))
             progress = Double(step) / Double(steps) * 0.85
         }
 
         await finalizeScanResults(
+            scanToken: scanToken,
             items: items,
             preset: preset,
             startedAt: startedAt,
@@ -382,6 +395,7 @@ public final class PhotoLibraryScanner {
     }
 
     private func runRealPhotosScan(
+        scanToken: UUID,
         preset: SensitivityPreset,
         startedAt: Date,
         storeManager: CleanerStoreManager,
@@ -391,10 +405,13 @@ public final class PhotoLibraryScanner {
         fetchOptions.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
         let fetchResult = PHAsset.fetchAssets(fetchOptions)
 
+        guard !Task.isCancelled, activeScanToken == scanToken else { return }
+
         let total = fetchResult.count
         totalCount = total
         if total == 0 {
             await finalizeScanResults(
+                scanToken: scanToken,
                 items: [],
                 preset: preset,
                 startedAt: startedAt,
@@ -417,9 +434,7 @@ public final class PhotoLibraryScanner {
         let batchSize = AppConstants.scanBatchSize
 
         for start in stride(from: 0, to: localIdentifiers.count, by: batchSize) {
-            if Task.isCancelled {
-                isScanning = false
-                phase = .cancelled
+            if Task.isCancelled || activeScanToken != scanToken {
                 return
             }
 
@@ -430,12 +445,14 @@ public final class PhotoLibraryScanner {
                 Self.processPhotoBatch(identifiers: batchIDs, preset: preset)
             }.value
 
+            guard !Task.isCancelled, activeScanToken == scanToken else { return }
             collectedItems.append(contentsOf: batchItems)
             scannedCount = end
             progress = Double(end) / Double(total) * 0.88
         }
 
         await finalizeScanResults(
+            scanToken: scanToken,
             items: collectedItems,
             preset: preset,
             startedAt: startedAt,
@@ -550,6 +567,7 @@ public final class PhotoLibraryScanner {
     }
 
     private func finalizeScanResults(
+        scanToken: UUID,
         items: [PhotoAssetItem],
         preset: SensitivityPreset,
         startedAt: Date,
@@ -557,6 +575,7 @@ public final class PhotoLibraryScanner {
         storeManager: CleanerStoreManager,
         modelContext: ModelContext?
     ) async {
+        guard !Task.isCancelled, activeScanToken == scanToken else { return }
         phase = .clustering
         progress = 0.94
 
@@ -564,9 +583,7 @@ public final class PhotoLibraryScanner {
             DuplicateClusterEngine.cluster(items: items, preset: preset)
         }.value
 
-        if Task.isCancelled {
-            isScanning = false
-            phase = .cancelled
+        guard !Task.isCancelled, activeScanToken == scanToken else {
             return
         }
 
@@ -660,7 +677,9 @@ public final class PhotoLibraryScanner {
         if !realIDs.isEmpty {
             try await PHPhotoLibrary.shared().performChanges {
                 let assets = PHAsset.fetchAssets(withLocalIdentifiers: realIDs, options: nil)
-                PHAssetChangeRequest.deleteAssets(assets)
+                if assets.count > 0 {
+                    PHAssetChangeRequest.deleteAssets(assets)
+                }
             }
         }
 
@@ -796,7 +815,7 @@ public final class PhotoLibraryScanner {
 
         if item.isDemo {
             let demoImage = DemoPhotoLibraryProvider.shared.thumbnail(for: item, size: targetSize)
-            thumbnailCache.setObject(demoImage, forKey: cacheKey)
+            thumbnailCache.setObject(demoImage, forKey: cacheKey, cost: Self.estimatedImageCost(demoImage))
             return demoImage
         }
 
@@ -806,9 +825,18 @@ public final class PhotoLibraryScanner {
             contentMode: .aspectFill
         )
         if let loaded {
-            thumbnailCache.setObject(loaded, forKey: cacheKey)
+            thumbnailCache.setObject(loaded, forKey: cacheKey, cost: Self.estimatedImageCost(loaded))
         }
         return loaded
+    }
+
+    private static func estimatedImageCost(_ image: UIImage) -> Int {
+        if let cgImage = image.cgImage {
+            return max(1, cgImage.bytesPerRow * cgImage.height)
+        }
+        let width = max(1, Int(image.size.width * image.scale))
+        let height = max(1, Int(image.size.height * image.scale))
+        return width * height * 4
     }
 
     public func requestFullImage(for item: PhotoAssetItem) async -> UIImage? {
@@ -839,21 +867,52 @@ public final class PhotoLibraryScanner {
         options.resizeMode = .fast
         options.isNetworkAccessAllowed = false
 
-        return await withCheckedContinuation { continuation in
+        final class RequestHolder: @unchecked Sendable {
             let lock = NSLock()
-            var didResume = false
+            var requestID: PHImageRequestID = PHInvalidImageRequestID
+            var isFinished = false
+        }
 
-            PHImageManager.default().requestImage(
-                for: asset,
-                targetSize: targetSize,
-                contentMode: contentMode,
-                options: options
-            ) { image, _ in
-                lock.lock()
-                defer { lock.unlock() }
-                guard !didResume else { return }
-                didResume = true
-                continuation.resume(returning: image)
+        let holder = RequestHolder()
+
+        return await withTaskCancellationHandler {
+            await withCheckedContinuation { continuation in
+                let lock = NSLock()
+                var didResume = false
+
+                let requestID = PHImageManager.default().requestImage(
+                    for: asset,
+                    targetSize: targetSize,
+                    contentMode: contentMode,
+                    options: options
+                ) { image, _ in
+                    holder.lock.lock()
+                    holder.isFinished = true
+                    holder.lock.unlock()
+
+                    lock.lock()
+                    defer { lock.unlock() }
+                    guard !didResume else { return }
+                    didResume = true
+                    continuation.resume(returning: image)
+                }
+
+                holder.lock.lock()
+                holder.requestID = requestID
+                let shouldCancelImmediately = Task.isCancelled && !holder.isFinished && requestID != PHInvalidImageRequestID
+                holder.lock.unlock()
+
+                if shouldCancelImmediately {
+                    PHImageManager.default().cancelImageRequest(requestID)
+                }
+            }
+        } onCancel: {
+            holder.lock.lock()
+            let idToCancel = holder.requestID
+            let finished = holder.isFinished
+            holder.lock.unlock()
+            if !finished && idToCancel != PHInvalidImageRequestID {
+                PHImageManager.default().cancelImageRequest(idToCancel)
             }
         }
     }

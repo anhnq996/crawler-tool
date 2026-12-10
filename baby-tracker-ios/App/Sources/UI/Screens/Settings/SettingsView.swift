@@ -310,8 +310,16 @@ public struct SettingsView: View {
                         activeModal = .privacy
                     }
 
+                    Button(L10n.tr("Online Privacy Policy", locale: locale)) {
+                        activeModal = .webURL(AppConstants.privacyPolicyURL)
+                    }
+
                     Button(L10n.tr("Terms (EULA)", locale: locale)) {
                         activeModal = .webURL(AppConstants.appleStandardEULAURL)
+                    }
+
+                    Button(L10n.tr("Help & Support", locale: locale)) {
+                        activeModal = .webURL(AppConstants.supportURL)
                     }
 
                     Button(L10n.tr("Replay Onboarding", locale: locale)) {

@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 public struct OCRSearchView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -56,8 +57,8 @@ public struct OCRSearchView: View {
                 }
             }
             .background(ThemeColors.appBackground.ignoresSafeArea())
-            .navigationTitle(L10n.tr("OCR Search"))
-            .searchable(text: $query, prompt: L10n.tr("Search inside scanned PDFs & receipts"))
+            .navigationTitle(L10n.tr("OCR Search", locale: locale))
+            .searchable(text: $query, prompt: L10n.tr("Search inside scanned PDFs & receipts", locale: locale))
         }
     }
 
@@ -66,7 +67,7 @@ public struct OCRSearchView: View {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
                     Label(
-                        L10n.tr("%d of %d pages indexed offline", indexedPagesCount, totalPagesCount),
+                        L10n.tr("%d of %d pages indexed offline", locale: locale, arguments: [indexedPagesCount, totalPagesCount]),
                         systemImage: "text.viewfinder"
                     )
                     .font(AppTypography.cardTitle)
@@ -74,7 +75,7 @@ public struct OCRSearchView: View {
 
                     Spacer()
 
-                    OfflineBadgePill(text: L10n.tr("On-Device"))
+                    OfflineBadgePill(text: L10n.tr("On-Device", locale: locale))
                 }
 
                 if isBatchRunning {
@@ -98,10 +99,11 @@ public struct OCRSearchView: View {
                     } label: {
                         HStack {
                             Image(systemName: storeManager.canRunBatchOCR() ? "sparkles" : "lock.fill")
-                            Text(L10n.tr("Run Batch OCR on %d Remaining Page(s)", unindexedPages.count))
+                                .accessibilityHidden(true)
+                            Text(L10n.tr("Run Batch OCR on %d Remaining Page(s)", locale: locale, arguments: [unindexedPages.count]))
                             if !storeManager.canRunBatchOCR() {
-                                Text(L10n.tr("PRO"))
-                                    .font(.system(size: 10, weight: .bold, design: .rounded))
+                                Text(L10n.tr("PRO", locale: locale))
+                                    .font(AppTypography.badge)
                                     .padding(.horizontal, 6)
                                     .padding(.vertical, 2)
                                     .background(.white.opacity(0.22), in: Capsule())
@@ -125,7 +127,7 @@ public struct OCRSearchView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(L10n.tr("Quick OCR Searches"))
+                    Text(L10n.tr("Quick OCR Searches", locale: locale))
                         .font(AppTypography.sectionHeader)
                         .foregroundStyle(ThemeColors.textPrimary)
 
@@ -150,14 +152,14 @@ public struct OCRSearchView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
-                    Text(L10n.tr("Recently Indexed Documents"))
+                    Text(L10n.tr("Recently Indexed Documents", locale: locale))
                         .font(AppTypography.sectionHeader)
                         .foregroundStyle(ThemeColors.textPrimary)
 
                     let indexedDocs = documents.filter(\.hasOCRText)
                     if indexedDocs.isEmpty {
                         CardSurface {
-                            Text(L10n.tr("No OCR text indexed yet. Scan a document or load sample docs to search offline."))
+                            Text(L10n.tr("No OCR text indexed yet. Scan a document or load sample docs to search offline.", locale: locale))
                                 .font(AppTypography.caption)
                                 .foregroundStyle(ThemeColors.textSecondary)
                         }
@@ -173,7 +175,7 @@ public struct OCRSearchView: View {
                                                 .font(AppTypography.cardTitle)
                                                 .foregroundStyle(ThemeColors.textPrimary)
                                             Spacer()
-                                            Text(L10n.tr("%d chars", doc.totalOCRCharacterCount))
+                                            Text(L10n.tr("%d chars", locale: locale, arguments: [doc.totalOCRCharacterCount]))
                                                 .font(AppTypography.monoMetadata)
                                                 .foregroundStyle(ThemeColors.amberSeal)
                                         }
@@ -199,11 +201,12 @@ public struct OCRSearchView: View {
         VStack(spacing: 12) {
             Spacer()
             Image(systemName: "doc.text.magnifyingglass")
-                .font(.system(size: 42))
+                .font(.largeTitle)
                 .foregroundStyle(ThemeColors.textSecondary)
-            Text(L10n.tr("No Matches for \"%@\"", query))
+                .accessibilityHidden(true)
+            Text(L10n.tr("No Matches for \"%@\"", locale: locale, arguments: [query]))
                 .font(AppTypography.sectionHeader)
-            Text(L10n.tr("Searches run offline across titles, tags, and Vision OCR text (English & Tiếng Việt)."))
+            Text(L10n.tr("Searches run offline across titles, tags, and Vision OCR text.", locale: locale))
                 .font(AppTypography.caption)
                 .foregroundStyle(ThemeColors.textSecondary)
                 .multilineTextAlignment(.center)
@@ -225,7 +228,7 @@ public struct OCRSearchView: View {
                                     .font(AppTypography.cardTitle)
                                     .foregroundStyle(ThemeColors.textPrimary)
                                 Spacer()
-                                Text(L10n.tr("Page %d", result.pageIndex + 1))
+                                Text(L10n.tr("Page %d", locale: locale, arguments: [result.pageIndex + 1]))
                                     .font(AppTypography.badge)
                                     .foregroundStyle(ThemeColors.amberSeal)
                                     .padding(.horizontal, 8)
@@ -253,7 +256,7 @@ public struct OCRSearchView: View {
                             copyPageOrSnippet(for: result)
                         } label: {
                             Label(
-                                copiedResultID == result.id ? L10n.tr("Copied") : L10n.tr("Copy Text"),
+                                copiedResultID == result.id ? L10n.tr("Copied", locale: locale) : L10n.tr("Copy Text", locale: locale),
                                 systemImage: copiedResultID == result.id ? "checkmark" : "doc.on.doc"
                             )
                             .font(AppTypography.badge)
@@ -339,6 +342,6 @@ public struct OCRSearchView: View {
         try? modelContext.save()
         VaultSyncService.syncAll(preferences: preferences, isPro: storeManager.isPro, modelContext: modelContext)
         HapticEngine.success()
-        batchStatusText = L10n.tr("Indexed %d page(s) offline.", processedCount)
+        batchStatusText = L10n.tr("Indexed %d page(s) offline.", locale: locale, arguments: [processedCount])
     }
 }

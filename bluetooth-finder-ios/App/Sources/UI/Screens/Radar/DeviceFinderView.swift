@@ -2,7 +2,9 @@ import SwiftData
 import SwiftUI
 
 public struct DeviceFinderView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -69,7 +71,7 @@ public struct DeviceFinderView: View {
 
     private var displayManufacturer: String {
         let mfg = liveDevice?.manufacturerName ?? savedRecord?.manufacturerName ?? fallbackManufacturer
-        return mfg.isEmpty ? displayCategory.localizedTitle : mfg
+        return mfg.isEmpty ? displayCategory.localizedTitle(locale: locale) : mfg
     }
 
     private var currentScore: Double {
@@ -100,6 +102,7 @@ public struct DeviceFinderView: View {
                             HStack(spacing: 8) {
                                 Image(systemName: "info.circle.fill")
                                     .foregroundStyle(ThemeColors.brandPrimary)
+                                    .accessibilityHidden(true)
                                 Text(statusBanner)
                                     .font(AppTypography.caption)
                                 Spacer()
@@ -125,7 +128,7 @@ public struct DeviceFinderView: View {
         .toolbar {
             if isPresentedInSheet {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L10n.tr("Done")) {
+                    Button(L10n.tr("Done", locale: locale)) {
                         dismiss()
                     }
                 }
@@ -180,11 +183,12 @@ public struct DeviceFinderView: View {
                 Image(systemName: "checkmark.seal.fill")
                     .font(.largeTitle)
                     .foregroundStyle(ThemeColors.zoneFound)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(L10n.tr("Device Marked as Found!"))
+                    Text(L10n.tr("Device Marked as Found!", locale: locale))
                         .font(AppTypography.sectionHeader)
                         .foregroundStyle(ThemeColors.zoneFound)
-                    Text(L10n.tr("Sighting logged locally. Keep SignalPing handy whenever your gear goes missing."))
+                    Text(L10n.tr("Sighting logged locally. Keep SignalPing handy whenever your gear goes missing.", locale: locale))
                         .font(AppTypography.caption)
                         .foregroundStyle(ThemeColors.textSecondary)
                 }
@@ -204,7 +208,7 @@ public struct DeviceFinderView: View {
                     if let liveDevice {
                         trendPill(for: liveDevice.trend)
                     } else {
-                        Text(L10n.tr("Waiting for signal…"))
+                        Text(L10n.tr("Waiting for signal…", locale: locale))
                             .font(AppTypography.badge)
                             .foregroundStyle(ThemeColors.zoneWarm)
                     }
@@ -214,6 +218,7 @@ public struct DeviceFinderView: View {
                     Circle()
                         .stroke(ThemeColors.elevatedSurface, lineWidth: 16)
                         .frame(width: 196, height: 196)
+                        .accessibilityHidden(true)
 
                     Circle()
                         .trim(from: 0, to: CGFloat(min(1.0, max(0.03, currentScore / 100.0))))
@@ -226,38 +231,41 @@ public struct DeviceFinderView: View {
                         )
                         .rotationEffect(.degrees(-90))
                         .frame(width: 196, height: 196)
-                        .animation(.easeOut(duration: 0.28), value: currentScore)
+                        .animation(reduceMotion ? nil : .easeOut(duration: 0.28), value: currentScore)
+                        .accessibilityHidden(true)
 
                     VStack(spacing: 4) {
                         Text("\(Int(currentScore.rounded()))%")
-                            .font(.system(size: 44, weight: .bold, design: .rounded))
+                            .font(AppTypography.distanceHero)
+                            .minimumScaleFactor(0.75)
                             .foregroundStyle(ThemeColors.textPrimary)
 
                         ProximityZoneBadge(zone: currentZone)
 
                         if let liveDevice {
-                            Text(preferences.distanceUnit.formatDistance(meters: liveDevice.estimatedDistanceMeters, locale: preferences.effectiveLocale))
+                            Text(preferences.distanceUnit.formatDistance(meters: liveDevice.estimatedDistanceMeters, locale: locale))
                                 .font(AppTypography.sectionHeader)
                                 .foregroundStyle(zoneColor)
                         } else if let savedDist = savedRecord?.lastKnownDistanceMeters {
-                            Text(L10n.tr("Last: %@", preferences.distanceUnit.formatDistance(meters: savedDist, locale: preferences.effectiveLocale)))
+                            Text(L10n.tr("Last: %@", locale: locale, arguments: [preferences.distanceUnit.formatDistance(meters: savedDist, locale: locale)]))
                                 .font(AppTypography.caption)
                                 .foregroundStyle(ThemeColors.textSecondary)
                         }
                     }
                 }
+                .accessibilityElement(children: .combine)
 
                 HStack(spacing: 14) {
                     metricTile(
-                        title: L10n.tr("Filtered RSSI"),
-                        value: liveDevice.map { L10n.tr("%.1f dBm", $0.filteredRSSI) } ?? "—"
+                        title: L10n.tr("Filtered RSSI", locale: locale),
+                        value: liveDevice.map { L10n.tr("%.1f dBm", locale: locale, arguments: [$0.filteredRSSI]) } ?? "—"
                     )
                     metricTile(
-                        title: L10n.tr("Raw RSSI"),
-                        value: liveDevice.map { L10n.tr("%d dBm", $0.rawRSSI) } ?? (savedRecord?.lastKnownRSSI.map { L10n.tr("%d dBm", $0) } ?? "—")
+                        title: L10n.tr("Raw RSSI", locale: locale),
+                        value: liveDevice.map { L10n.tr("%d dBm", locale: locale, arguments: [$0.rawRSSI]) } ?? (savedRecord?.lastKnownRSSI.map { L10n.tr("%d dBm", locale: locale, arguments: [$0]) } ?? "—")
                     )
                     metricTile(
-                        title: L10n.tr("Pings"),
+                        title: L10n.tr("Pings", locale: locale),
                         value: liveDevice.map { "\($0.sightingCount)" } ?? "0"
                     )
                 }
@@ -278,11 +286,12 @@ public struct DeviceFinderView: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 10)
         .background(ThemeColors.elevatedSurface.opacity(0.65), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .accessibilityElement(children: .combine)
     }
 
     private func trendPill(for trend: TrendDirection) -> some View {
         let color = ThemeColors.fromHex(trend.accentColorHex)
-        return Label(trend.localizedTitle, systemImage: trend.sfSymbol)
+        return Label(trend.localizedTitle(locale: locale), systemImage: trend.sfSymbol)
             .font(AppTypography.badge)
             .foregroundStyle(color)
             .padding(.horizontal, 10)
@@ -295,16 +304,16 @@ public struct DeviceFinderView: View {
         return CardSurface(padding: 14, cornerRadius: 18) {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
-                    Text(L10n.tr("Live Signal History (Last 30 Samples)"))
+                    Text(L10n.tr("Live Signal History (Last 30 Samples)", locale: locale))
                         .font(AppTypography.cardTitle)
                     Spacer()
-                    Text(L10n.tr("Kalman Smoothed"))
+                    Text(L10n.tr("Kalman Smoothed", locale: locale))
                         .font(AppTypography.badge)
                         .foregroundStyle(ThemeColors.brandPrimary)
                 }
 
                 if samples.count < 2 {
-                    Text(L10n.tr("Collecting live RSSI samples…"))
+                    Text(L10n.tr("Collecting live RSSI samples…", locale: locale))
                         .font(AppTypography.caption)
                         .foregroundStyle(ThemeColors.textSecondary)
                         .frame(maxWidth: .infinity, minHeight: 74)
@@ -350,6 +359,9 @@ public struct DeviceFinderView: View {
                         context.stroke(linePath, with: .color(zoneColor), style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
                     }
                     .frame(height: 74)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(L10n.tr("Live Signal History (Last 30 Samples)", locale: locale))
+                    .accessibilityValue(liveDevice.map { L10n.tr("%.1f dBm", locale: locale, arguments: [$0.filteredRSSI]) } ?? "—")
                 }
             }
         }
@@ -361,17 +373,17 @@ public struct DeviceFinderView: View {
         return CardSurface(padding: 14, cornerRadius: 18, borderColor: ThemeColors.brandPrimary.opacity(0.35)) {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
-                    Label(L10n.tr("Demo Distance Simulator"), systemImage: "slider.horizontal.3")
+                    Label(L10n.tr("Demo Distance Simulator", locale: locale), systemImage: "slider.horizontal.3")
                         .font(AppTypography.cardTitle)
                         .foregroundStyle(ThemeColors.brandPrimary)
                     Spacer()
-                    Text(preferences.distanceUnit.formatDistance(meters: simulatedScanner.virtualDistanceMeters, locale: preferences.effectiveLocale))
+                    Text(preferences.distanceUnit.formatDistance(meters: simulatedScanner.virtualDistanceMeters, locale: locale))
                         .font(AppTypography.monoMetric.weight(.bold))
                 }
 
                 Slider(value: $bindableSim.virtualDistanceMeters, in: 0.2...15.0, step: 0.1)
 
-                Toggle(L10n.tr("Auto-Walk Closer & Farther"), isOn: $bindableSim.isAutoWalkEnabled)
+                Toggle(L10n.tr("Auto-Walk Closer & Farther", locale: locale), isOn: $bindableSim.isAutoWalkEnabled)
                     .font(AppTypography.caption)
             }
         }
@@ -382,14 +394,14 @@ public struct DeviceFinderView: View {
 
         return CardSurface(padding: 14, cornerRadius: 18) {
             VStack(spacing: 10) {
-                Toggle(L10n.tr("Active Radar Ping Feedback"), isOn: $isGeigerActive)
+                Toggle(L10n.tr("Active Radar Ping Feedback", locale: locale), isOn: $isGeigerActive)
                     .font(AppTypography.cardTitle)
                 Divider()
-                Toggle(L10n.tr("Geiger Sonar Audio"), isOn: $bindablePrefs.geigerAudioEnabled)
+                Toggle(L10n.tr("Geiger Sonar Audio", locale: locale), isOn: $bindablePrefs.geigerAudioEnabled)
                     .font(AppTypography.caption)
-                Toggle(L10n.tr("Haptic Pulse"), isOn: $bindablePrefs.hapticsEnabled)
+                Toggle(L10n.tr("Haptic Pulse", locale: locale), isOn: $bindablePrefs.hapticsEnabled)
                     .font(AppTypography.caption)
-                Toggle(L10n.tr("Keep Screen Awake"), isOn: $bindablePrefs.keepScreenAwake)
+                Toggle(L10n.tr("Keep Screen Awake", locale: locale), isOn: $bindablePrefs.keepScreenAwake)
                     .font(AppTypography.caption)
             }
         }
@@ -409,8 +421,9 @@ public struct DeviceFinderView: View {
                                 .controlSize(.small)
                         } else {
                             Image(systemName: "mappin.and.ellipse")
+                                .accessibilityHidden(true)
                         }
-                        Text(L10n.tr("Drop Pin"))
+                        Text(L10n.tr("Drop Pin", locale: locale))
                     }
                     .font(AppTypography.cardTitle)
                     .frame(maxWidth: .infinity)
@@ -423,7 +436,7 @@ public struct DeviceFinderView: View {
                     saveOrSelectDevice()
                 } label: {
                     Label(
-                        savedRecord != nil ? L10n.tr("Saved") : L10n.tr("Save Device"),
+                        savedRecord != nil ? L10n.tr("Saved", locale: locale) : L10n.tr("Save Device", locale: locale),
                         systemImage: savedRecord != nil ? "bookmark.fill" : "bookmark"
                     )
                     .font(AppTypography.cardTitle)
@@ -437,7 +450,7 @@ public struct DeviceFinderView: View {
             Button {
                 markAsFound()
             } label: {
-                Label(L10n.tr("I Found It!"), systemImage: "checkmark.seal.fill")
+                Label(L10n.tr("I Found It!", locale: locale), systemImage: "checkmark.seal.fill")
                     .font(AppTypography.sectionHeader)
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
@@ -530,12 +543,12 @@ public struct DeviceFinderView: View {
     private func saveOrSelectDevice() {
         if savedRecord != nil {
             HapticEngine.impact(.light)
-            statusBanner = L10n.tr("Already saved to your Devices tab.")
+            statusBanner = L10n.tr("Already saved to your Devices tab.", locale: locale)
             return
         }
         if ensureSavedDeviceOrPromptPaywall() != nil {
             HapticEngine.success()
-            statusBanner = L10n.tr("Device saved for quick tracking and map pins.")
+            statusBanner = L10n.tr("Device saved for quick tracking and map pins.", locale: locale)
         }
     }
 
@@ -548,7 +561,7 @@ public struct DeviceFinderView: View {
 
         HapticEngine.impact(.medium)
         guard let pin = await locationPinService.requestCurrentLocationPin() else {
-            statusBanner = locationPinService.lastErrorMessage ?? L10n.tr("Could not capture location pin.")
+            statusBanner = locationPinService.lastErrorMessage ?? L10n.tr("Could not capture location pin.", locale: locale)
             return
         }
 
@@ -581,15 +594,19 @@ public struct DeviceFinderView: View {
         syncWidget()
 
         HapticEngine.success()
-        statusBanner = L10n.tr("Last-Seen Pin saved: %@", pin.label)
+        statusBanner = L10n.tr("Last-Seen Pin saved: %@", locale: locale, arguments: [pin.label])
     }
 
     private func markAsFound() {
         HapticEngine.success()
         feedbackEngine.stop()
         isGeigerActive = false
-        withAnimation {
+        if reduceMotion {
             showFoundCelebration = true
+        } else {
+            withAnimation {
+                showFoundCelebration = true
+            }
         }
 
         let record = SightingRecord(

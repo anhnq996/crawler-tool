@@ -3,6 +3,7 @@ import SwiftUI
 
 public struct ReviewBinSheetView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -57,12 +58,12 @@ public struct ReviewBinSheetView: View {
                     }
                 }
             }
-            .navigationTitle(L10n.tr("Safe Review Bin"))
+            .navigationTitle(L10n.tr("Safe Review Bin", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     if !stagedItems.isEmpty {
-                        Button(L10n.tr("Rescue All")) {
+                        Button(L10n.tr("Rescue All", locale: locale)) {
                             HapticEngine.success()
                             scanner.rescueAll()
                         }
@@ -70,31 +71,35 @@ public struct ReviewBinSheetView: View {
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L10n.tr("Close")) {
+                    Button(L10n.tr("Close", locale: locale)) {
                         dismiss()
                     }
                 }
             }
-            .alert(L10n.tr("Confirm Deletion"), isPresented: $showConfirmDelete) {
-                Button(L10n.tr("Move to Recently Deleted"), role: .destructive) {
+            .alert(L10n.tr("Confirm Deletion", locale: locale), isPresented: $showConfirmDelete) {
+                Button(L10n.tr("Move to Recently Deleted", locale: locale), role: .destructive) {
                     Task {
                         await executeDeletion(limit: pendingDeletionLimit)
                     }
                 }
-                Button(L10n.tr("Cancel"), role: .cancel) {}
+                Button(L10n.tr("Cancel", locale: locale), role: .cancel) {}
             } message: {
                 let count = pendingDeletionLimit ?? stagedItems.count
                 Text(
                     scanner.isDemoMode
-                        ? L10n.tr("Remove %d demo item(s) from the Demo Library?", count)
-                        : L10n.tr("Move %d item(s) to Apple Photos' Recently Deleted album? You can recover them there for 30 days.", count)
+                        ? L10n.tr("Remove %lld demo item(s) from the Demo Library?", locale: locale, arguments: [count])
+                        : L10n.tr(
+                            "Move %lld item(s) to Apple Photos' Recently Deleted album? You can recover them there for 30 days.",
+                            locale: locale,
+                            arguments: [count]
+                        )
                 )
             }
             .alert(AppConstants.appName, isPresented: Binding(
                 get: { statusMessage != nil },
                 set: { if !$0 { statusMessage = nil } }
             )) {
-                Button(L10n.tr("OK"), role: .cancel) {
+                Button(L10n.tr("OK", locale: locale), role: .cancel) {
                     if scanner.stagedItems.isEmpty {
                         dismiss()
                     }
@@ -111,11 +116,12 @@ public struct ReviewBinSheetView: View {
                 Image(systemName: "shield.checkmark.fill")
                     .font(.title3)
                     .foregroundStyle(ThemeColors.keepEmerald)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(L10n.tr("Rescue Is Always 100% Free"))
+                    Text(L10n.tr("Rescue Is Always 100% Free", locale: locale))
                         .font(AppTypography.cardTitle)
                         .foregroundStyle(ThemeColors.keepEmerald)
-                    Text(L10n.tr("Pull any photo back out anytime with zero paywall. Deleted Photos stay in iOS Recently Deleted for 30 days."))
+                    Text(L10n.tr("Pull any photo back out anytime with zero paywall. Deleted Photos stay in iOS Recently Deleted for 30 days.", locale: locale))
                         .font(AppTypography.caption)
                         .foregroundStyle(ThemeColors.textSecondary)
                 }
@@ -133,7 +139,7 @@ public struct ReviewBinSheetView: View {
                 Text(item.title)
                     .font(AppTypography.cardTitle)
                     .lineLimit(1)
-                Text("\(item.primaryCategory.localizedTitle) · \(item.formattedSize)")
+                Text("\(item.primaryCategory.localizedTitle(locale: locale)) · \(item.formattedSize)")
                     .font(AppTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
             }
@@ -144,7 +150,7 @@ public struct ReviewBinSheetView: View {
                 HapticEngine.impact(.light)
                 scanner.rescue(assetID: item.id)
             } label: {
-                Label(L10n.tr("Rescue"), systemImage: "arrow.uturn.backward")
+                Label(L10n.tr("Rescue", locale: locale), systemImage: "arrow.uturn.backward")
                     .font(AppTypography.badge)
                     .foregroundStyle(ThemeColors.keepEmerald)
                     .padding(.horizontal, 10)
@@ -160,12 +166,22 @@ public struct ReviewBinSheetView: View {
         VStack(spacing: 10) {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(L10n.tr("%d item(s) · %@", stagedItems.count, ByteFormatting.formatCompactMB(scanner.stagedBytes)))
-                        .font(AppTypography.sectionHeader)
+                    Text(
+                        L10n.tr(
+                            "%lld item(s) · %@",
+                            locale: locale,
+                            arguments: [stagedItems.count, ByteFormatting.formatCompactMB(scanner.stagedBytes)]
+                        )
+                    )
+                    .font(AppTypography.sectionHeader)
                     Text(
                         storeManager.isPro
-                            ? L10n.tr("Pro Unlimited Deletions")
-                            : L10n.tr("Free quota remaining today: %d / %d", remainingFree, AppConstants.freeDailyDeleteLimit)
+                            ? L10n.tr("Pro Unlimited Deletions", locale: locale)
+                            : L10n.tr(
+                                "Free quota remaining today: %lld / %lld",
+                                locale: locale,
+                                arguments: [remainingFree, AppConstants.freeDailyDeleteLimit]
+                            )
                     )
                     .font(AppTypography.caption)
                     .foregroundStyle(exceedsFreeQuota ? ThemeColors.warningAmber : ThemeColors.textSecondary)
@@ -179,7 +195,7 @@ public struct ReviewBinSheetView: View {
                         pendingDeletionLimit = remainingFree
                         showConfirmDelete = true
                     } label: {
-                        Text(L10n.tr("Clean First %d Free Items Today", remainingFree))
+                        Text(L10n.tr("Clean First %lld Free Items Today", locale: locale, arguments: [remainingFree]))
                             .font(AppTypography.cardTitle)
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)
@@ -194,7 +210,7 @@ public struct ReviewBinSheetView: View {
                     router.pendingPaywallAfterReviewBinDismiss = true
                     dismiss()
                 } label: {
-                    Text(L10n.tr("Unlock Unlimited Cleanings (Pro)"))
+                    Text(L10n.tr("Unlock Unlimited Cleanings (Pro)", locale: locale))
                         .font(AppTypography.cardTitle)
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
@@ -213,8 +229,9 @@ public struct ReviewBinSheetView: View {
                                 .tint(.white)
                         } else {
                             Image(systemName: "trash.fill")
+                                .accessibilityHidden(true)
                         }
-                        Text(L10n.tr("Delete %d Item(s) Now", stagedItems.count))
+                        Text(L10n.tr("Delete %lld Item(s) Now", locale: locale, arguments: [stagedItems.count]))
                     }
                     .font(AppTypography.sectionHeader)
                     .foregroundStyle(.white)
@@ -237,11 +254,13 @@ public struct ReviewBinSheetView: View {
         VStack(spacing: 12) {
             Spacer()
             Image(systemName: "checkmark.shield.fill")
-                .font(.system(size: 48))
+                .font(.largeTitle)
+                .imageScale(.large)
                 .foregroundStyle(ThemeColors.keepEmerald)
-            Text(L10n.tr("Review Bin Is Empty"))
+                .accessibilityHidden(true)
+            Text(L10n.tr("Review Bin Is Empty", locale: locale))
                 .font(AppTypography.screenTitle)
-            Text(L10n.tr("Swipe left or mark duplicates in Smart Clean to stage photos safely before deleting."))
+            Text(L10n.tr("Swipe left or mark duplicates in Smart Clean to stage photos safely before deleting.", locale: locale))
                 .font(AppTypography.body)
                 .foregroundStyle(ThemeColors.textSecondary)
                 .multilineTextAlignment(.center)
@@ -263,9 +282,9 @@ public struct ReviewBinSheetView: View {
             )
             HapticEngine.success()
             statusMessage = L10n.tr(
-                "Cleaned %d item(s) and reclaimed %@.",
-                summary.deletedCount,
-                ByteFormatting.formatCompactMB(summary.reclaimedBytes)
+                "Cleaned %lld item(s) and reclaimed %@.",
+                locale: locale,
+                arguments: [summary.deletedCount, ByteFormatting.formatCompactMB(summary.reclaimedBytes)]
             )
         } catch {
             HapticEngine.warning()

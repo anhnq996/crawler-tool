@@ -185,4 +185,15 @@ public enum ProfileAvatarColor: String, CaseIterable, Codable, Identifiable, Sen
 
     public var id: String { rawValue }
     public var hex: String { rawValue }
+
+    public var localizedTitleKey: String {
+        switch self {
+        case .blue: return "Blue"
+        case .teal: return "Teal"
+        case .rose: return "Rose"
+        case .amber: return "Amber"
+        case .indigo: return "Indigo"
+        case .emerald: return "Emerald"
+        }
+    }
 }

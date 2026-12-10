@@ -13,7 +13,8 @@
 - **Multiple Outfits Per Day & Cost-Per-Wear Analytics:** Log Morning, Daytime, Evening, Workout, and Special outfits on the Wear Calendar with automatic wear-count updates, plus Cost-Per-Wear leaderboards and neglected garment alerts.
 - **Smart Trip Packing Lists:** Select outfits for a trip and automatically deduplicate every shared garment into a categorized checklist with versatility counts.
 - **Data-Loss Protection:** Atomic PNG storage + automatic rotating local JSON snapshots (`latest_snapshot.json` / `previous_snapshot.json`) + full JSON Backup/Restore + formula-safe CSV export.
-- **Instant Bilingual Support:** Live in-app switching between **English (`en`)** and **Vietnamese (`vi`)** without restarting.
+- **23-Language Live Localization:** Instant in-app switching across **23 languages + System Default** without restarting.
+- **Privacy Manifests & Offline Safety:** Separate App & Widget `PrivacyInfo.xcprivacy` manifests (`CA92.1`, `1C8F.1`, zero tracking/collection) and HelpfulBench Privacy/Support URLs.
 
 ---
 
@@ -33,7 +34,8 @@ outfit-planner-ios/
 │   ├── Resources/
 │   │   ├── Assets.xcassets/        # AppIcon (Light/Dark/Tinted) + AccentColor
 │   │   ├── InfoPlist.xcstrings
-│   │   └── Localizable.xcstrings   # Complete EN + VI catalog
+│   │   ├── Localizable.xcstrings   # Complete 23-language catalog (344 keys)
+│   │   └── PrivacyInfo.xcprivacy     # App Privacy Manifest (CA92.1, 1C8F.1)
 │   └── Sources/
 │       ├── Core/
 │       │   ├── Models/             # SwiftData @Models & CanvasLayerPlacement

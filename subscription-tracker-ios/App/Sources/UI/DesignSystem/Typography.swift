@@ -2,8 +2,8 @@ import SwiftUI
 
 /// Accessible Dynamic Type and monospaced numeric typography system for Kanso.
 enum KansoTypography {
-    static let heroAmount = Font.system(size: 38, weight: .bold, design: .rounded)
-    static let heroAmountCompact = Font.system(size: 30, weight: .bold, design: .rounded)
+    static let heroAmount = Font.system(.largeTitle, design: .rounded).weight(.bold)
+    static let heroAmountCompact = Font.system(.title, design: .rounded).weight(.bold)
     static let sectionTitle = Font.title3.weight(.semibold)
     static let cardTitle = Font.headline.weight(.semibold)
     static let rowAmount = Font.system(.body, design: .rounded).weight(.semibold)

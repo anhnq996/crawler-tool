@@ -2,6 +2,8 @@ import SwiftData
 import SwiftUI
 
 public struct OnboardingFlowView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -21,7 +23,7 @@ public struct OnboardingFlowView: View {
             VStack(spacing: 0) {
                 HStack {
                     Spacer()
-                    Button(L10n.tr("Try Demo Library")) {
+                    Button(L10n.tr("Try Demo Library", locale: locale)) {
                         launchWithDemoLibrary()
                     }
                     .font(AppTypography.cardTitle)
@@ -41,11 +43,15 @@ public struct OnboardingFlowView: View {
                     if currentPage < 2 {
                         Button {
                             HapticEngine.impact(.light)
-                            withAnimation {
+                            if reduceMotion {
                                 currentPage += 1
+                            } else {
+                                withAnimation {
+                                    currentPage += 1
+                                }
                             }
                         } label: {
-                            Text(L10n.tr("Continue"))
+                            Text(L10n.tr("Continue", locale: locale))
                                 .font(AppTypography.sectionHeader)
                                 .foregroundStyle(.white)
                                 .frame(maxWidth: .infinity)
@@ -65,8 +71,9 @@ public struct OnboardingFlowView: View {
                                         .tint(.white)
                                 } else {
                                     Image(systemName: "photo.on.rectangle.angled")
+                                        .accessibilityHidden(true)
                                 }
-                                Text(L10n.tr("Scan My Photo Library"))
+                                Text(L10n.tr("Scan My Photo Library", locale: locale))
                             }
                             .font(AppTypography.sectionHeader)
                             .foregroundStyle(.white)
@@ -80,7 +87,7 @@ public struct OnboardingFlowView: View {
                             HapticEngine.impact(.light)
                             launchWithDemoLibrary()
                         } label: {
-                            Text(L10n.tr("Start with Demo Photo Library"))
+                            Text(L10n.tr("Start with Demo Photo Library", locale: locale))
                                 .font(AppTypography.cardTitle)
                                 .foregroundStyle(ThemeColors.textPrimary)
                                 .frame(maxWidth: .infinity)
@@ -107,17 +114,19 @@ public struct OnboardingFlowView: View {
                     .fill(ThemeColors.brandPrimary.opacity(0.14))
                     .frame(width: 120, height: 120)
                 Image(systemName: "lock.shield.fill")
-                    .font(.system(size: 52, weight: .semibold))
+                    .font(.largeTitle.weight(.semibold))
+                    .imageScale(.large)
                     .foregroundStyle(ThemeColors.brandPrimary)
+                    .accessibilityHidden(true)
             }
 
             VStack(spacing: 12) {
-                Text(L10n.tr("Clean Your Camera Roll — 100% On-Device"))
+                Text(L10n.tr("Clean Your Camera Roll — 100% On-Device", locale: locale))
                     .font(.system(.title, design: .rounded).weight(.bold))
                     .multilineTextAlignment(.center)
                     .foregroundStyle(ThemeColors.textPrimary)
 
-                Text(L10n.tr("Zero cloud uploads, zero ads, and zero tracking. CleanRoll scans duplicates, bursts, blurry shots, screenshots, and large videos completely offline."))
+                Text(L10n.tr("Zero cloud uploads, zero ads, and zero tracking. CleanRoll scans duplicates, bursts, blurry shots, screenshots, and large videos completely offline.", locale: locale))
                     .font(AppTypography.body)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(ThemeColors.textSecondary)
@@ -131,27 +140,27 @@ public struct OnboardingFlowView: View {
     private var safeReviewBinPage: some View {
         VStack(alignment: .leading, spacing: 18) {
             Spacer()
-            Text(L10n.tr("Zero Fear of Accidental Deletion"))
+            Text(L10n.tr("Zero Fear of Accidental Deletion", locale: locale))
                 .font(.system(.title2, design: .rounded).weight(.bold))
                 .foregroundStyle(ThemeColors.textPrimary)
 
             onboardingRow(
                 icon: "tray.full.fill",
                 color: ThemeColors.brandPrimary,
-                title: L10n.tr("Two-Step Safe Review Bin"),
-                detail: L10n.tr("Swiping or auto-marking only stages items in your Review Bin. Nothing touches Apple Photos until you confirm.")
+                title: L10n.tr("Two-Step Safe Review Bin", locale: locale),
+                detail: L10n.tr("Swiping or auto-marking only stages items in your Review Bin. Nothing touches Apple Photos until you confirm.", locale: locale)
             )
             onboardingRow(
                 icon: "arrow.uturn.backward.circle.fill",
                 color: ThemeColors.keepEmerald,
-                title: L10n.tr("Rescue & Undo Are Always Free"),
-                detail: L10n.tr("Take any photo or video out of the Review Bin for free — we never lock your staged photos behind a paywall.")
+                title: L10n.tr("Rescue & Undo Are Always Free", locale: locale),
+                detail: L10n.tr("Take any photo or video out of the Review Bin for free — we never lock your staged photos behind a paywall.", locale: locale)
             )
             onboardingRow(
                 icon: "clock.arrow.circlepath",
                 color: ThemeColors.warningAmber,
-                title: L10n.tr("30-Day Photos Recovery Safety Net"),
-                detail: L10n.tr("Confirmed deletions move to Apple Photos' Recently Deleted album for 30 days so you can always recover them.")
+                title: L10n.tr("30-Day Photos Recovery Safety Net", locale: locale),
+                detail: L10n.tr("Confirmed deletions move to Apple Photos' Recently Deleted album for 30 days so you can always recover them.", locale: locale)
             )
             Spacer()
         }
@@ -166,17 +175,19 @@ public struct OnboardingFlowView: View {
                     .fill(ThemeColors.keepEmerald.opacity(0.15))
                     .frame(width: 112, height: 112)
                 Image(systemName: "sparkles.rectangle.stack.fill")
-                    .font(.system(size: 46, weight: .semibold))
+                    .font(.largeTitle.weight(.semibold))
+                    .imageScale(.large)
                     .foregroundStyle(ThemeColors.keepEmerald)
+                    .accessibilityHidden(true)
             }
 
             VStack(spacing: 12) {
-                Text(L10n.tr("Free Full Scan · 50 Free Cleanings Daily"))
+                Text(L10n.tr("Free Full Scan · 50 Free Cleanings Daily", locale: locale))
                     .font(.system(.title2, design: .rounded).weight(.bold))
                     .multilineTextAlignment(.center)
                     .foregroundStyle(ThemeColors.textPrimary)
 
-                Text(L10n.tr("Scan your entire library free to see every duplicate, burst, blurry photo, screenshot, and large video before spending a cent."))
+                Text(L10n.tr("Scan your entire library free to see every duplicate, burst, blurry photo, screenshot, and large video before spending a cent.", locale: locale))
                     .font(AppTypography.body)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(ThemeColors.textSecondary)
@@ -186,7 +197,8 @@ public struct OnboardingFlowView: View {
                 HStack(spacing: 12) {
                     Image(systemName: "checkmark.shield.fill")
                         .foregroundStyle(ThemeColors.keepEmerald)
-                    Text(L10n.tr("No iOS Simulator photos handy? Start with the built-in Demo Library anytime."))
+                        .accessibilityHidden(true)
+                    Text(L10n.tr("No iOS Simulator photos handy? Start with the built-in Demo Library anytime.", locale: locale))
                         .font(AppTypography.caption)
                         .foregroundStyle(ThemeColors.textSecondary)
                 }
@@ -203,6 +215,7 @@ public struct OnboardingFlowView: View {
                     .font(.title3)
                     .foregroundStyle(color)
                     .frame(width: 28)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title)
                         .font(AppTypography.sectionHeader)
@@ -231,7 +244,7 @@ public struct OnboardingFlowView: View {
             )
         } else {
             preferences.useDemoLibrary = true
-            DemoDataSeeder.seedIfNeeded(into: modelContext)
+            DemoDataSeeder.seedIfNeeded(into: modelContext, locale: locale)
             scanner.startScan(
                 preferences: preferences,
                 storeManager: storeManager,
@@ -245,7 +258,7 @@ public struct OnboardingFlowView: View {
     private func launchWithDemoLibrary() {
         preferences.hasCompletedOnboarding = true
         preferences.useDemoLibrary = true
-        DemoDataSeeder.seedIfNeeded(into: modelContext)
+        DemoDataSeeder.seedIfNeeded(into: modelContext, locale: locale)
         scanner.startScan(
             preferences: preferences,
             storeManager: storeManager,

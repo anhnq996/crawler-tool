@@ -3,6 +3,7 @@ import SwiftUI
 
 public struct VideoCompressionSheetView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(CleanerStoreManager.self) private var storeManager
@@ -51,11 +52,11 @@ public struct VideoCompressionSheetView: View {
                     .padding(20)
                 }
             }
-            .navigationTitle(L10n.tr("Compress Video"))
+            .navigationTitle(L10n.tr("Compress Video", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L10n.tr("Close")) {
+                    Button(L10n.tr("Close", locale: locale)) {
                         dismiss()
                     }
                 }
@@ -77,7 +78,7 @@ public struct VideoCompressionSheetView: View {
                     Text("\(item.resolutionLabel) · \(item.formattedDuration)")
                         .font(AppTypography.caption)
                         .foregroundStyle(ThemeColors.textSecondary)
-                    Text(L10n.tr("Current size: %@", item.formattedSize))
+                    Text(L10n.tr("Current size: %@", locale: locale, arguments: [item.formattedSize]))
                         .font(AppTypography.monoMetric)
                         .foregroundStyle(ThemeColors.stageCoral)
                 }
@@ -88,7 +89,7 @@ public struct VideoCompressionSheetView: View {
 
     private var presetSelectionSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(L10n.tr("On-Device Export Quality"))
+            Text(L10n.tr("On-Device Export Quality", locale: locale))
                 .font(AppTypography.sectionHeader)
 
             ForEach(VideoCompressionPreset.allCases) { preset in
@@ -110,11 +111,12 @@ public struct VideoCompressionSheetView: View {
                         HStack {
                             Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                                 .foregroundStyle(isSelected ? ThemeColors.brandPrimary : ThemeColors.textSecondary)
+                                .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(preset.localizedTitle)
+                                Text(preset.localizedTitle(locale: locale))
                                     .font(AppTypography.cardTitle)
                                     .foregroundStyle(ThemeColors.textPrimary)
-                                Text(L10n.tr("Estimated output: ~%@", ByteFormatting.formatCompactMB(est)))
+                                Text(L10n.tr("Estimated output: ~%@", locale: locale, arguments: [ByteFormatting.formatCompactMB(est)]))
                                     .font(AppTypography.caption)
                                     .foregroundStyle(ThemeColors.keepEmerald)
                             }
@@ -124,6 +126,7 @@ public struct VideoCompressionSheetView: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(isCompressing)
+                .accessibilityAddTraits(isSelected ? [.isSelected] : [])
             }
         }
     }
@@ -131,16 +134,19 @@ public struct VideoCompressionSheetView: View {
     private func resultCard(_ result: VideoCompressionResult) -> some View {
         CardSurface(padding: 14, cornerRadius: 18, borderColor: ThemeColors.keepEmerald.opacity(0.5)) {
             VStack(alignment: .leading, spacing: 8) {
-                Label(L10n.tr("Compressed Copy Ready"), systemImage: "checkmark.seal.fill")
+                Label(L10n.tr("Compressed Copy Ready", locale: locale), systemImage: "checkmark.seal.fill")
                     .font(AppTypography.sectionHeader)
                     .foregroundStyle(ThemeColors.keepEmerald)
 
                 Text(
                     L10n.tr(
                         "Reduced from %@ to %@ (saved %@).",
-                        ByteFormatting.formatCompactMB(result.originalBytes),
-                        ByteFormatting.formatCompactMB(result.compressedBytes),
-                        ByteFormatting.formatCompactMB(result.savedBytes)
+                        locale: locale,
+                        arguments: [
+                            ByteFormatting.formatCompactMB(result.originalBytes),
+                            ByteFormatting.formatCompactMB(result.compressedBytes),
+                            ByteFormatting.formatCompactMB(result.savedBytes)
+                        ]
                     )
                 )
                 .font(AppTypography.caption)
@@ -151,7 +157,7 @@ public struct VideoCompressionSheetView: View {
                         scanner.stage(assetIDs: [item.id])
                         dismiss()
                     } label: {
-                        Text(L10n.tr("Stage Original Video to Review Bin"))
+                        Text(L10n.tr("Stage Original Video to Review Bin", locale: locale))
                             .font(AppTypography.cardTitle)
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)
@@ -178,11 +184,12 @@ public struct VideoCompressionSheetView: View {
                             .tint(.white)
                     } else {
                         Image(systemName: "arrow.down.right.and.arrow.up.left")
+                            .accessibilityHidden(true)
                     }
                     Text(
                         isCompressing
-                            ? L10n.tr("Compressing Locally…")
-                            : L10n.tr("Compress Locally (~%@)", ByteFormatting.formatCompactMB(estimatedBytes))
+                            ? L10n.tr("Compressing Locally…", locale: locale)
+                            : L10n.tr("Compress Locally (~%@)", locale: locale, arguments: [ByteFormatting.formatCompactMB(estimatedBytes)])
                     )
                 }
                 .font(AppTypography.sectionHeader)
@@ -193,7 +200,7 @@ public struct VideoCompressionSheetView: View {
             }
             .disabled(isCompressing)
 
-            Text(L10n.tr("Processed 100% locally via Apple AVAssetExportSession. Never uploaded anywhere."))
+            Text(L10n.tr("Processed 100% locally via Apple AVAssetExportSession. Never uploaded anywhere.", locale: locale))
                 .font(.caption2)
                 .foregroundStyle(ThemeColors.textSecondary)
                 .multilineTextAlignment(.center)

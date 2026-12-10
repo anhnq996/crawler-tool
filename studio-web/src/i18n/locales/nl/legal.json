@@ -1,7 +1,94 @@
 {
+  "appMeta": {
+    "pulselog": {
+      "category": "Gezondheid",
+      "short": "Bloeddrukdagboek",
+      "tagline": "Leg je bloeddruk in seconden vast en zie trends die je arts direct kan lezen.",
+      "description": "Noteer metingen, voeg notities toe en exporteer een overzichtelijke PDF voor je afspraak. Alles wordt bewaard op je iPhone, nooit op een server."
+    },
+    "closetcraft": {
+      "category": "Lifestyle",
+      "short": "Digitale kledingkast & outfitplanner",
+      "tagline": "Maak van de kleding die je al hebt outfits die je echt gaat dragen.",
+      "description": "Breng je garderobe in kaart, stel looks samen en herontdek kledingstukken die je vergeten was. Je kledingkast blijft privé."
+    },
+    "kanso": {
+      "category": "Financiën",
+      "short": "Abonnementen- & proefperiodetracker",
+      "tagline": "Vang elke verlenging en gratis proefperiode op voordat er geld wordt afgeschreven.",
+      "description": "Voeg abonnementen handmatig toe, ontvang een herinnering vóór elke verlenging en zie hoeveel je bespaart door op te zeggen. Zonder bankinlog.",
+      "highlightLabel": "Houdt besparingen bij"
+    },
+    "cleanroll": {
+      "category": "Foto en video",
+      "short": "Private foto- & video-opschoner",
+      "tagline": "Vind duplicaten, onscherpe foto's en grote video's op je apparaat zonder ook maar één foto te uploaden.",
+      "description": "Scan je fotobibliotheek lokaal met Apple Vision, zet items uit de Beoordelingsprullenbak op elk moment gratis terug en maak ruimte vrij zonder advertenties."
+    },
+    "vaultscan": {
+      "category": "Productiviteit",
+      "short": "Offline PDF-scanner & OCR",
+      "tagline": "Scan papieren documenten, voer OCR uit op je apparaat en exporteer offline PDF's zonder watermerk.",
+      "description": "Leg documenten van meerdere pagina's vast met VisionKit, vergrendel je lokale bibliotheek met Face ID en exporteer schone PDF's zonder cloudaccounts."
+    },
+    "beamremote": {
+      "category": "Hulpprogramma's",
+      "short": "Universele wifi-tv-afstandsbediening",
+      "tagline": "Bedien smart-tv's via je wifi-thuisnetwerk zonder advertenties, zonder inloggen en met alle basisfuncties gratis.",
+      "description": "Ontdek Samsung-, LG-, Roku- en Android TV-toestellen op je lokale netwerk via Bonjour en stuur opdrachten rechtstreeks via je eigen wifi."
+    },
+    "signalping": {
+      "category": "Hulpprogramma's",
+      "short": "Offline Bluetooth-apparaatzoeker",
+      "tagline": "Vind oordopjes, stylussen en BLE-accessoires in de buurt offline via actuele signaalsterkte.",
+      "description": "Scan Bluetooth Low Energy-apparaten lokaal op je iPhone met live afstandsaanwijzingen en optionele kaartspelden voor laatst gezien op je apparaat."
+    },
+    "decibellab": {
+      "category": "Hulpprogramma's",
+      "short": "Realtime decibel- & spectrummeter",
+      "tagline": "Meet actuele geluidsniveaus en FFT-frequentiespectra in het werkgeheugen zonder audio op te nemen.",
+      "description": "Volg dBA-, dBC- en dBZ-geluidsdrukniveaus op je apparaat met Accelerate vDSP-filters als persoonlijke en informatieve referentie."
+    },
+    "clipslim": {
+      "category": "Foto en video",
+      "short": "Videocompressor op je apparaat",
+      "tagline": "Verklein grote iPhone-video's offline met Apple AVFoundation en nul clouduploads.",
+      "description": "Comprimeer losse video's of batches lokaal op je iPhone, bekijk de geschatte uitvoergrootte vooraf en bewaar gecomprimeerde kopieën in Foto's."
+    },
+    "hushdrift": {
+      "category": "Gezondheid",
+      "short": "Procedurele witte ruis & slaapgeluiden",
+      "tagline": "Synthetiseer naadloze slaapgeluidslandschappen lokaal in realtime zonder enige toestemming te vragen.",
+      "description": "Mix procedurele generatoren voor witte, roze, bruine en groene ruis, regen, oceaan en ventilator in het RAM-geheugen met vloeiende slaaptimers."
+    },
+    "shiftledger": {
+      "category": "Productiviteit",
+      "short": "Private uren- & dienstentracker",
+      "tagline": "Houd diensten, pauzes, overuren en optionele lokale werkplek-geofences bij op je iPhone.",
+      "description": "Leg gewerkte uren en geschatte inkomsten privé vast in SwiftData met optionele geofence-herinneringen op je apparaat en urenstaten in CSV of PDF."
+    },
+    "cribnote": {
+      "category": "Lifestyle",
+      "short": "Privaat voedings-, slaap- & groeidagboek voor baby's",
+      "tagline": "Volg voedingen, slaapjes, luiers en WHO-groeipercentielen privé zonder accounts of advertenties.",
+      "description": "Bewaar elk voedings-, dutjes-, luier- en groeilogboek lokaal op je iPhone met PDF-rapporten voor de kinderarts en optionele partnersynchronisatie via bestanden."
+    },
+    "aegisvault": {
+      "category": "Hulpprogramma's",
+      "short": "AES-256-versleutelde foto- & videokluis",
+      "tagline": "Vergrendel privéfoto's en -video's met Apple CryptoKit AES-GCM-versleuteling en Face ID.",
+      "description": "Bescherm gevoelige media lokaal met Face ID, een privacyscherm voor de appkiezer, een optionele ruimte met afleidingspincode en versleutelde back-ups."
+    },
+    "cuelens": {
+      "category": "Foto en video",
+      "short": "Teleprompter & spraaksynchronisatie op je apparaat",
+      "tagline": "Neem 1080p- of 4K-video op achter een zwevend script dat lokaal meescrollt met je stem.",
+      "description": "Importeer scripts lokaal, stel het scrolltempo nauwkeurig in op 1 woord per minuut (WPM) en scroll handsfree via Apple-spraakherkenning op je apparaat."
+    }
+  },
   "privacy": {
     "pulselog": {
-      "updated": "1 december 2026",
+      "updated": "10 december 2026",
       "summary": [
         "Geen persoonlijke gegevens verzameld",
         "Geen advertenties of analytics-SDK's",
@@ -10,40 +97,40 @@
       "sections": [
         {
           "id": "data-collection",
-          "title": "1. Gegevens die wij verzamelen",
+          "title": "1. Lokale gegevensopslag & nul tracking",
           "body": [
-            "PulseLog vereist geen account, e-mailadres of login. Wij beheren geen servers waarop jouw bloeddrukmetingen, hartslaggegevens, medicatie, notities of familieprofielen worden opgeslagen.",
-            "Alle metingen en profielgegevens worden lokaal op je iPhone opgeslagen met Apple SwiftData."
+            "PulseLog vereist geen account, e-mailadres of login. Wij beheren geen servers waarop jouw bloeddrukmetingen, hartslaggegevens, medicatie, notities of familieprofielen worden opgeslagen, en we verkopen nooit gegevens en sluiten nooit advertentie- of analytics-SDK's in.",
+            "Alle metingen en profielgegevens worden lokaal op je iPhone opgeslagen met Apple SwiftData. Lokale voorkeuren (waaronder je gekozen taal) en samenvattingen voor widgets blijven strikt op je apparaat in Apple UserDefaults en de App Group-container van de app (group.com.helpfulbench.bptracker), zodat widgets op het Begin- en toegangsscherm offline werken."
           ]
         },
         {
           "id": "apple-health",
-          "title": "2. Apple Health-gegevens",
+          "title": "2. Apple Health-gegevens & meldingen",
           "body": [
             "Integratie met Apple Health staat standaard uit. Als je ervoor kiest om tweerichtingssynchronisatie in te schakelen bij Instellingen, leest en schrijft PulseLog bloeddruk- en hartslagmetingen rechtstreeks via Apple HealthKit op je apparaat.",
-            "Gezondheidsgegevens worden nooit gebruikt voor advertenties of analytics en nooit gedeeld met derden."
+            "Gezondheidsgegevens worden nooit gebruikt voor advertenties of analytics en nooit gedeeld met derden. Optionele ochtend-, avond- en medicatieherinneringen draaien lokaal via iOS UserNotifications."
           ]
         },
         {
           "id": "camera-photos",
           "title": "3. Camera & fotobibliotheek (meter-OCR)",
           "body": [
-            "Wanneer je het scherm van een bloeddrukmeter scant, draait de beeldverwerking 100% op je apparaat met Apple Vision. Foto's van je meter worden in het geheugen verwerkt om de cijfers uit te lezen en worden nooit geüpload of bewaard op externe servers."
+            "Wanneer je het scherm van een bloeddrukmeter scant, draait de beeldverwerking 100% op je apparaat met Apple Vision. Foto's van je meter worden in het geheugen verwerkt om de cijfers uit te lezen en worden nooit geüpload of bewaard op externe servers. Optionele vergrendeling met Face ID / Touch ID gebruikt Apple LocalAuthentication lokaal op je apparaat."
           ]
         },
         {
           "id": "purchases",
-          "title": "4. Aankopen & back-ups",
+          "title": "4. StoreKit 2-aankopen, exports & verwijdering",
           "body": [
-            "In-app aankopen (PulseLog Pro Levenslang of Jaarlijks) worden volledig verwerkt door Apple StoreKit. Wij krijgen je betaalkaartgegevens nooit te zien.",
-            "Als je een PDF-rapport voor je arts, CSV of JSON-back-up exporteert, gaat het bestand uitsluitend naar de plek die jij expliciet kiest via het iOS-deelmenu."
+            "In-app aankopen (PulseLog Pro Levenslang met Family Sharing of een automatisch verlengend jaarabonnement voor Pro Jaarlijks) worden uitsluitend verwerkt door Apple StoreKit 2. Wij krijgen je betaalkaartgegevens nooit te zien. Jaarabonnementen worden automatisch verlengd, tenzij je ze minstens 24 uur vóór het einde van de huidige periode opzegt in de accountinstellingen van je Apple ID.",
+            "Als je een PDF-rapport voor je arts, CSV of JSON-back-up exporteert, gaat het bestand uitsluitend naar de plek die jij expliciet kiest via het iOS-deelmenu. Je kunt alle metingen op elk moment wissen via Instellingen of door de app te verwijderen."
           ]
         },
         {
           "id": "medical-note",
           "title": "5. Medische begeleidende melding",
           "body": [
-            "PulseLog is een persoonlijk logboek voor metingen die zijn vastgelegd met een gevalideerde manchet-bloeddrukmeter. De app meet geen bloeddruk met de camera van je telefoon en stelt geen medische diagnoses."
+            "PulseLog is een persoonlijk logboek voor metingen die zijn vastgelegd met een gevalideerde manchet-bloeddrukmeter. De app meet geen bloeddruk met de camera van je telefoon of je vinger en stelt geen medische diagnoses."
           ]
         },
         {
@@ -56,7 +143,7 @@
       ]
     },
     "closetcraft": {
-      "updated": "1 december 2026",
+      "updated": "10 december 2026",
       "summary": [
         "Kledingfoto's blijven op je apparaat",
         "Geen sociale tracking of advertenties",
@@ -65,44 +152,44 @@
       "sections": [
         {
           "id": "data-collection",
-          "title": "1. Gegevens die wij verzamelen",
+          "title": "1. Lokale gegevensopslag & nul tracking",
           "body": [
-            "ClosetCraft vereist geen enkel account en verzamelt geen persoonlijke profielgegevens, analytics-gebeurtenissen of advertentie-ID's.",
-            "Je kledingcatalogus, uitgesneden afbeeldingen, outfits, draagkalender en inpaklijsten voor reizen staan lokaal op je iPhone."
+            "ClosetCraft vereist geen enkel account en verzamelt geen persoonlijke profielgegevens, analytics-gebeurtenissen of advertentie-ID's, en wij verkopen nooit gegevens en sluiten geen tracking-SDK's van derden in.",
+            "Je kledingcatalogus, uitgesneden afbeeldingen, outfits, draagkalender en inpaklijsten voor reizen staan lokaal op je iPhone in SwiftData. Lokale voorkeuren en samenvattingen voor widgets op het Begin- en toegangsscherm blijven strikt op je apparaat in Apple UserDefaults en de App Group-container van de app (group.com.helpfulbench.outfitplanner)."
           ]
         },
         {
           "id": "camera-photos",
-          "title": "2. Foto's & achtergrondverwijdering op je apparaat",
+          "title": "2. Camera, Foto's & achtergrondverwijdering op je apparaat",
           "body": [
-            "Het uitsnijden van kledingstukken draait rechtstreeks op je iPhone met Apple Vision (VNGenerateForegroundInstanceMaskRequest). Foto's worden nooit geüpload naar cloudservers of externe AI-API's."
+            "Toegang tot Camera en Fotobibliotheek wordt uitsluitend gebruikt wanneer je ervoor kiest kledingfoto's toe te voegen. Het uitsnijden van kledingstukken draait rechtstreeks op je iPhone met Apple Vision (VNGenerateForegroundInstanceMaskRequest). Foto's worden nooit geüpload naar cloudservers of externe AI-API's."
           ]
         },
         {
           "id": "backups",
-          "title": "3. Automatische lokale momentopnames & exports",
+          "title": "3. Automatische lokale momentopnames, exports & verwijdering",
           "body": [
-            "ClosetCraft bewaart roulerende lokale herstelmomentopnames op je apparaat om onbedoeld gegevensverlies te voorkomen. CSV-exports en JSON-back-ups worden lokaal gemaakt en alleen opgeslagen waar jij kiest."
+            "ClosetCraft bewaart roulerende lokale herstelmomentopnames op je apparaat om onbedoeld gegevensverlies te voorkomen. CSV-exports en JSON-back-ups worden lokaal gemaakt en alleen opgeslagen waar jij kiest via het iOS-deelmenu. Je kunt alle kledingkastgegevens op elk moment verwijderen via Instellingen of door de app te verwijderen."
           ]
         },
         {
           "id": "purchases",
-          "title": "4. Aankopen",
+          "title": "4. StoreKit 2-aankopen & opzeggen",
           "body": [
-            "ClosetCraft Pro (Levenslang of Jaarlijks) wordt veilig afgehandeld via de Apple App Store / StoreKit 2, met optioneel Family Sharing voor Levenslang."
+            "ClosetCraft Pro (Levenslang met optioneel Family Sharing, of een automatisch verlengend jaarabonnement) wordt veilig afgehandeld via de Apple App Store / StoreKit 2. Wij krijgen je betaalgegevens nooit te zien. Jaarabonnementen worden automatisch verlengd, tenzij je ze minstens 24 uur vóór verlenging opzegt in de accountinstellingen van je Apple ID."
           ]
         },
         {
           "id": "contact",
           "title": "5. Contact",
           "body": [
-            "Hulp nodig met je gegevens of back-ups? Mail support@helpfulbench.com."
+            "Hulp nodig met je gegevens of back-ups? Mail support@helpfulbench.com en we reageren binnen 2 werkdagen."
           ]
         }
       ]
     },
     "kanso": {
-      "updated": "1 december 2026",
+      "updated": "10 december 2026",
       "summary": [
         "Geen bankinlogs",
         "Geen advertenties of trackers",
@@ -111,37 +198,512 @@
       "sections": [
         {
           "id": "data-collection",
-          "title": "1. Gegevens die wij verzamelen",
+          "title": "1. Lokale gegevensopslag & nul tracking",
           "body": [
-            "Kanso maakt nooit verbinding met je bank, vraagt nooit om kaartgegevens en vereist nooit een account. Je abonnementen, gratis proefperiodes, prijzen en besparingsgeschiedenis worden lokaal op je iPhone opgeslagen."
+            "Kanso maakt nooit verbinding met je bank, vraagt nooit om kaartgegevens en vereist nooit een account. Wij sluiten nul advertentie- of analytics-SDK's in en verkopen nooit gebruikersgegevens.",
+            "Je abonnementen, gratis proefperiodes, prijzen en besparingsgeschiedenis worden lokaal op je iPhone opgeslagen. Lokale widget-samenvattingen en taalvoorkeuren blijven op je apparaat in Apple UserDefaults en de App Group-container van Kanso (group.com.helpfulbench.subtracker)."
           ]
         },
         {
           "id": "receipt-scan",
-          "title": "2. Bon- & schermafbeeldingscanner",
+          "title": "2. Camera & bonscanner op je apparaat",
           "body": [
-            "Wanneer je een App Store-schermafbeelding of bon scant, draait tekstherkenning 100% lokaal op je iPhone via Apple Vision OCR. Afbeeldingen van bonnen worden nergens naartoe geüpload."
+            "Wanneer je de Camera gebruikt of een App Store-schermafbeelding of bon kiest, draait tekstherkenning 100% lokaal op je iPhone via Apple Vision OCR. Afbeeldingen van bonnen worden nergens naartoe geüpload."
           ]
         },
         {
           "id": "notifications",
-          "title": "3. Meldingen",
+          "title": "3. Lokale meldingen",
           "body": [
             "Meldingen voor proefperiodes en verlengingen worden lokaal op je apparaat ingepland met iOS UserNotifications — geen enkele externe pushserver ontvangt jouw abonnementenlijst."
           ]
         },
         {
           "id": "purchases",
-          "title": "4. Aankopen & exports",
+          "title": "4. StoreKit 2-aankopen, exports & verwijdering",
           "body": [
-            "Aankopen voor Kanso Pro worden uitsluitend verwerkt door Apple StoreKit. CSV- en JSON-exports worden op je apparaat gemaakt wanneer jij ze start."
+            "Aankopen voor Kanso Pro (Levenslang met Family Sharing of een automatisch verlengend jaarabonnement) worden uitsluitend verwerkt door Apple StoreKit 2. Jaarabonnementen worden automatisch verlengd, tenzij je ze minstens 24 uur vóór de verlengingsdatum opzegt in de accountinstellingen van je Apple ID.",
+            "CSV- en JSON-exports worden alleen op je apparaat gemaakt wanneer jij ze start. Je kunt alle invoer op elk moment wissen via Instellingen of door de app te verwijderen."
           ]
         },
         {
           "id": "contact",
           "title": "5. Contact",
           "body": [
-            "Vragen of privacyverzoeken? Mail support@helpfulbench.com."
+            "Vragen of privacyverzoeken? Mail support@helpfulbench.com en we reageren binnen 2 werkdagen."
+          ]
+        }
+      ]
+    },
+    "cleanroll": {
+      "updated": "10 december 2026",
+      "summary": [
+        "100% fotoscans op je apparaat",
+        "Geen advertenties, trackers of uploads",
+        "30-daagse veiligheidsprullenbak in Apple Foto's"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokale opslag & nul tracking",
+          "body": [
+            "CleanRoll vereist geen account, login of e-mailadres. Wij beheren geen servers, verkopen geen gegevens en bevatten geen enkele advertentie-, telemetrie- of analytics-SDK.",
+            "Opschoongeschiedenis, scancaches en dagelijkse tellerstanden blijven lokaal op je iPhone staan. Overzichtscijfers voor widgets en taalvoorkeuren blijven strikt op je apparaat in Apple UserDefaults en de App Group-container van CleanRoll (group.com.helpfulbench.photocleaner)."
+          ]
+        },
+        {
+          "id": "photo-library",
+          "title": "2. Toestemming voor Fotobibliotheek & analyse op je apparaat",
+          "body": [
+            "CleanRoll vraagt toegang tot je Fotobibliotheek uitsluitend om je bibliotheek lokaal op je iPhone te onderzoeken met Apple Vision, CoreGraphics en AVFoundation, zodat duplicaten, vergelijkbare reeksen, onscherpe foto's, schermafbeeldingen en grote video's worden gegroepeerd.",
+            "Er verlaten nooit foto's, miniaturen of videoframes je apparaat. Verwijderde media verplaatsen eerst 30 dagen naar het ingebouwde album Recent verwijderd in Apple Foto's, en in de Beoordelingsprullenbak van CleanRoll kun je items op elk moment terugzetten voordat je het verwijderen bevestigt."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2-aankopen, exports & verwijdering",
+          "body": [
+            "CleanRoll Pro (Levenslang met Family Sharing of een automatisch verlengend jaarabonnement) wordt uitsluitend verwerkt door Apple StoreKit 2. Wij krijgen je betaalkaartgegevens nooit te zien. Jaarabonnementen worden automatisch verlengd, tenzij je ze minstens 24 uur vóór verlenging opzegt in de accountinstellingen van je Apple ID.",
+            "CSV-opschoonlogboeken en JSON-back-ups worden alleen lokaal gegenereerd wanneer jij exporteert via het iOS-deelmenu. Je kunt alle app-gegevens op elk moment wissen via Instellingen of door de app te verwijderen."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Contact",
+          "body": [
+            "Vragen over de privacy van CleanRoll? Mail support@helpfulbench.com en we reageren binnen 2 werkdagen."
+          ]
+        }
+      ]
+    },
+    "vaultscan": {
+      "updated": "10 december 2026",
+      "summary": [
+        "Offline kluis met volledige bescherming",
+        "Vision OCR op je apparaat & Face ID",
+        "Geen clouduploads of watermerken"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokale versleutelde opslag & nul tracking",
+          "body": [
+            "VaultScan werkt volledig offline zonder accounts, zonder analytics-SDK's, zonder advertentietrackers en zonder gegevensverkoop.",
+            "Gescande documenten, mappen, handtekeningen en OCR-tekstindexen worden lokaal op je iPhone bewaard in een iOS-sandbox die is beveiligd met FileProtectionType.complete. Widget-samenvattingen en taalinstellingen blijven op je apparaat in Apple UserDefaults en de App Group-container van VaultScan (group.com.helpfulbench.pdfscanner)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Toestemming voor Camera, Fotobibliotheek & Face ID",
+          "body": [
+            "Cameratoegang stuurt randdetectie voor documenten via VisionKit aan; toegang tot de Fotobibliotheek laat je bestaande documentafbeeldingen importeren in lokale PDF's; Face ID / Touch ID (LocalAuthentication) beveiligt de toegang tot je documentenkluis op je apparaat.",
+            "Tekstherkenning (Apple Vision OCR) en optionele PDF-wachtwoordversleuteling draaien 100% lokaal op je iPhone — gescande documenten worden nooit geüpload naar externe OCR-API's of cloudservers."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2-aankopen, exports & verwijdering",
+          "body": [
+            "VaultScan Pro (Levenslang met Family Sharing of een automatisch verlengend jaarabonnement) wordt uitsluitend afgehandeld via Apple StoreKit 2. Jaarabonnementen worden automatisch verlengd, tenzij je ze minstens 24 uur vóór verlenging opzegt in de accountinstellingen van je Apple ID.",
+            "Exports zonder watermerk in PDF, JPEG, TXT, Markdown, CSV en JSON worden lokaal aangemaakt en alleen gedeeld waar jij voor kiest via het iOS-deelmenu. Door documenten of de app te verwijderen worden de lokale sandbox-kopieën blijvend gewist."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Contact",
+          "body": [
+            "Vragen over privacy of beveiliging? Mail support@helpfulbench.com en we reageren binnen 2 werkdagen."
+          ]
+        }
+      ]
+    },
+    "beamremote": {
+      "updated": "10 december 2026",
+      "summary": [
+        "Tv-bediening alleen via lokale wifi",
+        "Geen externe servers of trackers",
+        "Basisafstandsbediening gratis zonder reclame"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokale gegevensopslag & nul tracking",
+          "body": [
+            "BeamRemote vereist geen aanmelding, account of cloudbridge. Wij verzamelen geen gebruikstelemetrie, sluiten geen advertentie-SDK's in en verkopen geen gebruikersinformatie.",
+            "Opgeslagen tv-profielen, optionele Wake-on-LAN MAC-adressen en macro's blijven strikt op je iPhone staan. Snelle bedieningsstatussen van widgets en taalvoorkeuren worden lokaal opgeslagen in Apple UserDefaults en de App Group-container van BeamRemote (group.com.helpfulbench.tvremote)."
+          ]
+        },
+        {
+          "id": "local-network",
+          "title": "2. Lokaal netwerk & Bonjour-detectie",
+          "body": [
+            "BeamRemote vraagt iOS-toestemming voor Lokaal netwerk en gebruikt Bonjour / SSDP-servicedetectie uitsluitend om smart-tv's op je eigen wifi-netwerk te vinden en er bedieningsopdrachten (zoals Samsung Tizen, LG webOS, Roku ECP, Wake-on-LAN en lokale beschikbaarheidschecks voor Android TV) rechtstreeks naartoe te sturen.",
+            "Geen enkel netwerkscanresultaat, tv-ID of toetsaanslag verlaat ooit je lokale netwerk of bereikt servers van HelpfulBench."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2-aankopen, exports & verwijdering",
+          "body": [
+            "BeamRemote Pro (Levenslang met Family Sharing of een automatisch verlengend jaarabonnement) wordt uitsluitend afgerekend via Apple StoreKit 2. Jaarabonnementen worden automatisch verlengd, tenzij je ze minstens 24 uur vóór verlenging opzegt in de accountinstellingen van je Apple ID.",
+            "CSV- en JSON-apparaatback-ups worden alleen op verzoek op je apparaat gemaakt. Je kunt alle opgeslagen tv's op elk moment wissen via Instellingen of door de app te verwijderen."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Contact",
+          "body": [
+            "Vragen over privacy op je lokale netwerk? Mail support@helpfulbench.com en we reageren binnen 2 werkdagen."
+          ]
+        }
+      ]
+    },
+    "signalping": {
+      "updated": "10 december 2026",
+      "summary": [
+        "Offline Bluetooth BLE-radar",
+        "Optionele kaartspelden op je apparaat",
+        "Geen advertenties of locatietracking"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokale gegevensopslag & nul tracking",
+          "body": [
+            "SignalPing heeft geen account of internetverbinding nodig. Wij beheren nooit trackingservers, verkopen nooit gebruikersgegevens en sluiten nooit advertentie- of analytics-SDK's in.",
+            "Opgeslagen Bluetooth-accessoires, 1-meter TX-vermogenskalibraties, detectierecords en optionele laatst geziene coördinaten blijven strikt in SwiftData op je iPhone. Widget-samenvattingen en taalvoorkeuren worden op je apparaat opgeslagen in Apple UserDefaults en de App Group-container van SignalPing (group.com.helpfulbench.bluetoothfinder)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Bluetooth- & optionele Locatietoestemming",
+          "body": [
+            "Bluetooth-toestemming (CoreBluetooth) wordt strikt op je apparaat gebruikt om nabije Bluetooth Low Energy-signalen te scannen en de actuele signaalsterkte (RSSI) te meten. Apple iOS geeft roterende lokale UUID's vrij in plaats van ruwe hardware-MAC-adressen.",
+            "Locatietoestemming Tijdens gebruik is volledig optioneel en wordt alleen gebruikt als je op Plaats laatst geziene speld tikt om op een kaart op je apparaat vast te leggen waar een item voor het laatst is waargenomen. Live BLE-scannen werkt prima als Locatie is geweigerd, en er wordt nooit locatiegeschiedenis geüpload."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2-aankopen, exports & verwijdering",
+          "body": [
+            "SignalPing Pro (Levenslang met Family Sharing of een automatisch verlengend jaarabonnement) wordt uitsluitend verwerkt door Apple StoreKit 2. Jaarabonnementen worden automatisch verlengd, tenzij je ze minstens 24 uur vóór verlenging opzegt in de accountinstellingen van je Apple ID.",
+            "Optionele CSV- en JSON-apparaatexports worden lokaal gemaakt via het iOS-deelmenu. Je kunt alle opgeslagen apparaten en detectielogboeken op elk moment wissen via Instellingen of door de app te verwijderen."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Contact",
+          "body": [
+            "Vragen over Bluetooth- of locatieprivacy? Mail support@helpfulbench.com en we reageren binnen 2 werkdagen."
+          ]
+        }
+      ]
+    },
+    "decibellab": {
+      "updated": "10 december 2026",
+      "summary": [
+        "Er wordt nooit audio opgenomen",
+        "Realtime FFT-meting op je apparaat",
+        "Informatieve melding: niet gekalibreerd"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokale gegevensopslag & nul tracking",
+          "body": [
+            "DecibelLab vereist geen accountaanmelding en bevat nul advertentie-SDK's, nul analytics-trackers en nul gegevensverkoop.",
+            "Opgeslagen meetsessies, dB-statistieken, kalibratiecorrecties en notities staan lokaal op je iPhone in SwiftData. Samenvattingen voor widgets en taalvoorkeuren van de app blijven op je apparaat in Apple UserDefaults en de App Group-container van DecibelLab (group.com.helpfulbench.decibelmeter)."
+          ]
+        },
+        {
+          "id": "microphone",
+          "title": "2. Microfoontoestemming & nul audio-opname",
+          "body": [
+            "DecibelLab gebruikt je microfoon uitsluitend om realtime geluidsdrukniveaus (dBA, dBC, dBZ) en Accelerate vDSP FFT-frequentiespectra strikt in het tijdelijke werkgeheugen te berekenen.",
+            "Er worden nooit audiosamples naar opslag geschreven, als opnames bewaard, geanalyseerd op spraak of via het netwerk verzonden."
+          ]
+        },
+        {
+          "id": "calibration-disclaimer",
+          "title": "3. Disclaimer akoestische kalibratie & niet-beroepsmatig gebruik",
+          "body": [
+            "DecibelLab berekent niveaus met behulp van de ingebouwde iOS MEMS-microfoonhardware plus eventuele handmatige kalibratie-offset die jij instelt (-15 dB tot +15 dB). Metingen zijn uitsluitend bedoeld als persoonlijke, omgevingsgerichte en informatieve referentie.",
+            "DecibelLab is geen gecertificeerde Klasse 1- of Klasse 2-geluidsniveaumeter en mag niet worden gebruikt voor juridische geluidshandhaving, naleving van regelgeving of arbeidsveiligheidscertificering."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. StoreKit 2-aankopen, exports & verwijdering",
+          "body": [
+            "DecibelLab Pro (Levenslang met Family Sharing of een automatisch verlengend jaarabonnement) wordt uitsluitend afgehandeld via Apple StoreKit 2. Jaarabonnementen worden automatisch verlengd, tenzij je ze minstens 24 uur vóór verlenging opzegt in de accountinstellingen van je Apple ID.",
+            "PDF-bewijssamenvattingen, CSV-logboeken en JSON-back-ups worden op je apparaat gemaakt wanneer je ze exporteert. Verwijder sessies op elk moment in de app of door de app te verwijderen."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Contact",
+          "body": [
+            "Vragen over akoestische privacy? Mail support@helpfulbench.com en we reageren binnen 2 werkdagen."
+          ]
+        }
+      ]
+    },
+    "clipslim": {
+      "updated": "10 december 2026",
+      "summary": [
+        "100% offline AVFoundation-compressie",
+        "Originele video's blijven onaangeroerd",
+        "Geen advertenties, accounts of uploads"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokale gegevensopslag & nul tracking",
+          "body": [
+            "ClipSlim vereist geen account of login, sluit nul advertentie- of analytics-SDK's in en verkoopt of verzendt nooit gebruikersgegevens.",
+            "Metadata van compressiegeschiedenis, opgeslagen voorinstellingen en totale ruimtebesparingen staan lokaal op je iPhone in SwiftData. Widgetstatus en taalvoorkeuren blijven strikt op je apparaat in Apple UserDefaults en de App Group-container van ClipSlim (group.com.helpfulbench.videocompressor)."
+          ]
+        },
+        {
+          "id": "photos",
+          "title": "2. Toestemmingen voor Fotobibliotheek & lokale verwerking",
+          "body": [
+            "ClipSlim vraagt alleen toegang tot je Fotobibliotheek om video's te laden die jij kiest, en alleen-opslaantoegang (NSPhotoLibraryAddUsageDescription) om gecomprimeerde uitvoerclips op jouw verzoek weer in je Fotobibliotheek op te slaan.",
+            "Alle transcodering draait 100% lokaal via Apple AVFoundation (AVAssetExportSession) op je iPhone. Originele video's worden nooit aangepast of verwijderd, tenzij jij het verwijderen expliciet bevestigt."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2-aankopen, exports & verwijdering",
+          "body": [
+            "ClipSlim Pro (Levenslang met Family Sharing of een automatisch verlengend jaarabonnement) wordt uitsluitend verwerkt door Apple StoreKit 2. Jaarabonnementen worden automatisch verlengd, tenzij je ze minstens 24 uur vóór verlenging opzegt in de accountinstellingen van je Apple ID.",
+            "CSV-geschiedenisexports en JSON-back-ups worden lokaal gegenereerd alleen wanneer jij ze start. Wis je lokale geschiedenis op elk moment via Instellingen of door de app te verwijderen."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Contact",
+          "body": [
+            "Vragen over de privacy van ClipSlim? Mail support@helpfulbench.com en we reageren binnen 2 werkdagen."
+          ]
+        }
+      ]
+    },
+    "hushdrift": {
+      "updated": "10 december 2026",
+      "summary": [
+        "Geen hardwaretoestemmingen nodig",
+        "100% procedurele audio in RAM",
+        "Geen advertenties, trackers of pop-ups"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokale gegevensopslag & nul tracking",
+          "body": [
+            "HushDrift vereist geen account, login of internetverbinding. Wij sluiten nooit advertentie-SDK's, analytics-trackers of externe telemetrie in en verkopen nooit gegevens.",
+            "Aangepaste geluidsmixen en geschiedenis van slaaptimers worden lokaal op je iPhone opgeslagen in SwiftData. Status van snelle widget-presets en taalvoorkeuren van de app blijven strikt op je apparaat in Apple UserDefaults en de App Group-container van HushDrift (group.com.helpfulbench.whitenoise)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Nul hardware- of trackingtoestemmingen",
+          "body": [
+            "HushDrift vraagt nul gevoelige hardware- of persoonsgegevenstoestemmingen — geen toegang tot Microfoon, Camera, Locatie, Contacten, HealthKit of Fotobibliotheek.",
+            "Alle ruiskleuren (Wit, Roze, Bruin, Groen) en omgevingslagen worden in realtime wiskundig gesynthetiseerd in het apparaatgeheugen met AVAudioEngine en AVAudioSourceNode, met standaard iOS-achtergrondaudio zodat geluidslandschappen blijven doorspelen als je scherm vergrendeld is."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2-aankopen, back-ups & verwijdering",
+          "body": [
+            "HushDrift Pro (Levenslang met Family Sharing of een automatisch verlengend jaarabonnement) wordt uitsluitend verwerkt door Apple StoreKit 2. Jaarabonnementen worden automatisch verlengd, tenzij je ze minstens 24 uur vóór verlenging opzegt in de accountinstellingen van je Apple ID.",
+            "Optionele CSV-slaaplogboeken en JSON-mixback-ups worden lokaal gemaakt via het iOS-deelmenu. Verwijder mixen of geschiedenis op elk moment in Instellingen of door de app te verwijderen."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Contact",
+          "body": [
+            "Vragen over de privacy van HushDrift? Mail support@helpfulbench.com en we reageren binnen 2 werkdagen."
+          ]
+        }
+      ]
+    },
+    "shiftledger": {
+      "updated": "10 december 2026",
+      "summary": [
+        "Diensten & loon blijven op je iPhone",
+        "Strikt optionele lokale geofencing",
+        "Geen advertenties of loonservers"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokale gegevensopslag & nul tracking",
+          "body": [
+            "ShiftLedger vereist geen werkgeverslogin, account of cloudsynchronisatie. Wij beheren nooit servers die jouw uren of loon opslaan, verkopen nooit gegevens en bevatten nul advertenties of analytics-SDK's.",
+            "Functieprofielen, in- en uitkloktijden, pauzelogboeken en overurenberekeningen blijven lokaal op je iPhone in SwiftData. Samenvattingen voor de widget van je actieve dienst en taalkeuzes blijven op je apparaat in Apple UserDefaults en de App Group-container van ShiftLedger (group.com.helpfulbench.workhours)."
+          ]
+        },
+        {
+          "id": "location-notifications",
+          "title": "2. Optionele Locatie-geofences & herinneringen",
+          "body": [
+            "Locatietoegang (Tijdens gebruik of optioneel Altijd) is strikt optioneel en wordt alleen gebruikt als je werkplek-geofence-herinneringen inschakelt in Pro. iOS beoordeelt cirkelvormige regio's lokaal op je apparaat om je via UserNotifications een melding te sturen wanneer je aankomt bij of vertrekt van een opgeslagen werklocatie.",
+            "ShiftLedger legt nooit doorlopende GPS-routes vast, volgt nooit achtergrondverplaatsingen buiten je ingestelde werkplekspeld en verzendt nooit coördinaten vanaf je iPhone."
+          ]
+        },
+        {
+          "id": "estimates-disclaimer",
+          "title": "3. Melding over loon- & belastingschattingen",
+          "body": [
+            "Overurentoeslagen, pauze-aftrek en schattingen van nettoloon en belasting zijn informatieve berekeningen die uitsluitend zijn gebaseerd op de tarieven en percentages die jij invoert. Controleer officiële lonen en inhoudingen altijd op de loonstrook van je werkgever."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. StoreKit 2-aankopen, exports & verwijdering",
+          "body": [
+            "ShiftLedger Pro (Levenslang met Family Sharing of een automatisch verlengend jaarabonnement) wordt uitsluitend verwerkt door Apple StoreKit 2. Jaarabonnementen worden automatisch verlengd, tenzij je ze minstens 24 uur vóór verlenging opzegt in de accountinstellingen van je Apple ID.",
+            "PDF-urenstaten, CSV-spreadsheets en JSON-back-ups worden lokaal gegenereerd en alleen verstuurd naar waar jij kiest via het iOS-deelmenu. Wis alle dienstgegevens op elk moment in Instellingen of door de app te verwijderen."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Contact",
+          "body": [
+            "Vragen over de privacy van ShiftLedger? Mail support@helpfulbench.com en we reageren binnen 2 werkdagen."
+          ]
+        }
+      ]
+    },
+    "cribnote": {
+      "updated": "10 december 2026",
+      "summary": [
+        "Geen hardwaretoestemmingen gebruikt",
+        "Babylogboeken blijven op je iPhone",
+        "Informatieve WHO-groeimelding"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokale gegevensopslag & nul tracking",
+          "body": [
+            "CribNote vereist geen account, e-mailadres of cloudregistratie. Wij beheren geen servers waarop de voedings-, slaap-, luier-, kolf- of groeilogboeken van je baby worden bewaard, en we sluiten nul advertenties, nul analytics-SDK's en nul trackers van derden in.",
+            "Alle babyprofielen en verzorgingslogboeken worden strikt op je apparaat opgeslagen in SwiftData. Samenvattingen van timers op het Toegangsscherm / Beginscherm en taalvoorkeuren blijven lokaal in Apple UserDefaults en de App Group-container van CribNote (group.com.helpfulbench.babytracker)."
+          ]
+        },
+        {
+          "id": "permissions-sync",
+          "title": "2. Nul hardwaretoestemmingen & lokale Partnersynchronisatie",
+          "body": [
+            "CribNote vereist nul hardware- of trackingtoestemmingen — geen toegang tot Camera, Microfoon, Locatie, Contacten, Fotobibliotheek of HealthKit. Optionele herinneringen voor voedingen en wakkertijden draaien lokaal via iOS UserNotifications.",
+            "Partnersynchronisatie werkt zonder onze servers door een draagbaar .cribnote-synchronisatiepakket te genereren dat je handmatig met een andere verzorger deelt via AirDrop, Berichten, Bestanden of iCloud Drive."
+          ]
+        },
+        {
+          "id": "pediatric-disclaimer",
+          "title": "3. Niet-medische informatieve disclaimer",
+          "body": [
+            "Leeftijdsgebonden wakkertijden en WHO-groeipercentielen voor 0–24 maanden (P3, P50 mediaan, P97) zijn uitsluitend informatieve referentiehulpmiddelen en vormen geen medisch advies voor kinderen, screening of diagnose. Raadpleeg altijd een gekwalificeerde kinderarts of jeugdarts over de voeding, slaap of groei van je kind."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. StoreKit 2-aankopen, exports & verwijdering",
+          "body": [
+            "CribNote Pro (Levenslang met Family Sharing of een automatisch verlengend jaarabonnement) wordt uitsluitend verwerkt via Apple StoreKit 2. Jaarabonnementen worden automatisch verlengd, tenzij je ze minstens 24 uur vóór verlenging opzegt in de accountinstellingen van je Apple ID.",
+            "PDF-rapporten voor de kinderarts, CSV-logboeken en JSON-back-ups worden op je apparaat gemaakt wanneer je ze exporteert. Je kunt alle babygegevens op elk moment verwijderen via Instellingen of door de app te verwijderen."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Contact",
+          "body": [
+            "Vragen over de privacy van CribNote? Mail support@helpfulbench.com en we reageren binnen 2 werkdagen."
+          ]
+        }
+      ]
+    },
+    "aegisvault": {
+      "updated": "10 december 2026",
+      "summary": [
+        "CryptoKit AES-256-GCM-kluis",
+        "Face ID, pincode & Afleidingsruimte",
+        "Geen cloudservers of trackers"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokale versleutelde kluis & nul tracking",
+          "body": [
+            "AegisVault draait 100% lokaal op je iPhone zonder gebruikersaccounts, zonder cloudkluisservers, zonder analytics-SDK's en zonder advertentietrackers.",
+            "Elke geïmporteerde foto en video wordt op je apparaat versleuteld met Apple OS CryptoKit AES-256-GCM-cryptografie en sleutels die worden beschermd door je pincode en de Sleutelhanger (Keychain) van het apparaat. Een optionele afleidingspincode in Pro ontgrendelt een volledig geïsoleerde tweede ruimte met een eigen afzonderlijke versleutelingssleutel. De vergrendelstatus voor de widget en taalinstellingen staan lokaal in Apple UserDefaults en de App Group-container van AegisVault (group.com.helpfulbench.photovault)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Face ID, Fotobibliotheek & tijdelijke deelmenu-exports",
+          "body": [
+            "Face ID / Touch ID (LocalAuthentication) ontgrendelt je lokale kluis. Toegang tot de Fotobibliotheek wordt strikt gebruikt om foto's of video's te importeren die jij kiest en, alleen als je dat bevestigt, de onversleutelde originelen uit Apple Foto's te verwijderen.",
+            "Wanneer je een item deelt via het iOS-deelmenu, zet AegisVault een tijdelijke kopie klaar in een map die is beveiligd met FileProtectionType.complete en verwijdert tijdelijke kopieën automatisch zodra het deelmenu sluit of de kluis vergrendelt. Optionele .aegisvault-back-uparchieven worden versleuteld met een door jou gekozen wachtwoord."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2-aankopen & verwijdering",
+          "body": [
+            "AegisVault Pro (Levenslang met Family Sharing of een automatisch verlengend jaarabonnement) wordt uitsluitend afgehandeld via Apple StoreKit 2. Jaarabonnementen worden automatisch verlengd, tenzij je ze minstens 24 uur vóór verlenging opzegt in de accountinstellingen van je Apple ID.",
+            "Omdat AegisVault geen servers heeft en een vergeten pincode of back-upwachtwoord niet kan resetten, moet je je pincode en het wachtwoord van eventuele geëxporteerde .aegisvault-archieven veilig bewaren. Als je de app verwijdert, wordt de lokale versleutelde kluis gewist."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Contact",
+          "body": [
+            "Vragen over de versleuteling of privacy van AegisVault? Mail support@helpfulbench.com en we reageren binnen 2 werkdagen."
+          ]
+        }
+      ]
+    },
+    "cuelens": {
+      "updated": "10 december 2026",
+      "summary": [
+        "Spraaksynchronisatie op je apparaat",
+        "Lokale 1080p/4K-video-opnames",
+        "Geen cloud-OAuth of trackers"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Lokale gegevensopslag & nul tracking",
+          "body": [
+            "CueLens vereist geen registratie, geen cloudopslagtokens en geen tracking- of advertentie-SDK's. Je scripts, cue-markeringen en opgenomen videobestanden blijven lokaal op je iPhone.",
+            "Studiovoorkeuren, scriptmetadata voor snelle widget-start en je gekozen app-taal worden strikt op je apparaat opgeslagen in Apple UserDefaults en de App Group-container van CueLens (group.com.helpfulbench.teleprompter)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Toestemming voor Camera, Microfoon, Spraak & Foto's",
+          "body": [
+            "Camera- en Microfoontoestemming nemen 1080p- of 4K-video en audio rechtstreeks op je iPhone op achter de zwevende teleprompter.",
+            "Spraakherkenningstoestemming stuurt lokale Apple SFSpeechRecognizer-herkenning aan zodat je script meescrollt terwijl je spreekt, zonder spraakaudio naar externe servers te verzenden. Alleen-opslaantoegang tot je Fotobibliotheek (NSPhotoLibraryAddUsageDescription) laat je voltooide opnames naar Foto's exporteren zonder je bestaande Fotobibliotheek te scannen."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. StoreKit 2-aankopen, exports & verwijdering",
+          "body": [
+            "CueLens Pro (Levenslang met Family Sharing of een automatisch verlengend jaarabonnement) wordt uitsluitend gefactureerd via Apple StoreKit 2. Jaarabonnementen worden automatisch verlengd, tenzij je ze minstens 24 uur vóór verlenging opzegt in de accountinstellingen van je Apple ID.",
+            "Scripts kunnen lokaal worden geëxporteerd als Markdown- of JSON-back-ups, en opnames kunnen op elk moment naar Foto's worden geëxporteerd of afzonderlijk worden verwijderd."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Contact",
+          "body": [
+            "Vragen over de privacy van CueLens? Mail support@helpfulbench.com en we reageren binnen 2 werkdagen."
           ]
         }
       ]
@@ -149,7 +711,7 @@
   },
   "support": {
     "pulselog": {
-      "intro": "Hulp bij het scannen van je bloeddrukmeter, PDF-rapporten voor je arts, synchronisatie met Apple Health en het herstellen van Pro-aankopen.",
+      "intro": "Hulp bij het scannen van je bloeddrukmeter, PDF-rapporten voor je arts, synchronisatie met Apple Health, 23 talen en het herstellen van Pro-aankopen.",
       "groups": [
         {
           "title": "Aan de slag & scannen",
@@ -163,8 +725,8 @@
               "a": "Nee. Geen enkele iPhone-camera of optische sensor kan betrouwbaar bloeddruk meten. PulseLog registreert metingen van een fysieke manchet-bloeddrukmeter."
             },
             {
-              "q": "Hoe wissel ik de taal naar Vietnamees?",
-              "a": "Open Instellingen in PulseLog → Taal en schakel direct zonder herstarten tussen Systeemstandaard, Engels en Tiếng Việt."
+              "q": "Hoe wijzig ik de taal van de app?",
+              "a": "Open Instellingen in PulseLog → Taal om te zoeken en direct zonder herstarten live te wisselen tussen Systeemstandaard en 23 ondersteunde talen."
             }
           ]
         },
@@ -188,10 +750,10 @@
       ]
     },
     "closetcraft": {
-      "intro": "Hulp bij gratis achtergrondverwijdering, outfitcanvas, inpaklijsten voor reizen en kledingkast-back-ups.",
+      "intro": "Hulp bij gratis achtergrondverwijdering, outfitcanvas, inpaklijsten voor reizen, 23 talen en kledingkast-back-ups.",
       "groups": [
         {
-          "title": "Achtergrondverwijdering & Kledingkast",
+          "title": "Achtergrondverwijdering, Kledingkast & Taal",
           "items": [
             {
               "q": "Waarom bleef er bij het uitsnijden een deel van de achtergrond over?",
@@ -200,6 +762,10 @@
             {
               "q": "Hoe bewerk ik een outfit op het Canvas?",
               "a": "Open Outfits, tik op een outfit en kies Bewerk canvas. Sleep om te verplaatsen, knijp om te vergroten, verkleinen of draaien en gebruik Naar voren / Naar achteren om lagen te rangschikken."
+            },
+            {
+              "q": "Hoe wijzig ik de taal van de app?",
+              "a": "Open Instellingen in ClosetCraft → Taal om te zoeken en zonder herstarten live te wisselen tussen Systeemstandaard en 23 ondersteunde talen."
             }
           ]
         },
@@ -244,6 +810,347 @@
             {
               "q": "Hoe herstel ik Kanso Pro?",
               "a": "Open Instellingen → Herstel aankopen terwijl je bent ingelogd op de Apple ID die voor je aankoop is gebruikt."
+            }
+          ]
+        }
+      ]
+    },
+    "cleanroll": {
+      "intro": "Hulp bij duplicatenherkenning, terugzetten uit de Beoordelingsprullenbak, toestemming voor Fotobibliotheek en het herstellen van Pro.",
+      "groups": [
+        {
+          "title": "Scannen & veiligheid van de Beoordelingsprullenbak",
+          "items": [
+            {
+              "q": "Zijn verwijderde foto's meteen verdwenen?",
+              "a": "Nee. CleanRoll bewaart je selectie eerst in de Beoordelingsprullenbak in de app, waar je op elk moment gratis wijzigingen ongedaan kunt maken. Zelfs nadat je definitief verwijderen bevestigt, verplaatst Apple Foto's verwijderde items 30 dagen naar Recent verwijderd."
+            },
+            {
+              "q": "Wat zit er in de gratis versie?",
+              "a": "Volledige bibliotheekscans voor duplicaten, reeksen, onscherpe foto's, schermafbeeldingen en grote video's, plus terugzetten uit de Beoordelingsprullenbak en 50 opschoonacties per dag zijn gratis zonder advertenties."
+            }
+          ]
+        },
+        {
+          "title": "Privacy, talen & aankopen",
+          "items": [
+            {
+              "q": "Uploadt CleanRoll mijn foto's om duplicaten of onscherpe foto's te vinden?",
+              "a": "Nooit. Alle Vision-controles voor gelijkenis, scherpte en bestandsgrootte draaien 100% lokaal op je iPhone."
+            },
+            {
+              "q": "Hoe wissel ik van taal of herstel ik CleanRoll Pro?",
+              "a": "Open Instellingen → Taal om Systeemstandaard of een van de 23 talen te kiezen, en tik op \"Herstel aankopen\" met je oorspronkelijke Apple ID om Pro op een nieuw apparaat te ontgrendelen."
+            }
+          ]
+        }
+      ]
+    },
+    "vaultscan": {
+      "intro": "Hulp bij offline documentscanning, OCR op je apparaat, PDF-wachtwoorden, Face ID-vergrendeling en Pro.",
+      "groups": [
+        {
+          "title": "Scannen, OCR & exports",
+          "items": [
+            {
+              "q": "Bevatten gratis PDF-exports watermerken?",
+              "a": "Nee. Met VaultScan kun je volledig gratis scannen, filters toepassen en meerpaginige PDF's, JPEG's, TXT en Markdown zonder watermerk exporteren voor maximaal 10 documenten en 3 OCR-pagina's per document."
+            },
+            {
+              "q": "Werkt OCR zonder wifi of mobiele data?",
+              "a": "Ja. VaultScan gebruikt Apple Vision-tekstherkenning op je apparaat, dus het scannen en doorzoeken van documenten werkt volledig offline in de Vliegtuigmodus."
+            }
+          ]
+        },
+        {
+          "title": "Beveiliging, talen & aankopen",
+          "items": [
+            {
+              "q": "Hoe vergrendel ik mijn documenten met Face ID?",
+              "a": "Open Instellingen in VaultScan en schakel Face ID / Touch ID-vergrendeling in. Je documenten worden ook beschermd door iOS FileProtectionType.complete sandbox-versleuteling."
+            },
+            {
+              "q": "Hoe wijzig ik de taal of herstel ik VaultScan Pro?",
+              "a": "Open Instellingen → Taal voor Systeemstandaard + 23 talen, en gebruik Instellingen → Herstel aankopen met de Apple ID die je oorspronkelijk hebt gebruikt."
+            }
+          ]
+        }
+      ]
+    },
+    "beamremote": {
+      "intro": "Hulp bij wifi-tv-detectie, toestemming voor Lokaal netwerk, Wake-on-LAN en het herstellen van Pro.",
+      "groups": [
+        {
+          "title": "Verbinden met je tv",
+          "items": [
+            {
+              "q": "Waarom verschijnt mijn smart-tv niet tijdens het zoeken?",
+              "a": "Zorg ervoor dat je iPhone en tv op hetzelfde wifi-thuisnetwerk zitten (niet op een gasten-VLAN) en dat toestemming voor Lokaal netwerk is ingeschakeld via iOS-instellingen → BeamRemote. Bij sommige tv's moet je ook IP-bediening of bediening via mobiele apparaten inschakelen in de tv-instellingen."
+            },
+            {
+              "q": "Wat kan ik gratis gebruiken voordat ik upgrade?",
+              "a": "Alle kernfuncties van de afstandsbediening (Aan/Uit, Volume, Dempen, Kanaal, D-Pad, Selecteren, Terug, Home, Bron en Afspelen) werken volledig gratis en zonder advertenties voor 1 tv zodat je eerst de compatibiliteit kunt testen."
+            }
+          ]
+        },
+        {
+          "title": "Wake-on-LAN & aankopen",
+          "items": [
+            {
+              "q": "Hoe stel ik Wake-on-LAN in?",
+              "a": "Open Apparaatinstellingen voor je tv in BeamRemote en vul het Ethernet- of wifi-MAC-adres in (en schakel indien nodig Wake on Wireless / Mobile Power On op je tv in)."
+            },
+            {
+              "q": "Hoe wissel ik van taal of herstel ik BeamRemote Pro?",
+              "a": "Open Instellingen → Taal om te kiezen uit Systeemstandaard + 23 talen, of tik op \"Herstel aankopen\" terwijl je bent ingelogd op je aankoop-Apple ID."
+            }
+          ]
+        }
+      ]
+    },
+    "signalping": {
+      "intro": "Hulp bij Bluetooth-radartracking, TX-vermogenskalibratie, optionele kaartspelden voor Laatst Gezien en Pro.",
+      "groups": [
+        {
+          "title": "Verloren Bluetooth-apparaten vinden",
+          "items": [
+            {
+              "q": "Waarom toont mijn verloren oordopje een algemene naam of verdwijnt het zodra het in de oplaadcase zit?",
+              "a": "De meeste oordopjes gaan in slaapstand zodra de oplaadcase dicht is, en iOS CoreBluetooth gebruikt privacyvriendelijke lokale UUID's. Loop langzaam rond met het klepje van de case open of terwijl het apparaat wakker is binnen ongeveer 10 meter."
+            },
+            {
+              "q": "Moet ik Locatietoestemming geven om te scannen?",
+              "a": "Nee. Live BLE-scannen en sonar-afstandstracking vereisen alleen Bluetooth-toestemming. Locatie is optioneel en wordt uitsluitend gebruikt wanneer je op \"Plaats laatst geziene speld\" op de kaart tikt."
+            }
+          ]
+        },
+        {
+          "title": "Kalibratie & aankopen",
+          "items": [
+            {
+              "q": "Hoe helpt kalibratie van het 1m TX-vermogen?",
+              "a": "Houd je bekende apparaat op 1 meter afstand en tik op \"Kalibreer\" in de Inspector, zodat afstandsschattingen worden afgestemd op jouw specifieke oordopjes, horloge of stylus."
+            },
+            {
+              "q": "Hoe wijzig ik de taal of herstel ik SignalPing Pro?",
+              "a": "Ga naar Instellingen → Taal voor Systeemstandaard + 23 talen, of tik op \"Herstel aankopen\" met je oorspronkelijke Apple ID."
+            }
+          ]
+        }
+      ]
+    },
+    "decibellab": {
+      "intro": "Hulp bij live dBA/dBC/dBZ-metingen, microfoonkalibratie, nauwkeurigheidsgrenzen en PDF-bewijsrapporten.",
+      "groups": [
+        {
+          "title": "Meting & kalibratie",
+          "items": [
+            {
+              "q": "Zijn metingen van DecibelLab gecertificeerd voor juridische doeleinden of OSHA-arbeidsveiligheidsnormen?",
+              "a": "Nee. DecibelLab gebruikt de ingebouwde MEMS-microfoon van je iPhone plus de door jou ingestelde kalibratie-offset. De app is bedoeld als persoonlijke, omgevingsgerichte en informatieve referentie, niet voor gecertificeerde Klasse 1- of Klasse 2-wetgeving."
+            },
+            {
+              "q": "Neemt DecibelLab microfoonaudio op of slaat het audio op?",
+              "a": "Nooit. Audiobuffers worden wiskundig geanalyseerd in het tijdelijke werkgeheugen voor decibelniveaus en FFT-spectra en onmiddellijk weer weggegooid."
+            }
+          ]
+        },
+        {
+          "title": "Kalibratie, talen & aankopen",
+          "items": [
+            {
+              "q": "Hoe kalibreer ik de microfoon van mijn iPhone?",
+              "a": "Vergelijk met een referentiemeter in een ruimte met constant geluid en pas de Microfoonkalibratie-offset (-15 dB tot +15 dB) aan via Instellingen of in het Meterpaneel."
+            },
+            {
+              "q": "Hoe wissel ik van taal of herstel ik DecibelLab Pro?",
+              "a": "Open Instellingen → Taal (Systeemstandaard + 23 talen) of tik op \"Herstel aankopen\" met de Apple ID waarmee de aankoop is gedaan."
+            }
+          ]
+        }
+      ]
+    },
+    "clipslim": {
+      "intro": "Hulp bij enkele en batch-videocompressie, voorinstellingen, veiligheid van originele bestanden en het herstellen van Pro.",
+      "groups": [
+        {
+          "title": "Compressie & videoveiligheid",
+          "items": [
+            {
+              "q": "Overschrijft of verwijdert ClipSlim mijn originele video?",
+              "a": "Nee. ClipSlim comprimeert lokaal een nieuwe kopie met Apple AVFoundation en bewaart de gecomprimeerde uitvoer in Foto's terwijl je origineel onaangeroerd blijft, tenzij je zelf kiest om het te verwijderen."
+            },
+            {
+              "q": "Waarom werd een heel korte of al gecomprimeerde video minder klein?",
+              "a": "Video's die al met een lage bitrate zijn gecodeerd of kort zijn, bevatten minder overtollige gegevens om weg te laten. Controleer vóór het comprimeren de geschatte uitvoergrootte."
+            }
+          ]
+        },
+        {
+          "title": "Offline gebruik, talen & aankopen",
+          "items": [
+            {
+              "q": "Zijn alle voorinstellingen voor losse video's gratis?",
+              "a": "Ja. Alle 4 voorinstellingen voor losse video's werken volledig gratis offline zonder advertenties of watermerken. Pro ontgrendelt batchwachtrijen en aangepaste exportinstellingen."
+            },
+            {
+              "q": "Hoe wissel ik van taal of herstel ik ClipSlim Pro?",
+              "a": "Open Instellingen → Taal voor Systeemstandaard + 23 talen, en tik op elk gewenst moment op \"Herstel aankopen\" met je oorspronkelijke Apple ID."
+            }
+          ]
+        }
+      ]
+    },
+    "hushdrift": {
+      "intro": "Hulp bij procedurele geluidsgeneratoren, meerlaagse mixen, slaaptimers, achtergrondaudio en Pro.",
+      "groups": [
+        {
+          "title": "Procedurele audio & slaaptimer",
+          "items": [
+            {
+              "q": "Waarom heeft HushDrift geen hoorbare herhaalnaden?",
+              "a": "In plaats van korte MP3-fragmenten in een lus af te spelen, synthetiseert HushDrift live in RAM audio voor Witte, Roze, Bruine en Groene ruis, Ventilator, Regen, Oceaan, Cabine en Hartslag."
+            },
+            {
+              "q": "Blijft audio doorspelen als ik mijn iPhone vergrendel?",
+              "a": "Ja. HushDrift gebruikt iOS-achtergrondaudio en ondersteunt mediabediening op het toegangsscherm naast slaaptimers met een vloeiende fade-out."
+            }
+          ]
+        },
+        {
+          "title": "Privacy, talen & aankopen",
+          "items": [
+            {
+              "q": "Vereist HushDrift Microfoon- of andere hardwaretoestemmingen?",
+              "a": "Nee. HushDrift vraagt nul hardware- of trackingtoestemmingen en werkt 100% offline."
+            },
+            {
+              "q": "Hoe wijzig ik de taal of herstel ik HushDrift Pro?",
+              "a": "Open Instellingen → Taal (Systeemstandaard + 23 talen) of tik op \"Herstel aankopen\" met je aankoop-Apple ID."
+            }
+          ]
+        }
+      ]
+    },
+    "shiftledger": {
+      "intro": "Hulp bij tijdklokregistratie, overuren- en belastingschattingen, optionele geofences, CSV/PDF-urenstaten en Pro.",
+      "groups": [
+        {
+          "title": "Diensten, geofences & schattingen",
+          "items": [
+            {
+              "q": "Moet ik Locatie inschakelen om in en uit te klokken?",
+              "a": "Nee. Handmatig in- en uitklokken, pauzes en overurenberekeningen werken zonder Locatietoestemming. Locatie is optioneel en wordt alleen gebruikt als je werkplek-geofence-klokherinneringen inschakelt in Pro."
+            },
+            {
+              "q": "Zijn nettoloon- en belastingbedragen officiële salariscijfers?",
+              "a": "Nee. Overuren- en belastingcijfers zijn schattingen op basis van de tarieven en inhoudingen die jij invoert. Controleer salarisbetalingen altijd aan de hand van officiële loonstroken van je werkgever."
+            }
+          ]
+        },
+        {
+          "title": "Back-ups, talen & aankopen",
+          "items": [
+            {
+              "q": "Hoe exporteer ik een urenstaat in PDF of CSV?",
+              "a": "Open in Pro Looninzichten of Urenstaten en tik op \"Exporteer PDF-urenstaat\" of \"Exporteer CSV\", of maak een verliesvrije JSON-back-up in Instellingen."
+            },
+            {
+              "q": "Hoe wissel ik van taal of herstel ik ShiftLedger Pro?",
+              "a": "Open Instellingen → Taal voor Systeemstandaard + 23 talen, en tik op \"Herstel aankopen\" met je oorspronkelijke Apple ID."
+            }
+          ]
+        }
+      ]
+    },
+    "cribnote": {
+      "intro": "Hulp bij voedings-/slaaptimers, WHO-groeicurves, Partnersynchronisatie zonder servers, PDF's voor de kinderarts en Pro.",
+      "groups": [
+        {
+          "title": "Bijhouden, WHO-curves & Partnersynchronisatie",
+          "items": [
+            {
+              "q": "Zijn WHO-groeipercentielen en wakkertijden medisch advies?",
+              "a": "Nee. WHO-percentielen voor 0–24 maanden (P3, P50, P97) en leeftijdsgerichte wakkertijden zijn uitsluitend informatieve referentiehulpmiddelen. Raadpleeg je kinderarts voor medisch advies of een diagnose."
+            },
+            {
+              "q": "Hoe werkt Partnersynchronisatie zonder servers?",
+              "a": "Exporteer met CribNote Pro een draagbaar .cribnote-synchronisatiepakket en verstuur het via AirDrop, Berichten of iCloud Drive. Je partner opent of importeert het bestand om gegevens netjes samen te voegen zonder cloudaccounts."
+            }
+          ]
+        },
+        {
+          "title": "Gratis versie, talen & aankopen",
+          "items": [
+            {
+              "q": "Wat blijft voor altijd gratis in CribNote?",
+              "a": "Het onbeperkt bijhouden van voedingen, slaapjes, luiers, kolfsessies en groeimetingen voor 1 babyprofiel blijft voor altijd gratis zonder advertenties."
+            },
+            {
+              "q": "Hoe wijzig ik de taal of herstel ik CribNote Pro?",
+              "a": "Open Instellingen → Taal (Systeemstandaard + 23 talen) of tik op \"Herstel aankopen\" met je aankoop-Apple ID."
+            }
+          ]
+        }
+      ]
+    },
+    "aegisvault": {
+      "intro": "Hulp bij AES-256-versleuteling, Face ID, dubbele kluis met afleidingspincode, .aegisvault-back-ups en het herstellen van Pro.",
+      "groups": [
+        {
+          "title": "Versleuteling, afleidingspincode & back-ups",
+          "items": [
+            {
+              "q": "Hoe werkt de afleidingspincode voor een dubbele kluis?",
+              "a": "In Pro opent het instellen van een aparte afleidingspincode (met dezelfde lengte als je hoofdpincode) een geïsoleerde secundaire kluis met een eigen versleutelingssleutel en nul toegang tot je hoofditems."
+            },
+            {
+              "q": "Kan HelpfulBench mijn pincode resetten als ik die vergeet?",
+              "a": "Nee. Omdat AegisVault alles lokaal versleutelt zonder servers of accounts, kunnen wij geen vergeten pincodes of .aegisvault-back-upwachtwoorden herstellen. Bewaar een veilige kopie van je toegangsgegevens en archieven."
+            }
+          ]
+        },
+        {
+          "title": "Gratis versie, talen & aankopen",
+          "items": [
+            {
+              "q": "Wat blijft gratis in AegisVault?",
+              "a": "Tot 50 versleutelde items, 2 albums, vergrendeling met Face ID / pincode en het directe privacyscherm voor de appkiezer blijven voor altijd gratis zonder advertenties."
+            },
+            {
+              "q": "Hoe wissel ik van taal of herstel ik AegisVault Pro?",
+              "a": "Open Instellingen → Taal (Systeemstandaard + 23 talen) of tik op \"Herstel aankopen\" met de Apple ID die voor je aankoop is gebruikt."
+            }
+          ]
+        }
+      ]
+    },
+    "cuelens": {
+      "intro": "Hulp bij scrollen met Spraaksynchronisatie, 1080p/4K-video-opnames, scriptimports, Bluetooth-afstandsbedieningen en Pro.",
+      "groups": [
+        {
+          "title": "Teleprompter & Spraaksynchronisatie",
+          "items": [
+            {
+              "q": "Stuurt Spraaksynchronisatie mijn audio naar transcriptieservers in de cloud?",
+              "a": "Nee. CueLens gebruikt Apple's lokale SFSpeechRecognizer-herkenning op je apparaat zodat je script plaatselijk jouw spreektempo volgt, met automatische pauze bij stilte."
+            },
+            {
+              "q": "Welke bestandsformaten kan ik lokaal importeren?",
+              "a": "Je kunt .txt-, .md-, .rtf- en .pdf-scripts rechtstreeks importeren vanuit Bestanden of iCloud Drive, met gratis 1080p-opname, het opslaan van takes en snelheidsstappen van 1 WPM voor maximaal 5 scripts."
+            }
+          ]
+        },
+        {
+          "title": "Foto's-export, talen & aankopen",
+          "items": [
+            {
+              "q": "Waarom vraagt CueLens alleen om Alleen-opslaan-toestemming voor Foto's?",
+              "a": "CueLens heeft alleen toestemming nodig om je voltooide video-opnames op te slaan in je Fotobibliotheek — de app leest nooit je bestaande Foto's."
+            },
+            {
+              "q": "Hoe wijzig ik de taal of herstel ik CueLens Pro?",
+              "a": "Open Instellingen → Taal voor Systeemstandaard + 23 talen, en tik op elk moment op \"Herstel aankopen\" met je oorspronkelijke Apple ID."
             }
           ]
         }

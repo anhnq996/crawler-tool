@@ -1,7 +1,94 @@
 {
+  "appMeta": {
+    "pulselog": {
+      "category": "Salud",
+      "short": "Diario de presión arterial",
+      "tagline": "Registra tu presión arterial en segundos y consulta tendencias claras para tu médico.",
+      "description": "Anota tus mediciones, añade notas y exporta un PDF limpio para tus consultas. Todo se guarda en tu iPhone, nunca en un servidor."
+    },
+    "closetcraft": {
+      "category": "Estilo de vida",
+      "short": "Armario digital y planificador de conjuntos",
+      "tagline": "Convierte la ropa que ya tienes en conjuntos que realmente te vas a poner.",
+      "description": "Cataloga tu armario, crea combinaciones y redescubre prendas que habías olvidado. Tu armario se mantiene privado."
+    },
+    "kanso": {
+      "category": "Finanzas",
+      "short": "Rastreador de suscripciones y pruebas gratuitas",
+      "tagline": "Detecta cada renovación y prueba gratuita antes de que te cobren.",
+      "description": "Añade suscripciones manualmente, recibe un aviso antes de cada renovación y mira cuánto ahorras al cancelar. Sin iniciar sesión en tu banco.",
+      "highlightLabel": "Registra tus ahorros"
+    },
+    "cleanroll": {
+      "category": "Foto y video",
+      "short": "Limpiador privado de fotos y videos",
+      "tagline": "Encuentra duplicados, tomas borrosas y videos pesados en tu dispositivo sin subir una sola foto.",
+      "description": "Analiza tu fototeca de forma local con Apple Vision, rescata gratis elementos de la Papelera de revisión cuando quieras y libera espacio sin anuncios."
+    },
+    "vaultscan": {
+      "category": "Productividad",
+      "short": "Escáner PDF sin conexión y OCR",
+      "tagline": "Escanea documentos en papel, ejecuta OCR en el dispositivo y exporta PDF sin marcas de agua ni conexión.",
+      "description": "Captura documentos multipágina con VisionKit, bloquea tu biblioteca local con Face ID y exporta PDF limpios sin cuentas en la nube."
+    },
+    "beamremote": {
+      "category": "Utilidades",
+      "short": "Control remoto universal de TV por Wi-Fi",
+      "tagline": "Controla Smart TV desde el Wi-Fi de tu casa sin anuncios, sin iniciar sesión y con controles principales gratis.",
+      "description": "Descubre televisores Samsung, LG, Roku y Android TV en tu red local mediante Bonjour y envía comandos directo por el Wi-Fi de tu hogar."
+    },
+    "signalping": {
+      "category": "Utilidades",
+      "short": "Buscador de dispositivos Bluetooth sin conexión",
+      "tagline": "Ubica audífonos, lápices y accesorios BLE cercanos sin conexión usando la intensidad de señal en vivo.",
+      "description": "Escanea dispositivos Bluetooth Low Energy de forma local en tu iPhone con guías de distancia en vivo y pines opcionales de última ubicación en el dispositivo."
+    },
+    "decibellab": {
+      "category": "Utilidades",
+      "short": "Medidor de decibelios y espectro en tiempo real",
+      "tagline": "Mide niveles de sonido en vivo y espectros de frecuencia FFT en memoria sin grabar audio.",
+      "description": "Monitorea niveles de presión sonora dBA, dBC y dBZ en el dispositivo con filtros Accelerate vDSP como referencia personal e informativa."
+    },
+    "clipslim": {
+      "category": "Foto y video",
+      "short": "Compresor de video en el dispositivo",
+      "tagline": "Reduce videos pesados del iPhone sin conexión con Apple AVFoundation y cero subidas a la nube.",
+      "description": "Comprime clips individuales o lotes de forma local en tu iPhone, previsualiza el tamaño estimado y guarda copias comprimidas en Fotos."
+    },
+    "hushdrift": {
+      "category": "Salud",
+      "short": "Ruido blanco procedural y sonidos para dormir",
+      "tagline": "Sintetiza paisajes sonoros continuos para dormir en tiempo real de forma local, sin requerir permisos.",
+      "description": "Mezcla en RAM generadores procedurales de ruido blanco, rosa, marrón y verde, lluvia, océano y ventilador con temporizadores de apagado gradual."
+    },
+    "shiftledger": {
+      "category": "Productividad",
+      "short": "Rastreador privado de turnos y horas laborales",
+      "tagline": "Registra turnos, descansos, horas extra y geocercas locales opcionales de tu lugar de trabajo en tu iPhone.",
+      "description": "Lleva el control de horas trabajadas e ingresos estimados en privado con SwiftData, avisos locales por geocerca opcionales y hojas de horas en CSV o PDF."
+    },
+    "cribnote": {
+      "category": "Estilo de vida",
+      "short": "Diario privado de tomas, sueño y crecimiento del bebé",
+      "tagline": "Registra tomas, sueño, pañales y percentiles de crecimiento de la OMS en privado, sin cuentas ni anuncios.",
+      "description": "Guarda cada toma, siesta, cambio de pañal y medición de crecimiento en tu iPhone con informes PDF para el pediatra y sincronización opcional por archivo."
+    },
+    "aegisvault": {
+      "category": "Utilidades",
+      "short": "Bóveda de fotos y videos cifrada con AES-256",
+      "tagline": "Protege fotos y videos privados con cifrado AES-GCM de Apple CryptoKit y Face ID.",
+      "description": "Resguarda archivos multimedia sensibles en local con Face ID, una Cortina de privacidad en el selector de apps, un espacio opcional con PIN señuelo y copias cifradas."
+    },
+    "cuelens": {
+      "category": "Foto y video",
+      "short": "Teleprompter en el dispositivo con sincronización de voz",
+      "tagline": "Graba video en 1080p o 4K detrás de un guion flotante con desplazamiento por voz en el dispositivo.",
+      "description": "Importa guiones de forma local, ajusta la velocidad con precisión de 1 PPM y desplázate manos libres usando el reconocimiento de voz de Apple en el dispositivo."
+    }
+  },
   "privacy": {
     "pulselog": {
-      "updated": "1 de diciembre de 2026",
+      "updated": "10 de diciembre de 2026",
       "summary": [
         "No se recopilan datos personales",
         "Sin anuncios ni SDKs de analítica",
@@ -10,40 +97,40 @@
       "sections": [
         {
           "id": "data-collection",
-          "title": "1. Datos que recopilamos",
+          "title": "1. Almacenamiento local de datos y cero rastreo",
           "body": [
-            "PulseLog no requiere cuenta, dirección de correo ni inicio de sesión. No operamos servidores que almacenen tus lecturas de presión arterial, registros de pulso, medicamentos, notas ni perfiles familiares.",
-            "Todas las mediciones y los detalles de los perfiles se almacenan de forma local en tu iPhone mediante Apple SwiftData."
+            "PulseLog no requiere cuenta, dirección de correo ni inicio de sesión. No operamos servidores que almacenen tus lecturas de presión arterial, registros de pulso, medicamentos, notas ni perfiles familiares, y nunca vendemos datos ni incluimos SDKs de publicidad o analítica.",
+            "Todas las mediciones y los detalles de los perfiles se almacenan de forma local en tu iPhone mediante Apple SwiftData. Tus preferencias locales (incluido el idioma elegido) y los resúmenes para widgets permanecen estrictamente en el dispositivo dentro de Apple UserDefaults y el contenedor App Group de la app (group.com.helpfulbench.bptracker) para que los widgets de inicio y bloqueo funcionen sin conexión."
           ]
         },
         {
           "id": "apple-health",
-          "title": "2. Datos de Salud de Apple",
+          "title": "2. Datos de Salud de Apple y notificaciones",
           "body": [
             "La integración con Salud de Apple viene desactivada de forma predeterminada. Si decides activar la sincronización bidireccional en Ajustes, PulseLog lee y escribe muestras de presión arterial y frecuencia cardíaca directamente con Apple HealthKit en tu dispositivo.",
-            "Los datos de salud nunca se utilizan para publicidad ni analíticas, ni se comparten con terceros."
+            "Los datos de salud nunca se utilizan para publicidad ni analíticas, ni se comparten con terceros. Los recordatorios opcionales de mañana, tarde y medicación funcionan de forma local mediante iOS UserNotifications."
           ]
         },
         {
           "id": "camera-photos",
           "title": "3. Cámara y fototeca (OCR del monitor)",
           "body": [
-            "Cuando escaneas la pantalla de un tensiómetro, el procesamiento de imagen se realiza 100 % en tu dispositivo usando Apple Vision. Las fotos de tu monitor se procesan en memoria para leer los números y nunca se suben ni conservan en servidores externos."
+            "Cuando escaneas la pantalla de un tensiómetro, el procesamiento de imagen se realiza 100 % en tu dispositivo usando Apple Vision. Las fotos de tu monitor se procesan en memoria para leer los números y nunca se suben ni conservan en servidores externos. El bloqueo opcional con Face ID / Touch ID utiliza Apple LocalAuthentication directamente en el dispositivo."
           ]
         },
         {
           "id": "purchases",
-          "title": "4. Compras y copias de seguridad",
+          "title": "4. Compras con StoreKit 2, exportaciones y eliminación",
           "body": [
-            "Las compras dentro de la app (PulseLog Pro de por vida o anual) son procesadas íntegramente por Apple StoreKit. Nunca vemos los datos de tu tarjeta de pago.",
-            "Si exportas un informe PDF para el médico, un archivo CSV o una copia de seguridad JSON, el archivo va únicamente adonde tú decidas enviarlo mediante la hoja de compartir de iOS."
+            "Las compras dentro de la app (PulseLog Pro de por vida con Family Sharing o suscripción Pro anual autorrenovable) son procesadas exclusivamente por Apple StoreKit 2. Nunca vemos los datos de tu tarjeta de pago. Las suscripciones anuales se renuevan automáticamente salvo que las canceles al menos 24 horas antes del final del período actual en los ajustes de tu cuenta de Apple ID.",
+            "Si exportas un informe PDF para el médico, un archivo CSV o una copia de seguridad JSON, el archivo va únicamente adonde tú decidas enviarlo mediante la hoja de compartir de iOS. Puedes borrar todos tus registros en cualquier momento desde Ajustes o eliminando la app."
           ]
         },
         {
           "id": "medical-note",
           "title": "5. Aviso de acompañamiento médico",
           "body": [
-            "PulseLog es un diario personal para lecturas tomadas con un tensiómetro de brazo validado. No mide la presión arterial con la cámara del teléfono y no ofrece diagnósticos médicos."
+            "PulseLog es un diario personal para lecturas tomadas con un tensiómetro de brazo validado. No mide la presión arterial con la cámara del teléfono ni con el dedo, y no ofrece diagnósticos médicos."
           ]
         },
         {
@@ -56,7 +143,7 @@
       ]
     },
     "closetcraft": {
-      "updated": "1 de diciembre de 2026",
+      "updated": "10 de diciembre de 2026",
       "summary": [
         "Las fotos de tu ropa se quedan en el dispositivo",
         "Sin rastreo social ni anuncios",
@@ -65,44 +152,44 @@
       "sections": [
         {
           "id": "data-collection",
-          "title": "1. Datos que recopilamos",
+          "title": "1. Almacenamiento local de datos y cero rastreo",
           "body": [
-            "ClosetCraft no requiere crear ninguna cuenta y no recopila datos personales de perfil, eventos de analítica ni identificadores publicitarios.",
-            "Tu catálogo de prendas, imágenes recortadas, conjuntos, calendario de uso y listas de equipaje para viajes viven localmente en tu iPhone."
+            "ClosetCraft no requiere crear ninguna cuenta y no recopila datos personales de perfil, eventos de analítica ni identificadores publicitarios; nunca vendemos datos ni incluimos SDKs de rastreo de terceros.",
+            "Tu catálogo de prendas, imágenes recortadas, conjuntos, calendario de uso y listas de equipaje para viajes viven localmente en tu iPhone en SwiftData. Tus preferencias locales y los resúmenes de widgets en pantalla de inicio y bloqueo permanecen estrictamente en el dispositivo en Apple UserDefaults y el contenedor App Group de la app (group.com.helpfulbench.outfitplanner)."
           ]
         },
         {
           "id": "camera-photos",
-          "title": "2. Fotos y eliminación de fondo en el dispositivo",
+          "title": "2. Cámara, Fotos y eliminación de fondo en el dispositivo",
           "body": [
-            "El recorte de prendas se ejecuta directamente en tu iPhone usando Apple Vision (VNGenerateForegroundInstanceMaskRequest). Las fotos nunca se suben a servidores en la nube ni a APIs externas de IA."
+            "El acceso a la Cámara y la Fototeca se usa únicamente cuando decides añadir fotos de tus prendas. El recorte de prendas se ejecuta directamente en tu iPhone usando Apple Vision (VNGenerateForegroundInstanceMaskRequest). Las fotos nunca se suben a servidores en la nube ni a APIs externas de IA."
           ]
         },
         {
           "id": "backups",
-          "title": "3. Copias instantáneas locales automáticas y exportaciones",
+          "title": "3. Copias instantáneas locales automáticas, exportaciones y eliminación",
           "body": [
-            "ClosetCraft mantiene copias instantáneas rotativas de recuperación en el propio dispositivo para evitar pérdidas accidentales de datos. Las exportaciones CSV y copias de seguridad JSON se generan localmente y se guardan solo donde tú elijas."
+            "ClosetCraft mantiene copias instantáneas rotativas de recuperación en el propio dispositivo para evitar pérdidas accidentales de datos. Las exportaciones CSV y copias de seguridad JSON se generan localmente y se guardan solo donde tú elijas mediante la hoja de compartir de iOS. Puedes borrar todos los datos de tu armario cuando quieras en Ajustes o desinstalando la app."
           ]
         },
         {
           "id": "purchases",
-          "title": "4. Compras",
+          "title": "4. Compras con StoreKit 2 y cancelación",
           "body": [
-            "ClosetCraft Pro (de por vida o anual) se gestiona de forma segura a través del App Store de Apple / StoreKit 2 con Family Sharing opcional en el plan de por vida."
+            "ClosetCraft Pro (de por vida con Family Sharing opcional, o suscripción anual autorrenovable) se gestiona de forma segura a través del App Store de Apple / StoreKit 2. Nunca vemos tus datos de pago. Los planes anuales se renuevan automáticamente salvo cancelación al menos 24 horas antes de la renovación en los ajustes de tu cuenta de Apple ID."
           ]
         },
         {
           "id": "contact",
           "title": "5. Contacto",
           "body": [
-            "¿Necesitas ayuda con tus datos o copias de seguridad? Escribe a support@helpfulbench.com."
+            "¿Necesitas ayuda con tus datos o copias de seguridad? Escribe a support@helpfulbench.com y te responderemos en un plazo de 2 días hábiles."
           ]
         }
       ]
     },
     "kanso": {
-      "updated": "1 de diciembre de 2026",
+      "updated": "10 de diciembre de 2026",
       "summary": [
         "Cero accesos bancarios",
         "Cero anuncios o rastreadores",
@@ -111,37 +198,512 @@
       "sections": [
         {
           "id": "data-collection",
-          "title": "1. Datos que recopilamos",
+          "title": "1. Almacenamiento local de datos y cero rastreo",
           "body": [
-            "Kanso nunca se conecta a tu banco, nunca pide credenciales de tarjeta y nunca requiere una cuenta. Tus suscripciones, pruebas gratuitas, precios e historial de ahorros se guardan localmente en tu iPhone."
+            "Kanso nunca se conecta a tu banco, nunca pide credenciales de tarjeta y nunca requiere una cuenta. No integramos SDKs de publicidad ni analítica y jamás vendemos datos de los usuarios.",
+            "Tus suscripciones, pruebas gratuitas, precios e historial de ahorros se guardan localmente en tu iPhone. Los resúmenes locales para widgets y las preferencias de idioma permanecen en el dispositivo en Apple UserDefaults y el contenedor App Group de Kanso (group.com.helpfulbench.subtracker)."
           ]
         },
         {
           "id": "receipt-scan",
-          "title": "2. Escáner de recibos y capturas",
+          "title": "2. Cámara y escáner de recibos en el dispositivo",
           "body": [
-            "Cuando escaneas una captura del App Store o un recibo, el reconocimiento de texto se ejecuta 100 % localmente en tu iPhone mediante Apple Vision OCR. Las imágenes de los recibos no se suben a ningún sitio."
+            "Cuando usas la cámara o seleccionas una captura del App Store o un recibo, el reconocimiento de texto se ejecuta 100 % localmente en tu iPhone mediante Apple Vision OCR. Las imágenes de los recibos no se suben a ningún sitio."
           ]
         },
         {
           "id": "notifications",
-          "title": "3. Notificaciones",
+          "title": "3. Notificaciones locales",
           "body": [
             "Las alertas de pruebas y renovaciones se programan de manera local en tu dispositivo usando iOS UserNotifications; ningún servidor remoto de notificaciones recibe tu lista de suscripciones."
           ]
         },
         {
           "id": "purchases",
-          "title": "4. Compras y exportaciones",
+          "title": "4. Compras con StoreKit 2, exportaciones y eliminación",
           "body": [
-            "Las compras de Kanso Pro se procesan exclusivamente mediante Apple StoreKit. Las exportaciones CSV y JSON se crean en tu dispositivo cuando tú las solicitas."
+            "Las compras de Kanso Pro (de por vida con Family Sharing o suscripción anual autorrenovable) se procesan exclusivamente mediante Apple StoreKit 2. Los planes anuales se renuevan automáticamente salvo que se cancelen al menos 24 horas antes de la fecha de renovación en los ajustes de tu cuenta de Apple ID.",
+            "Las exportaciones CSV y JSON se crean en tu dispositivo solo cuando tú las solicitas. Puedes borrar todos los registros en cualquier momento desde Ajustes o eliminando la app."
           ]
         },
         {
           "id": "contact",
           "title": "5. Contacto",
           "body": [
-            "¿Dudas o solicitudes sobre privacidad? Escribe a support@helpfulbench.com."
+            "¿Dudas o solicitudes sobre privacidad? Escribe a support@helpfulbench.com y te responderemos en un plazo de 2 días hábiles."
+          ]
+        }
+      ]
+    },
+    "cleanroll": {
+      "updated": "10 de diciembre de 2026",
+      "summary": [
+        "Escaneo de fotos 100 % en el dispositivo",
+        "Cero anuncios, rastreadores o subidas",
+        "Papelera de seguridad de Fotos de Apple (30 días)"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Almacenamiento local y cero rastreo",
+          "body": [
+            "CleanRoll no requiere cuenta, inicio de sesión ni correo electrónico. No operamos servidores, no vendemos datos y no incluimos SDKs de publicidad, telemetría ni analítica.",
+            "El historial de limpieza, la caché de análisis y los contadores diarios de cuota viven localmente en tu iPhone. Las métricas del widget y preferencias de idioma permanecen estrictamente en el dispositivo dentro de Apple UserDefaults y el contenedor App Group de CleanRoll (group.com.helpfulbench.photocleaner)."
+          ]
+        },
+        {
+          "id": "photo-library",
+          "title": "2. Permiso de Fototeca y análisis en el dispositivo",
+          "body": [
+            "CleanRoll solicita acceso a la Fototeca únicamente para inspeccionar tu biblioteca de forma local en tu iPhone mediante Apple Vision, CoreGraphics y AVFoundation, con el fin de agrupar duplicados, ráfagas similares, tomas borrosas, capturas de pantalla y videos grandes.",
+            "Ninguna foto, miniatura o fotograma de video sale jamás de tu dispositivo. Los elementos eliminados pasan primero al álbum \"Eliminados recientemente\" de Fotos de Apple durante 30 días, y la Papelera de revisión integrada de CleanRoll te permite rescatar archivos en cualquier momento antes de confirmar la eliminación."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Compras con StoreKit 2, exportaciones y eliminación",
+          "body": [
+            "CleanRoll Pro (de por vida con Family Sharing o suscripción anual autorrenovable) se procesa únicamente mediante Apple StoreKit 2. Nunca vemos la información de tu tarjeta de pago. Los planes anuales se renuevan automáticamente salvo cancelación al menos 24 horas antes de la renovación en los ajustes de tu cuenta de Apple ID.",
+            "Los registros de limpieza en CSV y copias de seguridad JSON se generan localmente solo cuando exportas mediante la hoja de compartir de iOS. Puedes borrar todos los registros de la app en cualquier momento en Ajustes o eliminando la app."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Contacto",
+          "body": [
+            "¿Dudas sobre la privacidad en CleanRoll? Escribe a support@helpfulbench.com y te responderemos en un plazo de 2 días hábiles."
+          ]
+        }
+      ]
+    },
+    "vaultscan": {
+      "updated": "10 de diciembre de 2026",
+      "summary": [
+        "Bóveda sin conexión con protección completa",
+        "OCR de Vision en el dispositivo y Face ID",
+        "Cero subidas a la nube o marcas de agua"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Almacenamiento cifrado local y cero rastreo",
+          "body": [
+            "VaultScan funciona completamente sin conexión, sin cuentas, sin SDKs de analítica, sin rastreadores publicitarios y sin venta de datos.",
+            "Los documentos escaneados, carpetas, firmas e índices de texto OCR se guardan localmente en tu iPhone dentro de un entorno aislado protegido con iOS FileProtectionType.complete. Los resúmenes de widgets y ajustes de idioma de la app se almacenan en el dispositivo en Apple UserDefaults y el contenedor App Group de VaultScan (group.com.helpfulbench.pdfscanner)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Permisos de Cámara, Fototeca y Face ID",
+          "body": [
+            "El acceso a la Cámara permite detectar los bordes de documentos con VisionKit; el acceso a la Fototeca te deja importar imágenes existentes a PDF locales; Face ID / Touch ID (LocalAuthentication) protege el acceso a tu bóveda de documentos en el dispositivo.",
+            "El reconocimiento de texto (Apple Vision OCR) y el cifrado opcional de PDF con contraseña se ejecutan 100 % localmente en tu iPhone; los documentos escaneados nunca se suben a APIs de OCR externas ni a servidores en la nube."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Compras con StoreKit 2, exportaciones y eliminación",
+          "body": [
+            "VaultScan Pro (de por vida con Family Sharing o suscripción anual autorrenovable) se gestiona exclusivamente mediante Apple StoreKit 2. Las suscripciones anuales se renuevan automáticamente salvo cancelación al menos 24 horas antes de la renovación en los ajustes de tu cuenta de Apple ID.",
+            "Las exportaciones sin marcas de agua en PDF, JPEG, TXT, Markdown, CSV y JSON se crean localmente y se comparten solo donde tú elijas mediante la hoja de compartir de iOS. Eliminar documentos o desinstalar la app borra de forma permanente las copias locales del entorno aislado."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Contacto",
+          "body": [
+            "¿Dudas sobre privacidad o seguridad? Escribe a support@helpfulbench.com y te responderemos en un plazo de 2 días hábiles."
+          ]
+        }
+      ]
+    },
+    "beamremote": {
+      "updated": "10 de diciembre de 2026",
+      "summary": [
+        "Control de TV solo por Wi-Fi local",
+        "Cero servidores remotos o rastreadores",
+        "Control básico gratis y sin anuncios"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Almacenamiento local de datos y cero rastreo",
+          "body": [
+            "BeamRemote no requiere registro, cuenta ni puente en la nube. No recopilamos telemetría de uso, no incluimos SDKs publicitarios ni vendemos información de los usuarios.",
+            "Los perfiles de TV guardados, las direcciones MAC opcionales para Wake-on-LAN y las macros de control permanecen estrictamente en tu iPhone. El estado rápido del widget y tus preferencias de idioma se guardan localmente en Apple UserDefaults y el contenedor App Group de BeamRemote (group.com.helpfulbench.tvremote)."
+          ]
+        },
+        {
+          "id": "local-network",
+          "title": "2. Red local y descubrimiento por Bonjour",
+          "body": [
+            "BeamRemote solicita el permiso de Red local de iOS y utiliza el descubrimiento de servicios Bonjour / SSDP estrictamente para encontrar y enviar comandos de control (como Samsung Tizen, LG webOS, Roku ECP, Wake-on-LAN y comprobaciones de disponibilidad local en Android TV) directamente a los Smart TV de tu Wi-Fi doméstico.",
+            "Ningún resultado de escaneo de red, identificador de televisor o pulsación de botón sale jamás de tu red local ni llega a servidores de HelpfulBench."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Compras con StoreKit 2, exportaciones y eliminación",
+          "body": [
+            "BeamRemote Pro (de por vida con Family Sharing o suscripción anual autorrenovable) se factura exclusivamente a través de Apple StoreKit 2. Los planes anuales se renuevan automáticamente salvo que se cancelen al menos 24 horas antes de la renovación en los ajustes de tu cuenta de Apple ID.",
+            "Las copias de seguridad CSV y JSON de dispositivos se generan en el dispositivo solo cuando las solicitas. Puedes borrar todos los televisores guardados en cualquier momento en Ajustes o eliminando la app."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Contacto",
+          "body": [
+            "¿Dudas sobre privacidad de red local? Escribe a support@helpfulbench.com y te responderemos en un plazo de 2 días hábiles."
+          ]
+        }
+      ]
+    },
+    "signalping": {
+      "updated": "10 de diciembre de 2026",
+      "summary": [
+        "Radar Bluetooth BLE sin conexión",
+        "Pines opcionales en mapa local",
+        "Cero anuncios o rastreo de ubicación"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Almacenamiento local de datos y cero rastreo",
+          "body": [
+            "SignalPing no necesita cuenta ni conexión a internet. Nunca operamos servidores de rastreo, ni vendemos datos de usuarios, ni integramos SDKs de publicidad o analítica.",
+            "Los accesorios Bluetooth guardados, las calibraciones de potencia TX a 1 metro, los registros de detección y las coordenadas opcionales de última ubicación permanecen estrictamente en SwiftData dentro de tu iPhone. Los resúmenes de widgets y preferencias de idioma se guardan en el dispositivo en Apple UserDefaults y el contenedor App Group de SignalPing (group.com.helpfulbench.bluetoothfinder)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Permisos de Bluetooth y Ubicación opcional",
+          "body": [
+            "El permiso de Bluetooth (CoreBluetooth) se usa exclusivamente en el dispositivo para escanear señales Bluetooth Low Energy cercanas y medir la intensidad de señal en vivo (RSSI). Apple iOS expone identificadores UUID locales rotativos en lugar de direcciones MAC físicas sin procesar.",
+            "El permiso de Ubicación \"Al usar la app\" es completamente opcional y se utiliza solo si tocas \"Fijar pin de última ubicación\" para anotar en un mapa local dónde se detectó un objeto por última vez. El escaneo BLE en vivo funciona perfectamente con la ubicación desactivada y nunca se sube ningún historial de ubicaciones."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Compras con StoreKit 2, exportaciones y eliminación",
+          "body": [
+            "SignalPing Pro (de por vida con Family Sharing o suscripción anual autorrenovable) se procesa únicamente por Apple StoreKit 2. Los planes anuales se renuevan automáticamente salvo cancelación al menos 24 horas antes de la renovación en los ajustes de tu cuenta de Apple ID.",
+            "Las exportaciones opcionales de dispositivos en CSV y JSON se crean localmente mediante la hoja de compartir de iOS. Puedes borrar todos los dispositivos guardados y registros de detección en cualquier momento en Ajustes o eliminando la app."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Contacto",
+          "body": [
+            "¿Dudas sobre privacidad de Bluetooth o ubicación? Escribe a support@helpfulbench.com y te responderemos en un plazo de 2 días hábiles."
+          ]
+        }
+      ]
+    },
+    "decibellab": {
+      "updated": "10 de diciembre de 2026",
+      "summary": [
+        "Nunca se graba audio",
+        "Medición FFT en tiempo real en el dispositivo",
+        "Aviso informativo no calibrado"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Almacenamiento local de datos y cero rastreo",
+          "body": [
+            "DecibelLab no requiere crear cuenta y no contiene SDKs publicitarios, rastreadores de analítica ni venta de datos.",
+            "Las sesiones de medición guardadas, estadísticas en dB, ajustes de calibración y notas viven localmente en tu iPhone en SwiftData. Los resúmenes de widgets y preferencias de idioma permanecen en el dispositivo en Apple UserDefaults y el contenedor App Group de DecibelLab (group.com.helpfulbench.decibelmeter)."
+          ]
+        },
+        {
+          "id": "microphone",
+          "title": "2. Permiso de micrófono y cero grabación de audio",
+          "body": [
+            "DecibelLab usa tu micrófono únicamente para calcular niveles de presión sonora en tiempo real (dBA, dBC, dBZ) y espectros de frecuencia FFT con Accelerate vDSP estrictamente en memoria temporal.",
+            "Ninguna muestra de audio se escribe jamás en disco, se guarda como grabación, se analiza para detectar voz ni se transmite por la red."
+          ]
+        },
+        {
+          "id": "calibration-disclaimer",
+          "title": "3. Calibración acústica y aviso de uso no laboral",
+          "body": [
+            "DecibelLab calcula los niveles usando el hardware de micrófono MEMS integrado de iOS más cualquier compensación de calibración manual que configures (-15 dB a +15 dB). Las lecturas están pensadas estrictamente como referencia personal, ambiental e informativa.",
+            "DecibelLab no es un sonómetro certificado de Clase 1 o Clase 2 y no debe utilizarse para sanciones legales por ruido, cumplimiento normativo ni certificaciones de seguridad laboral."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Compras con StoreKit 2, exportaciones y eliminación",
+          "body": [
+            "DecibelLab Pro (de por vida con Family Sharing o suscripción anual autorrenovable) se gestiona exclusivamente mediante Apple StoreKit 2. Los planes anuales se renuevan automáticamente salvo cancelación al menos 24 horas antes de la renovación en los ajustes de tu cuenta de Apple ID.",
+            "Los informes PDF de evidencia, registros CSV y copias JSON se crean en el dispositivo cuando los exportas. Borra tus sesiones cuando quieras desde la app o desinstalándola."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Contacto",
+          "body": [
+            "¿Dudas sobre privacidad acústica? Escribe a support@helpfulbench.com y te responderemos en un plazo de 2 días hábiles."
+          ]
+        }
+      ]
+    },
+    "clipslim": {
+      "updated": "10 de diciembre de 2026",
+      "summary": [
+        "Compresión AVFoundation 100 % sin conexión",
+        "Tus videos originales quedan intactos",
+        "Cero anuncios, cuentas o subidas"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Almacenamiento local de datos y cero rastreo",
+          "body": [
+            "ClipSlim no requiere cuenta ni inicio de sesión, no incluye SDKs de publicidad ni analítica y nunca vende ni transmite datos de los usuarios.",
+            "Los metadatos del historial de compresión, los preajustes guardados y los totales de espacio ahorrado viven localmente en tu iPhone en SwiftData. El estado del widget y las preferencias de idioma permanecen estrictamente en el dispositivo en Apple UserDefaults y el contenedor App Group de ClipSlim (group.com.helpfulbench.videocompressor)."
+          ]
+        },
+        {
+          "id": "photos",
+          "title": "2. Permisos de Fototeca y procesamiento local",
+          "body": [
+            "ClipSlim solicita acceso a la Fototeca solo para cargar los videos que elijas y permiso de solo guardado (NSPhotoLibraryAddUsageDescription) para guardar los clips comprimidos de vuelta en tu Fototeca cuando tú lo pidas.",
+            "Toda la transcodificación se ejecuta 100 % en local mediante Apple AVFoundation (AVAssetExportSession) en tu iPhone. Los videos originales nunca se modifican ni eliminan a menos que confirmes expresamente su eliminación."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Compras con StoreKit 2, exportaciones y eliminación",
+          "body": [
+            "ClipSlim Pro (de por vida con Family Sharing o suscripción anual autorrenovable) se procesa exclusivamente mediante Apple StoreKit 2. Los planes anuales se renuevan automáticamente salvo cancelación al menos 24 horas antes de la renovación en los ajustes de tu cuenta de Apple ID.",
+            "Las exportaciones de historial CSV y copias de seguridad JSON se generan localmente solo cuando tú las inicias. Borra tu historial local cuando quieras en Ajustes o eliminando la app."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Contacto",
+          "body": [
+            "¿Dudas sobre la privacidad en ClipSlim? Escribe a support@helpfulbench.com y te responderemos en un plazo de 2 días hábiles."
+          ]
+        }
+      ]
+    },
+    "hushdrift": {
+      "updated": "10 de diciembre de 2026",
+      "summary": [
+        "No requiere permisos de hardware",
+        "Audio procedural 100 % en RAM",
+        "Cero anuncios, rastreadores o ventanas emergentes"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Almacenamiento local de datos y cero rastreo",
+          "body": [
+            "HushDrift no requiere cuenta, inicio de sesión ni conexión a internet. Nunca incluimos SDKs publicitarios, rastreadores de analítica ni telemetría remota, y nunca vendemos datos.",
+            "Tus mezclas de sonido personalizadas y el historial del temporizador de sueño se guardan localmente en tu iPhone en SwiftData. El estado del widget de acceso rápido y las preferencias de idioma permanecen estrictamente en el dispositivo en Apple UserDefaults y el contenedor App Group de HushDrift (group.com.helpfulbench.whitenoise)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Cero permisos de hardware o rastreo",
+          "body": [
+            "HushDrift solicita cero permisos de hardware sensible o datos personales: ningún acceso al Micrófono, Cámara, Ubicación, Contactos, HealthKit o Fototeca.",
+            "Todos los colores de ruido (Blanco, Rosa, Marrón, Verde) y capas ambientales se sintetizan matemáticamente en tiempo real dentro de la memoria del dispositivo usando AVAudioEngine y AVAudioSourceNode, con reproducción estándar en segundo plano de iOS para que el sonido siga activo con la pantalla bloqueada."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Compras con StoreKit 2, copias de seguridad y eliminación",
+          "body": [
+            "HushDrift Pro (de por vida con Family Sharing o suscripción anual autorrenovable) se gestiona exclusivamente mediante Apple StoreKit 2. Los planes anuales se renuevan automáticamente salvo cancelación al menos 24 horas antes de la renovación en los ajustes de tu cuenta de Apple ID.",
+            "Los registros opcionales de sueño en CSV y copias JSON de mezclas se crean localmente a través de la hoja de compartir de iOS. Elimina tus mezclas o historial en cualquier momento en Ajustes o desinstalando la app."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Contacto",
+          "body": [
+            "¿Dudas sobre la privacidad en HushDrift? Escribe a support@helpfulbench.com y te responderemos en un plazo de 2 días hábiles."
+          ]
+        }
+      ]
+    },
+    "shiftledger": {
+      "updated": "10 de diciembre de 2026",
+      "summary": [
+        "Turnos y pagos se quedan en tu iPhone",
+        "Geocercas locales estrictamente opcionales",
+        "Cero anuncios o servidores de nómina"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Almacenamiento local de datos y cero rastreo",
+          "body": [
+            "ShiftLedger no requiere inicio de sesión del empleador, cuenta ni sincronización en la nube. Nunca operamos servidores que guarden tus horas o salarios, nunca vendemos datos y no incluimos anuncios ni SDKs de analítica.",
+            "Los perfiles de empleo, fichajes de entrada y salida, registros de descansos y cálculos de horas extra residen localmente en tu iPhone en SwiftData. Los resúmenes del widget de turno activo y tu idioma elegido permanecen en el dispositivo en Apple UserDefaults y el contenedor App Group de ShiftLedger (group.com.helpfulbench.workhours)."
+          ]
+        },
+        {
+          "id": "location-notifications",
+          "title": "2. Geocercas de ubicación opcionales y recordatorios",
+          "body": [
+            "El acceso a la Ubicación (\"Al usar la app\" u opcionalmente \"Siempre\") es estrictamente opcional y se utiliza solo si activas los recordatorios por geocerca en el lugar de trabajo con Pro. iOS evalúa las zonas circulares localmente en tu dispositivo para avisarte mediante UserNotifications al llegar o salir de un trabajo guardado.",
+            "ShiftLedger nunca registra rutas GPS continuas, nunca rastrea tus movimientos en segundo plano fuera del pin de tu sitio de trabajo configurado y nunca transmite coordenadas fuera de tu iPhone."
+          ]
+        },
+        {
+          "id": "estimates-disclaimer",
+          "title": "3. Aviso sobre estimaciones salariales y fiscales",
+          "body": [
+            "Los multiplicadores de horas extra, deducciones de descansos y estimaciones de pago neto tras impuestos son cálculos informativos basados únicamente en las tarifas y porcentajes que tú introduces. Verifica siempre tus salarios oficiales y retenciones con los recibos de nómina de tu empleador."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Compras con StoreKit 2, exportaciones y eliminación",
+          "body": [
+            "ShiftLedger Pro (de por vida con Family Sharing o suscripción anual autorrenovable) se procesa exclusivamente mediante Apple StoreKit 2. Las suscripciones anuales se renuevan automáticamente salvo cancelación al menos 24 horas antes de la renovación en los ajustes de tu cuenta de Apple ID.",
+            "Las hojas de horas PDF, hojas de cálculo CSV y copias JSON se generan localmente y se envían solo adonde tú elijas mediante la hoja de compartir de iOS. Borra todos los datos de turnos cuando quieras en Ajustes o eliminando la app."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Contacto",
+          "body": [
+            "¿Dudas sobre la privacidad en ShiftLedger? Escribe a support@helpfulbench.com y te responderemos en un plazo de 2 días hábiles."
+          ]
+        }
+      ]
+    },
+    "cribnote": {
+      "updated": "10 de diciembre de 2026",
+      "summary": [
+        "No usa permisos de hardware",
+        "Registros del bebé en tu iPhone",
+        "Aviso informativo sobre crecimiento OMS"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Almacenamiento local de datos y cero rastreo",
+          "body": [
+            "CribNote no requiere cuenta, dirección de correo ni registro en la nube. No operamos servidores que guarden los registros de alimentación, sueño, pañales, extracción o crecimiento de tu bebé, y no incluimos anuncios, SDKs de analítica ni rastreadores de terceros.",
+            "Todos los perfiles del bebé y registros de cuidado se almacenan estrictamente en el dispositivo en SwiftData. Los resúmenes de temporizadores en pantalla de inicio/bloqueo y las preferencias de idioma permanecen locales en Apple UserDefaults y el contenedor App Group de CribNote (group.com.helpfulbench.babytracker)."
+          ]
+        },
+        {
+          "id": "permissions-sync",
+          "title": "2. Cero permisos de hardware y sincronización local entre cuidadores",
+          "body": [
+            "CribNote no solicita ningún permiso de hardware ni de rastreo: sin acceso a Cámara, Micrófono, Ubicación, Contactos, Fototeca ni HealthKit. Los recordatorios opcionales de tomas y ventanas de vigilia funcionan de forma local mediante iOS UserNotifications.",
+            "La Sincronización con pareja funciona sin nuestros servidores generando un paquete portátil .cribnote que compartes manualmente con otro cuidador mediante AirDrop, Mensajes, Archivos o iCloud Drive."
+          ]
+        },
+        {
+          "id": "pediatric-disclaimer",
+          "title": "3. Aviso informativo no médico",
+          "body": [
+            "Las ventanas de vigilia según la edad y los percentiles de referencia de crecimiento OMS de 0–24 meses (P3, mediana P50, P97) son solo herramientas informativas de referencia y no constituyen asesoramiento médico pediátrico, cribado ni diagnóstico. Consulta siempre con un pediatra calificado sobre la alimentación, el sueño o el crecimiento de tu hijo."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Compras con StoreKit 2, exportaciones y eliminación",
+          "body": [
+            "CribNote Pro (de por vida con Family Sharing o suscripción anual autorrenovable) se procesa únicamente a través de Apple StoreKit 2. Las suscripciones anuales se renuevan automáticamente salvo cancelación al menos 24 horas antes de la renovación en los ajustes de tu cuenta de Apple ID.",
+            "Los informes PDF para el pediatra, registros CSV y copias de seguridad JSON se crean en el dispositivo cuando los exportas. Puedes eliminar todos los registros del bebé cuando quieras en Ajustes o desinstalando la app."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Contacto",
+          "body": [
+            "¿Dudas sobre la privacidad en CribNote? Escribe a support@helpfulbench.com y te responderemos en un plazo de 2 días hábiles."
+          ]
+        }
+      ]
+    },
+    "aegisvault": {
+      "updated": "10 de diciembre de 2026",
+      "summary": [
+        "Bóveda CryptoKit AES-256-GCM",
+        "Face ID, PIN y Espacio señuelo",
+        "Cero servidores en la nube o rastreadores"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Bóveda cifrada local y cero rastreo",
+          "body": [
+            "AegisVault opera 100 % de forma local en tu iPhone, sin cuentas de usuario, sin servidores de bóveda en la nube, sin SDKs de analítica y sin rastreadores publicitarios.",
+            "Cada foto y video importado se cifra en el dispositivo usando criptografía Apple OS CryptoKit AES-256-GCM con claves protegidas por tu PIN y el Llavero del dispositivo. Un PIN señuelo opcional de Pro desbloquea un espacio secundario totalmente aislado con su propia clave de cifrado independiente. El estado de bloqueo del widget y los ajustes de idioma viven localmente en Apple UserDefaults y el contenedor App Group de AegisVault (group.com.helpfulbench.photovault)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Face ID, Fototeca y exportaciones temporales por hoja de compartir",
+          "body": [
+            "Face ID / Touch ID (LocalAuthentication) desbloquea tu bóveda local. El acceso a la Fototeca se utiliza únicamente para importar las fotos o videos que elijas y, solo si lo confirmas, eliminar los originales sin cifrar de Fotos de Apple.",
+            "Cuando compartes un elemento mediante la hoja de compartir de iOS, AegisVault prepara una copia temporal dentro de una carpeta protegida con FileProtectionType.complete y purga automáticamente las copias temporales cuando se cierra la hoja de compartir o se bloquea la bóveda. Los archivos de respaldo opcionales .aegisvault se cifran con una contraseña que tú eliges."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Compras con StoreKit 2 y eliminación",
+          "body": [
+            "AegisVault Pro (de por vida con Family Sharing o suscripción anual autorrenovable) se gestiona exclusivamente mediante Apple StoreKit 2. Las suscripciones anuales se renuevan automáticamente salvo cancelación al menos 24 horas antes de la renovación en los ajustes de tu cuenta de Apple ID.",
+            "Como AegisVault no tiene servidores y no puede restablecer un PIN o contraseña de respaldo olvidados, conserva en un lugar seguro una copia de tu PIN y de cualquier contraseña de archivo .aegisvault exportado. Desinstalar la app elimina la bóveda cifrada local."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Contacto",
+          "body": [
+            "¿Dudas sobre el cifrado o la privacidad de AegisVault? Escribe a support@helpfulbench.com y te responderemos en un plazo de 2 días hábiles."
+          ]
+        }
+      ]
+    },
+    "cuelens": {
+      "updated": "10 de diciembre de 2026",
+      "summary": [
+        "Voice Sync de voz en el dispositivo",
+        "Tomas de video locales en 1080p/4K",
+        "Cero OAuth en la nube o rastreadores"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Almacenamiento local de datos y cero rastreo",
+          "body": [
+            "CueLens no requiere registro, tokens de almacenamiento en la nube ni SDKs de rastreo o publicidad. Tus guiones, marcadores de entrada y tomas de video grabadas permanecen localmente en tu iPhone.",
+            "Las preferencias del estudio, los metadatos de acceso rápido del widget y el idioma elegido para la app se guardan estrictamente en el dispositivo en Apple UserDefaults y el contenedor App Group de CueLens (group.com.helpfulbench.teleprompter)."
+          ]
+        },
+        {
+          "id": "permissions",
+          "title": "2. Permisos de Cámara, Micrófono, Reconocimiento de voz y Fotos",
+          "body": [
+            "Los permisos de Cámara y Micrófono graban video en 1080p o 4K y audio directamente en tu iPhone detrás del teleprompter flotante.",
+            "El permiso de Reconocimiento de voz impulsa la coincidencia local mediante Apple SFSpeechRecognizer para que tu guion avance mientras hablas sin enviar audio de voz a servidores de terceros. El permiso de solo guardado en la Fototeca (NSPhotoLibraryAddUsageDescription) te permite exportar tomas terminadas a Fotos sin escanear tu biblioteca existente."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "3. Compras con StoreKit 2, exportaciones y eliminación",
+          "body": [
+            "CueLens Pro (de por vida con Family Sharing o suscripción anual autorrenovable) se factura exclusivamente mediante Apple StoreKit 2. Los planes anuales se renuevan automáticamente salvo cancelación al menos 24 horas antes de la renovación en los ajustes de tu cuenta de Apple ID.",
+            "Los guiones pueden exportarse localmente como copias en Markdown o JSON, y las tomas pueden exportarse a Fotos o eliminarse de forma individual en cualquier momento."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "4. Contacto",
+          "body": [
+            "¿Dudas sobre la privacidad en CueLens? Escribe a support@helpfulbench.com y te responderemos en un plazo de 2 días hábiles."
           ]
         }
       ]
@@ -149,7 +711,7 @@
   },
   "support": {
     "pulselog": {
-      "intro": "Ayuda con el escaneo del monitor, informes PDF para el médico, sincronización con Salud de Apple y restauración de compras Pro.",
+      "intro": "Ayuda con el escaneo del monitor, informes PDF para el médico, sincronización con Salud de Apple, 23 idiomas y restauración de compras Pro.",
       "groups": [
         {
           "title": "Primeros pasos y escaneo",
@@ -163,8 +725,8 @@
               "a": "No. Ninguna cámara o sensor óptico de iPhone puede medir la presión arterial de forma fiable. PulseLog registra lecturas tomadas con un tensiómetro de brazo físico."
             },
             {
-              "q": "¿Cómo cambio el idioma a vietnamita?",
-              "a": "Abre Ajustes dentro de PulseLog → Idioma y cambia entre Predeterminado del sistema, English y Tiếng Việt al instante sin reiniciar."
+              "q": "¿Cómo cambio el idioma de la app?",
+              "a": "Abre Ajustes dentro de PulseLog → Idioma para buscar y cambiar en vivo entre Predeterminado del sistema y 23 idiomas compatibles al instante sin reiniciar."
             }
           ]
         },
@@ -188,10 +750,10 @@
       ]
     },
     "closetcraft": {
-      "intro": "Ayuda con la eliminación de fondo gratuita, lienzo de conjuntos, equipaje para viajes y copias de seguridad del armario.",
+      "intro": "Ayuda con la eliminación de fondo gratuita, lienzo de conjuntos, equipaje para viajes, 23 idiomas y copias de seguridad del armario.",
       "groups": [
         {
-          "title": "Eliminación de fondo y armario",
+          "title": "Eliminación de fondo, armario e idioma",
           "items": [
             {
               "q": "¿Por qué el recorte de una prenda incluyó parte del fondo?",
@@ -200,6 +762,10 @@
             {
               "q": "¿Cómo edito un conjunto en el Lienzo?",
               "a": "Abre Conjuntos, toca un conjunto y elige Editar lienzo. Arrastra para mover, pellizca para cambiar el tamaño o girar, y usa Traer adelante / Enviar atrás para ordenar las capas."
+            },
+            {
+              "q": "¿Cómo cambio el idioma de la app?",
+              "a": "Abre Ajustes dentro de ClosetCraft → Idioma para buscar y cambiar en vivo entre Predeterminado del sistema y 23 idiomas compatibles sin reiniciar."
             }
           ]
         },
@@ -244,6 +810,347 @@
             {
               "q": "¿Cómo restauro Kanso Pro?",
               "a": "Abre Ajustes → Restaurar compras habiendo iniciado sesión con el Apple ID usado en tu compra."
+            }
+          ]
+        }
+      ]
+    },
+    "cleanroll": {
+      "intro": "Ayuda con detección de duplicados, rescate en la Papelera de revisión, permisos de Fototeca y restauración de Pro.",
+      "groups": [
+        {
+          "title": "Escaneo y seguridad de la Papelera de revisión",
+          "items": [
+            {
+              "q": "¿Las fotos borradas desaparecen de inmediato?",
+              "a": "No. CleanRoll guarda primero tus elecciones en una Papelera de revisión integrada donde puedes deshacerlas gratis en cualquier momento. Incluso tras confirmar el borrado, Fotos de Apple mueve los elementos eliminados a Eliminados recientemente durante 30 días."
+            },
+            {
+              "q": "¿Qué incluye el plan gratuito?",
+              "a": "El análisis completo de tu biblioteca en busca de duplicados, ráfagas, tomas borrosas, capturas de pantalla y videos grandes, además del rescate en la Papelera de revisión y 50 limpiezas al día son gratis y sin anuncios."
+            }
+          ]
+        },
+        {
+          "title": "Privacidad, idiomas y compras",
+          "items": [
+            {
+              "q": "¿CleanRoll sube mis fotos para buscar duplicados o tomas borrosas?",
+              "a": "Nunca. Todas las comprobaciones de similitud, nitidez y tamaño de archivo con Vision se ejecutan 100 % localmente en tu iPhone."
+            },
+            {
+              "q": "¿Cómo cambio de idioma o restauro CleanRoll Pro?",
+              "a": "Abre Ajustes → Idioma para elegir Predeterminado del sistema o cualquiera de los 23 idiomas, y toca Restaurar compras con tu Apple ID original para desbloquear Pro en un dispositivo nuevo."
+            }
+          ]
+        }
+      ]
+    },
+    "vaultscan": {
+      "intro": "Ayuda con el escaneo de documentos sin conexión, OCR en el dispositivo, contraseñas PDF, bloqueo con Face ID y Pro.",
+      "groups": [
+        {
+          "title": "Escaneo, OCR y exportaciones",
+          "items": [
+            {
+              "q": "¿Los PDF exportados gratis llevan marcas de agua?",
+              "a": "No. VaultScan te permite escanear, aplicar filtros y exportar PDF multipágina, JPEG, TXT y Markdown sin marcas de agua hasta 10 documentos y 3 páginas OCR por documento totalmente gratis."
+            },
+            {
+              "q": "¿El OCR funciona sin Wi-Fi ni datos móviles?",
+              "a": "Sí. VaultScan utiliza el reconocimiento de texto en el dispositivo de Apple Vision, así que escanear y buscar documentos funciona por completo sin conexión en modo Avión."
+            }
+          ]
+        },
+        {
+          "title": "Seguridad, idiomas y compras",
+          "items": [
+            {
+              "q": "¿Cómo bloqueo mis documentos con Face ID?",
+              "a": "Abre Ajustes dentro de VaultScan y activa el bloqueo con Face ID / Touch ID. Tus documentos también están protegidos por el cifrado de entorno aislado iOS FileProtectionType.complete."
+            },
+            {
+              "q": "¿Cómo cambio de idioma o restauro VaultScan Pro?",
+              "a": "Abre Ajustes → Idioma para ver Predeterminado del sistema + 23 idiomas, y usa Ajustes → Restaurar compras con el Apple ID que utilizaste originalmente."
+            }
+          ]
+        }
+      ]
+    },
+    "beamremote": {
+      "intro": "Ayuda con detección de TV por Wi-Fi, permisos de Red local, Wake-on-LAN y restauración de Pro.",
+      "groups": [
+        {
+          "title": "Conexión con tu televisor",
+          "items": [
+            {
+              "q": "¿Por qué no aparece mi Smart TV durante la búsqueda?",
+              "a": "Asegúrate de que tu iPhone y el TV estén en la misma red Wi-Fi de casa (no en una VLAN de invitados) y que el permiso Red local esté activado en Ajustes de iOS → BeamRemote. Algunos televisores también requieren activar el control IP / dispositivo móvil en los ajustes del TV."
+            },
+            {
+              "q": "¿Qué puedo usar gratis antes de mejorar a Pro?",
+              "a": "Todos los controles principales (Encendido, Volumen, Silencio, Canal, Cruceta, Seleccionar, Atrás, Inicio, Fuente y Reproducción) funcionan completamente gratis y sin anuncios para 1 TV, para que puedas comprobar la compatibilidad primero."
+            }
+          ]
+        },
+        {
+          "title": "Wake-on-LAN y compras",
+          "items": [
+            {
+              "q": "¿Cómo configuro Wake-on-LAN?",
+              "a": "Abre Ajustes del dispositivo de tu TV dentro de BeamRemote e introduce su dirección MAC de Ethernet o Wi-Fi (y activa el encendido por red inalámbrica o móvil en tu TV si lo requiere)."
+            },
+            {
+              "q": "¿Cómo cambio de idioma o restauro BeamRemote Pro?",
+              "a": "Abre Ajustes → Idioma para elegir entre Predeterminado del sistema + 23 idiomas, o toca Restaurar compras habiendo iniciado sesión con el Apple ID de tu compra."
+            }
+          ]
+        }
+      ]
+    },
+    "signalping": {
+      "intro": "Ayuda con el radar Bluetooth, calibración de potencia TX, pines opcionales de última ubicación en el mapa y Pro.",
+      "groups": [
+        {
+          "title": "Encontrar dispositivos Bluetooth perdidos",
+          "items": [
+            {
+              "q": "¿Por qué mi audífono perdido muestra un nombre genérico o desaparece dentro de su estuche?",
+              "a": "La mayoría de los audífonos entran en reposo al cerrar el estuche de carga, y CoreBluetooth de iOS utiliza identificadores UUID locales que protegen la privacidad. Camina despacio con el estuche abierto o el dispositivo encendido en un radio aproximado de 10 metros (30 pies)."
+            },
+            {
+              "q": "¿Tengo que dar permiso de Ubicación para escanear?",
+              "a": "No. El escaneo BLE en vivo y el sonar de distancia solo necesitan permiso de Bluetooth. La Ubicación es opcional y se usa únicamente cuando tocas \"Fijar pin de última ubicación\" en el mapa."
+            }
+          ]
+        },
+        {
+          "title": "Calibración y compras",
+          "items": [
+            {
+              "q": "¿En qué ayuda la calibración de potencia TX a 1 m?",
+              "a": "Sostén tu dispositivo conocido a 1 metro de distancia y toca Calibrar en el Inspector para que las estimaciones de distancia se adapten específicamente a tus audífonos, reloj o lápiz."
+            },
+            {
+              "q": "¿Cómo cambio de idioma o restauro SignalPing Pro?",
+              "a": "Ve a Ajustes → Idioma para Predeterminado del sistema + 23 idiomas, o toca Restaurar compras con tu Apple ID original."
+            }
+          ]
+        }
+      ]
+    },
+    "decibellab": {
+      "intro": "Ayuda con la medición en vivo dBA/dBC/dBZ, calibración del micrófono, límites de precisión e informes PDF de evidencia.",
+      "groups": [
+        {
+          "title": "Medición y calibración",
+          "items": [
+            {
+              "q": "¿Las lecturas de DecibelLab están certificadas para cumplimiento legal o seguridad laboral (OSHA)?",
+              "a": "No. DecibelLab usa el micrófono MEMS integrado de tu iPhone más cualquier compensación de calibración que configures. Está pensado para referencia personal, ambiental e informativa, no para cumplimiento legal certificado de Clase 1 o Clase 2."
+            },
+            {
+              "q": "¿DecibelLab graba o guarda el audio del micrófono?",
+              "a": "Nunca. Los búferes de audio se analizan matemáticamente en memoria temporal para calcular los decibelios y espectros FFT, y se descartan al instante."
+            }
+          ]
+        },
+        {
+          "title": "Calibración, idiomas y compras",
+          "items": [
+            {
+              "q": "¿Cómo calibro el micrófono de mi iPhone?",
+              "a": "Compara contra un medidor de referencia en una habitación estable y ajusta la compensación de calibración del micrófono (-15 dB a +15 dB) en Ajustes o en el panel del medidor."
+            },
+            {
+              "q": "¿Cómo cambio de idioma o restauro DecibelLab Pro?",
+              "a": "Abre Ajustes → Idioma (Predeterminado del sistema + 23 idiomas) o toca Restaurar compras con el Apple ID usado en tu compra."
+            }
+          ]
+        }
+      ]
+    },
+    "clipslim": {
+      "intro": "Ayuda con la compresión de video individual y por lotes, preajustes, seguridad de los archivos originales y restauración de Pro.",
+      "groups": [
+        {
+          "title": "Compresión y seguridad del video",
+          "items": [
+            {
+              "q": "¿ClipSlim sobrescribe o borra mi video original?",
+              "a": "No. ClipSlim comprime una copia nueva localmente mediante Apple AVFoundation y guarda el resultado comprimido en Fotos manteniendo tu original intacto, salvo que elijas borrarlo explícitamente."
+            },
+            {
+              "q": "¿Por qué un clip muy corto o ya comprimido se redujo menos?",
+              "a": "Los videos ya codificados a tasas de bits bajas o de duración muy corta tienen menos datos redundantes por recortar. Revisa el tamaño estimado de salida antes de comprimir."
+            }
+          ]
+        },
+        {
+          "title": "Uso sin conexión, idiomas y compras",
+          "items": [
+            {
+              "q": "¿Todos los preajustes para un solo video son gratuitos?",
+              "a": "Sí. Los 4 preajustes para video individual funcionan totalmente gratis sin conexión, sin anuncios y sin marcas de agua. Pro desbloquea colas por lotes y controles de exportación personalizados."
+            },
+            {
+              "q": "¿Cómo cambio de idioma o restauro ClipSlim Pro?",
+              "a": "Abre Ajustes → Idioma para Predeterminado del sistema + 23 idiomas, y toca Restaurar compras en cualquier momento con tu Apple ID original."
+            }
+          ]
+        }
+      ]
+    },
+    "hushdrift": {
+      "intro": "Ayuda con generadores de sonido procedurales, mezclas multicapa, temporizadores para dormir, audio en segundo plano y Pro.",
+      "groups": [
+        {
+          "title": "Audio procedural y temporizador de sueño",
+          "items": [
+            {
+              "q": "¿Por qué HushDrift no tiene cortes audibles al repetirse?",
+              "a": "En lugar de repetir clips MP3 cortos en bucle, HushDrift sintetiza en vivo en RAM ruido Blanco, Rosa, Marrón, Verde y sonidos de Ventilador, Lluvia, Océano, Cabina y Latido."
+            },
+            {
+              "q": "¿El audio seguirá reproduciéndose si bloqueo mi iPhone?",
+              "a": "Sí. HushDrift usa audio en segundo plano de iOS y admite controles multimedia en la pantalla de bloqueo junto con temporizadores de apagado con desvanecimiento suave."
+            }
+          ]
+        },
+        {
+          "title": "Privacidad, idiomas y compras",
+          "items": [
+            {
+              "q": "¿HushDrift requiere acceso al micrófono o algún permiso de hardware?",
+              "a": "No. HushDrift no solicita ningún permiso de hardware ni de rastreo y funciona 100 % sin conexión."
+            },
+            {
+              "q": "¿Cómo cambio de idioma o restauro HushDrift Pro?",
+              "a": "Abre Ajustes → Idioma (Predeterminado del sistema + 23 idiomas) o toca Restaurar compras con el Apple ID de tu compra."
+            }
+          ]
+        }
+      ]
+    },
+    "shiftledger": {
+      "intro": "Ayuda con el control horario de turnos, estimaciones de horas extra e impuestos, geocercas opcionales, hojas CSV/PDF y Pro.",
+      "groups": [
+        {
+          "title": "Turnos, geocercas y estimaciones",
+          "items": [
+            {
+              "q": "¿Debo activar la Ubicación para fichar entrada y salida?",
+              "a": "No. El fichaje manual de entrada/salida, los descansos y el cálculo de horas extra funcionan sin permiso de Ubicación. La ubicación es opcional y solo se usa si activas los recordatorios por geocerca en tu lugar de trabajo con Pro."
+            },
+            {
+              "q": "¿Las cifras de pago neto e impuestos son datos oficiales de nómina?",
+              "a": "No. Las cifras de horas extra e impuestos son estimaciones calculadas con las tarifas y deducciones que tú configuras. Verifica siempre tus recibos con las nóminas oficiales de tu empleador."
+            }
+          ]
+        },
+        {
+          "title": "Copias de seguridad, idiomas y compras",
+          "items": [
+            {
+              "q": "¿Cómo exporto una hoja de horas en PDF o CSV?",
+              "a": "En Pro, abre Informes salariales o Hojas de horas y toca \"Exportar hoja de horas PDF\" o \"Exportar CSV\", o crea una copia JSON sin pérdidas en Ajustes."
+            },
+            {
+              "q": "¿Cómo cambio de idioma o restauro ShiftLedger Pro?",
+              "a": "Abre Ajustes → Idioma para Predeterminado del sistema + 23 idiomas, y toca Restaurar compras con tu Apple ID original."
+            }
+          ]
+        }
+      ]
+    },
+    "cribnote": {
+      "intro": "Ayuda con temporizadores de tomas y sueño, tablas de crecimiento de la OMS, Sincronización con pareja sin servidor, PDF para el pediatra y Pro.",
+      "groups": [
+        {
+          "title": "Registro, tablas de la OMS y Sincronización con pareja",
+          "items": [
+            {
+              "q": "¿Los percentiles de crecimiento de la OMS y las ventanas de vigilia son consejo médico?",
+              "a": "No. Los percentiles de la OMS de 0–24 meses (P3, P50, P97) y las ventanas de vigilia según la edad son solo herramientas informativas de referencia. Consulta con tu pediatra para cualquier diagnóstico o consejo médico."
+            },
+            {
+              "q": "¿Cómo funciona la Sincronización con pareja sin servidores?",
+              "a": "Con CribNote Pro, exporta un paquete portátil .cribnote y envíalo por AirDrop, Mensajes o iCloud Drive. Tu pareja abre o importa el archivo para combinar los registros limpiamente sin ninguna cuenta en la nube."
+            }
+          ]
+        },
+        {
+          "title": "Plan gratuito, idiomas y compras",
+          "items": [
+            {
+              "q": "¿Qué permanece gratis para siempre en CribNote?",
+              "a": "El registro ilimitado de tomas, sueño, pañales, extracción y crecimiento para 1 perfil de bebé permanece gratis para siempre y sin anuncios."
+            },
+            {
+              "q": "¿Cómo cambio de idioma o restauro CribNote Pro?",
+              "a": "Abre Ajustes → Idioma (Predeterminado del sistema + 23 idiomas) o toca Restaurar compras con el Apple ID de tu compra."
+            }
+          ]
+        }
+      ]
+    },
+    "aegisvault": {
+      "intro": "Ayuda con el cifrado AES-256, Face ID, PIN señuelo de doble bóveda, copias .aegisvault y restauración de Pro.",
+      "groups": [
+        {
+          "title": "Cifrado, PIN señuelo y copias de seguridad",
+          "items": [
+            {
+              "q": "¿Cómo funciona el PIN señuelo de doble bóveda?",
+              "a": "En Pro, configurar un PIN señuelo distinto (con la misma longitud que tu PIN principal) abre una bóveda secundaria aislada con su propia clave de cifrado y cero acceso a tus elementos principales."
+            },
+            {
+              "q": "¿Puede HelpfulBench restablecer mi PIN si lo olvido?",
+              "a": "No. Como AegisVault cifra todo localmente sin servidores ni cuentas, no podemos recuperar PINs olvidados ni contraseñas de copias .aegisvault. Guarda en un lugar seguro una copia de tus credenciales y archivos."
+            }
+          ]
+        },
+        {
+          "title": "Plan gratuito, idiomas y compras",
+          "items": [
+            {
+              "q": "¿Qué es gratis para siempre en AegisVault?",
+              "a": "Hasta 50 elementos cifrados, 2 álbumes, el bloqueo con Face ID / PIN y la Cortina de privacidad instantánea en el selector de apps permanecen gratis para siempre y sin anuncios."
+            },
+            {
+              "q": "¿Cómo cambio de idioma o restauro AegisVault Pro?",
+              "a": "Abre Ajustes → Idioma (Predeterminado del sistema + 23 idiomas) o toca Restaurar compras con el Apple ID usado para tu compra."
+            }
+          ]
+        }
+      ]
+    },
+    "cuelens": {
+      "intro": "Ayuda con desplazamiento por Voice Sync, tomas de video en 1080p/4K, importación de guiones, controles Bluetooth y Pro.",
+      "groups": [
+        {
+          "title": "Teleprompter y Voice Sync",
+          "items": [
+            {
+              "q": "¿Voice Sync envía mi audio a servidores de transcripción en la nube?",
+              "a": "No. CueLens utiliza el reconocimiento local SFSpeechRecognizer de Apple para que tu guion siga tu ritmo al hablar en el propio dispositivo, con pausa automática en los silencios."
+            },
+            {
+              "q": "¿Qué formatos de archivo puedo importar localmente?",
+              "a": "Puedes importar guiones .txt, .md, .rtf y .pdf directamente desde Archivos o iCloud Drive, con grabación en 1080p, guardado de tomas y pasos de velocidad de 1 PPM gratis hasta para 5 guiones."
+            }
+          ]
+        },
+        {
+          "title": "Exportación a Fotos, idiomas y compras",
+          "items": [
+            {
+              "q": "¿Por qué CueLens pide solo permiso de solo guardado en Fotos?",
+              "a": "CueLens solo necesita permiso para guardar tus tomas de video terminadas en tu Fototeca; nunca lee tus fotos existentes."
+            },
+            {
+              "q": "¿Cómo cambio de idioma o restauro CueLens Pro?",
+              "a": "Abre Ajustes → Idioma para Predeterminado del sistema + 23 idiomas, y toca Restaurar compras en cualquier momento con tu Apple ID original."
             }
           ]
         }

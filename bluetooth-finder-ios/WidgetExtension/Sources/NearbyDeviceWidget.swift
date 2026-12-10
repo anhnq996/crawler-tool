@@ -44,6 +44,7 @@ public struct NearbyDeviceWidget: Widget {
 }
 
 private struct NearbyDeviceWidgetEntryView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.widgetFamily) private var family
     let entry: NearbyDeviceTimelineEntry
 
@@ -92,21 +93,22 @@ private struct NearbyDeviceWidgetEntryView: View {
                 Image(systemName: pinnedDevice?.category.sfSymbol ?? "dot.radiowaves.left.and.right")
                     .font(.headline)
                     .foregroundStyle(accentColor)
+                    .accessibilityHidden(true)
                 Spacer()
-                Text(pinnedDevice?.category.shortLabel ?? L10n.tr("Radar"))
+                Text(pinnedDevice?.category.shortLabel(locale: locale) ?? L10n.tr("Radar", locale: locale))
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.72))
             }
 
             Spacer(minLength: 0)
 
-            Text(pinnedDevice?.name ?? L10n.tr("Scan Nearby BLE"))
+            Text(pinnedDevice?.name ?? L10n.tr("Scan Nearby BLE", locale: locale))
                 .font(.system(.subheadline, design: .rounded).weight(.bold))
                 .foregroundStyle(.white)
                 .lineLimit(2)
 
-            Text(pinnedDevice?.displaySubtitle(useMetric: entry.snapshot.usesMetricUnits, locale: L10n.activeLocale)
-                 ?? L10n.tr("%d nearby detected", entry.snapshot.nearbyCount))
+            Text(pinnedDevice?.displaySubtitle(useMetric: entry.snapshot.usesMetricUnits, locale: locale)
+                 ?? L10n.tr("%d nearby detected", locale: locale, arguments: [entry.snapshot.nearbyCount]))
                 .font(.caption2)
                 .foregroundStyle(.white.opacity(0.75))
                 .lineLimit(1)
@@ -120,14 +122,15 @@ private struct NearbyDeviceWidgetEntryView: View {
                 Image(systemName: pinnedDevice?.category.sfSymbol ?? "dot.radiowaves.left.and.right")
                     .font(.title3)
                     .foregroundStyle(accentColor)
+                    .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(pinnedDevice?.name ?? L10n.tr("Scan Nearby BLE"))
+                    Text(pinnedDevice?.name ?? L10n.tr("Scan Nearby BLE", locale: locale))
                         .font(.system(.headline, design: .rounded).weight(.bold))
                         .foregroundStyle(.white)
                         .lineLimit(1)
-                    Text(pinnedDevice?.displaySubtitle(useMetric: entry.snapshot.usesMetricUnits, locale: L10n.activeLocale)
-                         ?? L10n.tr("%d saved device(s)", entry.snapshot.savedDeviceCount))
+                    Text(pinnedDevice?.displaySubtitle(useMetric: entry.snapshot.usesMetricUnits, locale: locale)
+                         ?? L10n.tr("%d saved device(s)", locale: locale, arguments: [entry.snapshot.savedDeviceCount]))
                         .font(.caption2)
                         .foregroundStyle(.white.opacity(0.75))
                         .lineLimit(1)
@@ -137,17 +140,17 @@ private struct NearbyDeviceWidgetEntryView: View {
 
             HStack(spacing: 8) {
                 quickLinkTile(
-                    title: L10n.tr("Find"),
+                    title: L10n.tr("Find", locale: locale),
                     symbol: "dot.radiowaves.left.and.right",
                     url: pinnedDevice.map { AppConstants.deepLinkDeviceURL(for: $0.id) } ?? AppConstants.deepLinkRadarURL
                 )
                 quickLinkTile(
-                    title: L10n.tr("Saved"),
+                    title: L10n.tr("Saved", locale: locale),
                     symbol: "bookmark.fill",
                     url: AppConstants.deepLinkSavedURL
                 )
                 quickLinkTile(
-                    title: L10n.tr("Inspector"),
+                    title: L10n.tr("Inspector", locale: locale),
                     symbol: "waveform.path.ecg",
                     url: AppConstants.deepLinkInspectorURL
                 )
@@ -160,6 +163,7 @@ private struct NearbyDeviceWidgetEntryView: View {
             VStack(spacing: 4) {
                 Image(systemName: symbol)
                     .font(.subheadline.weight(.semibold))
+                    .accessibilityHidden(true)
                 Text(title)
                     .font(.caption2.weight(.medium))
                     .lineLimit(1)
@@ -176,6 +180,7 @@ private struct NearbyDeviceWidgetEntryView: View {
             AccessoryWidgetBackground()
             Image(systemName: pinnedDevice?.category.sfSymbol ?? "dot.radiowaves.left.and.right")
                 .font(.title3)
+                .accessibilityLabel(pinnedDevice?.name ?? L10n.tr("Radar", locale: locale))
         }
         .widgetURL(pinnedDevice.map { AppConstants.deepLinkDeviceURL(for: $0.id) } ?? AppConstants.deepLinkRadarURL)
     }
@@ -185,8 +190,8 @@ private struct NearbyDeviceWidgetEntryView: View {
             Label(pinnedDevice?.name ?? AppConstants.appName, systemImage: "dot.radiowaves.left.and.right")
                 .font(.caption.weight(.bold))
                 .lineLimit(1)
-            Text(pinnedDevice?.displaySubtitle(useMetric: entry.snapshot.usesMetricUnits, locale: L10n.activeLocale)
-                 ?? L10n.tr("Tap to open radar"))
+            Text(pinnedDevice?.displaySubtitle(useMetric: entry.snapshot.usesMetricUnits, locale: locale)
+                 ?? L10n.tr("Tap to open radar", locale: locale))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)

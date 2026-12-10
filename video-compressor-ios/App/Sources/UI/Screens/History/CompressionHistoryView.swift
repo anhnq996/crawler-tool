@@ -10,6 +10,7 @@ private struct DailySavingsPoint: Identifiable {
 }
 
 public struct CompressionHistoryView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -110,7 +111,7 @@ public struct CompressionHistoryView: View {
                         .fill(ThemeColors.brandPrimary.opacity(0.14))
                         .frame(width: 96, height: 96)
                     Image(systemName: "chart.bar.doc.horizontal.fill")
-                        .font(.system(size: 42))
+                        .font(.largeTitle)
                         .foregroundStyle(ThemeColors.brandPrimary)
                 }
 

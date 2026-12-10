@@ -200,7 +200,7 @@ struct InsightsView: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(ThemeColors.textSecondary)
                     Text(CurrencyFormatting.format(totalSavedAnnualBase, currencyCode: preferences.baseCurrencyCode, locale: locale))
-                        .font(.system(size: 30, weight: .bold, design: .rounded))
+                        .font(KansoTypography.heroAmountCompact)
                         .monospacedDigit()
                         .foregroundStyle(ThemeColors.urgencySafe)
                         .lineLimit(1)

@@ -1,6 +1,9 @@
 import SwiftUI
 
 public struct RadarSweepCanvas: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.locale) private var locale
+
     public let devices: [DiscoveredBLEDevice]
     public let isScanning: Bool
 
@@ -10,9 +13,11 @@ public struct RadarSweepCanvas: View {
     }
 
     public var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: !isScanning)) { timeline in
+        let shouldAnimate = isScanning && !reduceMotion
+
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: !shouldAnimate)) { timeline in
             let elapsed = timeline.date.timeIntervalSinceReferenceDate
-            let sweepAngleRadians = isScanning ? (elapsed * 1.4).truncatingRemainder(dividingBy: 2.0 * Double.pi) : -0.45
+            let sweepAngleRadians = shouldAnimate ? (elapsed * 1.4).truncatingRemainder(dividingBy: 2.0 * Double.pi) : -0.45
 
             Canvas { context, size in
                 let center = CGPoint(x: size.width / 2.0, y: size.height / 2.0)
@@ -37,8 +42,8 @@ public struct RadarSweepCanvas: View {
                 crosshair.addLine(to: CGPoint(x: center.x, y: center.y + maxRadius))
                 context.stroke(crosshair, with: .color(ThemeColors.brandPrimary.opacity(0.14)), lineWidth: 1)
 
-                // Rotating sweep wedge when actively scanning
-                if isScanning {
+                // Rotating sweep wedge when actively scanning and Reduce Motion is off
+                if shouldAnimate {
                     let wedgeSpan = 0.85
                     var wedge = Path()
                     wedge.move(to: center)
@@ -97,5 +102,8 @@ public struct RadarSweepCanvas: View {
                 context.fill(Path(ellipseIn: originRect), with: .color(ThemeColors.brandPrimary))
             }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(L10n.tr("SignalPing Radar", locale: locale))
+        .accessibilityValue(L10n.tr("%d nearby BLE signal(s) detected", locale: locale, arguments: [devices.count]))
     }
 }

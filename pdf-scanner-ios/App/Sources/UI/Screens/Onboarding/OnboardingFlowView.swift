@@ -2,6 +2,8 @@ import SwiftData
 import SwiftUI
 
 public struct OnboardingFlowView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -18,9 +20,9 @@ public struct OnboardingFlowView: View {
 
             VStack(spacing: 0) {
                 HStack {
-                    OfflineBadgePill(text: L10n.tr("100% Offline · Zero Cloud"))
+                    OfflineBadgePill(text: L10n.tr("100% Offline · Zero Cloud", locale: locale))
                     Spacer()
-                    Button(L10n.tr("Load Sample Docs")) {
+                    Button(L10n.tr("Load Sample Docs", locale: locale)) {
                         launchWithSampleDocs()
                     }
                     .font(AppTypography.cardTitle)
@@ -40,11 +42,15 @@ public struct OnboardingFlowView: View {
                     if currentPage < 2 {
                         Button {
                             HapticEngine.impact(.light)
-                            withAnimation {
+                            if reduceMotion {
                                 currentPage += 1
+                            } else {
+                                withAnimation(.easeInOut(duration: 0.25)) {
+                                    currentPage += 1
+                                }
                             }
                         } label: {
-                            Text(L10n.tr("Continue"))
+                            Text(L10n.tr("Continue", locale: locale))
                                 .font(AppTypography.sectionHeader)
                                 .foregroundStyle(.white)
                                 .frame(maxWidth: .infinity)
@@ -56,7 +62,7 @@ public struct OnboardingFlowView: View {
                             HapticEngine.success()
                             startScanningNow()
                         } label: {
-                            Label(L10n.tr("Scan First Document"), systemImage: "doc.viewfinder.fill")
+                            Label(L10n.tr("Scan First Document", locale: locale), systemImage: "doc.viewfinder.fill")
                                 .font(AppTypography.sectionHeader)
                                 .foregroundStyle(.white)
                                 .frame(maxWidth: .infinity)
@@ -68,7 +74,7 @@ public struct OnboardingFlowView: View {
                             HapticEngine.impact(.light)
                             launchWithSampleDocs()
                         } label: {
-                            Text(L10n.tr("Explore with Sample Documents"))
+                            Text(L10n.tr("Explore with Sample Documents", locale: locale))
                                 .font(AppTypography.cardTitle)
                                 .foregroundStyle(ThemeColors.textPrimary)
                                 .frame(maxWidth: .infinity)
@@ -95,17 +101,19 @@ public struct OnboardingFlowView: View {
                     .fill(ThemeColors.brandPrimary.opacity(0.12))
                     .frame(width: 120, height: 120)
                 Image(systemName: "doc.viewfinder.fill")
-                    .font(.system(size: 54, weight: .semibold))
+                    .font(.largeTitle.weight(.semibold))
+                    .imageScale(.large)
                     .foregroundStyle(ThemeColors.brandPrimary)
+                    .accessibilityHidden(true)
             }
 
             VStack(spacing: 12) {
-                Text(L10n.tr("Scan & Export Clean PDFs — Zero Ads, Zero Subscriptions Forced"))
+                Text(L10n.tr("Scan & Export Clean PDFs — Zero Ads, Zero Subscriptions Forced", locale: locale))
                     .font(.system(.title, design: .default).weight(.bold))
                     .multilineTextAlignment(.center)
                     .foregroundStyle(ThemeColors.textPrimary)
 
-                Text(L10n.tr("Capture crisp multi-page documents, apply Magic Color or Crisp filters, and export watermark-free PDFs up to 10 documents completely free offline."))
+                Text(L10n.tr("Capture crisp multi-page documents, apply Magic Color or Crisp filters, and export watermark-free PDFs up to 10 documents completely free offline.", locale: locale))
                     .font(AppTypography.body)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(ThemeColors.textSecondary)
@@ -119,27 +127,27 @@ public struct OnboardingFlowView: View {
     private var featuresPage: some View {
         VStack(alignment: .leading, spacing: 18) {
             Spacer()
-            Text(L10n.tr("Built Without Export Traps"))
+            Text(L10n.tr("Built Without Export Traps", locale: locale))
                 .font(.system(.title2, design: .default).weight(.bold))
                 .foregroundStyle(ThemeColors.textPrimary)
 
             onboardingRow(
                 icon: "checkmark.seal.fill",
                 color: ThemeColors.emeraldOffline,
-                title: L10n.tr("Honest Free Tier · Zero Watermarks"),
-                detail: L10n.tr("Export clean multi-page PDFs, JPEGs, and text for up to 10 saved documents plus 3 OCR pages per document free forever.")
+                title: L10n.tr("Honest Free Tier · Zero Watermarks", locale: locale),
+                detail: L10n.tr("Export clean multi-page PDFs, JPEGs, and text for up to 10 saved documents plus 3 OCR pages per document free forever.", locale: locale)
             )
             onboardingRow(
                 icon: "doc.text.magnifyingglass",
                 color: ThemeColors.amberSeal,
-                title: L10n.tr("On-Device Apple Vision OCR"),
-                detail: L10n.tr("Search inside scanned contracts, invoices, and receipts in English and Vietnamese without uploading a single pixel.")
+                title: L10n.tr("On-Device Apple Vision OCR", locale: locale),
+                detail: L10n.tr("Search inside scanned contracts, invoices, and receipts across supported languages without uploading a single pixel.", locale: locale)
             )
             onboardingRow(
                 icon: "signature",
                 color: ThemeColors.brandPrimary,
-                title: L10n.tr("Sign, Encrypt & Merge"),
-                detail: L10n.tr("Optional Pro Lifetime unlocks unlimited scans, Searchable OCR PDFs, password encryption, signature flattening, and Face ID lock.")
+                title: L10n.tr("Sign, Encrypt & Merge", locale: locale),
+                detail: L10n.tr("Optional Pro Lifetime unlocks unlimited scans, Searchable OCR PDFs, password encryption, signature flattening, and Face ID lock.", locale: locale)
             )
             Spacer()
         }
@@ -154,17 +162,19 @@ public struct OnboardingFlowView: View {
                     .fill(ThemeColors.emeraldOffline.opacity(0.14))
                     .frame(width: 112, height: 112)
                 Image(systemName: "lock.shield.fill")
-                    .font(.system(size: 46, weight: .semibold))
+                    .font(.largeTitle.weight(.semibold))
+                    .imageScale(.large)
                     .foregroundStyle(ThemeColors.emeraldOffline)
+                    .accessibilityHidden(true)
             }
 
             VStack(spacing: 12) {
-                Text(L10n.tr("Zero Cloud. Zero Accounts. File-Level Encryption."))
+                Text(L10n.tr("Zero Cloud. Zero Accounts. File-Level Encryption.", locale: locale))
                     .font(.system(.title2, design: .default).weight(.bold))
                     .multilineTextAlignment(.center)
                     .foregroundStyle(ThemeColors.textPrimary)
 
-                Text(L10n.tr("Your scans are stored inside iOS complete-protection sandbox storage and processed exclusively on-device using CoreImage, Vision, and PDFKit."))
+                Text(L10n.tr("Your scans are stored inside iOS complete-protection sandbox storage and processed exclusively on-device using CoreImage, Vision, and PDFKit.", locale: locale))
                     .font(AppTypography.body)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(ThemeColors.textSecondary)
@@ -174,7 +184,8 @@ public struct OnboardingFlowView: View {
                 HStack(spacing: 12) {
                     Image(systemName: "airplane")
                         .foregroundStyle(ThemeColors.emeraldOffline)
-                    Text(L10n.tr("Works 100% in Airplane Mode — no network calls, no analytics SDKs, no ads."))
+                        .accessibilityHidden(true)
+                    Text(L10n.tr("Works 100% in Airplane Mode — no network calls, no analytics SDKs, no ads.", locale: locale))
                         .font(AppTypography.caption)
                         .foregroundStyle(ThemeColors.textSecondary)
                 }
@@ -191,6 +202,7 @@ public struct OnboardingFlowView: View {
                     .font(.title3)
                     .foregroundStyle(color)
                     .frame(width: 28)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title)
                         .font(AppTypography.sectionHeader)

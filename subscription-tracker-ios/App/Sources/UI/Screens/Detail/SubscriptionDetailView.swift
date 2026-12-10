@@ -134,7 +134,7 @@ struct SubscriptionDetailView: View {
                         .foregroundStyle(ThemeColors.textSecondary)
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
                         Text(CurrencyFormatting.format(item.amount, currencyCode: item.currencyCode, locale: locale))
-                            .font(.system(size: 30, weight: .bold, design: .rounded))
+                            .font(KansoTypography.heroAmountCompact)
                             .monospacedDigit()
                             .foregroundStyle(ThemeColors.textPrimary)
                             .minimumScaleFactor(0.65)

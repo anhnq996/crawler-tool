@@ -21,17 +21,21 @@ public final class BiometricLockService {
     }
 
     public var biometryDisplayName: String {
+        biometryDisplayName(locale: L10n.activeLocale)
+    }
+
+    public func biometryDisplayName(locale: Locale) -> String {
         switch availableBiometryType {
         case .faceID:
-            return L10n.tr("Face ID")
+            return L10n.tr("Face ID", locale: locale)
         case .touchID:
-            return L10n.tr("Touch ID")
+            return L10n.tr("Touch ID", locale: locale)
         case .opticID:
-            return L10n.tr("Optic ID")
+            return L10n.tr("Optic ID", locale: locale)
         case .none:
-            return L10n.tr("Device Passcode")
+            return L10n.tr("Device Passcode", locale: locale)
         @unknown default:
-            return L10n.tr("Biometrics")
+            return L10n.tr("Biometrics", locale: locale)
         }
     }
 

@@ -71,6 +71,9 @@ public final class RokuECPClient: TVProtocolDriver {
         }
 
         for url in urls {
+            guard isConnected, !Task.isCancelled else {
+                throw TVDriverError.notConnected
+            }
             var request = URLRequest(url: url)
             request.httpMethod = "POST"
             request.timeoutInterval = 3.0

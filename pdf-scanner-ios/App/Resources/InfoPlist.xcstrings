@@ -1,78 +1,582 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "CFBundleDisplayName" : {
-      "comment" : "Home screen display name for VaultScan",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "VaultScan"
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "Home screen display name for VaultScan",
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "VaultScan"
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan"
           }
         }
       }
     },
-    "NSCameraUsageDescription" : {
-      "comment" : "Camera permission for offline document scanning",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "VaultScan uses your camera solely to scan physical documents locally on your device. Scans never leave your iPhone unless you export them."
+    "NSCameraUsageDescription": {
+      "comment": "Camera permission for offline document scanning",
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan používá fotoaparát výhradně ke skenování papírových dokumentů lokálně ve vašem zařízení. Skeny nikdy neopustí váš iPhone, pokud je neexportujete."
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "VaultScan chỉ dùng camera để quét tài liệu trực tiếp trên thiết bị. Bản quét không bao giờ rời khỏi iPhone trừ khi bạn chủ động xuất tệp."
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan bruger udelukkende dit kamera til at scanne fysiske dokumenter lokalt på din enhed. Scanninger forlader aldrig din iPhone, medmindre du eksporterer dem."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan verwendet deine Kamera ausschließlich zum lokalen Scannen von Papierdokumenten auf deinem Gerät. Scans verlassen dein iPhone nur, wenn du sie exportierst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan uses your camera solely to scan physical documents locally on your device. Scans never leave your iPhone unless you export them."
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan uses your camera solely to scan physical documents locally on your device. Scans never leave your iPhone unless you export them."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan usa tu cámara únicamente para escanear documentos físicos de forma local en tu dispositivo. Los escaneos nunca salen de tu iPhone a menos que los exportes."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan käyttää kameraasi yksinomaan fyysisten asiakirjojen skannaamiseen paikallisesti laitteellasi. Skannaukset eivät koskaan poistu iPhonestasi, ellet itse vie niitä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan utilise votre appareil photo uniquement pour numériser des documents localement sur votre appareil. Vos scans ne quittent jamais votre iPhone, sauf si vous les exportez."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan menggunakan kamera Anda hanya untuk memindai dokumen fisik secara lokal di perangkat Anda. Hasil pindaian tidak pernah meninggalkan iPhone Anda kecuali jika Anda mengekspornya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan usa la fotocamera esclusivamente per scansionare documenti fisici localmente sul dispositivo. Le scansioni non lasciano mai il tuo iPhone a meno che tu non le esporti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScanは、デバイス上で紙の書類をローカルにスキャンする目的でのみカメラを使用します。書き出さない限り、スキャンデータがiPhoneの外部に送信されることはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan은 기기 내에서 종이 문서를 로컬로 스캔하기 위해서만 카메라를 사용합니다. 사용자가 내보내지 않는 한 스캔한 문서는 iPhone 밖으로 전송되지 않습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan bruker kameraet ditt utelukkende til å skanne fysiske dokumenter lokalt på enheten. Skanninger forlater aldri iPhonen din med mindre du eksporterer dem."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan gebruikt je camera uitsluitend om fysieke documenten lokaal op je apparaat te scannen. Scans verlaten je iPhone nooit tenzij je ze zelf exporteert."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan używa aparatu wyłącznie do lokalnego skanowania dokumentów na Twoim urządzeniu. Skany nigdy nie opuszczają urządzenia iPhone, chyba że je wyeksportujesz."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O VaultScan usa sua câmera apenas para escanear documentos físicos localmente no seu dispositivo. Os escaneamentos nunca saem do seu iPhone, a menos que você os exporte."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O VaultScan utiliza a câmara exclusivamente para digitalizar documentos físicos localmente no seu dispositivo. As digitalizações nunca saem do iPhone, a menos que as exporte."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan använder din kamera enbart för att skanna fysiska dokument lokalt på enheten. Skanningar lämnar aldrig din iPhone om du inte själv exporterar dem."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan ใช้กล้องของคุณเพื่อสแกนเอกสารจริงบนอุปกรณ์ของคุณเท่านั้น งานสแกนจะไม่ออกจาก iPhone ของคุณเว้นแต่คุณจะส่งออกด้วยตนเอง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan, kameranızı yalnızca fiziksel belgeleri aygıtınızda yerel olarak taramak için kullanır. Siz dışa aktarmadığınız sürece taramalar asla iPhone'unuzdan dışarı çıkmaz."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan chỉ dùng camera để quét tài liệu trực tiếp trên thiết bị. Bản quét không bao giờ rời khỏi iPhone trừ khi bạn chủ động xuất tệp."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan 仅使用相机在您的设备本地扫描纸质文档。除非您主动导出，否则扫描件绝不会离开您的 iPhone。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan 僅使用相機在您的裝置本機掃描紙本文件。除非您主動匯出，否則掃描檔絕不會離開您的 iPhone。"
           }
         }
       }
     },
-    "NSFaceIDUsageDescription" : {
-      "comment" : "Face ID / Touch ID permission to lock the local document vault",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "VaultScan uses Face ID or Touch ID to lock your local document vault on this device."
+    "NSFaceIDUsageDescription": {
+      "comment": "Face ID / Touch ID permission to lock the local document vault",
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan používá Face ID nebo Touch ID k uzamčení vašeho místního trezoru dokumentů v tomto zařízení."
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "VaultScan dùng Face ID hoặc Touch ID để khóa kho tài liệu cục bộ trên thiết bị này."
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan bruger Face ID eller Touch ID til at låse din lokale dokumentboks på denne enhed."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan verwendet Face ID oder Touch ID, um deinen lokalen Dokumententresor auf diesem Gerät zu sperren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan uses Face ID or Touch ID to lock your local document vault on this device."
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan uses Face ID or Touch ID to lock your local document vault on this device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan usa Face ID o Touch ID para bloquear tu bóveda local de documentos en este dispositivo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan käyttää Face ID:tä tai Touch ID:tä paikallisen asiakirjaholvisi lukitsemiseen tällä laitteella."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan utilise Face ID ou Touch ID pour verrouiller votre coffre de documents local sur cet appareil."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan menggunakan Face ID atau Touch ID untuk mengunci brankas dokumen lokal di perangkat ini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan usa Face ID o Touch ID per bloccare la tua cassaforte locale dei documenti su questo dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScanは、このデバイス上のローカル書類保管庫をロックするためにFace IDまたはTouch IDを使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan은 이 기기의 로컬 문서 보관함을 잠그기 위해 Face ID 또는 Touch ID를 사용합니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan bruker Face ID eller Touch ID til å låse ditt lokale dokumenthvelv på denne enheten."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan gebruikt Face ID of Touch ID om je lokale documentkluis op dit apparaat te vergrendelen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan używa Face ID lub Touch ID do blokowania lokalnego sejfu dokumentów na tym urządzeniu."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O VaultScan usa o Face ID ou Touch ID para bloquear seu cofre local de documentos neste dispositivo."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O VaultScan utiliza o Face ID ou o Touch ID para bloquear o seu cofre local de documentos neste dispositivo."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan använder Face ID eller Touch ID för att låsa ditt lokala dokumentvalv på den här enheten."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan ใช้ Face ID หรือ Touch ID เพื่อล็อกห้องนิรภัยเอกสารในเครื่องบนอุปกรณ์นี้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan, bu aygıttaki yerel belge kasanızı kilitlemek için Face ID veya Touch ID kullanır."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan dùng Face ID hoặc Touch ID để khóa kho tài liệu cục bộ trên thiết bị này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan 使用 Face ID 或 Touch ID 锁定您在此设备上的本地文档保险库。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan 使用 Face ID 或 Touch ID 鎖定您在此裝置上的本機文件保險箱。"
           }
         }
       }
     },
-    "NSPhotoLibraryUsageDescription" : {
-      "comment" : "Photo library permission to import document photos",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "VaultScan lets you import existing document photos from your Photo Library for enhancement and local PDF creation."
+    "NSPhotoLibraryUsageDescription": {
+      "comment": "Photo library permission to import document photos",
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan umožňuje importovat stávající fotky dokumentů z Knihovny fotek za účelem vylepšení a místního vytvoření PDF."
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "VaultScan cho phép bạn nhập ảnh tài liệu từ Thư viện ảnh để làm nét và tạo tệp PDF cục bộ."
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan giver dig mulighed for at importere eksisterende dokumentfotos fra dit fotobibliotek til forbedring og lokal PDF-oprettelse."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan ermöglicht den Import vorhandener Dokumentfotos aus deiner Fotomediathek zur Optimierung und lokalen PDF-Erstellung."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan lets you import existing document photos from your Photo Library for enhancement and local PDF creation."
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan lets you import existing document photos from your Photo Library for enhancement and local PDF creation."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan te permite importar fotos de documentos desde tu Fototeca para mejorarlas y crear PDF de forma local."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScanin avulla voit tuoda olemassa olevia asiakirjakuvia kuvakirjastostasi paranneltaviksi ja paikallisten PDF-tiedostojen luomiseen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan vous permet d’importer des photos de documents depuis votre photothèque pour les améliorer et créer des PDF localement."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan memungkinkan Anda mengimpor foto dokumen yang sudah ada dari Perpustakaan Foto untuk penyempurnaan dan pembuatan PDF lokal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan ti consente di importare foto di documenti dalla tua libreria foto per migliorarle e creare PDF localmente."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScanでは、写真ライブラリから既存の書類写真を読み込み、画質補正やローカルでのPDF作成を行うことができます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan은 사진 보관함에서 기존 문서 사진을 가져와 보정하고 로컬 PDF로 생성할 수 있도록 지원합니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan lar deg importere eksisterende dokumentbilder fra bildebiblioteket for forbedring og lokal PDF-oppretting."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met VaultScan kun je bestaande documentfoto’s uit je fotobibliotheek importeren om ze te verbeteren en lokaal PDF’s te maken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan pozwala importować zdjęcia dokumentów z Biblioteki zdjęć w celu ich ulepszenia i lokalnego utworzenia pliku PDF."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O VaultScan permite importar fotos de documentos da sua Fototeca para aprimoramento e criação local de PDFs."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O VaultScan permite importar fotografias de documentos da sua Fototeca para melhoramento e criação local de PDFs."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan låter dig importera befintliga dokumentfoton från ditt bildbibliotek för förbättring och lokalt skapande av PDF."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan ให้คุณนำเข้ารูปภาพเอกสารที่มีอยู่จากคลังรูปภาพเพื่อปรับปรุงความคมชัดและสร้างไฟล์ PDF ในเครื่อง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan, iyileştirme ve yerel PDF oluşturma için Fotoğraf Arşivinizdeki mevcut belge fotoğraflarını içe aktarmanıza olanak tanır."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan cho phép bạn nhập ảnh tài liệu từ Thư viện ảnh để làm nét và tạo tệp PDF cục bộ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan 允许您从照片图库导入现有文档照片，以进行画质增强并在本地生成 PDF。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VaultScan 允許您從照片圖庫匯入現有文件照片，以進行畫質增強並於本機建立 PDF。"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

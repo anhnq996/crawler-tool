@@ -39,7 +39,7 @@
   - `NSPrivacyAccessedAPICategoryUserDefaults`:
     - `CA92.1` — App/Widget `UserDefaults.standard` preferences (`selectedLanguageCode`, payroll toggles, onboarding flags).
     - `1C8F.1` — App Group shared `UserDefaults(suiteName: "group.com.helpfulbench.workhours")` for widget snapshots and shared language selection between App and Widget Extension.
-- **Zero Third-Party Analytics / Ads / Network SDKs:** Verified 0 external SPM packages (`Foundation`, `SwiftUI`, `SwiftData`, `StoreKit`, `WidgetKit`, `CoreLocation`, `UserNotifications`, `Charts`, `PDFKit` only). `LocalPrivacySheetView` renders the full on-device privacy notice offline/in-app, and Contact Support opens `mailto:` (`AppConstants.supportEmail`) without dead external URLs.
+- **Zero Third-Party Analytics / Ads / Network SDKs:** Verified 0 external SPM packages (`Foundation`, `SwiftUI`, `SwiftData`, `StoreKit`, `WidgetKit`, `CoreLocation`, `UserNotifications`, `Charts`, `PDFKit` only). `LocalPrivacySheetView` renders the full on-device privacy notice offline/in-app, while `SettingsView.swift` also opens live HelpfulBench URLs via `SafariView`: `AppConstants.privacyPolicyURL` (`https://helpfulbench.com/apps/shiftledger/privacy`), `AppConstants.supportURL` (`https://helpfulbench.com/apps/shiftledger/support`), and `AppConstants.appleStandardEULAURL`, alongside Contact Support `mailto:` (`AppConstants.supportEmail`) and `23`-locale `Localizable.xcstrings` (`370` keys × `23` locales).
 
 ### 2. In-App Purchases & Guideline `3.1.2` (`subscriptions-and-in-app-purchase.md`)
 - **Native StoreKit 2 (`App/Sources/Core/Services/SLStoreManager.swift`, `App/Configuration.storekit`):**

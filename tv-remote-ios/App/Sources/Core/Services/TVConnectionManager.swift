@@ -25,6 +25,8 @@ public final class TVConnectionManager {
 
     public func connect(to device: TVDevice, modelContext: ModelContext? = nil) async {
         macroTask?.cancel()
+        activeDriver?.stateHandler = nil
+        activeDriver?.tokenHandler = nil
         activeDriver?.disconnect()
         activeDriver = nil
         lastErrorMessage = nil
@@ -55,16 +57,21 @@ public final class TVConnectionManager {
             driver = DemoTVDriver(demoState: demoState)
         }
 
-        driver.stateHandler = { [weak self] newState in
-            Task { @MainActor [weak self] in
-                self?.connectionState = newState
+        driver.stateHandler = { [weak self, weak driver] newState in
+            Task { @MainActor [weak self, weak driver] in
+                guard let self, let driver, self.activeDriver === driver else { return }
+                self.connectionState = newState
             }
         }
 
         let deviceID = device.id
-        driver.tokenHandler = { [weak self] newToken in
-            Task { @MainActor [weak self] in
-                guard let self, self.activeDeviceID == deviceID, let modelContext else { return }
+        driver.tokenHandler = { [weak self, weak driver] newToken in
+            Task { @MainActor [weak self, weak driver] in
+                guard let self,
+                      let driver,
+                      self.activeDriver === driver,
+                      self.activeDeviceID == deviceID,
+                      let modelContext else { return }
                 let descriptor = FetchDescriptor<TVDevice>(
                     predicate: #Predicate { $0.id == deviceID }
                 )
@@ -103,6 +110,8 @@ public final class TVConnectionManager {
 
     public func disconnect() {
         macroTask?.cancel()
+        activeDriver?.stateHandler = nil
+        activeDriver?.tokenHandler = nil
         activeDriver?.disconnect()
         activeDriver = nil
         connectionState = .disconnected

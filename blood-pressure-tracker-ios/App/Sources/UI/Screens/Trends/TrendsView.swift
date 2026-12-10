@@ -5,6 +5,7 @@ import SwiftUI
 /// Tab 2: Trends — Swift Charts Systolic & Diastolic trend chart across 7D/30D/90D/All,
 /// AHA/ACC category distribution, Morning vs Evening comparison, Pulse Pressure & MAP.
 struct TrendsView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -97,6 +98,8 @@ struct TrendsView: View {
                     HapticEngine.selection()
                     if isLocked {
                         router.showPaywall = true
+                    } else if reduceMotion {
+                        selectedRange = range
                     } else {
                         withAnimation(.spring(response: 0.28, dampingFraction: 0.85)) {
                             selectedRange = range
@@ -509,6 +512,12 @@ struct TrendsView: View {
                     .frame(height: 8)
                 }
             }
+
+            Text(L10n.tr("AHA / ACC classifications are for informational reference only, not a medical diagnosis.", locale: locale))
+                .font(.caption2)
+                .foregroundStyle(ThemeColors.textTertiary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 4)
         }
         .pulseCard(padding: 16, cornerRadius: 18)
     }

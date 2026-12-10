@@ -3,6 +3,7 @@ import SwiftUI
 
 public struct MergeDocumentsSheetView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -34,9 +35,9 @@ public struct MergeDocumentsSheetView: View {
     public var body: some View {
         NavigationStack {
             Form {
-                Section(L10n.tr("Merged Output Title")) {
-                    TextField(L10n.tr("Merged PDF Title"), text: $mergedTitle)
-                    Toggle(L10n.tr("Embed searchable OCR text layer"), isOn: $embedOCRText)
+                Section(L10n.tr("Merged Output Title", locale: locale)) {
+                    TextField(L10n.tr("Merged PDF Title", locale: locale), text: $mergedTitle)
+                    Toggle(L10n.tr("Embed searchable OCR text layer", locale: locale), isOn: $embedOCRText)
                 }
 
                 Section {
@@ -51,12 +52,18 @@ public struct MergeDocumentsSheetView: View {
                                     .foregroundStyle(orderIndex != nil ? ThemeColors.brandPrimary : ThemeColors.textSecondary)
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel(
+                                orderIndex != nil
+                                    ? L10n.tr("Deselect %@", locale: locale, arguments: [doc.title])
+                                    : L10n.tr("Select %@", locale: locale, arguments: [doc.title])
+                            )
+                            .accessibilityAddTraits(orderIndex != nil ? [.isSelected] : [])
 
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(doc.title)
                                     .font(AppTypography.cardTitle)
                                     .foregroundStyle(ThemeColors.textPrimary)
-                                Text(L10n.tr("%d page(s)", doc.pages.count))
+                                Text(L10n.tr("%d page(s)", locale: locale, arguments: [doc.pages.count]))
                                     .font(AppTypography.caption)
                                     .foregroundStyle(ThemeColors.textSecondary)
                             }
@@ -74,9 +81,9 @@ public struct MergeDocumentsSheetView: View {
                         }
                     }
                 } header: {
-                    Text(L10n.tr("Select 2+ Documents in Merge Order"))
+                    Text(L10n.tr("Select 2+ Documents in Merge Order", locale: locale))
                 } footer: {
-                    Text(L10n.tr("Selected: %d document(s) · %d total page(s)", selectedDocuments.count, totalSelectedPages))
+                    Text(L10n.tr("Selected: %d document(s) · %d total page(s)", locale: locale, arguments: [selectedDocuments.count, totalSelectedPages]))
                 }
 
                 if let errorMessage {
@@ -96,7 +103,7 @@ public struct MergeDocumentsSheetView: View {
                             if isMerging {
                                 ProgressView().padding(.trailing, 6)
                             }
-                            Label(L10n.tr("Export Merged PDF"), systemImage: "square.and.arrow.up")
+                            Label(L10n.tr("Export Merged PDF", locale: locale), systemImage: "square.and.arrow.up")
                                 .font(AppTypography.sectionHeader)
                             Spacer()
                         }
@@ -108,7 +115,7 @@ public struct MergeDocumentsSheetView: View {
                     } label: {
                         HStack {
                             Spacer()
-                            Label(L10n.tr("Save Merged Copy to Vault"), systemImage: "doc.badge.plus")
+                            Label(L10n.tr("Save Merged Copy to Vault", locale: locale), systemImage: "doc.badge.plus")
                                 .font(AppTypography.cardTitle)
                             Spacer()
                         }
@@ -116,18 +123,18 @@ public struct MergeDocumentsSheetView: View {
                     .disabled(selectedDocuments.count < 2 || totalSelectedPages == 0 || isMerging)
                 }
             }
-            .navigationTitle(L10n.tr("Merge PDFs"))
+            .navigationTitle(L10n.tr("Merge PDFs", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L10n.tr("Close")) {
+                    Button(L10n.tr("Close", locale: locale)) {
                         dismiss()
                     }
                 }
             }
             .onAppear {
                 if mergedTitle.isEmpty {
-                    mergedTitle = L10n.tr("Merged Archive")
+                    mergedTitle = L10n.tr("Merged Archive", locale: locale)
                 }
             }
             .sheet(isPresented: Binding(
@@ -175,7 +182,7 @@ public struct MergeDocumentsSheetView: View {
             )
             let url = FileManager.default.temporaryDirectory
                 .appendingPathComponent("VaultScan-Merged-\(Int(Date().timeIntervalSince1970)).pdf")
-            try data.write(to: url, options: .atomic)
+            try data.write(to: url, options: [.atomic, .completeFileProtection])
             HapticEngine.success()
             shareURL = url
         } catch {
@@ -189,7 +196,7 @@ public struct MergeDocumentsSheetView: View {
         let cleanTitle = ScannedDocument.sanitizeTitle(mergedTitle)
         let mergedDoc = ScannedDocument(
             title: cleanTitle,
-            notes: L10n.tr("Merged from %d documents", selectedDocuments.count),
+            notes: L10n.tr("Merged from %d documents", locale: locale, arguments: [selectedDocuments.count]),
             defaultFilter: preferences.defaultFilter,
             isDemo: false
         )
@@ -198,29 +205,38 @@ public struct MergeDocumentsSheetView: View {
         var nextIndex = 0
         for sourceDoc in selectedDocuments {
             for sourcePage in sourceDoc.sortedPages {
-                guard let rawImage = DocumentStorageService.shared.loadImage(fileName: sourcePage.imageFileName) else {
-                    continue
+                autoreleasepool {
+                    guard let rawImage = DocumentStorageService.shared.loadImage(fileName: sourcePage.imageFileName) else {
+                        return
+                    }
+                    let pageID = UUID()
+                    guard let saved = try? DocumentStorageService.shared.savePageImage(rawImage, pageID: pageID) else {
+                        return
+                    }
+                    let copiedPage = ScannedPage(
+                        id: pageID,
+                        pageIndex: nextIndex,
+                        imageFileName: saved.imageFileName,
+                        thumbnailFileName: saved.thumbnailFileName,
+                        filterPreset: sourcePage.filterPreset,
+                        rotationDegrees: sourcePage.rotationDegrees,
+                        ocrText: sourcePage.ocrText,
+                        ocrBlocks: sourcePage.ocrBlocks,
+                        ocrUpdatedAt: sourcePage.ocrUpdatedAt,
+                        document: mergedDoc
+                    )
+                    modelContext.insert(copiedPage)
+                    mergedDoc.pages.append(copiedPage)
+                    nextIndex += 1
                 }
-                let pageID = UUID()
-                guard let saved = try? DocumentStorageService.shared.savePageImage(rawImage, pageID: pageID) else {
-                    continue
-                }
-                let copiedPage = ScannedPage(
-                    id: pageID,
-                    pageIndex: nextIndex,
-                    imageFileName: saved.imageFileName,
-                    thumbnailFileName: saved.thumbnailFileName,
-                    filterPreset: sourcePage.filterPreset,
-                    rotationDegrees: sourcePage.rotationDegrees,
-                    ocrText: sourcePage.ocrText,
-                    ocrBlocks: sourcePage.ocrBlocks,
-                    ocrUpdatedAt: sourcePage.ocrUpdatedAt,
-                    document: mergedDoc
-                )
-                modelContext.insert(copiedPage)
-                mergedDoc.pages.append(copiedPage)
-                nextIndex += 1
             }
+        }
+
+        guard nextIndex > 0 else {
+            modelContext.delete(mergedDoc)
+            try? modelContext.save()
+            errorMessage = L10n.tr("Could not encode scanned page image.", locale: locale)
+            return
         }
 
         try? modelContext.save()

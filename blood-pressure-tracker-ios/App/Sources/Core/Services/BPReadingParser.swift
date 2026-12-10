@@ -332,9 +332,9 @@ public enum BPReadingParser {
         return nil
     }
 
-    // MARK: - Normalization & Token Extraction Helpers
+    // MARK: - Normalization & Segment Extraction Helpers
 
-    /// Separates merged LCD label+number tokens (e.g., `"SYS128"`, `"DIA82"`, `"PUL72"`, `"HR68"`)
+    /// Separates merged LCD label+number segments (e.g., `"SYS128"`, `"DIA82"`, `"PUL72"`, `"HR68"`)
     /// so label detection matches and model-number stripping never deletes real vitals.
     private static func separateMergedBPLabels(in line: String) -> String {
         guard let regex = try? NSRegularExpression(
@@ -376,18 +376,18 @@ public enum BPReadingParser {
     }
 
     private static func fixSevenSegmentDigits(_ input: String) -> String {
-        // Only substitute O/o -> 0 or I/l -> 1 inside digit-heavy tokens (e.g. "12O", "8O", "l18", "12O/8O")
-        let tokens = input.split(separator: " ", omittingEmptySubsequences: false)
-        let fixed = tokens.map { rawToken -> String in
-            let token = String(rawToken)
-            let digitCount = token.filter(\.isNumber).count
-            let maxLength = token.contains("/") ? 7 : 4
-            guard digitCount >= 1 && token.count <= maxLength else { return token }
+        // Only substitute O/o -> 0 or I/l -> 1 inside digit-heavy segments (e.g. "12O", "8O", "l18", "12O/8O")
+        let parts = input.split(separator: " ", omittingEmptySubsequences: false)
+        let fixed = parts.map { rawPart -> String in
+            let part = String(rawPart)
+            let digitCount = part.filter(\.isNumber).count
+            let maxLength = part.contains("/") ? 7 : 4
+            guard digitCount >= 1 && part.count <= maxLength else { return part }
             let allowedChars = CharacterSet(charactersIn: "0123456789OoIl/")
-            guard token.unicodeScalars.allSatisfy({ allowedChars.contains($0) }) else {
-                return token
+            guard part.unicodeScalars.allSatisfy({ allowedChars.contains($0) }) else {
+                return part
             }
-            return token
+            return part
                 .replacingOccurrences(of: "O", with: "0")
                 .replacingOccurrences(of: "o", with: "0")
                 .replacingOccurrences(of: "I", with: "1")

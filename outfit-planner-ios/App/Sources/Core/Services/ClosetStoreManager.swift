@@ -41,6 +41,7 @@ public final class ClosetStoreManager {
 
     public var isPro: Bool = false
     public var isLoading: Bool = false
+    public private(set) var hasLoadedProducts: Bool = false
     public var errorMessage: String? = nil
     public var packages: [PaywallPackage] = []
 
@@ -51,6 +52,14 @@ public final class ClosetStoreManager {
 
     private enum Keys {
         static let cachedProStatus = "closetcraft.iap.cachedProStatus"
+    }
+
+    public var lifetimePriceDisplay: String {
+        packages.first(where: \.isLifetime)?.localizedPriceString ?? "$19.99"
+    }
+
+    public var annualPriceDisplay: String {
+        packages.first(where: { !$0.isLifetime })?.localizedPriceString ?? "$9.99"
     }
 
     public init(defaults: UserDefaults? = nil) {
@@ -93,7 +102,13 @@ public final class ClosetStoreManager {
         }
     }
 
-    public func loadProducts() async {
+    public func loadProducts(forceReload: Bool = false) async {
+        startListeningForTransactions()
+        if hasLoadedProducts && !forceReload && !productsByID.isEmpty {
+            await refreshEntitlements()
+            return
+        }
+
         isLoading = true
         errorMessage = nil
         defer { isLoading = false }
@@ -102,13 +117,14 @@ public final class ClosetStoreManager {
             let storeProducts = try await Product.products(for: AppConstants.allProProductIDs)
             if !storeProducts.isEmpty {
                 productsByID = Dictionary(storeProducts.map { ($0.id, $0) }, uniquingKeysWith: { _, latest in latest })
-                packages = buildPackages(from: storeProducts)
-            } else {
+                packages = buildPackages(from: storeProducts, locale: L10n.activeLocale)
+                hasLoadedProducts = true
+            } else if !hasLoadedProducts || packages.isEmpty {
                 packages = Self.deterministicFallbackPackages()
             }
         } catch {
             errorMessage = error.localizedDescription
-            if packages.isEmpty {
+            if !hasLoadedProducts && packages.isEmpty {
                 packages = Self.deterministicFallbackPackages()
             }
         }
@@ -117,14 +133,17 @@ public final class ClosetStoreManager {
     }
 
     public func purchase(_ package: PaywallPackage) async -> Bool {
+        startListeningForTransactions()
         isLoading = true
         errorMessage = nil
         defer { isLoading = false }
 
         // Reload products lazily if not yet fetched
         if productsByID[package.productID] == nil {
-            if let fetched = try? await Product.products(for: AppConstants.allProProductIDs) {
+            if let fetched = try? await Product.products(for: AppConstants.allProProductIDs), !fetched.isEmpty {
                 productsByID = Dictionary(fetched.map { ($0.id, $0) }, uniquingKeysWith: { _, latest in latest })
+                packages = buildPackages(from: fetched, locale: L10n.activeLocale)
+                hasLoadedProducts = true
             }
         }
 
@@ -209,11 +228,11 @@ public final class ClosetStoreManager {
     }
 
     /// Rebuilds localized package titles/subtitles immediately after in-app language changes.
-    public func refreshLocalizedCopy() {
+    public func refreshLocalizedCopy(locale: Locale = L10n.activeLocale) {
         if !productsByID.isEmpty {
-            packages = buildPackages(from: Array(productsByID.values))
+            packages = buildPackages(from: Array(productsByID.values), locale: locale)
         } else {
-            packages = Self.deterministicFallbackPackages()
+            packages = Self.deterministicFallbackPackages(locale: locale)
         }
     }
 
@@ -229,7 +248,7 @@ public final class ClosetStoreManager {
         defaults.set(unlocked, forKey: Keys.cachedProStatus)
     }
 
-    private func buildPackages(from products: [Product]) -> [PaywallPackage] {
+    private func buildPackages(from products: [Product], locale: Locale = L10n.activeLocale) -> [PaywallPackage] {
         var mapped: [PaywallPackage] = []
         for product in products {
             let isLifetime = product.id == AppConstants.lifetimeProductID
@@ -239,13 +258,13 @@ public final class ClosetStoreManager {
                     productID: product.id,
                     isLifetime: isLifetime,
                     localizedTitle: isLifetime
-                        ? L10n.tr("Lifetime Pro")
-                        : L10n.tr("Annual Pro"),
+                        ? L10n.tr("Lifetime Pro", locale: locale)
+                        : L10n.tr("Annual Pro", locale: locale),
                     localizedPriceString: product.displayPrice,
                     localizedSubtitle: isLifetime
-                        ? L10n.tr("Pay once · Own forever · Family Sharing included")
-                        : L10n.tr("Optional yearly plan · Cancel anytime"),
-                    badgeText: isLifetime ? L10n.tr("Best Value · Pay Once") : nil
+                        ? L10n.tr("Pay once · Own forever · Family Sharing included", locale: locale)
+                        : L10n.tr("1 Year · Auto-renewable · Cancel anytime", locale: locale),
+                    badgeText: isLifetime ? L10n.tr("Best Value · Pay Once", locale: locale) : nil
                 )
             )
         }
@@ -270,7 +289,7 @@ public final class ClosetStoreManager {
                 isLifetime: false,
                 localizedTitle: L10n.tr("Annual Pro", locale: locale),
                 localizedPriceString: "$9.99",
-                localizedSubtitle: L10n.tr("Optional yearly plan · Cancel anytime", locale: locale),
+                localizedSubtitle: L10n.tr("1 Year · Auto-renewable · Cancel anytime", locale: locale),
                 badgeText: nil
             )
         ]

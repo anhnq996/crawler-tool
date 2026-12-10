@@ -1,7 +1,9 @@
 import SwiftUI
 
 public struct FullResComparisonSheetView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @Environment(AppRouter.self) private var router
     @Environment(CleanerStoreManager.self) private var storeManager
     @Environment(PhotoLibraryScanner.self) private var scanner
@@ -55,21 +57,26 @@ public struct FullResComparisonSheetView: View {
                 }
                 .padding(.vertical, 12)
             }
-            .navigationTitle(L10n.tr("Inspect Photos"))
+            .navigationTitle(L10n.tr("Inspect Photos", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     if zoomScale > 1.01 {
-                        Button(L10n.tr("Reset Zoom")) {
-                            withAnimation(.spring()) {
+                        Button(L10n.tr("Reset Zoom", locale: locale)) {
+                            if reduceMotion {
                                 zoomScale = 1.0
                                 lastZoomScale = 1.0
+                            } else {
+                                withAnimation(.spring()) {
+                                    zoomScale = 1.0
+                                    lastZoomScale = 1.0
+                                }
                             }
                         }
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L10n.tr("Done")) {
+                    Button(L10n.tr("Done", locale: locale)) {
                         dismiss()
                     }
                 }
@@ -83,7 +90,7 @@ public struct FullResComparisonSheetView: View {
                 HapticEngine.impact(.light)
                 isSideBySideMode = false
             } label: {
-                Label(L10n.tr("Full View"), systemImage: "photo")
+                Label(L10n.tr("Full View", locale: locale), systemImage: "photo")
                     .font(AppTypography.cardTitle)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 9)
@@ -109,10 +116,12 @@ public struct FullResComparisonSheetView: View {
             } label: {
                 HStack(spacing: 6) {
                     Image(systemName: "rectangle.split.2x1.fill")
-                    Text(L10n.tr("Side-by-Side Loupe"))
+                        .accessibilityHidden(true)
+                    Text(L10n.tr("Side-by-Side Loupe", locale: locale))
                     if !storeManager.canUseFullResLoupe() {
                         Image(systemName: "lock.fill")
                             .font(.caption2)
+                            .accessibilityHidden(true)
                     }
                 }
                 .font(AppTypography.cardTitle)
@@ -146,13 +155,20 @@ public struct FullResComparisonSheetView: View {
                         }
                 )
                 .onTapGesture(count: 2) {
-                    withAnimation(.spring()) {
+                    let applyZoom = {
                         if zoomScale > 1.2 {
                             zoomScale = 1.0
                             lastZoomScale = 1.0
                         } else {
                             zoomScale = 2.4
                             lastZoomScale = 2.4
+                        }
+                    }
+                    if reduceMotion {
+                        applyZoom()
+                    } else {
+                        withAnimation(.spring()) {
+                            applyZoom()
                         }
                     }
                 }
@@ -167,8 +183,8 @@ public struct FullResComparisonSheetView: View {
     private func sideBySideComparison(left: PhotoAssetItem, right: PhotoAssetItem) -> some View {
         VStack(spacing: 12) {
             HStack(spacing: 10) {
-                loupePane(item: left, label: L10n.tr("Left"))
-                loupePane(item: right, label: L10n.tr("Right"))
+                loupePane(item: left, label: L10n.tr("Left", locale: locale))
+                loupePane(item: right, label: L10n.tr("Right", locale: locale))
             }
             .padding(.horizontal, 16)
             .gesture(
@@ -181,7 +197,7 @@ public struct FullResComparisonSheetView: View {
                     }
             )
 
-            Text(L10n.tr("Pinch to zoom both photos together · Tap below to swap Right slot"))
+            Text(L10n.tr("Pinch to zoom both photos together · Tap below to swap Right slot", locale: locale))
                 .font(AppTypography.caption)
                 .foregroundStyle(ThemeColors.textSecondary)
         }
@@ -209,7 +225,7 @@ public struct FullResComparisonSheetView: View {
                         .foregroundStyle(.white)
 
                     if isBest {
-                        Text(L10n.tr("Best"))
+                        Text(L10n.tr("Best", locale: locale))
                             .font(AppTypography.badge)
                             .padding(.horizontal, 7)
                             .padding(.vertical, 3)
@@ -223,7 +239,7 @@ public struct FullResComparisonSheetView: View {
             VStack(spacing: 2) {
                 Text(item.formattedSize)
                     .font(AppTypography.monoMetric)
-                Text(L10n.tr("Sharpness %d%%", Int(item.sharpnessScore.rounded())))
+                Text(L10n.tr("Sharpness %lld%%", locale: locale, arguments: [Int(item.sharpnessScore.rounded())]))
                     .font(.caption2)
                     .foregroundStyle(ThemeColors.textSecondary)
             }
@@ -232,7 +248,7 @@ public struct FullResComparisonSheetView: View {
                 HapticEngine.impact(.light)
                 scanner.toggleStage(assetID: item.id)
             } label: {
-                Text(isStaged ? L10n.tr("Rescue") : L10n.tr("Stage"))
+                Text(isStaged ? L10n.tr("Rescue", locale: locale) : L10n.tr("Stage", locale: locale))
                     .font(AppTypography.badge)
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
@@ -258,7 +274,7 @@ public struct FullResComparisonSheetView: View {
                             .font(AppTypography.cardTitle)
                             .lineLimit(1)
                         if isBest {
-                            Text(L10n.tr("Best Shot"))
+                            Text(L10n.tr("Best Shot", locale: locale))
                                 .font(AppTypography.badge)
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 2)
@@ -269,12 +285,13 @@ public struct FullResComparisonSheetView: View {
                             Image(systemName: "heart.fill")
                                 .font(.caption)
                                 .foregroundStyle(ThemeColors.stageCoral)
+                                .accessibilityHidden(true)
                         }
                     }
 
                     Text(
                         "\(item.formattedSize) · \(item.resolutionLabel) · "
-                        + L10n.tr("Sharpness %d%%", Int(item.sharpnessScore.rounded()))
+                        + L10n.tr("Sharpness %lld%%", locale: locale, arguments: [Int(item.sharpnessScore.rounded())])
                     )
                     .font(AppTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
@@ -287,7 +304,7 @@ public struct FullResComparisonSheetView: View {
                     scanner.toggleStage(assetID: item.id)
                 } label: {
                     Label(
-                        isStaged ? L10n.tr("Rescue") : L10n.tr("Stage"),
+                        isStaged ? L10n.tr("Rescue", locale: locale) : L10n.tr("Stage", locale: locale),
                         systemImage: isStaged ? "arrow.uturn.backward" : "trash.fill"
                     )
                     .font(AppTypography.cardTitle)
@@ -341,16 +358,20 @@ public struct FullResComparisonSheetView: View {
                                     .foregroundStyle(ThemeColors.stageCoral)
                                     .background(Circle().fill(.white))
                                     .padding(3)
+                                    .accessibilityHidden(true)
                             } else if item.id == bestShotID {
                                 Image(systemName: "checkmark.seal.fill")
                                     .font(.caption)
                                     .foregroundStyle(ThemeColors.keepEmerald)
                                     .background(Circle().fill(.white))
                                     .padding(3)
+                                    .accessibilityHidden(true)
                             }
                         }
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(item.title)
+                    .accessibilityAddTraits(isSelected ? [.isSelected] : [])
                 }
             }
             .padding(.horizontal, 16)

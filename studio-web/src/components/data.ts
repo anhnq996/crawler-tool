@@ -1,4 +1,18 @@
-export type AppGlyph = 'pulse' | 'hanger' | 'kanso'
+export type AppGlyph =
+  | 'pulse'
+  | 'hanger'
+  | 'kanso'
+  | 'spark'
+  | 'scan'
+  | 'remote'
+  | 'radar'
+  | 'decibel'
+  | 'clip'
+  | 'wave'
+  | 'clock'
+  | 'crib'
+  | 'shield'
+  | 'lens'
 
 export type AppInfo = {
   slug: string
@@ -78,6 +92,208 @@ export const APPS: AppInfo[] = [
     href: '/apps/kanso',
     appStoreUrl: '#',
     highlight: { label: 'Tracks savings', color: '#15803D', soft: '#E6F4EA' },
+  },
+]
+
+export const LEGAL_APPS: AppInfo[] = [
+  ...APPS,
+  {
+    slug: 'cleanroll',
+    name: 'CleanRoll',
+    category: 'Photo & Video',
+    short: 'Private photo & video cleaner',
+    tagline: 'Find duplicates, blurry shots, and large videos on-device without uploading a single photo.',
+    description:
+      'Scan your Photo Library locally with Apple Vision, rescue staged items from the Review Bin free anytime, and free up space with zero ads.',
+    rating: 4.8,
+    ratingCount: '0',
+    price: '$12.99',
+    freeTier: true,
+    accent: '#0284C7',
+    accentSoft: '#E0F2FE',
+    glyph: 'spark',
+    href: '/apps/cleanroll/privacy',
+    appStoreUrl: '#',
+  },
+  {
+    slug: 'vaultscan',
+    name: 'VaultScan',
+    category: 'Productivity',
+    short: 'Offline PDF scanner & OCR',
+    tagline: 'Scan paper documents, run on-device OCR, and export watermark-free PDFs offline.',
+    description:
+      'Capture multi-page documents with VisionKit, lock your local library with Face ID, and export clean PDFs without cloud accounts.',
+    rating: 4.8,
+    ratingCount: '0',
+    price: '$14.99',
+    freeTier: true,
+    accent: '#0F766E',
+    accentSoft: '#CCFBF1',
+    glyph: 'scan',
+    href: '/apps/vaultscan/privacy',
+    appStoreUrl: '#',
+  },
+  {
+    slug: 'beamremote',
+    name: 'BeamRemote',
+    category: 'Utilities',
+    short: 'Universal Wi-Fi TV remote',
+    tagline: 'Control Smart TVs over your home Wi-Fi with zero ads, no login, and full core controls free.',
+    description:
+      'Discover Samsung, LG, Roku, and Android TVs on your local network via Bonjour and send commands directly across your home Wi-Fi.',
+    rating: 4.8,
+    ratingCount: '0',
+    price: '$9.99',
+    freeTier: true,
+    accent: '#4F46E5',
+    accentSoft: '#E0E7FF',
+    glyph: 'remote',
+    href: '/apps/beamremote/privacy',
+    appStoreUrl: '#',
+  },
+  {
+    slug: 'signalping',
+    name: 'SignalPing',
+    category: 'Utilities',
+    short: 'Offline Bluetooth device finder',
+    tagline: 'Locate nearby earbuds, styluses, and BLE accessories offline using live signal strength.',
+    description:
+      'Scan Bluetooth Low Energy devices locally on your iPhone with live distance cues and optional on-device last-seen map pins.',
+    rating: 4.8,
+    ratingCount: '0',
+    price: '$7.99',
+    freeTier: true,
+    accent: '#2563EB',
+    accentSoft: '#DBEAFE',
+    glyph: 'radar',
+    href: '/apps/signalping/privacy',
+    appStoreUrl: '#',
+  },
+  {
+    slug: 'decibellab',
+    name: 'DecibelLab',
+    category: 'Utilities',
+    short: 'Real-time decibel & spectrum meter',
+    tagline: 'Measure live sound levels and FFT frequency spectra in memory without recording audio.',
+    description:
+      'Monitor dBA, dBC, and dBZ sound pressure levels on-device using Accelerate vDSP filters for personal and informational reference.',
+    rating: 4.8,
+    ratingCount: '0',
+    price: '$8.99',
+    freeTier: true,
+    accent: '#D97706',
+    accentSoft: '#FEF3C7',
+    glyph: 'decibel',
+    href: '/apps/decibellab/privacy',
+    appStoreUrl: '#',
+  },
+  {
+    slug: 'clipslim',
+    name: 'ClipSlim',
+    category: 'Photo & Video',
+    short: 'On-device video compressor',
+    tagline: 'Shrink large iPhone videos offline with Apple AVFoundation and zero cloud uploads.',
+    description:
+      'Compress single clips or batches locally on your iPhone, preview estimated output sizes, and save compressed copies to Photos.',
+    rating: 4.8,
+    ratingCount: '0',
+    price: '$8.99',
+    freeTier: true,
+    accent: '#7C3AED',
+    accentSoft: '#EDE9FE',
+    glyph: 'clip',
+    href: '/apps/clipslim/privacy',
+    appStoreUrl: '#',
+  },
+  {
+    slug: 'hushdrift',
+    name: 'HushDrift',
+    category: 'Health',
+    short: 'Procedural white noise & sleep sounds',
+    tagline: 'Synthesize seamless sleep soundscapes locally in real time with zero permissions required.',
+    description:
+      'Mix procedural white, pink, brown, and green noise, rain, ocean, and fan generators in RAM with smooth fade sleep timers.',
+    rating: 4.8,
+    ratingCount: '0',
+    price: '$9.99',
+    freeTier: true,
+    accent: '#334155',
+    accentSoft: '#E2E8F0',
+    glyph: 'wave',
+    href: '/apps/hushdrift/privacy',
+    appStoreUrl: '#',
+  },
+  {
+    slug: 'shiftledger',
+    name: 'ShiftLedger',
+    category: 'Productivity',
+    short: 'Private work hours & shift tracker',
+    tagline: 'Track shifts, breaks, overtime, and optional local work-site geofences on your iPhone.',
+    description:
+      'Log work hours and estimated earnings privately in SwiftData with optional on-device geofence reminders and CSV or PDF timesheets.',
+    rating: 4.8,
+    ratingCount: '0',
+    price: '$12.99',
+    freeTier: true,
+    accent: '#059669',
+    accentSoft: '#D1FAE5',
+    glyph: 'clock',
+    href: '/apps/shiftledger/privacy',
+    appStoreUrl: '#',
+  },
+  {
+    slug: 'cribnote',
+    name: 'CribNote',
+    category: 'Lifestyle',
+    short: 'Private baby feed, sleep & growth log',
+    tagline: 'Track feeds, sleep, diapers, and WHO growth percentiles privately without accounts or ads.',
+    description:
+      'Keep every feeding, nap, diaper, and growth log locally on your iPhone with pediatrician PDF reports and optional file-based partner sync.',
+    rating: 4.8,
+    ratingCount: '0',
+    price: '$12.99',
+    freeTier: true,
+    accent: '#E11D48',
+    accentSoft: '#FFE4E6',
+    glyph: 'crib',
+    href: '/apps/cribnote/privacy',
+    appStoreUrl: '#',
+  },
+  {
+    slug: 'aegisvault',
+    name: 'AegisVault',
+    category: 'Utilities',
+    short: 'AES-256 encrypted photo & video vault',
+    tagline: 'Lock private photos and videos with Apple CryptoKit AES-GCM encryption and Face ID.',
+    description:
+      'Protect sensitive media locally with Face ID, an App-Switcher Privacy Curtain, an optional Decoy PIN space, and encrypted backups.',
+    rating: 4.8,
+    ratingCount: '0',
+    price: '$11.99',
+    freeTier: true,
+    accent: '#1E293B',
+    accentSoft: '#E2E8F0',
+    glyph: 'shield',
+    href: '/apps/aegisvault/privacy',
+    appStoreUrl: '#',
+  },
+  {
+    slug: 'cuelens',
+    name: 'CueLens',
+    category: 'Photo & Video',
+    short: 'On-device teleprompter & voice sync',
+    tagline: 'Record 1080p or 4K video behind a floating script with on-device speech scrolling.',
+    description:
+      'Import scripts locally, adjust scrolling at 1 WPM precision, and scroll hands-free using Apple on-device Speech Recognition.',
+    rating: 4.8,
+    ratingCount: '0',
+    price: '$14.99',
+    freeTier: true,
+    accent: '#DC2626',
+    accentSoft: '#FEE2E2',
+    glyph: 'lens',
+    href: '/apps/cuelens/privacy',
+    appStoreUrl: '#',
   },
 ]
 
@@ -188,3 +404,4 @@ export const POSTS: PostInfo[] = [
 ]
 
 export const appBySlug = (slug: string) => APPS.find((a) => a.slug === slug)!
+export const legalAppBaseBySlug = (slug: string) => LEGAL_APPS.find((a) => a.slug === slug)!

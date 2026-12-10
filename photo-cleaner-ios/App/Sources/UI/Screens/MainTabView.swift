@@ -2,6 +2,8 @@ import SwiftData
 import SwiftUI
 
 public struct MainTabView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.locale) private var locale
     @Environment(AppRouter.self) private var router
     @Environment(PhotoLibraryScanner.self) private var scanner
 
@@ -14,25 +16,25 @@ public struct MainTabView: View {
             TabView(selection: $bindableRouter.selectedTab) {
                 StorageDashboardView()
                     .tabItem {
-                        Label(L10n.tr("Dashboard"), systemImage: "chart.pie.fill")
+                        Label(L10n.tr("Dashboard", locale: locale), systemImage: "chart.pie.fill")
                     }
                     .tag(AppRouter.Tab.dashboard)
 
                 SmartCleanView()
                     .tabItem {
-                        Label(L10n.tr("Smart Clean"), systemImage: "sparkles.rectangle.stack.fill")
+                        Label(L10n.tr("Smart Clean", locale: locale), systemImage: "sparkles.rectangle.stack.fill")
                     }
                     .tag(AppRouter.Tab.clean)
 
                 SwipeDeclutterView()
                     .tabItem {
-                        Label(L10n.tr("Swipe"), systemImage: "hand.draw.fill")
+                        Label(L10n.tr("Swipe", locale: locale), systemImage: "hand.draw.fill")
                     }
                     .tag(AppRouter.Tab.swipe)
 
                 SettingsView()
                     .tabItem {
-                        Label(L10n.tr("Settings"), systemImage: "gearshape.fill")
+                        Label(L10n.tr("Settings", locale: locale), systemImage: "gearshape.fill")
                     }
                     .tag(AppRouter.Tab.settings)
             }
@@ -40,10 +42,10 @@ public struct MainTabView: View {
             if scanner.stagedCount > 0 && router.selectedTab != .settings {
                 floatingReviewBinPill
                     .padding(.bottom, 60)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
             }
         }
-        .animation(.spring(response: 0.3, dampingFraction: 0.85), value: scanner.stagedCount > 0)
+        .animation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.85), value: scanner.stagedCount > 0)
         .sheet(isPresented: $bindableRouter.showReviewBin, onDismiss: {
             if router.pendingPaywallAfterReviewBinDismiss {
                 router.pendingPaywallAfterReviewBinDismiss = false
@@ -66,11 +68,12 @@ public struct MainTabView: View {
                 Image(systemName: "trash.circle.fill")
                     .font(.title3)
                     .foregroundStyle(.white)
+                    .accessibilityHidden(true)
                 Text(
                     L10n.tr(
-                        "Review Bin · %d (%@)",
-                        scanner.stagedCount,
-                        ByteFormatting.formatCompactMB(scanner.stagedBytes)
+                        "Review Bin · %lld (%@)",
+                        locale: locale,
+                        arguments: [scanner.stagedCount, ByteFormatting.formatCompactMB(scanner.stagedBytes)]
                     )
                 )
                 .font(AppTypography.cardTitle)
@@ -78,6 +81,7 @@ public struct MainTabView: View {
                 Image(systemName: "chevron.up")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(.white.opacity(0.85))
+                    .accessibilityHidden(true)
             }
             .padding(.horizontal, 18)
             .padding(.vertical, 12)

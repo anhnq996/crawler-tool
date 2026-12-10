@@ -4,6 +4,7 @@ import UIKit
 
 public struct ExportOptionsSheetView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -38,13 +39,14 @@ public struct ExportOptionsSheetView: View {
                     HStack(spacing: 10) {
                         Image(systemName: "checkmark.seal.fill")
                             .foregroundStyle(ThemeColors.emeraldOffline)
-                        Text(L10n.tr("Zero watermarks on every export · Processed 100% offline."))
+                            .accessibilityHidden(true)
+                        Text(L10n.tr("Zero watermarks on every export · Processed 100% offline.", locale: locale))
                             .font(AppTypography.caption)
                             .foregroundStyle(ThemeColors.textSecondary)
                     }
                 }
 
-                Section(L10n.tr("Export Format")) {
+                Section(L10n.tr("Export Format", locale: locale)) {
                     ForEach(ExportFormat.allCases) { format in
                         let locked = format.requiresPro && !storeManager.isPro
                         Button {
@@ -53,6 +55,10 @@ public struct ExportOptionsSheetView: View {
                                 dismiss()
                             } else {
                                 HapticEngine.impact(.light)
+                                if format != .passwordPDF {
+                                    pdfPassword = ""
+                                    confirmPassword = ""
+                                }
                                 selectedFormat = format
                                 errorMessage = nil
                             }
@@ -62,22 +68,23 @@ public struct ExportOptionsSheetView: View {
                                     .font(.title3)
                                     .foregroundStyle(selectedFormat == format ? ThemeColors.brandPrimary : ThemeColors.textSecondary)
                                     .frame(width: 28)
+                                    .accessibilityHidden(true)
 
                                 VStack(alignment: .leading, spacing: 3) {
                                     HStack(spacing: 6) {
-                                        Text(L10n.tr(format.localizedTitleKey))
+                                        Text(L10n.tr(format.localizedTitleKey, locale: locale))
                                             .font(AppTypography.cardTitle)
                                             .foregroundStyle(ThemeColors.textPrimary)
                                         if locked {
-                                            Text(L10n.tr("PRO"))
-                                                .font(.system(size: 10, weight: .bold, design: .rounded))
+                                            Text(L10n.tr("PRO", locale: locale))
+                                                .font(AppTypography.badge)
                                                 .padding(.horizontal, 6)
                                                 .padding(.vertical, 2)
                                                 .background(ThemeColors.brandPrimary.opacity(0.15), in: Capsule())
                                                 .foregroundStyle(ThemeColors.brandPrimary)
                                         }
                                     }
-                                    Text(L10n.tr(format.localizedSubtitleKey))
+                                    Text(L10n.tr(format.localizedSubtitleKey, locale: locale))
                                         .font(AppTypography.caption)
                                         .foregroundStyle(ThemeColors.textSecondary)
                                 }
@@ -87,38 +94,41 @@ public struct ExportOptionsSheetView: View {
                                 if selectedFormat == format && !locked {
                                     Image(systemName: "checkmark.circle.fill")
                                         .foregroundStyle(ThemeColors.brandPrimary)
+                                        .accessibilityHidden(true)
                                 } else if locked {
                                     Image(systemName: "lock.fill")
                                         .foregroundStyle(ThemeColors.textSecondary)
+                                        .accessibilityHidden(true)
                                 }
                             }
                             .padding(.vertical, 4)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityAddTraits(selectedFormat == format && !locked ? [.isSelected] : [])
                     }
                 }
 
                 if selectedFormat == .standardPDF || selectedFormat == .searchablePDF || selectedFormat == .passwordPDF {
-                    Section(L10n.tr("PDF Layout & Quality")) {
-                        Picker(L10n.tr("Page Size"), selection: $pageSize) {
+                    Section(L10n.tr("PDF Layout & Quality", locale: locale)) {
+                        Picker(L10n.tr("Page Size", locale: locale), selection: $pageSize) {
                             ForEach(PDFPageSize.allCases) { size in
-                                Text(size.localizedTitle).tag(size)
+                                Text(size.localizedTitle(locale: locale)).tag(size)
                             }
                         }
 
-                        Picker(L10n.tr("Resolution"), selection: $exportDPI) {
+                        Picker(L10n.tr("Resolution", locale: locale), selection: $exportDPI) {
                             ForEach(PDFExportDPI.allCases) { dpi in
-                                Text(dpi.localizedTitle).tag(dpi)
+                                Text(dpi.localizedTitle(locale: locale)).tag(dpi)
                             }
                         }
                     }
                 }
 
                 if selectedFormat == .passwordPDF {
-                    Section(L10n.tr("PDF Password Protection")) {
-                        SecureField(L10n.tr("Enter PDF password"), text: $pdfPassword)
-                        SecureField(L10n.tr("Confirm password"), text: $confirmPassword)
-                        Toggle(L10n.tr("Also embed searchable OCR text layer"), isOn: $includeOCRInEncryptedPDF)
+                    Section(L10n.tr("PDF Password Protection", locale: locale)) {
+                        SecureField(L10n.tr("Enter PDF password", locale: locale), text: $pdfPassword)
+                        SecureField(L10n.tr("Confirm password", locale: locale), text: $confirmPassword)
+                        Toggle(L10n.tr("Also embed searchable OCR text layer", locale: locale), isOn: $includeOCRInEncryptedPDF)
                     }
                 }
 
@@ -141,10 +151,10 @@ public struct ExportOptionsSheetView: View {
                             if isExporting {
                                 ProgressView()
                                     .padding(.trailing, 8)
-                                Text(L10n.tr("Generating Export…"))
+                                Text(L10n.tr("Generating Export…", locale: locale))
                             } else {
                                 Label(
-                                    L10n.tr("Export %d Page(s)", totalPagesCount),
+                                    L10n.tr("Export %d Page(s)", locale: locale, arguments: [totalPagesCount]),
                                     systemImage: "square.and.arrow.up"
                                 )
                             }
@@ -155,11 +165,11 @@ public struct ExportOptionsSheetView: View {
                     .disabled(isExporting || totalPagesCount == 0)
                 }
             }
-            .navigationTitle(L10n.tr("Export Document"))
+            .navigationTitle(L10n.tr("Export Document", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L10n.tr("Close")) {
+                    Button(L10n.tr("Close", locale: locale)) {
                         dismiss()
                     }
                 }
@@ -188,11 +198,11 @@ public struct ExportOptionsSheetView: View {
         if selectedFormat == .passwordPDF {
             let trimmed = pdfPassword.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !trimmed.isEmpty else {
-                errorMessage = L10n.tr("Please enter a password to encrypt the PDF.")
+                errorMessage = L10n.tr("Please enter a password to encrypt the PDF.", locale: locale)
                 return
             }
             guard trimmed == confirmPassword.trimmingCharacters(in: .whitespacesAndNewlines) else {
-                errorMessage = L10n.tr("Passwords do not match.")
+                errorMessage = L10n.tr("Passwords do not match.", locale: locale)
                 return
             }
         }
@@ -225,7 +235,11 @@ public struct ExportOptionsSheetView: View {
                     ownerPassword: password
                 )
                 let url = tempDir.appendingPathComponent("\(safeBase)-\(Int(Date().timeIntervalSince1970)).pdf")
-                try pdfData.write(to: url, options: .atomic)
+                try pdfData.write(to: url, options: [.atomic, .completeFileProtection])
+                if selectedFormat == .passwordPDF {
+                    pdfPassword = ""
+                    confirmPassword = ""
+                }
                 HapticEngine.success()
                 shareURLs = [url]
 
@@ -249,11 +263,11 @@ public struct ExportOptionsSheetView: View {
                 var urls: [URL] = []
                 for (idx, jpgData) in jpegPayloads.enumerated() {
                     let url = tempDir.appendingPathComponent("\(safeBase)-p\(idx + 1).jpg")
-                    try jpgData.write(to: url, options: .atomic)
+                    try jpgData.write(to: url, options: [.atomic, .completeFileProtection])
                     urls.append(url)
                 }
                 guard !urls.isEmpty else {
-                    errorMessage = L10n.tr("Could not render JPEG pages for export.")
+                    errorMessage = L10n.tr("Could not render JPEG pages for export.", locale: locale)
                     return
                 }
                 HapticEngine.success()
@@ -302,8 +316,8 @@ public struct ExportOptionsSheetView: View {
             var lines: [String] = [doc.title]
             for (idx, page) in doc.sortedPages.enumerated() {
                 let text = page.ocrText.trimmingCharacters(in: .whitespacesAndNewlines)
-                lines.append("--- \(L10n.tr("Page %d", idx + 1)) ---")
-                lines.append(text.isEmpty ? L10n.tr("(No OCR text extracted on this page yet)") : text)
+                lines.append("--- \(L10n.tr("Page %d", locale: locale, arguments: [idx + 1])) ---")
+                lines.append(text.isEmpty ? L10n.tr("(No OCR text extracted on this page yet)", locale: locale) : text)
             }
             sections.append(lines.joined(separator: "\n"))
         }
@@ -315,15 +329,15 @@ public struct ExportOptionsSheetView: View {
         for doc in documents {
             var lines: [String] = ["# \(doc.title)"]
             if !doc.tags.isEmpty {
-                lines.append("**\(L10n.tr("Tags")):** \(doc.tags.joined(separator: ", "))")
+                lines.append("**\(L10n.tr("Tags", locale: locale)):** \(doc.tags.joined(separator: ", "))")
             }
             if !doc.notes.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 lines.append("> \(doc.notes)")
             }
             for (idx, page) in doc.sortedPages.enumerated() {
                 let text = page.ocrText.trimmingCharacters(in: .whitespacesAndNewlines)
-                lines.append("## \(L10n.tr("Page %d", idx + 1))")
-                lines.append(text.isEmpty ? "_\(L10n.tr("No OCR text extracted on this page yet"))_" : text)
+                lines.append("## \(L10n.tr("Page %d", locale: locale, arguments: [idx + 1]))")
+                lines.append(text.isEmpty ? "_\(L10n.tr("No OCR text extracted on this page yet", locale: locale))_" : text)
             }
             blocks.append(lines.joined(separator: "\n\n"))
         }

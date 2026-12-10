@@ -136,6 +136,49 @@ public struct NoiseZoneBadge: View {
     }
 }
 
+public struct LocalPrivacySheetView: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
+
+    public init() {}
+
+    public var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(L10n.tr("Zero-Server On-Device Processing", locale: locale))
+                        .font(AppTypography.sectionHeader)
+                    Text(L10n.tr("DecibelLab computes decibels, A/C/Z weighting, FFT octave bands, and NIOSH/OSHA dose 100% locally on your iPhone. Audio buffers exist only briefly in memory and are never written to audio files or uploaded.", locale: locale))
+                        .font(AppTypography.body)
+                        .foregroundStyle(ThemeColors.textSecondary)
+
+                    Text(L10n.tr("Why Microphone Access Is Requested", locale: locale))
+                        .font(AppTypography.sectionHeader)
+                    Text(L10n.tr("iOS requires explicit microphone permission to sample live ambient sound pressure levels via AVAudioEngine. You can also run Demo Audio Signal anytime without granting microphone access.", locale: locale))
+                        .font(AppTypography.body)
+                        .foregroundStyle(ThemeColors.textSecondary)
+
+                    Text(L10n.tr("Zero Ads & Calibration Disclaimer", locale: locale))
+                        .font(AppTypography.sectionHeader)
+                    Text(L10n.tr("DecibelLab contains zero advertising SDKs and zero analytics trackers. iPhone microphone measurements are indicative estimates only — not a certified Type 1 or Type 2 sound level meter, an official NIOSH/OSHA occupational safety compliance instrument, or a medical hearing device.", locale: locale))
+                        .font(AppTypography.body)
+                        .foregroundStyle(ThemeColors.textSecondary)
+                }
+                .padding(20)
+            }
+            .navigationTitle(L10n.tr("Privacy Policy", locale: locale))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(L10n.tr("Done", locale: locale)) {
+                        dismiss()
+                    }
+                }
+            }
+        }
+    }
+}
+
 public enum AcousticTimeFormatting {
     public static func timerString(seconds: TimeInterval) -> String {
         let total = max(0, Int(seconds.rounded()))

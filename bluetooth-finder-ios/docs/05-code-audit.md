@@ -1,46 +1,49 @@
 # Static Code Audit Report — SignalPing (`bluetooth-finder-ios`)
 
-- **Scope:** Full static audit across all 40 Swift source/test files (`Shared/`, `App/Sources/`, `WidgetExtension/Sources/`, `Tests/`), `App/Info.plist`, `WidgetExtension/Info.plist`, entitlements, `App/Configuration.storekit`, `App/Resources/Localizable.xcstrings`, `App/Resources/InfoPlist.xcstrings`, `Assets.xcassets`, and `scripts/generate_project.rb`.
-- **Host Environment Note:** Authored and audited on Ubuntu Linux without Xcode/`swiftc`/`ruby`; project generation and runtime execution must run on macOS (`ruby scripts/generate_project.rb` then Xcode Build & Test).
+- **Scope:** Full static audit across all `41` Swift source/test files (`4` `Shared/`, `31` `App/Sources/`, `2` `WidgetExtension/Sources/`, `4` `Tests/`), `App/Info.plist`, `WidgetExtension/Info.plist`, entitlements, `App/Configuration.storekit`, `App/Resources/PrivacyInfo.xcprivacy`, `WidgetExtension/PrivacyInfo.xcprivacy`, `App/Resources/Localizable.xcstrings` (`248` keys × `23` locales), `App/Resources/InfoPlist.xcstrings` (`3` keys × `23` locales), `Assets.xcassets`, and `scripts/generate_project.rb`.
+- **Host Environment Note:** Authored and audited on Ubuntu Linux without Xcode, `swiftc`, or `ruby` installed; `ruby -c scripts/generate_project.rb`, `ruby scripts/generate_project.rb`, and `xcodebuild test` must execute on macOS.
 
 ---
 
-## Summary of P0 / P1 Issues Found & Resolved
+## Summary of P0 / P1 / P2 Issues Found & Resolved
 
-### P0 — Blocking / Correctness Issues
-- **None found** during independent audit (all SwiftData models, StoreKit 2 lifecycle, `nonisolated` CoreBluetooth/CoreLocation callbacks, Widget target isolation, XML plists/schemes, and 1024×1024 RGB icons passed on initial verification).
+### 1. CoreBluetooth `CBCentralManager` State Machine Edge Case (`App/Sources/Core/Services/BLEScannerService.swift`)
+- **Finding:** `startScanning()` handled `.poweredOn`, `.unsupported`, and `.unauthorized`, but fell through to `isScanning = true` if `centralManager` already existed in `.poweredOff` or `.resetting`, leaving the UI claiming to scan without an error banner. Also added `refreshLocalizedMessages(locale:)` so active error banners re-render immediately upon in-app language changes.
+- **Fix:** Routed all existing non-`.poweredOn`/non-`.unknown` manager states in `startScanning()` through `handleBluetoothStateUpdate(manager.state)`, keeping `isScanning = false` and displaying the localized Bluetooth state notice.
 
----
+### 2. StoreKit 2 `hasLoadedProducts` Guard, Dynamic Pricing & Guideline `3.1.2` (`BLEStoreManager.swift`, `PaywallView.swift`)
+- **Finding:** `BLEStoreManager` lacked a `hasLoadedProducts` flag, causing `PaywallView.task` (`if storeManager.packages.isEmpty`) to never retry loading live StoreKit 2 products after an offline launch (because `init` pre-populates deterministic fallback packages). Additionally, `PaywallView.legalSection` omitted the Annual Pro duration (`1 Year`), localized price, auto-renewal notice, and 24-hour cancellation deadline required by App Review Guideline `3.1.2`, and `restorePurchases()` did not clear a prior transient `errorMessage` after entitlements refreshed to `isPro == true`.
+- **Fix:** Added `hasLoadedProducts` + `loadProducts(force:)`, `lifetimePriceDisplay` / `annualPriceDisplay` using `pkg.localizedPriceString`, localized `refreshLocalizedCopy(locale:)`, cleared stale `errorMessage` on successful restore, updated the annual package subtitle to `"1 Year · Auto-renewable · Cancel anytime"`, added `"Included Features"` / `"Free"` / `"Pro"` headers, and added full Guideline `3.1.2` auto-renewal & 24-hour cancellation copy in `PaywallView.swift`.
 
-### P1 — High-Priority Reliability, Performance & UX Fixes
+### 3. 23-Language Live L10n & HelpfulBench URLs (`Shared/L10n.swift`, `AppConstants.swift`, `LanguagePickerView.swift`, `SettingsView.swift`, all UI views)
+- **Finding:** `L10n.swift` previously supported only `en` and `vi` with no `"no" -> "nb"` fallback, `SettingsView.swift` used a simple inline `Picker`, and `AppConstants.swift` pointed `privacyPolicyURL` at a GitHub markdown file without a dedicated online `supportURL`.
+- **Fix:**
+  - Expanded `Shared/L10n.swift` to `24` `AppLanguages.all` entries (`"system"` + `23` locales: `en`, `en-GB`, `vi`, `ja`, `ko`, `de`, `fr`, `es`, `it`, `pt-BR`, `pt-PT`, `nl`, `pl`, `sv`, `da`, `nb`, `fi`, `cs`, `tr`, `zh-Hans`, `zh-Hant`, `th`, `id`), preserving `"signalping.selectedLanguageCode"`, `"system"` default, and `"no" -> "nb"` fallback.
+  - Added searchable `LanguagePickerView.swift` (`L10n.tr(..., locale: locale)` for all text) and wired it into `SettingsView.swift`, plus `@Environment(\.locale)` propagation across all views, `BLEDeviceCategory`, `ProximityZone`, `DistanceUnit`, `TrendDirection`, and `WidgetSnapshot`.
+  - Translated `100%` of `App/Resources/Localizable.xcstrings` (`248` keys) and `App/Resources/InfoPlist.xcstrings` (`3` keys) across all `23` locales with exact format-specifier parity.
+  - Updated `Shared/AppConstants.swift` to `privacyPolicyURL = https://helpfulbench.com/apps/signalping/privacy`, `supportURL = https://helpfulbench.com/apps/signalping/support`, `appleStandardEULAURL = https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`, and `supportEmail = "support@helpfulbench.com"`, wiring online Privacy Policy, Support, and EULA links in both `SettingsView` and `PaywallView` while keeping the offline `PrivacyInfoSheetView` intact.
+  - Added `cleanupTempShareFile()` and `UIPasteboard` clipboard fallback in `SettingsView.swift`.
 
-1. **Coalesced / Throttled `BLEScannerService` State Rebuilds (`App/Sources/Core/Services/BLEScannerService.swift`)**
-   - **Finding:** `handleDiscovery(...)` previously called `rebuildSortedDevices()` synchronously on every incoming `didDiscover` advertisement while `CBCentralManagerScanOptionAllowDuplicatesKey: true` was active, causing excessive `@Observable` re-computations in crowded BLE environments.
-   - **Fix:** Added `scheduleRebuild(immediate:)` coalescing updates via `pendingRebuildTask` and `lastRebuildAt` at a maximum 4 Hz (`0.25s`) refresh cadence, rebuilding immediately only when a brand-new `peripheralUUID` is first discovered. Cancelled `pendingRebuildTask` cleanly in `stopScanning()` and `clearDiscovered()`.
+### 4. Accessibility & Privacy Manifest Compliance (`ThemeColors.swift`, `Typography.swift`, `PrivacyInfo.xcprivacy`, `scripts/generate_project.rb`)
+- **Finding:** Baseline `accessibility-audit.py` flagged `16` medium findings (`7` high-contrast color checks in `ThemeColors.swift`, `6` fixed `.system(size:)` usages across `Typography.swift`, `OnboardingFlowView.swift`, `PaywallView.swift`, and `DeviceFinderView.swift`, and `3` unguarded `withAnimation`/`.animation` usages in `DeviceInspectorView.swift`, `OnboardingFlowView.swift`, and `DeviceFinderView.swift`). Both `App` and `WidgetExtension` also needed `PrivacyInfo.xcprivacy` manifests (`NSPrivacyAccessedAPICategoryUserDefaults`: `CA92.1`, `1C8F.1`).
+- **Fix:** Remediated all `16` medium accessibility findings (`isDarkerSystemColorsEnabled` / `accessibilityContrast == .high`, relative Dynamic Type text styles, `@Environment(\.accessibilityReduceMotion)` including `RadarSweepCanvas.swift`, and VoiceOver attributes), added valid XML `App/Resources/PrivacyInfo.xcprivacy` + `WidgetExtension/PrivacyInfo.xcprivacy`, and updated `scripts/generate_project.rb` with `24` `KNOWN_REGIONS` and separate App/Widget privacy manifest embedding.
 
-2. **`SimulatedBLEScanner` Lifecycle Leak When Opened from Saved Tab (`App/Sources/UI/Screens/Radar/DeviceFinderView.swift`)**
-   - **Finding:** Opening a saved simulated device (`isSimulatedHint == true`) while `preferences.isDemoModeEnabled == false` started `SimulatedBLEScanner`'s 400ms timer loop in `.onAppear` without stopping it in `.onDisappear`.
-   - **Fix:** Added `@State private var didStartLocalSimulator = false`, only starting `simulatedScanner` if it was not already running, and stopping it in `.onDisappear` whenever `!preferences.isDemoModeEnabled`.
-
-3. **Pre-Location Free Tier Check Before GPS Capture (`App/Sources/UI/Screens/Radar/DeviceFinderView.swift`)**
-   - **Finding:** `dropLastSeenPin()` invoked `locationPinService.requestCurrentLocationPin()` before verifying `storeManager.canSaveNewDevice(currentSavedCount:)` on unsaved devices, risking capturing a GPS pin only to discard it when presenting the paywall.
-   - **Fix:** Enforced the free-tier saved device check at the top of `dropLastSeenPin()` before requesting location permission or coordinates, triggering `pendingPaywallAfterSheetDismiss` + `dismiss()` (when presented in a sheet) or `router.showPaywall = true` immediately.
-
-4. **Stale Geocoding Callback Race in `LocationPinService` (`App/Sources/Core/Services/LocationPinService.swift`)**
-   - **Finding:** `handleCoordinateUpdate(...)` resumed `pendingContinuation` after awaiting `CLGeocoder.reverseGeocodeLocation`, allowing an older in-flight geocode request to resolve a newer `requestCurrentLocationPin()` continuation if requests overlapped or timed out.
-   - **Fix:** Added a per-request `activeRequestID: UUID?` token generated in `requestCurrentLocationPin()`, cleared in `finishPending(with:)`, and verified both in the 10-second timeout task and after `await Self.resolveFriendlyLabel(...)` before resuming the continuation.
-
-5. **Widget Snapshot Sync After Finding/Telemetry Edits & Standard SF Symbol (`App/Sources/UI/Screens/Radar/DeviceFinderView.swift`, `RadarScanView.swift`)**
-   - **Finding:** `markAsFound()` and `persistLiveTelemetryIfSaved()` updated `SavedBLEDevice` RSSI/distance fields without persisting pending telemetry on disappear or calling `SignalPingSyncService.syncAll(...)`; additionally, `RadarScanView.swift` used `"waveform.badge.magnifyingglass"`.
-   - **Fix:** Tracked `hasUnsavedTelemetryChanges`, saved `ModelContext` and synced WidgetKit via `syncWidget()` in both `markAsFound()` and `.onDisappear`, and updated `RadarScanView.swift` to standard iOS SF Symbol `"waveform.and.magnifyingglass"`.
+### 5. Previously Verified Core Reliability Fixes (Retained)
+- Coalesced 4 Hz (`0.25s`) `BLEScannerService` state rebuilds via `scheduleRebuild(immediate:)` and clean task cancellation in `stopScanning()` / `clearDiscovered()`.
+- `SimulatedBLEScanner` lifecycle scoping (`didStartLocalSimulator`) in `DeviceFinderView.swift`.
+- Free-tier cap validation in `DeviceFinderView.dropLastSeenPin()` before requesting `LocationPinService` authorization or coordinates.
+- Stale geocoding callback race protection (`activeRequestID`) in `LocationPinService.swift`.
 
 ---
 
 ## Static Verification Checklist (Post-Final-Edit)
 
-All checks verified via Python static analysis script on Ubuntu Linux (zero errors):
-- Validated JSON syntax for `App/Resources/Localizable.xcstrings` (`237` keys, 100% EN+VI parity and matching `%@`/`%d`/`%.1f` format specifiers), `App/Resources/InfoPlist.xcstrings` (`CFBundleDisplayName`, `NSBluetoothAlwaysUsageDescription`, `NSLocationWhenInUseUsageDescription`), `App/Configuration.storekit`, and all `Assets.xcassets/**/Contents.json` catalogs.
-- Validated XML well-formedness for `App/Info.plist`, `App/BluetoothFinder.entitlements`, `WidgetExtension/Info.plist`, `WidgetExtension/WidgetExtension.entitlements`, and the `BluetoothFinder.xcscheme` heredoc inside `scripts/generate_project.rb`.
-- Verified comment- and string-aware delimiter balance (`{}`, `()`, `[]`) across all `40` `.swift` files (`4` Shared, `30` App, `2` Widget, `4` Tests).
-- Verified all 3 `1024×1024` RGB AppIcons (`AppIcon-Light-1024.png`, `AppIcon-Dark-1024.png`, `AppIcon-Tinted-1024.png`).
-- Confirmed zero `Dictionary(uniqueKeysWithValues:)`, zero `String(localized:)` outside `Shared/L10n.swift`, zero deprecated 1-arg `.onChange`, zero `TODO`/`FIXME` placeholders, clean Widget target isolation (referencing only `Shared/` symbols with `Color.clear` accessory backgrounds), and exact identifier/StoreKit/AppGroup consistency (`com.helpfulbench.bluetoothfinder`, `group.com.helpfulbench.bluetoothfinder`, `9S62582432`, `pro_lifetime_v1` `$7.99`, `pro_annual_v1` `$3.99`, `_applicationInternalID = 500000001`, `signalping://`).
+All checks verified on Ubuntu Linux after the final edits:
+- `App/Resources/Localizable.xcstrings`: `248` keys × `23` locales (`0` missing, `0` unused, `100%` `"translated"` state, `0` format-specifier mismatches).
+- `App/Resources/InfoPlist.xcstrings`: `3` keys (`CFBundleDisplayName`, `NSBluetoothAlwaysUsageDescription`, `NSLocationWhenInUseUsageDescription`) × `23` locales (`100%` `"translated"` state).
+- XML/Plist validation via Python `plistlib`: `App/Info.plist`, `App/BluetoothFinder.entitlements`, `App/Resources/PrivacyInfo.xcprivacy`, `WidgetExtension/Info.plist`, `WidgetExtension/WidgetExtension.entitlements`, and `WidgetExtension/PrivacyInfo.xcprivacy` all parsed cleanly.
+- `validate-privacy-manifest.py` on both `App/Resources/PrivacyInfo.xcprivacy` and `WidgetExtension/PrivacyInfo.xcprivacy`: exited `0`.
+- `app-store-compliance-guard.sh bluetooth-finder-ios`: **`CLEAR. 0 critical risks in the code scan.`** (`critical=0 high=1 medium=1`).
+- `accessibility-audit.py bluetooth-finder-ios`: **`Summary. critical=0 high=0 medium=0 low=9`**.
+- Comment- and string-aware delimiter balance across all `41` `.swift` files (`4` `Shared`, `31` `App`, `2` `Widget`, `4` `Tests`): `0` errors.
+- Confirmed zero `Dictionary(uniqueKeysWithValues:)`, zero `String(localized:)` outside `Shared/L10n.swift`, zero 1-arg `.onChange`, zero legacy non-HelpfulBench strings or `.app` domains, zero temp `.py` scripts, zero `RELEASE-READINESS-REPORT.md`, and clean Widget target isolation (`WidgetExtension/` references only Apple frameworks and `Shared/`).

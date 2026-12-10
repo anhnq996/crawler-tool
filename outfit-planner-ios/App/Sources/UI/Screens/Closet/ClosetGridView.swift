@@ -14,6 +14,7 @@ struct ClosetGridView: View {
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
     @Environment(ClosetStoreManager.self) private var storeManager
@@ -311,6 +312,7 @@ struct ClosetGridView: View {
                         Image(systemName: "xmark.circle.fill")
                             .foregroundStyle(ThemeColors.textTertiary)
                     }
+                    .accessibilityLabel(L10n.tr("Clear search", locale: locale))
                 }
             }
             .padding(.horizontal, 12)
@@ -326,7 +328,7 @@ struct ClosetGridView: View {
 
             Button {
                 HapticEngine.selection()
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.84)) {
+                withAnimation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.84)) {
                     showFilterPanel.toggle()
                 }
             } label: {
@@ -711,12 +713,12 @@ struct ClosetGridView: View {
     }
 
     private func showToast(_ message: String) {
-        withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) {
+        withAnimation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.85)) {
             toastMessage = message
         }
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(2.2))
-            withAnimation {
+            withAnimation(reduceMotion ? nil : .default) {
                 if toastMessage == message {
                     toastMessage = nil
                 }

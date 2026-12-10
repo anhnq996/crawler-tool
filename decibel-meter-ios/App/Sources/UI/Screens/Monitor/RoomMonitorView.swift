@@ -283,7 +283,7 @@ public struct RoomMonitorView: View {
                         .font(AppTypography.cardTitle)
                 } else {
                     VStack(alignment: .leading, spacing: 10) {
-                        Text(L10n.tr("Custom dB threshold slider, haptic exceedance alerts, and live spike timestamps are unlocked in DecibelLab Pro ($8.99 Lifetime).", locale: locale))
+                        Text(L10n.tr("Custom dB threshold slider, haptic exceedance alerts, and live spike timestamps are unlocked in DecibelLab Pro (%@ Lifetime).", locale: locale, arguments: [storeManager.lifetimePriceDisplay]))
                             .font(AppTypography.caption)
                             .foregroundStyle(ThemeColors.textSecondary)
 
@@ -379,11 +379,18 @@ public struct RoomMonitorView: View {
                     HStack(spacing: 8) {
                         Image(systemName: "info.circle.fill")
                             .foregroundStyle(ThemeColors.brandPrimary)
+                            .accessibilityHidden(true)
                         Text(L10n.tr("Live dose summary is free. Unlock Pro for full per-session NIOSH & OSHA PDF evidence breakdown.", locale: locale))
                             .font(.caption2)
                             .foregroundStyle(ThemeColors.textSecondary)
                     }
                 }
+
+                Divider()
+
+                Text(L10n.tr("Informational estimate only — not a certified Type 1 or Type 2 sound level meter, an official NIOSH/OSHA occupational safety compliance instrument, or a medical hearing device.", locale: locale))
+                    .font(.caption2)
+                    .foregroundStyle(ThemeColors.textSecondary)
             }
         }
     }

@@ -52,7 +52,7 @@ public struct WidgetBLEDeviceSummary: Codable, Hashable, Identifiable, Sendable 
 
     public func displaySubtitle(useMetric: Bool, locale: Locale = L10n.activeLocale) -> String {
         let trimmedBrand = manufacturerName.trimmingCharacters(in: .whitespacesAndNewlines)
-        let brandText = trimmedBrand.isEmpty ? category.shortLabel : trimmedBrand
+        let brandText = trimmedBrand.isEmpty ? category.shortLabel(locale: locale) : trimmedBrand
         if let distance = formattedDistance(useMetric: useMetric, locale: locale) {
             return "\(brandText) · \(distance)"
         }

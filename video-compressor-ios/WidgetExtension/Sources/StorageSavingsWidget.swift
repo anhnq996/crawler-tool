@@ -110,7 +110,7 @@ private struct StorageSavingsWidgetEntryView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
 
-            Text(L10n.tr("Total Reclaimed"))
+            Text(L10n.tr("Total Reclaimed", locale: activeLocale))
                 .font(.caption2.weight(.medium))
                 .foregroundStyle(.white.opacity(0.85))
                 .lineLimit(1)
@@ -119,15 +119,18 @@ private struct StorageSavingsWidgetEntryView: View {
                 Text(
                     L10n.tr(
                         "%@ · -%@",
-                        lastJob.fileName,
-                        ByteFormatting.formatSavingsPercent(lastJob.savingsPercent, locale: activeLocale)
+                        locale: activeLocale,
+                        arguments: [
+                            lastJob.fileName,
+                            ByteFormatting.formatSavingsPercent(lastJob.savingsPercent, locale: activeLocale)
+                        ]
                     )
                 )
                 .font(.caption2)
                 .foregroundStyle(.white.opacity(0.68))
                 .lineLimit(1)
             } else {
-                Text(L10n.tr("Tap to shrink a video"))
+                Text(L10n.tr("Tap to shrink a video", locale: activeLocale))
                     .font(.caption2)
                     .foregroundStyle(.white.opacity(0.68))
                     .lineLimit(1)
@@ -158,10 +161,10 @@ private struct StorageSavingsWidgetEntryView: View {
                 Spacer()
 
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text(L10n.tr("-%@ avg", averagePercentText))
+                    Text(L10n.tr("-%@ avg", locale: activeLocale, arguments: [averagePercentText]))
                         .font(.caption.weight(.bold))
                         .foregroundStyle(.white)
-                    Text(L10n.tr("%d video(s)", entry.snapshot.totalJobsCount))
+                    Text(L10n.tr("%d video(s)", locale: activeLocale, arguments: [entry.snapshot.totalJobsCount]))
                         .font(.caption2)
                         .foregroundStyle(.white.opacity(0.72))
                 }
@@ -179,7 +182,7 @@ private struct StorageSavingsWidgetEntryView: View {
                     url: AppConstants.deepLinkPresetURL(for: .discord10MB)
                 )
                 quickLinkTile(
-                    title: L10n.tr("Batch"),
+                    title: L10n.tr("Batch", locale: activeLocale),
                     symbol: "square.stack.3d.up.fill",
                     url: AppConstants.deepLinkBatchURL
                 )
@@ -211,7 +214,7 @@ private struct StorageSavingsWidgetEntryView: View {
                 Image(systemName: "film.stack.fill")
                     .font(.caption)
                 Text(averagePercentText)
-                    .font(.system(size: 10, weight: .bold, design: .rounded))
+                    .font(.system(.caption2, design: .rounded).weight(.bold))
                     .minimumScaleFactor(0.7)
             }
         }
@@ -220,10 +223,10 @@ private struct StorageSavingsWidgetEntryView: View {
 
     private var accessoryRectangularView: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Label(L10n.tr("ClipSlim Saved"), systemImage: "film.stack.fill")
+            Label(L10n.tr("ClipSlim Saved", locale: activeLocale), systemImage: "film.stack.fill")
                 .font(.caption.weight(.bold))
                 .lineLimit(1)
-            Text(L10n.tr("%@ · -%@ avg", savedText, averagePercentText))
+            Text(L10n.tr("%@ · -%@ avg", locale: activeLocale, arguments: [savedText, averagePercentText]))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)

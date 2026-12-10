@@ -42,7 +42,7 @@ struct PulseCardPressStyle: ButtonStyle {
         configuration.label
             .scaleEffect(configuration.isPressed && !reduceMotion ? pressedScale : 1.0)
             .opacity(configuration.isPressed ? 0.92 : 1.0)
-            .animation(.spring(response: 0.26, dampingFraction: 0.82), value: configuration.isPressed)
+            .animation(reduceMotion ? nil : .spring(response: 0.26, dampingFraction: 0.82), value: configuration.isPressed)
     }
 }
 
@@ -70,7 +70,7 @@ struct PulsePrimaryButtonStyle: ButtonStyle {
             )
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.985 : 1.0)
             .opacity(configuration.isPressed ? 0.88 : (isEnabled ? 1.0 : 0.58))
-            .animation(.spring(response: 0.26, dampingFraction: 0.84), value: configuration.isPressed)
+            .animation(reduceMotion ? nil : .spring(response: 0.26, dampingFraction: 0.84), value: configuration.isPressed)
     }
 }
 
@@ -102,7 +102,7 @@ struct PulseSecondaryButtonStyle: ButtonStyle {
             )
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.985 : 1.0)
             .opacity(configuration.isPressed ? 0.86 : 1.0)
-            .animation(.spring(response: 0.26, dampingFraction: 0.84), value: configuration.isPressed)
+            .animation(reduceMotion ? nil : .spring(response: 0.26, dampingFraction: 0.84), value: configuration.isPressed)
     }
 }
 

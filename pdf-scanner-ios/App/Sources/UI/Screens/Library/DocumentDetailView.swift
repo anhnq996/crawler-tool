@@ -5,7 +5,9 @@ import UIKit
 import UniformTypeIdentifiers
 
 public struct DocumentDetailView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
@@ -108,17 +110,19 @@ public struct DocumentDetailView: View {
                     Image(systemName: document.isFavorite ? "star.fill" : "star")
                         .foregroundStyle(document.isFavorite ? ThemeColors.amberSeal : ThemeColors.textSecondary)
                 }
+                .accessibilityLabel(document.isFavorite ? L10n.tr("Remove Favorite", locale: locale) : L10n.tr("Mark Favorite", locale: locale))
 
                 Button {
                     showMetadataSheet = true
                 } label: {
                     Image(systemName: "info.circle")
                 }
+                .accessibilityLabel(L10n.tr("Document Info", locale: locale))
 
                 Button {
                     showExportSheet = true
                 } label: {
-                    Label(L10n.tr("Export"), systemImage: "square.and.arrow.up")
+                    Label(L10n.tr("Export", locale: locale), systemImage: "square.and.arrow.up")
                 }
                 .disabled(orderedPages.isEmpty)
             }
@@ -181,13 +185,16 @@ public struct DocumentDetailView: View {
             allowedContentTypes: [.pdf, .image],
             allowsMultipleSelection: true
         ) { result in
-            if case .success(let urls) = result {
+            switch result {
+            case .success(let urls):
                 Task {
                     let images = await Task.detached(priority: .userInitiated) {
                         DocumentImportHelper.imagesFromFileURLs(urls)
                     }.value
                     await appendScannedImages(images)
                 }
+            case .failure(let error):
+                statusBanner = error.localizedDescription
             }
         }
         .sheet(isPresented: $showOCRSheet, onDismiss: handlePendingPaywallAfterDismiss) {
@@ -218,7 +225,7 @@ public struct DocumentDetailView: View {
                         page.signatureRect = rect
                         document.updatedAt = Date()
                         try? modelContext.save()
-                        statusBanner = L10n.tr("Signature stamped onto page %d.", selectedPageIndex + 1)
+                        statusBanner = L10n.tr("Signature stamped onto page %d.", locale: locale, arguments: [selectedPageIndex + 1])
                     },
                     onRemoveSignature: {
                         if let existing = page.signatureImageFileName,
@@ -241,13 +248,13 @@ public struct DocumentDetailView: View {
                 syncWidgets()
             }
         }
-        .alert(L10n.tr("Delete Page %d?", selectedPageIndex + 1), isPresented: $showDeletePageConfirm) {
-            Button(L10n.tr("Delete"), role: .destructive) {
+        .alert(L10n.tr("Delete Page %d?", locale: locale, arguments: [selectedPageIndex + 1]), isPresented: $showDeletePageConfirm) {
+            Button(L10n.tr("Delete", locale: locale), role: .destructive) {
                 deleteActivePage()
             }
-            Button(L10n.tr("Cancel"), role: .cancel) {}
+            Button(L10n.tr("Cancel", locale: locale), role: .cancel) {}
         } message: {
-            Text(L10n.tr("This permanently removes the selected scanned page from this device."))
+            Text(L10n.tr("This permanently removes the selected scanned page from this device.", locale: locale))
         }
     }
 
@@ -262,14 +269,14 @@ public struct DocumentDetailView: View {
                     .background(ThemeColors.fromHex(folder.colorHex).opacity(0.14), in: Capsule())
             }
 
-            Text(L10n.tr("Page %d of %d", max(1, selectedPageIndex + 1), max(1, orderedPages.count)))
+            Text(L10n.tr("Page %d of %d", locale: locale, arguments: [max(1, selectedPageIndex + 1), max(1, orderedPages.count)]))
                 .font(AppTypography.monoMetadata)
                 .foregroundStyle(ThemeColors.textSecondary)
 
             Spacer()
 
             if let page = activePage, page.hasOCRText {
-                Label(L10n.tr("OCR Ready"), systemImage: "text.viewfinder")
+                Label(L10n.tr("OCR Ready", locale: locale), systemImage: "text.viewfinder")
                     .font(AppTypography.badge)
                     .foregroundStyle(ThemeColors.amberSeal)
                     .padding(.horizontal, 8)
@@ -285,14 +292,15 @@ public struct DocumentDetailView: View {
         VStack(spacing: 14) {
             Spacer()
             Image(systemName: "doc.badge.plus")
-                .font(.system(size: 44))
+                .font(.largeTitle)
                 .foregroundStyle(ThemeColors.textSecondary)
-            Text(L10n.tr("This document has no pages yet."))
+                .accessibilityHidden(true)
+            Text(L10n.tr("This document has no pages yet.", locale: locale))
                 .font(AppTypography.sectionHeader)
             Button {
                 openAddPageFlow()
             } label: {
-                Label(L10n.tr("Add Page"), systemImage: "plus")
+                Label(L10n.tr("Add Page", locale: locale), systemImage: "plus")
                     .font(AppTypography.cardTitle)
                     .foregroundStyle(.white)
                     .padding(.horizontal, 20)
@@ -309,8 +317,12 @@ public struct DocumentDetailView: View {
                 ForEach(Array(orderedPages.enumerated()), id: \.element.id) { idx, page in
                     Button {
                         HapticEngine.impact(.light)
-                        withAnimation {
+                        if reduceMotion {
                             selectedPageIndex = idx
+                        } else {
+                            withAnimation(.easeInOut(duration: 0.2)) {
+                                selectedPageIndex = idx
+                            }
                         }
                     } label: {
                         ZStack(alignment: .bottomTrailing) {
@@ -330,7 +342,7 @@ public struct DocumentDetailView: View {
                             )
 
                             Text("\(idx + 1)")
-                                .font(.system(size: 10, weight: .bold, design: .monospaced))
+                                .font(.caption2.monospacedDigit().weight(.bold))
                                 .foregroundStyle(.white)
                                 .padding(.horizontal, 4)
                                 .padding(.vertical, 1)
@@ -339,6 +351,8 @@ public struct DocumentDetailView: View {
                         }
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(L10n.tr("Page %d", locale: locale, arguments: [idx + 1]))
+                    .accessibilityAddTraits(idx == selectedPageIndex ? [.isSelected] : [])
                 }
             }
             .padding(.horizontal, 16)
@@ -359,7 +373,7 @@ public struct DocumentDetailView: View {
                         document.updatedAt = Date()
                         try? modelContext.save()
                     } label: {
-                        Label(preset.shortLabel, systemImage: preset.sfSymbol)
+                        Label(preset.shortLabel(locale: locale), systemImage: preset.sfSymbol)
                             .font(AppTypography.caption.weight(.semibold))
                             .foregroundStyle(isSelected ? .white : ThemeColors.textPrimary)
                             .padding(.horizontal, 12)
@@ -374,6 +388,7 @@ public struct DocumentDetailView: View {
                             )
                     }
                     .buttonStyle(.plain)
+                    .accessibilityAddTraits(isSelected ? [.isSelected] : [])
                 }
 
                 if orderedPages.count > 1, let activePreset = activePage?.filterPreset {
@@ -385,9 +400,9 @@ public struct DocumentDetailView: View {
                         document.defaultFilter = activePreset
                         document.updatedAt = Date()
                         try? modelContext.save()
-                        statusBanner = L10n.tr("Applied %@ to all %d pages.", activePreset.shortLabel, orderedPages.count)
+                        statusBanner = L10n.tr("Applied %@ to all %d pages.", locale: locale, arguments: [activePreset.shortLabel(locale: locale), orderedPages.count])
                     } label: {
-                        Text(L10n.tr("Apply All"))
+                        Text(L10n.tr("Apply All", locale: locale))
                             .font(AppTypography.caption.weight(.semibold))
                             .foregroundStyle(ThemeColors.brandPrimary)
                             .padding(.horizontal, 10)
@@ -404,11 +419,11 @@ public struct DocumentDetailView: View {
     private var bottomActionBar: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 14) {
-                actionButton(title: L10n.tr("Add Page"), symbol: "plus.rectangle.on.rectangle") {
+                actionButton(title: L10n.tr("Add Page", locale: locale), symbol: "plus.rectangle.on.rectangle") {
                     openAddPageFlow()
                 }
 
-                actionButton(title: L10n.tr("Rotate"), symbol: "rotate.right") {
+                actionButton(title: L10n.tr("Rotate", locale: locale), symbol: "rotate.right") {
                     guard let page = activePage else { return }
                     HapticEngine.impact(.light)
                     page.rotateClockwise90()
@@ -416,12 +431,12 @@ public struct DocumentDetailView: View {
                     try? modelContext.save()
                 }
 
-                actionButton(title: L10n.tr("OCR Text"), symbol: "doc.text.viewfinder") {
+                actionButton(title: L10n.tr("OCR Text", locale: locale), symbol: "doc.text.viewfinder") {
                     showOCRSheet = true
                 }
 
                 actionButton(
-                    title: L10n.tr("Sign"),
+                    title: L10n.tr("Sign", locale: locale),
                     symbol: "signature",
                     showProBadge: !storeManager.canUseSignatureStamp()
                 ) {
@@ -433,18 +448,18 @@ public struct DocumentDetailView: View {
                 }
 
                 if orderedPages.count > 1 {
-                    actionButton(title: L10n.tr("Move Left"), symbol: "arrow.left.square") {
+                    actionButton(title: L10n.tr("Move Left", locale: locale), symbol: "arrow.left.square") {
                         moveActivePage(offset: -1)
                     }
                     .disabled(selectedPageIndex <= 0)
 
-                    actionButton(title: L10n.tr("Move Right"), symbol: "arrow.right.square") {
+                    actionButton(title: L10n.tr("Move Right", locale: locale), symbol: "arrow.right.square") {
                         moveActivePage(offset: 1)
                     }
                     .disabled(selectedPageIndex >= orderedPages.count - 1)
                 }
 
-                actionButton(title: L10n.tr("Delete"), symbol: "trash", isDestructive: true) {
+                actionButton(title: L10n.tr("Delete", locale: locale), symbol: "trash", isDestructive: true) {
                     showDeletePageConfirm = true
                 }
             }
@@ -468,13 +483,15 @@ public struct DocumentDetailView: View {
             VStack(spacing: 4) {
                 ZStack(alignment: .topTrailing) {
                     Image(systemName: symbol)
-                        .font(.system(size: 18, weight: .semibold))
+                        .font(.title3.weight(.semibold))
                         .frame(width: 28, height: 24)
+                        .accessibilityHidden(true)
                     if showProBadge {
                         Image(systemName: "lock.fill")
-                            .font(.system(size: 9, weight: .bold))
+                            .font(.caption2.weight(.bold))
                             .foregroundStyle(ThemeColors.amberSeal)
                             .offset(x: 4, y: -3)
+                            .accessibilityHidden(true)
                     }
                 }
                 Text(title)
@@ -484,6 +501,7 @@ public struct DocumentDetailView: View {
             .frame(minWidth: 56)
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(title)
     }
 
     private func openAddPageFlow() {
@@ -547,12 +565,15 @@ public struct DocumentDetailView: View {
             createdPages.append(page)
         }
 
+        guard !createdPages.isEmpty else {
+            statusBanner = L10n.tr("Could not encode scanned page image.", locale: locale)
+            return
+        }
+
         document.reindexPages()
         try? modelContext.save()
-        if !createdPages.isEmpty {
-            selectedPageIndex = max(0, document.sortedPages.count - createdPages.count)
-            statusBanner = L10n.tr("Added %d page(s).", createdPages.count)
-        }
+        selectedPageIndex = max(0, document.sortedPages.count - createdPages.count)
+        statusBanner = L10n.tr("Added %d page(s).", locale: locale, arguments: [createdPages.count])
 
         if preferences.autoOCREnabled {
             for page in createdPages where storeManager.canRunOCROnPage(pageIndex: page.pageIndex) {
@@ -645,13 +666,15 @@ public struct DocumentDetailView: View {
         return renderer.image { ctx in
             UIColor.white.setFill()
             ctx.fill(CGRect(origin: .zero, size: size))
+            let titleSize: CGFloat = 34
+            let bodySize: CGFloat = 26
             let attrs: [NSAttributedString.Key: Any] = [
-                .font: UIFont.systemFont(ofSize: 34, weight: .bold),
+                .font: UIFont.systemFont(ofSize: titleSize, weight: .bold),
                 .foregroundColor: UIColor.black
             ]
             ("APPENDED SCAN PAGE" as NSString).draw(at: CGPoint(x: 90, y: 160), withAttributes: attrs)
             let bodyAttrs: [NSAttributedString.Key: Any] = [
-                .font: UIFont.systemFont(ofSize: 26),
+                .font: UIFont.systemFont(ofSize: bodySize),
                 .foregroundColor: UIColor.darkGray
             ]
             ("Added offline inside VaultScan Document Editor." as NSString).draw(
@@ -664,6 +687,7 @@ public struct DocumentDetailView: View {
 
 private struct OCRTextSheetView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @Environment(VaultStoreManager.self) private var storeManager
 
     public let page: ScannedPage
@@ -684,7 +708,7 @@ private struct OCRTextSheetView: View {
             VStack(spacing: 12) {
                 HStack {
                     Label(
-                        L10n.tr("Page %d · On-Device Vision OCR", pageNumber),
+                        L10n.tr("Page %d · On-Device Vision OCR", locale: locale, arguments: [pageNumber]),
                         systemImage: "text.viewfinder"
                     )
                     .font(AppTypography.cardTitle)
@@ -693,7 +717,7 @@ private struct OCRTextSheetView: View {
                     Spacer()
 
                     if isPageBeyondFreeOCRLimit {
-                        Text(L10n.tr("PRO"))
+                        Text(L10n.tr("PRO", locale: locale))
                             .font(AppTypography.badge)
                             .foregroundStyle(ThemeColors.brandPrimary)
                             .padding(.horizontal, 8)
@@ -715,7 +739,7 @@ private struct OCRTextSheetView: View {
                     .padding(.horizontal, 16)
 
                 if copiedBanner {
-                    Text(L10n.tr("Copied OCR text to clipboard."))
+                    Text(L10n.tr("Copied OCR text to clipboard.", locale: locale))
                         .font(AppTypography.caption)
                         .foregroundStyle(ThemeColors.emeraldOffline)
                 }
@@ -732,10 +756,11 @@ private struct OCRTextSheetView: View {
                                 ProgressView()
                             } else {
                                 Image(systemName: isPageBeyondFreeOCRLimit ? "lock.fill" : "sparkles")
+                                    .accessibilityHidden(true)
                             }
                             Text(isPageBeyondFreeOCRLimit
-                                 ? L10n.tr("Unlock Page 4+ OCR")
-                                 : (draftText.isEmpty ? L10n.tr("Run Vision OCR") : L10n.tr("Re-run OCR")))
+                                 ? L10n.tr("Unlock Page 4+ OCR", locale: locale)
+                                 : (draftText.isEmpty ? L10n.tr("Run Vision OCR", locale: locale) : L10n.tr("Re-run OCR", locale: locale)))
                         }
                         .font(AppTypography.cardTitle)
                         .foregroundStyle(.white)
@@ -750,7 +775,7 @@ private struct OCRTextSheetView: View {
                         HapticEngine.success()
                         copiedBanner = true
                     } label: {
-                        Label(L10n.tr("Copy"), systemImage: "doc.on.doc")
+                        Label(L10n.tr("Copy", locale: locale), systemImage: "doc.on.doc")
                             .font(AppTypography.cardTitle)
                             .foregroundStyle(ThemeColors.textPrimary)
                             .padding(.horizontal, 16)
@@ -767,16 +792,16 @@ private struct OCRTextSheetView: View {
                 .padding(.bottom, 16)
             }
             .background(ThemeColors.appBackground.ignoresSafeArea())
-            .navigationTitle(L10n.tr("OCR Text"))
+            .navigationTitle(L10n.tr("OCR Text", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(L10n.tr("Close")) {
+                    Button(L10n.tr("Close", locale: locale)) {
                         dismiss()
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L10n.tr("Save")) {
+                    Button(L10n.tr("Save", locale: locale)) {
                         onSaveText(draftText)
                         dismiss()
                     }
@@ -792,6 +817,7 @@ private struct OCRTextSheetView: View {
 
 private struct DocumentMetadataEditorSheet: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
 
     @Bindable var document: ScannedDocument
@@ -813,37 +839,37 @@ private struct DocumentMetadataEditorSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section(L10n.tr("Document Details")) {
-                    TextField(L10n.tr("Document Title"), text: $title)
+                Section(L10n.tr("Document Details", locale: locale)) {
+                    TextField(L10n.tr("Document Title", locale: locale), text: $title)
                         .focused($focusedField, equals: .title)
 
-                    Picker(L10n.tr("Folder"), selection: $selectedFolderID) {
-                        Text(L10n.tr("No Folder")).tag(UUID?.none)
+                    Picker(L10n.tr("Folder", locale: locale), selection: $selectedFolderID) {
+                        Text(L10n.tr("No Folder", locale: locale)).tag(UUID?.none)
                         ForEach(folders) { folder in
                             Text(folder.name).tag(Optional(folder.id))
                         }
                     }
 
-                    TextField(L10n.tr("Tags (comma-separated)"), text: $tagsText)
+                    TextField(L10n.tr("Tags (comma-separated)", locale: locale), text: $tagsText)
                         .focused($focusedField, equals: .tags)
                 }
 
-                Section(L10n.tr("Notes")) {
-                    TextField(L10n.tr("Optional archival notes"), text: $notes, axis: .vertical)
+                Section(L10n.tr("Notes", locale: locale)) {
+                    TextField(L10n.tr("Optional archival notes", locale: locale), text: $notes, axis: .vertical)
                         .lineLimit(3...6)
                         .focused($focusedField, equals: .notes)
                 }
             }
-            .navigationTitle(L10n.tr("Document Info"))
+            .navigationTitle(L10n.tr("Document Info", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(L10n.tr("Cancel")) {
+                    Button(L10n.tr("Cancel", locale: locale)) {
                         dismiss()
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L10n.tr("Save")) {
+                    Button(L10n.tr("Save", locale: locale)) {
                         document.title = ScannedDocument.sanitizeTitle(title)
                         document.notes = notes.trimmingCharacters(in: .whitespacesAndNewlines)
                         let parsedTags = tagsText
@@ -860,7 +886,7 @@ private struct DocumentMetadataEditorSheet: View {
                 }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
-                    Button(L10n.tr("Done")) {
+                    Button(L10n.tr("Done", locale: locale)) {
                         focusedField = nil
                     }
                 }

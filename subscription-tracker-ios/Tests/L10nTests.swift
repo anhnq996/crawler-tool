@@ -110,4 +110,54 @@ final class L10nTests: XCTestCase {
         XCTAssertNotEqual(UserDefaults.standard.stringArray(forKey: "AppleLanguages"), ["vi"])
         XCTAssertEqual(L10n.selectedLanguageCode, AppLanguages.systemCode)
     }
+
+    func testNorwegianMacroCodeFallsBackToBokmalAndNewKeysResolve() {
+        let nbMonthly = L10n.tr("Monthly", locale: Locale(identifier: "nb"))
+        let noMonthly = L10n.tr("Monthly", locale: Locale(identifier: "no"))
+        XCTAssertEqual(noMonthly, nbMonthly)
+        XCTAssertNotEqual(noMonthly, "Monthly")
+
+        let keysToCheck = [
+            "App Language",
+            "System Default",
+            "Follows your iPhone language",
+            "Languages",
+            "Search languages",
+            "No matching languages",
+            "Online Privacy Policy",
+            "Help & Support",
+            "Manage Subscriptions",
+            "Terms of Use (EULA)",
+            "Clear search"
+        ]
+
+        for code in AppLanguages.supportedCodes {
+            let loc = Locale(identifier: code)
+            for key in keysToCheck {
+                let value = L10n.tr(key, locale: loc)
+                XCTAssertFalse(value.isEmpty, "Empty translation for '\(key)' in locale \(code)")
+                if code != "en" && code != "en-GB" {
+                    XCTAssertNotEqual(value, key, "Expected translated '\(key)' for locale \(code)")
+                }
+            }
+        }
+    }
+
+    @MainActor
+    func testHelpfulBenchURLsAndStoreReloadGuardDefaults() {
+        XCTAssertEqual(AppConstants.privacyPolicyURL.absoluteString, "https://helpfulbench.com/apps/kanso/privacy")
+        XCTAssertEqual(AppConstants.supportURL.absoluteString, "https://helpfulbench.com/apps/kanso/support")
+        XCTAssertEqual(AppConstants.appleStandardEULAURL.absoluteString, "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")
+        XCTAssertEqual(AppConstants.supportEmail, "support@helpfulbench.com")
+
+        let suiteName = "kanso.tests.store.\(UUID().uuidString)"
+        let isolatedDefaults = UserDefaults(suiteName: suiteName)!
+        defer { isolatedDefaults.removePersistentDomain(forName: suiteName) }
+
+        let rc = RevenueCatManager(defaults: isolatedDefaults)
+        XCTAssertFalse(rc.hasLoadedStoreProducts)
+        rc.refreshLocalizedCopy(locale: Locale(identifier: "vi"))
+        XCTAssertEqual(rc.packages.count, 2)
+        XCTAssertNotEqual(rc.packages[0].localizedTitle, "Lifetime Pro")
+    }
 }

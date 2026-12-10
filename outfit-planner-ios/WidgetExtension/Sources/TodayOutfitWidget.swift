@@ -268,7 +268,7 @@ struct TodayOutfitWidgetEntryView: View {
                             VStack(spacing: 4) {
                                 WidgetGarmentThumbnail(thumb: thumb, size: 48)
                                 Text(thumb.name)
-                                    .font(.system(size: 10, weight: .medium))
+                                    .font(.caption2.weight(.medium))
                                     .foregroundStyle(WidgetPalette.textSecondary)
                                     .lineLimit(1)
                                     .frame(maxWidth: 54)
@@ -343,13 +343,14 @@ private struct WidgetGarmentThumbnail: View {
                     .resizable()
                     .aspectRatio(contentMode: .fit)
                     .padding(4)
+                    .accessibilityLabel(thumb.name)
             } else {
                 let swatch = WidgetPalette.color(hex: thumb.colorHex)
                 RoundedRectangle(cornerRadius: max(6, size * 0.20), style: .continuous)
                     .fill(swatch)
                     .padding(4)
                 Image(systemName: safeSymbolName)
-                    .font(.system(size: size * 0.40, weight: .semibold))
+                    .font((size >= 44 ? Font.title3 : Font.subheadline).weight(.semibold))
                     .foregroundStyle(
                         WidgetPalette.isLightHex(thumb.colorHex)
                             ? WidgetPalette.darkSwatchInk
@@ -364,14 +365,56 @@ private struct WidgetGarmentThumbnail: View {
 
 private enum WidgetPalette {
     static let darkSwatchInk = Color(red: 0.169, green: 0.157, blue: 0.145)
-    static let bgPrimary = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.067, green: 0.063, blue: 0.059, alpha: 1) : UIColor(red: 0.980, green: 0.973, blue: 0.961, alpha: 1) })
-    static let bgElevated = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.110, green: 0.102, blue: 0.094, alpha: 1) : .white })
-    static let bgSubtle = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.153, green: 0.141, blue: 0.129, alpha: 1) : UIColor(red: 0.945, green: 0.925, blue: 0.902, alpha: 1) })
-    static let textPrimary = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.969, green: 0.957, blue: 0.937, alpha: 1) : UIColor(red: 0.110, green: 0.098, blue: 0.090, alpha: 1) })
-    static let textSecondary = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.659, green: 0.635, blue: 0.620, alpha: 1) : UIColor(red: 0.341, green: 0.325, blue: 0.306, alpha: 1) })
-    static let accentPrimary = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.878, green: 0.569, blue: 0.447, alpha: 1) : UIColor(red: 0.604, green: 0.302, blue: 0.196, alpha: 1) })
+    static let bgPrimary = Color(uiColor: UIColor { traits in
+        let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+        if traits.userInterfaceStyle == .dark {
+            return highContrast ? UIColor.black : UIColor(red: 0.067, green: 0.063, blue: 0.059, alpha: 1)
+        }
+        return highContrast ? UIColor.systemBackground : UIColor(red: 0.980, green: 0.973, blue: 0.961, alpha: 1)
+    })
+    static let bgElevated = Color(uiColor: UIColor { traits in
+        let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+        if traits.userInterfaceStyle == .dark {
+            return highContrast ? UIColor(red: 0.085, green: 0.078, blue: 0.071, alpha: 1) : UIColor(red: 0.110, green: 0.102, blue: 0.094, alpha: 1)
+        }
+        return .white
+    })
+    static let bgSubtle = Color(uiColor: UIColor { traits in
+        let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+        if traits.userInterfaceStyle == .dark {
+            return highContrast ? UIColor(red: 0.192, green: 0.176, blue: 0.161, alpha: 1) : UIColor(red: 0.153, green: 0.141, blue: 0.129, alpha: 1)
+        }
+        return highContrast ? UIColor(red: 0.894, green: 0.867, blue: 0.835, alpha: 1) : UIColor(red: 0.945, green: 0.925, blue: 0.902, alpha: 1)
+    })
+    static let textPrimary = Color(uiColor: UIColor { traits in
+        let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+        if traits.userInterfaceStyle == .dark {
+            return highContrast ? UIColor.white : UIColor(red: 0.969, green: 0.957, blue: 0.937, alpha: 1)
+        }
+        return highContrast ? UIColor.black : UIColor(red: 0.110, green: 0.098, blue: 0.090, alpha: 1)
+    })
+    static let textSecondary = Color(uiColor: UIColor { traits in
+        let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+        if traits.userInterfaceStyle == .dark {
+            return highContrast ? UIColor(red: 0.850, green: 0.830, blue: 0.810, alpha: 1) : UIColor(red: 0.659, green: 0.635, blue: 0.620, alpha: 1)
+        }
+        return highContrast ? UIColor(red: 0.160, green: 0.145, blue: 0.135, alpha: 1) : UIColor(red: 0.341, green: 0.325, blue: 0.306, alpha: 1)
+    })
+    static let accentPrimary = Color(uiColor: UIColor { traits in
+        let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+        if traits.userInterfaceStyle == .dark {
+            return highContrast ? UIColor(red: 0.945, green: 0.643, blue: 0.525, alpha: 1) : UIColor(red: 0.878, green: 0.569, blue: 0.447, alpha: 1)
+        }
+        return highContrast ? UIColor(red: 0.490, green: 0.220, blue: 0.125, alpha: 1) : UIColor(red: 0.604, green: 0.302, blue: 0.196, alpha: 1)
+    })
     static let accentTint = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.290, green: 0.145, blue: 0.094, alpha: 0.55) : UIColor(red: 0.973, green: 0.922, blue: 0.902, alpha: 1) })
-    static let statusLaundry = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.961, green: 0.620, blue: 0.043, alpha: 1) : UIColor(red: 0.706, green: 0.325, blue: 0.035, alpha: 1) })
+    static let statusLaundry = Color(uiColor: UIColor { traits in
+        let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+        if traits.userInterfaceStyle == .dark {
+            return UIColor(red: 0.961, green: 0.620, blue: 0.043, alpha: 1)
+        }
+        return highContrast ? UIColor(red: 0.550, green: 0.240, blue: 0.020, alpha: 1) : UIColor(red: 0.706, green: 0.325, blue: 0.035, alpha: 1)
+    })
 
     static func color(hex: String) -> Color {
         let cleaned = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)

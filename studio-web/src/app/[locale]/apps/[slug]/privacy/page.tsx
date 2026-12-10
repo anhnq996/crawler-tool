@@ -6,7 +6,7 @@ import Footer from '@/components/Footer'
 import Breadcrumb from '@/components/Breadcrumb'
 import AppIcon from '@/components/AppIcon'
 import { CheckIcon } from '@/components/Icons'
-import { PRIVACY_DOCS } from '@/content'
+import { LANDING_CONTENT, PRIVACY_DOCS } from '@/content'
 import { buildAlternates, interpolate, isValidLocale, localePath } from '@/i18n/config'
 import { getLocalizedPrivacyDoc } from '@/i18n/builders'
 
@@ -41,21 +41,26 @@ export default async function AppPrivacyPage({
   if (!data) notFound()
 
   const { doc, ui } = data
+  const hasLanding = Boolean(LANDING_CONTENT[slug])
+  const breadcrumbItems = hasLanding
+    ? [
+        { label: ui.common.home, href: localePath('/', locale) },
+        { label: ui.common.apps, href: localePath('/apps', locale) },
+        { label: doc.app.name, href: localePath(`/apps/${slug}`, locale) },
+        { label: ui.common.privacy, href: localePath(`/apps/${slug}/privacy`, locale) },
+      ]
+    : [
+        { label: ui.common.home, href: localePath('/', locale) },
+        { label: ui.common.privacy, href: localePath('/privacy', locale) },
+        { label: doc.app.name, href: localePath(`/apps/${slug}/privacy`, locale) },
+      ]
 
   return (
     <div className="@container flex min-h-screen flex-col bg-canvas">
       <Header current="Apps" />
 
       <main className="mx-auto w-full max-w-[1200px] px-5 pt-6 pb-24 @3xl:px-10 @3xl:pt-8 @3xl:pb-32">
-        <Breadcrumb
-          ariaLabel={ui.common.breadcrumbAria}
-          items={[
-            { label: ui.common.home, href: localePath('/', locale) },
-            { label: ui.common.apps, href: localePath('/apps', locale) },
-            { label: doc.app.name, href: localePath(`/apps/${slug}`, locale) },
-            { label: ui.common.privacy, href: localePath(`/apps/${slug}/privacy`, locale) },
-          ]}
-        />
+        <Breadcrumb ariaLabel={ui.common.breadcrumbAria} items={breadcrumbItems} />
 
         <header className="mt-10 max-w-[720px] @3xl:mt-14">
           <div className="flex items-center gap-3">
@@ -111,9 +116,15 @@ export default async function AppPrivacyPage({
             ))}
 
             <div className="border-t border-line pt-8 text-[15px] text-ink-muted">
-              <Link href={localePath(`/apps/${slug}`, locale)} className="font-medium text-ink underline decoration-line-strong underline-offset-4">
-                &larr; {interpolate(ui.common.backToApp, { name: doc.app.name })}
-              </Link>
+              {hasLanding ? (
+                <Link href={localePath(`/apps/${slug}`, locale)} className="font-medium text-ink underline decoration-line-strong underline-offset-4">
+                  &larr; {interpolate(ui.common.backToApp, { name: doc.app.name })}
+                </Link>
+              ) : (
+                <Link href={localePath('/privacy', locale)} className="font-medium text-ink underline decoration-line-strong underline-offset-4">
+                  &larr; {ui.privacyPage.title}
+                </Link>
+              )}
               <span aria-hidden className="mx-3 text-line-strong">
                 &middot;
               </span>

@@ -46,13 +46,15 @@ struct GarmentImageView: View {
     var contentMode: ContentMode = .fit
     var cornerRadius: CGFloat = 12
     var showsStageBackground: Bool = true
+    var accessibilityLabelText: String? = nil
 
     init(
         item: ClothingItem,
         preferThumbnail: Bool = true,
         contentMode: ContentMode = .fit,
         cornerRadius: CGFloat = 12,
-        showsStageBackground: Bool = true
+        showsStageBackground: Bool = true,
+        accessibilityLabelText: String? = nil
     ) {
         self.filename = preferThumbnail ? (item.thumbnailFilename ?? item.imageFilename) : (item.imageFilename ?? item.thumbnailFilename)
         self.fallbackFilename = preferThumbnail ? item.imageFilename : item.thumbnailFilename
@@ -61,6 +63,7 @@ struct GarmentImageView: View {
         self.contentMode = contentMode
         self.cornerRadius = cornerRadius
         self.showsStageBackground = showsStageBackground
+        self.accessibilityLabelText = accessibilityLabelText
     }
 
     init(
@@ -70,7 +73,8 @@ struct GarmentImageView: View {
         symbolName: String,
         contentMode: ContentMode = .fit,
         cornerRadius: CGFloat = 12,
-        showsStageBackground: Bool = true
+        showsStageBackground: Bool = true,
+        accessibilityLabelText: String? = nil
     ) {
         self.filename = filename
         self.fallbackFilename = fallbackFilename
@@ -79,6 +83,7 @@ struct GarmentImageView: View {
         self.contentMode = contentMode
         self.cornerRadius = cornerRadius
         self.showsStageBackground = showsStageBackground
+        self.accessibilityLabelText = accessibilityLabelText
     }
 
     private var loadedImage: UIImage? {
@@ -105,6 +110,8 @@ struct GarmentImageView: View {
                     .resizable()
                     .aspectRatio(contentMode: contentMode)
                     .padding(showsStageBackground ? 8 : 0)
+                    .accessibilityLabel(accessibilityLabelText ?? "")
+                    .accessibilityHidden(accessibilityLabelText == nil)
             } else {
                 fallbackSilhouette
             }
@@ -128,7 +135,7 @@ struct GarmentImageView: View {
                 .padding(showsStageBackground ? 14 : 4)
 
             Image(systemName: resolvedSymbol)
-                .font(.system(size: 28, weight: .medium))
+                .font(.title.weight(.medium))
                 .foregroundStyle(iconColor)
         }
     }
@@ -175,10 +182,10 @@ struct GarmentCardView: View {
                     } label: {
                         HStack(spacing: 3) {
                             Image(systemName: item.isInLaundry ? "washer.fill" : "checkmark.circle.fill")
-                                .font(.system(size: 10, weight: .bold))
+                                .font(.caption2.weight(.bold))
                             if item.isInLaundry {
                                 Text(L10n.tr("Laundry", locale: locale))
-                                    .font(.system(size: 10, weight: .bold))
+                                    .font(.caption2.weight(.bold))
                                     .lineLimit(1)
                             }
                         }

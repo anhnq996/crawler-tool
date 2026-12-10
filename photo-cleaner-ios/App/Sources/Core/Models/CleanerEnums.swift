@@ -10,32 +10,40 @@ public enum CleanerCategory: String, Codable, CaseIterable, Identifiable, Sendab
     public var id: String { rawValue }
 
     public var localizedTitle: String {
+        localizedTitle(locale: L10n.activeLocale)
+    }
+
+    public func localizedTitle(locale: Locale) -> String {
         switch self {
         case .exactDuplicates:
-            return L10n.tr("Duplicates")
+            return L10n.tr("Duplicates", locale: locale)
         case .similarBursts:
-            return L10n.tr("Similar")
+            return L10n.tr("Similar", locale: locale)
         case .blurryPhotos:
-            return L10n.tr("Blurry")
+            return L10n.tr("Blurry", locale: locale)
         case .screenshots:
-            return L10n.tr("Screenshots")
+            return L10n.tr("Screenshots", locale: locale)
         case .largeVideos:
-            return L10n.tr("Large Videos")
+            return L10n.tr("Large Videos", locale: locale)
         }
     }
 
     public var localizedLongTitle: String {
+        localizedLongTitle(locale: L10n.activeLocale)
+    }
+
+    public func localizedLongTitle(locale: Locale) -> String {
         switch self {
         case .exactDuplicates:
-            return L10n.tr("Exact Duplicates")
+            return L10n.tr("Exact Duplicates", locale: locale)
         case .similarBursts:
-            return L10n.tr("Similar Bursts")
+            return L10n.tr("Similar Bursts", locale: locale)
         case .blurryPhotos:
-            return L10n.tr("Blurry Shots")
+            return L10n.tr("Blurry Shots", locale: locale)
         case .screenshots:
-            return L10n.tr("Screenshots")
+            return L10n.tr("Screenshots", locale: locale)
         case .largeVideos:
-            return L10n.tr("Large Videos")
+            return L10n.tr("Large Videos", locale: locale)
         }
     }
 
@@ -78,24 +86,32 @@ public enum SensitivityPreset: String, Codable, CaseIterable, Identifiable, Send
     public var id: String { rawValue }
 
     public var localizedTitle: String {
+        localizedTitle(locale: L10n.activeLocale)
+    }
+
+    public func localizedTitle(locale: Locale) -> String {
         switch self {
         case .strict:
-            return L10n.tr("Strict")
+            return L10n.tr("Strict", locale: locale)
         case .balanced:
-            return L10n.tr("Balanced")
+            return L10n.tr("Balanced", locale: locale)
         case .broad:
-            return L10n.tr("Broad")
+            return L10n.tr("Broad", locale: locale)
         }
     }
 
     public var localizedDescription: String {
+        localizedDescription(locale: L10n.activeLocale)
+    }
+
+    public func localizedDescription(locale: Locale) -> String {
         switch self {
         case .strict:
-            return L10n.tr("Matches near-identical shots with very high visual confidence.")
+            return L10n.tr("Matches near-identical shots with very high visual confidence.", locale: locale)
         case .balanced:
-            return L10n.tr("Recommended balance for bursts, duplicate edits, and out-of-focus shots.")
+            return L10n.tr("Recommended balance for bursts, duplicate edits, and out-of-focus shots.", locale: locale)
         case .broad:
-            return L10n.tr("Groups wider camera angles and flags softer focus aggressively.")
+            return L10n.tr("Groups wider camera angles and flags softer focus aggressively.", locale: locale)
         }
     }
 
@@ -140,13 +156,17 @@ public enum VideoCompressionPreset: String, Codable, CaseIterable, Identifiable,
     public var id: String { rawValue }
 
     public var localizedTitle: String {
+        localizedTitle(locale: L10n.activeLocale)
+    }
+
+    public func localizedTitle(locale: Locale) -> String {
         switch self {
         case .smallFile:
-            return L10n.tr("Max Space Savings (Medium)")
+            return L10n.tr("Max Space Savings (Medium)", locale: locale)
         case .balanced720p:
-            return L10n.tr("Balanced HD (720p)")
+            return L10n.tr("Balanced HD (720p)", locale: locale)
         case .crisp1080p:
-            return L10n.tr("High Quality (1080p)")
+            return L10n.tr("High Quality (1080p)", locale: locale)
         }
     }
 
@@ -168,15 +188,19 @@ public enum SwipeDeckFilter: String, Codable, CaseIterable, Identifiable, Sendab
     public var id: String { rawValue }
 
     public var localizedTitle: String {
+        localizedTitle(locale: L10n.activeLocale)
+    }
+
+    public func localizedTitle(locale: Locale) -> String {
         switch self {
         case .all:
-            return L10n.tr("All Items")
+            return L10n.tr("All Items", locale: locale)
         case .duplicatesAndSimilar:
-            return L10n.tr("Duplicates & Similar")
+            return L10n.tr("Duplicates & Similar", locale: locale)
         case .blurry:
-            return L10n.tr("Blurry Shots")
+            return L10n.tr("Blurry Shots", locale: locale)
         case .screenshots:
-            return L10n.tr("Screenshots")
+            return L10n.tr("Screenshots", locale: locale)
         }
     }
 }
@@ -189,13 +213,17 @@ public enum ScreenshotAgeFilter: String, Codable, CaseIterable, Identifiable, Se
     public var id: String { rawValue }
 
     public var localizedTitle: String {
+        localizedTitle(locale: L10n.activeLocale)
+    }
+
+    public func localizedTitle(locale: Locale) -> String {
         switch self {
         case .all:
-            return L10n.tr("All")
+            return L10n.tr("All", locale: locale)
         case .olderThan30Days:
-            return L10n.tr("> 30 Days")
+            return L10n.tr("> 30 Days", locale: locale)
         case .olderThan90Days:
-            return L10n.tr("> 90 Days")
+            return L10n.tr("> 90 Days", locale: locale)
         }
     }
 }

@@ -40,8 +40,8 @@ public enum WidgetSyncService {
             updatedAt: Date()
         )
 
+        WidgetSnapshotStore.save(summary)
         pendingSyncTask = Task {
-            WidgetSnapshotStore.save(summary)
             WidgetCenter.shared.reloadAllTimelines()
         }
     }
@@ -119,10 +119,12 @@ public struct AssetThumbnailView: View {
                 Image(uiImage: image)
                     .resizable()
                     .aspectRatio(contentMode: contentMode)
+                    .accessibilityLabel(item.title)
             } else {
                 Image(systemName: item.isVideo ? "video.fill" : "photo")
                     .font(.title3)
                     .foregroundStyle(ThemeColors.textSecondary.opacity(0.6))
+                    .accessibilityHidden(true)
             }
         }
         .task(id: "\(item.id)-\(fullResolution)") {

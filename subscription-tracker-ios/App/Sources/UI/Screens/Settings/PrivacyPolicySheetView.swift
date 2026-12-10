@@ -6,6 +6,8 @@ struct PrivacyPolicySheetView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
+    @State private var activeSafariURL: URL? = nil
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -16,11 +18,12 @@ struct PrivacyPolicySheetView: View {
                             Image(systemName: "lock.shield.fill")
                                 .font(.title2)
                                 .foregroundStyle(ThemeColors.urgencySafe)
-                            Text("Privacy-First by Design")
+                                .accessibilityHidden(true)
+                            Text(L10n.tr("Privacy-First by Design", locale: locale))
                                 .font(.title3.weight(.bold))
                                 .foregroundStyle(ThemeColors.textPrimary)
                         }
-                        Text("Kanso is built so your financial life stays yours. No accounts, no bank logins, no tracking pixels, and no data brokers.")
+                        Text(L10n.tr("Kanso is built so your financial life stays yours. No accounts, no bank logins, no tracking pixels, and no data brokers.", locale: locale))
                             .font(.subheadline)
                             .foregroundStyle(ThemeColors.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -67,17 +70,42 @@ struct PrivacyPolicySheetView: View {
                         title: L10n.tr("7. Contact", locale: locale),
                         body: L10n.tr("Questions about privacy? Email us at %@. Effective date: December 2026.", locale: locale, arguments: [AppConstants.supportEmail])
                     )
+
+                    HStack(spacing: 12) {
+                        Button {
+                            activeSafariURL = AppConstants.privacyPolicyURL
+                        } label: {
+                            Label(L10n.tr("Online Privacy Policy", locale: locale), systemImage: "safari")
+                        }
+                        .buttonStyle(KansoSecondaryButtonStyle())
+
+                        Button {
+                            activeSafariURL = AppConstants.supportURL
+                        } label: {
+                            Label(L10n.tr("Help & Support", locale: locale), systemImage: "questionmark.circle")
+                        }
+                        .buttonStyle(KansoSecondaryButtonStyle())
+                    }
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 12)
                 .padding(.bottom, 32)
             }
             .background(ThemeColors.bgPrimary.ignoresSafeArea())
-            .navigationTitle("Privacy Policy")
+            .navigationTitle(L10n.tr("Privacy Policy", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Done") { dismiss() }
+                    Button(L10n.tr("Done", locale: locale)) { dismiss() }
+                }
+            }
+            .sheet(isPresented: Binding(
+                get: { activeSafariURL != nil },
+                set: { if !$0 { activeSafariURL = nil } }
+            )) {
+                if let url = activeSafariURL {
+                    SafariView(url: url)
+                        .ignoresSafeArea()
                 }
             }
         }

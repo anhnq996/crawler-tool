@@ -171,7 +171,7 @@ private struct RootContainerView: View {
             }
         }
         .onChange(of: preferences.selectedLanguageCode) { _, _ in
-            storeManager.refreshLocalizedCopy()
+            storeManager.refreshLocalizedCopy(locale: preferences.effectiveLocale)
             ClosetSyncService.syncAll(
                 modelContext: modelContext,
                 preferences: preferences,

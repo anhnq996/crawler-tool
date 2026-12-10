@@ -1,61 +1,40 @@
-# Static Code Audit Report — VaultScan (`pdf-scanner-ios`)
+# Code & Security Audit Report — VaultScan (`pdf-scanner-ios`)
 
-- **Scope:** Full static audit across all 42 Swift source/test files (`Shared/`, `App/Sources/`, `WidgetExtension/Sources/`, `Tests/`), `App/Info.plist`, `WidgetExtension/Info.plist`, entitlements, `App/Configuration.storekit`, `App/Resources/Localizable.xcstrings`, `App/Resources/InfoPlist.xcstrings`, `Assets.xcassets`, and `scripts/generate_project.rb`.
-- **Host Environment Note:** Audited on Ubuntu Linux without Xcode/`swiftc`/`ruby`; runtime compilation, simulator UI tests, and physical camera/Face ID/StoreKit sandbox runs must execute on macOS (`ruby scripts/generate_project.rb` then Xcode Build & Test).
-
----
-
-## Summary of P0 / P1 Issues Found & Resolved
-
-### P0 — Blocking / Correctness Issues Fixed
-
-1. **Infinite Face ID / Biometric Authentication Loop on Cancel/Failure (`App/Sources/UI/VaultScanApp.swift`)**
-   - **Finding:** Presenting the system `LAContext` prompt transitions `scenePhase` from `.active` to `.inactive`. Tapping **Cancel** or failing authentication transitions `.inactive` back to `.active`, where `handleScenePhaseChange(.active)` previously saw `lockService.isLocked == true` and immediately re-invoked `await lockService.authenticate()` in an infinite loop, preventing `VaultLockOverlayView` from settling on its manual Unlock button.
-   - **Fix:** Added `@State private var returnedFromBackground = false` in `RootContainerView` (set `true` only in `case .background:`), and restricted the auto-prompt in `case .active:` to `shouldPromptUnlock && lockService.isLocked` before resetting `returnedFromBackground = false`. Cold-launch lock in `.task` and manual unlock inside `VaultLockOverlayView` (which also syncs Widget snapshots back to unlocked) remain intact.
-
-2. **Immutable Array Mutation Compile Error (`App/Sources/UI/Screens/Library/DocumentLibraryView.swift`)**
-   - **Finding:** `filteredDocuments` previously called `byFolder.sort { ... }` on an immutable `let` array when `searchText` was empty.
-   - **Fix:** Replaced with `return byFolder.sorted(by: sortComparator)`.
-
-3. **Missing `UIKit` Import & `AttributedString` Scope Ambiguity (`App/Sources/UI/Screens/Library/ExportOptionsSheetView.swift`, `App/Sources/UI/Screens/Search/OCRSearchView.swift`)**
-   - **Finding:** `ExportOptionsSheetView.swift` referenced `UIImage` without importing `UIKit`; `OCRSearchView.swift` mixed `UIColor`/`UIFont` assignments on `AttributedString` alongside `import SwiftUI`.
-   - **Fix:** Added `import UIKit` to `ExportOptionsSheetView.swift`; extracted `PasteboardHelper.copy(_:)` into `UIHelpers.swift` and switched `OCRSearchView.swift` to pure SwiftUI `Color` and `Font` attributes (`ThemeColors.textSecondary`, `ThemeColors.amberSeal`, `.caption.weight(.bold)`).
+- **Scope:** Full audit across all `44` Swift source/test files (`Shared/`, `App/Sources/`, `WidgetExtension/Sources/`, `Tests/`), `App/Info.plist`, `WidgetExtension/Info.plist`, entitlements, `App/Configuration.storekit`, `App/Resources/PrivacyInfo.xcprivacy`, `WidgetExtension/PrivacyInfo.xcprivacy`, `App/Resources/Localizable.xcstrings`, `App/Resources/InfoPlist.xcstrings`, `Assets.xcassets`, and `scripts/generate_project.rb`.
+- **Host Environment Note:** Audited at code level on Ubuntu Linux without Xcode / `xcodebuild` / `swiftc` installed (`ruby` CLI also absent in container); no `xcodebuild` build, simulator run, or device test execution occurred here. Run `ruby scripts/generate_project.rb` and `xcodebuild test` on macOS to verify runtime compilation and UI tests.
 
 ---
 
-### P1 — High-Priority Reliability, Performance & UX Fixes
+## 1. Initial Baseline & Architecture Fixes (Prior Audit)
 
-4. **Nested SwiftUI Sheet / Picker Presentation Race in `ScannerFallbackSheetView` (`DocumentCameraScannerView.swift`, `DocumentLibraryView.swift`, `DocumentDetailView.swift`)**
-   - **Finding:** Buttons inside `ScannerFallbackSheetView` previously called `dismiss()` and triggered camera/PhotosPicker/fileImporter callbacks in the same frame while the fallback sheet was still dismissing.
-   - **Fix:** Introduced shared `ScannerSourceAction` enum (`DocumentCameraScannerView.swift`), captured `pendingFallbackAction` when a source is picked, and launched the target sheet/picker/importer inside `.sheet(isPresented: ..., onDismiss: handlePendingFallbackAction)` in both `DocumentLibraryView` and `DocumentDetailView`.
-
-5. **Missing SwiftData Persistence & Widget Sync After On-Demand Export OCR (`App/Sources/UI/Screens/Library/ExportOptionsSheetView.swift`)**
-   - **Finding:** `ensureOCRForExportIfNeeded()` updated `page.ocrText`, `page.ocrBlocks`, and `page.ocrUpdatedAt` in memory without updating `doc.updatedAt`, saving `modelContext`, or calling `VaultSyncService.syncAll(...)`.
-   - **Fix:** Injected `@Environment(\.modelContext)`, updated `doc.updatedAt = Date()`, saved `modelContext`, and invoked `VaultSyncService.syncAll(...)` whenever OCR metadata is populated during export.
-
-6. **Off-Main-Thread CoreImage Filtering, PDF Rendering, OCR Prep & File Import (`PDFBuilderService.swift`, `VisionOCRService.swift`, `ExportOptionsSheetView.swift`, `MergeDocumentsSheetView.swift`, `DocumentLibraryView.swift`, `DocumentDetailView.swift`, `OCRSearchView.swift`)**
-   - **Finding:** Synchronous `PDFBuilderService.prepareRenderInputs`, `PDFBuilderService.buildPDFData`, `DocumentImageProcessor.applyFilter`, and `DocumentImportHelper.imagesFromFileURLs` previously executed on `@MainActor`, blocking UI spinners during multi-page 300 DPI exports, batch OCR, and PDF imports.
-   - **Fix:** Added `Sendable` `PDFPageSourceSpec` + detached async `PDFBuilderService.buildPDFData(from:...)` and `PDFBuilderService.renderExportJPEGData(from:...)`; added shared detached `VisionOCRService.recognizeText(imageFileName:filterPreset:rotationDegrees:)` used across `DocumentLibraryView`, `DocumentDetailView`, `ExportOptionsSheetView`, and `OCRSearchView`; and moved `DocumentImportHelper.imagesFromFileURLs(urls)` into `Task.detached(priority: .userInitiated)` while preserving synchronous `PDFBuilderService` APIs for `PDFBuilderTests`.
-
-7. **Stale `initialPageIndex` Across NavigationStack Pushes (`App/Sources/UI/Screens/Library/DocumentLibraryView.swift`)**
-   - **Finding:** Reused `@State activeJumpPageIndex` could persist from an OCR search jump onto subsequent manual document taps.
-   - **Fix:** Replaced `UUID` navigation values with `private struct DocumentRoute: Hashable { let id: UUID; let initialPageIndex: Int? }`.
+1. **Biometric Auth Loop Prevention (`App/Sources/UI/VaultScanApp.swift`):** Guarded active-phase re-authentication behind `@State private var returnedFromBackground` so canceling `LAContext` settles on `VaultLockOverlayView`.
+2. **Immutable Array Sort & Import Scope (`DocumentLibraryView.swift`, `ExportOptionsSheetView.swift`, `OCRSearchView.swift`):** Switched to `byFolder.sorted(by: sortComparator)`, added `import UIKit`, and moved clipboard copy to `PasteboardHelper.copy(_:)` with pure SwiftUI `AttributedString` styling.
+3. **Sheet Dismissal Ordering (`DocumentCameraScannerView.swift`, `DocumentLibraryView.swift`, `DocumentDetailView.swift`):** Deferred camera/PhotosPicker/fileImporter presentation to `.sheet(..., onDismiss: handlePendingFallbackAction)` via `ScannerSourceAction`.
+4. **Off-Main-Thread OCR, Filtering & File Import (`PDFBuilderService.swift`, `VisionOCRService.swift`, `ExportOptionsSheetView.swift`):** Moved heavy CoreImage filtering, PDF generation, Vision OCR, and PDF/image import into `Task.detached(priority: .userInitiated)` with `Sendable` `PDFPageSourceSpec` values and SwiftData persistence + Widget sync.
+5. **Deterministic Route State (`DocumentLibraryView.swift`):** Replaced shared index state with `DocumentRoute(id: UUID, initialPageIndex: Int?)`.
 
 ---
 
-## Domain & Security Guarantees Verified
+## 2. Deep Upgrade Audit Findings & Fixes (23-Language, Memory, StoreKit 2 & Accessibility)
 
-- **Zero Network Calls & Complete File Protection:** Confirmed zero `URLSession`, `NWBrowser`, `NWConnection`, `CFSocket`, or `WKWebView` usages across all 42 Swift files. `DocumentStorageService` protects `Documents/VaultScanPages/` with `FileProtectionType.complete` and sanitizes filenames via `lastPathComponent`.
-- **Real Searchable OCR PDF & Encryption (`PDFBuilderService.swift`):** Converts Vision bottom-left normalized bounding boxes via `pdfTextRect(from:imageRect:)` into UIKit top-left PDF coordinates and draws scaled `UIColor.clear` text over scanned pages; encrypts via `PDFDocument.write(to:withOptions: [.userPasswordOption: ..., .ownerPasswordOption: ...])` with automatic temp file cleanup.
-- **StoreKit 2 & WidgetKit Isolation:** `VaultStoreManager` starts `Transaction.updates` at launch and validates `Transaction.currentEntitlements` + `AppStore.sync()`. `WidgetExtension` references strictly `Shared/` symbols, uses `Color.clear` for Lock Screen accessories, and hides document titles when `isLocked == true`.
+1. **23-Language Live Localization & Locale Plumbing (`Shared/L10n.swift`, `LanguagePickerView.swift`, `SettingsView.swift`, `ScanEnums.swift`, All Views):**
+   - **Finding:** `Shared/L10n.swift` previously listed only `system`, `en`, and `vi`, lacked `"no" -> "nb"` fallback, `SettingsView` used a plain inline `Picker`, and UI views omitted `@Environment(\.locale)` when calling `L10n.tr(...)` / `ScanEnums` labels, preventing live in-app re-rendering on language switch.
+   - **Fix:** Expanded `AppLanguages.all` to exact `24` options (`"system"` + `23` locales) with `"vaultscan.selectedLanguageCode"` and `"no" -> "nb"` fallback; created searchable `LanguagePickerView.swift` routing every string through `L10n.tr(..., locale: locale)` and wired it in `SettingsView.swift`; propagated `@Environment(\.locale)` and `locale:` parameters across `ScanEnums`, `BiometricLockService`, `MainTabView`, `OnboardingFlowView`, `DocumentLibraryView`, `DocumentDetailView`, `DocumentCameraScannerView`, `ExportOptionsSheetView`, `SignaturePadSheetView`, `FoldersTagsView`, `FolderEditorSheetView`, `MergeDocumentsSheetView`, `OCRSearchView`, `PaywallView`, `SettingsView`, `UIHelpers`, `VaultScanApp`, and `QuickScanWidget`.
+   - **Vision OCR Language Prioritization (`VisionOCRService.swift`):** Added `defaultPreferredLanguages(for:)` prioritizing the user's active locale alongside `"en-US"` and `"vi-VN"` (filtered through `VNRecognizeTextRequest.supportedRecognitionLanguages()`), and localized date stamp titles in `DocumentLibraryView` and `DemoDataSeeder`.
 
----
+2. **Multi-Page Export & Import Memory Safety (`PDFBuilderService.swift`, `DocumentCameraScannerView.swift`, `MergeDocumentsSheetView.swift`):**
+   - **Finding:** `PDFBuilderService.buildPDFData(from specs:...)` and `renderExportJPEGData(from specs:...)` previously called `prepareRenderInputs(from specs:...)`, buffering all full-resolution filtered page bitmaps in memory simultaneously prior to encoding (OOM risk on 30+ page 300 DPI exports), and `imagesFromPhotoPickerItems` / `imagesFromFileURLs` retained raw full-size photo bitmaps without bounding or `autoreleasepool`.
+   - **Fix:** Streamed `buildPDFData(from specs:...)` and `renderExportJPEGData(from specs:...)` one page at a time inside `autoreleasepool { ... }` (keeping `prepareRenderInputs` intact for tests), wrapped `buildPDFData(pages:)` and `MergeDocumentsSheetView.saveMergedDocumentInVault()` page loops in `autoreleasepool`, and downsampled imported images to `3508px` (`PDFExportDPI.archival300.maxPixelDimension`) inside `autoreleasepool`.
 
-## Static Verification Checklist (Post-Final-Edit)
+3. **Cold-Launch Privacy Lock Race & File Importer Error Handling (`VaultScanApp.swift`, `DocumentLibraryView.swift`, `DocumentDetailView.swift`, `ExportOptionsSheetView.swift`):**
+   - **Finding:** `RootContainerView.task` previously awaited `storeManager.loadProducts()` before setting `lockService.isLocked`, momentarily exposing unlocked library UI when biometric lock was enabled; `.fileImporter` `.failure` cases were ignored silently; empty `createdPages` on encode failure could leave 0-page documents; and `ExportOptionsSheetView` kept plaintext `pdfPassword` in `@State` after export.
+   - **Fix:** Applied `lockService.lockIfNeeded(enabled: true, isPro: true)` synchronously before `await storeManager.loadProducts(locale:)`, surfaced `.fileImporter` errors via `statusBanner`, rolled back empty document creation on save failure, wrote exported PDFs/JPEGs with `.completeFileProtection`, and cleared `pdfPassword` / `confirmPassword` after successful encrypted PDF export or format switch.
 
-All checks re-executed via Python static analysis script on Ubuntu Linux (zero errors):
-- Validated JSON syntax for `App/Resources/Localizable.xcstrings` (`300` keys, 100% EN+VI parity and matching `%@`/`%d` format specifiers), `App/Resources/InfoPlist.xcstrings`, `App/Configuration.storekit`, and all `Assets.xcassets/**/Contents.json` catalogs.
-- Validated XML well-formedness for `App/Info.plist`, `App/PDFScanner.entitlements`, `WidgetExtension/Info.plist`, `WidgetExtension/WidgetExtension.entitlements`, and the `PDFScanner.xcscheme` heredoc inside `scripts/generate_project.rb`.
-- Verified all 3 AppIcons (`1024×1024`, `AppIcon-Light-1024.png` and `AppIcon-Dark-1024.png` in `RGB` without alpha).
-- Verified comment- and string-aware delimiter balance (`{}`, `()`, `[]`) and framework imports across all `42` `.swift` files (`3` Shared, `33` App, `2` Widget, `4` Tests).
-- Confirmed zero `Dictionary(uniqueKeysWithValues:)`, zero `String(localized:)` outside `Shared/L10n.swift`, zero deprecated 1-arg `.onChange`, zero iOS 18-only APIs, zero `TODO`/`FIXME` placeholders, clean Widget target isolation, and exact identifier/StoreKit/AppGroup consistency (`com.helpfulbench.pdfscanner`, `group.com.helpfulbench.pdfscanner`, `9S62582432`, `_applicationInternalID = 500000003`, `pro_lifetime_v1`, `pro_annual_v1`, `vaultscan://`).
+4. **StoreKit 2 Reload Guard & Guideline `3.1.2` Compliance (`VaultStoreManager.swift`, `PaywallView.swift`):**
+   - **Finding:** `PaywallView.task` previously checked `storeManager.packages.isEmpty` (always `false` due to fallback packages), bypassing StoreKit product loading if initial launch load failed; `PaywallView` legal footer lacked annual subscription duration (`1 Year`), localized price, auto-renewal, and 24-hour cancellation disclosures.
+   - **Fix:** Added `hasLoadedStoreProducts`, `lifetimePriceDisplay`, `annualPriceDisplay`, `locale:` propagation in `VaultStoreManager`, and full Guideline `3.1.2` disclosures + `Free`/`Pro` comparison headers + HelpfulBench `Privacy Policy`, `Support`, `Terms (EULA)`, and `Manage Subscriptions` links in `PaywallView`.
+
+5. **Placeholder Removal, HelpfulBench URLs & Accessibility (`DemoDataSeeder.swift`, `WidgetSnapshot.swift`, `AppConstants.swift`, `ThemeColors.swift`, UI Views):**
+   - Replaced `"Acme"` / `"billing@acmecloud.example"` / legacy studio references with `"Northstar Cloud"` / `"billing@northstarcloud.net"` / `"HelpfulBench Studio LLC"`.
+   - Updated `AppConstants.swift` to `https://helpfulbench.com/apps/vaultscan/privacy`, `https://helpfulbench.com/apps/vaultscan/support`, `appleStandardEULAURL`, and `support@helpfulbench.com`, preserving offline `PrivacyInfoSheetView`.
+   - Remediated VoiceOver labels, Dynamic Type relative fonts, `accessibilityReduceMotion`, and `accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled` across `ThemeColors.swift`, `SignaturePadSheetView.swift`, and all SwiftUI screens.

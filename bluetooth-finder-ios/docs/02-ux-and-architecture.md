@@ -31,9 +31,9 @@
 4. **`Inspector` Tab (`DeviceInspectorView`)**
    - **Offline Unknown Tracker Watch:** Flags persistent unsaved FindMy (`0x12`/`FD44`), Tile (`0x067C`/`FEED`), or SmartTag (`FD5A`) beacons detected over repeated intervals, with 1-tap **Locate Signal** or **Mark as Mine**.
    - **Raw BLE Packet Inspector:** Displays company ID (`0x004C`, `0x012D`, etc.), Apple Continuity subtype, normalized GATT Service UUIDs, raw manufacturer hex bytes, TX power, and connectable state.
-5. **`Settings` Tab (`SettingsView`)**
-   - Distance unit (`Meters`/`Feet`), Geiger audio, haptics, keep screen awake (`isIdleTimerDisabled`), Demo Radar toggle, live in-app Language Picker (`System`, `English`, `Tiếng Việt`).
-   - Demo devices seeder, CSV export (formula-injection protected), JSON backup export/import (deduplicated), reset data, Restore Purchases, Paywall upgrade, and Local-Only Privacy Policy sheet.
+5. **`Settings` Tab (`SettingsView` + `LanguagePickerView`)**
+   - Distance unit (`Meters`/`Feet`), Geiger audio, haptics, keep screen awake (`isIdleTimerDisabled`), Demo Radar toggle, live searchable in-app Language Picker (`System Default` + 23 locales).
+   - Demo devices seeder, CSV export (formula-injection protected), JSON backup export/import (deduplicated), reset data, Restore Purchases, Paywall upgrade, Local-Only Privacy Policy sheet, and online HelpfulBench Privacy Policy / Support / Apple EULA links.
 
 ---
 

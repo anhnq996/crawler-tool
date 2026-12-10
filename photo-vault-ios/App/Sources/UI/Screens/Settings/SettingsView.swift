@@ -11,6 +11,7 @@ public struct SettingsView: View {
     @Environment(VaultAuthService.self) private var authService
 
     @State private var showPrivacySheet = false
+    @State private var activeSafariURL: URL? = nil
     @State private var showResetConfirm = false
     @State private var statusAlertMessage: String? = nil
 
@@ -147,8 +148,16 @@ public struct SettingsView: View {
                         showPrivacySheet = true
                     }
 
+                    Button(L10n.tr("Online Privacy Policy", locale: locale)) {
+                        activeSafariURL = AppConstants.privacyPolicyURL
+                    }
+
                     Button(L10n.tr("Terms (EULA)", locale: locale)) {
-                        openURL(AppConstants.appleStandardEULAURL)
+                        activeSafariURL = AppConstants.appleStandardEULAURL
+                    }
+
+                    Button(L10n.tr("Help & Support", locale: locale)) {
+                        activeSafariURL = AppConstants.supportURL
                     }
 
                     HStack {
@@ -170,6 +179,15 @@ public struct SettingsView: View {
             .sheet(isPresented: $showPrivacySheet) {
                 PrivacyAndComplianceSheetView()
                     .environment(\.locale, locale)
+            }
+            .sheet(isPresented: Binding(
+                get: { activeSafariURL != nil },
+                set: { if !$0 { activeSafariURL = nil } }
+            )) {
+                if let url = activeSafariURL {
+                    SafariView(url: url)
+                        .ignoresSafeArea()
+                }
             }
             .alert(L10n.tr("Reset Current Vault Data?", locale: locale), isPresented: $showResetConfirm) {
                 Button(L10n.tr("Delete All", locale: locale), role: .destructive) {

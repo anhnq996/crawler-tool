@@ -5,7 +5,7 @@ import UniformTypeIdentifiers
 
 /// Tab 4: Settings — PulseLog Pro, Multi-Profile manager (Self/Mom/Dad), Morning/Evening/Medication
 /// reminders, Apple HealthKit sync, Default Arm/Posture, Doctor PDF/CSV/JSON Backup & Restore,
-/// Demo Data loader, Language switcher (en/vi), Privacy Policy & Medical Disclaimer, Support, Delete All.
+/// Demo Data loader, Language switcher (System + 23 locales), Privacy Policy & Medical Disclaimer, Support, Delete All.
 struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.openURL) private var openURL
@@ -22,7 +22,7 @@ struct SettingsView: View {
     @State private var profilePendingDelete: BPProfile? = nil
     @State private var showNewProfileSheet = false
     @State private var showPrivacySheet = false
-    @State private var showAHASafari = false
+    @State private var activeSafariLink: SafariLinkItem? = nil
     @State private var showDeleteAllConfirm = false
     @State private var showJSONImporter = false
     @State private var pdfPreviewFile: ShareableFileItem? = nil
@@ -320,7 +320,7 @@ struct SettingsView: View {
                         LanguagePickerView()
                     } label: {
                         HStack {
-                            Label(L10n.tr("Language", locale: locale), systemImage: "globe")
+                            Label(L10n.tr("App Language", locale: locale), systemImage: "globe")
                                 .foregroundStyle(ThemeColors.textPrimary)
                             Spacer(minLength: 8)
                             let currentLang = preferences.currentLanguageOption
@@ -426,7 +426,28 @@ struct SettingsView: View {
                     }
 
                     Button {
-                        showAHASafari = true
+                        activeSafariLink = SafariLinkItem(url: AppConstants.privacyPolicyURL)
+                    } label: {
+                        Label(L10n.tr("Privacy Policy", locale: locale), systemImage: "hand.raised.fill")
+                            .foregroundStyle(ThemeColors.textPrimary)
+                    }
+
+                    Button {
+                        activeSafariLink = SafariLinkItem(url: AppConstants.appleStandardEULAURL)
+                    } label: {
+                        Label(L10n.tr("Terms of Use (EULA)", locale: locale), systemImage: "doc.text")
+                            .foregroundStyle(ThemeColors.textPrimary)
+                    }
+
+                    Button {
+                        activeSafariLink = SafariLinkItem(url: AppConstants.supportURL)
+                    } label: {
+                        Label(L10n.tr("Help & Support", locale: locale), systemImage: "questionmark.circle")
+                            .foregroundStyle(ThemeColors.textPrimary)
+                    }
+
+                    Button {
+                        activeSafariLink = SafariLinkItem(url: AppConstants.ahaGuidelinesURL)
                     } label: {
                         Label(L10n.tr("AHA Blood Pressure Guidelines", locale: locale), systemImage: "heart.text.square")
                             .foregroundStyle(ThemeColors.textPrimary)
@@ -523,8 +544,8 @@ struct SettingsView: View {
                 PrivacyMedicalNoticeSheet()
                     .environment(\.locale, locale)
             }
-            .sheet(isPresented: $showAHASafari) {
-                SafariView(url: AppConstants.ahaGuidelinesURL)
+            .sheet(item: $activeSafariLink) { item in
+                SafariView(url: item.url)
                     .ignoresSafeArea()
             }
             .sheet(item: $pdfPreviewFile) { file in
@@ -1113,6 +1134,8 @@ struct ProfileEditorSheet: View {
                                 }
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel(L10n.tr(colorOption.localizedTitleKey, locale: locale))
+                            .accessibilityAddTraits(accentHex == colorOption.hex ? [.isSelected] : [])
                         }
                     }
                     .padding(.vertical, 4)
@@ -1243,73 +1266,6 @@ struct ProfileEditorSheet: View {
     }
 }
 
-// MARK: - In-App Language Picker (System / English / Vietnamese)
-
-struct LanguagePickerView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Environment(\.locale) private var locale
-    @Environment(AppPreferences.self) private var preferences
-    @Environment(BPStoreManager.self) private var storeManager
-
-    var body: some View {
-        List {
-            ForEach(AppLanguages.all) { option in
-                let isSelected = preferences.selectedLanguageCode == option.code
-                Button {
-                    selectLanguage(option)
-                } label: {
-                    HStack(spacing: 12) {
-                        Text(option.flag)
-                            .font(.title3)
-                            .frame(width: 32, height: 32)
-                            .background(
-                                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                    .fill(ThemeColors.bgSubtle)
-                            )
-
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(option.isSystemDefault ? L10n.tr("System Default", locale: locale) : option.nativeName)
-                                .font(.body.weight(isSelected ? .semibold : .regular))
-                                .foregroundStyle(ThemeColors.textPrimary)
-                            if !option.isSystemDefault && option.englishName != option.nativeName {
-                                Text(option.englishName)
-                                    .font(.caption)
-                                    .foregroundStyle(ThemeColors.textSecondary)
-                            }
-                        }
-
-                        Spacer()
-
-                        if isSelected {
-                            Image(systemName: "checkmark.circle.fill")
-                                .font(.title3)
-                                .foregroundStyle(ThemeColors.brandPrimary)
-                        }
-                    }
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-            }
-        }
-        .scrollContentBackground(.hidden)
-        .background(ThemeColors.bgPrimary.ignoresSafeArea())
-        .navigationTitle(L10n.tr("Language", locale: locale))
-        .navigationBarTitleDisplayMode(.inline)
-    }
-
-    private func selectLanguage(_ option: AppLanguageOption) {
-        guard preferences.selectedLanguageCode != option.code else { return }
-        HapticEngine.selection()
-        preferences.selectedLanguageCode = option.code
-        storeManager.refreshLocalizedCopy()
-        BPSyncService.syncAll(
-            preferences: preferences,
-            isPro: storeManager.isPro,
-            modelContext: modelContext
-        )
-    }
-}
-
 // MARK: - Privacy Policy & Medical Disclaimer Sheet
 
 struct PrivacyMedicalNoticeSheet: View {
@@ -1385,7 +1341,7 @@ struct PrivacyMedicalNoticeSheet: View {
 
                     policyCard(
                         title: L10n.tr("Optional Apple Health", locale: locale),
-                        body: L10n.tr("If you enable Apple Health sync, readings are shared solely between PulseLog and Apple Health on your device in accordance with Apple HealthKit privacy rules.", locale: locale)
+                        body: L10n.tr("If you enable Apple Health sync, readings are shared solely between PulseLog and Apple Health on your device in accordance with Apple HealthKit privacy rules. Health data is never used for advertising, marketing, or data mining, and is never shared with third parties.", locale: locale)
                     )
 
                     policyCard(

@@ -169,9 +169,21 @@ public struct SettingsView: View {
                     }
 
                     Button {
+                        activeSafariURL = AppConstants.privacyPolicyURL
+                    } label: {
+                        Label(L10n.tr("Online Privacy Policy", locale: locale), systemImage: "safari")
+                    }
+
+                    Button {
                         activeSafariURL = AppConstants.appleStandardEULAURL
                     } label: {
                         Label(L10n.tr("Terms of Use (EULA)", locale: locale), systemImage: "doc.text")
+                    }
+
+                    Button {
+                        activeSafariURL = AppConstants.supportURL
+                    } label: {
+                        Label(L10n.tr("Help & Support", locale: locale), systemImage: "questionmark.circle")
                     }
 
                     Button {

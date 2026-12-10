@@ -13,6 +13,7 @@ struct QuickAddSheetView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(\.openURL) private var openURL
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
     @Environment(RevenueCatManager.self) private var revenueCat
@@ -220,6 +221,7 @@ struct QuickAddSheetView: View {
                             Image(systemName: "xmark.circle.fill")
                                 .foregroundStyle(ThemeColors.textTertiary)
                         }
+                        .accessibilityLabel(L10n.tr("Clear search", locale: locale))
                     }
                 }
                 .padding(.horizontal, 12)
@@ -247,7 +249,11 @@ struct QuickAddSheetView: View {
                 // Quick Smart Scan Banner
                 Button {
                     HapticEngine.selection()
-                    withAnimation { selectedMode = .scanner }
+                    if reduceMotion {
+                        selectedMode = .scanner
+                    } else {
+                        withAnimation { selectedMode = .scanner }
+                    }
                 } label: {
                     HStack(spacing: 12) {
                         ZStack {
@@ -366,7 +372,7 @@ struct QuickAddSheetView: View {
                                 .tint(ThemeColors.brandPrimary)
                         } else {
                             Image(systemName: "doc.viewfinder.fill")
-                                .font(.system(size: 34, weight: .semibold))
+                                .font(.largeTitle.weight(.semibold))
                                 .foregroundStyle(ThemeColors.brandPrimary)
                         }
                     }

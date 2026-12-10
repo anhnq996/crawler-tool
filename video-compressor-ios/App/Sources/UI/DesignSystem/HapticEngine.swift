@@ -9,6 +9,13 @@ public enum HapticEngine {
         generator.impactOccurred()
     }
 
+    public static func selection() {
+        guard AppPreferences.shared.hapticsEnabled else { return }
+        let generator = UISelectionFeedbackGenerator()
+        generator.prepare()
+        generator.selectionChanged()
+    }
+
     public static func success() {
         guard AppPreferences.shared.hapticsEnabled else { return }
         let generator = UINotificationFeedbackGenerator()

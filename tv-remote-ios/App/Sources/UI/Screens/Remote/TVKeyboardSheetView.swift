@@ -7,6 +7,7 @@ public struct TVKeyboardSheetView: View {
     }
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @Environment(TVConnectionManager.self) private var connectionManager
     @Environment(TVStoreManager.self) private var storeManager
     @Environment(AppRouter.self) private var router
@@ -24,13 +25,19 @@ public struct TVKeyboardSheetView: View {
                     if !storeManager.canUseKeyboard() {
                         CardSurface {
                             VStack(alignment: .leading, spacing: 10) {
-                                Label(L10n.tr("Pro Feature"), systemImage: "sparkles")
+                                Label(L10n.tr("Pro Feature", locale: locale), systemImage: "sparkles")
                                     .font(AppTypography.sectionHeader)
                                     .foregroundStyle(ThemeColors.brandPrimary)
-                                Text(L10n.tr("Fast TV Keyboard & Clipboard Paste unlocks with BeamRemote Pro ($9.99 once)."))
-                                    .font(AppTypography.body)
-                                    .foregroundStyle(ThemeColors.textSecondary)
-                                Button(L10n.tr("Unlock Pro")) {
+                                Text(
+                                    L10n.tr(
+                                        "Fast TV Keyboard & Clipboard Paste unlocks with BeamRemote Pro (%@ once).",
+                                        locale: locale,
+                                        arguments: [storeManager.lifetimePriceDisplay]
+                                    )
+                                )
+                                .font(AppTypography.body)
+                                .foregroundStyle(ThemeColors.textSecondary)
+                                Button(L10n.tr("Unlock Pro", locale: locale)) {
                                     router.pendingPaywallAfterKeyboardDismiss = true
                                     dismiss()
                                 }
@@ -40,12 +47,12 @@ public struct TVKeyboardSheetView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(L10n.tr("Type or Paste Text for TV"))
+                        Text(L10n.tr("Type or Paste Text for TV", locale: locale))
                             .font(AppTypography.sectionHeader)
                             .foregroundStyle(ThemeColors.textPrimary)
 
                         TextField(
-                            L10n.tr("Movie title, search query, or password…"),
+                            L10n.tr("Movie title, search query, or password…", locale: locale),
                             text: $inputText,
                             axis: .vertical
                         )
@@ -66,10 +73,10 @@ public struct TVKeyboardSheetView: View {
                             if let clipboard = UIPasteboard.general.string, !clipboard.isEmpty {
                                 inputText = clipboard
                             } else {
-                                statusMessage = L10n.tr("Clipboard is empty.")
+                                statusMessage = L10n.tr("Clipboard is empty.", locale: locale)
                             }
                         } label: {
-                            Label(L10n.tr("Paste"), systemImage: "doc.on.clipboard")
+                            Label(L10n.tr("Paste", locale: locale), systemImage: "doc.on.clipboard")
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 12)
                         }
@@ -81,7 +88,7 @@ public struct TVKeyboardSheetView: View {
                                 _ = await connectionManager.send(.deleteText)
                             }
                         } label: {
-                            Label(L10n.tr("Backspace"), systemImage: "delete.left")
+                            Label(L10n.tr("Backspace", locale: locale), systemImage: "delete.left")
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 12)
                         }
@@ -93,7 +100,7 @@ public struct TVKeyboardSheetView: View {
                     Button {
                         sendCurrentText()
                     } label: {
-                        Label(L10n.tr("Send to TV"), systemImage: "paperplane.fill")
+                        Label(L10n.tr("Send to TV", locale: locale), systemImage: "paperplane.fill")
                             .font(AppTypography.sectionHeader)
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)
@@ -112,17 +119,17 @@ public struct TVKeyboardSheetView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .background(ThemeColors.appBackground)
-            .navigationTitle(L10n.tr("TV Keyboard"))
+            .navigationTitle(L10n.tr("TV Keyboard", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L10n.tr("Done")) {
+                    Button(L10n.tr("Done", locale: locale)) {
                         dismiss()
                     }
                 }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
-                    Button(L10n.tr("Done")) {
+                    Button(L10n.tr("Done", locale: locale)) {
                         focusedField = nil
                     }
                 }
@@ -142,10 +149,10 @@ public struct TVKeyboardSheetView: View {
         Task {
             let ok = await connectionManager.send(.sendText(trimmed))
             if ok {
-                statusMessage = L10n.tr("Sent \"%@\" to TV.", trimmed)
+                statusMessage = L10n.tr("Sent \"%@\" to TV.", locale: locale, arguments: [trimmed])
                 inputText = ""
             } else {
-                statusMessage = connectionManager.lastErrorMessage ?? L10n.tr("Failed to send text.")
+                statusMessage = connectionManager.lastErrorMessage ?? L10n.tr("Failed to send text.", locale: locale)
             }
         }
     }
