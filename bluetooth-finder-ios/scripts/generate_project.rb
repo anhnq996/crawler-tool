@@ -41,7 +41,7 @@ test_target = project.new_target(:unit_test_bundle, 'BluetoothFinderTests', :ios
 
 app_target.build_configurations.each do |config|
   s = config.build_settings
-  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.paktool.bluetoothfinder'
+  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.helpfulbench.bluetoothfinder'
   s['PRODUCT_NAME'] = '$(TARGET_NAME)'
   s['INFOPLIST_FILE'] = 'App/Info.plist'
   s['GENERATE_INFOPLIST_FILE'] = 'NO'
@@ -61,7 +61,7 @@ end
 
 widget_target.build_configurations.each do |config|
   s = config.build_settings
-  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.paktool.bluetoothfinder.widgets'
+  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.helpfulbench.bluetoothfinder.widgets'
   s['PRODUCT_NAME'] = '$(TARGET_NAME)'
   s['INFOPLIST_FILE'] = 'WidgetExtension/Info.plist'
   s['GENERATE_INFOPLIST_FILE'] = 'NO'
@@ -81,7 +81,7 @@ end
 
 test_target.build_configurations.each do |config|
   s = config.build_settings
-  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.paktool.bluetoothfinder.tests'
+  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.helpfulbench.bluetoothfinder.tests'
   s['PRODUCT_NAME'] = '$(TARGET_NAME)'
   s['CODE_SIGN_STYLE'] = 'Automatic'
   s['DEVELOPMENT_TEAM'] = '9S62582432'

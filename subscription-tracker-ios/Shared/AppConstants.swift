@@ -2,11 +2,11 @@ import Foundation
 
 public enum AppConstants {
     public static let appDisplayName = "Kanso"
-    public static let bundleID = "com.paktool.subtracker"
-    public static let widgetBundleID = "com.paktool.subtracker.widgets"
-    public static let testBundleID = "com.paktool.subtracker.tests"
-    public static let appGroupID = "group.com.paktool.subtracker"
-    public static let iCloudContainerID = "iCloud.com.paktool.subtracker"
+    public static let bundleID = "com.helpfulbench.subtracker"
+    public static let widgetBundleID = "com.helpfulbench.subtracker.widgets"
+    public static let testBundleID = "com.helpfulbench.subtracker.tests"
+    public static let appGroupID = "group.com.helpfulbench.subtracker"
+    public static let iCloudContainerID = "iCloud.com.helpfulbench.subtracker"
     public static let urlScheme = "kanso"
 
     public static let revenueCatPlaceholderKey = "appl_REPLACE_WITH_REVENUECAT_PUBLIC_KEY"

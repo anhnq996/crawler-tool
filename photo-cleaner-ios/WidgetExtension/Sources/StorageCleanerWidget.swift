@@ -25,7 +25,7 @@ public struct StorageCleanerTimelineProvider: TimelineProvider {
 }
 
 public struct StorageCleanerWidget: Widget {
-    public let kind = "com.paktool.photocleaner.storage-cleaner"
+    public let kind = "com.helpfulbench.photocleaner.storage-cleaner"
 
     public init() {}
 

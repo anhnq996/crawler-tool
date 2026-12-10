@@ -2,11 +2,11 @@ import Foundation
 
 public enum AppConstants {
     public static let appDisplayName = "PulseLog"
-    public static let bundleID = "com.paktool.bptracker"
-    public static let widgetBundleID = "com.paktool.bptracker.widgets"
-    public static let testBundleID = "com.paktool.bptracker.tests"
-    public static let appGroupID = "group.com.paktool.bptracker"
-    public static let iCloudContainerID = "iCloud.com.paktool.bptracker"
+    public static let bundleID = "com.helpfulbench.bptracker"
+    public static let widgetBundleID = "com.helpfulbench.bptracker.widgets"
+    public static let testBundleID = "com.helpfulbench.bptracker.tests"
+    public static let appGroupID = "group.com.helpfulbench.bptracker"
+    public static let iCloudContainerID = "iCloud.com.helpfulbench.bptracker"
     public static let urlScheme = "pulselog"
 
     // MARK: - StoreKit 2 Product Identifiers

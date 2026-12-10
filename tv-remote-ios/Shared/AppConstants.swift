@@ -2,9 +2,9 @@ import Foundation
 
 public enum AppConstants {
     public static let appName = "BeamRemote"
-    public static let bundleIdentifier = "com.paktool.tvremote"
-    public static let widgetBundleIdentifier = "com.paktool.tvremote.widgets"
-    public static let appGroupID = "group.com.paktool.tvremote"
+    public static let bundleIdentifier = "com.helpfulbench.tvremote"
+    public static let widgetBundleIdentifier = "com.helpfulbench.tvremote.widgets"
+    public static let appGroupID = "group.com.helpfulbench.tvremote"
     public static let urlScheme = "beamremote"
 
     // StoreKit 2 Product IDs (must match App/Configuration.storekit)

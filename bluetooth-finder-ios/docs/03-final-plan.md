@@ -1,7 +1,7 @@
 # SignalPing — Final Implementation Plan (`03-final-plan.md`)
 
 **Target Directory:** `bluetooth-finder-ios/`  
-**Targets:** `BluetoothFinder` (`com.paktool.bluetoothfinder`), `BluetoothFinderWidget` (`com.paktool.bluetoothfinder.widgets`), `BluetoothFinderTests` (`com.paktool.bluetoothfinder.tests`)  
+**Targets:** `BluetoothFinder` (`com.helpfulbench.bluetoothfinder`), `BluetoothFinderWidget` (`com.helpfulbench.bluetoothfinder.widgets`), `BluetoothFinderTests` (`com.helpfulbench.bluetoothfinder.tests`)  
 **SDK & Signing:** iOS 17.0, Swift 5.0, Automatic Signing (`9S62582432`), zero external SPM dependencies.
 
 ---
@@ -9,7 +9,7 @@
 ## 1. Target & File Inventory
 
 ### Shared (`Shared/` — compiled into App & Widget)
-1. `Shared/AppConstants.swift` — Bundle IDs, App Group `group.com.paktool.bluetoothfinder`, URL scheme `signalping://`, StoreKit IDs (`pro_lifetime_v1`, `pro_annual_v1`), `freeDeviceLimit = 2`, signal thresholds, external links.
+1. `Shared/AppConstants.swift` — Bundle IDs, App Group `group.com.helpfulbench.bluetoothfinder`, URL scheme `signalping://`, StoreKit IDs (`pro_lifetime_v1`, `pro_annual_v1`), `freeDeviceLimit = 2`, signal thresholds, external links.
 2. `Shared/L10n.swift` — Live in-app locale resolver (`system`, `en`, `vi`) with compiled `.lproj` bundle lookup.
 3. `Shared/BLEDeviceCategory.swift` — `BLEDeviceCategory` + `ProximityZone` shared across App & Widget targets.
 4. `Shared/WidgetSnapshot.swift` — `WidgetBLEDeviceSummary`, `WidgetSnapshot`, `WidgetSnapshotStore` backed by App Group `UserDefaults`.

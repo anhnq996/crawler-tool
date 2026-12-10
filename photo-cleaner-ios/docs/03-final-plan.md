@@ -1,7 +1,7 @@
 # CleanRoll — Final Implementation Plan (`03-final-plan.md`)
 
 **Target Directory:** `photo-cleaner-ios/`  
-**Targets:** `PhotoCleaner` (`com.paktool.photocleaner`), `PhotoCleanerWidget` (`com.paktool.photocleaner.widgets`), `PhotoCleanerTests` (`com.paktool.photocleaner.tests`)  
+**Targets:** `PhotoCleaner` (`com.helpfulbench.photocleaner`), `PhotoCleanerWidget` (`com.helpfulbench.photocleaner.widgets`), `PhotoCleanerTests` (`com.helpfulbench.photocleaner.tests`)  
 **SDK & Signing:** iOS 17.0, Swift 5.0, Automatic Signing (`9S62582432`), zero external SPM dependencies.
 
 ---
@@ -9,7 +9,7 @@
 ## 1. Target & File Inventory
 
 ### Shared (`Shared/` — compiled into App & Widget)
-1. `Shared/AppConstants.swift` — Bundle IDs, App Group `group.com.paktool.photocleaner`, deep links `cleanroll://`, StoreKit IDs (`pro_lifetime_v1`, `pro_annual_v1`), daily limit (`50`), video threshold (`20 MB`).
+1. `Shared/AppConstants.swift` — Bundle IDs, App Group `group.com.helpfulbench.photocleaner`, deep links `cleanroll://`, StoreKit IDs (`pro_lifetime_v1`, `pro_annual_v1`), daily limit (`50`), video threshold (`20 MB`).
 2. `Shared/L10n.swift` — In-app live locale resolver (`system`, `en`, `vi`).
 3. `Shared/ByteFormatting.swift` — Consistent MB/GB & duration formatting across App & Widget.
 4. `Shared/WidgetSnapshot.swift` — `WidgetStorageSummary` and `WidgetSnapshotStore` over App Group `UserDefaults`.

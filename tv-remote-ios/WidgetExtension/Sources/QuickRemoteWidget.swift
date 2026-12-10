@@ -28,7 +28,7 @@ public struct QuickRemoteTimelineProvider: TimelineProvider {
 }
 
 public struct QuickRemoteWidget: Widget {
-    public let kind = "com.paktool.tvremote.quick-remote"
+    public let kind = "com.helpfulbench.tvremote.quick-remote"
 
     public init() {}
 

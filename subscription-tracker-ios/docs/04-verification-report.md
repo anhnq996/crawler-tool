@@ -1,7 +1,7 @@
 # 04 — Verification, QA & App Store Release Readiness Report
 
 **App:** **Kanso** (`Kanso: Subscription Tracker`)  
-**Bundle ID:** `com.paktool.subtracker` · Widget: `com.paktool.subtracker.widgets` · Tests: `com.paktool.subtracker.tests`  
+**Bundle ID:** `com.helpfulbench.subtracker` · Widget: `com.helpfulbench.subtracker.widgets` · Tests: `com.helpfulbench.subtracker.tests`  
 **Verified by:** `ios-verifier`  
 **Date:** December 9, 2026  
 **Toolchain & Simulators:** Xcode 26.3 (`17C529`), Swift 5 Language Mode (`SWIFT_VERSION = 5.0`), iOS 26.3.1 Simulator Runtime (`iPhone 17 Pro`, `iPhone 17 Pro Max`, `iPad Pro 13-inch (M5)`)  

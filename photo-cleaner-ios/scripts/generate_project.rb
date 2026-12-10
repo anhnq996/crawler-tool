@@ -41,7 +41,7 @@ test_target = project.new_target(:unit_test_bundle, 'PhotoCleanerTests', :ios, '
 
 app_target.build_configurations.each do |config|
   s = config.build_settings
-  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.paktool.photocleaner'
+  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.helpfulbench.photocleaner'
   s['PRODUCT_NAME'] = '$(TARGET_NAME)'
   s['INFOPLIST_FILE'] = 'App/Info.plist'
   s['GENERATE_INFOPLIST_FILE'] = 'NO'
@@ -61,7 +61,7 @@ end
 
 widget_target.build_configurations.each do |config|
   s = config.build_settings
-  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.paktool.photocleaner.widgets'
+  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.helpfulbench.photocleaner.widgets'
   s['PRODUCT_NAME'] = '$(TARGET_NAME)'
   s['INFOPLIST_FILE'] = 'WidgetExtension/Info.plist'
   s['GENERATE_INFOPLIST_FILE'] = 'NO'
@@ -81,7 +81,7 @@ end
 
 test_target.build_configurations.each do |config|
   s = config.build_settings
-  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.paktool.photocleaner.tests'
+  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.helpfulbench.photocleaner.tests'
   s['PRODUCT_NAME'] = '$(TARGET_NAME)'
   s['CODE_SIGN_STYLE'] = 'Automatic'
   s['DEVELOPMENT_TEAM'] = '9S62582432'

@@ -45,7 +45,7 @@ public final class BLEScannerService: NSObject, CBCentralManagerDelegate {
         wantsToScan = true
 
         if centralManager == nil {
-            let queue = DispatchQueue(label: "com.paktool.bluetoothfinder.ble", qos: .userInitiated)
+            let queue = DispatchQueue(label: "com.helpfulbench.bluetoothfinder.ble", qos: .userInitiated)
             centralManager = CBCentralManager(
                 delegate: self,
                 queue: queue,

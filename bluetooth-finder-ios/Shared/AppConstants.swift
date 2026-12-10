@@ -2,9 +2,9 @@ import Foundation
 
 public enum AppConstants {
     public static let appName = "SignalPing"
-    public static let bundleIdentifier = "com.paktool.bluetoothfinder"
-    public static let widgetBundleIdentifier = "com.paktool.bluetoothfinder.widgets"
-    public static let appGroupID = "group.com.paktool.bluetoothfinder"
+    public static let bundleIdentifier = "com.helpfulbench.bluetoothfinder"
+    public static let widgetBundleIdentifier = "com.helpfulbench.bluetoothfinder.widgets"
+    public static let appGroupID = "group.com.helpfulbench.bluetoothfinder"
     public static let urlScheme = "signalping"
 
     // StoreKit 2 Product IDs (must match App/Configuration.storekit)

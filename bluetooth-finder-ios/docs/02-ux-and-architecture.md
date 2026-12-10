@@ -48,4 +48,4 @@
 - **Persistence, StoreKit 2 & WidgetKit:**
   - SwiftData `SavedBLEDevice` + `SightingRecord` (zero `@Attribute(.unique)`, defaulted/optional fields).
   - StoreKit 2 `Transaction.updates` started at launch in `SignalPingApp.init()`.
-  - `SignalPingSyncService` fetches fresh `SavedBLEDevice` rows from `ModelContext`, writes `WidgetSnapshot` to `group.com.paktool.bluetoothfinder`, and reloads WidgetKit timelines.
+  - `SignalPingSyncService` fetches fresh `SavedBLEDevice` rows from `ModelContext`, writes `WidgetSnapshot` to `group.com.helpfulbench.bluetoothfinder`, and reloads WidgetKit timelines.

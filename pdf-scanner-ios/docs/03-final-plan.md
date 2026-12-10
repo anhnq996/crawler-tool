@@ -1,7 +1,7 @@
 # VaultScan — Final Implementation Plan (`03-final-plan.md`)
 
 **Target Directory:** `pdf-scanner-ios/`  
-**Targets:** `PDFScanner` (`com.paktool.pdfscanner`), `PDFScannerWidget` (`com.paktool.pdfscanner.widgets`), `PDFScannerTests` (`com.paktool.pdfscanner.tests`)  
+**Targets:** `PDFScanner` (`com.helpfulbench.pdfscanner`), `PDFScannerWidget` (`com.helpfulbench.pdfscanner.widgets`), `PDFScannerTests` (`com.helpfulbench.pdfscanner.tests`)  
 **SDK & Signing:** iOS 17.0, Swift 5.0, Automatic Signing (`9S62582432`), zero external SPM dependencies.
 
 ---
@@ -9,7 +9,7 @@
 ## 1. Target & File Inventory
 
 ### Shared (`Shared/` — compiled into App & Widget)
-1. `Shared/AppConstants.swift` — Bundle IDs, App Group `group.com.paktool.pdfscanner`, deep links `vaultscan://`, StoreKit IDs (`pro_lifetime_v1`, `pro_annual_v1`), free tier limits (`freeDocumentLimit = 10`, `freeOCRPageLimit = 3`, `freeFolderLimit = 2`), support email & legal URLs.
+1. `Shared/AppConstants.swift` — Bundle IDs, App Group `group.com.helpfulbench.pdfscanner`, deep links `vaultscan://`, StoreKit IDs (`pro_lifetime_v1`, `pro_annual_v1`), free tier limits (`freeDocumentLimit = 10`, `freeOCRPageLimit = 3`, `freeFolderLimit = 2`), support email & legal URLs.
 2. `Shared/L10n.swift` — In-app live locale resolver (`system`, `en`, `vi`).
 3. `Shared/WidgetSnapshot.swift` — `WidgetDocumentSummary`, `WidgetSnapshot`, `WidgetSnapshotStore` over App Group `UserDefaults`.
 

@@ -2,9 +2,9 @@ import Foundation
 
 public enum AppConstants {
     public static let appName = "VaultScan"
-    public static let bundleIdentifier = "com.paktool.pdfscanner"
-    public static let widgetBundleIdentifier = "com.paktool.pdfscanner.widgets"
-    public static let appGroupID = "group.com.paktool.pdfscanner"
+    public static let bundleIdentifier = "com.helpfulbench.pdfscanner"
+    public static let widgetBundleIdentifier = "com.helpfulbench.pdfscanner.widgets"
+    public static let appGroupID = "group.com.helpfulbench.pdfscanner"
     public static let urlScheme = "vaultscan"
 
     // StoreKit 2 Product IDs (must match App/Configuration.storekit)

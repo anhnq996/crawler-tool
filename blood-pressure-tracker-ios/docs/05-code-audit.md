@@ -1,6 +1,6 @@
 # PulseLog — Full Static Code, Compile-Safety, UX & App Store Compliance Audit (`05-code-audit.md`)
 
-**App:** **PulseLog** (`blood-pressure-tracker-ios/`, Bundle ID `com.paktool.bptracker`)  
+**App:** **PulseLog** (`blood-pressure-tracker-ios/`, Bundle ID `com.helpfulbench.bptracker`)  
 **Audit Environment:** Ubuntu Linux static audit (`python3` JSON/XML/Swift-lexer/L10n/cross-target verification + exhaustive manual review of all 38 Swift files, 6 JSON/xcstrings/storekit files, 4 plists/entitlements, and `scripts/generate_project.rb`).  
 **Target Spec:** iOS 17.0+ · `SWIFT_VERSION = 5.0` · Team `9S62582432` · `CODE_SIGN_STYLE = Automatic` · Zero external SPM dependencies.  
 **Final Sign-Off Status:** **PASSED — 0 P0, 0 P1 remaining** (2 P0 + 11 P1 + 3 P2 items resolved and verified across 2 audit rounds; 1 non-blocking P2 note remains).
@@ -13,7 +13,7 @@
 |---|---|---|
 | Swift File Inventory | PASS | **38 Swift files** (`Shared`: 5, `Core`: 12, `UI`: 15, `WidgetExtension`: 2, `Tests`: 4) |
 | JSON / `.xcstrings` / `.storekit` / Asset `Contents.json` | PASS | 6/6 valid JSON; all 3 `AppIcon` PNGs verified `1024×1024` |
-| XML `.plist` & `.entitlements` | PASS | 4/4 valid XML; App Group `group.com.paktool.bptracker` matches across App, Widget, and `AppConstants.swift` |
+| XML `.plist` & `.entitlements` | PASS | 4/4 valid XML; App Group `group.com.helpfulbench.bptracker` matches across App, Widget, and `AppConstants.swift` |
 | StoreKit 2 Config vs Code | PASS | `pro_lifetime_v1` ($12.99) + `pro_annual_v1` ($6.99/yr), `_developerTeamID: "9S62582432"`, `AppStore.sync()` + `revocationDate == nil` verified |
 | `scripts/generate_project.rb` | PASS | All 38 Swift files covered; `DEVELOPMENT_TEAM = '9S62582432'`, `SWIFT_VERSION = '5.0'`, `IPHONEOS_DEPLOYMENT_TARGET = '17.0'`, `CODE_SIGN_STYLE = 'Automatic'` on all targets; `Localizable.xcstrings` in both App & Widget |
 | Swift Lexer Delimiter & String Balance | PASS | 38/38 Swift files balanced (0 errors) |

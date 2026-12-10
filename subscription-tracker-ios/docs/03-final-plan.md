@@ -19,11 +19,11 @@
 | **App Store Title (EN-US)** | `Kanso: Subscription Tracker` | 27/30 chars; zero "auto-cancel" claims |
 | **App Store Subtitle (EN-US)** | `AI Scan, Trial & Bill Reminder` | 30/30 chars; captures `subscription tracker ai` ASO gap |
 | **App Icon Concept** | **Ensō Countdown Radar Ring** | Minimalist open ensō brush/radar ring + emerald pulse dot; Light, Dark, and Tinted `1024×1024` variants; zero text |
-| **Main App Bundle ID** | `com.paktool.subtracker` | Brand-agnostic (rename never breaks code/IAP) |
-| **Widget Extension Bundle ID** | `com.paktool.subtracker.widgets` | Embedded in Main App (`PlugIns`, `SKIP_INSTALL = YES`) |
-| **Unit Test Bundle ID** | `com.paktool.subtracker.tests` | Hosted by Main App (`TEST_HOST`) |
-| **App Group ID** | `group.com.paktool.subtracker` | Shared `WidgetSnapshot` JSON + safe `UserDefaults.standard` fallback |
-| **iCloud Container (v1.1 Ready)** | `iCloud.com.paktool.subtracker` | Schema is CloudKit-ready from Day 1; sync toggle OFF in v1.0 |
+| **Main App Bundle ID** | `com.helpfulbench.subtracker` | Brand-agnostic (rename never breaks code/IAP) |
+| **Widget Extension Bundle ID** | `com.helpfulbench.subtracker.widgets` | Embedded in Main App (`PlugIns`, `SKIP_INSTALL = YES`) |
+| **Unit Test Bundle ID** | `com.helpfulbench.subtracker.tests` | Hosted by Main App (`TEST_HOST`) |
+| **App Group ID** | `group.com.helpfulbench.subtracker` | Shared `WidgetSnapshot` JSON + safe `UserDefaults.standard` fallback |
+| **iCloud Container (v1.1 Ready)** | `iCloud.com.helpfulbench.subtracker` | Schema is CloudKit-ready from Day 1; sync toggle OFF in v1.0 |
 | **URL Scheme** | `kanso://` | Deep links from Widgets & Notifications (`kanso://item/<uuid>`, `kanso://cancel/<uuid>`, `kanso://paywall`, `kanso://add`) |
 
 ### 1.2 RevenueCat & StoreKit 2 Configuration
@@ -139,9 +139,9 @@ To guarantee **first-try compilation** when `ios-core` and `ios-ui` work in para
 
 ### 3.1 `Shared/` (Compiled into BOTH Main App & Widget Extension)
 - **`AppConstants.swift`**:
-  - `AppConstants.bundleID = "com.paktool.subtracker"`
-  - `AppConstants.widgetBundleID = "com.paktool.subtracker.widgets"`
-  - `AppConstants.appGroupID = "group.com.paktool.subtracker"`
+  - `AppConstants.bundleID = "com.helpfulbench.subtracker"`
+  - `AppConstants.widgetBundleID = "com.helpfulbench.subtracker.widgets"`
+  - `AppConstants.appGroupID = "group.com.helpfulbench.subtracker"`
   - `AppConstants.urlScheme = "kanso"`
   - `AppConstants.revenueCatPlaceholderKey = "appl_REPLACE_WITH_REVENUECAT_PUBLIC_KEY"`
   - `AppConstants.revenueCatAPIKey: String` (reads `Bundle.main.object(forInfoDictionaryKey: "REVENUECAT_API_KEY")` fallback to placeholder)

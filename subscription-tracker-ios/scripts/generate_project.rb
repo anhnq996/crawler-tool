@@ -41,7 +41,7 @@ test_target = project.new_target(:unit_test_bundle, 'SubscriptionTrackerTests', 
 
 app_target.build_configurations.each do |config|
   s = config.build_settings
-  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.paktool.subtracker'
+  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.helpfulbench.subtracker'
   s['PRODUCT_NAME'] = '$(TARGET_NAME)'
   s['INFOPLIST_FILE'] = 'App/Info.plist'
   s['GENERATE_INFOPLIST_FILE'] = 'NO'
@@ -62,7 +62,7 @@ end
 
 widget_target.build_configurations.each do |config|
   s = config.build_settings
-  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.paktool.subtracker.widgets'
+  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.helpfulbench.subtracker.widgets'
   s['PRODUCT_NAME'] = '$(TARGET_NAME)'
   s['INFOPLIST_FILE'] = 'WidgetExtension/Info.plist'
   s['GENERATE_INFOPLIST_FILE'] = 'NO'
@@ -82,7 +82,7 @@ end
 
 test_target.build_configurations.each do |config|
   s = config.build_settings
-  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.paktool.subtracker.tests'
+  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.helpfulbench.subtracker.tests'
   s['PRODUCT_NAME'] = '$(TARGET_NAME)'
   s['CODE_SIGN_STYLE'] = 'Automatic'
   s['DEVELOPMENT_TEAM'] = '9S62582432'

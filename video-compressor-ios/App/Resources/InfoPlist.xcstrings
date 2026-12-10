@@ -1,0 +1,60 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Home screen display name for ClipSlim",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClipSlim"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClipSlim"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription" : {
+      "comment" : "Permission to save compressed videos back to the Photos app",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClipSlim saves compressed videos back to your Photo Library on request without uploading anything."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClipSlim lưu video đã nén vào Thư viện ảnh khi bạn yêu cầu mà không tải lên bất kỳ đâu."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription" : {
+      "comment" : "Permission to import videos selected by the user for local compression",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClipSlim accesses your Photo Library only to load the videos you select and compress them locally on your device. No videos ever leave your device."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClipSlim chỉ truy cập Thư viện ảnh để mở các video bạn chọn và nén trực tiếp trên thiết bị. Video không bao giờ rời khỏi máy."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

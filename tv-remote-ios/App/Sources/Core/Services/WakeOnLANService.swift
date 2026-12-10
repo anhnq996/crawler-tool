@@ -101,7 +101,7 @@ public enum WakeOnLANService {
     }
 
     private static func sendUDP(packet: Data, host: String, port: UInt16) async throws {
-        let queue = DispatchQueue(label: "com.paktool.tvremote.wol.\(UUID().uuidString)")
+        let queue = DispatchQueue(label: "com.helpfulbench.tvremote.wol.\(UUID().uuidString)")
         let endpointPort = NWEndpoint.Port(rawValue: port) ?? .any
         let connection = NWConnection(host: NWEndpoint.Host(host), port: endpointPort, using: .udp)
 

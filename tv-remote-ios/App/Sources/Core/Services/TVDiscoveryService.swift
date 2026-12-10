@@ -122,7 +122,7 @@ public final class TVDiscoveryService {
             ("_airplay._tcp", .appleTV)
         ]
 
-        let queue = DispatchQueue(label: "com.paktool.tvremote.bonjour")
+        let queue = DispatchQueue(label: "com.helpfulbench.tvremote.bonjour")
         for (serviceType, brand) in serviceTypes {
             let params = NWParameters()
             params.includePeerToPeer = false
@@ -230,7 +230,7 @@ public final class TVDiscoveryService {
     }
 
     private func probeTCPPort(ipAddress: String, port: UInt16) async -> Bool {
-        let queue = DispatchQueue(label: "com.paktool.tvremote.probe.\(UUID().uuidString)")
+        let queue = DispatchQueue(label: "com.helpfulbench.tvremote.probe.\(UUID().uuidString)")
         let endpointPort = NWEndpoint.Port(rawValue: port) ?? .any
         let conn = NWConnection(host: NWEndpoint.Host(ipAddress), port: endpointPort, using: .tcp)
 
@@ -265,7 +265,7 @@ public final class TVDiscoveryService {
     }
 
     private static func resolveEndpointToIPv4(_ endpoint: NWEndpoint) async -> String? {
-        let queue = DispatchQueue(label: "com.paktool.tvremote.resolve.\(UUID().uuidString)")
+        let queue = DispatchQueue(label: "com.helpfulbench.tvremote.resolve.\(UUID().uuidString)")
         let conn = NWConnection(to: endpoint, using: .tcp)
 
         return await withCheckedContinuation { continuation in

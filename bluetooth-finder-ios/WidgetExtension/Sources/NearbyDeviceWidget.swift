@@ -28,7 +28,7 @@ public struct NearbyDeviceTimelineProvider: TimelineProvider {
 }
 
 public struct NearbyDeviceWidget: Widget {
-    public let kind = "com.paktool.bluetoothfinder.nearby-device"
+    public let kind = "com.helpfulbench.bluetoothfinder.nearby-device"
 
     public init() {}
 

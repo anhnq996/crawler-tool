@@ -11,7 +11,7 @@
 | Check | Result | Notes |
 |---|---|---|
 | JSON / String Catalog / StoreKit / Asset Catalog Validation | **PASS** | 6/6 valid (`Configuration.storekit`, `Localizable.xcstrings`, `InfoPlist.xcstrings`, 3 `Contents.json`); 3× `1024×1024` AppIcon PNGs (Light/Dark/Tinted) verified |
-| XML Plist & Entitlements Validation | **PASS** | 4/4 valid; App Group `group.com.paktool.outfitplanner` matches App + Widget + `AppConstants.swift` |
+| XML Plist & Entitlements Validation | **PASS** | 4/4 valid; App Group `group.com.helpfulbench.outfitplanner` matches App + Widget + `AppConstants.swift` |
 | StoreKit 2 & Signing Config Alignment | **PASS** | `pro_lifetime_v1` ($19.99) & `pro_annual_v1` ($9.99/yr), `_developerTeamID = 9S62582432`, `DEVELOPMENT_TEAM = '9S62582432'`, `SWIFT_VERSION = '5.0'`, `IPHONEOS_DEPLOYMENT_TARGET = '17.0'` |
 | `scripts/generate_project.rb` File Coverage | **PASS** | 46/46 Swift files & all resource/support paths matched (`0` uncovered, `0` missing refs) |
 | Swift Delimiter / String / Comment Balance | **PASS** | 46/46 Swift files balanced (`0` errors) |

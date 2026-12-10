@@ -59,4 +59,4 @@
   - `refreshEntitlements()` iterates `Transaction.currentEntitlements`, validates `transaction.revocationDate == nil` and non-expired subscription dates.
   - `restorePurchases()` executes `try? await AppStore.sync()` before refreshing entitlements.
 - **Widget Sync (`TVSyncService`):**
-  - Always executes a fresh `FetchDescriptor<TVDevice>` from `ModelContext` (never trusts potentially stale `@Query` arrays during mutations), cancels overlapping sync tasks, writes `WidgetSnapshot` to `group.com.paktool.tvremote`, and calls `WidgetCenter.shared.reloadAllTimelines()`.
+  - Always executes a fresh `FetchDescriptor<TVDevice>` from `ModelContext` (never trusts potentially stale `@Query` arrays during mutations), cancels overlapping sync tasks, writes `WidgetSnapshot` to `group.com.helpfulbench.tvremote`, and calls `WidgetCenter.shared.reloadAllTimelines()`.

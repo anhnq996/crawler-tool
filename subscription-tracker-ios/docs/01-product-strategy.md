@@ -14,7 +14,7 @@
 |---|---|---|
 | D1 | App name | **Kanso** (App Store title: `Kanso: Subscription Tracker`, 27/30 chars). Backups in order: **Brink**, **Subsight** |
 | D2 | Positioning | *"Every subscription and free trial on one calm screen. No bank login, no account, pay once."* |
-| D3 | Bundle / IDs | Brand-agnostic so a rename costs nothing: `com.paktool.subtracker` (+ `.widgets`), App Group `group.com.paktool.subtracker`, iCloud `iCloud.com.paktool.subtracker` |
+| D3 | Bundle / IDs | Brand-agnostic so a rename costs nothing: `com.helpfulbench.subtracker` (+ `.widgets`), App Group `group.com.helpfulbench.subtracker`, iCloud `iCloud.com.helpfulbench.subtracker` |
 | D4 | RevenueCat | Entitlement `pro` · Offering `default` · Packages `$rc_lifetime` → `pro_lifetime_v1` (non-consumable, **US $14.99**, hero), `$rc_annual` → `pro_annual_v1` (auto-renew, **US $7.99/yr**, anchor, no free trial) · Subscription group `Pro` |
 | D5 | Free tier | 5 active items (subscriptions + trials). Canceled/archived items don't count. Full 3-stage trial alerts, 1 reminder per subscription, catalog, cancel guides, multi-currency, monthly/yearly totals, CSV export, "Delete all data" |
 | D6 | Pro tier | Unlimited items, Smart Scan (Vision OCR plus a bulk import from a screenshot of Apple's Subscriptions screen), custom multi-stage reminders, all widgets, Insights charts, JSON backup/restore, custom categories, iCloud sync once shipped |
@@ -458,5 +458,5 @@ Confidence: **A** = stable, well-known management URL. **B** = verify the URL wi
 2. **[DECISION] CSV export free?** I recommend yes (trust); JSON backup/restore stays Pro.
 3. **[DECISION] Annual plan at all?** I recommend keeping it as a $7.99 anchor with no trial. The alternative is Lifetime-only, which is the purest brand but loses the decoy effect and price-sensitive buyers.
 4. **[DECISION] Free scan quota:** 1 free Smart Scan (recommended) vs 0.
-5. **[DECISION] Bundle prefix:** `com.paktool.subtracker` (brand-agnostic) unless the user has a registered developer org prefix.
+5. **[DECISION] Bundle prefix:** `com.helpfulbench.subtracker` (brand-agnostic) unless the user has a registered developer org prefix.
 6. **[DECISION] Deployment target:** iOS 17 (SwiftData, interactive widgets, `.timeSensitive`) as ux-architect proposes. Product needs nothing above iOS 17 for v1.0.

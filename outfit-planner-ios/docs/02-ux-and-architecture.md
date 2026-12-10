@@ -1,6 +1,6 @@
 # 02 — UX Design System & Technical Architecture Blueprint
 
-**App:** **ClosetCraft** (`com.paktool.outfitplanner`)  
+**App:** **ClosetCraft** (`com.helpfulbench.outfitplanner`)  
 **Target:** iOS 17.0+ · Swift 5.0 · SwiftUI · SwiftData · Vision · CoreImage · StoreKit 2 · WidgetKit · Swift Charts  
 
 ---
@@ -42,7 +42,7 @@
 
 ### 2.1 Target & Module Structure
 - **`Shared/`** (compiled into BOTH `OutfitPlanner` App and `OutfitPlannerWidget` Extension):
-  - `AppConstants.swift` — Bundle IDs, App Group (`group.com.paktool.outfitplanner`), URL scheme (`closetcraft`), product IDs (`pro_lifetime_v1`, `pro_annual_v1`), free tier caps (`60` items / `25` outfits), deep link URL helpers.
+  - `AppConstants.swift` — Bundle IDs, App Group (`group.com.helpfulbench.outfitplanner`), URL scheme (`closetcraft`), product IDs (`pro_lifetime_v1`, `pro_annual_v1`), free tier caps (`60` items / `25` outfits), deep link URL helpers.
   - `L10n.swift` — Instant in-app localization (`system`, `en`, `vi`) persisted across standard + App Group `UserDefaults`.
   - `CurrencyFormatting.swift` — Zero-decimal-aware currency formatter + strict decimal parser rejecting invalid inputs cleanly instead of silently saving `0`.
   - `WidgetSnapshot.swift` — Codable snapshot (`WidgetSnapshot`, `WidgetPlannedOutfit`, `WidgetGarmentThumb`) + `WidgetSnapshotStore` backed by App Group `UserDefaults` and shared thumbnail directory.

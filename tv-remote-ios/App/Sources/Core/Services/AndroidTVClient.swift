@@ -27,7 +27,7 @@ public final class AndroidTVClient: TVProtocolDriver {
         let targetPort = NWEndpoint.Port(integerLiteral: UInt16(max(1, min(65_535, port > 0 ? port : 6466))))
         stateHandler?(.connecting)
 
-        let queue = DispatchQueue(label: "com.paktool.tvremote.androidtv.\(UUID().uuidString)")
+        let queue = DispatchQueue(label: "com.helpfulbench.tvremote.androidtv.\(UUID().uuidString)")
         let nwConnection = NWConnection(host: NWEndpoint.Host(cleanIP), port: targetPort, using: .tcp)
         self.connection = nwConnection
 

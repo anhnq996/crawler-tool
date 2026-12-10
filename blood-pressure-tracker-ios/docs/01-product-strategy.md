@@ -15,7 +15,7 @@ PulseLog is an ad-free, local-first, zero-account blood pressure & pulse diary b
 |---|---|---|
 | D1 | **Brand & Display Name** | **PulseLog** (`PulseLog: Blood Pressure Log`, 28/30 chars) |
 | D2 | **Positioning** | *"Calm, private blood pressure tracking with 1-tap doctor PDF reports. Zero ads, zero accounts, pay once."* |
-| D3 | **Identifiers** | App `com.paktool.bptracker`, Widget `com.paktool.bptracker.widgets`, Tests `com.paktool.bptracker.tests`, App Group `group.com.paktool.bptracker`, URL Scheme `pulselog` |
+| D3 | **Identifiers** | App `com.helpfulbench.bptracker`, Widget `com.helpfulbench.bptracker.widgets`, Tests `com.helpfulbench.bptracker.tests`, App Group `group.com.helpfulbench.bptracker`, URL Scheme `pulselog` |
 | D4 | **Monetization (Native StoreKit 2)** | **Hero:** Pay-Once Lifetime (`pro_lifetime_v1`, **$12.99**, Family Sharing ON) · **Anchor:** Annual (`pro_annual_v1`, **$6.99/yr**, Group `Pro`, no dark-pattern trial traps) |
 | D5 | **Free Tier (Generous & Honest)** | Unlimited manual logging, full AHA/ACC categorization, 30-day history & trends, basic CSV export (last 30 days), morning/evening & medication reminders, 1 profile, 1 complimentary Monitor Camera OCR scan, Delete All Data |
 | D6 | **Pro Tier (High-Value Clinical & Family Upgrade)** | Printable multi-page **Doctor PDF Report**, unlimited full-history access & CSV/JSON Backup + Restore, unlimited **BP Monitor Camera OCR** scanning, **Apple HealthKit** read/write sync, **Multi-Profile** (Self / Mom / Dad), Home & Lock Screen Widgets |

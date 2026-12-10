@@ -70,7 +70,7 @@ xcodebuild test \
 ```
 
 ### 3. Build & Run on Physical iPhone
-The project is pre-configured with `CODE_SIGN_STYLE = Automatic`, `DEVELOPMENT_TEAM = 9S62582432`, App Group `group.com.paktool.outfitplanner`, and local StoreKit testing (`App/Configuration.storekit`):
+The project is pre-configured with `CODE_SIGN_STYLE = Automatic`, `DEVELOPMENT_TEAM = 9S62582432`, App Group `group.com.helpfulbench.outfitplanner`, and local StoreKit testing (`App/Configuration.storekit`):
 ```bash
 open OutfitPlanner.xcodeproj
 ```
@@ -82,10 +82,10 @@ Select your physical iPhone in Xcode and press **⌘R**.
 
 | Component | Identifier |
 |---|---|
-| Main App Bundle ID | `com.paktool.outfitplanner` |
-| Widget Extension Bundle ID | `com.paktool.outfitplanner.widgets` |
-| Unit Tests Bundle ID | `com.paktool.outfitplanner.tests` |
-| App Group | `group.com.paktool.outfitplanner` |
+| Main App Bundle ID | `com.helpfulbench.outfitplanner` |
+| Widget Extension Bundle ID | `com.helpfulbench.outfitplanner.widgets` |
+| Unit Tests Bundle ID | `com.helpfulbench.outfitplanner.tests` |
+| App Group | `group.com.helpfulbench.outfitplanner` |
 | URL Scheme | `closetcraft://` |
 | Lifetime IAP | `pro_lifetime_v1` ($19.99 Non-Consumable) |
 | Annual IAP | `pro_annual_v1` ($9.99/yr Auto-Renewable) |

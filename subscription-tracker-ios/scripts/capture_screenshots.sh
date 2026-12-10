@@ -8,7 +8,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-BUNDLE_ID="com.paktool.subtracker"
+BUNDLE_ID="com.helpfulbench.subtracker"
 SCHEME="SubscriptionTracker"
 PROJECT_PATH="$PROJECT_ROOT/SubscriptionTracker.xcodeproj"
 

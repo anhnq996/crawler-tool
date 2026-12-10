@@ -2,11 +2,11 @@ import Foundation
 
 public enum AppConstants {
     public static let appDisplayName = "ClosetCraft"
-    public static let bundleID = "com.paktool.outfitplanner"
-    public static let widgetBundleID = "com.paktool.outfitplanner.widgets"
-    public static let testBundleID = "com.paktool.outfitplanner.tests"
-    public static let appGroupID = "group.com.paktool.outfitplanner"
-    public static let iCloudContainerID = "iCloud.com.paktool.outfitplanner"
+    public static let bundleID = "com.helpfulbench.outfitplanner"
+    public static let widgetBundleID = "com.helpfulbench.outfitplanner.widgets"
+    public static let testBundleID = "com.helpfulbench.outfitplanner.tests"
+    public static let appGroupID = "group.com.helpfulbench.outfitplanner"
+    public static let iCloudContainerID = "iCloud.com.helpfulbench.outfitplanner"
     public static let urlScheme = "closetcraft"
 
     // StoreKit 2 Product Identifiers (Honest Pay-Once Lifetime + optional Annual)

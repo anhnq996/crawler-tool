@@ -28,7 +28,7 @@ public struct QuickScanTimelineProvider: TimelineProvider {
 }
 
 public struct QuickScanWidget: Widget {
-    public let kind = "com.paktool.pdfscanner.quick-scan"
+    public let kind = "com.helpfulbench.pdfscanner.quick-scan"
 
     public init() {}
 

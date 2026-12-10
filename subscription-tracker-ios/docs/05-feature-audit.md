@@ -31,7 +31,7 @@
      - In `scripts/generate_project.rb`, set `s['CODE_SIGN_STYLE'] = 'Automatic'` and `s['DEVELOPMENT_TEAM'] = '9S62582432'` on `app_target`, `widget_target`, and `test_target` (Simulator builds continue passing with `CODE_SIGNING_ALLOWED=NO`).
      - In `App/Configuration.storekit`, update `pro_annual_v1` `displayPrice` to `"10.00"` and `_developerTeamID` to `"9S62582432"`.
      - In `App/Info.plist`, add `LSApplicationQueriesSchemes` containing `<string>mailto</string>` for reliable mail capability checks on real devices.
-     - *(Verified OK)* Both `App/SubscriptionTracker.entitlements` and `WidgetExtension/WidgetExtension.entitlements` match `group.com.paktool.subtracker`, and `App/Resources/InfoPlist.xcstrings` has `NSCameraUsageDescription` localized across all 23 locales.
+     - *(Verified OK)* Both `App/SubscriptionTracker.entitlements` and `WidgetExtension/WidgetExtension.entitlements` match `group.com.helpfulbench.subtracker`, and `App/Resources/InfoPlist.xcstrings` has `NSCameraUsageDescription` localized across all 23 locales.
 
 ---
 

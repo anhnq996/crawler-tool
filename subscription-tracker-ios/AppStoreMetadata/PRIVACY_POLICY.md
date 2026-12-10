@@ -2,7 +2,7 @@
 
 **Effective Date:** December 9, 2026  
 **Last Updated:** December 9, 2026  
-**App Name:** Kanso (`com.paktool.subtracker`)  
+**App Name:** Kanso (`com.helpfulbench.subtracker`)  
 **Contact:** [support@kanso.app](mailto:support@kanso.app)
 
 ---

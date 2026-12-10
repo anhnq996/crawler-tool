@@ -2,9 +2,9 @@ import Foundation
 
 public enum AppConstants {
     public static let appName = "CleanRoll"
-    public static let bundleIdentifier = "com.paktool.photocleaner"
-    public static let widgetBundleIdentifier = "com.paktool.photocleaner.widgets"
-    public static let appGroupID = "group.com.paktool.photocleaner"
+    public static let bundleIdentifier = "com.helpfulbench.photocleaner"
+    public static let widgetBundleIdentifier = "com.helpfulbench.photocleaner.widgets"
+    public static let appGroupID = "group.com.helpfulbench.photocleaner"
     public static let urlScheme = "cleanroll"
 
     // StoreKit 2 Product IDs (must match App/Configuration.storekit)

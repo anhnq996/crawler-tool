@@ -43,4 +43,4 @@
 - **Biometric Vault Lock & Privacy Curtain (`BiometricLockService` + `VaultScanApp`):**
   - Displays `PrivacyCurtainView` immediately when `scenePhase != .active` so the iOS App Switcher never leaks scanned document previews, locks the vault on backgrounding, and clears sensitive document titles from `WidgetSnapshot` while locked.
 - **StoreKit 2 & WidgetKit (`VaultStoreManager` + `VaultSyncService`):**
-  - Starts `Transaction.updates` at app launch, verifies `Transaction.currentEntitlements` + `AppStore.sync()` restore, and syncs `WidgetSnapshot` via fresh `FetchDescriptor<ScannedDocument>` queries to `group.com.paktool.pdfscanner`.
+  - Starts `Transaction.updates` at app launch, verifies `Transaction.currentEntitlements` + `AppStore.sync()` restore, and syncs `WidgetSnapshot` via fresh `FetchDescriptor<ScannedDocument>` queries to `group.com.helpfulbench.pdfscanner`.

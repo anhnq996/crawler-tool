@@ -41,7 +41,7 @@ test_target = project.new_target(:unit_test_bundle, 'TVRemoteTests', :ios, '17.0
 
 app_target.build_configurations.each do |config|
   s = config.build_settings
-  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.paktool.tvremote'
+  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.helpfulbench.tvremote'
   s['PRODUCT_NAME'] = '$(TARGET_NAME)'
   s['INFOPLIST_FILE'] = 'App/Info.plist'
   s['GENERATE_INFOPLIST_FILE'] = 'NO'
@@ -61,7 +61,7 @@ end
 
 widget_target.build_configurations.each do |config|
   s = config.build_settings
-  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.paktool.tvremote.widgets'
+  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.helpfulbench.tvremote.widgets'
   s['PRODUCT_NAME'] = '$(TARGET_NAME)'
   s['INFOPLIST_FILE'] = 'WidgetExtension/Info.plist'
   s['GENERATE_INFOPLIST_FILE'] = 'NO'
@@ -81,7 +81,7 @@ end
 
 test_target.build_configurations.each do |config|
   s = config.build_settings
-  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.paktool.tvremote.tests'
+  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.helpfulbench.tvremote.tests'
   s['PRODUCT_NAME'] = '$(TARGET_NAME)'
   s['CODE_SIGN_STYLE'] = 'Automatic'
   s['DEVELOPMENT_TEAM'] = '9S62582432'

@@ -1,0 +1,42 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Home screen display name for DecibelLab",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DecibelLab"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DecibelLab"
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "comment" : "Microphone permission for measuring real-time ambient decibel levels",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DecibelLab uses your microphone solely to measure real-time sound pressure levels (dB) on your device. No audio is ever recorded, stored, or transmitted."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DecibelLab chỉ dùng micro để đo cường độ âm thanh (dB) theo thời gian thực ngay trên thiết bị. Không ghi âm, lưu trữ hay gửi âm thanh ra ngoài."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
