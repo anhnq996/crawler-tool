@@ -1,0 +1,328 @@
+{
+  "blood-pressure-chart": {
+    "seo": {
+      "title": "Tabel Tekanan Darah per Usia & Pemeriksa Kategori | PulseLog",
+      "description": "Cek kategori hasil pengukuran tekanan darah Anda, lengkap dengan grafik rentang dewasa yang jelas dan artinya di setiap usia. Gratis, privat, tanpa daftar."
+    },
+    "breadcrumbLabel": "Tabel tekanan darah",
+    "title": "Tabel Tekanan Darah per Usia & Pemeriksa Kategori",
+    "titleTail": "",
+    "intro": "Masukkan kedua angka dari monitor Anda untuk melihat kategori hasil pengukuran tersebut dan posisinya pada grafik.",
+    "badges": ["Gratis", "Tanpa daftar", "Tidak ada yang disimpan atau dikirim"],
+    "cta": {
+      "title": "Simpan catatan tekanan darah yang mudah dibaca dokter Anda",
+      "body": "PulseLog mencatat hasil ukur dalam hitungan detik, memindai monitor manset Anda, dan membuat PDF siap baca dokter. Data Anda tetap di iPhone.",
+      "points": ["Gratis diunduh", "Pro $12.99 sekali bayar", "Tanpa iklan"]
+    },
+    "howTo": {
+      "title": "Cara memeriksa kategori tekanan darah Anda",
+      "steps": [
+        {
+          "title": "Lakukan pengukuran dengan cara yang benar",
+          "body": "Duduklah dengan tenang selama lima menit dengan punggung bersandar, telapak kaki rata di lantai, dan manset pada lengan atas telanjang setinggi jantung."
+        },
+        {
+          "title": "Masukkan kedua angka",
+          "body": "Ketik angka sistolik (atas) dan diastolik (bawah) dalam mmHg. Usia bersifat opsional."
+        },
+        {
+          "title": "Baca kategorinya",
+          "body": "Pemeriksa menyorot baris yang sesuai pada tabel. Jika kedua angka Anda masuk kategori berbeda, kategori yang lebih tinggi yang berlaku."
+        },
+        {
+          "title": "Lihat polanya, bukan satu angka",
+          "body": "Ulangi selama beberapa hari dan bagikan rata-ratanya dengan dokter Anda. Satu kali pengukuran bukanlah diagnosis."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Apakah tekanan darah normal berubah seiring usia?",
+          "paragraphs": [
+            "Untuk orang dewasa, kategori pada tabel ini sama di setiap usia. Hasil ukur 128/76 masuk kategori “Meningkat”, baik Anda berusia 25 maupun 75 tahun.",
+            "Tekanan darah rata-rata memang cenderung naik seiring bertambahnya usia, dan dokter Anda dapat menetapkan target pribadi berdasarkan usia serta kondisi kesehatan Anda. Anak-anak dan remaja dinilai secara berbeda, menggunakan grafik persentil berdasarkan usia, jenis kelamin, dan tinggi badan."
+          ],
+          "list": []
+        },
+        {
+          "title": "Arti angka-angka tersebut",
+          "paragraphs": [
+            "Sistolik, angka atas, adalah tekanan di arteri saat jantung berdetak. Diastolik, angka bawah, adalah tekanan di antara detak jantung. Keduanya diukur dalam milimeter merkuri (mmHg)."
+          ],
+          "list": [
+            "Normal: di bawah 120 dan di bawah 80",
+            "Meningkat: 120–129 dan di bawah 80",
+            "Tinggi, Tahap 1: 130–139 atau 80–89",
+            "Tinggi, Tahap 2: 140 atau lebih, atau 90 atau lebih",
+            "Kritis: lebih dari 180 dan/atau lebih dari 120"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Bisakah iPhone saya mengukur tekanan darah?",
+          "a": "Tidak. iPhone tidak dapat mengukur tekanan darah dengan sendirinya, dan aplikasi yang mengklaim bisa melakukannya lewat kamera tidak akurat. Anda memerlukan monitor manset lengan atas yang tervalidasi. Beberapa jam tangan pintar dapat menandai kemungkinan pola tekanan darah tinggi, tetapi tidak memberikan angka pengukuran."
+        },
+        {
+          "q": "Angka mana yang lebih penting, sistolik atau diastolik?",
+          "a": "Keduanya sama penting. Kategori ditentukan oleh angka mana pun yang berada pada rentang lebih tinggi."
+        },
+        {
+          "q": "Apakah tabel ini berbeda untuk lansia?",
+          "a": "Kategori dewasa sama untuk setiap usia. Dokter Anda dapat menyarankan target pribadi yang berbeda berdasarkan kondisi kesehatan dan riwayat medis Anda."
+        },
+        {
+          "q": "Apakah Anda menyimpan hasil ukur saya?",
+          "a": "Tidak. Halaman ini tidak menyimpan atau mengirim apa pun yang Anda masukkan. Memuat ulang halaman akan menghapusnya."
+        },
+        {
+          "q": "Apa yang harus saya lakukan jika hasil ukur sangat tinggi?",
+          "a": "Jika di atas 180/120 dan Anda mengalami gejala seperti nyeri dada, sesak napas, nyeri punggung, mati rasa, lemah, gangguan penglihatan, atau sulit berbicara, hubungi layanan darurat. Jika tanpa gejala, tunggu lima menit lalu ukur lagi, dan segera hubungi dokter bila masih setinggi itu."
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Penafian medis.",
+      "body": "Alat ini hanya untuk informasi umum dan bukan merupakan saran medis. Alat ini tidak mendiagnosis kondisi apa pun. Kategori mengikuti pedoman dewasa ACC/AHA 2017 dan mungkin berbeda dari target yang ditetapkan dokter untuk Anda. Selalu konsultasikan hasil ukur Anda kepada tenaga kesehatan yang berkualifikasi. Dalam keadaan darurat, hubungi nomor darurat setempat."
+    }
+  },
+  "subscription-cost-calculator": {
+    "seo": {
+      "title": "Kalkulator Biaya Langganan: Berapa Pengeluaran Anda Sebenarnya? | Kanso",
+      "description": "Kalkulator biaya langganan gratis. Tambahkan layanan streaming, aplikasi, dan keanggotaan Anda untuk melihat total bulanan dan tahunan yang sebenarnya, serta uji coba gratis yang segera berakhir. Tanpa daftar."
+    },
+    "breadcrumbLabel": "Kalkulator biaya langganan",
+    "title": "Kalkulator Biaya Langganan",
+    "titleTail": "berapa pengeluaran Anda sebenarnya?",
+    "intro": "Tambahkan setiap layanan, harganya, dan seberapa sering ditagih. Total bulanan dan tahunan Anda langsung diperbarui saat Anda mengetik.",
+    "badges": ["Gratis", "Tanpa daftar", "Tidak ada yang disimpan atau dikirim"],
+    "cta": {
+      "title": "Dapatkan pengingat uji coba di iPhone Anda",
+      "body": "Kanso mengingatkan Anda sebelum uji coba gratis berubah berbayar dan langganan diperpanjang, sehingga Anda hanya membayar apa yang masih digunakan.",
+      "points": ["Gratis untuk 5 item aktif", "Pro $14.99 sekali bayar", "Tanpa login bank"]
+    },
+    "howTo": {
+      "title": "Cara menggunakan kalkulator biaya langganan",
+      "steps": [
+        {
+          "title": "Catat setiap tagihan berulang",
+          "body": "Periksa langganan App Store, struk email, dan dua bulan terakhir mutasi rekening bank atau kartu Anda."
+        },
+        {
+          "title": "Masukkan harga dan siklus tagihan",
+          "body": "Pilih mingguan, bulanan, setiap 3 bulan, atau tahunan. Kalkulator mengonversi semuanya ke angka bulanan dan tahunan."
+        },
+        {
+          "title": "Tandai uji coba gratis",
+          "body": "Aktifkan “Uji coba” dan isi tanggal akhirnya untuk melihat uji coba mana yang segera berubah berbayar dan berapa biayanya."
+        },
+        {
+          "title": "Putuskan mana yang dipertahankan",
+          "body": "Urutkan dari biaya terbesar, lalu batalkan layanan apa pun yang tidak akan Anda daftar lagi hari ini."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Mengapa biaya langganan mudah diremehkan",
+          "paragraphs": [
+            "Setiap tagihan tampak kecil jika dilihat satu per satu, dan datang pada tanggal serta siklus yang berbeda. Paket mingguan, perpanjangan tahunan, dan beberapa aplikasi bulanan sulit dijumlahkan di kepala.",
+            "Uji coba gratis menambah masalah ini. Banyak yang otomatis berubah berbayar kecuali Anda membatalkannya sebelum tanggal akhir, yang sangat mudah terlupa."
+          ],
+          "list": []
+        },
+        {
+          "title": "Cara menemukan langganan yang Anda lupakan",
+          "paragraphs": ["Pemeriksaan cepat biasanya menemukan setidaknya satu tagihan yang sudah tidak Anda gunakan."],
+          "list": [
+            "Di iPhone, buka Pengaturan, ketuk nama Anda, lalu Langganan.",
+            "Cari kata “struk”, “receipt”, “perpanjangan”, “renewal”, dan “trial” di email Anda.",
+            "Periksa dua bulan tagihan kartu untuk mencari nominal yang berulang.",
+            "Cek paket keluarga atau berbagi yang mungkin tidak sengaja Anda bayar dua kali."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Apakah kalkulator ini gratis?",
+          "a": "Ya. Alat ini gratis, tidak perlu daftar, dan berjalan sepenuhnya di browser Anda."
+        },
+        {
+          "q": "Apakah Anda menyimpan data yang saya masukkan?",
+          "a": "Tidak. Tidak ada yang Anda ketik yang disimpan atau dikirim ke mana pun. Memuat ulang halaman akan menghapusnya."
+        },
+        {
+          "q": "Bagaimana cara Anda menghitung biaya bulanan dari paket mingguan atau tahunan?",
+          "a": "Harga mingguan dikalikan 52 lalu dibagi 12. Paket yang ditagih setiap 3 bulan dibagi 3, dan paket tahunan dibagi 12. Total tahunan adalah total bulanan dikalikan 12."
+        },
+        {
+          "q": "Apakah kalkulator sudah termasuk pajak?",
+          "a": "Hanya jika Anda memasukkannya ke dalam harga. Masukkan jumlah yang benar-benar ditagihkan kepada Anda untuk total yang paling akurat."
+        },
+        {
+          "q": "Bagaimana cara mendapat pengingat sebelum uji coba gratis berakhir?",
+          "a": "Tambahkan pengingat kalender beberapa hari sebelum tanggal akhir, atau gunakan aplikasi seperti Kanso yang mengingatkan Anda sebelum uji coba berubah berbayar dan langganan diperpanjang."
+        }
+      ]
+    }
+  },
+  "free-trial-end-date": {
+    "seo": {
+      "title": "Kalkulator Tanggal Akhir Uji Coba Gratis: Kapan Harus Membatalkan? | Kanso",
+      "description": "Temukan tanggal pasti uji coba gratis 3 hari, 7 hari, 14 hari, atau 1 bulan berubah menjadi paket berbayar, plus batas waktu aman untuk membatalkan di Apple App Store atau Google Play."
+    },
+    "breadcrumbLabel": "Kalkulator tanggal akhir uji coba gratis",
+    "title": "Kalkulator Tanggal Akhir Uji Coba Gratis",
+    "titleTail": "temukan hari pasti untuk membatalkan",
+    "intro": "Masukkan kapan Anda memulai uji coba dan durasinya. Lihat tanggal konversi, tanggal aman untuk membatalkan, dan unduh pengingat kalender.",
+    "badges": ["Gratis", "Tanpa daftar", "Tidak ada yang disimpan atau dikirim"],
+    "cta": {
+      "title": "Dapatkan pengingat 3 hari, 24 jam, dan 2 jam sebelum uji coba menagih Anda",
+      "body": "Kanso memantau setiap uji coba gratis di iPhone Anda dan membuka halaman pembatalan resmi dalam satu ketukan. Tanpa login bank, tanpa akun.",
+      "points": ["Gratis untuk 5 item aktif", "Pro $14.99 sekali bayar", "100% di perangkat"]
+    },
+    "howTo": {
+      "title": "Cara menghindari tagihan saat uji coba gratis berakhir",
+      "steps": [
+        {
+          "title": "Pilih tanggal mulai dan durasinya",
+          "body": "Gunakan hari persis Anda mengetuk Mulai Uji Coba Gratis — termasuk uji coba 3 hari dan 7 hari yang umum di aplikasi iPhone."
+        },
+        {
+          "title": "Perhatikan jeda toko 24 jam",
+          "body": "Apple App Store dan Google Play mewajibkan pembatalan setidaknya 24 jam sebelum waktu perpanjangan."
+        },
+        {
+          "title": "Pasang pengingat sehari lebih awal",
+          "body": "Unduh file kalender .ics tepat di atas, atau lacak uji coba secara otomatis di dalam Kanso."
+        },
+        {
+          "title": "Batalkan langsung di pengaturan toko",
+          "body": "Di iPhone, buka Pengaturan, ketuk nama Anda, lalu Langganan — menghapus ikon aplikasi tidak membatalkan uji coba."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Mengapa menghapus aplikasi tidak membatalkan uji coba gratisnya",
+          "paragraphs": [
+            "Langganan dan uji coba aplikasi dikelola oleh Apple ID atau akun Google Anda, bukan oleh aplikasi di Layar Utama. Menghapus aplikasi tetap membiarkan penagihan berjalan aktif.",
+            "Setelah Anda membatalkan uji coba lewat Langganan iOS, sebagian besar aplikasi tetap mengizinkan Anda memakai fitur uji coba hingga tanggal akhir semula tanpa menagih kartu Anda."
+          ],
+          "list": []
+        },
+        {
+          "title": "Penjelasan aturan perpanjangan 24 jam",
+          "paragraphs": ["Sistem penagihan toko aplikasi menjadwalkan tagihan perpanjangan hingga 24 jam sebelum stempel waktu saat Anda berlangganan."],
+          "list": [
+            "Untuk uji coba 7 hari yang dimulai Senin pagi, batalkan paling lambat Minggu pagi.",
+            "Untuk uji coba 3 hari, putuskan di hari ke-2 agar perbedaan zona waktu tidak menjebak Anda.",
+            "Untuk uji coba 1 bulan yang dimulai tanggal 31, bulan yang lebih pendek berakhir pada tanggal 28 atau 30."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Apakah menghapus aplikasi membatalkan uji coba gratis?",
+          "a": "Tidak. Anda harus membatalkan dari Pengaturan iPhone → nama Anda → Langganan, Langganan Google Play, atau situs web layanan tersebut."
+        },
+        {
+          "q": "Mengapa kalkulator menyarankan membatalkan sehari lebih awal?",
+          "a": "Aturan penagihan Apple dan Google menyatakan Anda harus membatalkan setidaknya 24 jam sebelum periode uji coba berakhir untuk menjamin Anda tidak ditagih."
+        },
+        {
+          "q": "Jika saya langsung membatalkan, apakah aksesnya langsung hilang?",
+          "a": "Di Apple App Store dan Google Play, Anda hampir selalu tetap mendapat akses uji coba hingga tanggal akhir uji coba. Sejumlah kecil situs web langsung menghentikan akses seketika, jadi periksa layar konfirmasi pembatalan."
+        },
+        {
+          "q": "Apakah Anda menyimpan tanggal uji coba yang saya masukkan di sini?",
+          "a": "Tidak. Semuanya berjalan di browser Anda dan tidak ada yang dikirim ke server."
+        }
+      ]
+    }
+  },
+  "cost-per-wear-calculator": {
+    "seo": {
+      "title": "Kalkulator Biaya Per Pemakaian: Apakah Layak Dibeli? | ClosetCraft",
+      "description": "Kalkulator biaya per pemakaian gratis. Masukkan harga beli, seberapa sering Anda memakainya, dan berapa lama akan disimpan untuk melihat biaya nyata tiap pakaian. Bandingkan barang berdampingan."
+    },
+    "breadcrumbLabel": "Kalkulator biaya per pemakaian",
+    "title": "Kalkulator Biaya Per Pemakaian",
+    "titleTail": "berapa biaya sebenarnya tiap pakaian?",
+    "intro": "Masukkan harga, seberapa sering Anda memakainya, dan perkiraan lama menyimpannya. Tambahkan item lain untuk membandingkannya.",
+    "badges": ["Gratis", "Tanpa daftar", "Tidak ada yang disimpan atau dikirim"],
+    "cta": {
+      "title": "Lihat biaya per pemakaian untuk seluruh isi lemari Anda",
+      "body": "ClosetCraft melacak apa yang Anda pakai dan merencanakan padu padan dari pakaian yang sudah Anda miliki, sehingga setiap potong baju lebih maksimal terpakai.",
+      "points": ["Gratis hingga 60 item", "Pro $19.99 sekali bayar", "Tanpa iklan"]
+    },
+    "howTo": {
+      "title": "Cara menghitung biaya per pemakaian",
+      "steps": [
+        {
+          "title": "Masukkan harga yang Anda bayar",
+          "body": "Gunakan nominal sebenarnya, termasuk biaya permak jika ingin gambaran yang lebih lengkap."
+        },
+        {
+          "title": "Perkirakan seberapa sering memakainya",
+          "body": "Bayangkan dalam satu bulan biasa. Mantel musiman mungkin rata-rata dipakai 4 hingga 8 kali sebulan sepanjang tahun."
+        },
+        {
+          "title": "Pilih berapa tahun akan menyimpannya",
+          "body": "Bersikaplah realistis. Pakaian dasar berkualitas sering awet beberapa tahun; pakaian tren mungkin tidak."
+        },
+        {
+          "title": "Bandingkan tiap pakaian",
+          "body": "Tambahkan lebih banyak item untuk melihat mana yang memberi nilai terbaik, dan mana yang perlu lebih sering dipadupadankan."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Rumus biaya per pemakaian",
+          "paragraphs": [
+            "Biaya per pemakaian adalah harga dibagi jumlah kali Anda mengenakan pakaian tersebut. Kalkulator ini memperkirakan total pemakaian sebagai pemakaian per bulan × 12 × tahun disimpan.",
+            "Misalnya, mantel seharga $180 yang dipakai 8 kali sebulan selama 4 tahun dipakai sekitar 384 kali, atau sekitar $0.47 per pemakaian. Atasan $40 yang dipakai sebulan sekali selama setahun berbiaya sekitar $3.33 per pemakaian."
+          ],
+          "list": []
+        },
+        {
+          "title": "Cara menurunkan biaya per pemakaian Anda",
+          "paragraphs": ["Pakaian paling murah sering kali adalah yang sudah Anda miliki dan sering Anda kenakan."],
+          "list": [
+            "Bangun padu padan baru di sekitar pakaian yang jarang Anda pakai.",
+            "Rawat pakaian agar lebih awet: cuci dengan air dingin, keringkan di udara terbuka, perbaiki lebih dini.",
+            "Sebelum membeli, tanyakan berapa kali Anda realistis akan memakainya.",
+            "Pilih warna dan potongan serbaguna yang cocok dipadukan dengan koleksi yang sudah ada."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Berapa biaya per pemakaian yang dianggap bagus?",
+          "a": "Itu bergantung pada anggaran Anda dan jenis barangnya. Membandingkan antar-koleksi di lemari Anda sendiri lebih berguna daripada angka patokan baku."
+        },
+        {
+          "q": "Haruskah saya memasukkan biaya laundry dan perbaikan?",
+          "a": "Bisa saja. Tambahkan biaya tersebut ke harga beli untuk angka yang lebih utuh. Kalkulator menggunakan nominal harga berapa pun yang Anda masukkan."
+        },
+        {
+          "q": "Apakah barang yang lebih mahal selalu lebih bernilai?",
+          "a": "Tidak. Nilainya lebih baik hanya jika Anda cukup sering memakainya. Gunakan perbandingan ini untuk melihat berapa kali pemakaian yang dibutuhkan suatu barang untuk menyamai barang lain."
+        },
+        {
+          "q": "Apakah Anda menyimpan daftar barang saya?",
+          "a": "Tidak. Tidak ada yang disimpan atau dikirim. Memuat ulang halaman akan menghapus daftar Anda."
+        },
+        {
+          "q": "Bagaimana cara melacak pemakaian secara otomatis?",
+          "a": "Aplikasi seperti ClosetCraft memungkinkan Anda mencatat padu padan saat memakainya, sehingga biaya per pemakaian terus terbarui seiring waktu."
+        }
+      ]
+    }
+  }
+}

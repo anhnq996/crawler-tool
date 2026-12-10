@@ -4,21 +4,39 @@ import Link from 'next/link'
 import { useEffect, useId, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import Logo from './Logo'
+import LanguageSwitcher from './LanguageSwitcher'
 import { MenuIcon, XIcon } from './Icons'
 import { NAV_LINKS } from './data'
 import { EASE_CALM, SPRING_SNAPPY } from './MotionPrimitives'
+import { useI18n } from '@/i18n/I18nProvider'
+
+type NavKey = (typeof NAV_LINKS)[number]['label']
 
 type Props = {
   /** Label of the active nav item, sets aria-current. */
-  current?: (typeof NAV_LINKS)[number]['label']
+  current?: NavKey
   sticky?: boolean
 }
 
 export default function Header({ current, sticky = true }: Props) {
+  const { ui, lpath } = useI18n()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [hoveredHref, setHoveredHref] = useState<string | null>(null)
   const menuId = useId()
+
+  const navLabel = (key: NavKey): string => {
+    switch (key) {
+      case 'Apps':
+        return ui.nav.apps
+      case 'Free Tools':
+        return ui.nav.freeTools
+      case 'Blog':
+        return ui.nav.blog
+      case 'Compare':
+        return ui.nav.compare
+    }
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -35,16 +53,16 @@ export default function Header({ current, sticky = true }: Props) {
           : 'border-line/70 bg-canvas/80'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 @3xl:h-[72px] @3xl:px-10">
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-5 @3xl:h-[72px] @3xl:px-10">
         <Link
-          href="/"
-          aria-label="HelpfulBench home"
-          className="rounded-md transition-transform duration-200 hover:scale-[1.015] active:scale-[0.985]"
+          href={lpath('/')}
+          aria-label={ui.nav.homeAria}
+          className="shrink-0 rounded-md transition-transform duration-200 hover:scale-[1.015] active:scale-[0.985]"
         >
           <Logo />
         </Link>
 
-        <nav aria-label="Primary" className="hidden @3xl:block" onMouseLeave={() => setHoveredHref(null)}>
+        <nav aria-label={ui.nav.primaryAria} className="hidden @3xl:block" onMouseLeave={() => setHoveredHref(null)}>
           <ul className="flex items-center gap-1">
             {NAV_LINKS.map((l) => {
               const active = current === l.label
@@ -52,10 +70,10 @@ export default function Header({ current, sticky = true }: Props) {
               return (
                 <li key={l.href} className="relative">
                   <Link
-                    href={l.href}
+                    href={lpath(l.href)}
                     aria-current={active ? 'page' : undefined}
                     onMouseEnter={() => setHoveredHref(l.href)}
-                    className={`relative z-10 inline-block rounded-full px-4 py-2 text-[15px] font-medium transition-colors duration-200 ${
+                    className={`relative z-10 inline-block whitespace-nowrap rounded-full px-4 py-2 text-[15px] font-medium transition-colors duration-200 ${
                       active ? 'text-ink' : 'text-ink-soft hover:text-ink'
                     }`}
                   >
@@ -73,7 +91,7 @@ export default function Header({ current, sticky = true }: Props) {
                         className="absolute inset-0 -z-10 rounded-full bg-white/70"
                       />
                     )}
-                    {l.label}
+                    {navLabel(l.label)}
                   </Link>
                 </li>
               )
@@ -81,52 +99,56 @@ export default function Header({ current, sticky = true }: Props) {
           </ul>
         </nav>
 
-        <Link
-          href="/apps"
-          className="hb-btn-sheen hidden h-10 items-center rounded-full bg-ink px-5 text-[14px] font-medium text-white hover:bg-[#1e293b] @3xl:inline-flex"
-        >
-          Get the apps
-        </Link>
+        <div className="flex items-center gap-2 @3xl:gap-2.5">
+          <LanguageSwitcher />
 
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={menuId}
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen((o) => !o)}
-          className="-mr-2 grid size-10 place-items-center rounded-full text-ink transition-colors duration-200 hover:bg-white active:scale-95 @3xl:hidden"
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            {open ? (
-              <motion.span
-                key="close"
-                initial={{ opacity: 0, rotate: -90, scale: 0.8 }}
-                animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                exit={{ opacity: 0, rotate: 90, scale: 0.8 }}
-                transition={{ duration: 0.18, ease: EASE_CALM }}
-              >
-                <XIcon width={22} height={22} />
-              </motion.span>
-            ) : (
-              <motion.span
-                key="menu"
-                initial={{ opacity: 0, rotate: 90, scale: 0.8 }}
-                animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                exit={{ opacity: 0, rotate: -90, scale: 0.8 }}
-                transition={{ duration: 0.18, ease: EASE_CALM }}
-              >
-                <MenuIcon width={22} height={22} />
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </button>
+          <Link
+            href={lpath('/apps')}
+            className="hb-btn-sheen hidden h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-ink px-5 text-[14px] font-medium text-white hover:bg-[#1e293b] @3xl:inline-flex"
+          >
+            {ui.nav.getTheApps}
+          </Link>
+
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={menuId}
+            aria-label={open ? ui.nav.closeMenu : ui.nav.openMenu}
+            onClick={() => setOpen((o) => !o)}
+            className="-mr-2 grid size-10 place-items-center rounded-full text-ink transition-colors duration-200 hover:bg-white active:scale-95 @3xl:hidden"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              {open ? (
+                <motion.span
+                  key="close"
+                  initial={{ opacity: 0, rotate: -90, scale: 0.8 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 90, scale: 0.8 }}
+                  transition={{ duration: 0.18, ease: EASE_CALM }}
+                >
+                  <XIcon width={22} height={22} />
+                </motion.span>
+              ) : (
+                <motion.span
+                  key="menu"
+                  initial={{ opacity: 0, rotate: 90, scale: 0.8 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: -90, scale: 0.8 }}
+                  transition={{ duration: 0.18, ease: EASE_CALM }}
+                >
+                  <MenuIcon width={22} height={22} />
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </button>
+        </div>
       </div>
 
       <AnimatePresence initial={false}>
         {open && (
           <motion.nav
             id={menuId}
-            aria-label="Primary mobile"
+            aria-label={ui.nav.primaryMobileAria}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -144,12 +166,12 @@ export default function Header({ current, sticky = true }: Props) {
                     className="border-b border-line last:border-0"
                   >
                     <Link
-                      href={l.href}
+                      href={lpath(l.href)}
                       onClick={() => setOpen(false)}
                       aria-current={current === l.label ? 'page' : undefined}
                       className="flex items-center justify-between py-4 text-[17px] font-medium text-ink transition-colors hover:text-kanso aria-[current=page]:text-kanso"
                     >
-                      {l.label}
+                      {navLabel(l.label)}
                     </Link>
                   </motion.li>
                 ))}
@@ -160,11 +182,11 @@ export default function Header({ current, sticky = true }: Props) {
                 transition={{ duration: 0.3, delay: 0.18, ease: EASE_CALM }}
               >
                 <Link
-                  href="/apps"
+                  href={lpath('/apps')}
                   onClick={() => setOpen(false)}
                   className="hb-btn-sheen mt-4 flex h-12 items-center justify-center rounded-full bg-ink text-[15px] font-medium text-white"
                 >
-                  Get the apps
+                  {ui.nav.getTheApps}
                 </Link>
               </motion.div>
             </div>

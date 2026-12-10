@@ -59,6 +59,9 @@ export async function POST(request: Request) {
   for (const p of revalidatedPaths) {
     revalidatePath(p)
   }
+  revalidatePath('/[locale]', 'page')
+  revalidatePath('/[locale]/blog', 'page')
+  revalidatePath('/[locale]/blog/[slug]', 'page')
   revalidatePath('/blog/[slug]', 'page')
 
   return NextResponse.json({

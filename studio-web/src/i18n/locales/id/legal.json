@@ -1,0 +1,253 @@
+{
+  "privacy": {
+    "pulselog": {
+      "updated": "1 Desember 2026",
+      "summary": [
+        "Tidak ada data pribadi yang dikumpulkan",
+        "Tanpa iklan atau SDK analitik",
+        "Hasil ukur tetap di iPhone Anda"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Data yang kami kumpulkan",
+          "body": [
+            "PulseLog tidak memerlukan akun, alamat email, atau login. Kami tidak mengoperasikan server yang menyimpan hasil ukur tekanan darah, catatan denyut nadi, obat-obatan, catatan, atau profil keluarga Anda.",
+            "Semua hasil ukur dan detail profil disimpan secara lokal di iPhone Anda menggunakan Apple SwiftData."
+          ]
+        },
+        {
+          "id": "apple-health",
+          "title": "2. Data Apple Health",
+          "body": [
+            "Integrasi Apple Health nonaktif secara default. Jika Anda memilih untuk mengaktifkan sinkronisasi dua arah di Pengaturan, PulseLog membaca dan menulis sampel tekanan darah serta detak jantung secara langsung dengan Apple HealthKit di perangkat Anda.",
+            "Data kesehatan tidak pernah digunakan untuk iklan, analitik, atau dibagikan kepada pihak ketiga."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "3. Kamera & perpustakaan foto (OCR monitor)",
+          "body": [
+            "Saat Anda memindai layar monitor tekanan darah, pemrosesan gambar berjalan 100% di perangkat menggunakan Apple Vision. Foto monitor Anda diproses di memori untuk membaca angka dan tidak pernah diunggah atau disimpan di server eksternal."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Pembelian & cadangan",
+          "body": [
+            "Pembelian dalam aplikasi (PulseLog Pro Seumur Hidup atau Tahunan) diproses sepenuhnya oleh Apple StoreKit. Kami tidak pernah melihat detail kartu pembayaran Anda.",
+            "Jika Anda mengekspor laporan PDF Dokter, CSV, atau cadangan JSON, file tersebut hanya menuju ke tempat yang Anda pilih secara eksplisit melalui iOS Share Sheet."
+          ]
+        },
+        {
+          "id": "medical-note",
+          "title": "5. Catatan pendamping medis",
+          "body": [
+            "PulseLog adalah buku catatan pribadi untuk hasil pengukuran yang diambil dengan monitor manset tervalidasi. Aplikasi ini tidak mengukur tekanan darah dengan kamera ponsel dan tidak memberikan diagnosis medis."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "6. Kontak",
+          "body": [
+            "Ada pertanyaan tentang privasi? Kirim email ke support@helpfulbench.com dan kami akan membalas dalam 2 hari kerja."
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "updated": "1 Desember 2026",
+      "summary": [
+        "Foto pakaian tetap di perangkat",
+        "Tanpa pelacakan sosial atau iklan",
+        "Cadangan lokal offline"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Data yang kami kumpulkan",
+          "body": [
+            "ClosetCraft tidak memerlukan pembuatan akun dan tidak mengumpulkan data profil pribadi, peristiwa analitik, atau pengenal iklan apa pun.",
+            "Katalog pakaian, gambar potongan, padu padan, kalender pemakaian, dan daftar bawaan perjalanan Anda tersimpan secara lokal di iPhone Anda."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "2. Foto & hapus latar belakang di perangkat",
+          "body": [
+            "Pemrosesan potongan pakaian berjalan langsung di iPhone Anda menggunakan Apple Vision (VNGenerateForegroundInstanceMaskRequest). Foto tidak pernah diunggah ke server cloud atau API AI eksternal."
+          ]
+        },
+        {
+          "id": "backups",
+          "title": "3. Snapshot lokal otomatis & ekspor",
+          "body": [
+            "ClosetCraft menyimpan snapshot pemulihan lokal bergilir di perangkat untuk mencegah kehilangan data secara tidak sengaja. Ekspor CSV dan cadangan JSON dibuat secara lokal serta disimpan hanya di tempat yang Anda pilih."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Pembelian",
+          "body": [
+            "ClosetCraft Pro (Seumur Hidup atau Tahunan) ditangani secara aman melalui Apple App Store / StoreKit 2 dengan opsi Family Sharing untuk paket Seumur Hidup."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Kontak",
+          "body": [
+            "Butuh bantuan terkait data atau cadangan Anda? Kirim email ke support@helpfulbench.com."
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "updated": "1 Desember 2026",
+      "summary": [
+        "Nol login bank",
+        "Nol iklan atau pelacak",
+        "Pemindaian struk tetap di perangkat"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Data yang kami kumpulkan",
+          "body": [
+            "Kanso tidak pernah terhubung ke bank Anda, tidak pernah meminta kredensial kartu, dan tidak pernah mewajibkan akun. Langganan, uji coba gratis, harga, dan riwayat penghematan Anda disimpan secara lokal di iPhone Anda."
+          ]
+        },
+        {
+          "id": "receipt-scan",
+          "title": "2. Pemindai struk & tangkapan layar",
+          "body": [
+            "Saat Anda memindai tangkapan layar App Store atau struk, pengenalan teks berjalan 100% secara lokal di iPhone Anda menggunakan OCR Apple Vision. Gambar struk tidak diunggah ke mana pun."
+          ]
+        },
+        {
+          "id": "notifications",
+          "title": "3. Notifikasi",
+          "body": [
+            "Peringatan uji coba dan perpanjangan dijadwalkan secara lokal di perangkat Anda menggunakan iOS UserNotifications — tidak ada server push jarak jauh yang menerima daftar langganan Anda."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Pembelian & ekspor",
+          "body": [
+            "Pembelian Kanso Pro diproses secara eksklusif oleh Apple StoreKit. Ekspor CSV dan JSON dibuat di perangkat saat Anda memicunya."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Kontak",
+          "body": [
+            "Ada pertanyaan atau permintaan terkait privasi? Kirim email ke support@helpfulbench.com."
+          ]
+        }
+      ]
+    }
+  },
+  "support": {
+    "pulselog": {
+      "intro": "Bantuan untuk pemindaian monitor, laporan PDF Dokter, sinkronisasi Apple Health, dan pemulihan pembelian Pro.",
+      "groups": [
+        {
+          "title": "Memulai & pemindaian",
+          "items": [
+            {
+              "q": "Bagaimana cara memindai monitor tekanan darah saya?",
+              "a": "Ketuk \"+ Log\", beralih ke \"Scan Monitor\", lalu posisikan angka LCD di dalam bingkai dengan pencahayaan yang baik. Selalu periksa kembali nilai SYS, DIA, dan Pulse yang terdeteksi sebelum mengetuk Simpan."
+            },
+            {
+              "q": "Bisakah PulseLog mengukur tekanan darah dengan jari saya di kamera?",
+              "a": "Tidak. Tidak ada kamera iPhone atau sensor optik yang dapat mengukur tekanan darah secara akurat. PulseLog mencatat hasil ukur dari monitor manset fisik."
+            },
+            {
+              "q": "Bagaimana cara mengganti bahasa ke bahasa Vietnam?",
+              "a": "Buka Pengaturan di dalam PulseLog → Bahasa, lalu beralih antara System Default, English, dan Tiếng Việt secara langsung tanpa memulai ulang aplikasi."
+            }
+          ]
+        },
+        {
+          "title": "Laporan, HealthKit & Pembelian",
+          "items": [
+            {
+              "q": "Bagaimana cara membuat laporan PDF Dokter?",
+              "a": "Buka tab Riwayat, ketuk \"Create Report\" pada kartu Laporan Dokter, pilih rentang tanggal (7H, 30H, 90H, atau khusus), lalu bagikan melalui AirDrop, Email, atau Cetak."
+            },
+            {
+              "q": "Bagaimana cara memulihkan pembelian Pro di iPhone baru?",
+              "a": "Buka Pengaturan → ketuk \"Restore Purchases\" saat masuk dengan Apple ID yang sama seperti saat pembelian awal. Tidak perlu akun atau login tambahan."
+            },
+            {
+              "q": "Bagaimana cara mengekspor atau mencadangkan hasil ukur saya?",
+              "a": "Buka Pengaturan → Data & Cadangan. Anda dapat mengekspor CSV (30 hari terakhir Gratis, riwayat penuh Pro) atau membuat file cadangan JSON lengkap."
+            }
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "intro": "Bantuan untuk hapus latar belakang gratis, kanvas padu padan, daftar bawaan perjalanan, dan cadangan lemari.",
+      "groups": [
+        {
+          "title": "Hapus latar belakang & Lemari",
+          "items": [
+            {
+              "q": "Mengapa potongan pakaian masih menyertakan sebagian latar belakang?",
+              "a": "Bentangkan pakaian secara rata di atas permukaan polos yang kontras (seperti seprai putih atau lantai kayu) dalam pencahayaan terang tidak langsung. Anda dapat mengetuk \"Use Original\" kapan saja jika lebih suka."
+            },
+            {
+              "q": "Bagaimana cara mengedit padu padan di Kanvas?",
+              "a": "Buka Padu Padan, ketuk satu padu padan lalu pilih Edit Kanvas. Seret untuk memindahkan, cubit untuk mengubah ukuran atau memutar, dan gunakan Majukan / Mundurkan untuk mengatur lapisan item."
+            }
+          ]
+        },
+        {
+          "title": "Cadangan & Pembelian",
+          "items": [
+            {
+              "q": "Bagaimana cara memulihkan jika saya tidak sengaja menghapus sesuatu?",
+              "a": "Buka Wawasan → ikon roda gigi (Pengaturan) → Pulihkan dari Snapshot Otomatis untuk kembali ke snapshot lokal sebelumnya, atau impor cadangan JSON."
+            },
+            {
+              "q": "Bagaimana cara memulihkan ClosetCraft Pro?",
+              "a": "Buka Pengaturan di dalam aplikasi lalu ketuk \"Restore Purchases\" menggunakan Apple ID yang digunakan saat membeli Pro Seumur Hidup atau Tahunan."
+            }
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "intro": "Bantuan untuk pengingat uji coba, pemindaian struk, panduan batal 1 ketukan, dan pemulihan Pro.",
+      "groups": [
+        {
+          "title": "Uji coba & Panduan batal",
+          "items": [
+            {
+              "q": "Mengapa Kanso mengingatkan saya 24 jam sebelum tanggal akhir uji coba?",
+              "a": "Apple App Store dan sebagian besar penyedia langganan mewajibkan pembatalan setidaknya 24 jam sebelum waktu perpanjangan agar Anda tidak dikenai tagihan."
+            },
+            {
+              "q": "Bagaimana pengaruh langganan yang dibatalkan terhadap batas 5 item Gratis?",
+              "a": "Hanya langganan aktif dan uji coba gratis aktif yang dihitung ke dalam 5 slot gratis. Begitu Anda menandai suatu item telah dibatalkan, slotnya langsung tersedia kembali."
+            }
+          ]
+        },
+        {
+          "title": "Pemindaian struk & Pembelian",
+          "items": [
+            {
+              "q": "Bagaimana cara memindai struk atau tangkapan layar Langganan Apple?",
+              "a": "Ketuk \"+\", lalu ketuk \"Scan Receipt / Screenshot\" di bagian atas Tambah Cepat. Pilih foto atau ambil gambar, lalu periksa kembali harga, siklus, dan tanggal yang diekstrak."
+            },
+            {
+              "q": "Bagaimana cara memulihkan Kanso Pro?",
+              "a": "Buka Pengaturan → Restore Purchases saat masuk ke Apple ID yang digunakan untuk pembelian Anda."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

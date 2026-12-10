@@ -1,0 +1,253 @@
+{
+  "privacy": {
+    "pulselog": {
+      "updated": "1. desember 2026",
+      "summary": [
+        "Ingen persondata samles inn",
+        "Ingen reklame- eller analyse-SDK-er",
+        "Målinger forblir på din iPhone"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Data vi samler inn",
+          "body": [
+            "PulseLog krever ingen konto, e-postadresse eller innlogging. Vi driver ingen servere som lagrer blodtrykksmålingene, pulsregistreringene, medisinene, notatene eller familieprofilene dine.",
+            "Alle målinger og profildetaljer lagres lokalt på din iPhone ved hjelp av Apple SwiftData."
+          ]
+        },
+        {
+          "id": "apple-health",
+          "title": "2. Data fra Apple Helse",
+          "body": [
+            "Integrasjon med Apple Helse er slått av som standard. Hvis du velger å aktivere toveissynkronisering i Innstillinger, leser og skriver PulseLog blodtrykks- og pulsmålinger direkte med Apple HealthKit på enheten din.",
+            "Helsedata brukes aldri til reklame eller analyse og deles aldri med tredjeparter."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "3. Kamera og bildebibliotek (OCR-skanning av måler)",
+          "body": [
+            "Når du skanner skjermen på en blodtrykksmåler, kjører bildebehandlingen 100 % på enheten med Apple Vision. Bilder av måleren din behandles i minnet for å lese av tall og blir aldri lastet opp eller lagret på eksterne servere."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Kjøp og sikkerhetskopier",
+          "body": [
+            "Kjøp i appen (PulseLog Pro Livstid eller Årlig) behandles utelukkende av Apple StoreKit. Vi ser aldri betalingskortopplysningene dine.",
+            "Hvis du eksporterer en lege-PDF-rapport, CSV- eller JSON-sikkerhetskopi, sendes filen bare dit du eksplisitt velger å sende den via iOS-delingsarket."
+          ]
+        },
+        {
+          "id": "medical-note",
+          "title": "5. Merknad om medisinsk følgesvenn",
+          "body": [
+            "PulseLog er en personlig dagbok for målinger tatt med en godkjent mansjettmåler. Appen måler ikke blodtrykk med telefonens kamera og gir ikke medisinske diagnoser."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "6. Kontakt",
+          "body": [
+            "Har du spørsmål om personvern? Send e-post til support@helpfulbench.com, så svarer vi innen 2 virkedager."
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "updated": "1. desember 2026",
+      "summary": [
+        "Klesbilder forblir på enheten",
+        "Ingen sosial sporing eller reklame",
+        "Frakoblede lokale sikkerhetskopier"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Data vi samler inn",
+          "body": [
+            "ClosetCraft krever ingen opprettelse av konto og samler ikke inn personlige profildata, analysehendelser eller annonseidentifikatorer.",
+            "Kleskatalogen din, utklippsbilder, antrekk, brukskalender og pakkelister for reiser ligger lokalt på din iPhone."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "2. Bilder og bakgrunnsfjerning på enheten",
+          "body": [
+            "Utklipping av plagg kjører direkte på din iPhone med Apple Vision (VNGenerateForegroundInstanceMaskRequest). Bilder lastes aldri opp til skyservere eller eksterne AI-API-er."
+          ]
+        },
+        {
+          "id": "backups",
+          "title": "3. Automatiske lokale øyeblikksbilder og eksport",
+          "body": [
+            "ClosetCraft vedlikeholder roterende lokale gjenopprettingsøyeblikksbilder på enheten for å forhindre utilsiktet datatap. CSV-eksporter og JSON-sikkerhetskopier opprettes lokalt og lagres bare der du velger."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Kjøp",
+          "body": [
+            "ClosetCraft Pro (Livstid eller Årlig) håndteres sikkert gjennom Apple App Store / StoreKit 2 med valgfri Family Sharing for Livstid."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Kontakt",
+          "body": [
+            "Trenger du hjelp med dataene eller sikkerhetskopiene dine? Send e-post til support@helpfulbench.com."
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "updated": "1. desember 2026",
+      "summary": [
+        "Ingen bankinnlogging",
+        "Ingen reklame eller sporere",
+        "Kvitteringsskanninger forblir på enheten"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Data vi samler inn",
+          "body": [
+            "Kanso kobler seg aldri til banken din, ber aldri om kortopplysninger og krever aldri en konto. Abonnementene, gratis prøveperiodene, prisene og besparelseshistorikken din lagres lokalt på din iPhone."
+          ]
+        },
+        {
+          "id": "receipt-scan",
+          "title": "2. Skanner for kvitteringer og skjermbilder",
+          "body": [
+            "Når du skanner et App Store-skjermbilde eller en kvittering, kjører tekstgjenkjenning 100 % lokalt på din iPhone med Apple Vision OCR. Kvitteringsbilder lastes ikke opp noe sted."
+          ]
+        },
+        {
+          "id": "notifications",
+          "title": "3. Varsler",
+          "body": [
+            "Varsler om prøveperioder og fornyelser planlegges lokalt på enheten din med iOS UserNotifications — ingen eksterne push-servere mottar abonnementslisten din."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Kjøp og eksport",
+          "body": [
+            "Kjøp av Kanso Pro behandles utelukkende av Apple StoreKit. CSV- og JSON-eksporter opprettes på enheten når du selv ber om det."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Kontakt",
+          "body": [
+            "Spørsmål eller personvernforespørsler? Send e-post til support@helpfulbench.com."
+          ]
+        }
+      ]
+    }
+  },
+  "support": {
+    "pulselog": {
+      "intro": "Hjelp med skanning av måler, lege-PDF-rapporter, synkronisering med Apple Helse og gjenoppretting av Pro-kjøp.",
+      "groups": [
+        {
+          "title": "Kom i gang og skanning",
+          "items": [
+            {
+              "q": "Hvordan skanner jeg blodtrykksmåleren min?",
+              "a": "Trykk på «+ Logg», bytt til «Skann måler» og plasser LCD-tallene innenfor rammen i godt lys. Kontroller alltid de leste verdiene for SYS, DIA og Puls før du trykker Lagre."
+            },
+            {
+              "q": "Kan PulseLog måle blodtrykk med fingeren min på kameraet?",
+              "a": "Nei. Ingen iPhone-kameraer eller optiske sensorer kan måle blodtrykk pålitelig. PulseLog logger målinger fra en fysisk mansjettmåler."
+            },
+            {
+              "q": "Hvordan bytter jeg språk til vietnamesisk?",
+              "a": "Åpne Innstillinger inne i PulseLog → Språk, og bytt mellom Systemstandard, English og Tiếng Việt umiddelbart uten å starte på nytt."
+            }
+          ]
+        },
+        {
+          "title": "Rapporter, HealthKit og kjøp",
+          "items": [
+            {
+              "q": "Hvordan lager jeg en lege-PDF-rapport?",
+              "a": "Gå til fanen Historikk, trykk på «Lag rapport» på Lege-rapport-kortet, velg datointervall (7D, 30D, 90D eller egendefinert) og del via AirDrop, E-post eller Utskrift."
+            },
+            {
+              "q": "Hvordan gjenoppretter jeg Pro-kjøpet mitt på en ny iPhone?",
+              "a": "Åpne Innstillinger → trykk på «Gjenopprett kjøp» mens du er logget inn med den samme Apple-ID-en som du brukte opprinnelig. Ingen konto eller innlogging er nødvendig."
+            },
+            {
+              "q": "Hvordan eksporterer eller sikkerhetskopierer jeg målingene mine?",
+              "a": "Åpne Innstillinger → Data og sikkerhetskopi. Du kan eksportere CSV (siste 30 dager i Gratis, full historikk i Pro) eller opprette en full JSON-sikkerhetskopifil."
+            }
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "intro": "Hjelp med gratis bakgrunnsfjerning, antrekkslerret, reisepakking og sikkerhetskopi av klesskap.",
+      "groups": [
+        {
+          "title": "Bakgrunnsfjerning og klesskap",
+          "items": [
+            {
+              "q": "Hvorfor tok et utklipp med deler av bakgrunnen?",
+              "a": "Legg plagget flatt på en ensfarget flate med god kontrast (som et hvitt laken eller tregulv) i lyst, indirekte lys. Du kan alltid trykke «Bruk original» hvis du foretrekker det."
+            },
+            {
+              "q": "Hvordan redigerer jeg et antrekk på lerretet?",
+              "a": "Åpne Antrekk, trykk på et antrekk og velg Rediger lerret. Dra for å flytte, klyp for å endre størrelse eller rotere, og bruk Flytt fremover / Flytt bakover for å ordne lagene."
+            }
+          ]
+        },
+        {
+          "title": "Sikkerhetskopier og kjøp",
+          "items": [
+            {
+              "q": "Hvordan gjenoppretter jeg hvis jeg slettet noe ved et uhell?",
+              "a": "Gå til Innsikt → tannhjulikonet (Innstillinger) → Gjenopprett fra automatisk øyeblikksbilde for å gå tilbake til forrige lokale øyeblikksbilde, eller importer en JSON-sikkerhetskopi."
+            },
+            {
+              "q": "Hvordan gjenoppretter jeg ClosetCraft Pro?",
+              "a": "Åpne Innstillinger inne i appen og trykk på «Gjenopprett kjøp» med Apple-ID-en som kjøpte Livstids- eller Årlig Pro."
+            }
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "intro": "Hjelp med prøvevarsler, kvitteringsskanning, 1-trykks oppsigelsesguider og gjenoppretting av Pro.",
+      "groups": [
+        {
+          "title": "Prøveperioder og oppsigelsesguider",
+          "items": [
+            {
+              "q": "Hvorfor minnet Kanso meg på det 24 timer før prøveperioden utløp?",
+              "a": "Apple App Store og de fleste abonnementsleverandører krever at du sier opp minst 24 timer før fornyelsestidspunktet for at du ikke skal bli belastet."
+            },
+            {
+              "q": "Hvordan påvirker oppsagte abonnementer gratisgrensen på 5 oppføringer?",
+              "a": "Bare aktive abonnementer og aktive gratis prøveperioder teller mot de 5 gratis plassene. Så snart du merker en oppføring som oppsagt, frigjøres plassen umiddelbart."
+            }
+          ]
+        },
+        {
+          "title": "Kvitteringsskanning og kjøp",
+          "items": [
+            {
+              "q": "Hvordan skanner jeg en kvittering eller et skjermbilde fra Apple-abonnementer?",
+              "a": "Trykk på «+», og trykk deretter på «Skann kvittering / skjermbilde» øverst i Hurtigtillegg. Velg et bilde eller ta et bilde og kontroller uthentet pris, intervall og dato."
+            },
+            {
+              "q": "Hvordan gjenoppretter jeg Kanso Pro?",
+              "a": "Åpne Innstillinger → Gjenopprett kjøp mens du er logget inn på Apple-ID-en som ble brukt ved kjøpet."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

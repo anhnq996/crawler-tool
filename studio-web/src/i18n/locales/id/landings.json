@@ -1,0 +1,585 @@
+{
+  "pulselog": {
+    "seo": {
+      "title": "Pelacak & Catatan Tekanan Darah untuk iPhone | PulseLog",
+      "description": "PulseLog adalah pelacak tekanan darah privat untuk iPhone. Catat hasil ukur dalam detik, pindai monitor manset Anda, dan bagikan PDF siap baca dokter. Tanpa iklan, tanpa akun, bayar sekali."
+    },
+    "hero": {
+      "title": "Pelacak & Catatan Tekanan Darah untuk iPhone",
+      "subtitle": "Catat hasil ukur dalam hitungan detik, pindai monitor manset Anda, bagikan PDF siap baca dokter. Tanpa iklan, tanpa akun.",
+      "trust": ["Gratis diunduh", "Pro $12.99 sekali bayar", "Data tetap di iPhone Anda"]
+    },
+    "pain": {
+      "eyebrow": "Mengapa PulseLog",
+      "title": "Lelah dengan catatan kertas dan aplikasi penuh iklan?",
+      "intro": "Mencatat tekanan darah semestinya hanya butuh beberapa detik, bukan tekad ekstra.",
+      "fixLabel": "Dengan PulseLog",
+      "items": [
+        {
+          "pain": "Catatan kertas mudah ternoda, hilang, atau tertinggal di rumah saat hari kontrol dokter.",
+          "fix": "Setiap hasil ukur tersimpan lengkap dengan waktu, lengan, dan catatan, serta siap dibagikan sebagai PDF."
+        },
+        {
+          "pain": "Aplikasi pelacak gratis menimbun angka Anda di balik iklan spanduk dan ajakan upgrade terus-menerus.",
+          "fix": "Tanpa iklan, selamanya. Pencatatan inti gratis, dan Pro hanya satu pembelian $12.99 yang menjadi milik Anda selamanya."
+        },
+        {
+          "pain": "Banyak aplikasi mewajibkan Anda mendaftar dan mengunggah data kesehatan ke server mereka.",
+          "fix": "Tanpa akun sama sekali. Hasil ukur tetap di iPhone Anda kecuali Anda memilih untuk membagikannya."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Fitur",
+      "title": "Semua yang Anda butuhkan untuk catatan tekanan darah yang jelas",
+      "intro": "Lima hal yang dilakukan PulseLog dengan baik, tanpa tambahan yang mengganggu.",
+      "items": [
+        {
+          "eyebrow": "Input cepat",
+          "tag": "Pro",
+          "title": "Pindai monitor Anda",
+          "body": "Arahkan kamera ke layar monitor manset Anda. PulseLog membaca sistolik, diastolik, dan denyut nadi dalam sekitar satu detik, lalu Anda mengonfirmasinya sebelum disimpan.",
+          "points": [
+            "Berfungsi dengan sebagian besar monitor digital",
+            "Diproses di perangkat, foto tidak pernah disimpan",
+            "Input manual selalu berjarak satu ketukan"
+          ]
+        },
+        {
+          "eyebrow": "Bagikan",
+          "tag": "Pro",
+          "title": "Laporan PDF untuk dokter",
+          "body": "Ubah catatan berminggu-minggu menjadi ringkasan satu halaman yang bisa dipindai dokter dalam semenit, lengkap dengan rata-rata, grafik, dan tabel lengkap hasil ukur.",
+          "points": [
+            "Pilih rentang tanggal apa saja",
+            "Email, AirDrop, atau cetak",
+            "Menyertakan catatan dan posisi lengan Anda"
+          ]
+        },
+        {
+          "eyebrow": "Wawasan",
+          "tag": "Pro",
+          "title": "Tren pagi vs malam",
+          "body": "Tekanan darah sering berubah sepanjang hari. Lihat rata-rata pagi dan malam Anda berdampingan, serta perubahannya dari bulan ke bulan.",
+          "points": [
+            "Tampilan 7, 30, dan 90 hari yang jelas",
+            "Ringkasan dalam bahasa sehari-hari",
+            "Warna mengikuti rentang standar"
+          ]
+        },
+        {
+          "eyebrow": "Rumah tangga",
+          "tag": "Pro",
+          "title": "Profil keluarga",
+          "body": "Pantau hasil ukur pasangan atau orang tua di iPhone yang sama. Setiap profil menyimpan riwayat, pengingat, dan laporannya sendiri.",
+          "points": [
+            "Profil tanpa batas",
+            "Laporan PDF terpisah",
+            "Pindah cepat dari layar Hari Ini"
+          ]
+        },
+        {
+          "eyebrow": "Integrasi",
+          "tag": "",
+          "title": "Sinkronisasi Apple Health",
+          "body": "Secara opsional baca dan tulis data tekanan darah serta detak jantung dengan Apple Health, sehingga hasil ukur dari aplikasi dan perangkat lain tampil di satu tempat.",
+          "points": [
+            "Nonaktif sampai Anda menyalakannya",
+            "Pilih persis apa yang ingin dibagikan",
+            "Gratis untuk semua pengguna"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Tangkapan layar",
+      "title": "Melihat PulseLog lebih dekat",
+      "intro": "Layar yang tenang, angka besar, dan tidak ada yang harus dicari-cari.",
+      "items": [
+        { "title": "Hari Ini", "caption": "Hasil ukur terbaru dan rentang mingguan Anda sekilas." },
+        { "title": "Pindai", "caption": "Ambil hasil ukur langsung dari monitor Anda." },
+        { "title": "Tren", "caption": "Rata-rata pagi dan malam, berdampingan." },
+        { "title": "Laporan", "caption": "PDF siap baca dokter untuk rentang tanggal mana saja." },
+        { "title": "Keluarga", "caption": "Profil terpisah dalam satu iPhone." },
+        { "title": "Apple Health", "caption": "Sinkronisasi dua arah opsional yang Anda kendalikan." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Harga",
+      "title": "Gratis untuk memulai. Bayar sekali untuk Pro.",
+      "intro": "Tanpa langganan, tanpa uji coba yang diam-diam diperpanjang, tanpa iklan di kedua versi.",
+      "note": "Pro adalah pembelian dalam aplikasi satu kali dengan Family Sharing. Semua pembaruan mendatang sudah termasuk.",
+      "plans": [
+        {
+          "name": "Gratis",
+          "price": "$0",
+          "cadence": "selamanya",
+          "description": "Semua yang Anda perlukan untuk menjaga catatan harian yang andal.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Unduh dan langsung mulai mencatat.",
+          "features": [
+            "Hasil ukur manual tanpa batas",
+            "Tampilan Hari Ini dan grafik 30 hari",
+            "Sinkronisasi Apple Health",
+            "Kunci Face ID",
+            "Tanpa iklan, tanpa akun"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$12.99",
+          "cadence": "sekali bayar, seumur hidup",
+          "description": "Pencatatan lebih cepat dan laporan untuk kunjungan dokter.",
+          "featuresLabel": "Semua di paket Gratis, ditambah:",
+          "tag": "Seumur Hidup",
+          "ctaNote": "Buka kunci Pro di dalam aplikasi setelah mengunduh.",
+          "features": [
+            "Pindai monitor manset Anda",
+            "Laporan PDF siap baca dokter",
+            "Tren pagi vs malam",
+            "Profil keluarga",
+            "Riwayat penuh dan ekspor CSV"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Bandingkan",
+      "title": "PulseLog vs aplikasi tekanan darah pada umumnya",
+      "intro": "Bagaimana PulseLog dibandingkan dengan pelacak berbasis iklan dan langganan di App Store.",
+      "caption": "Perbandingan PulseLog dengan aplikasi pelacak tekanan darah pada umumnya",
+      "linkLabel": "Baca perbandingan lengkap",
+      "columnNames": ["PulseLog", "Aplikasi TD umum"],
+      "columnNotes": ["", "Didukung iklan atau langganan"],
+      "rows": [
+        { "label": "Iklan", "cells": ["Tidak ada, selamanya", "Umum di paket gratis"] },
+        { "label": "Perlu akun", "cells": ["Tanpa akun", "Biasanya wajib"] },
+        { "label": "Laporan PDF dokter", "cells": ["Termasuk di Pro", "Sering khusus langganan"] },
+        { "label": "Harga", "cells": ["Gratis, atau $12.99 sekali bayar", "$3–10 per bulan"] }
+      ]
+    },
+    "faq": {
+      "title": "Pertanyaan tentang PulseLog, terjawab",
+      "intro": "Jawaban jujur tentang apa yang bisa dan tidak bisa dilakukan PulseLog.",
+      "items": [
+        {
+          "q": "Bisakah iPhone saya mengukur tekanan darah?",
+          "a": "Tidak. iPhone tidak bisa mengukur tekanan darah sendiri, dan aplikasi yang mengklaim bisa melakukannya dengan kamera atau ujung jari di lensa tidak akurat. Beberapa jam tangan pintar dapat menandai kemungkinan pola tekanan darah tinggi, tetapi tidak memberikan angka pengukuran. Untuk angka yang nyata Anda membutuhkan monitor manset lengan atas yang tervalidasi. PulseLog membantu Anda mencatat, memindai, dan memahami hasil dari monitor tersebut."
+        },
+        {
+          "q": "Apakah PulseLog gratis?",
+          "a": "Ya. Pencatatan manual, grafik, sinkronisasi Apple Health, dan kunci Face ID gratis tanpa iklan. PulseLog Pro adalah pembelian satu kali $12.99 yang menambahkan pemindaian monitor, laporan PDF dokter, tren pagi vs malam, dan profil keluarga. Ini bukan langganan, dan Family Sharing didukung."
+        },
+        {
+          "q": "Apakah saya perlu akun, dan di mana data saya disimpan?",
+          "a": "Tidak perlu akun. Hasil ukur Anda disimpan di iPhone Anda. Jika Anda mengaktifkan cadangan iCloud, data tersebut terenkripsi di akun iCloud Anda sendiri, yang tidak dapat kami akses. Kami tidak menjalankan server yang mengumpulkan data kesehatan Anda."
+        },
+        {
+          "q": "Monitor tekanan darah apa saja yang bisa dipindai?",
+          "a": "Pemindaian berfungsi dengan sebagian besar monitor digital yang menampilkan sistolik, diastolik, dan denyut nadi di layar standar. PulseLog membaca angka di perangkat Anda dan selalu meminta Anda mengonfirmasi sebelum menyimpan. Anda juga dapat memasukkan hasil ukur secara manual dalam beberapa ketukan."
+        },
+        {
+          "q": "Bisakah saya membagikan hasil ukur dengan dokter saya?",
+          "a": "Ya. PulseLog Pro membuat PDF rapi berisi rata-rata Anda, rincian pagi vs malam, grafik, dan tabel lengkap hasil ukur untuk rentang tanggal mana saja. Kirim lewat email, AirDrop, atau cetak sebelum kunjungan Anda."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Mulai catatan tekanan darah Anda hari ini",
+      "body": "Gratis diunduh. Upgrade ke Pro sekali bayar seharga $12.99 dan simpan selamanya.",
+      "secondaryLabel": "Lihat harga"
+    },
+    "disclaimer": {
+      "title": "Penafian medis.",
+      "body": "PulseLog bukan perangkat medis dan tidak mengukur tekanan darah. Ini adalah alat pencatat untuk hasil pengukuran yang diambil menggunakan monitor terpisah, dan tidak dimaksudkan untuk mendiagnosis, mengobati, menyembuhkan, atau mencegah kondisi apa pun. Selalu konsultasikan dengan tenaga kesehatan yang berkualifikasi mengenai hasil pengukuran Anda serta sebelum mengubah obat atau pengobatan apa pun. Jika Anda merasa mengalami keadaan darurat medis, hubungi nomor darurat setempat."
+    },
+    "schemaDescription": "Pelacak dan catatan tekanan darah privat untuk iPhone."
+  },
+  "closetcraft": {
+    "seo": {
+      "title": "Lemari Digital & Perencana Padu Padan untuk iPhone — Privat, Tanpa Iklan | ClosetCraft",
+      "description": "Atur lemari pakaian Anda dengan hapus latar belakang gratis di perangkat, saran padu padan cerdas, kalender pemakaian, dan daftar bawaan perjalanan. Tanpa feed sosial, tanpa iklan."
+    },
+    "hero": {
+      "title": "Lemari Digital & Perencana Padu Padan — privat, tanpa iklan",
+      "subtitle": "Foto pakaian Anda, dapatkan potongan rapi gratis di iPhone, susun padu padan, dan berkemas untuk perjalanan. Tanpa feed sosial, tanpa akun.",
+      "trust": ["Hapus latar belakang gratis", "Tanpa feed sosial", "Pro $19.99 sekali bayar"]
+    },
+    "pain": {
+      "eyebrow": "Mengapa ClosetCraft",
+      "title": "Aplikasi lemari seharusnya tidak terasa seperti media sosial",
+      "intro": "Lemari pakaian Anda bersifat pribadi. Berpakaian semestinya tenang, cepat, serta bebas dari feed atau batas kredit.",
+      "fixLabel": "Dengan ClosetCraft",
+      "items": [
+        {
+          "pain": "Aplikasi lemari lain mengunci fitur hapus latar belakang di balik kredit atau langganan bulanan.",
+          "fix": "Hapus latar belakang di perangkat tanpa batas gratis selamanya di iPhone Anda."
+        },
+        {
+          "pain": "Banyak aplikasi lemari mendorong feed influencer, tautan belanja, dan notifikasi bising.",
+          "fix": "Nol feed sosial, nol iklan, dan nol akun. Hanya pakaian yang sudah Anda miliki."
+        },
+        {
+          "pain": "Mudah sekali terus memakai 10 baju yang sama sementara separuh lemari hanya berdebu.",
+          "fix": "Pelacakan biaya per pemakaian dan pengingat pakaian yang belum dipakai membantu Anda memutar dan menemukan kembali koleksi yang terlupakan."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Fitur",
+      "title": "Semua yang Anda butuhkan untuk memakai lebih banyak pakaian yang Anda miliki",
+      "intro": "Lima alat tenang yang dibangun di sekitar isi lemari Anda yang sebenarnya.",
+      "items": [
+        {
+          "eyebrow": "AI di perangkat",
+          "tag": "",
+          "title": "Hapus latar belakang gratis",
+          "body": "Foto pakaian apa saja di atas tempat tidur atau gantungan baju. ClosetCraft menghapus latar belakang langsung di iPhone Anda dan mendeteksi warna dominannya secara otomatis.",
+          "points": [
+            "Potongan tanpa batas di paket gratis",
+            "Nol unggahan cloud atau kredit AI",
+            "Berfungsi sepenuhnya offline"
+          ]
+        },
+        {
+          "eyebrow": "Ide padu padan",
+          "tag": "",
+          "title": "Saran padu padan cerdas dengan aksesori",
+          "body": "Pilih musim dan acara, sematkan satu item yang ingin dipakai, dan acak kombinasi dari pakaian bersih Anda — termasuk tas, sepatu, dan perhiasan.",
+          "points": [
+            "Sematkan pakaian apa saja lalu acak di sekitarnya",
+            "Melewati item yang ditandai sedang dicuci",
+            "Aktifkan atau nonaktifkan aksesori sesuai kebutuhan"
+          ]
+        },
+        {
+          "eyebrow": "Lookbook",
+          "tag": "",
+          "title": "Kanvas padu padan bebas",
+          "body": "Susun potongan pakaian dengan bebas seperti tata letak majalah digital. Geser, cubit untuk mengubah ukuran, putar, dan atur urutan lapisan tanpa terpental kembali.",
+          "points": [
+            "Pengaturan lapisan dan rotasi yang mulus",
+            "Simpan tampilan berdasarkan acara dan musim",
+            "Gunakan kembali padu padan tersimpan di kalender Anda"
+          ]
+        },
+        {
+          "eyebrow": "Kalender & perjalanan",
+          "tag": "Pro untuk Perjalanan",
+          "title": "Kalender pemakaian dan daftar bawaan perjalanan",
+          "body": "Catat padu padan pagi, siang, malam, atau olahraga di kalender. Untuk perjalanan, pilih padu padan Anda dan dapatkan daftar bawaan tanpa item ganda secara otomatis.",
+          "points": [
+            "Beberapa padu padan per hari",
+            "Pemakaian terhitung otomatis untuk setiap item",
+            "Menampilkan berapa banyak padu padan yang ditopang tiap item"
+          ]
+        },
+        {
+          "eyebrow": "Hitungan lemari",
+          "tag": "Pro",
+          "title": "Biaya per pemakaian & pengingat item tak terpakai",
+          "body": "Lihat nilai total lemari, item paling sepadan, dan pakaian yang tidak tersentuh selama 90 hari agar Anda tahu apa yang perlu dipakai berikutnya — atau dilepas.",
+          "points": [
+            "Papan peringkat biaya per pemakaian",
+            "Rincian kategori dan palet warna",
+            "Snapshot lokal otomatis & cadangan JSON"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Tangkapan layar",
+      "title": "Melihat ke dalam ClosetCraft",
+      "intro": "Layar hangat dan tenang yang dirancang untuk menonjolkan pakaian Anda.",
+      "items": [
+        { "title": "Lemari", "caption": "Jelajahi potongan rapi menurut kategori, musim, atau status cucian." },
+        { "title": "Potongan", "caption": "Hapus latar belakang di perangkat tanpa unggahan sama sekali." },
+        { "title": "Saran", "caption": "Sematkan item favorit dan acak ide padu padan." },
+        { "title": "Kanvas", "caption": "Tumpuk, putar, dan ubah ukuran padu padan secara alami." },
+        { "title": "Daftar bawaan", "caption": "Daftar periksa tanpa item ganda yang dibuat langsung dari padu padan Anda." },
+        { "title": "Wawasan", "caption": "Lacak biaya per pemakaian dan temukan pakaian yang terabaikan." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Harga",
+      "title": "Paket gratis yang leluasa. Bayar sekali untuk Pro.",
+      "intro": "Mulai katalogkan lemari Anda secara gratis. Upgrade sekali jika Anda butuh item tanpa batas dan daftar bawaan perjalanan.",
+      "note": "Pro Seumur Hidup adalah pembelian dalam aplikasi satu kali dengan Family Sharing. Semua pembaruan mendatang sudah termasuk.",
+      "plans": [
+        {
+          "name": "Gratis",
+          "price": "$0",
+          "cadence": "selamanya",
+          "description": "Semua yang dibutuhkan untuk mendigitalkan lemari kapsul atau lemari harian.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Unduh dan langsung foto koleksi pertama Anda.",
+          "features": [
+            "Hingga 60 item pakaian & 25 padu padan",
+            "Hapus latar belakang gratis tanpa batas",
+            "Saran padu padan cerdas & kanvas",
+            "Kalender pemakaian & ekspor CSV",
+            "Tanpa iklan, tanpa akun"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$19.99",
+          "cadence": "sekali bayar, seumur hidup",
+          "description": "Dibuat untuk lemari pakaian lengkap dan pelancong rutin.",
+          "featuresLabel": "Semua di paket Gratis, ditambah:",
+          "tag": "Seumur Hidup",
+          "ctaNote": "Atau $9.99/tahun jika Anda lebih suka. Family Sharing termasuk di paket Seumur Hidup.",
+          "features": [
+            "Item pakaian & padu padan tanpa batas",
+            "Daftar bawaan perjalanan cerdas",
+            "Wawasan lengkap biaya per pemakaian & item tak terpakai",
+            "Widget Layar Utama",
+            "Cadangan & pemulihan JSON penuh"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Bandingkan",
+      "title": "ClosetCraft vs aplikasi lemari berlangganan",
+      "intro": "Mengapa kami meniadakan feed sosial, ketergantungan cloud, dan dinding kredit.",
+      "caption": "Perbandingan ClosetCraft dengan aplikasi lemari berlangganan dan sosial pada umumnya",
+      "linkLabel": "Baca perbandingan lengkap",
+      "columnNames": ["ClosetCraft", "Aplikasi lemari umum"],
+      "columnNotes": ["", "Sosial atau berlangganan"],
+      "rows": [
+        { "label": "Hapus latar belakang", "cells": ["Gratis & tanpa batas di perangkat", "Kredit atau paket Pro"] },
+        { "label": "Feed sosial / iklan", "cells": ["Tidak ada, selamanya", "Feed, tautan toko, atau iklan"] },
+        { "label": "Perlu akun", "cells": ["Tanpa akun", "Biasanya wajib"] },
+        { "label": "Harga", "cells": ["Gratis, atau $19.99 sekali bayar", "$5–15 per bulan"] }
+      ]
+    },
+    "faq": {
+      "title": "Pertanyaan tentang ClosetCraft, terjawab",
+      "intro": "Jawaban lugas tentang privasi, hapus latar belakang, dan harga.",
+      "items": [
+        {
+          "q": "Apakah foto pakaian saya diunggah ke server?",
+          "a": "Tidak. Penghapusan latar belakang berjalan langsung di iPhone Anda menggunakan Apple Vision. Foto dan rencana padu padan Anda tetap di perangkat Anda dan tidak pernah menyentuh server kami."
+        },
+        {
+          "q": "Seberapa bagus fitur hapus latar belakang gratisnya?",
+          "a": "Fitur ini menggunakan mesin isolasi subjek bawaan iOS, sehingga sweter, kemeja, sepatu, dan tas terpotong rapi dalam sekitar satu detik tanpa kredit cloud atau tanda air. Anda selalu bisa menyimpan foto aslinya jika lebih suka."
+        },
+        {
+          "q": "Apa saja yang termasuk dalam versi gratis vs Pro?",
+          "a": "Versi gratis memberi Anda hingga 60 item pakaian, 25 padu padan tersimpan, hapus latar belakang di perangkat tanpa batas, pencatatan kalender pemakaian, dan ekspor CSV. ClosetCraft Pro ($19.99 sekali bayar atau $9.99/tahun) membuka item dan padu padan tanpa batas, daftar bawaan perjalanan, wawasan biaya per pemakaian lengkap, widget, dan cadangan JSON."
+        },
+        {
+          "q": "Bisakah saya menambahkan tas, sepatu, dan aksesori?",
+          "a": "Ya. Aksesori memiliki 8 jenis khusus (tas, perhiasan, topi, ikat pinggang, kaus kaki, kacamata, syal, dan lainnya), dan Anda dapat memilih apakah aksesori disertakan saat membuat padu padan."
+        },
+        {
+          "q": "Apakah ada feed sosial atau pasar influencer?",
+          "a": "Tidak. ClosetCraft tidak memiliki profil publik, pengikut, maupun tautan pakaian bersponsor. Aplikasi ini dibangun murni sebagai alat privat untuk lemari Anda sendiri."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Jatuh cinta lagi dengan isi lemari Anda",
+      "body": "Gratis hingga 60 item dengan hapus latar belakang di perangkat tanpa batas. Upgrade sekali seharga $19.99 kapan saja.",
+      "secondaryLabel": "Lihat harga"
+    },
+    "schemaDescription": "Lemari digital privat dan perencana padu padan dengan hapus latar belakang gratis di perangkat untuk iPhone."
+  },
+  "kanso": {
+    "seo": {
+      "title": "Pelacak Langganan & Uji Coba Gratis, Tanpa Login Bank | Kanso",
+      "description": "Pantau setiap langganan dan uji coba gratis dalam satu layar tenang. Pengingat sebelum uji coba menagih Anda, pemindaian struk di perangkat, dan panduan batal 1 ketukan. Tanpa login bank, bayar sekali."
+    },
+    "hero": {
+      "title": "Pelacak Langganan & Uji Coba Gratis — tanpa login bank",
+      "subtitle": "Setiap langganan dan uji coba gratis dalam satu layar yang tenang. Dapatkan peringatan sebelum uji coba berubah berbayar, dan batalkan dalam satu ketukan.",
+      "trust": ["Tanpa login bank", "Gratis hingga 5 item aktif", "Pro $14.99 sekali bayar"]
+    },
+    "pain": {
+      "eyebrow": "Mengapa Kanso",
+      "title": "Uji coba gratis memang dirancang agar terlupakan",
+      "intro": "Menangkap satu saja uji coba tahunan yang terlupakan sudah menutup biaya Kanso berkali-kali lipat.",
+      "fixLabel": "Dengan Kanso",
+      "items": [
+        {
+          "pain": "Anda mendaftar uji coba 7 hari, lupa membatalkan 24 jam lebih awal, lalu langsung ditagih satu tahun penuh.",
+          "fix": "Peringatan bertahap pada 3 hari, 24 jam, dan 2 jam sebelum batas waktu pembatalan."
+        },
+        {
+          "pain": "Sebagian besar pelacak langganan meminta nama pengguna dan kata sandi bank Anda atau justru memungut biaya bulanan sendiri.",
+          "fix": "Nol koneksi bank dan nol akun. Semuanya tetap offline di iPhone Anda."
+        },
+        {
+          "pain": "Saat Anda memutuskan berhenti, mencari halaman pembatalan yang tepat bisa memakan waktu sepuluh menit.",
+          "fix": "Panduan batal 1 ketukan terverifikasi membawa Anda langsung ke Langganan Apple atau halaman pembatalan penyedia."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Fitur",
+      "title": "Dirancang untuk menghentikan perpanjangan tak sengaja sebelum terjadi",
+      "intro": "Input cepat, panduan batal yang jujur, dan gambaran jelas tentang apa yang keluar dari dompet Anda setiap bulan.",
+      "items": [
+        {
+          "eyebrow": "Input cepat",
+          "tag": "",
+          "title": "55+ templat layanan & pindai di perangkat",
+          "body": "Pilih dari layanan global dan regional populer — atau foto struk maupun tangkapan layar App Store. Kanso mengekstrak harga, siklus, dan tanggal perpanjangan secara lokal di iPhone Anda.",
+          "points": [
+            "Tautan batal dan ikon sudah terisi otomatis",
+            "OCR Apple Vision berjalan 100% offline",
+            "Mendukung USD, EUR, VND, JPY, KRW & lainnya"
+          ]
+        },
+        {
+          "eyebrow": "Tindak lanjut",
+          "tag": "",
+          "title": "Panduan batal 1 ketukan yang jujur",
+          "body": "Saat peringatan uji coba berbunyi, ketuk sekali untuk membuka Langganan Apple atau layar pembatalan resmi penyedia, ikuti daftar periksanya, dan catat penghematan Anda.",
+          "points": [
+            "Tanpa janji batal otomatis palsu",
+            "Tautan langsung ke Langganan Apple ID",
+            "Mencatat uang tahunan yang berhasil dihemat"
+          ]
+        },
+        {
+          "eyebrow": "Prakiraan",
+          "tag": "",
+          "title": "Kalender tagihan visual",
+          "body": "Lihat setiap perpanjangan mendatang dan tanggal akhir uji coba pada kisi bulanan yang rapi, beserta total sisa pengeluaran untuk sisa bulan ini.",
+          "points": [
+            "Memisahkan uji coba dari perpanjangan reguler",
+            "Titik warna untuk setiap layanan",
+            "Total bulanan dan tahunan sekilas"
+          ]
+        },
+        {
+          "eyebrow": "Wawasan",
+          "tag": "Pro",
+          "title": "Pengeluaran per kategori & uang yang dihemat",
+          "body": "Lihat berapa banyak yang keluar untuk streaming, alat AI, musik, dan penyimpanan cloud — serta pantau akumulasi penghematan Anda tumbuh setiap kali membatalkan uji coba yang tak terpakai.",
+          "points": [
+            "Melacak akumulasi penghematan pembatalan",
+            "Menyoroti penghematan beralih dari bulanan ke tahunan",
+            "Ekspor CSV & JSON kapan saja"
+          ]
+        },
+        {
+          "eyebrow": "Selalu terlihat",
+          "tag": "Pro",
+          "title": "Widget Layar Utama & Layar Terkunci",
+          "body": "Tampilkan langganan yang segera diperpanjang atau uji coba gratis yang hampir habis tepat di Layar Utama atau Layar Terkunci tanpa perlu membuka aplikasi.",
+          "points": [
+            "Widget Layar Utama Kecil & Sedang",
+            "Pengukur hitung mundur Layar Terkunci",
+            "Mendukung 20+ mata uang"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Tangkapan layar",
+      "title": "Melihat Kanso lebih dekat",
+      "intro": "Angka yang tenang, peringatan uji coba yang jelas, dan tidak ada yang berantakan.",
+      "items": [
+        { "title": "Radar", "caption": "Pengeluaran bulanan, uji coba mendesak, dan tagihan mendatang." },
+        { "title": "Pindai struk", "caption": "Ekstrak harga dan tanggal langsung dari tangkapan layar." },
+        { "title": "Panduan batal", "caption": "Instruksi langkah demi langkah dengan tautan langsung." },
+        { "title": "Kalender", "caption": "Kenali minggu-minggu tagihan padat sebelum terjadi." },
+        { "title": "Wawasan", "caption": "Rincian kategori dan penghematan uji coba yang dibatalkan." },
+        { "title": "Widget", "caption": "Hitung mundur di Layar Utama dan Layar Terkunci Anda." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Harga",
+      "title": "Pelacak langganan yang bukan langganan baru lagi",
+      "intro": "Mulai gratis hingga 5 item aktif. Upgrade sekali saat Anda menginginkan pelacakan tanpa batas.",
+      "note": "Contoh: membatalkan empat uji coba $5/bulan yang tidak terpakai menghemat $240/tahun — jauh lebih besar daripada biaya buka kunci Pro $14.99 satu kali.",
+      "plans": [
+        {
+          "name": "Gratis",
+          "price": "$0",
+          "cadence": "selamanya",
+          "description": "Cukup untuk menangkap uji coba gratis aktif dan tagihan utama Anda.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Tanpa iklan, tanpa login bank, tanpa perlu akun.",
+          "features": [
+            "Hingga 5 langganan atau uji coba aktif",
+            "Item yang dibatalkan tidak mengurangi 5 slot Anda",
+            "Peringatan uji coba 3 tahap penuh (3h, 24j, 2j)",
+            "Semua panduan batal 1 ketukan terverifikasi",
+            "20+ mata uang & ekspor CSV"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$14.99",
+          "cadence": "sekali bayar, seumur hidup",
+          "description": "Untuk melacak setiap layanan, struk, dan mata uang tanpa batas.",
+          "featuresLabel": "Semua di paket Gratis, ditambah:",
+          "tag": "Seumur Hidup",
+          "ctaNote": "Atau $7.99/tahun jika Anda lebih suka. Family Sharing termasuk di paket Seumur Hidup.",
+          "features": [
+            "Langganan & uji coba gratis tanpa batas",
+            "Pemindaian struk & tangkapan layar di perangkat tanpa batas",
+            "Widget hitung mundur Layar Utama & Layar Terkunci",
+            "Wawasan kategori & penghematan lengkap",
+            "Cadangan & pemulihan JSON"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Bandingkan",
+      "title": "Kanso vs pelacak langganan terhubung bank",
+      "intro": "Perbandingan Kanso dengan Rocket Money dan pelacak manual seperti Bobby.",
+      "caption": "Perbandingan Kanso dengan aplikasi langganan terhubung bank dan manual",
+      "linkLabel": "Baca perbandingan lengkap",
+      "columnNames": ["Kanso", "Aplikasi terhubung bank"],
+      "columnNotes": ["", "mis. Rocket Money"],
+      "rows": [
+        { "label": "Perlu login bank", "cells": ["Tidak pernah diminta", "Inti cara kerjanya"] },
+        { "label": "Peringatan uji coba gratis", "cells": ["3h, 24j & 2j sebelum batas", "Umumnya peringatan setelah ditagih"] },
+        { "label": "Perlu akun", "cells": ["Tanpa akun", "Wajib"] },
+        { "label": "Harga", "cells": ["Gratis, atau $14.99 sekali bayar", "Langganan bulanan"] }
+      ]
+    },
+    "faq": {
+      "title": "Pertanyaan tentang Kanso, terjawab",
+      "intro": "Jawaban jujur tentang privasi, peringatan uji coba, dan pembatalan.",
+      "items": [
+        {
+          "q": "Apakah Kanso terhubung ke rekening bank saya?",
+          "a": "Tidak. Kanso tidak pernah meminta login bank, nomor kartu, atau kredensial Plaid. Anda menambahkan langganan dalam hitungan detik dari katalog bawaan atau dengan memindai tangkapan layar struk di iPhone Anda."
+        },
+        {
+          "q": "Bagaimana cara kerja peringatan uji coba gratis?",
+          "a": "Apple dan sebagian besar layanan mewajibkan pembatalan setidaknya 24 jam sebelum uji coba berakhir. Kanso menjadwalkan notifikasi lokal pada 3 hari, 24 jam, dan 2 jam sebelum batas waktu agar Anda punya banyak waktu untuk memutuskan."
+        },
+        {
+          "q": "Bisakah Kanso membatalkan langganan secara otomatis untuk saya?",
+          "a": "Tidak — dan aplikasi privat mana pun yang tidak memegang Apple ID atau kata sandi bank Anda tidak dapat membatalkan secara sah atas nama Anda. Sebagai gantinya, Kanso memberi Anda panduan batal 1 ketukan terverifikasi yang langsung membuka Langganan Apple atau halaman pembatalan layanan."
+        },
+        {
+          "q": "Apa saja yang termasuk di paket Gratis vs Pro?",
+          "a": "Versi gratis mencakup hingga 5 langganan atau uji coba gratis aktif (item yang sudah dibatalkan tidak dihitung dalam batas), peringatan uji coba 3 tahap penuh, semua panduan batal, dan ekspor CSV. Pro ($14.99 sekali bayar atau $7.99/tahun) membuka item tanpa batas, pemindaian struk tanpa batas, widget, wawasan lengkap, dan cadangan JSON."
+        },
+        {
+          "q": "Mata uang apa saja yang didukung Kanso?",
+          "a": "Kanso mendukung 20+ mata uang termasuk USD, EUR, GBP, JPY, KRW, dan VND, serta mengonversi totalnya ke mata uang utama pilihan Anda secara otomatis."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Jangan pernah bayar lagi untuk uji coba yang terlupakan",
+      "body": "Gratis hingga 5 item aktif lengkap dengan peringatan uji coba. Upgrade sekali seharga $14.99 — tanpa perlu login bank.",
+      "secondaryLabel": "Lihat harga"
+    },
+    "schemaDescription": "Pelacak langganan dan uji coba gratis privat untuk iPhone tanpa login bank dan dengan Pro bayar sekali."
+  }
+}

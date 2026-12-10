@@ -1,0 +1,253 @@
+{
+  "privacy": {
+    "pulselog": {
+      "updated": "1er décembre 2026",
+      "summary": [
+        "Aucune donnée personnelle collectée",
+        "Aucun SDK publicitaire ni analytique",
+        "Vos mesures restent sur votre iPhone"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Données que nous collectons",
+          "body": [
+            "PulseLog ne demande aucun compte, aucune adresse e-mail ni aucun identifiant. Nous n’exploitons aucun serveur stockant vos mesures de tension, votre pouls, vos médicaments, vos notes ou vos profils familiaux.",
+            "Toutes les mesures et informations de profil sont enregistrées localement sur votre iPhone via Apple SwiftData."
+          ]
+        },
+        {
+          "id": "apple-health",
+          "title": "2. Données Apple Santé",
+          "body": [
+            "L’intégration avec Apple Santé est désactivée par défaut. Si vous choisissez d’activer la synchronisation bidirectionnelle dans Réglages, PulseLog lit et écrit directement les données de tension artérielle et de fréquence cardiaque avec Apple HealthKit sur votre appareil.",
+            "Vos données de santé ne sont jamais utilisées à des fins publicitaires ou analytiques, ni partagées avec des tiers."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "3. Appareil photo et photothèque (OCR du tensiomètre)",
+          "body": [
+            "Lorsque vous scannez l’écran d’un tensiomètre, le traitement d’image s’exécute à 100 % sur votre appareil grâce à Apple Vision. Les photos de votre tensiomètre sont analysées en mémoire pour lire les chiffres et ne sont jamais envoyées ni conservées sur des serveurs externes."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Achats et sauvegardes",
+          "body": [
+            "Les achats intégrés (PulseLog Pro À vie ou Annuel) sont traités intégralement par Apple StoreKit. Nous n’avons jamais accès à vos coordonnées bancaires.",
+            "Si vous exportez un rapport PDF pour le médecin, un fichier CSV ou une sauvegarde JSON, le document est uniquement transmis là où vous l’envoyez explicitement via la feuille de partage iOS."
+          ]
+        },
+        {
+          "id": "medical-note",
+          "title": "5. Avertissement médical",
+          "body": [
+            "PulseLog est un carnet personnel conçu pour consigner des mesures relevées à l’aide d’un tensiomètre à brassard validé. L’app ne mesure pas la tension artérielle avec l’appareil photo de votre téléphone et ne fournit aucun diagnostic médical."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "6. Contact",
+          "body": [
+            "Des questions sur la confidentialité ? Écrivez à support@helpfulbench.com et nous vous répondrons sous 2 jours ouvrés."
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "updated": "1er décembre 2026",
+      "summary": [
+        "Vos photos de vêtements restent sur l’appareil",
+        "Aucun suivi social ni publicité",
+        "Sauvegardes locales hors ligne"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Données que nous collectons",
+          "body": [
+            "ClosetCraft ne requiert aucune création de compte et ne collecte aucune donnée de profil personnel, aucun événement analytique ni aucun identifiant publicitaire.",
+            "Votre catalogue de vêtements, vos images détourées, vos tenues, votre calendrier de ports et vos listes de valise restent stockés localement sur votre iPhone."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "2. Photos et détourage sur l’appareil",
+          "body": [
+            "Le détourage de vos vêtements s’effectue directement sur votre iPhone à l’aide d’Apple Vision (VNGenerateForegroundInstanceMaskRequest). Vos photos ne sont jamais envoyées vers des serveurs cloud ni vers des API d’IA externes."
+          ]
+        },
+        {
+          "id": "backups",
+          "title": "3. Instantanés locaux automatiques et exports",
+          "body": [
+            "ClosetCraft conserve sur votre appareil des instantanés locaux rotatifs de récupération afin d’éviter toute perte accidentelle de données. Les exports CSV et sauvegardes JSON sont générés localement et enregistrés uniquement là où vous le décidez."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Achats",
+          "body": [
+            "ClosetCraft Pro (À vie ou Annuel) est géré de manière sécurisée par l’App Store d’Apple / StoreKit 2, avec prise en charge facultative de Family Sharing pour l’achat à vie."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Contact",
+          "body": [
+            "Besoin d’aide avec vos données ou vos sauvegardes ? Écrivez à support@helpfulbench.com."
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "updated": "1er décembre 2026",
+      "summary": [
+        "Zéro connexion bancaire",
+        "Zéro pub et zéro traceur",
+        "Les scans de reçus restent sur l’appareil"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Données que nous collectons",
+          "body": [
+            "Kanso ne se connecte jamais à votre banque, ne demande jamais vos coordonnées de carte et n’exige aucun compte. Vos abonnements, essais gratuits, tarifs et historiques d’économies sont enregistrés localement sur votre iPhone."
+          ]
+        },
+        {
+          "id": "receipt-scan",
+          "title": "2. Scanner de reçus et captures d’écran",
+          "body": [
+            "Lorsque vous scannez une capture d’écran App Store ou un reçu, la reconnaissance de texte s’exécute à 100 % localement sur votre iPhone via Apple Vision OCR. Les images de reçus ne sont envoyées nulle part."
+          ]
+        },
+        {
+          "id": "notifications",
+          "title": "3. Notifications",
+          "body": [
+            "Les alertes d’essai gratuit et de renouvellement sont programmées localement sur votre appareil à l’aide d’iOS UserNotifications — aucun serveur push distant ne reçoit la liste de vos abonnements."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Achats et exports",
+          "body": [
+            "Les achats Kanso Pro sont traités exclusivement par Apple StoreKit. Les exports CSV et JSON sont créés localement sur votre appareil uniquement lorsque vous les déclenchez."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Contact",
+          "body": [
+            "Une question ou une demande relative à votre vie privée ? Écrivez à support@helpfulbench.com."
+          ]
+        }
+      ]
+    }
+  },
+  "support": {
+    "pulselog": {
+      "intro": "Aide sur le scan du tensiomètre, les rapports PDF pour le médecin, la synchronisation Apple Santé et la restauration de Pro.",
+      "groups": [
+        {
+          "title": "Démarrage et scan",
+          "items": [
+            {
+              "q": "Comment scanner mon tensiomètre ?",
+              "a": "Touchez « + Enregistrer », basculez sur « Scanner le tensiomètre » et cadrez les chiffres de l’écran LCD sous un bon éclairage. Vérifiez toujours les valeurs SYS, DIA et Pouls détectées avant de toucher Enregistrer."
+            },
+            {
+              "q": "PulseLog peut-elle mesurer la tension en posant le doigt sur la caméra ?",
+              "a": "Non. Aucun appareil photo d’iPhone ni capteur optique ne permet de mesurer la tension artérielle de manière fiable. PulseLog enregistre uniquement les mesures prises avec un tensiomètre à brassard."
+            },
+            {
+              "q": "Comment passer la langue en vietnamien ?",
+              "a": "Ouvrez Réglages dans PulseLog → Langue, et passez instantanément entre Défaut du système, English et Tiếng Việt sans redémarrer l’app."
+            }
+          ]
+        },
+        {
+          "title": "Rapports, HealthKit et achats",
+          "items": [
+            {
+              "q": "Comment créer un rapport PDF pour mon médecin ?",
+              "a": "Allez dans l’onglet Historique, touchez « Créer un rapport » sur la carte Rapport médecin, choisissez votre plage de dates (7 j, 30 j, 90 j ou personnalisée) et partagez par AirDrop, E-mail ou Impression."
+            },
+            {
+              "q": "Comment restaurer mon achat Pro sur un nouvel iPhone ?",
+              "a": "Ouvrez Réglages → touchez « Restaurer les achats » en étant connecté avec le même identifiant Apple que lors de l’achat initial. Aucun compte ni connexion n’est nécessaire."
+            },
+            {
+              "q": "Comment exporter ou sauvegarder mes mesures ?",
+              "a": "Ouvrez Réglages → Données et sauvegarde. Vous pouvez exporter un fichier CSV (30 derniers jours en version gratuite, historique complet en Pro) ou créer une sauvegarde JSON complète."
+            }
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "intro": "Aide sur le détourage gratuit, le tableau de tenues, la préparation de valise et les sauvegardes du dressing.",
+      "groups": [
+        {
+          "title": "Détourage et dressing",
+          "items": [
+            {
+              "q": "Pourquoi le détourage d’un vêtement a-t-il gardé une partie du fond ?",
+              "a": "Posez le vêtement bien à plat sur une surface unie et contrastée (comme un drap blanc ou un parquet en bois) sous une lumière indirecte vive. Vous pouvez toucher « Utiliser l’original » à tout moment si vous préférez."
+            },
+            {
+              "q": "Comment modifier une tenue sur le tableau ?",
+              "a": "Ouvrez Tenues, touchez une tenue puis choisissez Modifier le tableau. Faites glisser pour déplacer, pincez pour redimensionner ou pivoter, et utilisez Mettre au premier plan / Mettre à l’arrière-plan pour gérer l’ordre des pièces."
+            }
+          ]
+        },
+        {
+          "title": "Sauvegardes et achats",
+          "items": [
+            {
+              "q": "Comment récupérer un élément supprimé par erreur ?",
+              "a": "Allez dans Statistiques → icône d’engrenage (Réglages) → Restaurer depuis un instantané automatique pour revenir à votre précédent instantané local, ou importez une sauvegarde JSON."
+            },
+            {
+              "q": "Comment restaurer ClosetCraft Pro ?",
+              "a": "Ouvrez Réglages dans l’app et touchez « Restaurer les achats » avec l’identifiant Apple ayant effectué l’achat Pro À vie ou Annuel."
+            }
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "intro": "Aide sur les rappels d’essais gratuits, le scan de reçus, les guides de résiliation en 1 geste et la restauration de Pro.",
+      "groups": [
+        {
+          "title": "Essais et guides de résiliation",
+          "items": [
+            {
+              "q": "Pourquoi Kanso m’a-t-elle prévenu 24 heures avant la fin de mon essai ?",
+              "a": "L’App Store d’Apple et la majorité des fournisseurs d’abonnements imposent de résilier au moins 24 heures avant l’heure de renouvellement afin de ne pas être facturé."
+            },
+            {
+              "q": "Comment les abonnements résiliés affectent-ils la limite gratuite de 5 éléments ?",
+              "a": "Seuls les abonnements actifs et les essais gratuits actifs comptent dans vos 5 emplacements gratuits. Dès que vous marquez un élément comme résilié, son emplacement est immédiatement libéré."
+            }
+          ]
+        },
+        {
+          "title": "Scan de reçus et achats",
+          "items": [
+            {
+              "q": "Comment scanner un reçu ou une capture d’écran Abonnements Apple ?",
+              "a": "Touchez « + », puis « Scanner un reçu / une capture » en haut de l’Ajout rapide. Choisissez une photo ou prenez un cliché, puis vérifiez le prix, le cycle et la date extraits."
+            },
+            {
+              "q": "Comment restaurer Kanso Pro ?",
+              "a": "Ouvrez Réglages → Restaurer les achats en étant connecté à l’identifiant Apple utilisé pour votre achat."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

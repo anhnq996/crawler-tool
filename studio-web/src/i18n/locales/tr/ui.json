@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "defaultTitle": "HelpfulBench — Tek Seferlik Ödemeli, Sakin ve Gizli iOS Uygulamaları",
+    "titleTemplate": "%s | HelpfulBench",
+    "description": "HelpfulBench; reklam ve hesap gerektirmeyen, verilerin cihazınızda kaldığı ve tek sefer ödediğiniz sakin iPhone uygulamaları geliştirir: PulseLog, ClosetCraft ve Kanso."
+  },
+  "nav": {
+    "apps": "Uygulamalar",
+    "freeTools": "Ücretsiz Araçlar",
+    "blog": "Blog",
+    "compare": "Karşılaştır",
+    "getTheApps": "Uygulamaları edinin",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "homeAria": "HelpfulBench ana sayfa",
+    "primaryAria": "Ana menü",
+    "primaryMobileAria": "Mobil ana menü"
+  },
+  "lang": {
+    "switchLabel": "Dil",
+    "searchPlaceholder": "Dil ara…",
+    "noResults": "Eşleşen dil bulunamadı",
+    "countLabel": "{count} dil"
+  },
+  "common": {
+    "home": "Ana Sayfa",
+    "apps": "Uygulamalar",
+    "freeTools": "Ücretsiz Araçlar",
+    "blog": "Blog",
+    "compare": "Karşılaştır",
+    "about": "Hakkında",
+    "privacy": "Gizlilik",
+    "pressKit": "Basın kiti",
+    "contact": "İletişim",
+    "components": "Bileşenler",
+    "support": "Destek",
+    "breadcrumbAria": "İçerik haritası",
+    "learnMore": "Daha fazla bilgi",
+    "learnMoreAbout": "{name} hakkında",
+    "allApps": "Tüm uygulamalar",
+    "allFreeTools": "Tüm ücretsiz araçlar",
+    "allPosts": "Tüm yazılar",
+    "allComparisons": "Tüm karşılaştırmalar",
+    "updated": "Güncellendi: {date}",
+    "fromApp": "{name} uygulamasından",
+    "freeToolFrom": "{name} tarafından ücretsiz araç",
+    "appForIphone": "iPhone için {name}",
+    "appPrivacyPolicy": "{name} Gizlilik Politikası",
+    "appSupportFaq": "{name} Destek ve SSS",
+    "appSupport": "{name} Destek",
+    "backToApp": "{name} sayfasına dön",
+    "visitAppSupport": "{name} Desteği ziyaret et",
+    "readAppPrivacy": "{name} Gizlilik Politikasını oku",
+    "faqBackupRestore": "SSS, yedekleme ve geri yükleme",
+    "onThisPage": "Bu sayfada",
+    "contents": "İçindekiler",
+    "faqTitle": "Sıkça sorulan sorular",
+    "moreFromBlog": "Blogdan diğer yazılar",
+    "moreFreeTools": "Diğer ücretsiz araçlar",
+    "byHelpfulBench": "HelpfulBench Ekibi",
+    "published": "Yayınlandı",
+    "lastUpdated": "Son güncelleme: {date}",
+    "freeProOnce": "Ücretsiz · Pro tek seferlik",
+    "payOnce": "Tek seferlik ödeme",
+    "familySharing": "Family Sharing",
+    "downloadOnThe": "Şuradan indirin:",
+    "appStore": "App Store",
+    "noAds": "Reklam yok",
+    "noAccount": "Hesap yok",
+    "onDevice": "Cihaz üzerinde",
+    "dataStaysOnDevice": "Veriler cihazda kalır",
+    "principlesAria": "{name} ilkeleri",
+    "disclaimerAria": "Yasal uyarı",
+    "resourcesAria": "{name} kaynakları",
+    "getAppAria": "{name} uygulamasını edinin",
+    "bestFor": "En uygun:",
+    "pros": "Artılar",
+    "cons": "Eksiler",
+    "trademarksTitle": "Ticari markalar.",
+    "shortVerdict": "Kısa değerlendirme",
+    "tldr": "TL;DR",
+    "howWeCompared": "Nasıl karşılaştırdık",
+    "lastReviewed": "Son inceleme",
+    "method": "Yöntem",
+    "disclosure": "Şeffaflık beyanı",
+    "sources": "Kaynaklar",
+    "spottedOutOfDate": "Güncel olmayan bir bilgi mi gördünüz?",
+    "theProblem": "Sorun",
+    "theFix": "Çözüm",
+    "prevScreenshots": "Önceki ekran görüntüleri",
+    "nextScreenshots": "Sonraki ekran görüntüleri",
+    "screenshotPosition": "Ekran görüntüsü konumu",
+    "goToScreenshot": "{index}. ekran görüntüsüne git: {title}",
+    "allCategories": "Tümü",
+    "originalInEnglish": "İngilizce makale",
+    "filterPostsAria": "Yazıları kategoriye göre filtrele",
+    "ratingsCount": "{count} değerlendirme",
+    "ratedOutOfFive": "5 üzerinden {rating} puan",
+    "ratedOutOfFiveCount": "{count} App Store değerlendirmesiyle 5 üzerinden {rating} puan",
+    "whatThisMeans": "Bu ne anlama geliyor",
+    "vs": "karşı",
+    "iosMinVersion": "iPhone (iOS 17+)",
+    "freePlusLifetime": "Ücretsiz + {price} Ömür Boyu Pro",
+    "accentLabel": "Vurgu {accent}",
+    "categoryLabels": {
+      "Health": "Sağlık",
+      "Lifestyle": "Yaşam Tarzı",
+      "Finance": "Finans",
+      "Money": "Para",
+      "Style": "Stil"
+    }
+  },
+  "footer": {
+    "tagline": "Tek sefer ödediğiniz, sakin ve gizlilik odaklı iOS uygulamaları. Reklam yok, hesap yok ve verileriniz cihazınızdan asla çıkmaz.",
+    "columns": {
+      "apps": "Uygulamalar",
+      "freeTools": "Ücretsiz Araçlar",
+      "compare": "Karşılaştır",
+      "studio": "Stüdyo"
+    },
+    "allTools": "Tüm araçlar",
+    "allComparisons": "Tüm karşılaştırmalar",
+    "compareLinks": {
+      "kanso": "Bobby ve Rocket Money alternatifi",
+      "pulselog": "PulseLog vs. bulut sağlık uygulamaları",
+      "closetcraft": "ClosetCraft vs. abonelikli dolap uygulamaları"
+    },
+    "copyright": "© 2026 HelpfulBench. Bağımsız ve öz kaynaklı.",
+    "noTrackers": "Bu site izleyici veya üçüncü taraf çerezleri kullanmaz."
+  },
+  "brandValues": {
+    "ads": {
+      "title": "Asla reklam yok",
+      "body": "Dikkatinizi dağıtan hiçbir şey yok. Ürünün kendisi doğrudan uygulamadır."
+    },
+    "account": {
+      "title": "Hesap gerekmez",
+      "body": "Uygulamayı açın ve başlayın. E-posta yok, parola yok, kayıt duvarı yok."
+    },
+    "device": {
+      "title": "Veriler cihazda kalır",
+      "body": "Kayıtlarınız iPhone'unuzda tutulur. Verilerinizi asla görmez, satmaz veya eşitlemeyiz."
+    },
+    "price": {
+      "title": "Tek sefer ödeyin",
+      "body": "Tek ve şeffaf bir fiyat. Abonelik yok, sessizce yenilenen deneme sürümleri yok."
+    }
+  },
+  "apps": {
+    "pulselog": {
+      "category": "Sağlık",
+      "short": "Tansiyon günlüğü",
+      "tagline": "Tansiyonunuzu saniyeler içinde kaydedin ve doktorunuzun okuyabileceği eğilimleri görün.",
+      "description": "Ölçümleri kaydedin, notlar ekleyin ve randevular için temiz bir PDF dışa aktarın. Her şey sunucularda değil, iPhone'unuzda saklanır."
+    },
+    "closetcraft": {
+      "category": "Yaşam Tarzı",
+      "short": "Dijital dolap ve kombin planlayıcı",
+      "tagline": "Sahip olduğunuz kıyafetleri gerçekten giyeceğiniz kombinlere dönüştürün.",
+      "description": "Gardırobunuzu kataloglayın, kombinler oluşturun ve unuttuğunuz parçaları yeniden keşfedin. Dolabınız gizli kalır."
+    },
+    "kanso": {
+      "category": "Finans",
+      "short": "Abonelik ve ücretsiz deneme takipçisi",
+      "tagline": "Her yenilemeyi ve ücretsiz denemeyi ücret kesilmeden önce yakalayın.",
+      "description": "Abonelikleri manuel ekleyin, her yenilemeden önce hatırlatıcı alın ve iptal ederek ne kadar tasarruf ettiğinizi görün. Banka girişi gerekmez.",
+      "highlightLabel": "Tasarrufu takip eder"
+    }
+  },
+  "toolsMeta": {
+    "blood-pressure-chart": {
+      "title": "Tansiyon tablosu ve kategori denetleyicisi",
+      "body": "Ölçümünüzün hangi aralığa girdiğini anlaşılır açıklamalarla görün."
+    },
+    "subscription-cost-calculator": {
+      "title": "Abonelik maliyeti hesaplayıcı",
+      "body": "Aboneliklerinizin yıllık gerçek maliyetini hesaplayın."
+    },
+    "free-trial-end-date": {
+      "title": "Ücretsiz deneme bitiş tarihi hesaplayıcı",
+      "body": "Bir denemenin ücretliye döneceği tam günü ve ne zaman iptal etmeniz gerektiğini bulun."
+    },
+    "cost-per-wear-calculator": {
+      "title": "Giyme başına maliyet hesaplayıcı",
+      "body": "Dolabınızdaki hangi kıyafetlerin yerini hak ettiğini hesaplayın."
+    }
+  },
+  "home": {
+    "seo": {
+      "title": "HelpfulBench: tek sefer ödediğiniz, sakin ve gizli iOS uygulamaları",
+      "description": "HelpfulBench; reklam ve hesap gerektirmeyen, verilerin cihazınızda kaldığı ve tek sefer ödediğiniz sakin iPhone uygulamaları geliştirir: PulseLog, ClosetCraft ve Kanso."
+    },
+    "heroBadge": "Bağımsız bir iOS stüdyosu",
+    "heroTitle": "Size saygı duyan, sakin ve gizli uygulamalar",
+    "heroSubtitle": "Reklam yok. Hesap yok. Tek seferlik ödeme.",
+    "seeOurApps": "Uygulamalarımızı görün",
+    "whyWeBuild": "Neden bu şekilde geliştiriyoruz",
+    "appsSection": {
+      "eyebrow": "Uygulamalarımız",
+      "title": "Günlük işler için üç küçük uygulama",
+      "intro": "Her biri tek bir işi iyi yapar, çevrimdışı çalışır ve çoğu aboneliğin birkaç aylık ücretinden daha uyguna gelir.",
+      "action": "Tüm uygulamalar"
+    },
+    "whySection": {
+      "eyebrow": "Neden uygulamalarımız",
+      "title": "Önünüze çıkmayan yazılımlar",
+      "intro": "Geliştirdiğimiz her şeyin arkasındaki üç söz.",
+      "pillars": [
+        {
+          "title": "Tasarımdan itibaren gizli",
+          "body": "Kayıtlarınız iPhone'unuzda yaşar. Oluşturulacak bir hesap ve verilerinizi gören hiçbir sunucumuz yoktur.",
+          "points": ["Kayıt veya e-posta yok", "Analitik veya izleyici yok", "İsteğe bağlı Face ID kilidi"]
+        },
+        {
+          "title": "Tek sefer ödeyin",
+          "body": "App Store'da tek bir dürüst fiyat. Ücretsiz başlangıç sürümleri ve ömür boyu Pro seçenekleriyle her güncelleme dahildir.",
+          "points": ["Family Sharing dahildir", "Ömür boyu ücretsiz güncellemeler", "Zorunlu abonelik yok"]
+        },
+        {
+          "title": "Gerçek sorunlar için üretildi",
+          "body": "Her uygulama, binlerce kullanıcı yorumunda incelediğimiz günlük bir sıkıntıdan doğar ve yalnızca onu çözmeye odaklanır.",
+          "points": ["Saniyeler içinde kaydedin", "Tamamen çevrimdışı çalışır", "Verilerinizi istediğiniz zaman dışa aktarın"]
+        }
+      ]
+    },
+    "toolsSection": {
+      "eyebrow": "Ücretsiz araçlar",
+      "title": "Tarayıcınızda çalışan pratik araçlar",
+      "intro": "Sağlık, para ve gardırop soruları için hızlı hesaplayıcılar ve tablolar. Kayıt gerekmez ve hiçbir şey kaydedilmez.",
+      "action": "Tüm ücretsiz araçlar"
+    },
+    "blogSection": {
+      "eyebrow": "Blogdan",
+      "title": "Sağlık, para ve daha az şeye sahip olma üzerine notlar",
+      "action": "Tüm yazılar"
+    }
+  },
+  "appsPage": {
+    "seo": {
+      "title": "iPhone Uygulamalarımız — PulseLog, ClosetCraft ve Kanso",
+      "description": "HelpfulBench'in sakin ve gizli tüm iPhone uygulamalarını keşfedin: PulseLog tansiyon günlüğü, ClosetCraft dijital gardırop ve Kanso abonelik ve deneme takipçisi."
+    },
+    "eyebrow": "iPhone Uygulamaları",
+    "title": "Reklamsız ve hesapsız geliştirilmiş üç odaklı uygulama",
+    "intro": "Her uygulama gerçek rutininizle deneyebilmeniz için ücretsiz başlar, her şeyi iPhone'unuzda saklar ve tek seferlik dürüst bir ömür boyu Pro kilidi sunar.",
+    "standardsEyebrow": "Her uygulamada bulunur",
+    "standardsTitle": "Stüdyomuzdaki aynı sessiz standartlar",
+    "ctaTitle": "Önce hangi araca ihtiyacınız olduğundan emin değil misiniz?",
+    "ctaBody": "Ücretsiz tarayıcı hesaplayıcılarımızdan birini deneyin — kayıt yok, veri kaydı yok.",
+    "ctaSecondary": "Ücretsiz araçlara göz atın"
+  },
+  "toolsPage": {
+    "seo": {
+      "title": "Ücretsiz Tarayıcı Araçları — Sağlık, Abonelik ve Gardırop Hesaplayıcıları",
+      "description": "Tamamen tarayıcınızda çalışan ücretsiz etkileşimli hesaplayıcılar: tansiyon kategorisi denetleyicisi, abonelik maliyeti hesaplayıcı, ücretsiz deneme bitiş tarihi hesaplayıcı ve giyme başına maliyet hesaplayıcı."
+    },
+    "eyebrow": "Ücretsiz Araçlar",
+    "title": "Doğrudan tarayıcınızda çalışan pratik hesaplayıcılar",
+    "intro": "Kayıt yok, e-posta duvarı yok ve girdiğiniz hiçbir şey kaydedilmez veya bir sunucuya gönderilmez.",
+    "badges": ["%100 ücretsiz", "Kayıt yok", "Tarayıcınızda çevrimdışı çalışır"],
+    "ctaTitle": "Bu araçları cebinizde ister misiniz?",
+    "ctaBody": "iPhone uygulamalarımız sıfır reklam ve sıfır hesapla hatırlatıcılar, çevrimdışı kayıtlar ve temiz dışa aktarımlar sunar.",
+    "ctaSecondary": "Tüm uygulamaları görün"
+  },
+  "comparePage": {
+    "seo": {
+      "title": "Uygulama Karşılaştırmaları — Satış Ortaklığı Yanlılığı Olmayan Dürüst Rehberler",
+      "description": "PulseLog, ClosetCraft ve Kanso'nun bulut sağlık uygulamaları, abonelikli dolaplar ve banka bağlantılı takipçilerle yan yana karşılaştırmaları."
+    },
+    "eyebrow": "Karşılaştır",
+    "title": "Bizi ne zaman seçmemeniz gerektiği dahil dürüst karşılaştırmalar",
+    "intro": "Her rehber; fiyatlandırmayı, gizliliği, çevrimdışı desteği ve rakiplerin gerçekten nerede daha uygun olduğunu açıkça ortaya koyar.",
+    "ctaTitle": "Kendiniz test etmeyi mi tercih edersiniz?",
+    "ctaBody": "Üç HelpfulBench uygulamasının da cömert ücretsiz sürümleri vardır — iPhone'unuzda hiç hesap açmadan deneyin.",
+    "ctaSecondary": "Uygulamalara göz atın"
+  },
+  "blogPage": {
+    "seo": {
+      "title": "Blog — Sağlık, Para ve Daha Az Şeye Sahip Olma Üzerine Notlar",
+      "description": "HelpfulBench'ten pratik ve sakin rehberler: doğru tansiyon ölçümü alma, unutulan abonelikleri denetleme ve kapsül gardırop oluşturma."
+    },
+    "eyebrow": "Blog",
+    "title": "Rehberler ve sakin fikirler",
+    "intro": "Sağlık takibi, tekrarlayan abonelik yükünü azaltma ve dolabınızdan daha fazla yararlanma üzerine pratik kontrol listeleri.",
+    "ctaTitle": "Gerçek günlük rutinler etrafında kuruldu",
+    "ctaBody": "Üç gizlilik odaklı iPhone uygulamamızı keşfedin — reklam yok, hesap yok, tek seferlik ödeme.",
+    "ctaSecondary": "Uygulamalara göz atın"
+  },
+  "aboutPage": {
+    "seo": {
+      "title": "HelpfulBench Hakkında — Uygulamaları Nasıl Geliştiriyoruz",
+      "description": "HelpfulBench; sıfır reklam, sıfır zorunlu hesap ve dürüst tek seferlik Pro fiyatlandırmasıyla sakin, yerel öncelikli iPhone araçları üreten bağımsız bir uygulama stüdyosudur."
+    },
+    "eyebrow": "Hakkında",
+    "title": "Dikkatinize saygı duyan küçük yazılımlar geliştiriyoruz",
+    "intro": "Her HelpfulBench uygulaması; kullanıcıların bıktığı sorunları doğrudan çözmek için tansiyon günlükleri, dijital dolaplar ve abonelik takipçileri gibi günlük araçlara yazılmış yüzlerce 1 yıldızlı ve 2 yıldızlı yorumun okunmasıyla başlar.",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Gerçek şikayetleri incele",
+        "body": "İnsanlar nadiren yapay zeka moda sözcüklerinin eksikliğinden şikayet eder. Tam ekran reklamlardan, zorunlu kayıtlardan ve temel araçlardaki ödeme duvarlarından şikayet ederler."
+      },
+      {
+        "step": "02",
+        "title": "Her şeyi cihazda tut",
+        "body": "Apple Vision, SwiftData ve HealthKit; OCR, arka plan kaldırma ve analizleri sıfır sunucuyla doğrudan iPhone'unuzda çalıştırmamızı sağlar."
+      },
+      {
+        "step": "03",
+        "title": "Dürüst sahiplik sun",
+        "body": "Gerçek iş akışını deneyebilmeniz için cömert ücretsiz sürümler ve Family Sharing özellikli tek seferlik ömür boyu Pro kilidi."
+      }
+    ],
+    "promisesTitle": "Dört sözümüz",
+    "appsTitle": "Stüdyomuzdaki uygulamalar",
+    "ctaTitle": "Sorularınız veya geri bildirimleriniz mi var?",
+    "ctaBody": "Bağımsız bir stüdyoyuz ve her mesajı bizzat okuyoruz.",
+    "ctaSecondary": "Bize ulaşın"
+  },
+  "contactPage": {
+    "seo": {
+      "title": "İletişim ve Destek — HelpfulBench",
+      "description": "Uygulama desteği, hata bildirimleri, karşılaştırma düzeltmeleri veya basın talepleri için HelpfulBench ile iletişime geçin."
+    },
+    "eyebrow": "İletişim",
+    "title": "Doğrudan ekiple konuşun",
+    "intro": "Her destek e-postasını, özellik isteğini ve karşılaştırma düzeltmesini bizzat okuyor ve 2 iş günü içinde yanıt veriyoruz.",
+    "supportCard": {
+      "title": "Uygulama desteği ve hata bildirimleri",
+      "body": "Bir şey yolunda görünmüyorsa uygulama adını, iPhone modelinizi ve iOS sürümünüzü yazın. Hesap kimliği gerekmez.",
+      "cta": "support@helpfulbench.com adresine e-posta gönderin"
+    },
+    "pressCard": {
+      "title": "Karşılaştırma düzeltmeleri ve basın",
+      "body": "Karşılaştırma rehberlerimizden birinde güncel olmayan bir rakip fiyatı veya özelliği mi gördünüz, yoksa bir inceleme mi yazıyorsunuz?",
+      "cta": "press@helpfulbench.com adresine e-posta gönderin"
+    },
+    "selfServiceTitle": "Uygulamaya göre hızlı self-servis destek",
+    "needHelpTitle": "Birebir yardıma mı ihtiyacınız var?",
+    "needHelpBody": "Doğrudan bize e-posta gönderin; iPhone modelinizi ve iOS sürümünüzü ekleyin. 2 iş günü içinde yanıt veririz.",
+    "emailSupportBtn": "{email} adresine e-posta gönderin",
+    "lookingForPrivacy": "Gizlilik ayrıntılarını mı arıyorsunuz?"
+  },
+  "pressPage": {
+    "seo": {
+      "title": "Basın Kiti — HelpfulBench",
+      "description": "HelpfulBench'i haber yapan gazeteciler ve inceleme yazarları için stüdyo tanıtım metni, uygulama bilgi sayfaları, fiyatlandırma ayrıntıları ve görsel kimlik öğeleri."
+    },
+    "eyebrow": "Basın kiti",
+    "title": "Basın ve medya kaynakları",
+    "introPrefix": "Gazetecilerin, bültenlerin ve inceleme yazarlarının PulseLog, ClosetCraft ve Kanso'yu konu alırken ihtiyaç duyduğu her şey. App Store promosyon kodları veya ekran görüntüleri için",
+    "introSuffix": "adresine e-posta gönderin.",
+    "boilerplateTitle": "Stüdyo tanıtım metni",
+    "boilerplateBody": "HelpfulBench; sıfır reklam, sıfır zorunlu hesap ve %100 cihaz içi veri depolama ile sakin günlük araçlar üreten bağımsız ve öz kaynaklı bir iOS uygulama stüdyosudur. Ürün yelpazesinde PulseLog (tansiyon günlüğü), ClosetCraft (gizli dijital dolap ve kombin planlayıcı) ve Kanso (abonelik ve ücretsiz deneme takipçisi) bulunur. Her uygulama, pratik bir ücretsiz sürümün yanı sıra Family Sharing destekli tek seferlik Ömür Boyu Pro yükseltmesi sunar.",
+    "factsTitle": "Uygulama bilgi sayfası",
+    "tableHeaders": {
+      "app": "Uygulama",
+      "category": "Kategori",
+      "platform": "Platform",
+      "pricing": "Fiyatlandırma",
+      "highlights": "Öne çıkanlar"
+    },
+    "brandMarksTitle": "Marka işaretleri ve uygulama simgeleri",
+    "wordmarkTitle": "HelpfulBench Kelime Logosu",
+    "wordmarkTokens": "Mürekkep #0F172A · Tuval #F6F8FB",
+    "iconSuffix": "{name} Simgesi"
+  },
+  "privacyPage": {
+    "seo": {
+      "title": "Gizlilik Politikası — HelpfulBench",
+      "description": "Web sitemiz ve iOS uygulamalarımız için HelpfulBench gizlilik sözü: sıfır izleyici, sıfır üçüncü taraf çerezi ve cihaz içi depolama."
+    },
+    "eyebrow": "Gizlilik",
+    "title": "HelpfulBench Gizlilik Politikası",
+    "intro": "İş modelimiz basit: Kişisel veriler veya reklam gösterimleri yerine anlaşılır iOS uygulamaları satıyoruz.",
+    "badges": ["Reklam SDK'sı yok", "Bu sitede izleme çerezi yok", "Uygulama kayıtları iPhone'unuzda kalır"],
+    "sections": [
+      {
+        "title": "Bu web sitesi ve tarayıcı araçları",
+        "body": "helpfulbench.com üçüncü taraf reklam izleyicileri, davranışsal profilleme betikleri veya istilacı çerezler kullanmaz. Ücretsiz web hesaplayıcılarımıza yazdığınız her şey (tansiyon ölçümleri, abonelikler, deneme tarihleri veya kıyafet maliyetleri) yerel olarak tarayıcınızda çalışır ve sekmeyi kapattığınızda ya da yenilediğinizde temizlenir."
+      },
+      {
+        "title": "E-posta yazışmaları",
+        "body": "Destek veya basın talepleri için support@helpfulbench.com adresine e-posta gönderirseniz, e-posta adresinizi yalnızca mesajınızı yanıtlamak için kullanırız; asla paylaşmaz veya satmayız."
+      },
+      {
+        "title": "Uygulamalara özel gizlilik politikaları",
+        "body": "Her iOS uygulamasının cihaz içi depolama, Apple Vision taraması, HealthKit ve StoreKit satın alımlarını kapsayan kendi App Store gizlilik politikası vardır:"
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Bu sayfa bulunamadı",
+    "body": "Bağlantı taşınmış veya yanlış yazılmış olabilir. Aşağıdan uygulamalarımızı veya ücretsiz araçlarımızı keşfedebilirsiniz.",
+    "backHome": "Ana sayfaya dön",
+    "browseApps": "Uygulamalara göz atın",
+    "freeTools": "Ücretsiz araçlar"
+  },
+  "toolWidgets": {
+    "bloodPressure": {
+      "cats": {
+        "normal": { "label": "Normal", "sys": "120'den düşük", "join": "ve", "dia": "80'den düşük" },
+        "elevated": { "label": "Yükselmiş", "sys": "120–129", "join": "ve", "dia": "80'den düşük" },
+        "stage1": { "label": "Yüksek: Evre 1", "sys": "130–139", "join": "veya", "dia": "80–89" },
+        "stage2": { "label": "Yüksek: Evre 2", "sys": "140 veya üzeri", "join": "veya", "dia": "90 veya üzeri" },
+        "crisis": { "label": "Şiddetli (kriz aralığı)", "sys": "180'den yüksek", "join": "ve/veya", "dia": "120'den yüksek" }
+      },
+      "chartAria": "Kan basıncı kategorilerine göre {sys}/{dia} mmHg ölçümünü gösteren grafik",
+      "chartAriaDefault": "Kan basıncı kategori grafiği",
+      "diastolicAxis": "Diyastolik (küçük tansiyon)",
+      "systolicCaption": "Dikey eksende mmHg cinsinden sistolik (büyük tansiyon)",
+      "sysLabel": "Sistolik (büyük)",
+      "diaLabel": "Diyastolik (küçük)",
+      "ageLabel": "Yaş (isteğe bağlı)",
+      "mmHg": "mmHg",
+      "yearsUnit": "Yaş",
+      "tableCaption": "Yetişkinler (18+) için kan basıncı tablosu",
+      "colCategory": "Kategori",
+      "colSystolic": "Sistolik",
+      "colCombinedWith": "Birlikte",
+      "colDiastolic": "Diyastolik",
+      "sourceNote": "Kaynak: 2017 ACC/AHA kılavuz kategorileri. İki değer farklı kategorilere düşerse daha yüksek olan kategori geçerlidir.",
+      "yourReading": "Ölçümünüz",
+      "invalidHint": "Cihazınızdaki her iki sayıyı da girin. Büyük sayı küçük sayıdan yüksek olmalıdır.",
+      "headlineEmpty": "Kategorisini görmek için yukarıya bir ölçüm girin.",
+      "headlineCrisis": "{sys}/{dia} şiddetli aralıktadır. Belirtileri hemen kontrol edin.",
+      "headlineNormal": "{sys}/{dia} mmHg yetişkinler için {category} aralığındadır.",
+      "insightCrisis": "Göğüs ağrısı, nefes darlığı, sırt ağrısı, uyuşma, güçsüzlük, görme değişiklikleri veya konuşma güçlüğü varsa hemen acil servisi arayın. Aksi halde beş dakika bekleyip tekrar ölçün; hala bu kadar yüksekse derhal doktorunuzla iletişime geçin.",
+      "insightSplit": "Büyük tansiyonunuz {sCat} aralığında, küçük tansiyonunuz ise {dCat} aralığındadır. İkisi farklı olduğunda daha yüksek olan kategori geçerlidir.",
+      "insightNotDiagnosis": "Tek bir ölçüm tanı değildir. Kan basıncı gün içinde değişir; bu nedenle doktorlar farklı günlerde alınan birkaç ölçümün ortalamasına bakar.",
+      "insightPosture": "Sırtınız destekli, ayaklarınız yere düz basar şekilde beş dakika sessizce oturun; manşonu çıplak üst kolunuza kalp hizasında takın.",
+      "insightChild": "Bu kategoriler yetişkinler içindir. Çocuklar ve gençler yaş, cinsiyet ve boya dayalı persentil tablolarıyla değerlendirilir; bu nedenle bir çocuk doktoruna danışın.",
+      "insightAdultAge": "{age} yaş dahil tüm yetişkin yaş gruplarında aynı kategoriler geçerlidir. Doktorunuz sağlık durumunuza göre kişisel bir hedef belirleyebilir.",
+      "insightTalkDoctor": "Ölçümleriniz düzenli olarak bu aralıktaysa, bunun sizin için ne anlama geldiğini doktorunuzla görüşün."
+    },
+    "subscriptionCalc": {
+      "cycles": {
+        "weekly": "Haftalık",
+        "monthly": "Aylık",
+        "quarterly": "3 ayda bir",
+        "yearly": "Yıllık"
+      },
+      "quickAdd": ["Video akışı", "Müzik", "Bulut depolama", "Haber", "Fitness", "VPN", "Oyun", "Yemek paketi"],
+      "examples": ["Video akışı", "Müzik", "Bulut depolama", "Haber uygulaması", "Fitness uygulaması", "Fotoğraf düzenleyici"],
+      "colService": "Hizmet",
+      "colPrice": "Fiyat",
+      "colBilled": "Faturalandırma",
+      "colFreeTrial": "Ücretsiz deneme",
+      "serviceNameAria": "{index}. hizmet adı",
+      "servicePlaceholder": "örn. Video akışı",
+      "priceAria": "{name} fiyatı",
+      "serviceFallback": "Hizmet {index}",
+      "cycleAria": "{name} faturalandırma döngüsü",
+      "trialOn": "Deneme",
+      "trialOff": "Deneme yok",
+      "removeAria": "{name} öğesini kaldır",
+      "trialEndsLabel": "Deneme bitişi",
+      "convertsSingle": "{days} gün içinde ücretliye döner",
+      "convertsPlural": "{days} gün içinde ücretliye döner",
+      "addButton": "Abonelik ekle",
+      "clearAll": "Tümünü temizle",
+      "resetExample": "Örneği sıfırla",
+      "quickAddLabel": "Hızlı ekle",
+      "youSpendAbout": "Yaklaşık harcamanız",
+      "perYearUnit": "/ yıl",
+      "emptyHint": "Toplamınızı görmek için bir hizmet ve fiyatını ekleyin.",
+      "monthlyDailyLine": "Aylık {monthly} · Günlük {daily}",
+      "unnamed": "Adsız",
+      "trialTag": "deneme",
+      "perYrShort": "{amount}/yıl",
+      "moreItems": "+ {count} daha",
+      "saveTrialsSingle": "{count} denemenizi ücretliye dönmeden iptal ederek yılda {amount} tasarruf edin.",
+      "saveTrialsPlural": "{count} denemenizi ücretliye dönmeden iptal ederek yılda {amount} tasarruf edin.",
+      "mobileSummary": "{monthly}/ay · {yearly}/yıl",
+      "headlineEmpty": "Paranızın nereye gittiğini görmek için yukarıya aboneliklerinizi ekleyin.",
+      "headlineFull": "Bu yılda {yearly} ediyor",
+      "headlineFullWithTrialsSingle": "Bu yılda {yearly} ediyor — ve {count} deneme önümüzdeki 30 gün içinde bitiyor.",
+      "headlineFullWithTrialsPlural": "Bu yılda {yearly} ediyor — ve {count} deneme önümüzdeki 30 gün içinde bitiyor.",
+      "insightTrialsSingle": "{count} ücretsiz deneme önümüzdeki 30 gün içinde bitiyor. Ücretliye dönerse bu yılda {amount} ekler.",
+      "insightTrialsPlural": "{count} ücretsiz deneme önümüzdeki 30 gün içinde bitiyor. Ücretliye dönerlerse bu yılda {amount} ekler.",
+      "insightBiggest": "En büyük maliyetiniz yılda {amount} ile {name}.",
+      "insightUnnamedService": "adsız bir hizmet",
+      "insightWeekly": "Haftalık ödemeler birikir: haftalık {weekPrice}, aylık {monthPrice} eder.",
+      "insightYearly": "Yıllık planlar tek seferde daha büyük bir tutarla yenilenir. Sürprizle karşılaşmamak için tarihleri not edin.",
+      "insightCheckStatements": "Buradaki fiyatlar sizin girdiklerinizdir. Eksik bir şey olup olmadığını görmek için App Store ve banka ekstrelerinizi kontrol edin."
+    },
+    "freeTrial": {
+      "presets": {
+        "3d": "3 gün",
+        "7d": "7 gün",
+        "14d": "14 gün",
+        "30d": "30 gün",
+        "1m": "1 ay",
+        "custom": "Özel gün"
+      },
+      "channels": {
+        "apple": {
+          "label": "Apple App Store",
+          "note": "Apple, yenileme saatinden en az 24 saat önce iptal edilmesini şart koşar."
+        },
+        "google": {
+          "label": "Google Play",
+          "note": "Otomatik ücretlendirmeyi önlemek için deneme bitmeden en az 24 saat önce iptal edin."
+        },
+        "web": {
+          "label": "Doğrudan web sitesi",
+          "note": "Bir gün erken iptal etmek, UTC saat dilimi kaymalarına karşı korur."
+        }
+      },
+      "serviceLabel": "Hizmet adı (isteğe bağlı)",
+      "servicePlaceholder": "örn. Yayın veya yapay zeka uygulaması",
+      "startDateLabel": "Deneme başlangıç tarihi",
+      "trialLengthLabel": "Deneme süresi",
+      "customDaysLabel": "Gün sayısı",
+      "channelLabel": "Kayıt olduğunuz yer",
+      "priceLabel": "Deneme sonrası fiyat (isteğe bağlı)",
+      "priceHint": "Yenileme maliyetini tahmin etmek için kullanılır",
+      "priceAria": "Deneme sonrası fiyat",
+      "safeCancelDate": "Güvenli son iptal tarihi",
+      "safeCancelFallbackLabel": "Güvenli iptal tarihi",
+      "safeCancelFallbackHint": "Bir deneme başlangıç tarihi seçin.",
+      "daysFromTodaySingle": "Bugünden {days} gün sonra",
+      "daysFromTodayPlural": "Bugünden {days} gün sonra",
+      "cancelToday": "Yenilemeyi önlemek için bugün iptal edin",
+      "passedDaysAgoSingle": "{days} gün önce geçti",
+      "passedDaysAgoPlural": "{days} gün önce geçti",
+      "convertsOn": "Ücretliye dönüşüm tarihi",
+      "chargeIfForgotten": "Unutulursa kesilecek tutar",
+      "downloadIcsBtn": "Takvim hatırlatıcısını indir (.ics)",
+      "icsFallbackName": "Ücretsiz deneme",
+      "icsSummary": "{name} ücretsiz denemesini yenilenmeden iptal et",
+      "icsDescription": "Deneme bitişi: {date}. {note}",
+      "fallbackService": "bu deneme",
+      "headlineUrgent": "{name} için hemen iptal edin — yenileme aralığı şimdiden geldi.",
+      "headlineSafe": "{name} için en geç {date} tarihinde veya öncesinde iptal edin.",
+      "insightTimeline": "Denemeniz {startDate} tarihinde başlar ve {endDate} tarihinde otomatik olarak ücretliye döner.",
+      "insightIphoneKeep": "iPhone'da ücretsiz denemeyi hemen iptal ettiğinizde erişim genellikle deneme bitiş tarihine kadar devam eder — onay ekranını kontrol edin.",
+      "insightAvoidCharge": "{cancelBy} tarihinden önce iptal etmek otomatik {amount} ücretlendirmesini önler.",
+      "insightEnterPrice": "Unutmanın ne kadara mal olacağını görmek için yukarıya deneme sonrası fiyatı girin."
+    },
+    "costPerWear": {
+      "examples": ["Yün kaban", "Parti üstü", "Günlük spor ayakkabı"],
+      "colItem": "Parça",
+      "colPricePaid": "Ödenen fiyat",
+      "colWearsMonth": "Giyme / ay",
+      "colYearsKept": "Kullanım yılı",
+      "itemFallback": "Parça {index}",
+      "itemNameAria": "{index}. parça adı",
+      "itemPlaceholder": "örn. Kot ceket",
+      "removeAria": "{name} öğesini kaldır",
+      "priceAria": "{name} ödenen fiyat",
+      "wearsAria": "{name} aylık giyme sayısı",
+      "yearsAria": "{name} kullanım yılı",
+      "mobileHint": "Fiyat · aylık giyme · kullanım yılı",
+      "addButton": "Parça ekle",
+      "resetExample": "Örneği sıfırla",
+      "tip": "İpucu: karşılaştırmak için birkaç parça ekleyin. Sonucunu görmek için bir satır seçin.",
+      "thisItem": "Bu parça",
+      "itemCosts": "{name} maliyeti",
+      "perWearUnit": "giyme başına",
+      "wearsSummarySingle": "{years} yılda {price} için {wears} kez giyildi",
+      "wearsSummaryPlural": "{years} yılda {price} için {wears} kez giyildi",
+      "comparedLabel": "Karşılaştırılanlar, en düşük giyme maliyetinden başlayarak",
+      "unnamed": "Adsız",
+      "emptyLabel": "Giyme başına maliyet",
+      "emptyHint": "Bir fiyat ve ne sıklıkla giydiğinizi girin.",
+      "mobileSummary": "{name}: giyme başına {cpw}",
+      "mobileItemFallback": "Parça",
+      "headlineEmpty": "Giyme başına maliyetini görmek için yukarıya bir kıyafet ekleyin.",
+      "headlineResult": "{name} parçanız her giydiğinizde {cpw} maliyete geliyor.",
+      "headlineItemFallback": "parça",
+      "insightDropBelow1Single": "{count} kez daha giyerseniz giyme başına maliyet $1'ın altına düşer.",
+      "insightDropBelow1Plural": "{count} kez daha giyerseniz giyme başına maliyet $1'ın altına düşer.",
+      "insightMatchBest": "Giyme başına {bestCpw} olan {bestName} ile eşleşmek için bunu toplamda {need} kez giymeniz gerekir.",
+      "insightBestFallback": "en iyi fiyat-performans parçanız",
+      "insightDoubleYears": "{years} yıl yerine {yearsDouble} yıl kullanmak maliyeti yarıya indirip giyme başına {halfCpw} yapar.",
+      "insightIgnoreCare": "Giyme başına maliyet bakım ve onarımları içermez. Daha tam bir tablo için bunları fiyata ekleyin."
+    }
+  }
+}

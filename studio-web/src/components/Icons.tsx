@@ -129,6 +129,18 @@ export const ChevronLeftIcon = (p: P) => (
     <path d="M14.5 6l-6 6 6 6" />
   </svg>
 )
+export const ChevronDownIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M6.5 9.5l5.5 5.5 5.5-5.5" />
+  </svg>
+)
+export const GlobeIcon = (p: P) => (
+  <svg {...base(p)}>
+    <circle cx="12" cy="12" r="9" />
+    <ellipse cx="12" cy="12" rx="4" ry="9" />
+    <path d="M3.5 9.5h17M3.5 14.5h17" />
+  </svg>
+)
 export const CameraIcon = (p: P) => (
   <svg {...base(p)}>
     <path d="M4 8.5A1.5 1.5 0 015.5 7h2l1.5-2.5h6L16.5 7h2A1.5 1.5 0 0120 8.5v9a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 17.5v-9z" />

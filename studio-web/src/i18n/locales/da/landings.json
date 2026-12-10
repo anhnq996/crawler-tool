@@ -1,0 +1,585 @@
+{
+  "pulselog": {
+    "seo": {
+      "title": "Blodtryksmåler-log og dagbog til iPhone | PulseLog",
+      "description": "PulseLog er en privat blodtryksdagbog til iPhone. Log målinger på få sekunder, scan skærmen på din måler, og del en lægeklar PDF. Ingen reklamer, ingen konto, betal én gang."
+    },
+    "hero": {
+      "title": "Blodtryksdagbog og log til iPhone",
+      "subtitle": "Log målinger på få sekunder, scan skærmen på din manchet-måler, og del en lægeklar PDF. Ingen reklamer, ingen konto.",
+      "trust": ["Gratis at hente", "Pro koster $12.99 én gang", "Data bliver på din iPhone"]
+    },
+    "pain": {
+      "eyebrow": "Hvorfor PulseLog",
+      "title": "Træt af papirlapper og apps fyldt med reklamer?",
+      "intro": "At føre blodtryksdagbog bør tage få sekunder, ikke kræve viljestyrke.",
+      "fixLabel": "Med PulseLog",
+      "items": [
+        {
+          "pain": "Papirskemaer bliver plettede, væk eller glemt derhjemme på dagen for lægebesøget.",
+          "fix": "Hver måling gemmes med tidspunkt, arm og noter og er klar til at blive delt som PDF."
+        },
+        {
+          "pain": "Gratis måleapps gemmer dine tal bag bannerreklamer og konstante opgraderingspåmindelser.",
+          "fix": "Aldrig reklamer. Grundlæggende logning er gratis, og Pro er ét engangskøb på $12.99, som du beholder for altid."
+        },
+        {
+          "pain": "Mange apps tvinger dig til at oprette en konto og uploade dine helbredsdata til deres servere.",
+          "fix": "Slet ingen konto. Målingerne bliver på din iPhone, medmindre du selv vælger at dele dem."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Funktioner",
+      "title": "Alt, hvad du behøver til en overskuelig blodtryksoversigt",
+      "intro": "Fem ting, PulseLog gør godt — og intet, der kommer i vejen.",
+      "items": [
+        {
+          "eyebrow": "Hurtig registrering",
+          "tag": "Pro",
+          "title": "Scan din måler",
+          "body": "Ret kameraet mod skærmen på din blodtryksmåler. PulseLog aflæser systolisk, diastolisk og puls på omkring et sekund, og du bekræfter, før målingen gemmes.",
+          "points": [
+            "Virker med de fleste digitale målere",
+            "Behandles på enheden; fotos gemmes aldrig",
+            "Manuel indtastning er altid ét tryk væk"
+          ]
+        },
+        {
+          "eyebrow": "Deling",
+          "tag": "Pro",
+          "title": "Lægeklar PDF-rapport",
+          "body": "Gør ugers målinger til et overskueligt sammendrag på én side, som din læge kan danne sig overblik over på et minut — med gennemsnit, graf og hele måletabellen.",
+          "points": [
+            "Vælg ethvert datointerval",
+            "Send via Mail, AirDrop eller udskriv",
+            "Inkluderer dine noter og armposition"
+          ]
+        },
+        {
+          "eyebrow": "Indsigter",
+          "tag": "Pro",
+          "title": "Morgen- vs. aftentendenser",
+          "body": "Blodtrykket ændrer sig ofte i løbet af dagen. Se dine morgen- og aftengennemsnit side om side, og hvordan de udvikler sig fra måned til måned.",
+          "points": [
+            "Tydelige 7-, 30- og 90-dages visninger",
+            "Letforståelige opsummeringer",
+            "Farver følger standardintervaller"
+          ]
+        },
+        {
+          "eyebrow": "Husstand",
+          "tag": "Pro",
+          "title": "Familieprofiler",
+          "body": "Registrer målinger for en partner eller forælder på samme iPhone. Hver profil har sin egen historik, påmindelser og rapporter.",
+          "points": [
+            "Ubegrænsede profiler",
+            "Separate PDF-rapporter",
+            "Hurtigt skift fra skærmen I dag"
+          ]
+        },
+        {
+          "eyebrow": "Integrationer",
+          "tag": "",
+          "title": "Synkronisering med Apple Sundhed",
+          "body": "Læs og skriv valgfrit blodtryk og puls med Apple Sundhed, så målinger fra andre apps og enheder samles ét sted.",
+          "points": [
+            "Slået fra, indtil du selv aktiverer det",
+            "Vælg præcist, hvad der skal deles",
+            "Gratis for alle"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Skærmbilleder",
+      "title": "Et nærmere kig på PulseLog",
+      "intro": "Rolige skærme, store tal og intet, du skal lede længe efter.",
+      "items": [
+        { "title": "I dag", "caption": "Din seneste måling og ugens spænd ved første øjekast." },
+        { "title": "Scan", "caption": "Aflæs en måling direkte fra din blodtryksmåler." },
+        { "title": "Tendenser", "caption": "Morgen- og aftengennemsnit side om side." },
+        { "title": "Rapport", "caption": "En lægeklar PDF for ethvert datointerval." },
+        { "title": "Familie", "caption": "Separate profiler på én iPhone." },
+        { "title": "Apple Sundhed", "caption": "Valgfri tovejssynkronisering under din kontrol." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Priser",
+      "title": "Gratis at starte. Betal én gang for Pro.",
+      "intro": "Intet abonnement, ingen prøveperiode, der fornyes i det skjulte, og ingen reklamer i nogen af versionerne.",
+      "note": "Pro er et engangskøb i appen med Family Sharing. Alle fremtidige opdateringer er inkluderet.",
+      "plans": [
+        {
+          "name": "Gratis",
+          "price": "$0",
+          "cadence": "for altid",
+          "description": "Alt, hvad du behøver til at føre en pålidelig daglig dagbog.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Hent appen, og begynd at logge med det samme.",
+          "features": [
+            "Ubegrænsede manuelle målinger",
+            "Dagens overblik og 30-dages grafer",
+            "Synkronisering med Apple Sundhed",
+            "Face ID-lås",
+            "Ingen reklamer, ingen konto"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$12.99",
+          "cadence": "én gang, for livstid",
+          "description": "Hurtigere registrering og rapporter til lægebesøg.",
+          "featuresLabel": "Alt i Gratis, plus:",
+          "tag": "Livstid",
+          "ctaNote": "Lås Pro op inde i appen, når du har hentet den.",
+          "features": [
+            "Scan din blodtryksmåler",
+            "Lægeklare PDF-rapporter",
+            "Morgen- vs. aftentendenser",
+            "Familieprofiler",
+            "Fuld historik og CSV-eksport"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Sammenlign",
+      "title": "PulseLog vs. typiske blodtryksapps",
+      "intro": "Sådan klarer PulseLog sig mod reklamefinansierede og abonnementsbaserede apps i App Store.",
+      "caption": "PulseLog sammenlignet med typiske apps til blodtrykslogning",
+      "linkLabel": "Læs hele sammenligningen",
+      "columnNames": ["PulseLog", "Typiske BT-apps"],
+      "columnNotes": ["", "Reklamefinansieret eller abonnement"],
+      "rows": [
+        { "label": "Reklamer", "cells": ["Aldrig nogensinde", "Almindeligt i gratisversioner"] },
+        { "label": "Konto påkrævet", "cells": ["Ingen konto", "Som regel påkrævet"] },
+        { "label": "Læge-PDF-rapport", "cells": ["Inkluderet i Pro", "Ofte kun med abonnement"] },
+        { "label": "Pris", "cells": ["Gratis, eller $12.99 én gang", "$3–10 pr. måned"] }
+      ]
+    },
+    "faq": {
+      "title": "Spørgsmål om PulseLog — besvaret",
+      "intro": "Ærlige svar om, hvad PulseLog kan og ikke kan.",
+      "items": [
+        {
+          "q": "Kan min iPhone måle blodtryk?",
+          "a": "Nej. En iPhone kan ikke selv måle blodtryk, og apps, der påstår at kunne gøre det med kameraet eller en finger på linsen, er ikke præcise. Nogle smartwatches kan advare om tegn på forhøjet blodtryk, men de giver ikke en egentlig måling. Til rigtige tal skal du bruge en valideret overarmsmanchet. PulseLog hjælper dig med at registrere, scanne og forstå målingerne fra den måler."
+        },
+        {
+          "q": "Er PulseLog gratis?",
+          "a": "Ja. Manuel logning, grafer, synkronisering med Apple Sundhed og Face ID-lås er gratis og helt uden reklamer. PulseLog Pro er et engangskøb på $12.99, der tilføjer skærmscanning, lægeklare PDF-rapporter, morgen- vs. aftentendenser og familieprofiler. Det er ikke et abonnement, og Family Sharing understøttes."
+        },
+        {
+          "q": "Skal jeg bruge en konto, og hvor gemmes mine data?",
+          "a": "Ingen konto er nødvendig. Dine målinger gemmes på din iPhone. Hvis du slår iCloud-sikkerhedskopiering til, krypteres de på din egen iCloud-konto, som vi ikke har adgang til. Vi driver ingen servere, der indsamler dine helbredsdata."
+        },
+        {
+          "q": "Hvilke blodtryksmålere virker med scanning?",
+          "a": "Scanning virker med de fleste digitale målere, der viser systolisk, diastolisk og puls på en almindelig skærm. PulseLog aflæser tallene på din enhed og beder dig altid bekræfte, før de gemmes. Du kan også indtaste en måling manuelt med et par tryk."
+        },
+        {
+          "q": "Kan jeg dele mine målinger med min læge?",
+          "a": "Ja. PulseLog Pro laver en overskuelig PDF med dine gennemsnit, opdeling på morgen vs. aften, en graf og en komplet tabel over målinger for ethvert datointerval. Send den via e-mail, AirDrop eller udskriv den før din konsultation."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Begynd din blodtryksdagbog i dag",
+      "body": "Gratis at hente. Opgrader til Pro én gang for $12.99, og behold det for altid.",
+      "secondaryLabel": "Se priser"
+    },
+    "disclaimer": {
+      "title": "Medicinsk ansvarsfraskrivelse.",
+      "body": "PulseLog er ikke medicinsk udstyr og måler ikke blodtryk. Det er et logværktøj til målinger taget med en separat blodtryksmåler og er ikke beregnet til at diagnosticere, behandle, helbrede eller forebygge nogen sygdom. Tal altid med en kvalificeret sundhedsfaglig person om dine målinger, og før du ændrer medicin eller behandling. Hvis du tror, du står i en akut medicinsk nødsituation, skal du ringe til det lokale alarmnummer."
+    },
+    "schemaDescription": "Privat blodtryksdagbog og log til iPhone."
+  },
+  "closetcraft": {
+    "seo": {
+      "title": "Digital garderobe og outfitplanlægger til iPhone — Privat, ingen reklamer | ClosetCraft",
+      "description": "Organiser din garderobe med gratis lokal baggrundsfjernelse, smarte outfitforslag, brugskalender og pakkelister til rejser. Intet socialt feed, ingen reklamer."
+    },
+    "hero": {
+      "title": "Digital garderobe og outfitplanlægger — privat, uden reklamer",
+      "subtitle": "Tag billeder af dit tøj, få skarpe fritlægninger gratis på din iPhone, byg outfits og pak til rejser. Intet socialt feed, ingen konto.",
+      "trust": ["Gratis baggrundsfjernelse", "Intet socialt feed", "Pro koster $19.99 én gang"]
+    },
+    "pain": {
+      "eyebrow": "Hvorfor ClosetCraft",
+      "title": "Garderobeapps bør ikke føles som sociale medier",
+      "intro": "Din garderobe er personlig. At vælge tøj bør være roligt, hurtigt og frit for feeds eller kreditgrænser.",
+      "fixLabel": "Med ClosetCraft",
+      "items": [
+        {
+          "pain": "Andre garderobeapps låser baggrundsfjernelse bag credits eller månedlige abonnementer.",
+          "fix": "Ubegrænset baggrundsfjernelse på enheden er gratis for altid på din iPhone."
+        },
+        {
+          "pain": "Mange tøjapps presser influencer-feeds, shoppinglinks og larmende notifikationer igennem.",
+          "fix": "Intet socialt feed, ingen reklamer og ingen konti. Kun det tøj, du allerede ejer."
+        },
+        {
+          "pain": "Man ender nemt med at gå i de samme 10 stykker tøj, mens halvdelen af skabet samler støv.",
+          "fix": "Beregning af pris pr. brug og påmindelser om ubrugt tøj hjælper dig med at rotere og genopdage glemte favoritter."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Funktioner",
+      "title": "Alt, hvad du behøver for at bruge mere af det, du ejer",
+      "intro": "Fem rolige værktøjer bygget op omkring din virkelige garderobe.",
+      "items": [
+        {
+          "eyebrow": "AI på enheden",
+          "tag": "",
+          "title": "Gratis baggrundsfjernelse",
+          "body": "Tag et billede af et stykke tøj på sengen eller en bøjle. ClosetCraft fjerner baggrunden direkte på din iPhone og registrerer automatisk den dominerende farve.",
+          "points": [
+            "Ubegrænsede fritlægninger i gratisversionen",
+            "Ingen cloud-uploads eller AI-credits",
+            "Virker helt offline"
+          ]
+        },
+        {
+          "eyebrow": "Outfitidéer",
+          "tag": "",
+          "title": "Smart forslagsgiver med accessories",
+          "body": "Vælg årstid og anledning, fastgør ét stykke tøj, du vil have på, og bland kombinationer fra dit rene tøj — inklusive tasker, sko og smykker.",
+          "points": [
+            "Fastgør et stykke tøj, og byg sæt omkring det",
+            "Springer tøj markeret til vask over",
+            "Slå accessories til eller fra"
+          ]
+        },
+        {
+          "eyebrow": "Lookbook",
+          "tag": "",
+          "title": "Frit outfitlærred",
+          "body": "Placer fritlægninger frit som i et digitalt magasinlayout. Træk, knib for at skalere, roter og juster lagrækkefølgen uden modstand.",
+          "points": [
+            "Blød lagdeling og rotation",
+            "Gem sæt efter anledning og årstid",
+            "Genbrug gemte outfits i din kalender"
+          ]
+        },
+        {
+          "eyebrow": "Kalender og rejse",
+          "tag": "Pro til rejser",
+          "title": "Brugskalender og rejsepakning",
+          "body": "Log morgen-, dags-, aften- eller træningsoutfits i kalenderen. Til rejser vælger du dine outfits og får automatisk en samlet pakkeliste uden dubletter.",
+          "points": [
+            "Flere outfits pr. dag",
+            "Tæller automatisk brug for hvert stykke tøj",
+            "Viser, hvor mange outfits hver del indgår i"
+          ]
+        },
+        {
+          "eyebrow": "Garderobetal",
+          "tag": "Pro",
+          "title": "Pris pr. brug og ubrugt tøj",
+          "body": "Se garderobens samlede værdi, dine bedste køb og tøj, der har ligget urørt i 90 dage, så du ved, hvad du bør tage på næste gang — eller give videre.",
+          "points": [
+            "Rangliste over pris pr. brug",
+            "Fordeling efter kategori og farvepalette",
+            "Automatiske lokale snapshots og JSON-backup"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Skærmbilleder",
+      "title": "Inde i ClosetCraft",
+      "intro": "Varme, rolige skærme designet til at sætte dit tøj i fokus.",
+      "items": [
+        { "title": "Garderobe", "caption": "Gennemse rene fritlægninger efter kategori, årstid eller vasketøjsstatus." },
+        { "title": "Fritlægning", "caption": "Baggrundsfjernelse på enheden uden uploads." },
+        { "title": "Forslag", "caption": "Fastgør en favorit, og få blandede outfitidéer." },
+        { "title": "Lærred", "caption": "Sammensæt, roter og skaler outfits helt naturligt." },
+        { "title": "Rejsepakning", "caption": "Pakkelister uden dubletter bygget direkte ud fra dine outfits." },
+        { "title": "Indsigt", "caption": "Følg pris pr. brug, og opdag overset tøj." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Priser",
+      "title": "Generøs gratisversion. Betal én gang for Pro.",
+      "intro": "Start med at katalogisere din garderobe gratis. Opgrader én gang, hvis du vil have ubegrænset tøj og rejsepakning.",
+      "note": "Livstids-Pro er ét engangskøb i appen med Family Sharing. Alle fremtidige opdateringer er inkluderet.",
+      "plans": [
+        {
+          "name": "Gratis",
+          "price": "$0",
+          "cadence": "for altid",
+          "description": "Alt, hvad du skal bruge for at digitalisere en kapsel- eller hverdagsgarderobe.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Hent appen, og fotografer dine første dele med det samme.",
+          "features": [
+            "Op til 60 stykker tøj og 25 outfits",
+            "Ubegrænset gratis baggrundsfjernelse",
+            "Smart outfitforslag og lærred",
+            "Brugskalender og CSV-eksport",
+            "Ingen reklamer, ingen konto"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$19.99",
+          "cadence": "én gang, for livstid",
+          "description": "Skabt til hele garderober og dem, der rejser ofte.",
+          "featuresLabel": "Alt i Gratis, plus:",
+          "tag": "Livstid",
+          "ctaNote": "Eller $9.99/år, hvis du foretrækker det. Family Sharing er inkluderet i Livstid.",
+          "features": [
+            "Ubegrænset antal tøjdele og outfits",
+            "Smarte pakkelister til rejser",
+            "Fuld indsigt i pris pr. brug og ubrugt tøj",
+            "Widgets på Hjemmeskærmen",
+            "Fuld JSON-backup og gendannelse"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Sammenlign",
+      "title": "ClosetCraft vs. garderobeapps med abonnement",
+      "intro": "Derfor udelod vi sociale feeds, cloud-binding og kreditmure.",
+      "caption": "ClosetCraft sammenlignet med typiske sociale og abonnementsbaserede garderobeapps",
+      "linkLabel": "Læs hele sammenligningen",
+      "columnNames": ["ClosetCraft", "Typiske garderobeapps"],
+      "columnNotes": ["", "Social eller abonnement"],
+      "rows": [
+        { "label": "Baggrundsfjernelse", "cells": ["Gratis og ubegrænset på enheden", "Credits eller Pro-abonnement"] },
+        { "label": "Socialt feed / reklamer", "cells": ["Aldrig nogensinde", "Feeds, shoppingslinks eller reklamer"] },
+        { "label": "Konto påkrævet", "cells": ["Ingen konto", "Som regel påkrævet"] },
+        { "label": "Pris", "cells": ["Gratis, eller $19.99 én gang", "$5–15 pr. måned"] }
+      ]
+    },
+    "faq": {
+      "title": "Spørgsmål om ClosetCraft — besvaret",
+      "intro": "Lige ud ad landevejen-svar om privatliv, baggrundsfjernelse og priser.",
+      "items": [
+        {
+          "q": "Bliver billederne af mit tøj uploadet til en server?",
+          "a": "Nej. Baggrundsfjernelse kører direkte på din iPhone med Apple Vision. Dine billeder og outfitplaner bliver på din enhed og rører aldrig vores servere."
+        },
+        {
+          "q": "Hvor god er den gratis baggrundsfjernelse?",
+          "a": "Den bruger den indbyggede motivisolering i iOS, så trøjer, skjorter, sko og tasker fritlægges rent på cirka et sekund uden cloud-credits eller vandmærker. Du kan altid beholde originalbilledet, hvis du foretrækker det."
+        },
+        {
+          "q": "Hvad er inkluderet i gratisversionen i forhold til Pro?",
+          "a": "Gratisversionen giver dig op til 60 stykker tøj, 25 gemte outfits, ubegrænset baggrundsfjernelse på enheden, brugskalender og CSV-eksport. ClosetCraft Pro ($19.99 én gang eller $9.99/år) låser op for ubegrænsede tøjdele og outfits, rejsepakkelister, fuld indsigt i pris pr. brug, widgets og JSON-backup."
+        },
+        {
+          "q": "Kan jeg tilføje tasker, sko og accessories?",
+          "a": "Ja. Accessories har 8 dedikerede typer (tasker, smykker, hatte, bælter, strømper, briller, tørklæder og andet), og du kan vælge til eller fra, om accessories skal tages med i outfitforslag."
+        },
+        {
+          "q": "Er der et socialt feed eller en markedsplads med influencere?",
+          "a": "Nej. ClosetCraft har ingen offentlige profiler, ingen følgere og ingen sponsorerede tøjlinks. Appen er bygget udelukkende som et privat værktøj til din egen garderobe."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Bliv glad for din garderobe igen",
+      "body": "Gratis op til 60 stykker tøj med ubegrænset lokal baggrundsfjernelse. Opgrader én gang for $19.99, når som helst.",
+      "secondaryLabel": "Se priser"
+    },
+    "schemaDescription": "Privat digital garderobe og outfitplanlægger med gratis lokal baggrundsfjernelse til iPhone."
+  },
+  "kanso": {
+    "seo": {
+      "title": "Sporing af abonnementer og prøveperioder uden banklogin | Kanso",
+      "description": "Hold styr på alle abonnementer og gratis prøveperioder på én rolig skærm. Få besked før en prøveperiode opkræver dig, lokal kvitteringsscanning og 1-tryks opsigelsesguides. Uden banklogin, betal én gang."
+    },
+    "hero": {
+      "title": "Overblik over abonnementer og prøveperioder — uden banklogin",
+      "subtitle": "Alle abonnementer og gratis prøveperioder på én rolig skærm. Få besked før prøveperioder overgår til betaling, og opsig med ét tryk.",
+      "trust": ["Intet banklogin", "Gratis op til 5 aktive", "Pro koster $14.99 én gang"]
+    },
+    "pain": {
+      "eyebrow": "Hvorfor Kanso",
+      "title": "Gratis prøveperioder er designet til at blive glemt",
+      "intro": "At fange bare én glemt årlig prøveperiode betaler for Kanso mange gange igen.",
+      "fixLabel": "Med Kanso",
+      "items": [
+        {
+          "pain": "Du starter en 7-dages prøveperiode, glemmer at opsige 24 timer før og bliver trukket for et helt år.",
+          "fix": "Flertrins-påmindelser 3 dage, 24 timer og 2 timer før opsigelsesfristen."
+        },
+        {
+          "pain": "De fleste abonnementsapps vil have dit banklogin og adgangskode eller tager selv et månedligt gebyr.",
+          "fix": "Ingen bankkoblinger og ingen konti. Alt bliver offline på din iPhone."
+        },
+        {
+          "pain": "Når du beslutter dig for at opsige, tager det ti minutters søgen at finde den rigtige opsigelsesside.",
+          "fix": "Verificerede 1-tryks opsigelsesguides sender dig direkte til Apple Abonnementer eller udbyderens opsigelsesside."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Funktioner",
+      "title": "Bygget til at stoppe utilsigtede fornyelser, før de sker",
+      "intro": "Hurtig indtastning, ærlige opsigelsesguides og et klart overblik over, hvad der ryger ud af kontoen hver måned.",
+      "items": [
+        {
+          "eyebrow": "Hurtig indtastning",
+          "tag": "",
+          "title": "55+ tjenesteskabeloner og lokal scanning",
+          "body": "Vælg blandt populære globale og regionale tjenester — eller tag et billede af en kvittering eller et App Store-skærmbillede. Kanso aflæser pris, interval og fornyelsesdato lokalt på din iPhone.",
+          "points": [
+            "Forudfyldte opsigelseslinks og ikoner",
+            "Apple Vision OCR kører 100 % offline",
+            "Understøtter USD, EUR, VND, JPY, KRW m.fl."
+          ]
+        },
+        {
+          "eyebrow": "Gennemførelse",
+          "tag": "",
+          "title": "Ærlige 1-tryks opsigelsesguides",
+          "body": "Når en prøvepåmindelse tikker ind, trykker du én gang for at åbne Apple Abonnementer eller udbyderens præcise opsigelsesside, følger tjeklisten og logger din besparelse.",
+          "points": [
+            "Ingen falske løfter om automatisk opsigelse",
+            "Direkte dybt link til Apple ID-abonnementer",
+            "Registrerer årlige sparede beløb"
+          ]
+        },
+        {
+          "eyebrow": "Overblik",
+          "tag": "",
+          "title": "Visuel betalingskalender",
+          "body": "Se enhver kommende fornyelse og slutdato for prøveperioder i et rent månedsgitter sammen med dit resterende forbrug for måneden.",
+          "points": [
+            "Adskiller prøveperioder fra faste fornyelser",
+            "Farveprikker pr. tjeneste",
+            "Månedlige og årlige totaler ved første øjekast"
+          ]
+        },
+        {
+          "eyebrow": "Indsigt",
+          "tag": "Pro",
+          "title": "Forbrug efter kategori og sparede penge",
+          "body": "Se, hvor meget der går til streaming, AI-værktøjer, musik og cloud-lager — og følg din samlede besparelse vokse, hver gang du opsiger en ubrugt prøveperiode.",
+          "points": [
+            "Sporer samlede besparelser fra opsigelser",
+            "Fremhæver besparelse ved månedlig vs. årlig betaling",
+            "CSV- og JSON-eksport når som helst"
+          ]
+        },
+        {
+          "eyebrow": "Altid synlig",
+          "tag": "Pro",
+          "title": "Widgets på Hjemme- og Låseskærm",
+          "body": "Hold øje med dit næste fornyende abonnement eller udløbende prøveperiode direkte på din Hjemmeskærm eller Låseskærm uden at åbne appen.",
+          "points": [
+            "Små og mellemstore Hjemmeskærm-widgets",
+            "Nedtællingsmåler på Låseskærmen",
+            "20+ valutaer understøttet"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Skærmbilleder",
+      "title": "Et nærmere kig på Kanso",
+      "intro": "Rolige tal, tydelige prøveadvarsler og intet rod.",
+      "items": [
+        { "title": "Radar", "caption": "Månedligt forbrug, hastende prøveperioder og kommende trækninger." },
+        { "title": "Kvitteringsscanning", "caption": "Hent priser og datoer direkte fra skærmbilleder." },
+        { "title": "Opsigelsesguide", "caption": "Trin-for-trin-vejledning med direkte link." },
+        { "title": "Kalender", "caption": "Opdag dyre betalingsuger, før de rammer." },
+        { "title": "Indsigt", "caption": "Kategorifordeling og besparelser på opsagte prøveperioder." },
+        { "title": "Widgets", "caption": "Nedtællinger på din Hjemme- og Låseskærm." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Priser",
+      "title": "En abonnementstracker, der ikke selv er endnu et abonnement",
+      "intro": "Start gratis med op til 5 aktive poster. Opgrader én gang, når du vil have ubegrænset sporing.",
+      "note": "Eksempel: Opsiger du fire ubrugte prøveperioder til $5/måned, sparer du $240/år — langt mere end engangskøbet på $14.99 for Pro.",
+      "plans": [
+        {
+          "name": "Gratis",
+          "price": "$0",
+          "cadence": "for altid",
+          "description": "Nok til at fange dine aktive gratis prøveperioder og vigtigste faste udgifter.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Ingen reklamer, intet banklogin, ingen konto nødvendig.",
+          "features": [
+            "Op til 5 aktive abonnementer eller prøveperioder",
+            "Opsagte poster tæller ikke med i dine 5 pladser",
+            "Fuld 3-trins prøvevarsling (3 d, 24 t, 2 t)",
+            "Alle verificerede 1-tryks opsigelsesguides",
+            "20+ valutaer og CSV-eksport"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$14.99",
+          "cadence": "én gang, for livstid",
+          "description": "Til at holde styr på hver eneste tjeneste, kvittering og valuta uden grænser.",
+          "featuresLabel": "Alt i Gratis, plus:",
+          "tag": "Livstid",
+          "ctaNote": "Eller $7.99/år, hvis du foretrækker det. Family Sharing er inkluderet i Livstid.",
+          "features": [
+            "Ubegrænsede abonnementer og gratis prøveperioder",
+            "Ubegrænsede lokale scanninger af kvitteringer og skærmbilleder",
+            "Nedtællingswidgets til Hjemme- og Låseskærm",
+            "Fuld indsigt i kategorier og besparelser",
+            "JSON-backup og gendannelse"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Sammenlign",
+      "title": "Kanso vs. bankkoblede abonnementsapps",
+      "intro": "Sådan klarer Kanso sig i forhold til Rocket Money og manuelle trackere som Bobby.",
+      "caption": "Kanso sammenlignet med bankkoblede og manuelle abonnementsapps",
+      "linkLabel": "Læs hele sammenligningen",
+      "columnNames": ["Kanso", "Bankkoblede apps"],
+      "columnNotes": ["", "f.eks. Rocket Money"],
+      "rows": [
+        { "label": "Banklogin påkrævet", "cells": ["Spørger aldrig om det", "Kernen i, hvordan de virker"] },
+        { "label": "Påmindelser om prøveperioder", "cells": ["3 d, 24 t og 2 t før frist", "Oftest først efter trækning"] },
+        { "label": "Konto påkrævet", "cells": ["Ingen konto", "Påkrævet"] },
+        { "label": "Pris", "cells": ["Gratis, eller $14.99 én gang", "Månedligt abonnement"] }
+      ]
+    },
+    "faq": {
+      "title": "Spørgsmål om Kanso — besvaret",
+      "intro": "Ærlige svar om privatliv, prøvepåmindelser og opsigelse.",
+      "items": [
+        {
+          "q": "Kobler Kanso sig på min bankkonto?",
+          "a": "Nej. Kanso beder aldrig om banklogin, kortnumre eller Plaid-adgang. Du tilføjer abonnementer på få sekunder fra det indbyggede katalog eller ved at scanne et skærmbillede af en kvittering på din iPhone."
+        },
+        {
+          "q": "Hvordan virker påmindelser om gratis prøveperioder?",
+          "a": "Apple og de fleste tjenester kræver, at du opsiger mindst 24 timer før en prøveperiode slutter. Kanso planlægger lokale notifikationer 3 dage, 24 timer og 2 timer før fristen, så du har god tid til at beslutte dig."
+        },
+        {
+          "q": "Kan Kanso opsige abonnementer automatisk for mig?",
+          "a": "Nej — og ingen privat app uden dit Apple ID eller bankkodeord kan reelt opsige på dine vegne. I stedet giver Kanso dig en verificeret 1-tryks opsigelsesguide, der åbner Apple Abonnementer eller tjenestens opsigelsesside direkte."
+        },
+        {
+          "q": "Hvad er inkluderet i Gratis sammenlignet med Pro?",
+          "a": "Gratisversionen dækker op til 5 aktive abonnementer eller gratis prøveperioder (opsagte poster tæller ikke med i grænsen), fulde 3-trins prøvepåmindelser, alle opsigelsesguides og CSV-eksport. Pro ($14.99 én gang eller $7.99/år) låser op for ubegrænsede poster, ubegrænsede kvitteringsscanninger, widgets, fuld indsigt og JSON-backup."
+        },
+        {
+          "q": "Hvilke valutaer understøtter Kanso?",
+          "a": "Kanso understøtter over 20 valutaer inklusive USD, EUR, GBP, JPY, KRW og VND og omregner automatisk totaler til din valgte basisvaluta."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Betal aldrig for en glemt prøveperiode igen",
+      "body": "Gratis op til 5 aktive poster med fulde prøvepåmindelser. Opgrader én gang for $14.99 — intet banklogin påkrævet.",
+      "secondaryLabel": "Se priser"
+    },
+    "schemaDescription": "Privat sporing af abonnementer og gratis prøveperioder til iPhone uden banklogin og med engangsbetalt Pro."
+  }
+}

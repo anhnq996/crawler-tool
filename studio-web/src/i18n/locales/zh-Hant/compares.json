@@ -1,0 +1,477 @@
+{
+  "bobby-rocket-money-alternative": {
+    "seo": {
+      "title": "最佳 Bobby 與 Rocket Money 替代方案（2026）：無廣告、一次買斷 | Kanso",
+      "description": "誠實比較 Kanso、Bobby 與 Rocket Money 在追蹤訂閱與免費試用上的差異：價格、銀行登入、廣告、離線使用，以及各自最適合的使用者。"
+    },
+    "breadcrumbLabel": "Bobby 與 Rocket Money 替代方案",
+    "competitorNames": ["Bobby", "Rocket Money"],
+    "competitorMakers": ["手動訂閱追蹤器", "連結銀行的理財 App"],
+    "hero": {
+      "eyebrow": "比較指南",
+      "title": "2026 年最佳 Bobby 與 Rocket Money 替代方案 — 無廣告、一次買斷",
+      "intro": "Kanso、Bobby 與 Rocket Money 都能協助您掌握定期扣款，但運作方式截然不同。以下是坦誠的比較，包含其他 App 表現更好的情境。",
+      "byline": "HelpfulBench 團隊撰寫。我們正是 Kanso 的開發者。",
+      "updatedLabel": "2026 年 1 月 15 日"
+    },
+    "verdict": {
+      "summary": "如果您想要一款免登入銀行、零廣告、一次買斷且重視隱私的訂閱與免費試用追蹤器，Kanso 會是很合適的選擇。如果您希望系統自動偵測訂閱項目，或需要專人代為取消與協商帳單費用，Rocket Money 能做到 Kanso 沒提供的事。而 Bobby 是一款紮實的手動追蹤工具，如果它目前已經很符合您的習慣，其實沒有必要特地更換。",
+      "picks": [
+        { "label": "選擇 Kanso，如果", "body": "您重視免費試用提醒與隱私保護，且偏好一次付費買斷。" },
+        { "label": "選擇 Bobby，如果", "body": "您只需要簡單的純手動清單，且對目前的使用體驗相當滿意。" },
+        { "label": "選擇 Rocket Money，如果", "body": "您不介意連結銀行帳戶，並希望享有自動偵測與代辦取消服務。" }
+      ]
+    },
+    "table": {
+      "title": "Kanso vs Bobby vs Rocket Money 一覽表",
+      "caption": "Kanso、Bobby 與 Rocket Money 的功能、隱私與定價比較",
+      "columnNames": ["Kanso", "Bobby", "Rocket Money"],
+      "columnNotes": ["HelpfulBench", "手動追蹤器", "需連結銀行"],
+      "rows": [
+        { "label": "如何新增訂閱項目", "cells": ["服務範本、手動輸入或掃描收據", "全部手動輸入", "從已連結的帳戶自動偵測"] },
+        { "label": "免費試用到期提醒", "cells": ["截止前 3 天、24 小時與 2 小時提醒", "續訂提醒", "扣款通知警示"] },
+        { "label": "需要登入銀行", "cells": ["不需要", "不需要", "需要，此為核心運作方式"] },
+        { "label": "需要註冊帳號", "cells": ["免帳號", "免帳號", "必須註冊"] },
+        { "label": "廣告", "cells": ["無廣告", "無廣告", "無橫幅廣告，但有 Premium 升級推銷"] },
+        { "label": "支援離線使用", "cells": ["支援", "支援", "需要網路連線"] },
+        { "label": "取消訂閱協助", "cells": ["一鍵取消指南", "無", "專人客服代辦與帳單議價"] },
+        { "label": "支援平台", "cells": ["iPhone", "iPhone", "iOS、Android、網頁版"] },
+        { "label": "價格", "cells": ["免費（5 筆使用中），或一次買斷 $14.99", "提供免費版，一次付費升級", "提供免費版，Premium 按月訂閱"] }
+      ],
+      "footnote": "價格以 2026 年 1 月所列之美元定價為準，實際可能因地區而異。Rocket Money Premium 採用自由定價的月費制度，其帳單議價服務會從為您省下的金額中抽取一定比例。最新細節請查看各 App 於 App Store 上的頁面。"
+    },
+    "whoShouldSwitch": {
+      "title": "誰適合轉換過來",
+      "intro": "只有當 Kanso 能解決您對目前 App 的不滿時，轉換才有意義。",
+      "switchTitle": "若您有以下需求，Kanso 會是不錯的選擇：",
+      "switchItems": [
+        "不願將網路銀行登入資訊交給第三方機構",
+        "最主要是想在免費試用轉成付費前及早攔截",
+        "偏好一次買斷，而非再多背負一個月繳訂閱",
+        "希望資料留在自己的 iPhone 上並能完全離線使用"
+      ],
+      "stayTitle": "若您符合以下情況，留在原本的 App 可能更好：",
+      "stayItems": [
+        { "text": "希望系統自動幫您找出所有訂閱扣款", "who": "Rocket Money" },
+        { "text": "希望有 App 代為取消訂閱或與業者協商帳單費用", "who": "Rocket Money" },
+        { "text": "使用 Android 手機或需要在電腦網頁版操作", "who": "Rocket Money" },
+        { "text": "已經建立好習慣的簡易手動清單，用得很順手", "who": "Bobby" }
+      ]
+    },
+    "prosCons": {
+      "title": "各款 App 的優缺點",
+      "entries": [
+        {
+          "name": "Kanso",
+          "maker": "",
+          "bestFor": "重視隱私的試用期與續訂追蹤",
+          "pros": [
+            "免費管理最多 5 筆使用中項目，終身 Pro 一次買斷 $14.99",
+            "提醒時間點配合 Apple 24 小時取消規定設計",
+            "裝置端收據與螢幕截圖掃描器",
+            "提供一鍵取消指南，且支援離線使用"
+          ],
+          "cons": [
+            "無自動銀行帳戶交易偵測功能",
+            "僅支援 iPhone",
+            "不提供專人帳單議價服務"
+          ]
+        },
+        {
+          "name": "Bobby",
+          "maker": "手動訂閱追蹤器",
+          "bestFor": "簡潔、視覺化的訂閱清單",
+          "pros": [
+            "介面乾淨單純的手動追蹤工具",
+            "無須登入銀行帳戶",
+            "提供免費版讓您先行試用",
+            "採用一次付費升級，而非訂閱制"
+          ],
+          "cons": [
+            "訂閱項目皆須手動輸入",
+            "完整功能需付費升級",
+            "僅支援 iPhone"
+          ]
+        },
+        {
+          "name": "Rocket Money",
+          "maker": "連結銀行的理財 App",
+          "bestFor": "追求全自動追蹤與代辦取消服務",
+          "pros": [
+            "自動偵測定期扣款項目",
+            "可協助取消訂閱並協商降低帳單費用",
+            "具備訂閱追蹤以外的預算管理功能",
+            "橫跨 iOS、Android 與網頁版"
+          ],
+          "cons": [
+            "必須註冊帳號並連結銀行帳戶",
+            "多項功能需要訂閱月費版 Premium",
+            "帳單議價服務會抽成省下金額",
+            "必須保持網路連線才能使用"
+          ]
+        }
+      ]
+    },
+    "migration": {
+      "title": "如何轉換至 Kanso",
+      "intro": "由於沒有自動匯入功能，請預留幾分鐘手動設定。多數人追蹤的項目大約都在十幾筆到幾十筆之間。",
+      "steps": [
+        {
+          "title": "列出目前正在付費的項目",
+          "body": "記下每項訂閱的金額、計費週期與下次續訂日期。建議順便檢查過去兩個月的銀行帳單，以免漏掉項目。",
+          "notes": [
+            { "label": "從 Bobby 轉移", "body": "打開您的訂閱清單並逐筆抄錄或複製各項資料。" },
+            { "label": "從 Rocket Money 轉移", "body": "開啟定期支出或訂閱總覽畫面，記下每一筆項目。" }
+          ]
+        },
+        {
+          "title": "新增至 Kanso",
+          "body": "依序輸入每項訂閱的金額、週期與下次續訂日期。Kanso 會在每次續訂前自動排程提醒。",
+          "notes": []
+        },
+        {
+          "title": "補上進行中的免費試用",
+          "body": "為每一項免費試用設定結束日期，讓 Kanso 能在試用轉為付費前及時提醒您。",
+          "notes": []
+        },
+        {
+          "title": "整理並關閉舊的 App",
+          "body": "確認所有項目都已進入 Kanso 後，妥善處理原本使用的 App。",
+          "notes": [
+            { "label": "Bobby", "body": "資料儲存於您的裝置本機，因此刪除 App 就會一併移除資料；若有需要請先自行留存一份紀錄。" },
+            { "label": "Rocket Money", "body": "先於原購買管道取消任何 Premium 方案、解除銀行帳戶連結，再從 App 的設定中刪除您的帳號。" }
+          ]
+        }
+      ]
+    },
+    "methodology": {
+      "reviewed": "2026 年 1 月 15 日",
+      "method": "我們比對了各款 App 目前在 App Store 的頁面、官方網站與公開定價資訊，重點評估價格、隱私保護以及核心訂閱追蹤功能。我們並未實際測試帳單議價服務。",
+      "disclosure": "HelpfulBench 是 Kanso 的開發團隊。我們力求客觀公正，並清楚指出其他 App 功能更強大之處。",
+      "sourceLabels": [
+        "Bobby 於 App Store 頁面",
+        "Rocket Money 於 App Store 頁面",
+        "Rocket Money 定價說明（官方網站）"
+      ],
+      "correctionsLabel": "向我們回報勘誤"
+    },
+    "faq": {
+      "title": "常見問題",
+      "items": [
+        {
+          "q": "Kanso 是 Rocket Money 的好替代品嗎？",
+          "a": "這取決於您主要使用 Rocket Money 的哪些功能。如果您仰賴自動扣款偵測、代辦取消或帳單議價，Rocket Money 的功能更加豐富；但如果您只是想追蹤訂閱項目與免費試用，又不想連結銀行帳戶或每月付費，Kanso 完全能滿足您的需求。"
+        },
+        {
+          "q": "Kanso 需要存取我的銀行帳戶嗎？",
+          "a": "不需要。由您自行新增訂閱項目。Kanso 絕不連線至您的銀行，也不要求建立帳號。"
+        },
+        {
+          "q": "Kanso 可以幫我取消訂閱嗎？",
+          "a": "不行。Kanso 會在續訂與試用截止日前提醒您；若為 App Store 購買的項目，請自行向服務商取消，或前往 iPhone「設定」→ 您的姓名 →「訂閱項目」辦理取消。"
+        },
+        {
+          "q": "我可以從 Bobby 或 Rocket Money 匯入我的訂閱項目嗎？",
+          "a": "無法自動匯入。您需要手動逐筆新增，通常只需幾分鐘即可完成。詳細做法請參閱上方步驟。"
+        },
+        {
+          "q": "Kanso 有提供免費版嗎？",
+          "a": "有的。Kanso 免費提供最多 5 筆使用中的訂閱或免費試用追蹤（已取消的項目不計入名額），並包含完整的試用提醒與取消指南。Pro 版則為一次買斷 $14.99 且支援 Family Sharing（或每年 $7.99）。"
+        }
+      ]
+    },
+    "cta": {
+      "title": "無須交出銀行帳號，也能輕鬆追蹤所有訂閱",
+      "body": "免費使用最多 5 筆使用中項目。只需一次升級 $14.99——無廣告、免帳號、免連結銀行。",
+      "secondaryLabel": "了解 Kanso"
+    },
+    "trademarkNote": "Bobby 與 Rocket Money 為其各自所有者之商標。HelpfulBench 與其並無隸屬或背書關係。相關資訊僅供比較參考且可能隨時變動，最新詳情請向各服務商確認。"
+  },
+  "pulselog-vs-cloud-health-apps": {
+    "seo": {
+      "title": "PulseLog 對比雲端與含廣告血壓記錄 App（2026）",
+      "description": "比較 PulseLog 與需要雲端帳號或含廣告的血壓記錄 App：隱私、廣告、血壓計相機掃描、醫師 PDF 報告、家人個人檔案與一次買斷定價。"
+    },
+    "breadcrumbLabel": "PulseLog 與雲端健康 App 比較",
+    "competitorNames": ["含廣告追蹤器", "雲端健康 App"],
+    "competitorMakers": ["免費含橫幅廣告的血壓日誌", "需登入帳號的健康入口網站"],
+    "hero": {
+      "eyebrow": "比較指南",
+      "title": "2026 年最佳雲端與滿版廣告血壓 App 替代方案 — 無廣告、一次買斷",
+      "intro": "App Store 上大多數血壓記錄 App 不是塞滿干擾廣告的免費工具，就是要求註冊帳號並按月收費的雲端健康平台。以下是 PulseLog 與眾不同之處。",
+      "byline": "HelpfulBench 團隊撰寫。我們正是 PulseLog 的開發者。",
+      "updatedLabel": "2026 年 12 月 1 日"
+    },
+    "verdict": {
+      "summary": "如果您希望擁有一款長輩也能輕鬆看清字體的血壓日誌，且零廣告、免帳號牆、支援裝置端血壓計 OCR 辨識與整潔的醫師 PDF 報告，只要一次升級 $12.99，選擇 PulseLog 就對了。若您手邊使用的是智慧藍牙血壓計並偏好背景自動同步，則建議選擇硬體原廠的雲端 App（例如 Omron Connect 或 Withings）。",
+      "picks": [
+        { "label": "選擇 PulseLog，如果", "body": "您重視隱私、零廣告、需要照顧長輩的家人檔案，並偏好一次買斷的 Pro 方案。" },
+        { "label": "選擇含廣告記錄 App，如果", "body": "您不介意橫幅廣告，且只需要最陽春的免費紀錄功能。" },
+        { "label": "選擇血壓計原廠雲端 App，如果", "body": "您擁有藍牙血壓計，且希望量完就能自動在背景傳輸數值。" }
+      ]
+    },
+    "table": {
+      "title": "PulseLog 對比雲端及含廣告血壓 App",
+      "caption": "血壓記錄 App 的功能、隱私與定價比較",
+      "columnNames": ["PulseLog", "含廣告記錄 App", "雲端健康 App"],
+      "columnNotes": ["HelpfulBench", "含橫幅與插頁廣告", "帳號＋訂閱制"],
+      "rows": [
+        { "label": "需要帳號／登入", "cells": ["不需要", "通常為選填", "必須註冊"] },
+        { "label": "App 內廣告", "cells": ["永遠零廣告", "橫幅與彈出式廣告", "促銷與升級推銷"] },
+        { "label": "血壓計相機 OCR 掃描", "cells": ["裝置端 Vision OCR（Pro）", "少見", "僅限特定藍牙機型連線"] },
+        { "label": "醫師 PDF 報告", "cells": ["多頁式臨床就診 PDF", "僅陽春 CSV 或帶浮水印", "通常鎖在訂閱方案後方"] },
+        { "label": "家人個人檔案", "cells": ["在同一支 iPhone 記錄我、媽媽與爸爸", "僅限單一個人檔案", "需分別註冊不同帳號"] },
+        { "label": "Apple 健康同步", "cells": ["可選用雙向同步", "通常僅支援單向寫入", "通常有支援"] },
+        { "label": "價格", "cells": ["免費，或一次買斷 $12.99", "含廣告免費版／每月 $4–8", "每月 $5–12"] }
+      ],
+      "footnote": "一般競品表現係根據 2026 年檢視 App Store 常見血壓記錄 App 之結果整理。硬體廠商隨附之專屬 App（Omron、Withings）搭配自家裝置使用通常免費。"
+    },
+    "whoShouldSwitch": {
+      "title": "誰適合改用 PulseLog",
+      "intro": "PulseLog 專為在家使用標準臂式血壓計量測，並希望看診時能清楚呈現紀錄的人所設計。",
+      "switchTitle": "若您符合以下情況，PulseLog 最適合您：",
+      "switchItems": [
+        "討厭每次記錄血壓時都跳出橫幅廣告或訂閱視窗",
+        "希望自己的健康歷史紀錄絕不離開 iPhone，也不想為了記錄而填寫電子郵件註冊",
+        "需要用同一支手機同時記錄自己與年邁父母的血壓",
+        "需要大字體、高對比、不戴老花眼鏡也能看清楚的數字介面"
+      ],
+      "stayTitle": "若您符合以下需求，其他 App 可能更適合：",
+      "stayItems": [
+        { "text": "仰賴 Omron 或 Withings 血壓計的自動藍牙同步", "who": "硬體原廠 App" },
+        { "text": "診所流程需要跨裝置的 Android 與網頁端儀表板", "who": "雲端健康 App" },
+        { "text": "更習慣在廚房抽屜放一本簡單的紙本筆記本", "who": "紙本記錄" }
+      ]
+    },
+    "prosCons": {
+      "title": "優缺點分析",
+      "entries": [
+        {
+          "name": "PulseLog",
+          "maker": "",
+          "bestFor": "清晰易讀、重視隱私的寧靜血壓記錄",
+          "pros": [
+            "零廣告，且絕不強制建立帳號",
+            "裝置端螢幕 OCR 可搭配任何數位電子血壓計使用",
+            "整潔的多頁醫師 PDF 報告，含早晚時段分析",
+            "一次買斷 $12.99 Pro 並支援 Family Sharing"
+          ],
+          "cons": [
+            "採手動輸入或相機掃描（不支援專有品牌血壓計藍牙連線）",
+            "僅支援 iPhone"
+          ]
+        },
+        {
+          "name": "雲端健康 App",
+          "maker": "帳號制健康入口平台",
+          "bestFor": "需要網頁儀表板與藍牙同步的使用者",
+          "pros": [
+            "支援與配對血壓計的自動藍牙傳輸",
+            "可跨 iOS、Android 與電腦網頁存取"
+          ],
+          "cons": [
+            "健康資料會上傳至第三方伺服器",
+            "匯出報告或查看歷史紀錄需每月付費訂閱"
+          ]
+        }
+      ]
+    },
+    "migration": {
+      "title": "如何將現有量測紀錄移轉到 PulseLog",
+      "intro": "整個切換過程不到兩分鐘，而且您過去的數據不會遺失。",
+      "steps": [
+        {
+          "title": "開啟 Apple 健康同步（選用）",
+          "body": "如果之前的 App 已將血壓樣本儲存到 Apple 健康，只要在 PulseLog 開啟健康同步，就能直接在裝置端匯入既有數值。",
+          "notes": []
+        },
+        {
+          "title": "或將舊的 CSV 檔案留作封存",
+          "body": "在刪除原本的雲端帳號前，先從舊 App 匯出 CSV 檔案，並儲存至 iCloud 雲碟或「檔案」App 中。",
+          "notes": []
+        },
+        {
+          "title": "設定個人檔案與提醒",
+          "body": "設定您的個人血壓目標（例如 120/80）、可選用的早晚量測提醒，若有需要也可為家人建立各自獨立的檔案。",
+          "notes": []
+        }
+      ]
+    },
+    "methodology": {
+      "reviewed": "2026 年 12 月 1 日",
+      "method": "我們依據隱私權營養標籤、廣告出現頻率、PDF 匯出能力、多個人檔案支援度與定價結構，評估了 App Store 上排行前列的血壓記錄 App。",
+      "disclosure": "HelpfulBench 是 PulseLog 的開發團隊。我們已明確指出硬體原廠藍牙 App 仍較具優勢的使用情境。",
+      "sourceLabels": [
+        "2017 ACC/AHA 血壓指引",
+        "PulseLog 隱私權政策"
+      ],
+      "correctionsLabel": "向我們回報勘誤"
+    },
+    "faq": {
+      "title": "常見問題",
+      "items": [
+        {
+          "q": "PulseLog 可以用 iPhone 相機直接量血壓嗎？",
+          "a": "不行。沒有任何智慧型手機相機或將指尖貼在鏡頭上的 App 能準確量測血壓。PulseLog 使用相機的唯一用途，是辨識實體血壓計螢幕上的數字。"
+        },
+        {
+          "q": "我可以不上傳雲端就分享 PDF 報告嗎？",
+          "a": "可以。PulseLog 會透過 iOS 繪製引擎直接在您的 iPhone 上產生 PDF，並讓您透過 Apple 分享表單（AirDrop、郵件、列印或訊息）自由傳送。"
+        },
+        {
+          "q": "PulseLog 支援越南文嗎？",
+          "a": "支援。PulseLog 內建完整的英文與越南文（Tiếng Việt）翻譯，並可在「設定」中即時切換。"
+        }
+      ]
+    },
+    "cta": {
+      "title": "以平靜清晰的方式掌握血壓趨勢",
+      "body": "每日紀錄免費使用。只需一次付費 $12.99，即可解鎖血壓計掃描、醫師 PDF 與家人個人檔案。",
+      "secondaryLabel": "了解 PulseLog"
+    },
+    "trademarkNote": ""
+  },
+  "closetcraft-vs-subscription-closet-apps": {
+    "seo": {
+      "title": "ClosetCraft 對比訂閱制與社群型衣櫥 App（2026）",
+      "description": "比較 ClosetCraft 與熱門數位衣櫥 App：免費裝置端去背、無社群動態、旅行打包、單次穿搭成本與一次買斷定價。"
+    },
+    "breadcrumbLabel": "ClosetCraft 與訂閱制衣櫥 App 比較",
+    "competitorNames": ["Indyx / Whering", "點數計費型 App"],
+    "competitorMakers": ["社群與造型師衣櫥 App", "按張扣點的 AI 數位衣櫥"],
+    "hero": {
+      "eyebrow": "比較指南",
+      "title": "2026 年最佳訂閱制與社群型衣櫥 App 替代方案 — 無廣告、一次買斷",
+      "intro": "數位衣櫥 App 往往會對去背功能收取 AI 點數費用，或把您的衣櫃變成另一個社群動態牆。以下是 ClosetCraft 的差異所在。",
+      "byline": "HelpfulBench 團隊撰寫。我們正是 ClosetCraft 的開發者。",
+      "updatedLabel": "2026 年 12 月 1 日"
+    },
+    "verdict": {
+      "summary": "如果您想要一個完全私密的 iPhone 數位衣櫥，享有無限免費去背、自由拼貼穿搭畫布、旅行打包功能與一次買斷 $19.99 的 Pro 升級，請選擇 ClosetCraft。如果您偏好社群穿搭動態、預約真人造型師服務或需要 Android 支援，則 Indyx 或 Whering 這類社群型衣櫥平台會更適合您。",
+      "picks": [
+        { "label": "選擇 ClosetCraft，如果", "body": "您希望在裝置端免費去背、遠離社群干擾，並以一次買斷真正擁有工具。" },
+        { "label": "選擇 Indyx / Whering，如果", "body": "您喜歡瀏覽社群穿搭造型誌、尋求造型師建議，或需要跨平台網頁版。" },
+        { "label": "選擇點數計費型 App，如果", "body": "您需要雲端 AI 虛擬試穿替身，且不介意持續購買點數。" }
+      ]
+    },
+    "table": {
+      "title": "ClosetCraft 對比社群與訂閱制衣櫥 App",
+      "caption": "數位衣櫥 App 的功能、隱私與定價比較",
+      "columnNames": ["ClosetCraft", "社群型衣櫥 App", "點數計費 AI 衣櫥"],
+      "columnNotes": ["HelpfulBench", "如 Indyx、Whering 類型", "按月訂閱制"],
+      "rows": [
+        { "label": "去背功能", "cells": ["裝置端免費無限使用", "雲端處理", "受點數限制或需付費方案"] },
+        { "label": "社群動態與廣告", "cells": ["無", "含社群動態與品牌導購連結", "升級推銷與購物推薦"] },
+        { "label": "需要帳號", "cells": ["不需要", "必須註冊", "必須註冊"] },
+        { "label": "支援離線使用", "cells": ["100% 離線運作", "雲端同步", "仰賴雲端連線"] },
+        { "label": "依穿搭產生旅行打包清單", "cells": ["自動去除重複項目（Pro）", "提供打包清單", "通常為額外付費功能"] },
+        { "label": "價格", "cells": ["免費（60 件衣物），或一次買斷 $19.99", "免費版＋付費造型師／Pro 方案", "每月 $6–15"] }
+      ],
+      "footnote": ""
+    },
+    "whoShouldSwitch": {
+      "title": "誰適合改用 ClosetCraft",
+      "intro": "ClosetCraft 是在我們閱讀數百則抱怨雲端衣櫥緩慢、以及把去背鎖在付費牆後的評論後設計出來的。",
+      "switchTitle": "若您符合以下需求，ClosetCraft 最適合您：",
+      "switchItems": [
+        "想要快速且不限次數的去背功能，又不想把在臥室拍的照片上傳雲端",
+        "對追蹤者人數、公開個人檔案或購物推薦動態毫無興趣",
+        "想在行事曆上規劃穿搭，並把旅行造型一鍵轉成打包檢查清單",
+        "偏好支付一次 $19.99 買斷工具，而不是永遠繳納月費"
+      ],
+      "stayTitle": "若您有以下偏好，其他 App 可能更合適：",
+      "stayItems": [
+        { "text": "想聘請真人造型師為您搭配衣服", "who": "Indyx" },
+        { "text": "喜歡與朋友分享每日穿搭並逛別人的公開衣櫥", "who": "Whering" },
+        { "text": "使用 Android 手機或需要在電腦網頁上編輯", "who": "跨平台 App" }
+      ]
+    },
+    "prosCons": {
+      "title": "優缺點分析",
+      "entries": [
+        {
+          "name": "ClosetCraft",
+          "maker": "",
+          "bestFor": "私密衣櫥整理與寧靜的穿搭規劃",
+          "pros": [
+            "透過 Apple Vision 享有免費無限次裝置端去背",
+            "支援配件優先的智慧穿搭產生器＋自由拼貼畫布",
+            "支援單日多套穿搭與自動去重複的旅行打包清單",
+            "一次買斷 $19.99 Pro 並支援 Family Sharing"
+          ],
+          "cons": [
+            "僅支援 iPhone（無 Android 或網頁版）",
+            "不提供社群造型交流或 AI 虛擬試穿替身"
+          ]
+        },
+        {
+          "name": "社群與造型師型衣櫥 App",
+          "maker": "雲端衣櫥平台",
+          "bestFor": "社群穿搭靈感與造型師諮詢",
+          "pros": [
+            "支援 Android、iOS 與網頁端跨裝置同步",
+            "可聯繫真人造型師並瀏覽社群造型誌"
+          ],
+          "cons": [
+            "必須註冊帳號並將照片上傳至雲端",
+            "包含購物推播與持續性訂閱費用"
+          ]
+        }
+      ]
+    },
+    "migration": {
+      "title": "如何乾淨俐落地開始使用 ClosetCraft",
+      "intro": "您不必在第一天就把每個抽屜的衣服全都拍完。",
+      "steps": [
+        {
+          "title": "從本週穿過的 15 到 20 件單品開始",
+          "body": "從相機膠卷選取照片，或直接對著衣架拍攝。裝置端去背功能大約一秒就能把每件衣物俐落去背。",
+          "notes": []
+        },
+        {
+          "title": "標記季節與配件",
+          "body": "加入鞋子、包包與外套，讓智慧穿搭建議能為您搭配出從頭到腳的完整造型。",
+          "notes": []
+        },
+        {
+          "title": "出門穿衣時順手記錄",
+          "body": "在穿搭行事曆上輕點一下，就會自動更新穿著次數與單次穿搭成本，完全不必費心維護繁瑣的試算表。",
+          "notes": []
+        }
+      ]
+    },
+    "methodology": {
+      "reviewed": "2026 年 12 月 1 日",
+      "method": "我們比較了各主要數位衣櫥 App 的公開 App Store 頁面、去背次數限制、隱私權政策以及訂閱方案級距。",
+      "disclosure": "HelpfulBench 是 ClosetCraft 的開發團隊。在功能取向不同的領域，我們也誠實肯定社群與造型師平台的特色。",
+      "sourceLabels": [
+        "ClosetCraft 隱私權政策",
+        "單次穿搭成本計算機"
+      ],
+      "correctionsLabel": "向我們回報勘誤"
+    },
+    "faq": {
+      "title": "常見問題",
+      "items": [
+        {
+          "q": "為什麼其他 App 去背要扣點數，ClosetCraft 卻免費？",
+          "a": "因為 ClosetCraft 100% 透過 Apple Vision 在您的 iPhone 上本機運作，不會讓每張圖片都產生雲端 GPU 運算費用。"
+        },
+        {
+          "q": "我可以先不付費試用 ClosetCraft 嗎？",
+          "a": "可以。免費版提供最多 60 件衣物單品、25 套穿搭造型、無限次免費去背以及 CSV 匯出功能。"
+        },
+        {
+          "q": "所有資料都在本機的話，我該如何備份衣櫥？",
+          "a": "ClosetCraft 會在本機自動輪替保留復原快照，同時也支援將完整 JSON 備份匯出至 iCloud 雲碟或「檔案」App，並隨時還原。"
+        }
+      ]
+    },
+    "cta": {
+      "title": "您的衣櫥，私密且零廣告",
+      "body": "免費開始管理最多 60 件單品並享無限裝置端去背，或只需一次付費 $19.99 解鎖無限容量 Pro 版。",
+      "secondaryLabel": "了解 ClosetCraft"
+    },
+    "trademarkNote": ""
+  }
+}

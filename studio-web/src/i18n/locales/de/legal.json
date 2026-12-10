@@ -1,0 +1,253 @@
+{
+  "privacy": {
+    "pulselog": {
+      "updated": "1. Dezember 2026",
+      "summary": [
+        "Keine Erhebung personenbezogener Daten",
+        "Keine Werbung oder Analyse-SDKs",
+        "Messwerte bleiben auf deinem iPhone"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Welche Daten wir erheben",
+          "body": [
+            "PulseLog erfordert weder ein Konto noch eine E-Mail-Adresse oder Anmeldung. Wir betreiben keine Server, die deine Blutdruckwerte, Pulsmessungen, Medikamente, Notizen oder Familienprofile speichern.",
+            "Alle Messwerte und Profildaten werden mithilfe von Apple SwiftData lokal auf deinem iPhone gespeichert."
+          ]
+        },
+        {
+          "id": "apple-health",
+          "title": "2. Apple Health-Daten",
+          "body": [
+            "Die Integration mit Apple Health ist standardmäßig deaktiviert. Wenn du die Zwei-Wege-Synchronisation in den Einstellungen aktivierst, liest und schreibt PulseLog Blutdruck- und Herzfrequenzwerte direkt über Apple HealthKit auf deinem Gerät.",
+            "Gesundheitsdaten werden niemals für Werbung oder Analysen verwendet und niemals an Dritte weitergegeben."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "3. Kamera & Fotomediathek (Geräte-OCR)",
+          "body": [
+            "Wenn du das Display eines Blutdruckmessgeräts scannst, erfolgt die Bildverarbeitung zu 100 % lokal auf deinem Gerät über Apple Vision. Fotos deines Geräts werden nur im Arbeitsspeicher zum Auslesen der Zahlen verarbeitet und niemals hochgeladen oder auf externen Servern gespeichert."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Käufe & Backups",
+          "body": [
+            "In-App-Käufe (PulseLog Pro auf Lebenszeit oder Jahresabo) werden vollständig über Apple StoreKit abgewickelt. Wir sehen deine Zahlungsdaten niemals.",
+            "Wenn du einen Arzt-PDF-Bericht, eine CSV-Datei oder ein JSON-Backup exportierst, landet die Datei ausschließlich dort, wohin du sie über das iOS Teilen-Menü sendest."
+          ]
+        },
+        {
+          "id": "medical-note",
+          "title": "5. Hinweis zur medizinischen Begleitung",
+          "body": [
+            "PulseLog ist ein persönliches Tagebuch für Messwerte, die mit einem validierten Manschettenmessgerät erhoben wurden. Die App misst keinen Blutdruck über die Handykamera und stellt keine medizinischen Diagnosen."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "6. Kontakt",
+          "body": [
+            "Fragen zum Datenschutz? Schreib an support@helpfulbench.com – wir antworten innerhalb von 2 Werktagen."
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "updated": "1. Dezember 2026",
+      "summary": [
+        "Kleidungsfotos bleiben auf dem Gerät",
+        "Kein Social-Tracking und keine Werbung",
+        "Lokale Offline-Backups"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Welche Daten wir erheben",
+          "body": [
+            "ClosetCraft erfordert keinerlei Kontoerstellung und sammelt weder persönliche Profildaten noch Analyse-Ereignisse oder Werbe-IDs.",
+            "Dein Kleidungskatalog, freigestellte Bilder, Outfits, der Tragekalender und Reisepacklisten liegen lokal auf deinem iPhone."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "2. Fotos & lokale Hintergrundentfernung",
+          "body": [
+            "Die Freistellung von Kleidungsstücken läuft direkt auf deinem iPhone mit Apple Vision (VNGenerateForegroundInstanceMaskRequest). Fotos werden niemals auf Cloud-Server oder an externe KI-APIs hochgeladen."
+          ]
+        },
+        {
+          "id": "backups",
+          "title": "3. Automatische lokale Schnappschüsse & Exporte",
+          "body": [
+            "ClosetCraft speichert rotierende lokale Wiederherstellungs-Schnappschüsse direkt auf dem Gerät, um versehentlichem Datenverlust vorzubeugen. CSV-Exporte und JSON-Backups werden lokal erstellt und nur dort gesichert, wo du es auswählst."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Käufe",
+          "body": [
+            "ClosetCraft Pro (auf Lebenszeit oder als Jahresabo) wird sicher über den Apple App Store / StoreKit 2 abgewickelt – bei der Lebenszeit-Version mit optionalem Family Sharing."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Kontakt",
+          "body": [
+            "Brauchst du Hilfe bei deinen Daten oder Backups? Schreib an support@helpfulbench.com."
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "updated": "1. Dezember 2026",
+      "summary": [
+        "Keine Bank-Logins",
+        "Keine Werbung oder Tracker",
+        "Beleg-Scans bleiben auf dem Gerät"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Welche Daten wir erheben",
+          "body": [
+            "Kanso verbindet sich niemals mit deiner Bank, fragt nie nach Kartendaten und erfordert kein Konto. Deine Abos, Probeabos, Preise und deine Ersparnis-Historie werden lokal auf deinem iPhone gespeichert."
+          ]
+        },
+        {
+          "id": "receipt-scan",
+          "title": "2. Beleg- & Screenshot-Scanner",
+          "body": [
+            "Wenn du einen App Store-Screenshot oder Beleg scannst, läuft die Texterkennung zu 100 % lokal auf deinem iPhone über Apple Vision OCR. Belegbilder werden nirgendwo hochgeladen."
+          ]
+        },
+        {
+          "id": "notifications",
+          "title": "3. Mitteilungen",
+          "body": [
+            "Erinnerungen für Probeabos und Verlängerungen werden lokal auf deinem Gerät über iOS UserNotifications geplant – kein externer Push-Server erhält deine Abo-Liste."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Käufe & Exporte",
+          "body": [
+            "Käufe von Kanso Pro werden ausschließlich über Apple StoreKit abgewickelt. CSV- und JSON-Exporte werden lokal auf deinem Gerät erzeugt, sobald du sie anstößt."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Kontakt",
+          "body": [
+            "Fragen oder Datenschutzanliegen? Schreib an support@helpfulbench.com."
+          ]
+        }
+      ]
+    }
+  },
+  "support": {
+    "pulselog": {
+      "intro": "Hilfe beim Scannen des Messgeräts, bei Arzt-PDF-Berichten, der Apple Health-Synchronisation und beim Wiederherstellen von Pro-Käufen.",
+      "groups": [
+        {
+          "title": "Erste Schritte & Scannen",
+          "items": [
+            {
+              "q": "Wie scanne ich mein Blutdruckmessgerät?",
+              "a": "Tippe auf „+ Erfassen“, wechsle zu „Gerät scannen“ und richte die LCD-Zahlen bei gutem Licht im Rahmen aus. Prüfe immer die erkannten Werte für SYS, DIA und Puls, bevor du auf „Sichern“ tippst."
+            },
+            {
+              "q": "Kann PulseLog den Blutdruck mit meinem Finger auf der Kamera messen?",
+              "a": "Nein. Keine iPhone-Kamera und kein optischer Sensor kann den Blutdruck zuverlässig messen. PulseLog erfasst Messwerte von einem physischen Manschettenmessgerät."
+            },
+            {
+              "q": "Wie stelle ich die Sprache auf Vietnamesisch um?",
+              "a": "Öffne in PulseLog die Einstellungen → Sprache und wechsle direkt und ohne Neustart zwischen Systemstandard (System Default), English und Tiếng Việt."
+            }
+          ]
+        },
+        {
+          "title": "Berichte, HealthKit & Käufe",
+          "items": [
+            {
+              "q": "Wie erstelle ich einen Arzt-PDF-Bericht?",
+              "a": "Öffne den Tab „Verlauf“, tippe auf der Karte „Arztbericht“ auf „Bericht erstellen“, wähle deinen Zeitraum (7T, 30T, 90T oder benutzerdefiniert) und teile ihn per AirDrop, E-Mail oder Druck."
+            },
+            {
+              "q": "Wie stelle ich meinen Pro-Kauf auf einem neuen iPhone wieder her?",
+              "a": "Öffne Einstellungen → tippe auf „Käufe wiederherstellen“, während du mit derselben Apple-ID angemeldet bist wie beim ursprünglichen Kauf. Es ist kein Konto oder Login erforderlich."
+            },
+            {
+              "q": "Wie exportiere oder sichere ich meine Messwerte?",
+              "a": "Öffne Einstellungen → Daten & Backup. Dort kannst du eine CSV-Datei (letzte 30 Tage kostenlos, voller Verlauf mit Pro) exportieren oder eine vollständige JSON-Sicherungsdatei erstellen."
+            }
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "intro": "Hilfe zur kostenlosen Hintergrundentfernung, Outfit-Leinwand, Reisepacklisten und Kleiderschrank-Backups.",
+      "groups": [
+        {
+          "title": "Hintergrundentfernung & Kleiderschrank",
+          "items": [
+            {
+              "q": "Warum enthält ein freigestelltes Kleidungsstück noch Teile des Hintergrunds?",
+              "a": "Lege das Kleidungsstück flach auf einen kontrastreichen, einfarbigen Untergrund (etwa ein weißes Laken oder einen Holzboden) bei hellem, indirektem Licht. Bei Bedarf kannst du jederzeit auf „Original verwenden“ tippen."
+            },
+            {
+              "q": "Wie bearbeite ich ein Outfit auf der Leinwand?",
+              "a": "Öffne „Outfits“, tippe auf ein Outfit und wähle „Leinwand bearbeiten“. Ziehen zum Verschieben, mit zwei Fingern skalieren oder drehen und über „Nach vorne“ / „Nach hinten“ die Ebenen anordnen."
+            }
+          ]
+        },
+        {
+          "title": "Backups & Käufe",
+          "items": [
+            {
+              "q": "Wie stelle ich etwas wieder her, wenn ich es versehentlich gelöscht habe?",
+              "a": "Gehe zu Auswertungen → Zahnradsymbol (Einstellungen) → „Aus automatischem Schnappschuss wiederherstellen“, um auf deinen vorherigen lokalen Stand zurückzugehen, oder importiere ein JSON-Backup."
+            },
+            {
+              "q": "Wie stelle ich ClosetCraft Pro wieder her?",
+              "a": "Öffne die Einstellungen in der App und tippe mit der Apple-ID, über die Pro auf Lebenszeit oder im Jahresabo gekauft wurde, auf „Käufe wiederherstellen“."
+            }
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "intro": "Hilfe zu Probeabo-Erinnerungen, Beleg-Scans, 1-Tipp-Kündigungsanleitungen und zur Pro-Wiederherstellung.",
+      "groups": [
+        {
+          "title": "Probeabos & Kündigungsanleitungen",
+          "items": [
+            {
+              "q": "Warum hat mich Kanso 24 Stunden vor Ablauf meines Probeabos erinnert?",
+              "a": "Der Apple App Store und die meisten Abo-Anbieter verlangen eine Kündigung mindestens 24 Stunden vor dem Verlängerungszeitpunkt, damit keine Abbuchung erfolgt."
+            },
+            {
+              "q": "Wie wirken sich gekündigte Abos auf das 5-Einträge-Limit in der Gratis-Version aus?",
+              "a": "Nur aktive Abos und aktive Probeabos zählen gegen deine 5 kostenlosen Plätze. Sobald du einen Eintrag als gekündigt markierst, wird sein Platz sofort wieder frei."
+            }
+          ]
+        },
+        {
+          "title": "Beleg-Scan & Käufe",
+          "items": [
+            {
+              "q": "Wie scanne ich einen Beleg oder einen Apple-Abos-Screenshot?",
+              "a": "Tippe auf „+“ und anschließend oben im Schnelleintrag auf „Beleg / Screenshot scannen“. Wähle ein Foto aus oder nimm eines auf und prüfe den erkannten Preis, Zyklus und das Datum."
+            },
+            {
+              "q": "Wie stelle ich Kanso Pro wieder her?",
+              "a": "Öffne Einstellungen → Käufe wiederherstellen, während du mit der Apple-ID angemeldet bist, die du für den Kauf verwendet hast."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "privacy": {
+    "pulselog": {
+      "updated": "1 december 2026",
+      "summary": [
+        "Geen persoonlijke gegevens verzameld",
+        "Geen advertenties of analytics-SDK's",
+        "Metingen blijven op je iPhone"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Gegevens die wij verzamelen",
+          "body": [
+            "PulseLog vereist geen account, e-mailadres of login. Wij beheren geen servers waarop jouw bloeddrukmetingen, hartslaggegevens, medicatie, notities of familieprofielen worden opgeslagen.",
+            "Alle metingen en profielgegevens worden lokaal op je iPhone opgeslagen met Apple SwiftData."
+          ]
+        },
+        {
+          "id": "apple-health",
+          "title": "2. Apple Health-gegevens",
+          "body": [
+            "Integratie met Apple Health staat standaard uit. Als je ervoor kiest om tweerichtingssynchronisatie in te schakelen bij Instellingen, leest en schrijft PulseLog bloeddruk- en hartslagmetingen rechtstreeks via Apple HealthKit op je apparaat.",
+            "Gezondheidsgegevens worden nooit gebruikt voor advertenties of analytics en nooit gedeeld met derden."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "3. Camera & fotobibliotheek (meter-OCR)",
+          "body": [
+            "Wanneer je het scherm van een bloeddrukmeter scant, draait de beeldverwerking 100% op je apparaat met Apple Vision. Foto's van je meter worden in het geheugen verwerkt om de cijfers uit te lezen en worden nooit geüpload of bewaard op externe servers."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Aankopen & back-ups",
+          "body": [
+            "In-app aankopen (PulseLog Pro Levenslang of Jaarlijks) worden volledig verwerkt door Apple StoreKit. Wij krijgen je betaalkaartgegevens nooit te zien.",
+            "Als je een PDF-rapport voor je arts, CSV of JSON-back-up exporteert, gaat het bestand uitsluitend naar de plek die jij expliciet kiest via het iOS-deelmenu."
+          ]
+        },
+        {
+          "id": "medical-note",
+          "title": "5. Medische begeleidende melding",
+          "body": [
+            "PulseLog is een persoonlijk logboek voor metingen die zijn vastgelegd met een gevalideerde manchet-bloeddrukmeter. De app meet geen bloeddruk met de camera van je telefoon en stelt geen medische diagnoses."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "6. Contact",
+          "body": [
+            "Vragen over privacy? Mail support@helpfulbench.com en we reageren binnen 2 werkdagen."
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "updated": "1 december 2026",
+      "summary": [
+        "Kledingfoto's blijven op je apparaat",
+        "Geen sociale tracking of advertenties",
+        "Offline lokale back-ups"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Gegevens die wij verzamelen",
+          "body": [
+            "ClosetCraft vereist geen enkel account en verzamelt geen persoonlijke profielgegevens, analytics-gebeurtenissen of advertentie-ID's.",
+            "Je kledingcatalogus, uitgesneden afbeeldingen, outfits, draagkalender en inpaklijsten voor reizen staan lokaal op je iPhone."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "2. Foto's & achtergrondverwijdering op je apparaat",
+          "body": [
+            "Het uitsnijden van kledingstukken draait rechtstreeks op je iPhone met Apple Vision (VNGenerateForegroundInstanceMaskRequest). Foto's worden nooit geüpload naar cloudservers of externe AI-API's."
+          ]
+        },
+        {
+          "id": "backups",
+          "title": "3. Automatische lokale momentopnames & exports",
+          "body": [
+            "ClosetCraft bewaart roulerende lokale herstelmomentopnames op je apparaat om onbedoeld gegevensverlies te voorkomen. CSV-exports en JSON-back-ups worden lokaal gemaakt en alleen opgeslagen waar jij kiest."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Aankopen",
+          "body": [
+            "ClosetCraft Pro (Levenslang of Jaarlijks) wordt veilig afgehandeld via de Apple App Store / StoreKit 2, met optioneel Family Sharing voor Levenslang."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Contact",
+          "body": [
+            "Hulp nodig met je gegevens of back-ups? Mail support@helpfulbench.com."
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "updated": "1 december 2026",
+      "summary": [
+        "Geen bankinlogs",
+        "Geen advertenties of trackers",
+        "Bonscans blijven op je apparaat"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Gegevens die wij verzamelen",
+          "body": [
+            "Kanso maakt nooit verbinding met je bank, vraagt nooit om kaartgegevens en vereist nooit een account. Je abonnementen, gratis proefperiodes, prijzen en besparingsgeschiedenis worden lokaal op je iPhone opgeslagen."
+          ]
+        },
+        {
+          "id": "receipt-scan",
+          "title": "2. Bon- & schermafbeeldingscanner",
+          "body": [
+            "Wanneer je een App Store-schermafbeelding of bon scant, draait tekstherkenning 100% lokaal op je iPhone via Apple Vision OCR. Afbeeldingen van bonnen worden nergens naartoe geüpload."
+          ]
+        },
+        {
+          "id": "notifications",
+          "title": "3. Meldingen",
+          "body": [
+            "Meldingen voor proefperiodes en verlengingen worden lokaal op je apparaat ingepland met iOS UserNotifications — geen enkele externe pushserver ontvangt jouw abonnementenlijst."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Aankopen & exports",
+          "body": [
+            "Aankopen voor Kanso Pro worden uitsluitend verwerkt door Apple StoreKit. CSV- en JSON-exports worden op je apparaat gemaakt wanneer jij ze start."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Contact",
+          "body": [
+            "Vragen of privacyverzoeken? Mail support@helpfulbench.com."
+          ]
+        }
+      ]
+    }
+  },
+  "support": {
+    "pulselog": {
+      "intro": "Hulp bij het scannen van je bloeddrukmeter, PDF-rapporten voor je arts, synchronisatie met Apple Health en het herstellen van Pro-aankopen.",
+      "groups": [
+        {
+          "title": "Aan de slag & scannen",
+          "items": [
+            {
+              "q": "Hoe scan ik mijn bloeddrukmeter?",
+              "a": "Tik op \"+ Log\", schakel naar \"Scan meter\" en plaats de LCD-cijfers bij goed licht binnen het kader. Controleer altijd de herkende waarden voor SYS, DIA en Hartslag voordat je op Bewaar tikt."
+            },
+            {
+              "q": "Kan PulseLog de bloeddruk meten met mijn vinger op de camera?",
+              "a": "Nee. Geen enkele iPhone-camera of optische sensor kan betrouwbaar bloeddruk meten. PulseLog registreert metingen van een fysieke manchet-bloeddrukmeter."
+            },
+            {
+              "q": "Hoe wissel ik de taal naar Vietnamees?",
+              "a": "Open Instellingen in PulseLog → Taal en schakel direct zonder herstarten tussen Systeemstandaard, Engels en Tiếng Việt."
+            }
+          ]
+        },
+        {
+          "title": "Rapporten, HealthKit & aankopen",
+          "items": [
+            {
+              "q": "Hoe maak ik een PDF-rapport voor mijn arts?",
+              "a": "Ga naar het tabblad Geschiedenis, tik op \"Maak rapport\" op de kaart Artsenrapport, kies je datumbereik (7D, 30D, 90D of aangepast) en deel via AirDrop, E-mail of Afdrukken."
+            },
+            {
+              "q": "Hoe herstel ik mijn Pro-aankoop op een nieuwe iPhone?",
+              "a": "Open Instellingen → tik op \"Herstel aankopen\" terwijl je bent ingelogd met dezelfde Apple ID die oorspronkelijk is gebruikt. Er is geen account of aparte login nodig."
+            },
+            {
+              "q": "Hoe exporteer of back-up ik mijn metingen?",
+              "a": "Open Instellingen → Gegevens & back-up. Je kunt CSV exporteren (laatste 30 dagen Gratis, volledige geschiedenis Pro) of een volledig JSON-back-upbestand maken."
+            }
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "intro": "Hulp bij gratis achtergrondverwijdering, outfitcanvas, inpaklijsten voor reizen en kledingkast-back-ups.",
+      "groups": [
+        {
+          "title": "Achtergrondverwijdering & Kledingkast",
+          "items": [
+            {
+              "q": "Waarom bleef er bij het uitsnijden een deel van de achtergrond over?",
+              "a": "Leg het kledingstuk plat op een contrasterende effen ondergrond (zoals een wit laken of een houten vloer) in helder indirect licht. Je kunt op elk moment op \"Gebruik origineel\" tikken als je dat liever hebt."
+            },
+            {
+              "q": "Hoe bewerk ik een outfit op het Canvas?",
+              "a": "Open Outfits, tik op een outfit en kies Bewerk canvas. Sleep om te verplaatsen, knijp om te vergroten, verkleinen of draaien en gebruik Naar voren / Naar achteren om lagen te rangschikken."
+            }
+          ]
+        },
+        {
+          "title": "Back-ups & aankopen",
+          "items": [
+            {
+              "q": "Hoe herstel ik iets als ik per ongeluk iets heb verwijderd?",
+              "a": "Ga naar Inzichten → tandwielicoon (Instellingen) → Herstel vanuit automatische momentopname om terug te gaan naar je vorige lokale momentopname, of importeer een JSON-back-up."
+            },
+            {
+              "q": "Hoe herstel ik ClosetCraft Pro?",
+              "a": "Open Instellingen in de app en tik op \"Herstel aankopen\" met de Apple ID waarmee je Levenslang of Jaarlijks Pro hebt gekocht."
+            }
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "intro": "Hulp bij herinneringen voor proefperiodes, bonnen scannen, opzegwijzers in 1 tik en het herstellen van Pro.",
+      "groups": [
+        {
+          "title": "Proefperiodes & opzegwijzers",
+          "items": [
+            {
+              "q": "Waarom herinnerde Kanso mij 24 uur voor de einddatum van mijn proefperiode?",
+              "a": "De Apple App Store en de meeste aanbieders van abonnementen vereisen dat je minimaal 24 uur vóór het verlengingstijdstip opzegt om te voorkomen dat je wordt belast."
+            },
+            {
+              "q": "Wat doen opgezegde abonnementen met de gratis limiet van 5 items?",
+              "a": "Alleen actieve abonnementen en actieve gratis proefperiodes tellen mee voor de 5 gratis plekken. Zodra je een item als opgezegd markeert, komt die plek direct weer vrij."
+            }
+          ]
+        },
+        {
+          "title": "Bonnen scannen & aankopen",
+          "items": [
+            {
+              "q": "Hoe scan ik een bon of een schermafbeelding van Apple-abonnementen?",
+              "a": "Tik op \"+\" en daarna op \"Scan bon / schermafbeelding\" bovenaan Snel toevoegen. Kies een foto of maak een opname en controleer de uitgelezen prijs, cyclus en datum."
+            },
+            {
+              "q": "Hoe herstel ik Kanso Pro?",
+              "a": "Open Instellingen → Herstel aankopen terwijl je bent ingelogd op de Apple ID die voor je aankoop is gebruikt."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

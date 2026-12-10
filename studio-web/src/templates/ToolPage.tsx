@@ -7,7 +7,11 @@ import FaqAccordion, { type FaqItem } from '../components/FaqAccordion'
 import ToolCard from '../components/ToolCard'
 import SoftCta from '../components/tools/SoftCta'
 import { CheckIcon } from '../components/Icons'
-import { TOOLS, type AppInfo } from '../components/data'
+import type { AppInfo } from '../components/data'
+import { DEFAULT_LOCALE, getLanguageOption, interpolate, type Locale } from '@/i18n/config'
+import { getLocalizedTools } from '@/i18n/shared'
+import type { UiMessages } from '@/i18n/I18nProvider'
+import enUi from '@/i18n/locales/en/ui.json'
 
 export type ToolContent = {
   slug: string
@@ -31,17 +35,28 @@ export type ToolContent = {
   badges?: string[]
 }
 
-export default function ToolPage({ content: c }: { content: ToolContent }) {
+export default function ToolPage({
+  content: c,
+  locale = DEFAULT_LOCALE,
+  ui = enUi,
+}: {
+  content: ToolContent
+  locale?: Locale
+  ui?: UiMessages
+}) {
   const { app, Tool } = c
   const vars = { '--accent': app.accent, '--accent-soft': app.accentSoft } as CSSProperties
-  const related = TOOLS.filter((t) => !c.seo.canonical.endsWith(t.href))
-  const badges = c.badges ?? ['Free', 'No sign-up', 'Nothing is saved or sent']
+  const related = getLocalizedTools(ui, locale).filter((t) => t.slug !== c.slug)
+  const badges = c.badges ?? ui.toolsPage.badges
+  const langOpt = getLanguageOption(locale)
+
   const schema = [
     {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
       name: c.title,
       url: c.seo.canonical,
+      inLanguage: langOpt.hreflang,
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'Any (web browser)',
       isAccessibleForFree: true,
@@ -52,6 +67,7 @@ export default function ToolPage({ content: c }: { content: ToolContent }) {
       '@context': 'https://schema.org',
       '@type': 'HowTo',
       name: c.howTo.title,
+      inLanguage: langOpt.hreflang,
       step: c.howTo.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.body })),
     },
   ]
@@ -65,12 +81,12 @@ export default function ToolPage({ content: c }: { content: ToolContent }) {
       <main>
         {/* Above the fold: H1 + tool */}
         <section aria-labelledby="tool-title" className="mx-auto max-w-[1200px] px-5 pt-6 @3xl:px-10 @3xl:pt-8">
-          <Breadcrumb items={c.breadcrumb} />
+          <Breadcrumb items={c.breadcrumb} ariaLabel={ui.common.breadcrumbAria} />
           <div className="mt-8 flex flex-col gap-5 @3xl:mt-10 @5xl:flex-row @5xl:items-end @5xl:justify-between @5xl:gap-12">
             <div className="max-w-[760px]">
               <p className="inline-flex items-center gap-2 text-[13px] font-medium text-ink-muted">
                 <AppIcon app={app} size={20} />
-                Free tool from {app.name}
+                {interpolate(ui.common.freeToolFrom, { name: app.name })}
               </p>
               <h1 id="tool-title" className="mt-4 text-[34px] leading-[1.06] font-semibold tracking-[-0.035em] text-balance text-ink @3xl:text-[50px]">
                 {c.title}
@@ -90,7 +106,7 @@ export default function ToolPage({ content: c }: { content: ToolContent }) {
 
           <div className="mt-8 @3xl:mt-10">
             <Tool />
-            <SoftCta app={app} title={c.cta.title} body={c.cta.body} points={c.cta.points} />
+            <SoftCta app={app} title={c.cta.title} body={c.cta.body} points={c.cta.points} ui={ui} />
           </div>
         </section>
 
@@ -139,12 +155,12 @@ export default function ToolPage({ content: c }: { content: ToolContent }) {
 
           <aside aria-labelledby="more-tools" className="@5xl:sticky @5xl:top-28 @5xl:self-start">
             <h2 id="more-tools" className="text-[13px] font-semibold tracking-[0.08em] text-ink uppercase">
-              More free tools
+              {ui.common.moreFreeTools}
             </h2>
             <ul className="mt-4 grid gap-3 @xl:grid-cols-2 @5xl:grid-cols-1">
               {related.slice(0, 3).map((t) => (
                 <li key={t.slug}>
-                  <ToolCard tool={t} />
+                  <ToolCard tool={t} locale={locale} ui={ui} />
                 </li>
               ))}
             </ul>
@@ -156,7 +172,7 @@ export default function ToolPage({ content: c }: { content: ToolContent }) {
         </div>
       </main>
 
-      <Footer disclaimer={c.disclaimer} />
+      <Footer disclaimer={c.disclaimer} locale={locale} ui={ui} />
     </div>
   )
 }

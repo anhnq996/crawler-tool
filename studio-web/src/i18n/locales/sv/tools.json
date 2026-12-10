@@ -1,0 +1,328 @@
+{
+  "blood-pressure-chart": {
+    "seo": {
+      "title": "Blodtryckstabell efter ålder & kategorikontroll | PulseLog",
+      "description": "Kolla vilken blodtryckskategori din mätning hamnar i, med en tydlig tabell över intervall för vuxna och vad de betyder i alla åldrar. Gratis, privat, utan registrering."
+    },
+    "breadcrumbLabel": "Blodtryckstabell",
+    "title": "Blodtryckstabell efter ålder & kategorikontroll",
+    "titleTail": "",
+    "intro": "Ange de två värdena från din mätare för att se vilken kategori mätningen tillhör och hur den ligger till i tabellen.",
+    "badges": ["Gratis", "Ingen registrering", "Ingenting sparas eller skickas"],
+    "cta": {
+      "title": "För en blodtrycksdagbok som din läkare lätt kan läsa",
+      "body": "PulseLog sparar mätningar på några sekunder, skannar din blodtrycksmätare och skapar en läkarklar PDF. Din data stannar på din iPhone.",
+      "points": ["Gratis att ladda ner", "Pro $12.99 en gång", "Ingen reklam"]
+    },
+    "howTo": {
+      "title": "Så kontrollerar du din blodtryckskategori",
+      "steps": [
+        {
+          "title": "Gör mätningen på rätt sätt",
+          "body": "Sitt lugnt i fem minuter med stöd för ryggen, fötterna plant mot golvet och manschetten direkt på bar överarm i hjärthöjd."
+        },
+        {
+          "title": "Ange båda siffrorna",
+          "body": "Skriv in det systoliska (övre) och diastoliska (undre) värdet i mmHg. Ålder är valfritt."
+        },
+        {
+          "title": "Läs av kategorin",
+          "body": "Kontrollen markerar motsvarande rad i tabellen. Om de två siffrorna hamnar i olika kategorier är det den högre som gäller."
+        },
+        {
+          "title": "Se till mönstret, inte ett enstaka värde",
+          "body": "Mät under flera dagar och dela medelvärdet med din läkare. En enstaka mätning är inte en diagnos."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Ändras normalt blodtryck med åldern?",
+          "paragraphs": [
+            "För vuxna är kategorierna i denna tabell desamma oavsett ålder. En mätning på 128/76 klassas som ”Förhöjt” oavsett om du är 25 eller 75 år.",
+            "Det genomsnittliga blodtrycket stiger ofta med åldern, och din läkare kan sätta ett personligt målvärde utifrån din ålder och hälsa. Barn och tonåringar bedöms på ett annat sätt, med percentiltabeller baserade på ålder, kön och längd."
+          ],
+          "list": []
+        },
+        {
+          "title": "Vad siffrorna betyder",
+          "paragraphs": [
+            "Systoliskt, den övre siffran, är trycket i artärerna när hjärtat slår. Diastoliskt, den undre siffran, är trycket mellan hjärtslagen. Båda mäts i millimeter kvicksilver (mmHg)."
+          ],
+          "list": [
+            "Normalt: under 120 och under 80",
+            "Förhöjt: 120–129 och under 80",
+            "Högt, Steg 1: 130–139 eller 80–89",
+            "Högt, Steg 2: 140 eller högre, eller 90 eller högre",
+            "Allvarligt: över 180 och/eller över 120"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Kan min iPhone mäta blodtrycket?",
+          "a": "Nej. En iPhone kan inte mäta blodtryck på egen hand, och appar som påstår sig göra det via kameran är inte tillförlitliga. Du behöver en godkänd överarmsmätare med manschett. Vissa smartklockor kan flagga möjliga mönster av högt blodtryck, men de ger inget mätvärde."
+        },
+        {
+          "q": "Vilken siffra är viktigast, systolisk eller diastolisk?",
+          "a": "Båda spelar roll. Kategorin avgörs av det värde som ligger i den högre nivån."
+        },
+        {
+          "q": "Ser den här tabellen annorlunda ut för äldre vuxna?",
+          "a": "Kategorierna för vuxna är desamma i alla åldrar. Din läkare kan rekommendera ett annat personligt målvärde beroende på din hälsa och eventuella andra tillstånd."
+        },
+        {
+          "q": "Sparar ni mina mätningar?",
+          "a": "Nej. Den här sidan sparar eller skickar ingenting du skriver in. Om du laddar om sidan rensas allt."
+        },
+        {
+          "q": "Vad ska jag göra om min mätning är väldigt hög?",
+          "a": "Om värdet ligger över 180/120 och du har symtom som bröstsmärta, andnöd, ryggsmärta, domningar, svaghet, synförändringar eller svårt att tala ska du ringa larmnumret direkt. Utan symtom väntar du fem minuter och mäter igen, och kontaktar vården omedelbart om det fortfarande är lika högt."
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Medicinsk ansvarsfriskrivning.",
+      "body": "Detta verktyg är endast avsett för allmän information och utgör inte medicinsk rådgivning. Det ställer inga diagnoser. Kategorierna följer 2017 års riktlinjer från ACC/AHA för vuxna och kan skilja sig från de målvärden som din läkare sätter för dig. Rådgör alltid med legitimerad vårdpersonal om dina värden. Vid nödfall, ring ditt lokala nödnummer."
+    }
+  },
+  "subscription-cost-calculator": {
+    "seo": {
+      "title": "Kalkylator för prenumerationskostnad: Hur mycket spenderar du egentligen? | Kanso",
+      "description": "Gratis kalkylator för prenumerationskostnader. Lägg till streaming, appar och medlemskap för att se din verkliga månads- och årssumma och vilka provperioder som slutar snart. Ingen registrering."
+    },
+    "breadcrumbLabel": "Prenumerationskalkylator",
+    "title": "Kalkylator för prenumerationskostnad",
+    "titleTail": "hur mycket lägger du egentligen?",
+    "intro": "Lägg till varje tjänst, dess pris och hur ofta den debiteras. Dina månads- och årssummor uppdateras medan du skriver.",
+    "badges": ["Gratis", "Ingen registrering", "Ingenting sparas eller skickas"],
+    "cta": {
+      "title": "Få provperiodspåminnelser på din iPhone",
+      "body": "Kanso påminner dig innan gratis provperioder övergår till betalning och innan prenumerationer förnyas, så att du bara betalar för det du fortfarande använder.",
+      "points": ["Gratis för 5 aktiva poster", "Pro $14.99 en gång", "Ingen bankinloggning"]
+    },
+    "howTo": {
+      "title": "Så använder du kalkylatorn för prenumerationskostnad",
+      "steps": [
+        {
+          "title": "Lista varje återkommande betalning",
+          "body": "Kolla dina prenumerationer i App Store, kvitton i inkorgen och de senaste två månadernas bank- eller kortutdrag."
+        },
+        {
+          "title": "Ange pris och betalningsintervall",
+          "body": "Välj varje vecka, varje månad, var 3:e månad eller varje år. Kalkylatorn räknar om allt till en månads- och årsiffra."
+        },
+        {
+          "title": "Markera gratis provperioder",
+          "body": "Slå på ”Provperiod” och ange slutdatum för att se vilka provperioder som snart går över till betalning och vad de skulle kosta."
+        },
+        {
+          "title": "Bestäm vad som ska vara kvar",
+          "body": "Sortera efter dina största kostnader och säg upp allt du inte skulle teckna igen idag."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Därför är prenumerationskostnader lätta att underskatta",
+          "paragraphs": [
+            "Varje enskild dragning ser liten ut, och de kommer på olika dagar och med olika intervall. En veckobetalning, en årsförnyelse och några månadsappar är svåra att räkna ihop i huvudet.",
+            "Gratis provperioder förstärker problemet. Många går automatiskt över till betalning om du inte säger upp före slutdatumet, vilket är lätt att glömma."
+          ],
+          "list": []
+        },
+        {
+          "title": "Så hittar du prenumerationer du glömt bort",
+          "paragraphs": ["En snabb genomgång brukar avslöja minst en betalning du inte längre använder."],
+          "list": [
+            "På iPhone öppnar du Inställningar, trycker på ditt namn och sedan på Prenumerationer.",
+            "Sök i din e-post efter ”kvitto”, ”förnyelse”, ”receipt” och ”trial”.",
+            "Gå igenom två månaders kortutdrag efter belopp som återkommer.",
+            "Kolla familje- eller delade planer där du kanske betalar dubbelt."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Är den här kalkylatorn gratis?",
+          "a": "Ja. Den är gratis, kräver ingen registrering och fungerar helt i din webbläsare."
+        },
+        {
+          "q": "Sparar ni det jag skriver in?",
+          "a": "Nej. Ingenting du skriver sparas eller skickas någonstans. Laddar du om sidan rensas allt."
+        },
+        {
+          "q": "Hur beräknar ni månadskostnaden för vecko- eller årsabonnemang?",
+          "a": "Veckopriser multipliceras med 52 och delas med 12. Abonnemang som debiteras var 3:e månad delas med 3, och årsabonnemang med 12. Årstotalen är månadstotalen gånger 12."
+        },
+        {
+          "q": "Ingår skatter eller moms i kalkylatorn?",
+          "a": "Bara om du tar med dem i priset. Ange det belopp som faktiskt dras från kontot för att få det mest exakta resultatet."
+        },
+        {
+          "q": "Hur kan jag få en påminnelse innan en gratis provperiod går ut?",
+          "a": "Lägg in en kalenderpåminnelse några dagar före slutdatumet, eller använd en app som Kanso som påminner dig innan provperioder övergår till betalning och innan prenumerationer förnyas."
+        }
+      ]
+    }
+  },
+  "free-trial-end-date": {
+    "seo": {
+      "title": "Kalkylator för slutdatum på gratis provperiod: När ska du säga upp? | Kanso",
+      "description": "Hitta exakt datum då en 3-dagars, 7-dagars, 14-dagars eller 1-månads gratis provperiod övergår till betalning, samt det säkra datumet att säga upp i Apple App Store eller Google Play."
+    },
+    "breadcrumbLabel": "Slutdatum för gratis provperiod",
+    "title": "Kalkylator för slutdatum på gratis provperiod",
+    "titleTail": "hitta exakt rätt dag att säga upp",
+    "intro": "Ange när du startade en provperiod och hur lång den är. Se övergångsdatumet, det säkra datumet att säga upp senast och ladda ner en kalenderpåminnelse.",
+    "badges": ["Gratis", "Ingen registrering", "Ingenting sparas eller skickas"],
+    "cta": {
+      "title": "Få en påminnelse 3 dagar, 24 tim och 2 tim innan en provperiod debiterar dig",
+      "body": "Kanso håller koll på varje gratis provperiod på din iPhone och öppnar den officiella uppsägningssidan med ett tryck. Ingen bankinloggning, inget konto.",
+      "points": ["Gratis för 5 aktiva poster", "Pro $14.99 en gång", "100 % på enheten"]
+    },
+    "howTo": {
+      "title": "Så undviker du att bli debiterad när en gratis provperiod tar slut",
+      "steps": [
+        {
+          "title": "Välj startdatum och längd",
+          "body": "Använd exakt den dag du tryckte på Starta gratis provperiod – inklusive 3-dagars och 7-dagars provperioder som är vanliga i iPhone-appar."
+        },
+        {
+          "title": "Kolla 24-timmarsmarginalen",
+          "body": "Apple App Store och Google Play kräver uppsägning minst 24 timmar före tidpunkten för förnyelse."
+        },
+        {
+          "title": "Sätt en påminnelse en dag tidigare",
+          "body": "Ladda ner .ics-kalenderfilen precis ovanför, eller håll koll på provperioder automatiskt i Kanso."
+        },
+        {
+          "title": "Säg upp direkt i butikens inställningar",
+          "body": "På iPhone öppnar du Inställningar, trycker på ditt namn och sedan på Prenumerationer – att radera en appikon avslutar inte en provperiod."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Därför avslutas inte en provperiod när du raderar en app",
+          "paragraphs": [
+            "App-prenumerationer och provperioder hanteras av ditt Apple-ID eller Google-konto, inte av appfilen på hemskärmen. Om du tar bort appen ligger debiteringen kvar.",
+            "När du väl säger upp en provperiod via iOS Prenumerationer låter de flesta appar dig behålla tillgången till provperiods-funktionerna ända fram till det ursprungliga slutdatumet utan att kortet debiteras."
+          ],
+          "list": []
+        },
+        {
+          "title": "24-timmarsregeln för förnyelse förklarad",
+          "paragraphs": ["Appbutikernas betalsystem köar förnyelsedragningar upp till 24 timmar före klockslaget då du registrerade dig."],
+          "list": [
+            "För en 7-dagars provperiod som startade måndag morgon behöver du säga upp senast söndag morgon.",
+            "För en 3-dagars provperiod bör du bestämma dig redan dag 2 så att tidszonsskillnader inte ställer till det.",
+            "För 1-månads provperioder som startar den 31:a slutar kortare månader den 28:e eller 30:e."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Avslutas den gratis provperioden om jag raderar appen?",
+          "a": "Nej. Du måste säga upp den i iPhone Inställningar → ditt namn → Prenumerationer, i Google Play Prenumerationer eller på tjänstens webbplats."
+        },
+        {
+          "q": "Varför säger kalkylatorn att jag ska säga upp en dag i förväg?",
+          "a": "Apples och Googles betalningsregler anger att du måste säga upp minst 24 timmar före provperiodens slut för att vara säker på att inte bli debiterad."
+        },
+        {
+          "q": "Förlorar jag åtkomsten direkt om jag säger upp med en gång?",
+          "a": "I Apple App Store och Google Play behåller du nästan alltid tillgången under hela provperioden fram till slutdatumet. Ett fåtal fristående webbplatser avslutar åtkomsten direkt, så kontrollera bekräftelseskärmen när du säger upp."
+        },
+        {
+          "q": "Sparar ni de provperiodsdatum jag skriver in här?",
+          "a": "Nej. Allt körs i din webbläsare och ingenting skickas till någon server."
+        }
+      ]
+    }
+  },
+  "cost-per-wear-calculator": {
+    "seo": {
+      "title": "Kalkylator för kostnad per användning: Är det värt det? | ClosetCraft",
+      "description": "Gratis kalkylator för kostnad per användning. Ange vad du betalade, hur ofta du använder plagget och hur länge du tänker behålla det för att se den verkliga kostnaden per tillfälle. Jämför plagg sida vid sida."
+    },
+    "breadcrumbLabel": "Kostnad per användning",
+    "title": "Kalkylator för kostnad per användning",
+    "titleTail": "vad kostar varje plagg egentligen?",
+    "intro": "Ange priset, hur ofta du använder plagget och hur länge du räknar med att behålla det. Lägg till fler plagg för att jämföra.",
+    "badges": ["Gratis", "Ingen registrering", "Ingenting sparas eller skickas"],
+    "cta": {
+      "title": "Se kostnad per användning för hela garderoben",
+      "body": "ClosetCraft håller koll på vad du faktiskt använder och planerar outfits av kläder du redan äger, så att du får ut mer av varje plagg.",
+      "points": ["Gratis upp till 60 plagg", "Pro $19.99 en gång", "Ingen reklam"]
+    },
+    "howTo": {
+      "title": "Så räknar du ut kostnad per användning",
+      "steps": [
+        {
+          "title": "Ange priset du betalade",
+          "body": "Använd det faktiska beloppet, inklusive eventuell skräddarändring om du vill ha en helhetsbild."
+        },
+        {
+          "title": "Uppskatta hur ofta du använder plagget",
+          "body": "Tänk i en vanlig månad. En säsongskappa kanske snittar på 4 till 8 användningar per månad sett över året."
+        },
+        {
+          "title": "Välj hur många år du behåller det",
+          "body": "Var realistisk. Välgjorda basplagg håller ofta flera år, medan trendplagg kanske inte gör det."
+        },
+        {
+          "title": "Jämför plagg",
+          "body": "Lägg till fler plagg för att se vilka som ger mest för pengarna och vilka som behöver användas i fler outfits."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Formeln för kostnad per användning",
+          "paragraphs": [
+            "Kostnad per användning är priset delat med antalet gånger du använder ett plagg. Den här kalkylatorn uppskattar totalt antal användningar som användningar per månad × 12 × antal år.",
+            "Till exempel blir en kappa för $180 som används 8 gånger i månaden i 4 år använd cirka 384 gånger, vilket ger ungefär $0.47 per användning. En topp för $40 som används en gång i månaden i ett år kostar cirka $3.33 per användning."
+          ],
+          "list": []
+        },
+        {
+          "title": "Så sänker du kostnaden per användning",
+          "paragraphs": ["Det billigaste plagget är ofta det du redan äger och använder om och om igen."],
+          "list": [
+            "Bygg nya outfits kring plagg som du sällan tar fram.",
+            "Ta hand om dina kläder så håller de längre: tvätta svalt, lufttorka och laga i tid.",
+            "Fråga dig själv före ett köp hur många gånger du realistiskt kommer att bära plagget.",
+            "Välj mångsidiga färger och snitt som passar ihop med det du redan har."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Vad är en bra kostnad per användning?",
+          "a": "Det beror på din budget och typen av plagg. Att jämföra plaggen i din egen garderob med varandra är mer användbart än en fast siffra."
+        },
+        {
+          "q": "Bör jag räkna med tvätt och lagning?",
+          "a": "Det kan du göra. Lägg till de kostnaderna i priset för en mer rättvisande siffra. Kalkylatorn räknar på det pris du matar in."
+        },
+        {
+          "q": "Ger ett dyrare plagg alltid bättre värde?",
+          "a": "Nej. Det ger bara bättre värde om du använder det tillräckligt ofta. Använd jämförelsen för att se hur många användningar ett plagg behöver för att matcha ett annat."
+        },
+        {
+          "q": "Sparar ni mina plagg?",
+          "a": "Nej. Ingenting sparas eller skickas. Om du laddar om sidan rensas listan."
+        },
+        {
+          "q": "Hur kan jag spåra användningar automatiskt?",
+          "a": "Appar som ClosetCraft låter dig logga outfits när du bär dem, så att kostnad per användning uppdateras löpande."
+        }
+      ]
+    }
+  }
+}

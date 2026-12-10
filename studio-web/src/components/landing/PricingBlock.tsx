@@ -3,6 +3,8 @@ import AppStoreBadge from '../AppStoreBadge'
 import SectionHeader from '../SectionHeader'
 import { CheckIcon } from '../Icons'
 import { Reveal, StaggerGroup, StaggerItem } from '../MotionPrimitives'
+import type { UiMessages } from '@/i18n/I18nProvider'
+import enUi from '@/i18n/locales/en/ui.json'
 
 export type Plan = {
   name: string
@@ -24,12 +26,14 @@ export default function PricingBlock({
   appStoreUrl,
   accent,
   accentSoft,
+  ui = enUi,
 }: {
   content: PricingContent
   appName: string
   appStoreUrl: string
   accent: string
   accentSoft: string
+  ui?: UiMessages
 }) {
   const vars = { '--accent': accent, '--accent-soft': accentSoft } as CSSProperties
   return (
@@ -67,7 +71,7 @@ export default function PricingBlock({
                 ))}
               </ul>
               <div className="mt-auto pt-9">
-                <AppStoreBadge href={appStoreUrl} appName={appName} />
+                <AppStoreBadge href={appStoreUrl} appName={appName} ui={ui} />
                 {p.ctaNote && <p className="mt-3 text-[13px] text-ink-muted">{p.ctaNote}</p>}
               </div>
             </div>

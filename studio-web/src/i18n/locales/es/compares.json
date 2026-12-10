@@ -1,0 +1,477 @@
+{
+  "bobby-rocket-money-alternative": {
+    "seo": {
+      "title": "Mejor alternativa a Bobby y Rocket Money (2026): Sin anuncios, pago único | Kanso",
+      "description": "Una comparativa honesta entre Kanso, Bobby y Rocket Money para seguir suscripciones y pruebas gratuitas: precio, acceso bancario, anuncios, uso sin conexión y para quién es mejor cada app."
+    },
+    "breadcrumbLabel": "Alternativa a Bobby y Rocket Money",
+    "competitorNames": ["Bobby", "Rocket Money"],
+    "competitorMakers": ["Rastreador manual de suscripciones", "App financiera vinculada al banco"],
+    "hero": {
+      "eyebrow": "Comparativa",
+      "title": "Mejor alternativa a Bobby y Rocket Money en 2026 — Sin anuncios, pago único",
+      "intro": "Kanso, Bobby y Rocket Money te ayudan a llevar el control de tus cargos recurrentes, pero funcionan de forma muy distinta. Aquí tienes una comparativa clara, incluidos los casos en los que las otras apps son mejor opción.",
+      "byline": "Por el equipo de HelpfulBench. Nosotros creamos Kanso.",
+      "updatedLabel": "15 de enero de 2026"
+    },
+    "verdict": {
+      "summary": "Si quieres un rastreador privado de suscripciones y pruebas gratuitas sin acceso bancario, sin anuncios y con un único pago, Kanso encaja muy bien. Si prefieres que encuentre tus suscripciones automáticamente o te ayude a cancelar y negociar facturas, Rocket Money hace cosas que Kanso no hace. Bobby es un rastreador manual sólido y, si ya te funciona bien, hay pocos motivos para cambiar.",
+      "picks": [
+        { "label": "Elige Kanso si", "body": "quieres avisos de pruebas gratuitas y privacidad, y prefieres pagar una sola vez." },
+        { "label": "Elige Bobby si", "body": "buscas una lista manual sencilla y estás contento con cómo funciona hoy." },
+        { "label": "Elige Rocket Money si", "body": "te sientes cómodo vinculando tu banco y quieres detección automática y ayuda para cancelar." }
+      ]
+    },
+    "table": {
+      "title": "Kanso vs. Bobby vs. Rocket Money de un vistazo",
+      "caption": "Comparativa de funciones, privacidad y precio entre Kanso, Bobby y Rocket Money",
+      "columnNames": ["Kanso", "Bobby", "Rocket Money"],
+      "columnNotes": ["HelpfulBench", "Rastreador manual", "Vinculada al banco"],
+      "rows": [
+        { "label": "Cómo se añaden las suscripciones", "cells": ["Catálogo, manual o escaneo de recibo", "Las introduces tú", "Detectadas desde cuentas vinculadas"] },
+        { "label": "Avisos de fin de prueba gratuita", "cells": ["Alertas a 3d, 24h y 2h del límite", "Recordatorios de renovación", "Alertas de cargos"] },
+        { "label": "Requiere acceso bancario", "cells": ["No", "No", "Sí, es la base de cómo funciona"] },
+        { "label": "Requiere cuenta", "cells": ["No", "No", "Sí"] },
+        { "label": "Anuncios", "cells": ["Ninguno", "Ninguno", "Sin banners; ofertas de Premium"] },
+        { "label": "Funciona sin conexión", "cells": ["Sí", "Sí", "Necesita conexión"] },
+        { "label": "Ayuda para cancelar", "cells": ["Guías de cancelación en 1 toque", "No", "Gestión y negociación de facturas"] },
+        { "label": "Plataformas", "cells": ["iPhone", "iPhone", "iOS, Android, web"] },
+        { "label": "Precio", "cells": ["Gratis (5 activas), o $14.99 pago único", "Plan gratuito, mejora de pago único", "Plan gratuito, Premium mensual"] }
+      ],
+      "footnote": "Precios en USD vigentes en enero de 2026; pueden variar según la región. Rocket Money Premium usa un precio mensual «paga lo que elijas», y su servicio de negociación de facturas cobra un porcentaje de lo ahorrado. Revisa la ficha del App Store de cada app para ver los detalles actuales."
+    },
+    "whoShouldSwitch": {
+      "title": "Quién debería cambiarse",
+      "intro": "Cambiarse solo tiene sentido si Kanso resuelve algo que te molesta de tu app actual.",
+      "switchTitle": "Kanso es buena opción si tú…",
+      "switchItems": [
+        "prefieres no compartir tus credenciales bancarias con un tercero",
+        "sobre todo quieres detectar pruebas gratuitas antes de que pasen a ser de pago",
+        "prefieres un solo pago en lugar de otra suscripción mensual",
+        "quieres que tus datos se queden en tu iPhone y funcionen sin conexión"
+      ],
+      "stayTitle": "Quizá te convenga quedarte si tú…",
+      "stayItems": [
+        { "text": "quieres que detecte tus suscripciones automáticamente", "who": "Rocket Money" },
+        { "text": "quieres una app que cancele o negocie facturas por ti", "who": "Rocket Money" },
+        { "text": "usas Android o necesitas acceso desde la web", "who": "Rocket Money" },
+        { "text": "estás satisfecho con una lista manual simple que ya tienes", "who": "Bobby" }
+      ]
+    },
+    "prosCons": {
+      "title": "Ventajas y desventajas de cada app",
+      "entries": [
+        {
+          "name": "Kanso",
+          "maker": "",
+          "bestFor": "Seguimiento privado de pruebas y renovaciones",
+          "pros": [
+            "Gratis hasta 5 elementos activos, Pro de por vida por $14.99",
+            "Alertas ajustadas a las reglas de cancelación de 24h de Apple",
+            "Escáner de recibos y capturas en el dispositivo",
+            "Guías de cancelación en 1 toque, funciona sin conexión"
+          ],
+          "cons": [
+            "Sin detección automática por conexión bancaria",
+            "Solo para iPhone",
+            "Sin negociación de facturas"
+          ]
+        },
+        {
+          "name": "Bobby",
+          "maker": "Rastreador manual de suscripciones",
+          "bestFor": "Una lista visual y sencilla de suscripciones",
+          "pros": [
+            "Rastreador manual limpio y sencillo",
+            "No necesita acceso bancario",
+            "Su plan gratuito permite probarlo",
+            "Mejora de pago único en lugar de suscripción"
+          ],
+          "cons": [
+            "Las suscripciones se introducen a mano",
+            "El uso completo requiere la mejora de pago",
+            "Solo para iPhone"
+          ]
+        },
+        {
+          "name": "Rocket Money",
+          "maker": "App financiera vinculada al banco",
+          "bestFor": "Control automático y ayuda para cancelar",
+          "pros": [
+            "Detecta cargos recurrentes automáticamente",
+            "Puede ayudar a cancelar suscripciones y negociar facturas",
+            "Herramientas de presupuesto más allá de las suscripciones",
+            "Disponible en iOS, Android y web"
+          ],
+          "cons": [
+            "Requiere crear una cuenta y vincular cuentas bancarias",
+            "Muchas funciones exigen Premium mensual",
+            "La negociación de facturas cobra una parte de lo ahorrado",
+            "Necesita conexión a internet"
+          ]
+        }
+      ]
+    },
+    "migration": {
+      "title": "Cómo pasarte a Kanso",
+      "intro": "No hay importación automática, así que calcula unos minutos para configurarlo a mano. La mayoría de las personas controlan unas pocas decenas de elementos o menos.",
+      "steps": [
+        {
+          "title": "Anota lo que pagas actualmente",
+          "body": "Apunta cada suscripción con su precio, ciclo de cobro y próxima fecha de renovación. Revisa los dos últimos meses de extractos bancarios para que no falte nada.",
+          "notes": [
+            { "label": "Desde Bobby", "body": "Abre tu lista de suscripciones y copia cada elemento." },
+            { "label": "Desde Rocket Money", "body": "Abre la vista de cargos recurrentes o suscripciones y anota cada elemento." }
+          ]
+        },
+        {
+          "title": "Añádelas en Kanso",
+          "body": "Introduce cada suscripción con su precio, ciclo y próxima fecha de renovación. Kanso programa un recordatorio antes de cada cobro.",
+          "notes": []
+        },
+        {
+          "title": "Añade las pruebas gratuitas activas",
+          "body": "Para cada prueba, añade la fecha de fin para que Kanso te avise antes de que pase a ser de pago.",
+          "notes": []
+        },
+        {
+          "title": "Cierra tu app anterior",
+          "body": "Cuando todo esté en Kanso, ordena y limpia la app que vas a dejar.",
+          "notes": [
+            { "label": "Bobby", "body": "Los datos se guardan en tu dispositivo, así que borrar la app los elimina. Guarda antes una copia si quieres." },
+            { "label": "Rocket Money", "body": "Cancela cualquier plan Premium desde donde lo contrataste, desvincula tus cuentas bancarias y luego borra tu cuenta desde los ajustes de la app." }
+          ]
+        }
+      ]
+    },
+    "methodology": {
+      "reviewed": "15 de enero de 2026",
+      "method": "Comparamos la ficha actual en el App Store, el sitio web oficial y los precios publicados de cada app, centrándonos en precio, privacidad y funciones esenciales de seguimiento de suscripciones. No probamos la negociación de facturas.",
+      "disclosure": "HelpfulBench crea Kanso. Hemos procurado ser justos e indicar con claridad en qué aspectos hacen más las otras apps.",
+      "sourceLabels": [
+        "Bobby en el App Store",
+        "Rocket Money en el App Store",
+        "Precios de Rocket Money (sitio oficial)"
+      ],
+      "correctionsLabel": "Envíanos una corrección"
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "items": [
+        {
+          "q": "¿Es Kanso una buena alternativa a Rocket Money?",
+          "a": "Depende de para qué uses Rocket Money. Si dependes de la detección automática, la ayuda para cancelar o la negociación de facturas, Rocket Money ofrece más. Si buscas sobre todo controlar suscripciones y pruebas gratuitas sin vincular tu banco ni pagar cada mes, Kanso cubre eso."
+        },
+        {
+          "q": "¿Kanso necesita acceso a mi cuenta bancaria?",
+          "a": "No. Tú añades las suscripciones. Kanso nunca se conecta a tu banco ni requiere una cuenta."
+        },
+        {
+          "q": "¿Kanso puede cancelar suscripciones por mí?",
+          "a": "No. Kanso te avisa antes de las renovaciones y las fechas de fin de prueba. Tú cancelas directamente con el proveedor o, para compras del App Store, en Ajustes del iPhone bajo tu nombre y luego Suscripciones."
+        },
+        {
+          "q": "¿Puedo importar mis suscripciones desde Bobby o Rocket Money?",
+          "a": "No de forma automática. Las añades a mano, lo cual suele llevar unos pocos minutos. Consulta los pasos arriba."
+        },
+        {
+          "q": "¿Hay una versión gratuita de Kanso?",
+          "a": "Sí. Kanso es gratis hasta para 5 suscripciones o pruebas gratuitas activas (los elementos cancelados no cuentan), con recordatorios completos de prueba y guías para cancelar. Pro es una compra única de $14.99 con Family Sharing (o $7.99/año)."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Controla tus suscripciones sin entregar tu acceso bancario",
+      "body": "Gratis hasta 5 elementos activos. Mejora una sola vez por $14.99 — sin anuncios, sin cuenta, sin conexión bancaria.",
+      "secondaryLabel": "Conocer más sobre Kanso"
+    },
+    "trademarkNote": "Bobby y Rocket Money son marcas comerciales de sus respectivos propietarios. HelpfulBench no está afiliado ni respaldado por ellos. La información se ofrece a título comparativo y puede cambiar; consulta con cada proveedor para ver los datos actuales."
+  },
+  "pulselog-vs-cloud-health-apps": {
+    "seo": {
+      "title": "PulseLog vs. apps de presión arterial en la nube y con anuncios (2026)",
+      "description": "Compara PulseLog con apps de presión arterial que requieren cuenta en la nube o muestran anuncios: privacidad, publicidad, escaneo con cámara del monitor, informes PDF para el médico, perfiles familiares y pago único."
+    },
+    "breadcrumbLabel": "PulseLog vs. apps de salud en la nube",
+    "competitorNames": ["Rastreadores con anuncios", "Apps de salud en la nube"],
+    "competitorMakers": ["Diarios de presión gratis con banners", "Portales de salud con cuenta"],
+    "hero": {
+      "eyebrow": "Comparativa",
+      "title": "Mejor alternativa a apps de presión arterial en la nube y con anuncios en 2026 — Sin anuncios, pago único",
+      "intro": "La mayoría de apps de presión arterial del App Store encajan en uno de dos moldes: rastreadores gratuitos llenos de anuncios intrusivos, o plataformas de salud en la nube que exigen cuenta y cuota mensual. Así se diferencia PulseLog.",
+      "byline": "Por el equipo de HelpfulBench. Nosotros creamos PulseLog.",
+      "updatedLabel": "1 de diciembre de 2026"
+    },
+    "verdict": {
+      "summary": "Elige PulseLog si quieres un diario de presión arterial legible para personas mayores, con cero anuncios, sin muro de registro, OCR del monitor en el dispositivo e informes PDF limpios para el médico por una mejora única de $12.99. Elige la app en la nube del fabricante (como Omron Connect o Withings) si prefieres transferencia Bluetooth automática directa desde su tensiómetro inteligente.",
+      "picks": [
+        { "label": "Elige PulseLog si", "body": "quieres privacidad, cero anuncios, perfiles familiares para cuidadores y Pro de pago único." },
+        { "label": "Elige registros con anuncios si", "body": "no te importan los banners publicitarios y solo quieres un registro básico gratuito." },
+        { "label": "Elige apps en la nube del fabricante si", "body": "tienes un tensiómetro Bluetooth y quieres transferencia automática en segundo plano." }
+      ]
+    },
+    "table": {
+      "title": "PulseLog vs. apps de presión arterial en la nube y con anuncios",
+      "caption": "Comparativa de funciones, privacidad y precios para apps de registro de presión arterial",
+      "columnNames": ["PulseLog", "Registros con anuncios", "Apps de salud en la nube"],
+      "columnNotes": ["HelpfulBench", "Banners y anuncios intersticiales", "Cuenta + suscripción"],
+      "rows": [
+        { "label": "Requiere cuenta / inicio de sesión", "cells": ["Ninguno", "A menudo opcional", "Obligatorio"] },
+        { "label": "Anuncios dentro de la app", "cells": ["Cero anuncios, nunca", "Banners y ventanas emergentes", "Promos y ofertas de pago"] },
+        { "label": "OCR del monitor con cámara", "cells": ["OCR Vision en el dispositivo (Pro)", "Poco frecuente", "Solo Bluetooth en modelos selectos"] },
+        { "label": "Informe PDF para el médico", "cells": ["PDF clínico multipágina", "CSV básico o con marca de agua", "Normalmente bajo suscripción"] },
+        { "label": "Perfiles familiares", "cells": ["Yo, Mamá y Papá en 1 iPhone", "Un solo perfil", "Necesita cuentas separadas"] },
+        { "label": "Sincronización con Salud de Apple", "cells": ["Sincronización bidireccional opcional", "A menudo solo escritura", "Normalmente compatible"] },
+        { "label": "Precio", "cells": ["Gratis, o $12.99 pago único", "Gratis con anuncios / $4–8 al mes", "$5–12 al mes"] }
+      ],
+      "footnote": "Los comportamientos habituales de la competencia reflejan diarios de presión arterial populares del App Store revisados en 2026. Las apps complementarias de fabricantes (Omron, Withings) son gratuitas con sus dispositivos."
+    },
+    "whoShouldSwitch": {
+      "title": "Quién debería cambiarse a PulseLog",
+      "intro": "PulseLog está diseñado específicamente para quienes se miden en casa con un tensiómetro estándar y quieren claridad para sus consultas médicas.",
+      "switchTitle": "PulseLog encaja mejor si tú…",
+      "switchItems": [
+        "detestas que salten banners o ventanas de suscripción mientras anotas una lectura",
+        "prefieres que tu historial de salud nunca salga de tu iPhone ni exija registrarse con un correo",
+        "llevas tus propias mediciones y las de un padre o madre mayor en un solo teléfono",
+        "quieres números grandes y de alto contraste fáciles de leer sin gafas"
+      ],
+      "stayTitle": "Quizá prefieras otra app si tú…",
+      "stayItems": [
+        { "text": "dependes de la sincronización Bluetooth automática de un tensiómetro Omron o Withings", "who": "App del fabricante" },
+        { "text": "necesitas acceso multiplataforma Android + portal web para una clínica", "who": "App de salud en la nube" },
+        { "text": "prefieres una libreta de papel sencilla en el cajón de la cocina", "who": "Registro en papel" }
+      ]
+    },
+    "prosCons": {
+      "title": "Ventajas y desventajas",
+      "entries": [
+        {
+          "name": "PulseLog",
+          "maker": "",
+          "bestFor": "Registro privado de presión arterial, sereno y muy legible",
+          "pros": [
+            "Cero anuncios y cero cuentas obligatorias",
+            "El OCR del monitor en el dispositivo funciona con cualquier tensiómetro digital",
+            "PDF limpio de varias páginas para el médico con desglose mañana vs. noche",
+            "Pro de pago único de $12.99 con Family Sharing"
+          ],
+          "cons": [
+            "Entrada manual o escaneo con cámara (sin Bluetooth propietario de tensiómetros)",
+            "Solo para iPhone"
+          ]
+        },
+        {
+          "name": "Apps de salud en la nube",
+          "maker": "Portales de salud basados en cuenta",
+          "bestFor": "Quienes buscan paneles web y sincronización Bluetooth",
+          "pros": [
+            "Transferencia Bluetooth automática desde tensiómetros emparejados",
+            "Accesible en iOS, Android y web de escritorio"
+          ],
+          "cons": [
+            "Los datos de salud se suben a servidores de terceros",
+            "Requiere suscripción mensual para informes o historial"
+          ]
+        }
+      ]
+    },
+    "migration": {
+      "title": "Cómo pasar tus lecturas actuales a PulseLog",
+      "intro": "Cambiarte lleva menos de dos minutos y no pierdes tus cifras anteriores.",
+      "steps": [
+        {
+          "title": "Activa la sincronización con Salud de Apple (opcional)",
+          "body": "Si tu app anterior guardaba las mediciones de presión arterial en Salud de Apple, activar la sincronización con Salud en PulseLog Pro trae tus lecturas directamente en el dispositivo.",
+          "notes": []
+        },
+        {
+          "title": "O guarda tu antiguo CSV como archivo",
+          "body": "Exporta un archivo CSV desde tu app anterior y guárdalo en iCloud Drive o Archivos antes de eliminar tu cuenta en la nube.",
+          "notes": []
+        },
+        {
+          "title": "Configura tu perfil y recordatorios",
+          "body": "Establece tu objetivo personal (p. ej., 120/80), recordatorios opcionales de mañana y noche, y perfiles independientes para familiares si lo necesitas.",
+          "notes": []
+        }
+      ]
+    },
+    "methodology": {
+      "reviewed": "1 de diciembre de 2026",
+      "method": "Evaluamos las principales apps de registro de presión arterial del App Store según sus etiquetas de privacidad, presencia de anuncios, exportación a PDF, soporte multiperfil y estructura de precios.",
+      "disclosure": "HelpfulBench desarrolla PulseLog. Señalamos con claridad dónde las apps Bluetooth de fabricantes siguen siendo una mejor opción.",
+      "sourceLabels": [
+        "Guías de presión arterial ACC/AHA 2017",
+        "Política de privacidad de PulseLog"
+      ],
+      "correctionsLabel": "Envíanos una corrección"
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "items": [
+        {
+          "q": "¿PulseLog puede medir la presión arterial con la cámara del iPhone?",
+          "a": "No. Ninguna cámara de teléfono ni app que use la yema del dedo puede medir la presión arterial con precisión. PulseLog usa la cámara únicamente para leer los números en la pantalla física de tu tensiómetro."
+        },
+        {
+          "q": "¿Puedo compartir informes PDF sin subirlos a la nube?",
+          "a": "Sí. PulseLog genera el PDF directamente en tu iPhone usando el motor de iOS, y tú lo compartes mediante la hoja de compartir de Apple (AirDrop, Mail, Imprimir o Mensajes)."
+        },
+        {
+          "q": "¿PulseLog es compatible con vietnamita?",
+          "a": "Sí. PulseLog incluye traducciones completas al inglés y al vietnamita, con cambio instantáneo dentro de Ajustes."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Sigue tu presión arterial con serena claridad",
+      "body": "Gratis para registrar lecturas diarias. Desbloquea escaneo del monitor, PDFs médicos y perfiles familiares una sola vez por $12.99.",
+      "secondaryLabel": "Conocer más sobre PulseLog"
+    },
+    "trademarkNote": ""
+  },
+  "closetcraft-vs-subscription-closet-apps": {
+    "seo": {
+      "title": "ClosetCraft vs. apps de armario sociales y por suscripción (2026)",
+      "description": "Compara ClosetCraft con las apps populares de armario digital: eliminación de fondo gratuita en el dispositivo, sin muro social, equipaje de viaje, costo por uso y pago único."
+    },
+    "breadcrumbLabel": "ClosetCraft vs. apps de armario por suscripción",
+    "competitorNames": ["Indyx / Whering", "Apps basadas en créditos"],
+    "competitorMakers": ["Apps de armario sociales y con estilistas", "Armarios con IA de pago por recorte"],
+    "hero": {
+      "eyebrow": "Comparativa",
+      "title": "Mejor alternativa a apps de armario sociales y por suscripción en 2026 — Sin anuncios, pago único",
+      "intro": "Las apps de armario digital suelen cobrar créditos de IA para quitar fondos o convierten tu ropa en otra red social más. Así se compara ClosetCraft.",
+      "byline": "Por el equipo de HelpfulBench. Nosotros creamos ClosetCraft.",
+      "updatedLabel": "1 de diciembre de 2026"
+    },
+    "verdict": {
+      "summary": "Elige ClosetCraft si quieres un armario en iPhone totalmente privado con eliminación de fondo gratuita e ilimitada, un lienzo limpio de conjuntos, equipaje para viajes y una mejora Pro única de $19.99. Elige plataformas de armario sociales como Indyx o Whering si buscas muros comunitarios de estilo, reservas con estilistas humanos o compatibilidad con Android.",
+      "picks": [
+        { "label": "Elige ClosetCraft si", "body": "quieres recortes gratuitos en el dispositivo, cero ruido social y propiedad con pago único." },
+        { "label": "Elige Indyx / Whering si", "body": "disfrutas de lookbooks comunitarios, comentarios de estilistas o acceso web multiplataforma." },
+        { "label": "Elige apps por créditos si", "body": "necesitas avatares virtuales de prueba con IA en la nube y no te importa pagar créditos recurrentes." }
+      ]
+    },
+    "table": {
+      "title": "ClosetCraft vs. apps de armario sociales y por suscripción",
+      "caption": "Comparativa de funciones, privacidad y precios de apps de armario digital",
+      "columnNames": ["ClosetCraft", "Apps de armario sociales", "Armarios IA con créditos"],
+      "columnNotes": ["HelpfulBench", "Estilo Indyx, Whering", "Suscripciones mensuales"],
+      "rows": [
+        { "label": "Eliminación de fondo", "cells": ["Gratis e ilimitada en el dispositivo", "Procesado en la nube", "Límites de créditos o plan de pago"] },
+        { "label": "Muro social y anuncios", "cells": ["Ninguno", "Muro social y enlaces de marcas", "Ofertas de pago y promos de compra"] },
+        { "label": "Requiere cuenta", "cells": ["No", "Obligatoria", "Obligatoria"] },
+        { "label": "Funciona sin conexión", "cells": ["100 % sin conexión", "Sincronizado en la nube", "Dependiente de la nube"] },
+        { "label": "Equipaje de viaje desde conjuntos", "cells": ["Sin duplicados automático (Pro)", "Listas de equipaje", "Normalmente extra de pago"] },
+        { "label": "Precio", "cells": ["Gratis (60 prendas), o $19.99 una vez", "Gratis + estilista de pago / Pro", "$6–15 al mes"] }
+      ],
+      "footnote": ""
+    },
+    "whoShouldSwitch": {
+      "title": "Quién debería cambiarse a ClosetCraft",
+      "intro": "ClosetCraft nació tras leer cientos de quejas sobre armarios lentos en la nube y la eliminación de fondo tras muros de pago.",
+      "switchTitle": "ClosetCraft encaja mejor si tú…",
+      "switchItems": [
+        "quieres eliminación de fondo rápida e ilimitada sin subir fotos de tu dormitorio",
+        "no te interesan los seguidores, los perfiles públicos ni los muros de compras",
+        "quieres planificar conjuntos en un calendario y convertir viajes en listas de equipaje",
+        "prefieres ser dueño de tu herramienta con un único pago de $19.99 en lugar de pagar para siempre"
+      ],
+      "stayTitle": "Quizá prefieras otra app si tú…",
+      "stayItems": [
+        { "text": "quieres contratar a un estilista humano para que cree conjuntos por ti", "who": "Indyx" },
+        { "text": "disfrutas compartiendo conjuntos con amigos y explorando armarios públicos", "who": "Whering" },
+        { "text": "usas un teléfono Android o quieres editar desde la web de escritorio", "who": "Apps multiplataforma" }
+      ]
+    },
+    "prosCons": {
+      "title": "Ventajas y desventajas",
+      "entries": [
+        {
+          "name": "ClosetCraft",
+          "maker": "",
+          "bestFor": "Organización privada del armario y planificación serena de conjuntos",
+          "pros": [
+            "Recortes gratuitos e ilimitados en el dispositivo mediante Apple Vision",
+            "Generador de conjuntos centrado en accesorios + lienzo libre",
+            "Varios conjuntos por día y equipaje de viaje sin duplicados automático",
+            "Pro de pago único por $19.99 con Family Sharing"
+          ],
+          "cons": [
+            "Solo para iPhone (sin app de Android ni web)",
+            "Sin estilismo comunitario ni avatares de prueba virtual"
+          ]
+        },
+        {
+          "name": "Apps de armario sociales y con estilistas",
+          "maker": "Plataformas de armario en la nube",
+          "bestFor": "Inspiración comunitaria y asesoría de estilistas",
+          "pros": [
+            "Sincronización entre Android, iOS y web",
+            "Acceso a estilistas humanos y lookbooks sociales"
+          ],
+          "cons": [
+            "Requiere cuenta y subida de fotos a la nube",
+            "Avisos para comprar y suscripciones Pro recurrentes"
+          ]
+        }
+      ]
+    },
+    "migration": {
+      "title": "Cómo empezar limpio en ClosetCraft",
+      "intro": "No hace falta fotografiar hasta el último cajón el primer día.",
+      "steps": [
+        {
+          "title": "Empieza con 15–20 prendas que usaste esta semana",
+          "body": "Elige fotos de tu carrete o hazlas directo en una percha. La eliminación de fondo en el dispositivo recorta cada prenda con limpieza en alrededor de un segundo.",
+          "notes": []
+        },
+        {
+          "title": "Etiqueta temporadas y accesorios",
+          "body": "Añade zapatos, bolsos y prendas de abrigo para que el Sugeridor Inteligente cree conjuntos completos de pies a cabeza.",
+          "notes": []
+        },
+        {
+          "title": "Registra los conjuntos mientras te vistes",
+          "body": "Un toque en el Calendario de uso actualiza el conteo de usos y el costo por uso automáticamente, sin hojas de cálculo tediosas.",
+          "notes": []
+        }
+      ]
+    },
+    "methodology": {
+      "reviewed": "1 de diciembre de 2026",
+      "method": "Comparamos fichas públicas del App Store, límites de eliminación de fondo, políticas de privacidad y planes de suscripción entre las principales apps organizadoras de armario.",
+      "disclosure": "HelpfulBench desarrolla ClosetCraft. Reconocemos con honestidad a las plataformas sociales y de estilistas donde sus funciones son distintas.",
+      "sourceLabels": [
+        "Política de privacidad de ClosetCraft",
+        "Calculadora de costo por uso"
+      ],
+      "correctionsLabel": "Envíanos una corrección"
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "items": [
+        {
+          "q": "¿Por qué la eliminación de fondo es gratuita en ClosetCraft cuando otras cobran créditos?",
+          "a": "Porque se ejecuta 100 % en tu iPhone mediante Apple Vision, en lugar de generarnos costos de GPU en la nube por cada imagen."
+        },
+        {
+          "q": "¿Puedo probar ClosetCraft sin pagar?",
+          "a": "Sí. El plan gratuito incluye hasta 60 prendas, 25 conjuntos, eliminación de fondo gratuita e ilimitada y exportación CSV."
+        },
+        {
+          "q": "¿Cómo hago una copia de seguridad de mi armario si todo es local?",
+          "a": "ClosetCraft mantiene copias instantáneas locales rotativas automáticamente y admite copia de seguridad y restauración JSON completa en iCloud Drive o Archivos."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Tu armario, privado y sin anuncios",
+      "body": "Empieza gratis hasta 60 prendas con recortes ilimitados en el dispositivo, o desbloquea Pro ilimitado una sola vez por $19.99.",
+      "secondaryLabel": "Conocer más sobre ClosetCraft"
+    },
+    "trademarkNote": ""
+  }
+}

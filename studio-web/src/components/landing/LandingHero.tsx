@@ -7,6 +7,9 @@ import DeviceFrame from './DeviceFrame'
 import { CheckIcon } from '../Icons'
 import type { AppInfo } from '../data'
 import { ParallaxStage, Reveal } from '../MotionPrimitives'
+import { interpolate } from '@/i18n/config'
+import type { UiMessages } from '@/i18n/I18nProvider'
+import enUi from '@/i18n/locales/en/ui.json'
 
 export type HeroContent = {
   title: string
@@ -16,14 +19,14 @@ export type HeroContent = {
   trust?: string[]
 }
 
-type Props = { app: AppInfo; breadcrumb: Crumb[]; hero: HeroContent }
+type Props = { app: AppInfo; breadcrumb: Crumb[]; hero: HeroContent; ui?: UiMessages }
 
-export default function LandingHero({ app, breadcrumb, hero }: Props) {
+export default function LandingHero({ app, breadcrumb, hero, ui = enUi }: Props) {
   const vars = { '--accent': app.accent, '--accent-soft': app.accentSoft } as CSSProperties
   return (
     <section aria-labelledby="hero-title" style={vars} className="relative overflow-hidden">
       <div className="mx-auto max-w-[1200px] px-5 pt-6 @3xl:px-10 @3xl:pt-8">
-        <Breadcrumb items={breadcrumb} />
+        <Breadcrumb items={breadcrumb} ariaLabel={ui.common.breadcrumbAria} />
       </div>
       <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-5 pt-10 @3xl:px-10 @5xl:grid-cols-[1.05fr_0.95fr] @5xl:gap-10 @5xl:pt-14">
         <div className="max-w-[620px]">
@@ -49,8 +52,13 @@ export default function LandingHero({ app, breadcrumb, hero }: Props) {
           </Reveal>
           <Reveal immediate delay={0.2} y={16} duration={0.58}>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <AppStoreBadge href={app.appStoreUrl} appName={app.name} size="lg" />
-              <StarRating rating={app.rating} count={`${app.ratingCount} ratings`} />
+              <AppStoreBadge href={app.appStoreUrl} appName={app.name} size="lg" ui={ui} />
+              <StarRating
+                rating={app.rating}
+                count={app.ratingCount}
+                displayCount={interpolate(ui.common.ratingsCount, { count: app.ratingCount })}
+                ui={ui}
+              />
             </div>
           </Reveal>
           {hero.trust && (

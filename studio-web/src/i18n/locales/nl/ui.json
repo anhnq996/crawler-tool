@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "defaultTitle": "HelpfulBench — Rustige, private iOS-apps waar je één keer voor betaalt",
+    "titleTemplate": "%s | HelpfulBench",
+    "description": "HelpfulBench maakt rustige, private iPhone-apps: PulseLog, ClosetCraft en Kanso. Geen advertenties, geen accounts, je gegevens blijven op je apparaat en je betaalt één keer."
+  },
+  "nav": {
+    "apps": "Apps",
+    "freeTools": "Gratis tools",
+    "blog": "Blog",
+    "compare": "Vergelijk",
+    "getTheApps": "Download de apps",
+    "openMenu": "Menu openen",
+    "closeMenu": "Menu sluiten",
+    "homeAria": "HelpfulBench startpagina",
+    "primaryAria": "Hoofdnavigatie",
+    "primaryMobileAria": "Mobiele hoofdnavigatie"
+  },
+  "lang": {
+    "switchLabel": "Taal",
+    "searchPlaceholder": "Zoek taal…",
+    "noResults": "Geen overeenkomende taal",
+    "countLabel": "{count} talen"
+  },
+  "common": {
+    "home": "Home",
+    "apps": "Apps",
+    "freeTools": "Gratis tools",
+    "blog": "Blog",
+    "compare": "Vergelijk",
+    "about": "Over ons",
+    "privacy": "Privacy",
+    "pressKit": "Perskit",
+    "contact": "Contact",
+    "components": "Componenten",
+    "support": "Ondersteuning",
+    "breadcrumbAria": "Kruimelpad",
+    "learnMore": "Meer informatie",
+    "learnMoreAbout": "over {name}",
+    "allApps": "Alle apps",
+    "allFreeTools": "Alle gratis tools",
+    "allPosts": "Alle artikelen",
+    "allComparisons": "Alle vergelijkingen",
+    "updated": "Bijgewerkt op {date}",
+    "fromApp": "Van {name}",
+    "freeToolFrom": "Gratis tool van {name}",
+    "appForIphone": "{name} voor iPhone",
+    "appPrivacyPolicy": "{name}-privacybeleid",
+    "appSupportFaq": "{name} Ondersteuning & FAQ",
+    "appSupport": "{name} Ondersteuning",
+    "backToApp": "Terug naar {name}",
+    "visitAppSupport": "Bezoek {name} Ondersteuning",
+    "readAppPrivacy": "Lees het {name}-privacybeleid",
+    "faqBackupRestore": "FAQ, back-ups & herstel",
+    "onThisPage": "Op deze pagina",
+    "contents": "Inhoud",
+    "faqTitle": "Veelgestelde vragen",
+    "moreFromBlog": "Meer van de blog",
+    "moreFreeTools": "Meer gratis tools",
+    "byHelpfulBench": "Door HelpfulBench",
+    "published": "Gepubliceerd",
+    "lastUpdated": "Laatst bijgewerkt: {date}",
+    "freeProOnce": "Gratis · Pro eenmalig",
+    "payOnce": "Betaal één keer",
+    "familySharing": "Family Sharing",
+    "downloadOnThe": "Download in de",
+    "appStore": "App Store",
+    "noAds": "Geen advertenties",
+    "noAccount": "Geen account",
+    "onDevice": "Op apparaat",
+    "dataStaysOnDevice": "Gegevens blijven op je apparaat",
+    "principlesAria": "{name}-principes",
+    "disclaimerAria": "Disclaimer",
+    "resourcesAria": "{name}-bronnen",
+    "getAppAria": "Download {name}",
+    "bestFor": "Beste voor:",
+    "pros": "Pluspunten",
+    "cons": "Minpunten",
+    "trademarksTitle": "Handelsmerken.",
+    "shortVerdict": "Het korte oordeel",
+    "tldr": "TL;DR",
+    "howWeCompared": "Hoe we hebben vergeleken",
+    "lastReviewed": "Laatst beoordeeld",
+    "method": "Methode",
+    "disclosure": "Transparantie",
+    "sources": "Bronnen",
+    "spottedOutOfDate": "Iets verouderds gezien?",
+    "theProblem": "Het probleem",
+    "theFix": "De oplossing",
+    "prevScreenshots": "Vorige schermafbeeldingen",
+    "nextScreenshots": "Volgende schermafbeeldingen",
+    "screenshotPosition": "Positie schermafbeelding",
+    "goToScreenshot": "Ga naar schermafbeelding {index}: {title}",
+    "allCategories": "Alles",
+    "originalInEnglish": "Artikel in het Engels",
+    "filterPostsAria": "Filter artikelen op categorie",
+    "ratingsCount": "{count} beoordelingen",
+    "ratedOutOfFive": "Beoordeeld met {rating} van de 5",
+    "ratedOutOfFiveCount": "Beoordeeld met {rating} van de 5 op basis van {count} App Store-beoordelingen",
+    "whatThisMeans": "Wat dit betekent",
+    "vs": "vs",
+    "iosMinVersion": "iPhone (iOS 17+)",
+    "freePlusLifetime": "Gratis + {price} levenslange Pro",
+    "accentLabel": "Accent {accent}",
+    "categoryLabels": {
+      "Health": "Gezondheid",
+      "Lifestyle": "Lifestyle",
+      "Finance": "Financiën",
+      "Money": "Geld",
+      "Style": "Stijl"
+    }
+  },
+  "footer": {
+    "tagline": "Rustige, private iOS-apps waar je één keer voor betaalt. Geen advertenties, geen accounts en je gegevens verlaten nooit je apparaat.",
+    "columns": {
+      "apps": "Apps",
+      "freeTools": "Gratis tools",
+      "compare": "Vergelijk",
+      "studio": "Studio"
+    },
+    "allTools": "Alle tools",
+    "allComparisons": "Alle vergelijkingen",
+    "compareLinks": {
+      "kanso": "Bobby & Rocket Money-alternatief",
+      "pulselog": "PulseLog vs. cloudgezondheidsapps",
+      "closetcraft": "ClosetCraft vs. kledingkast-apps met abonnement"
+    },
+    "copyright": "© 2026 HelpfulBench. Onafhankelijk en zelfgefinancierd.",
+    "noTrackers": "Deze site gebruikt geen trackers of cookies van derden."
+  },
+  "brandValues": {
+    "ads": {
+      "title": "Nooit advertenties",
+      "body": "Niets vecht om je aandacht. De app is het hele product."
+    },
+    "account": {
+      "title": "Geen account",
+      "body": "Open de app en begin. Geen e-mailadres, geen wachtwoord, geen aanmeldmuur."
+    },
+    "device": {
+      "title": "Gegevens blijven op je apparaat",
+      "body": "Je invoer staat op je iPhone. Wij zien, verkopen of synchroniseren je gegevens nooit."
+    },
+    "price": {
+      "title": "Betaal één keer",
+      "body": "Eén eerlijke prijs. Geen abonnementen en geen proefperiodes die stilzwijgend verlengen."
+    }
+  },
+  "apps": {
+    "pulselog": {
+      "category": "Gezondheid",
+      "short": "Bloeddrukdagboek",
+      "tagline": "Leg je bloeddruk in seconden vast en zie trends die je arts direct kan lezen.",
+      "description": "Noteer metingen, voeg notities toe en exporteer een overzichtelijke PDF voor je afspraak. Alles wordt bewaard op je iPhone, nooit op een server."
+    },
+    "closetcraft": {
+      "category": "Lifestyle",
+      "short": "Digitale kledingkast & outfitplanner",
+      "tagline": "Maak van de kleding die je al hebt outfits die je echt gaat dragen.",
+      "description": "Breng je garderobe in kaart, stel looks samen en herontdek kledingstukken die je vergeten was. Je kledingkast blijft privé."
+    },
+    "kanso": {
+      "category": "Financiën",
+      "short": "Abonnementen- & proefperiodetracker",
+      "tagline": "Vang elke verlenging en gratis proefperiode op voordat er geld wordt afgeschreven.",
+      "description": "Voeg abonnementen handmatig toe, ontvang een herinnering vóór elke verlenging en zie hoeveel je bespaart door op te zeggen. Zonder bankinlog.",
+      "highlightLabel": "Houdt besparingen bij"
+    }
+  },
+  "toolsMeta": {
+    "blood-pressure-chart": {
+      "title": "Bloeddruktabel & categoriechecker",
+      "body": "Zie in welke categorie een meting valt, met duidelijke grenswaarden."
+    },
+    "subscription-cost-calculator": {
+      "title": "Abonnementskosten-calculator",
+      "body": "Reken uit wat je abonnementen je echt per jaar kosten."
+    },
+    "free-trial-end-date": {
+      "title": "Einddatum-calculator voor gratis proefperiodes",
+      "body": "Vind de exacte dag waarop een proefperiode wordt omgezet en wanneer je moet opzeggen."
+    },
+    "cost-per-wear-calculator": {
+      "title": "Kosten-per-draagbeurt-calculator",
+      "body": "Ontdek welke kledingstukken hun plek in je kast echt verdienen."
+    }
+  },
+  "home": {
+    "seo": {
+      "title": "HelpfulBench: rustige, private iOS-apps waar je één keer voor betaalt",
+      "description": "HelpfulBench maakt rustige, private iPhone-apps: PulseLog, ClosetCraft en Kanso. Geen advertenties, geen accounts, je gegevens blijven op je apparaat en je betaalt één keer."
+    },
+    "heroBadge": "Een onafhankelijke iOS-studio",
+    "heroTitle": "Rustige, private apps die jou respecteren",
+    "heroSubtitle": "Geen advertenties. Geen accounts. Betaal één keer.",
+    "seeOurApps": "Bekijk onze apps",
+    "whyWeBuild": "Waarom we zo bouwen",
+    "appsSection": {
+      "eyebrow": "Onze apps",
+      "title": "Drie kleine apps voor alledaagse dingen",
+      "intro": "Elke app doet één ding goed, werkt offline en kost minder dan een paar maanden van de meeste abonnementen.",
+      "action": "Alle apps"
+    },
+    "whySection": {
+      "eyebrow": "Waarom onze apps",
+      "title": "Software die jou niet in de weg zit",
+      "intro": "Drie beloftes achter alles wat we maken.",
+      "pillars": [
+        {
+          "title": "Privé ontworpen",
+          "body": "Je gegevens staan op je iPhone. Je hoeft geen account aan te maken en geen enkele server van ons krijgt jouw gegevens te zien.",
+          "points": ["Geen aanmelding of e-mail", "Geen analytics of trackers", "Optionele vergrendeling met Face ID"]
+        },
+        {
+          "title": "Betaal één keer",
+          "body": "Eén eerlijke prijs in de App Store. Elke update is inbegrepen, met ruime gratis versies en een levenslange Pro-optie.",
+          "points": ["Inclusief Family Sharing", "Levenslang gratis updates", "Geen verplichte abonnementen"]
+        },
+        {
+          "title": "Gebouwd voor echte problemen",
+          "body": "Elke app begint bij een alledaagse frustratie die we in duizenden gebruikersreviews zagen, en blijft gericht op het oplossen daarvan.",
+          "points": ["In seconden iets vastleggen", "Werkt volledig offline", "Exporteer je gegevens wanneer je wilt"]
+        }
+      ]
+    },
+    "toolsSection": {
+      "eyebrow": "Gratis tools",
+      "title": "Handige tools die in je browser draaien",
+      "intro": "Snelle calculators en overzichten voor vragen over gezondheid, geld en je kledingkast. Zonder aanmelden, en er wordt niets opgeslagen.",
+      "action": "Alle gratis tools"
+    },
+    "blogSection": {
+      "eyebrow": "Van de blog",
+      "title": "Notities over gezondheid, geld en minder bezitten",
+      "action": "Alle artikelen"
+    }
+  },
+  "appsPage": {
+    "seo": {
+      "title": "Onze iPhone-apps — PulseLog, ClosetCraft & Kanso",
+      "description": "Ontdek alle rustige, private iPhone-apps van HelpfulBench: PulseLog-bloeddrukdagboek, ClosetCraft digitale kledingkast en Kanso abonnementen- & proefperiodetracker."
+    },
+    "eyebrow": "iPhone-apps",
+    "title": "Drie doelgerichte apps, zonder advertenties of accounts",
+    "intro": "Elke app begint gratis zodat je hem in je eigen routine kunt testen, bewaart alles op je iPhone en biedt een eerlijke eenmalige, levenslange Pro-ontgrendeling.",
+    "standardsEyebrow": "Elke app biedt",
+    "standardsTitle": "Dezelfde rustige standaarden in onze hele studio",
+    "ctaTitle": "Niet zeker welke tool je als eerste nodig hebt?",
+    "ctaBody": "Probeer een van onze gratis browsercalculators — zonder aanmelden en zonder gegevens op te slaan.",
+    "ctaSecondary": "Bekijk gratis tools"
+  },
+  "toolsPage": {
+    "seo": {
+      "title": "Gratis browsertools — Gezondheids-, abonnements- & kledingcalculators",
+      "description": "Gratis interactieve calculators die volledig in je browser werken: bloeddrukcategoriechecker, abonnementskosten-calculator, einddatum-calculator voor gratis proefperiodes en kosten-per-draagbeurt-calculator."
+    },
+    "eyebrow": "Gratis tools",
+    "title": "Handige calculators die direct in je browser draaien",
+    "intro": "Geen aanmelding, geen e-mailmuur en niets wat je invult wordt opgeslagen of naar een server gestuurd.",
+    "badges": ["100% gratis", "Geen aanmelding", "Werkt offline in je browser"],
+    "ctaTitle": "Wil je deze tools in je broekzak?",
+    "ctaBody": "Onze iPhone-apps bieden herinneringen, offline logboeken en nette exports zonder advertenties en zonder accounts.",
+    "ctaSecondary": "Bekijk alle apps"
+  },
+  "comparePage": {
+    "seo": {
+      "title": "App-vergelijkingen — Eerlijke gidsen zonder affiliate-belang",
+      "description": "Directe vergelijkingen van PulseLog, ClosetCraft en Kanso met cloudgezondheidsapps, kledingkast-apps met abonnement en bankgekoppelde trackers."
+    },
+    "eyebrow": "Vergelijk",
+    "title": "Eerlijke vergelijkingen, ook wanneer je beter niet voor ons kiest",
+    "intro": "Elke gids zet prijzen, privacy, offline ondersteuning en de punten waarop concurrenten echt beter passen op een rij.",
+    "ctaTitle": "Liever zelf uitproberen?",
+    "ctaBody": "Alle drie de HelpfulBench-apps hebben een ruime gratis versie — probeer ze op je iPhone zonder account.",
+    "ctaSecondary": "Bekijk apps"
+  },
+  "blogPage": {
+    "seo": {
+      "title": "Blog — Notities over gezondheid, geld & minder bezitten",
+      "description": "Praktische, rustige gidsen van HelpfulBench: nauwkeurig je bloeddruk meten, vergeten abonnementen opsporen en een capsule-garderobe samenstellen."
+    },
+    "eyebrow": "Blog",
+    "title": "Gidsen & rustige ideeën",
+    "intro": "Praktische checklists voor het bijhouden van je gezondheid, het terugdringen van onnodige abonnementen en het vaker dragen van wat al in je kast hangt.",
+    "ctaTitle": "Gebouwd rond echte dagelijkse routines",
+    "ctaBody": "Ontdek onze drie private iPhone-apps — geen advertenties, geen accounts, betaal één keer.",
+    "ctaSecondary": "Bekijk apps"
+  },
+  "aboutPage": {
+    "seo": {
+      "title": "Over HelpfulBench — Hoe wij apps bouwen",
+      "description": "HelpfulBench is een onafhankelijke appstudio die rustige, local-first iPhone-hulpprogramma's maakt zonder advertenties, verplichte accounts en met eerlijke eenmalige Pro-prijzen."
+    },
+    "eyebrow": "Over ons",
+    "title": "We bouwen kleine software die jouw aandacht respecteert",
+    "intro": "Elke HelpfulBench-app begint met het lezen van honderden 1- en 2-sterrenreviews van alledaagse apps — bloeddruklogboeken, digitale kledingkasten en abonnementtrackers — om precies de dingen op te lossen waar gebruikers klaar mee zijn.",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Echte klachten bestuderen",
+        "body": "Mensen klagen zelden over ontbrekende AI-kreten. Ze klagen over schermvullende advertenties, verplichte accounts en betaalmuren bij basisfuncties."
+      },
+      {
+        "step": "02",
+        "title": "Alles op het apparaat houden",
+        "body": "Met Apple Vision, SwiftData en HealthKit draaien OCR, achtergrondverwijdering en analyses rechtstreeks op je iPhone zonder servers."
+      },
+      {
+        "step": "03",
+        "title": "Eerlijk eigendom bieden",
+        "body": "Ruime gratis versies zodat je de echte werkwijze kunt testen, gecombineerd met één eenmalige, levenslange Pro-ontgrendeling met Family Sharing."
+      }
+    ],
+    "promisesTitle": "Onze vier beloftes",
+    "appsTitle": "Apps van onze studio",
+    "ctaTitle": "Vragen of feedback?",
+    "ctaBody": "We zijn een onafhankelijke studio en lezen elk bericht zelf.",
+    "ctaSecondary": "Neem contact op"
+  },
+  "contactPage": {
+    "seo": {
+      "title": "Contact & Ondersteuning — HelpfulBench",
+      "description": "Neem contact op met HelpfulBench voor app-ondersteuning, bugrapporten, correcties in vergelijkingen of persvragen."
+    },
+    "eyebrow": "Contact",
+    "title": "Praat rechtstreeks met het team",
+    "intro": "We lezen elke support-e-mail, functieverzoek en correctie op een vergelijking persoonlijk en reageren binnen 2 werkdagen.",
+    "supportCard": {
+      "title": "App-ondersteuning & bugrapporten",
+      "body": "Vermeld je app-naam, iPhone-model en iOS-versie als er iets niet klopt. Een account-ID is niet nodig.",
+      "cta": "Mail support@helpfulbench.com"
+    },
+    "pressCard": {
+      "title": "Correcties in vergelijkingen & pers",
+      "body": "Een verouderde prijs of functie van een concurrent gezien in een van onze vergelijkingsgidsen, of schrijf je een review?",
+      "cta": "Mail press@helpfulbench.com"
+    },
+    "selfServiceTitle": "Snelle zelfhulp per app",
+    "needHelpTitle": "Persoonlijke hulp nodig?",
+    "needHelpBody": "Mail ons rechtstreeks en vermeld je iPhone-model en iOS-versie. We antwoorden binnen 2 werkdagen.",
+    "emailSupportBtn": "Mail {email}",
+    "lookingForPrivacy": "Op zoek naar privacygegevens?"
+  },
+  "pressPage": {
+    "seo": {
+      "title": "Perskit — HelpfulBench",
+      "description": "Standaardtekst over de studio, app-factsheets, prijsinformatie en visuele identiteitstokens voor journalisten en reviewers die over HelpfulBench schrijven."
+    },
+    "eyebrow": "Perskit",
+    "title": "Pers- & mediabronnen",
+    "introPrefix": "Alles wat journalisten, nieuwsbrieven en reviewers nodig hebben om over PulseLog, ClosetCraft en Kanso te schrijven. Mail",
+    "introSuffix": "voor App Store-promocodes of schermafbeeldingen.",
+    "boilerplateTitle": "Standaardtekst over de studio",
+    "boilerplateBody": "HelpfulBench is een onafhankelijke, zelfgefinancierde iOS-appstudio die rustige alledaagse apps bouwt zonder advertenties, zonder verplichte accounts en met 100% gegevensopslag op het apparaat zelf. Het aanbod bestaat uit PulseLog (bloeddrukdagboek), ClosetCraft (private digitale kledingkast & outfitplanner) en Kanso (abonnementen- & proefperiodetracker). Elke app biedt een bruikbare gratis versie naast een eenmalige levenslange Pro-upgrade met Family Sharing.",
+    "factsTitle": "App-factsheet",
+    "tableHeaders": {
+      "app": "App",
+      "category": "Categorie",
+      "platform": "Platform",
+      "pricing": "Prijzen",
+      "highlights": "Hoogtepunten"
+    },
+    "brandMarksTitle": "Merktekens & app-iconen",
+    "wordmarkTitle": "HelpfulBench-woordmerk",
+    "wordmarkTokens": "Ink #0F172A · Canvas #F6F8FB",
+    "iconSuffix": "{name}-icoon"
+  },
+  "privacyPage": {
+    "seo": {
+      "title": "Privacybeleid — HelpfulBench",
+      "description": "De privacybelofte van HelpfulBench voor onze website en iOS-apps: geen trackers, geen cookies van derden en opslag op je eigen apparaat."
+    },
+    "eyebrow": "Privacy",
+    "title": "Privacybeleid van HelpfulBench",
+    "intro": "Ons verdienmodel is eenvoudig: we verkopen overzichtelijke iOS-apps in plaats van persoonlijke gegevens of advertentieweergaven.",
+    "badges": ["Geen advertentie-SDK's", "Geen trackingcookies op deze site", "Appgegevens blijven op je iPhone"],
+    "sections": [
+      {
+        "title": "Deze website & browsertools",
+        "body": "helpfulbench.com gebruikt geen advertentietrackers van derden, gedragsprofilerende scripts of ingrijpende cookies. Alles wat je invult in onze gratis webcalculators (bloeddrukmetingen, abonnementen, proefdatums of kledingkosten) draait lokaal in je browser en wordt gewist zodra je het tabblad sluit of vernieuwt."
+      },
+      {
+        "title": "E-mailcorrespondentie",
+        "body": "Als je ons mailt voor ondersteuning of persvragen op support@helpfulbench.com, gebruiken we je e-mailadres uitsluitend om je bericht te beantwoorden en delen of verkopen we het nooit."
+      },
+      {
+        "title": "Eigen privacybeleid per app",
+        "body": "Elke iOS-app heeft een eigen privacybeleid in de App Store dat opslag op het apparaat, scannen met Apple Vision, HealthKit en aankopen via StoreKit behandelt:"
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Die pagina is niet gevonden",
+    "body": "De link is misschien verplaatst of verkeerd getypt. Bekijk hieronder onze apps of gratis tools.",
+    "backHome": "Terug naar home",
+    "browseApps": "Bekijk apps",
+    "freeTools": "Gratis tools"
+  },
+  "toolWidgets": {
+    "bloodPressure": {
+      "cats": {
+        "normal": { "label": "Normaal", "sys": "Lager dan 120", "join": "en", "dia": "Lager dan 80" },
+        "elevated": { "label": "Verhoogd", "sys": "120–129", "join": "en", "dia": "Lager dan 80" },
+        "stage1": { "label": "Hoog: Stadium 1", "sys": "130–139", "join": "of", "dia": "80–89" },
+        "stage2": { "label": "Hoog: Stadium 2", "sys": "140 of hoger", "join": "of", "dia": "90 of hoger" },
+        "crisis": { "label": "Ernstig (hypertensieve crisis)", "sys": "Hoger dan 180", "join": "en/of", "dia": "Hoger dan 120" }
+      },
+      "chartAria": "Grafiek met {sys}/{dia} mmHg afgezet tegen bloeddrukkategorieën",
+      "chartAriaDefault": "Bloeddruktabel met categorieën",
+      "diastolicAxis": "Diastolisch (onderdruk)",
+      "systolicCaption": "Systolisch (bovendruk) op de verticale as, in mmHg",
+      "sysLabel": "Systolisch (bovendruk)",
+      "diaLabel": "Diastolisch (onderdruk)",
+      "ageLabel": "Leeftijd (optioneel)",
+      "mmHg": "mmHg",
+      "yearsUnit": "Jaar",
+      "tableCaption": "Bloeddruktabel voor volwassenen (18+)",
+      "colCategory": "Categorie",
+      "colSystolic": "Systolisch",
+      "colCombinedWith": "In combinatie met",
+      "colDiastolic": "Diastolisch",
+      "sourceNote": "Bron: 2017 ACC/AHA-richtlijncategorieën. Als de twee waarden in verschillende categorieën vallen, geldt de hoogste categorie.",
+      "yourReading": "Jouw meting",
+      "invalidHint": "Vul beide waarden van je bloeddrukmeter in. De bovendruk moet hoger zijn dan de onderdruk.",
+      "headlineEmpty": "Vul hierboven een meting in om de categorie te zien.",
+      "headlineCrisis": "{sys}/{dia} valt in het ernstige bereik. Controleer nu op klachten.",
+      "headlineNormal": "{sys}/{dia} mmHg valt bij volwassenen in de categorie {category}.",
+      "insightCrisis": "Bel direct de hulpdiensten bij pijn op de borst, kortademigheid, rugpijn, gevoelloosheid, zwakte, zichtveranderingen of moeite met spreken. Wacht anders vijf minuten en meet opnieuw; is de waarde nog steeds zo hoog, neem dan direct contact op met je arts.",
+      "insightSplit": "Je bovendruk valt in de categorie {sCat} en je onderdruk valt in de categorie {dCat}. Als ze verschillen, geldt de hoogste categorie.",
+      "insightNotDiagnosis": "Eén meting is geen diagnose. De bloeddruk schommelt door de dag heen, dus artsen kijken naar het gemiddelde van meerdere metingen op verschillende dagen.",
+      "insightPosture": "Zit vijf minuten rustig met ondersteunde rug en platte voeten op de grond, met de manchet om je blote bovenarm op harthoogte.",
+      "insightChild": "Deze categorieën gelden voor volwassenen. Kinderen en tieners worden beoordeeld met percentieltabellen op basis van leeftijd, geslacht en lengte; vraag advies aan een kinderarts.",
+      "insightAdultAge": "Voor volwassenen van elke leeftijd gelden dezelfde categorieën, ook op {age}-jarige leeftijd. Je arts kan op basis van jouw gezondheid een persoonlijke streefwaarde bepalen.",
+      "insightTalkDoctor": "Liggen je metingen regelmatig in dit bereik, bespreek dan met je arts wat ze voor jou betekenen."
+    },
+    "subscriptionCalc": {
+      "cycles": {
+        "weekly": "Wekelijks",
+        "monthly": "Maandelijks",
+        "quarterly": "Elke 3 maanden",
+        "yearly": "Jaarlijks"
+      },
+      "quickAdd": ["Videostreaming", "Muziek", "Cloudopslag", "Nieuws", "Fitness", "VPN", "Gaming", "Maaltijdbox"],
+      "examples": ["Videostreaming", "Muziek", "Cloudopslag", "Nieuws-app", "Fitness-app", "Foto-editor"],
+      "colService": "Dienst",
+      "colPrice": "Prijs",
+      "colBilled": "Facturatie",
+      "colFreeTrial": "Gratis proefperiode",
+      "serviceNameAria": "Naam dienst {index}",
+      "servicePlaceholder": "bijv. Videostreaming",
+      "priceAria": "Prijs van {name}",
+      "serviceFallback": "Dienst {index}",
+      "cycleAria": "Factuurcyclus voor {name}",
+      "trialOn": "Proefperiode",
+      "trialOff": "Geen proefperiode",
+      "removeAria": "Verwijder {name}",
+      "trialEndsLabel": "Proefperiode eindigt",
+      "convertsSingle": "Wordt betaald over {days} dag",
+      "convertsPlural": "Wordt betaald over {days} dagen",
+      "addButton": "Abonnement toevoegen",
+      "clearAll": "Alles wissen",
+      "resetExample": "Voorbeeld herstellen",
+      "quickAddLabel": "Snel toevoegen",
+      "youSpendAbout": "Je geeft ongeveer uit",
+      "perYearUnit": "/ jaar",
+      "emptyHint": "Voeg een dienst en prijs toe om je totaal te zien.",
+      "monthlyDailyLine": "{monthly} per maand · {daily} per dag",
+      "unnamed": "Zonder naam",
+      "trialTag": "proef",
+      "perYrShort": "{amount}/jr",
+      "moreItems": "+ {count} meer",
+      "saveTrialsSingle": "Zeg je {count} proefperiode op voordat deze wordt omgezet en bespaar {amount} per jaar.",
+      "saveTrialsPlural": "Zeg je {count} proefperiodes op voordat ze worden omgezet en bespaar {amount} per jaar.",
+      "mobileSummary": "{monthly}/mnd · {yearly}/jr",
+      "headlineEmpty": "Voeg hierboven je abonnementen toe om te zien waar je geld naartoe gaat.",
+      "headlineFull": "Dat is {yearly} per jaar",
+      "headlineFullWithTrialsSingle": "Dat is {yearly} per jaar — en {count} proefperiode eindigt binnen 30 dagen.",
+      "headlineFullWithTrialsPlural": "Dat is {yearly} per jaar — en {count} proefperiodes eindigen binnen 30 dagen.",
+      "insightTrialsSingle": "{count} gratis proefperiode eindigt binnen 30 dagen. Als die doorloopt, komt daar {amount} per jaar bij.",
+      "insightTrialsPlural": "{count} gratis proefperiodes eindigen binnen 30 dagen. Als die doorlopen, komt daar {amount} per jaar bij.",
+      "insightBiggest": "Je grootste kostenpost is {name} met {amount} per jaar.",
+      "insightUnnamedService": "een naamloze dienst",
+      "insightWeekly": "Wekelijkse betalingen lopen op: {weekPrice} per week is {monthPrice} per maand.",
+      "insightYearly": "Jaarabonnementen worden in één groter bedrag afgeschreven. Noteer de datums zodat ze je niet verrassen.",
+      "insightCheckStatements": "De bedragen hier zijn wat je zelf hebt ingevuld. Controleer je App Store en bankafschriften als je iets mist."
+    },
+    "freeTrial": {
+      "presets": {
+        "3d": "3 dagen",
+        "7d": "7 dagen",
+        "14d": "14 dagen",
+        "30d": "30 dagen",
+        "1m": "1 maand",
+        "custom": "Aangepast aantal dagen"
+      },
+      "channels": {
+        "apple": {
+          "label": "Apple App Store",
+          "note": "Apple vereist dat je minimaal 24 uur vóór het verlengingstijdstip opzegt."
+        },
+        "google": {
+          "label": "Google Play",
+          "note": "Zeg minimaal 24 uur voordat de proefperiode eindigt op om een automatische afschrijving te voorkomen."
+        },
+        "web": {
+          "label": "Rechtstreeks via website",
+          "note": "Een dag eerder opzeggen beschermt tegen tijdzoneverschuivingen rond UTC."
+        }
+      },
+      "serviceLabel": "Naam van dienst (optioneel)",
+      "servicePlaceholder": "bijv. Streaming- of AI-app",
+      "startDateLabel": "Startdatum proefperiode",
+      "trialLengthLabel": "Duur proefperiode",
+      "customDaysLabel": "Aantal dagen",
+      "channelLabel": "Waar je je hebt aangemeld",
+      "priceLabel": "Prijs na proefperiode (optioneel)",
+      "priceHint": "Gebruikt om de verlengingskosten te schatten",
+      "priceAria": "Prijs na proefperiode",
+      "safeCancelDate": "Veilige datum om uiterlijk op te zeggen",
+      "safeCancelFallbackLabel": "Veilige opzegdatum",
+      "safeCancelFallbackHint": "Kies een startdatum voor de proefperiode.",
+      "daysFromTodaySingle": "Over {days} dag",
+      "daysFromTodayPlural": "Over {days} dagen",
+      "cancelToday": "Zeg vandaag nog op om verlenging te voorkomen",
+      "passedDaysAgoSingle": "{days} dag geleden verstreken",
+      "passedDaysAgoPlural": "{days} dagen geleden verstreken",
+      "convertsOn": "Proefperiode wordt omgezet op",
+      "chargeIfForgotten": "Kosten bij vergeten",
+      "downloadIcsBtn": "Download agendaherinnering (.ics)",
+      "icsFallbackName": "Gratis proefperiode",
+      "icsSummary": "Zeg gratis proefperiode van {name} op vóór verlenging",
+      "icsDescription": "Proefperiode eindigt op {date}. {note}",
+      "fallbackService": "deze proefperiode",
+      "headlineUrgent": "Zeg {name} direct op — het verlengingsvenster is al begonnen.",
+      "headlineSafe": "Zeg {name} op of vóór {date} op.",
+      "insightTimeline": "Je proefperiode begint op {startDate} en wordt automatisch omgezet op {endDate}.",
+      "insightIphoneKeep": "Op een iPhone behoud je bij direct opzeggen van een gratis proefperiode meestal toegang tot de einddatum — controleer het bevestigingsscherm.",
+      "insightAvoidCharge": "Opzeggen vóór {cancelBy} voorkomt een automatische afschrijving van {amount}.",
+      "insightEnterPrice": "Vul hierboven de prijs na de proefperiode in om te zien wat vergeten je kost."
+    },
+    "costPerWear": {
+      "examples": ["Wollen jas", "Feestelijke top", "Alledaagse sneakers"],
+      "colItem": "Kledingstuk",
+      "colPricePaid": "Betaalde prijs",
+      "colWearsMonth": "Keer gedragen / maand",
+      "colYearsKept": "Jaren in bezit",
+      "itemFallback": "Item {index}",
+      "itemNameAria": "Naam item {index}",
+      "itemPlaceholder": "bijv. Spijkerjasje",
+      "removeAria": "Verwijder {name}",
+      "priceAria": "Betaalde prijs voor {name}",
+      "wearsAria": "Aantal draagbeurten per maand voor {name}",
+      "yearsAria": "Aantal jaren in bezit voor {name}",
+      "mobileHint": "Prijs · keer per maand · jaren in bezit",
+      "addButton": "Kledingstuk toevoegen",
+      "resetExample": "Voorbeeld herstellen",
+      "tip": "Tip: voeg meerdere kledingstukken toe om ze te vergelijken. Selecteer een rij om het resultaat te zien.",
+      "thisItem": "Dit kledingstuk",
+      "itemCosts": "{name} kost",
+      "perWearUnit": "per draagbeurt",
+      "wearsSummarySingle": "{wears} keer gedragen in {years} jaar voor {price}",
+      "wearsSummaryPlural": "{wears} keer gedragen in {years} jaar voor {price}",
+      "comparedLabel": "Vergeleken, laagste kosten per draagbeurt eerst",
+      "unnamed": "Zonder naam",
+      "emptyLabel": "Kosten per draagbeurt",
+      "emptyHint": "Vul een prijs in en hoe vaak je het draagt.",
+      "mobileSummary": "{name}: {cpw} per draagbeurt",
+      "mobileItemFallback": "Kledingstuk",
+      "headlineEmpty": "Voeg hierboven een kledingstuk toe om de kosten per draagbeurt te zien.",
+      "headlineResult": "Jouw {name} komt uit op {cpw} per draagbeurt.",
+      "headlineItemFallback": "kledingstuk",
+      "insightDropBelow1Single": "Draag dit nog {count} keer en het zakt onder $1 per draagbeurt.",
+      "insightDropBelow1Plural": "Draag dit nog {count} keer en het zakt onder $1 per draagbeurt.",
+      "insightMatchBest": "Om {bestName} met {bestCpw} per draagbeurt te evenaren, moet je dit item in totaal {need} keer dragen.",
+      "insightBestFallback": "je voordeligste kledingstuk",
+      "insightDoubleYears": "Als je het {yearsDouble} jaar houdt in plaats van {years}, halveert de prijs naar {halfCpw} per draagbeurt.",
+      "insightIgnoreCare": "Kosten per draagbeurt houden geen rekening met reiniging of reparaties. Tel die bij de prijs op voor een completer beeld."
+    }
+  }
+}

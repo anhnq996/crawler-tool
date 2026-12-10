@@ -6,6 +6,8 @@ import DeviceFrame from './DeviceFrame'
 import SectionHeader from '../SectionHeader'
 import { ArrowRightIcon, ChevronLeftIcon } from '../Icons'
 import { EASE_CALM } from '../MotionPrimitives'
+import { interpolate } from '@/i18n/config'
+import { useI18n } from '@/i18n/I18nProvider'
 
 export type ScreenshotContent = {
   eyebrow?: string
@@ -16,6 +18,7 @@ export type ScreenshotContent = {
 
 /** Scroll-snap carousel: swipe on touch, arrow buttons & active progress dots on desktop. */
 export default function ScreenshotCarousel({ content, accentSoft }: { content: ScreenshotContent; accentSoft: string }) {
+  const { ui } = useI18n()
   const track = useRef<HTMLUListElement>(null)
   const [activeIndex, setActiveIndex] = useState(0)
   const [canPrev, setCanPrev] = useState(false)
@@ -66,7 +69,7 @@ export default function ScreenshotCarousel({ content, accentSoft }: { content: S
               type="button"
               onClick={() => scroll(-1)}
               disabled={!canPrev}
-              aria-label="Previous screenshots"
+              aria-label={ui.common.prevScreenshots}
               className="grid size-11 cursor-pointer place-items-center rounded-full text-ink ring-1 ring-line-strong transition-all duration-200 hover:bg-canvas active:scale-95 disabled:cursor-default disabled:opacity-35"
             >
               <ChevronLeftIcon />
@@ -75,7 +78,7 @@ export default function ScreenshotCarousel({ content, accentSoft }: { content: S
               type="button"
               onClick={() => scroll(1)}
               disabled={!canNext}
-              aria-label="Next screenshots"
+              aria-label={ui.common.nextScreenshots}
               className="grid size-11 cursor-pointer place-items-center rounded-full text-ink ring-1 ring-line-strong transition-all duration-200 hover:bg-canvas active:scale-95 disabled:cursor-default disabled:opacity-35"
             >
               <ArrowRightIcon />
@@ -120,7 +123,7 @@ export default function ScreenshotCarousel({ content, accentSoft }: { content: S
       </ul>
 
       {content.items.length > 1 && (
-        <div className="mt-6 flex items-center justify-center gap-2" aria-label="Screenshot position">
+        <div className="mt-6 flex items-center justify-center gap-2" aria-label={ui.common.screenshotPosition}>
           {content.items.map((item, i) => {
             const active = i === activeIndex
             return (
@@ -128,7 +131,7 @@ export default function ScreenshotCarousel({ content, accentSoft }: { content: S
                 key={item.title}
                 type="button"
                 onClick={() => scrollToIndex(i)}
-                aria-label={`Go to screenshot ${i + 1}: ${item.title}`}
+                aria-label={interpolate(ui.common.goToScreenshot, { index: i + 1, title: item.title })}
                 className={`h-2 cursor-pointer rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   active ? 'w-7 bg-ink' : 'w-2 bg-line-strong hover:bg-ink-muted'
                 }`}

@@ -1,7 +1,19 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { CheckIcon } from '../Icons'
+import { useI18n } from '@/i18n/I18nProvider'
+
+export function renderTemplate(template: string, slots: Record<string, ReactNode>): ReactNode[] {
+  const parts = template.split(/(\{[a-zA-Z0-9_]+\})/g)
+  return parts.map((part, i) => {
+    const match = /^\{([a-zA-Z0-9_]+)\}$/.exec(part)
+    if (match && Object.prototype.hasOwnProperty.call(slots, match[1])) {
+      return <Fragment key={i}>{slots[match[1]]}</Fragment>
+    }
+    return <Fragment key={i}>{part}</Fragment>
+  })
+}
 
 export const usd = (n: number, digits = 2) =>
   (Number.isFinite(n) ? n : 0).toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: digits, maximumFractionDigits: digits })
@@ -78,10 +90,11 @@ export function ResultBig({ label, value, unit, sub }: { label: string; value: s
 
 /** Plain-language interpretation of the current result. */
 export function InsightCard({ headline, items, tone }: { headline: ReactNode; items: ReactNode[]; tone?: 'warning' }) {
+  const { ui } = useI18n()
   return (
     <section aria-labelledby="insight-title" className="mt-5 rounded-[24px] bg-white p-6 shadow-[0_0_0_1px_var(--color-line)] @3xl:p-8" aria-live="polite">
       <h2 id="insight-title" className="text-[13px] font-semibold tracking-[0.08em] text-ink-muted uppercase">
-        What this means
+        {ui.common.whatThisMeans}
       </h2>
       <p className={`mt-3 text-[22px] leading-snug font-semibold tracking-[-0.02em] text-balance @3xl:text-[26px] ${tone === 'warning' ? 'text-[#991B1B]' : 'text-ink'}`}>
         {headline}

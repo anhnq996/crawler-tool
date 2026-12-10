@@ -1,0 +1,328 @@
+{
+  "blood-pressure-chart": {
+    "seo": {
+      "title": "Bloeddruktabel per leeftijd & categoriechecker | PulseLog",
+      "description": "Controleer in welke bloeddrukkategorie jouw meting valt, met een overzichtelijke tabel van waarden voor volwassenen en wat ze op elke leeftijd betekenen. Gratis, privé en zonder aanmelden."
+    },
+    "breadcrumbLabel": "Bloeddruktabel",
+    "title": "Bloeddruktabel per leeftijd & categoriechecker",
+    "titleTail": "",
+    "intro": "Vul de twee getallen van je bloeddrukmeter in om te zien in welke categorie je meting valt en waar die staat in de tabel.",
+    "badges": ["Gratis", "Geen aanmelding", "Niets wordt opgeslagen of verstuurd"],
+    "cta": {
+      "title": "Houd een bloeddruklogboek bij dat je arts direct kan lezen",
+      "body": "PulseLog legt metingen in seconden vast, scant je bloeddrukmeter en maakt een overzichtelijke PDF voor je arts. Je gegevens blijven op je iPhone.",
+      "points": ["Gratis te downloaden", "Pro eenmalig $12.99", "Geen advertenties"]
+    },
+    "howTo": {
+      "title": "Zo controleer je jouw bloeddrukkategorie",
+      "steps": [
+        {
+          "title": "Meet op de juiste manier",
+          "body": "Zit vijf minuten rustig met ondersteunde rug, platte voeten op de grond en de manchet om je blote bovenarm op harthoogte."
+        },
+        {
+          "title": "Vul beide waarden in",
+          "body": "Typ de systolische waarde (bovendruk) en diastolische waarde (onderdruk) in mmHg. Leeftijd is optioneel."
+        },
+        {
+          "title": "Lees de categorie af",
+          "body": "De checker markeert de bijbehorende rij in de tabel. Vallen je twee getallen in verschillende categorieën, dan geldt de hoogste."
+        },
+        {
+          "title": "Kijk naar het patroon, niet naar één meting",
+          "body": "Herhaal de meting over meerdere dagen en deel het gemiddelde met je arts. Eén meting is geen diagnose."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Verandert een normale bloeddruk met de leeftijd?",
+          "paragraphs": [
+            "Voor volwassenen zijn de categorieën in deze tabel op elke leeftijd gelijk. Een meting van 128/76 valt onder “Verhoogd”, of je nu 25 of 75 bent.",
+            "De gemiddelde bloeddruk stijgt vaak wel met de leeftijd, en je arts kan een persoonlijke streefwaarde bepalen op basis van jouw leeftijd en gezondheid. Kinderen en tieners worden anders beoordeeld, met percentieltabellen op basis van leeftijd, geslacht en lengte."
+          ],
+          "list": []
+        },
+        {
+          "title": "Wat de getallen betekenen",
+          "paragraphs": [
+            "Systolisch, het bovenste getal (bovendruk), is de druk in je slagaders wanneer je hart klopt. Diastolisch, het onderste getal (onderdruk), is de druk tussen twee hartslagen in. Beide worden gemeten in millimeter kwik (mmHg)."
+          ],
+          "list": [
+            "Normaal: lager dan 120 en lager dan 80",
+            "Verhoogd: 120–129 en lager dan 80",
+            "Hoog, Stadium 1: 130–139 of 80–89",
+            "Hoog, Stadium 2: 140 of hoger, of 90 of hoger",
+            "Ernstig: hoger dan 180 en/of hoger dan 120"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Kan mijn iPhone mijn bloeddruk meten?",
+          "a": "Nee. Een iPhone kan zelf geen bloeddruk meten, en apps die beweren dat via de camera te kunnen zijn niet nauwkeurig. Je hebt een gevalideerde bovenarm-bloeddrukmeter met manchet nodig. Sommige smartwatches kunnen mogelijke patronen van hoge bloeddruk signaleren, maar geven geen exacte meting."
+        },
+        {
+          "q": "Welk getal is belangrijker, systolisch of diastolisch?",
+          "a": "Beide zijn belangrijk. De categorie wordt bepaald door het getal dat in het hoogste bereik valt."
+        },
+        {
+          "q": "Is deze tabel anders voor ouderen?",
+          "a": "De categorieën voor volwassenen zijn voor elke leeftijd gelijk. Je arts kan op basis van jouw gezondheid en andere aandoeningen wel een andere persoonlijke streefwaarde adviseren."
+        },
+        {
+          "q": "Slaan jullie mijn metingen op?",
+          "a": "Nee. Deze pagina bewaart en verstuurt niets van wat je invult. Als je de pagina vernieuwt, is alles gewist."
+        },
+        {
+          "q": "Wat moet ik doen als mijn meting heel hoog is?",
+          "a": "Is de waarde hoger dan 180/120 en heb je klachten zoals pijn op de borst, kortademigheid, rugpijn, gevoelloosheid, zwakte, zichtveranderingen of moeite met spreken, bel dan direct de hulpdiensten. Heb je geen klachten, wacht vijf minuten en meet opnieuw; neem direct contact op met je arts als de waarde nog steeds zo hoog is."
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Medische disclaimer.",
+      "body": "Deze tool is uitsluitend bedoeld voor algemene informatie en vormt geen medisch advies. De tool stelt geen diagnose. De categorieën volgen de 2017 ACC/AHA-richtlijn voor volwassenen en kunnen afwijken van de streefwaarden die jouw arts voor jou instelt. Bespreek je metingen altijd met een gekwalificeerde zorgverlener. Bel in een noodgeval direct het lokale alarmnummer."
+    }
+  },
+  "subscription-cost-calculator": {
+    "seo": {
+      "title": "Abonnementskosten-calculator: hoeveel geef je echt uit? | Kanso",
+      "description": "Gratis abonnementskosten-calculator. Voeg je streamingdiensten, apps en lidmaatschappen toe en zie je echte maand- en jaartotaal, plus welke gratis proefperiodes bijna aflopen. Zonder aanmelden."
+    },
+    "breadcrumbLabel": "Abonnementskosten-calculator",
+    "title": "Abonnementskosten-calculator",
+    "titleTail": "hoeveel geef je echt uit?",
+    "intro": "Voeg elke dienst, de prijs en de factuurcyclus toe. Je maand- en jaartotalen worden bijgewerkt terwijl je typt.",
+    "badges": ["Gratis", "Geen aanmelding", "Niets wordt opgeslagen of verstuurd"],
+    "cta": {
+      "title": "Ontvang proefperiodemeldingen op je iPhone",
+      "body": "Kanso herinnert je voordat gratis proefperiodes worden omgezet en abonnementen verlengen, zodat je alleen betaalt voor wat je echt gebruikt.",
+      "points": ["Gratis voor 5 actieve items", "Pro eenmalig $14.99", "Geen bankinlog"]
+    },
+    "howTo": {
+      "title": "Zo gebruik je de abonnementskosten-calculator",
+      "steps": [
+        {
+          "title": "Zet elke terugkerende afschrijving op een rij",
+          "body": "Controleer je App Store-abonnementen, facturen in je e-mail en de bank- of creditcardafschriften van de laatste twee maanden."
+        },
+        {
+          "title": "Vul de prijs en factuurcyclus in",
+          "body": "Kies wekelijks, maandelijks, elke 3 maanden of jaarlijks. De calculator rekent alles om naar een maand- en jaarbedrag."
+        },
+        {
+          "title": "Markeer gratis proefperiodes",
+          "body": "Zet “Proefperiode” aan en vul de einddatum in om te zien welke proefperiodes bijna worden omgezet en wat ze gaan kosten."
+        },
+        {
+          "title": "Bepaal wat je wilt houden",
+          "body": "Sorteer op je hoogste kostenposten en zeg alles op waar je vandaag niet opnieuw voor zou tekenen."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Waarom abonnementskosten makkelijk te onderschatten zijn",
+          "paragraphs": [
+            "Elke afschrijving lijkt op zichzelf klein en komt op verschillende dagen en in verschillende cycli binnen. Een wekelijks abonnement, een jaarlijkse verlenging en een paar maandelijkse apps zijn lastig uit het hoofd op te tellen.",
+            "Gratis proefperiodes versterken dat probleem. Veel proefperiodes gaan automatisch over in een betaald abonnement als je niet vóór de einddatum opzegt, wat je snel vergeet."
+          ],
+          "list": []
+        },
+        {
+          "title": "Zo vind je abonnementen die je vergeten bent",
+          "paragraphs": ["Een snelle controle levert meestal minstens één afschrijving op die je niet meer gebruikt."],
+          "list": [
+            "Open Instellingen op je iPhone, tik op je naam en daarna op Abonnementen.",
+            "Doorzoek je e-mail op “factuur”, “verlenging” en “proefperiode”.",
+            "Loop twee maanden aan bankafschriften door op terugkerende bedragen.",
+            "Controleer gezins- of gedeelde abonnementen waar je mogelijk dubbel voor betaalt."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Is deze calculator gratis?",
+          "a": "Ja. Hij is gratis, vereist geen aanmelding en werkt volledig in je browser."
+        },
+        {
+          "q": "Slaan jullie op wat ik invul?",
+          "a": "Nee. Niets wat je typt wordt opgeslagen of ergens naartoe gestuurd. Als je de pagina vernieuwt, is alles gewist."
+        },
+        {
+          "q": "Hoe berekenen jullie de maandkosten van wekelijkse of jaarlijkse abonnementen?",
+          "a": "Wekelijkse prijzen worden vermenigvuldigd met 52 en gedeeld door 12. Abonnementen per 3 maanden worden gedeeld door 3, en jaarabonnementen door 12. Het jaartotaal is het maandtotaal keer 12."
+        },
+        {
+          "q": "Houdt de calculator rekening met belastingen?",
+          "a": "Alleen als je ze meeneemt in de prijs. Vul voor het nauwkeurigste totaal het bedrag in dat daadwerkelijk wordt afgeschreven."
+        },
+        {
+          "q": "Hoe kan ik een herinnering krijgen voordat een gratis proefperiode afloopt?",
+          "a": "Zet een agendaherinnering een paar dagen voor de einddatum, of gebruik een app zoals Kanso die je waarschuwt voordat proefperiodes worden omgezet en abonnementen verlengen."
+        }
+      ]
+    }
+  },
+  "free-trial-end-date": {
+    "seo": {
+      "title": "Einddatum-calculator voor gratis proefperiodes: wanneer opzeggen? | Kanso",
+      "description": "Bereken op welke exacte datum een gratis proefperiode van 3, 7, 14 dagen of 1 maand overgaat in een betaald abonnement, plus de veilige deadline om op te zeggen in de Apple App Store of Google Play."
+    },
+    "breadcrumbLabel": "Einddatum-calculator voor gratis proefperiodes",
+    "title": "Einddatum-calculator voor gratis proefperiodes",
+    "titleTail": "vind de exacte dag om op te zeggen",
+    "intro": "Vul in wanneer je een proefperiode bent gestart en hoe lang die duurt. Zie de omzetdatum, de veilige uiterste opzegdatum en download een agendaherinnering.",
+    "badges": ["Gratis", "Geen aanmelding", "Niets wordt opgeslagen of verstuurd"],
+    "cta": {
+      "title": "Krijg 3 dagen, 24u en 2u van tevoren een melding voordat een proefperiode afschrijft",
+      "body": "Kanso houdt elke gratis proefperiode op je iPhone in de gaten en opent met één tik de officiële opzegpagina. Geen bankinlog, geen account.",
+      "points": ["Gratis voor 5 actieve items", "Pro eenmalig $14.99", "100% op apparaat"]
+    },
+    "howTo": {
+      "title": "Zo voorkom je dat er na een gratis proefperiode wordt afgeschreven",
+      "steps": [
+        {
+          "title": "Kies de startdatum en duur",
+          "body": "Gebruik de exacte dag waarop je op Gratis proefperiode starten hebt getikt — inclusief proefperiodes van 3 en 7 dagen die vaak voorkomen in iPhone-apps."
+        },
+        {
+          "title": "Houd rekening met de 24-uursmarge van de store",
+          "body": "Apple App Store en Google Play vereisen dat je minimaal 24 uur vóór het exacte verlengingstijdstip opzegt."
+        },
+        {
+          "title": "Stel een dag eerder een herinnering in",
+          "body": "Download het .ics-agendabestand hierboven, of volg proefperiodes automatisch in Kanso."
+        },
+        {
+          "title": "Zeg rechtstreeks op in de store-instellingen",
+          "body": "Open Instellingen op je iPhone, tik op je naam en dan op Abonnementen — een app van je beginscherm verwijderen zegt geen proefperiode op."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Waarom het verwijderen van een app geen gratis proefperiode opzegt",
+          "paragraphs": [
+            "App-abonnementen en proefperiodes worden beheerd via je Apple ID of Google-account, niet via de app zelf op je beginscherm. Als je de app verwijdert, blijft de facturatie gewoon doorlopen.",
+            "Zodra je een proefperiode opzegt via iOS-abonnementen, kun je bij de meeste apps de proefperiode tot de oorspronkelijke einddatum blijven gebruiken zonder dat je betaalkaart wordt belast."
+          ],
+          "list": []
+        },
+        {
+          "title": "De 24-uurs verlengingsregel uitgelegd",
+          "paragraphs": ["Facturatiesystemen van appstores zetten verlengingsafschrijvingen tot 24 uur vóór het tijdstip van aanmelden klaar."],
+          "list": [
+            "Voor een 7-daagse proefperiode die op maandagochtend begint, zeg je uiterlijk zondagochtend op.",
+            "Beslis bij een proefperiode van 3 dagen al op dag 2, zodat tijdzoneverschillen je niet verrassen.",
+            "Bij proefperiodes van 1 maand die op de 31e starten, eindigen kortere maanden op de 28e of 30e."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Zegt het verwijderen van een app de gratis proefperiode op?",
+          "a": "Nee. Je moet opzeggen via iPhone Instellingen → je naam → Abonnementen, Google Play-abonnementen of de website van de dienst."
+        },
+        {
+          "q": "Waarom raadt de calculator aan een dag eerder op te zeggen?",
+          "a": "Volgens de factureringsregels van Apple en Google moet je minimaal 24 uur voor het einde van de proefperiode opzeggen om zeker te weten dat je niet hoeft te betalen."
+        },
+        {
+          "q": "Verlies ik meteen toegang als ik direct opzeg?",
+          "a": "In de Apple App Store en Google Play behoud je bijna altijd toegang tot de einddatum van de proefperiode. Bij een klein aantal websites eindigt de toegang meteen; controleer dus altijd het bevestigingsscherm."
+        },
+        {
+          "q": "Slaan jullie de proefdatums op die ik hier invul?",
+          "a": "Nee. Alles draait in je browser en er wordt niets naar een server gestuurd."
+        }
+      ]
+    }
+  },
+  "cost-per-wear-calculator": {
+    "seo": {
+      "title": "Kosten-per-draagbeurt-calculator: is het de prijs waard? | ClosetCraft",
+      "description": "Gratis kosten-per-draagbeurt-calculator. Vul in wat je betaalde, hoe vaak je iets draagt en hoelang je het houdt om de echte prijs per draagbeurt te zien. Vergelijk kledingstukken naast elkaar."
+    },
+    "breadcrumbLabel": "Kosten-per-draagbeurt-calculator",
+    "title": "Kosten-per-draagbeurt-calculator",
+    "titleTail": "wat kost elk kledingstuk echt?",
+    "intro": "Vul de prijs in, hoe vaak je het draagt en hoe lang je verwacht het te houden. Voeg meer kledingstukken toe om ze te vergelijken.",
+    "badges": ["Gratis", "Geen aanmelding", "Niets wordt opgeslagen of verstuurd"],
+    "cta": {
+      "title": "Bekijk de kosten per draagbeurt voor je hele kledingkast",
+      "body": "ClosetCraft houdt bij wat je draagt en stelt outfits samen uit kleding die je al hebt, zodat je meer uit elk kledingstuk haalt.",
+      "points": ["Gratis tot 60 items", "Pro eenmalig $19.99", "Geen advertenties"]
+    },
+    "howTo": {
+      "title": "Zo bereken je de kosten per draagbeurt",
+      "steps": [
+        {
+          "title": "Vul de betaalde prijs in",
+          "body": "Gebruik het echte aankoopbedrag, inclusief eventueel vermaakwerk als je een completer beeld wilt."
+        },
+        {
+          "title": "Schat hoe vaak je het draagt",
+          "body": "Ga uit van een gemiddelde maand. Een seizoensjas draag je over het hele jaar gezien misschien gemiddeld 4 tot 8 keer per maand."
+        },
+        {
+          "title": "Kies hoeveel jaar je het zult houden",
+          "body": "Wees realistisch. Goed gemaakte basics gaan vaak jaren mee; trendstukken meestal korter."
+        },
+        {
+          "title": "Vergelijk kledingstukken",
+          "body": "Voeg meer items toe om te zien welke kleding de beste waarde biedt en welke meer outfits verdienen."
+        }
+      ],
+      "sections": [
+        {
+          "title": "De formule voor kosten per draagbeurt",
+          "paragraphs": [
+            "Kosten per draagbeurt is de prijs gedeeld door het aantal keren dat je iets draagt. Deze calculator schat het totale aantal draagbeurten als keer per maand × 12 × aantal jaren in bezit.",
+            "Bijvoorbeeld: een jas van $180 die je 8 keer per maand draagt gedurende 4 jaar, draag je ongeveer 384 keer, oftewel circa $0.47 per draagbeurt. Een top van $40 die je één keer per maand draagt gedurende een jaar kost ongeveer $3.33 per draagbeurt."
+          ],
+          "list": []
+        },
+        {
+          "title": "Zo verlaag je je kosten per draagbeurt",
+          "paragraphs": ["Het voordeligste kledingstuk is vaak het item dat je al bezit en vaak draagt."],
+          "list": [
+            "Stel nieuwe outfits samen rond kledingstukken die je zelden draagt.",
+            "Verzorg kleding zodat het langer meegaat: was koud, laat aan de lucht drogen en repareer op tijd.",
+            "Vraag jezelf vóór een aankoop af hoe vaak je het realistisch gezien gaat dragen.",
+            "Kies veelzijdige kleuren en modellen die goed combineren met wat je al hebt."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Wat zijn goede kosten per draagbeurt?",
+          "a": "Dat hangt af van je budget en het soort kledingstuk. Items binnen je eigen kledingkast vergelijken is nuttiger dan een vast getal."
+        },
+        {
+          "q": "Moet ik stomerij en reparaties meerekenen?",
+          "a": "Dat kan. Tel die kosten bij de prijs op voor een completer beeld. De calculator rekent met de prijs die jij invult."
+        },
+        {
+          "q": "Is een duurder item altijd een betere koop?",
+          "a": "Nee. Het biedt alleen meer waarde als je het vaak genoeg draagt. Gebruik de vergelijking om te zien hoe vaak je een item moet dragen om een ander te evenaren."
+        },
+        {
+          "q": "Slaan jullie mijn items op?",
+          "a": "Nee. Niets wordt opgeslagen of verstuurd. Als je de pagina vernieuwt, wordt je lijst gewist."
+        },
+        {
+          "q": "Hoe kan ik draagbeurten automatisch bijhouden?",
+          "a": "Met apps zoals ClosetCraft log je outfits terwijl je ze draagt, zodat de kosten per draagbeurt automatisch meegroeien."
+        }
+      ]
+    }
+  }
+}

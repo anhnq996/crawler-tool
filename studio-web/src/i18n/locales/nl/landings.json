@@ -1,0 +1,585 @@
+{
+  "pulselog": {
+    "seo": {
+      "title": "Bloeddruktracker & -logboek voor iPhone | PulseLog",
+      "description": "PulseLog is een private bloeddruktracker voor iPhone. Leg metingen in seconden vast, scan je bloeddrukmeter en deel een overzichtelijke PDF voor je arts. Geen advertenties, geen account, betaal één keer."
+    },
+    "hero": {
+      "title": "Bloeddruktracker & -logboek voor iPhone",
+      "subtitle": "Leg metingen in seconden vast, scan je bloeddrukmeter en deel een overzichtelijke PDF voor je arts. Geen advertenties, geen account.",
+      "trust": ["Gratis te downloaden", "Pro kost eenmalig $12.99", "Gegevens blijven op je iPhone"]
+    },
+    "pain": {
+      "eyebrow": "Waarom PulseLog",
+      "title": "Klaar met papieren lijstjes en apps vol advertenties?",
+      "intro": "Een bloeddruklogboek bijhouden hoort seconden te kosten, geen wilskracht.",
+      "fixLabel": "Met PulseLog",
+      "items": [
+        {
+          "pain": "Papieren logboeken krijgen vlekken, raken kwijt of liggen thuis op de dag van je afspraak.",
+          "fix": "Elke meting wordt opgeslagen met tijd, arm en notities, klaar om als PDF te delen."
+        },
+        {
+          "pain": "Gratis tracker-apps verstoppen je waarden achter reclamebanners en eindeloze upgrade-meldingen.",
+          "fix": "Nooit advertenties. De basisregistratie is gratis en Pro is een eenmalige aankoop van $12.99 die voor altijd van jou blijft."
+        },
+        {
+          "pain": "Veel apps verplichten je om een account aan te maken en je gezondheidsgegevens naar hun servers te uploaden.",
+          "fix": "Helemaal geen account. Metingen blijven op je iPhone, tenzij jij ervoor kiest ze te delen."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Functies",
+      "title": "Alles wat je nodig hebt voor een helder bloeddrukoverzicht",
+      "intro": "Vijf dingen die PulseLog goed doet, en niets dat in de weg zit.",
+      "items": [
+        {
+          "eyebrow": "Snelle invoer",
+          "tag": "Pro",
+          "title": "Scan je bloeddrukmeter",
+          "body": "Richt je camera op het scherm van je bloeddrukmeter. PulseLog leest bovendruk, onderdruk en hartslag in ongeveer een seconde uit, waarna jij bevestigt voordat het wordt opgeslagen.",
+          "points": [
+            "Werkt met de meeste digitale bloeddrukmeters",
+            "Verwerkt op je apparaat, foto's worden nooit bewaard",
+            "Handmatige invoer is altijd één tik weg"
+          ]
+        },
+        {
+          "eyebrow": "Delen",
+          "tag": "Pro",
+          "title": "PDF-rapport voor je arts",
+          "body": "Zet weken aan metingen om in een samenvatting van één pagina die je arts in een minuut kan scannen, compleet met gemiddelden, een grafiek en de volledige tabel.",
+          "points": [
+            "Kies elk gewenst datumbereik",
+            "E-mail, AirDrop of afdrukken",
+            "Inclusief je notities en gekozen arm"
+          ]
+        },
+        {
+          "eyebrow": "Inzichten",
+          "tag": "Pro",
+          "title": "Ochtend- vs. avondtrends",
+          "body": "Je bloeddruk verandert vaak gedurende de dag. Bekijk je ochtend- en avondgemiddelden naast elkaar en zie hoe ze van maand tot maand verschuiven.",
+          "points": [
+            "Duidelijke overzichten van 7, 30 en 90 dagen",
+            "Samenvattingen in begrijpelijke taal",
+            "Kleuren volgen de standaardwaarden"
+          ]
+        },
+        {
+          "eyebrow": "Huishouden",
+          "tag": "Pro",
+          "title": "Familieprofielen",
+          "body": "Houd metingen voor je partner of een ouder bij op dezelfde iPhone. Elk profiel heeft zijn eigen geschiedenis, herinneringen en rapporten.",
+          "points": [
+            "Onbeperkt aantal profielen",
+            "Afzonderlijke PDF-rapporten",
+            "Snel wisselen vanaf het Vandaag-scherm"
+          ]
+        },
+        {
+          "eyebrow": "Integraties",
+          "tag": "",
+          "title": "Apple Health-synchronisatie",
+          "body": "Lees en schrijf optioneel bloeddruk en hartslag met Apple Health, zodat metingen uit andere apps en apparaten op één plek samenkomen.",
+          "points": [
+            "Uit totdat jij het aanzet",
+            "Kies precies wat je wilt delen",
+            "Gratis voor iedereen"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Schermafbeeldingen",
+      "title": "PulseLog van dichtbij",
+      "intro": "Rustige schermen, grote cijfers en niets waar je naar hoeft te graven.",
+      "items": [
+        { "title": "Vandaag", "caption": "Je laatste meting en weekbereik in één oogopslag." },
+        { "title": "Scannen", "caption": "Leg een meting rechtstreeks vanaf je meter vast." },
+        { "title": "Trends", "caption": "Ochtend- en avondgemiddelden overzichtelijk naast elkaar." },
+        { "title": "Rapport", "caption": "Een PDF voor je arts voor elk gewenst datumbereik." },
+        { "title": "Familie", "caption": "Aparte profielen op één iPhone." },
+        { "title": "Apple Health", "caption": "Optionele tweerichtingssynchronisatie onder jouw controle." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Prijzen",
+      "title": "Gratis beginnen. Betaal één keer voor Pro.",
+      "intro": "Geen abonnement, geen proefperiode die stilzwijgend verlengt, en in beide versies geen advertenties.",
+      "note": "Pro is een eenmalige in-app aankoop met Family Sharing. Elke toekomstige update is inbegrepen.",
+      "plans": [
+        {
+          "name": "Gratis",
+          "price": "$0",
+          "cadence": "voor altijd",
+          "description": "Alles wat je nodig hebt voor een betrouwbaar dagelijks logboek.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Download en begin direct met registreren.",
+          "features": [
+            "Onbeperkt handmatige metingen",
+            "Vandaag-weergave en 30-daagse grafieken",
+            "Apple Health-synchronisatie",
+            "Face ID-vergrendeling",
+            "Geen advertenties, geen account"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$12.99",
+          "cadence": "eenmalig, levenslang",
+          "description": "Sneller vastleggen en rapporten voor afspraken.",
+          "featuresLabel": "Alles uit Gratis, plus:",
+          "tag": "Levenslang",
+          "ctaNote": "Ontgrendel Pro in de app na het downloaden.",
+          "features": [
+            "Scan je bloeddrukmeter",
+            "PDF-rapporten voor je arts",
+            "Ochtend- vs. avondtrends",
+            "Familieprofielen",
+            "Volledige geschiedenis en CSV-export"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Vergelijk",
+      "title": "PulseLog vs. standaard bloeddrukapps",
+      "intro": "Hoe PulseLog zich verhoudt tot trackers met advertenties en abonnementen in de App Store.",
+      "caption": "PulseLog vergeleken met gangbare bloeddrukapps",
+      "linkLabel": "Lees de volledige vergelijking",
+      "columnNames": ["PulseLog", "Standaard BP-apps"],
+      "columnNotes": ["", "Met advertenties of abonnement"],
+      "rows": [
+        { "label": "Advertenties", "cells": ["Nooit", "Gebruikelijk in gratis versies"] },
+        { "label": "Account vereist", "cells": ["Geen account", "Meestal vereist"] },
+        { "label": "PDF-rapport voor arts", "cells": ["Inbegrepen in Pro", "Vaak alleen met abonnement"] },
+        { "label": "Prijs", "cells": ["Gratis, of eenmalig $12.99", "$3–10 per maand"] }
+      ]
+    },
+    "faq": {
+      "title": "Vragen over PulseLog beantwoord",
+      "intro": "Eerlijke antwoorden over wat PulseLog wel en niet kan.",
+      "items": [
+        {
+          "q": "Kan mijn iPhone mijn bloeddruk meten?",
+          "a": "Nee. Een iPhone kan zelf geen bloeddruk meten, en apps die beweren dat met de camera of een vinger op de lens te kunnen zijn niet nauwkeurig. Sommige smartwatches kunnen mogelijke patronen van hoge bloeddruk signaleren, maar geven geen exacte meting. Voor echte waarden heb je een gevalideerde bovenarm-bloeddrukmeter met manchet nodig. PulseLog helpt je de metingen van die meter vast te leggen, te scannen en te begrijpen."
+        },
+        {
+          "q": "Is PulseLog gratis?",
+          "a": "Ja. Handmatig registreren, grafieken, synchronisatie met Apple Health en Face ID-vergrendeling zijn gratis zonder advertenties. PulseLog Pro is een eenmalige aankoop van $12.99 die meter-scannen, PDF-rapporten voor je arts, ochtend- vs. avondtrends en familieprofielen toevoegt. Het is geen abonnement en Family Sharing wordt ondersteund."
+        },
+        {
+          "q": "Heb ik een account nodig en waar worden mijn gegevens opgeslagen?",
+          "a": "Je hebt geen account nodig. Je metingen worden opgeslagen op je iPhone. Als je iCloud-back-up inschakelt, worden ze versleuteld bewaard in je eigen iCloud-account, waar wij geen toegang toe hebben. Wij beheren geen servers die jouw gezondheidsgegevens verzamelen."
+        },
+        {
+          "q": "Welke bloeddrukmeters werken met de scanfunctie?",
+          "a": "Scannen werkt met de meeste digitale bloeddrukmeters die bovendruk, onderdruk en hartslag op een standaard scherm tonen. PulseLog leest de cijfers op je apparaat uit en vraagt altijd om jouw bevestiging voordat het opslaat. Je kunt een meting ook met een paar tikken handmatig invoeren."
+        },
+        {
+          "q": "Kan ik mijn metingen met mijn arts delen?",
+          "a": "Ja. PulseLog Pro maakt een overzichtelijke PDF met je gemiddelden, een uitsplitsing tussen ochtend en avond, een grafiek en een volledige tabel van metingen voor elk datumbereik. Verstuur het via e-mail, AirDrop of druk het af voor je afspraak."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Begin vandaag nog met je bloeddruklogboek",
+      "body": "Gratis te downloaden. Upgrade eenmalig naar Pro voor $12.99 en behoud het voor altijd.",
+      "secondaryLabel": "Bekijk prijzen"
+    },
+    "disclaimer": {
+      "title": "Medische disclaimer.",
+      "body": "PulseLog is geen medisch hulpmiddel en meet geen bloeddruk. Het is een logboekhulpmiddel voor metingen die zijn uitgevoerd met een aparte bloeddrukmeter en is niet bedoeld voor het diagnosticeren, behandelen, genezen of voorkomen van enige aandoening. Bespreek je metingen altijd met een gekwalificeerde zorgverlener voordat je medicatie of behandeling aanpast. Bel in een medisch noodgeval direct het lokale alarmnummer."
+    },
+    "schemaDescription": "Private bloeddruktracker en -logboek voor iPhone."
+  },
+  "closetcraft": {
+    "seo": {
+      "title": "Digitale kledingkast & outfitplanner voor iPhone — Privé, zonder advertenties | ClosetCraft",
+      "description": "Organiseer je garderobe met gratis achtergrondverwijdering op je apparaat, slimme outfitsuggesties, een draagkalender en inpaklijsten voor reizen. Geen sociale feed, geen advertenties."
+    },
+    "hero": {
+      "title": "Digitale kledingkast & outfitplanner — privé, zonder advertenties",
+      "subtitle": "Fotografeer je kleding, verwijder gratis achtergronden op je iPhone, stel outfits samen en pak in voor reizen. Geen sociale feed, geen account.",
+      "trust": ["Gratis achtergrondverwijdering", "Geen sociale feed", "Pro kost eenmalig $19.99"]
+    },
+    "pain": {
+      "eyebrow": "Waarom ClosetCraft",
+      "title": "Kledingkast-apps hoeven niet te voelen als social media",
+      "intro": "Je garderobe is persoonlijk. Je aankleden hoort rustig en snel te gaan, zonder feeds of creditlimieten.",
+      "fixLabel": "Met ClosetCraft",
+      "items": [
+        {
+          "pain": "Andere kledingkast-apps zetten achtergrondverwijdering achter credits of maandelijkse abonnementen.",
+          "fix": "Onbeperkte achtergrondverwijdering op je apparaat is voor altijd gratis op je iPhone."
+        },
+        {
+          "pain": "Veel garderobe-apps pushen influencer-feeds, shoplinks en drukke meldingen.",
+          "fix": "Geen sociale feed, geen advertenties en geen accounts. Alleen de kleding die je zelf al hebt."
+        },
+        {
+          "pain": "Voor je het weet draag je steeds dezelfde 10 items terwijl de helft van je kast stof ligt te happen.",
+          "fix": "Kosten per draagbeurt en meldingen voor ongedragen kleding helpen je variëren en vergeten stukken opnieuw te ontdekken."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Functies",
+      "title": "Alles om meer te dragen van wat je al hebt",
+      "intro": "Vijf rustige tools gebouwd rond jouw echte garderobe.",
+      "items": [
+        {
+          "eyebrow": "AI op apparaat",
+          "tag": "",
+          "title": "Gratis achtergrondverwijdering",
+          "body": "Fotografeer elk kledingstuk op je bed of een hanger. ClosetCraft verwijdert de achtergrond rechtstreeks op je iPhone en herkent automatisch de hoofdkleur.",
+          "points": [
+            "Onbeperkt uitsnijden in de gratis versie",
+            "Geen clouduploads of AI-credits",
+            "Werkt volledig offline"
+          ]
+        },
+        {
+          "eyebrow": "Outfitideeën",
+          "tag": "",
+          "title": "Slimme suggester met accessoires",
+          "body": "Kies het seizoen en de gelegenheid, zet één item vast dat je wilt dragen en schud combinaties uit je schone kleding — inclusief tassen, schoenen en sieraden.",
+          "points": [
+            "Zet elk kledingstuk vast en combineer daaromheen",
+            "Slaat kleding over die in de was zit",
+            "Zet accessoires aan of uit"
+          ]
+        },
+        {
+          "eyebrow": "Lookbook",
+          "tag": "",
+          "title": "Vrij outfitcanvas",
+          "body": "Schik uitgeknipte items vrij als een digitaal tijdschrift. Sleep, knijp om te schalen, draai en pas de laagvolgorde soepel aan zonder verspringen.",
+          "points": [
+            "Vloeiend in lagen plaatsen en draaien",
+            "Sla looks op per gelegenheid en seizoen",
+            "Gebruik opgeslagen outfits opnieuw in je kalender"
+          ]
+        },
+        {
+          "eyebrow": "Kalender & reizen",
+          "tag": "Pro voor Reizen",
+          "title": "Draagkalender en inpaklijst",
+          "body": "Log ochtend-, dag-, avond- of sportoutfits in de kalender. Kies voor reizen je outfits en krijg automatisch een ontdubbelde inpakchecklist.",
+          "points": [
+            "Meerdere outfits per dag",
+            "Automatisch getelde draagbeurten per item",
+            "Laat zien hoeveel outfits elk item dekt"
+          ]
+        },
+        {
+          "eyebrow": "Garderobecijfers",
+          "tag": "Pro",
+          "title": "Kosten per draagbeurt & meldingen voor ongedragen items",
+          "body": "Zie de totale waarde van je kast, je voordeligste kledingstukken en items die 90 dagen onaangeraakt bleven, zodat je weet wat je kunt dragen — of wegdoen.",
+          "points": [
+            "Ranglijst van kosten per draagbeurt",
+            "Overzicht per categorie en kleurenpalet",
+            "Automatische lokale momentopnames & JSON-back-up"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Schermafbeeldingen",
+      "title": "Een kijkje in ClosetCraft",
+      "intro": "Warme, rustige schermen die jouw kleding centraal zetten.",
+      "items": [
+        { "title": "Kledingkast", "caption": "Blader door strak uitgesneden items per categorie, seizoen of wasstatus." },
+        { "title": "Uitsnijden", "caption": "Achtergrondverwijdering op je apparaat zonder uploads." },
+        { "title": "Voorstellen", "caption": "Zet een favoriet item vast en wissel outfitideeën af." },
+        { "title": "Canvas", "caption": "Plaats kleding natuurlijk in lagen, draai en schaal." },
+        { "title": "Inpaklijst", "caption": "Ontdubbelde checklists direct opgebouwd uit je outfits." },
+        { "title": "Inzichten", "caption": "Volg kosten per draagbeurt en ontdek vergeten kleding." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Prijzen",
+      "title": "Ruime gratis versie. Betaal één keer voor Pro.",
+      "intro": "Begin gratis met het vastleggen van je kast. Upgrade één keer als je onbeperkte items en inpaklijsten wilt.",
+      "note": "Pro Levenslang is één eenmalige in-app aankoop met Family Sharing. Alle toekomstige updates zijn inbegrepen.",
+      "plans": [
+        {
+          "name": "Gratis",
+          "price": "$0",
+          "cadence": "voor altijd",
+          "description": "Alles wat je nodig hebt om een capsule- of alledaagse kast te digitaliseren.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Download en fotografeer meteen je eerste kledingstukken.",
+          "features": [
+            "Tot 60 kledingstukken & 25 outfits",
+            "Onbeperkt gratis achtergrondverwijdering",
+            "Slimme outfitsuggester & canvas",
+            "Draagkalender & CSV-export",
+            "Geen advertenties, geen account"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$19.99",
+          "cadence": "eenmalig, levenslang",
+          "description": "Gebouwd voor complete garderobes en wie vaak reist.",
+          "featuresLabel": "Alles uit Gratis, plus:",
+          "tag": "Levenslang",
+          "ctaNote": "Of $9.99/jaar als je dat liever wilt. Family Sharing inbegrepen bij Levenslang.",
+          "features": [
+            "Onbeperkt kledingstukken & outfits",
+            "Slimme inpakchecklists voor reizen",
+            "Volledige inzichten in kosten per draagbeurt & ongedragen items",
+            "Widgets voor het beginscherm",
+            "Volledige JSON-back-up & herstel"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Vergelijk",
+      "title": "ClosetCraft vs. kledingkast-apps met abonnement",
+      "intro": "Waarom we sociale feeds, cloudverplichtingen en creditmuren hebben weggelaten.",
+      "caption": "ClosetCraft vergeleken met gangbare kledingkast-apps met abonnement en sociale functies",
+      "linkLabel": "Lees de volledige vergelijking",
+      "columnNames": ["ClosetCraft", "Standaard kledingkast-apps"],
+      "columnNotes": ["", "Sociaal of abonnement"],
+      "rows": [
+        { "label": "Achtergrondverwijdering", "cells": ["Gratis & onbeperkt op apparaat", "Credits of Pro-abonnement"] },
+        { "label": "Sociale feed / advertenties", "cells": ["Nooit", "Feeds, shoplinks of advertenties"] },
+        { "label": "Account vereist", "cells": ["Geen account", "Meestal vereist"] },
+        { "label": "Prijs", "cells": ["Gratis, of eenmalig $19.99", "$5–15 per maand"] }
+      ]
+    },
+    "faq": {
+      "title": "Vragen over ClosetCraft beantwoord",
+      "intro": "Duidelijke antwoorden over privacy, achtergrondverwijdering en prijzen.",
+      "items": [
+        {
+          "q": "Worden mijn kledingfoto's naar een server geüpload?",
+          "a": "Nee. Achtergrondverwijdering draait rechtstreeks op je iPhone via Apple Vision. Je foto's en outfitplannen blijven op je apparaat en komen nooit op onze servers."
+        },
+        {
+          "q": "Hoe goed werkt de gratis achtergrondverwijdering?",
+          "a": "De app gebruikt de ingebouwde iOS-techniek voor onderwerp-isolatie, zodat truien, overhemden, schoenen en tassen binnen ongeveer een seconde netjes worden uitgesneden zonder cloudcredits of watermerken. Je kunt altijd de originele foto behouden als je dat wilt."
+        },
+        {
+          "q": "Wat zit er in de gratis versie versus Pro?",
+          "a": "De gratis versie geeft je tot 60 kledingstukken, 25 opgeslagen outfits, onbeperkte achtergrondverwijdering op je apparaat, een draagkalender en CSV-export. ClosetCraft Pro (eenmalig $19.99 of $9.99/jaar) ontgrendelt onbeperkte items en outfits, inpaklijsten voor reizen, volledige inzichten in kosten per draagbeurt, widgets en JSON-back-ups."
+        },
+        {
+          "q": "Kan ik tassen, schoenen en accessoires toevoegen?",
+          "a": "Ja. Accessoires hebben 8 speciale categorieën (tassen, sieraden, hoeden, riemen, sokken, brillen, sjaals en overig), en je kunt bij het genereren van outfits aan- of uitzetten of accessoires worden meegenomen."
+        },
+        {
+          "q": "Is er een sociale feed of een marktplaats van influencers?",
+          "a": "Nee. ClosetCraft heeft geen openbare profielen, geen volgers en geen gesponsorde kledinglinks. De app is puur gebouwd als privé-tool voor jouw eigen garderobe."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Word weer blij van je eigen kledingkast",
+      "body": "Gratis tot 60 kledingstukken met onbeperkte achtergrondverwijdering op je apparaat. Upgrade wanneer je wilt eenmalig voor $19.99.",
+      "secondaryLabel": "Bekijk prijzen"
+    },
+    "schemaDescription": "Private digitale kledingkast en outfitplanner met gratis achtergrondverwijdering op je iPhone."
+  },
+  "kanso": {
+    "seo": {
+      "title": "Abonnementen- & proefperiodetracker zonder bankinlog | Kanso",
+      "description": "Volg elk abonnement en elke gratis proefperiode op één rustig scherm. Meldingen voordat proefperiodes afschrijven, bonnen scannen op je apparaat en opzegwijzers in 1 tik. Geen bankinlog, betaal één keer."
+    },
+    "hero": {
+      "title": "Abonnementen- & proefperiodetracker — zonder bankinlog",
+      "subtitle": "Elk abonnement en elke gratis proefperiode op één rustig scherm. Krijg een melding voordat een proefperiode wordt omgezet en zeg in één tik op.",
+      "trust": ["Geen bankinlog", "Gratis tot 5 actieve items", "Pro kost eenmalig $14.99"]
+    },
+    "pain": {
+      "eyebrow": "Waarom Kanso",
+      "title": "Gratis proefperiodes zijn ervoor gemaakt om vergeten te worden",
+      "intro": "Eén vergeten jaarproefperiode op tijd opzeggen verdient Kanso vele malen terug.",
+      "fixLabel": "Met Kanso",
+      "items": [
+        {
+          "pain": "Je start een proefperiode van 7 dagen, vergeet 24 uur van tevoren op te zeggen en betaalt ineens voor een heel jaar.",
+          "fix": "Meertrapsmeldingen 3 dagen, 24 uur en 2 uur vóór de opzegdeadline."
+        },
+        {
+          "pain": "De meeste abonnementtrackers vragen om je bankinloggegevens of rekenen zelf maandelijks abonnementskosten.",
+          "fix": "Geen bankkoppelingen en geen accounts. Alles blijft offline op je iPhone."
+        },
+        {
+          "pain": "Als je wilt opzeggen, kost het vinden van de juiste opzegpagina tien minuten speurwerk.",
+          "fix": "Geverifieerde opzegwijzers in 1 tik brengen je direct naar Apple-abonnementen of de opzegpagina van de aanbieder."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Functies",
+      "title": "Gebouwd om onbedoelde verlengingen te stoppen voordat ze gebeuren",
+      "intro": "Snel invoeren, eerlijke opzegwijzers en een helder overzicht van wat er elke maand uit gaat.",
+      "items": [
+        {
+          "eyebrow": "Snelle invoer",
+          "tag": "",
+          "title": "55+ dienstsjablonen & scan op apparaat",
+          "body": "Kies uit populaire wereldwijde en regionale diensten — of maak een foto van een bon of een App Store-schermafbeelding. Kanso haalt prijs, cyclus en verlengdatum lokaal op je iPhone uit de afbeelding.",
+          "points": [
+            "Vooraf ingevulde opzeglinks en iconen",
+            "Apple Vision OCR werkt 100% offline",
+            "Ondersteunt USD, EUR, VND, JPY, KRW en meer"
+          ]
+        },
+        {
+          "eyebrow": "Direct handelen",
+          "tag": "",
+          "title": "Eerlijke opzegwijzers in 1 tik",
+          "body": "Wanneer een proefmelding verschijnt, tik je één keer om Apple-abonnementen of het exacte opzegscherm van de aanbieder te openen, doorloop je de checklist en leg je je besparing vast.",
+          "points": [
+            "Geen loze beloftes over automatisch opzeggen",
+            "Directe deeplink naar Apple ID-abonnementen",
+            "Registreert je jaarlijkse besparing"
+          ]
+        },
+        {
+          "eyebrow": "Vooruitzicht",
+          "tag": "",
+          "title": "Visuele factuurkalender",
+          "body": "Zie elke komende verlenging en einddatum van een proefperiode op een overzichtelijk maandraster, samen met het totaal dat je de rest van de maand nog uitgeeft.",
+          "points": [
+            "Houdt proefperiodes gescheiden van gewone verlengingen",
+            "Kleurstippen per dienst",
+            "Maand- en jaartotalen in één oogopslag"
+          ]
+        },
+        {
+          "eyebrow": "Inzichten",
+          "tag": "Pro",
+          "title": "Uitgaven per categorie & bespaard geld",
+          "body": "Zie hoeveel er naar streaming, AI-tools, muziek en cloudopslag gaat — en zie je totale besparing groeien telkens wanneer je een ongebruikte proefperiode opzegt.",
+          "points": [
+            "Houdt opgebouwde besparingen bij van opzeggingen",
+            "Toont besparing bij overstap van maand- naar jaarbetaling",
+            "Altijd CSV- & JSON-export"
+          ]
+        },
+        {
+          "eyebrow": "Altijd zichtbaar",
+          "tag": "Pro",
+          "title": "Widgets voor begin- & toegangsscherm",
+          "body": "Houd je eerstvolgende verlenging of aflopende gratis proefperiode direct op je beginscherm of toegangsscherm zonder de app te openen.",
+          "points": [
+            "Kleine & middelgrote beginschermwidgets",
+            "Aftelmeter op het toegangsscherm",
+            "20+ valuta's ondersteund"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Schermafbeeldingen",
+      "title": "Kanso van dichtbij",
+      "intro": "Rustige cijfers, duidelijke waarschuwingen voor proefperiodes en niets rommeligs.",
+      "items": [
+        { "title": "Radar", "caption": "Maandelijkse uitgaven, urgente proefperiodes en aankomende afschrijvingen." },
+        { "title": "Bonscan", "caption": "Haal prijzen en datums rechtstreeks uit schermafbeeldingen." },
+        { "title": "Opzegwijzer", "caption": "Stapsgewijze instructies met een directe link." },
+        { "title": "Kalender", "caption": "Zie drukke afschrijvingsweken ruim van tevoren aankomen." },
+        { "title": "Inzichten", "caption": "Verdeling per categorie en besparing door opgezegde proefperiodes." },
+        { "title": "Widgets", "caption": "Aftellers op je begin- en toegangsscherm." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Prijzen",
+      "title": "Een abonnementtracker die zelf geen abonnement is",
+      "intro": "Begin gratis met tot 5 actieve items. Upgrade één keer wanneer je onbeperkt wilt bijhouden.",
+      "note": "Voorbeeld: vier ongebruikte proefperiodes van $5/maand opzeggen bespaart $240/jaar — veel meer dan de eenmalige Pro-ontgrendeling van $14.99.",
+      "plans": [
+        {
+          "name": "Gratis",
+          "price": "$0",
+          "cadence": "voor altijd",
+          "description": "Genoeg om je lopende proefperiodes en vaste abonnementen in de gaten te houden.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Geen advertenties, geen bankinlog, geen account nodig.",
+          "features": [
+            "Tot 5 actieve abonnementen of proefperiodes",
+            "Opgezegde items tellen niet mee voor je 5 plekken",
+            "Volledige 3-fasen proefmeldingen (3d, 24u, 2u)",
+            "Alle geverifieerde opzegwijzers in 1 tik",
+            "20+ valuta's & CSV-export"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$14.99",
+          "cadence": "eenmalig, levenslang",
+          "description": "Om elke dienst, bon en valuta zonder limieten bij te houden.",
+          "featuresLabel": "Alles uit Gratis, plus:",
+          "tag": "Levenslang",
+          "ctaNote": "Of $7.99/jaar als je dat liever wilt. Family Sharing inbegrepen bij Levenslang.",
+          "features": [
+            "Onbeperkt abonnementen & gratis proefperiodes",
+            "Onbeperkt bonnen & schermafbeeldingen scannen op apparaat",
+            "Aftelwidgets voor begin- & toegangsscherm",
+            "Volledige categorie- & besparingsinzichten",
+            "JSON-back-up & herstel"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Vergelijk",
+      "title": "Kanso vs. bankgekoppelde abonnementtrackers",
+      "intro": "Hoe Kanso zich verhoudt tot Rocket Money en handmatige trackers zoals Bobby.",
+      "caption": "Kanso vergeleken met bankgekoppelde en handmatige abonnementenapps",
+      "linkLabel": "Lees de volledige vergelijking",
+      "columnNames": ["Kanso", "Bankgekoppelde apps"],
+      "columnNotes": ["", "bijv. Rocket Money"],
+      "rows": [
+        { "label": "Bankinlog vereist", "cells": ["Nooit gevraagd", "Kern van hoe het werkt"] },
+        { "label": "Proefperiodemeldingen", "cells": ["3d, 24u & 2u voor de deadline", "Meestal pas na afschrijving"] },
+        { "label": "Account vereist", "cells": ["Geen account", "Vereist"] },
+        { "label": "Prijs", "cells": ["Gratis, of eenmalig $14.99", "Maandelijks abonnement"] }
+      ]
+    },
+    "faq": {
+      "title": "Vragen over Kanso beantwoord",
+      "intro": "Eerlijke antwoorden over privacy, proefperiodemeldingen en opzeggen.",
+      "items": [
+        {
+          "q": "Maakt Kanso verbinding met mijn bankrekening?",
+          "a": "Nee. Kanso vraagt nooit om bankinloggegevens, kaartnummers of Plaid-gegevens. Je voegt abonnementen in seconden toe vanuit de ingebouwde catalogus of door een schermafbeelding van een bon op je iPhone te scannen."
+        },
+        {
+          "q": "Hoe werken meldingen voor gratis proefperiodes?",
+          "a": "Apple en de meeste diensten vereisen dat je minimaal 24 uur voordat een proefperiode afloopt opzegt. Kanso plant lokale meldingen in op 3 dagen, 24 uur en 2 uur vóór de deadline, zodat je ruim op tijd kunt beslissen."
+        },
+        {
+          "q": "Kan Kanso abonnementen automatisch voor mij opzeggen?",
+          "a": "Nee — en geen enkele private app zonder toegang tot jouw Apple ID of bankwachtwoord kan dat rechtmatig namens jou doen. In plaats daarvan geeft Kanso je een geverifieerde opzegwijzer in 1 tik die direct Apple-abonnementen of de opzegpagina van de dienst opent."
+        },
+        {
+          "q": "Wat zit er in Gratis versus Pro?",
+          "a": "De gratis versie dekt tot 5 actieve abonnementen of gratis proefperiodes (opgezegde items tellen niet mee voor de limiet), volledige 3-fasen proefmeldingen, alle opzegwijzers en CSV-export. Pro (eenmalig $14.99 of $7.99/jaar) ontgrendelt onbeperkte items, onbeperkt bonnen scannen, widgets, volledige inzichten en JSON-back-up."
+        },
+        {
+          "q": "Welke valuta's ondersteunt Kanso?",
+          "a": "Kanso ondersteunt 20+ valuta's waaronder USD, EUR, GBP, JPY, KRW en VND, en rekent totalen automatisch om naar jouw gekozen basisvaluta."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Betaal nooit meer voor een vergeten proefperiode",
+      "body": "Gratis tot 5 actieve items met volledige proefmeldingen. Upgrade eenmalig voor $14.99 — zonder bankinlog.",
+      "secondaryLabel": "Bekijk prijzen"
+    },
+    "schemaDescription": "Private abonnementen- en proefperiodetracker voor iPhone zonder bankinlog en met eenmalige Pro-aankoop."
+  }
+}

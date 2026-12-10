@@ -1,0 +1,253 @@
+{
+  "privacy": {
+    "pulselog": {
+      "updated": "1 tháng 12, 2026",
+      "summary": [
+        "Không thu thập dữ liệu cá nhân",
+        "Không quảng cáo hay SDK phân tích",
+        "Chỉ số đo nằm trên iPhone của bạn"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Dữ liệu chúng tôi thu thập",
+          "body": [
+            "PulseLog không yêu cầu tài khoản, địa chỉ email hay đăng nhập. Chúng tôi không vận hành máy chủ lưu trữ chỉ số huyết áp, nhịp tim, thuốc men, ghi chú hay hồ sơ gia đình của bạn.",
+            "Mọi chỉ số đo và thông tin hồ sơ đều được lưu cục bộ trên iPhone bằng Apple SwiftData."
+          ]
+        },
+        {
+          "id": "apple-health",
+          "title": "2. Dữ liệu Apple Health",
+          "body": [
+            "Tính năng kết nối Apple Health mặc định tắt. Nếu bạn chọn bật đồng bộ hai chiều trong Cài đặt, PulseLog sẽ đọc và ghi mẫu dữ liệu huyết áp cùng nhịp tim trực tiếp với Apple HealthKit trên thiết bị của bạn.",
+            "Dữ liệu sức khỏe không bao giờ được dùng cho quảng cáo, phân tích hay chia sẻ với bên thứ ba."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "3. Camera & thư viện ảnh (OCR quét máy đo)",
+          "body": [
+            "Khi bạn quét màn hình máy đo huyết áp, quá trình xử lý hình ảnh chạy 100% trên thiết bị bằng Apple Vision. Ảnh chụp máy đo được xử lý trong bộ nhớ tạm để đọc số và không bao giờ được tải lên hay lưu giữ trên máy chủ bên ngoài."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Giao dịch mua & sao lưu",
+          "body": [
+            "Các giao dịch mua trong ứng dụng (PulseLog Pro trọn đời hoặc hằng năm) được xử lý hoàn toàn qua Apple StoreKit. Chúng tôi không bao giờ thấy thông tin thẻ thanh toán của bạn.",
+            "Khi bạn xuất báo cáo PDF cho bác sĩ, tệp CSV hoặc bản sao lưu JSON, tệp chỉ đi tới đúng nơi bạn chủ động gửi qua iOS Share Sheet."
+          ]
+        },
+        {
+          "id": "medical-note",
+          "title": "5. Lưu ý về công cụ hỗ trợ y tế",
+          "body": [
+            "PulseLog là sổ ghi chép cá nhân dành cho các chỉ số đo từ máy đo vòng bít đạt chuẩn. Ứng dụng không đo huyết áp bằng camera điện thoại và không đưa ra chẩn đoán y khoa."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "6. Liên hệ",
+          "body": [
+            "Bạn có câu hỏi về quyền riêng tư? Hãy gửi email tới support@helpfulbench.com và chúng tôi sẽ phản hồi trong vòng 2 ngày làm việc."
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "updated": "1 tháng 12, 2026",
+      "summary": [
+        "Ảnh quần áo lưu trên thiết bị",
+        "Không theo dõi mạng xã hội hay quảng cáo",
+        "Sao lưu cục bộ ngoại tuyến"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Dữ liệu chúng tôi thu thập",
+          "body": [
+            "ClosetCraft hoàn toàn không yêu cầu tạo tài khoản và không thu thập dữ liệu hồ sơ cá nhân, sự kiện phân tích hay mã định danh quảng cáo.",
+            "Danh mục quần áo, ảnh tách nền, bộ đồ phối sẵn, lịch mặc đồ và danh sách hành lý chuyến đi của bạn đều nằm cục bộ trên iPhone."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "2. Ảnh chụp & tách nền trên thiết bị",
+          "body": [
+            "Quá trình tách nền trang phục chạy trực tiếp trên iPhone bằng Apple Vision (VNGenerateForegroundInstanceMaskRequest). Ảnh không bao giờ được tải lên máy chủ đám mây hay API AI bên ngoài."
+          ]
+        },
+        {
+          "id": "backups",
+          "title": "3. Ảnh chụp khôi phục tự động & xuất dữ liệu",
+          "body": [
+            "ClosetCraft duy trì các bản lưu nhanh khôi phục cục bộ xoay vòng trên thiết bị để tránh mất dữ liệu ngoài ý muốn. Các tệp xuất CSV và sao lưu JSON được tạo cục bộ và chỉ lưu tại nơi bạn chọn."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Giao dịch mua",
+          "body": [
+            "ClosetCraft Pro (Trọn đời hoặc Hằng năm) được xử lý an toàn qua Apple App Store / StoreKit 2, hỗ trợ tùy chọn Family Sharing cho gói Trọn đời."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Liên hệ",
+          "body": [
+            "Cần hỗ trợ về dữ liệu hoặc sao lưu? Hãy gửi email tới support@helpfulbench.com."
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "updated": "1 tháng 12, 2026",
+      "summary": [
+        "Không đăng nhập ngân hàng",
+        "Không quảng cáo hay trình theo dõi",
+        "Ảnh quét hóa đơn lưu trên thiết bị"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Dữ liệu chúng tôi thu thập",
+          "body": [
+            "Kanso không bao giờ kết nối với ngân hàng của bạn, không hỏi thông tin thẻ và không yêu cầu tài khoản. Các gói đăng ký, gói dùng thử miễn phí, mức giá và lịch sử tiết kiệm của bạn được lưu cục bộ trên iPhone."
+          ]
+        },
+        {
+          "id": "receipt-scan",
+          "title": "2. Quét hóa đơn & ảnh chụp màn hình",
+          "body": [
+            "Khi bạn quét ảnh chụp màn hình App Store hoặc hóa đơn, việc nhận dạng văn bản chạy 100% cục bộ trên iPhone bằng Apple Vision OCR. Ảnh hóa đơn không được tải lên bất kỳ đâu."
+          ]
+        },
+        {
+          "id": "notifications",
+          "title": "3. Thông báo",
+          "body": [
+            "Thông báo nhắc dùng thử và gia hạn được lên lịch cục bộ trên thiết bị bằng iOS UserNotifications — không có máy chủ thông báo đẩy từ xa nào nhận danh sách gói đăng ký của bạn."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Giao dịch mua & xuất dữ liệu",
+          "body": [
+            "Giao dịch mua Kanso Pro được xử lý độc quyền bởi Apple StoreKit. Các tệp xuất CSV và JSON được tạo ngay trên thiết bị khi bạn chủ động thực hiện."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Liên hệ",
+          "body": [
+            "Có câu hỏi hoặc yêu cầu về quyền riêng tư? Hãy gửi email tới support@helpfulbench.com."
+          ]
+        }
+      ]
+    }
+  },
+  "support": {
+    "pulselog": {
+      "intro": "Hướng dẫn quét máy đo, xuất báo cáo PDF cho bác sĩ, đồng bộ Apple Health và khôi phục gói Pro.",
+      "groups": [
+        {
+          "title": "Bắt đầu & quét máy đo",
+          "items": [
+            {
+              "q": "Làm sao để quét máy đo huyết áp?",
+              "a": "Chạm vào \"+ Log\", chuyển sang mục \"Scan Monitor\" và đưa các chữ số LCD vào vừa khung hình ở nơi đủ sáng. Luôn kiểm tra lại các giá trị SYS, DIA và Pulse được nhận diện trước khi chạm Lưu."
+            },
+            {
+              "q": "PulseLog có thể đo huyết áp bằng cách đặt ngón tay lên camera không?",
+              "a": "Không. Không có camera iPhone hay cảm biến quang học nào đo được huyết áp chính xác. PulseLog dùng để ghi lại chỉ số từ máy đo vòng bít vật lý."
+            },
+            {
+              "q": "Làm sao để chuyển ngôn ngữ sang tiếng Việt?",
+              "a": "Mở Cài đặt (Settings) trong PulseLog → Ngôn ngữ (Language), rồi chuyển ngay giữa Mặc định hệ thống (System Default), English và Tiếng Việt mà không cần khởi động lại ứng dụng."
+            }
+          ]
+        },
+        {
+          "title": "Báo cáo, HealthKit & Giao dịch mua",
+          "items": [
+            {
+              "q": "Làm sao để tạo báo cáo PDF cho bác sĩ?",
+              "a": "Vào tab Lịch sử (History), chạm \"Create Report\" trên thẻ Báo cáo bác sĩ, chọn khoảng thời gian (7 ngày, 30 ngày, 90 ngày hoặc tùy chỉnh) rồi chia sẻ qua AirDrop, Email hoặc In."
+            },
+            {
+              "q": "Làm sao khôi phục gói Pro trên iPhone mới?",
+              "a": "Mở Cài đặt → chạm \"Restore Purchases\" khi đang đăng nhập đúng Apple ID đã mua trước đó. Không cần tài khoản hay đăng nhập riêng."
+            },
+            {
+              "q": "Làm sao để xuất hoặc sao lưu các chỉ số đo?",
+              "a": "Mở Cài đặt → Dữ liệu & Sao lưu (Data & Backup). Bạn có thể xuất CSV (30 ngày gần nhất với bản Miễn phí, toàn bộ lịch sử với bản Pro) hoặc tạo tệp sao lưu JSON đầy đủ."
+            }
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "intro": "Hướng dẫn tách nền miễn phí, bảng phối đồ Canvas, lập danh sách hành lý và sao lưu tủ đồ.",
+      "groups": [
+        {
+          "title": "Tách nền & Tủ đồ",
+          "items": [
+            {
+              "q": "Vì sao ảnh tách nền quần áo vẫn dính một phần phông nền?",
+              "a": "Hãy trải phẳng món đồ trên bề mặt đồng màu có độ tương phản tốt (như ga giường trắng hoặc sàn gỗ) dưới ánh sáng gián tiếp rõ ràng. Bạn cũng có thể chạm \"Use Original\" bất cứ lúc nào nếu thích dùng ảnh gốc."
+            },
+            {
+              "q": "Làm sao chỉnh sửa bộ đồ trên Canvas?",
+              "a": "Mở mục Trang phục (Outfits), chạm vào một bộ đồ rồi chọn Edit Canvas. Kéo để di chuyển, chụm hai ngón để phóng to/thu nhỏ hoặc xoay, và dùng Bring Forward / Send Back để xếp lớp trang phục."
+            }
+          ]
+        },
+        {
+          "title": "Sao lưu & Giao dịch mua",
+          "items": [
+            {
+              "q": "Làm sao khôi phục nếu lỡ tay xóa nhầm dữ liệu?",
+              "a": "Vào mục Thống kê (Insights) → biểu tượng bánh răng (Settings) → Restore from Automatic Snapshot để quay lại bản lưu nhanh cục bộ trước đó, hoặc nhập lại từ tệp sao lưu JSON."
+            },
+            {
+              "q": "Làm sao để khôi phục ClosetCraft Pro?",
+              "a": "Mở Cài đặt bên trong ứng dụng và chạm \"Restore Purchases\" bằng đúng Apple ID đã mua gói Pro Trọn đời hoặc Hằng năm."
+            }
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "intro": "Hướng dẫn nhắc lịch dùng thử, quét hóa đơn, hướng dẫn hủy 1 chạm và khôi phục gói Pro.",
+      "groups": [
+        {
+          "title": "Dùng thử & Hướng dẫn hủy",
+          "items": [
+            {
+              "q": "Vì sao Kanso nhắc tôi trước ngày kết thúc dùng thử 24 giờ?",
+              "a": "Apple App Store và hầu hết nhà cung cấp dịch vụ đều yêu cầu hủy ít nhất 24 giờ trước thời điểm gia hạn để bạn không bị tính phí."
+            },
+            {
+              "q": "Các gói đã hủy có tính vào giới hạn 5 mục của bản Miễn phí không?",
+              "a": "Chỉ các gói đăng ký và gói dùng thử đang hoạt động mới tính vào 5 chỗ miễn phí. Ngay khi bạn đánh dấu một mục là đã hủy, chỗ trống đó được giải phóng lập tức."
+            }
+          ]
+        },
+        {
+          "title": "Quét hóa đơn & Giao dịch mua",
+          "items": [
+            {
+              "q": "Làm sao quét hóa đơn hoặc ảnh chụp màn hình Apple Subscriptions?",
+              "a": "Chạm \"+\", sau đó chạm \"Scan Receipt / Screenshot\" ở đầu màn hình Thêm nhanh. Chọn ảnh hoặc chụp mới rồi kiểm tra lại mức giá, chu kỳ và ngày tháng được trích xuất."
+            },
+            {
+              "q": "Làm sao để khôi phục Kanso Pro?",
+              "a": "Mở Cài đặt → Restore Purchases khi đang đăng nhập đúng Apple ID đã dùng để mua gói."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

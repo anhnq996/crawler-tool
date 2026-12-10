@@ -10,6 +10,7 @@ type Props = {
   rows: Row[]
   accent?: string
   accentSoft?: string
+  payOnceLabel?: string
 }
 
 const markStyles = {
@@ -19,7 +20,14 @@ const markStyles = {
 }
 
 /** Semantic <table> with caption and scoped headers. Scrolls horizontally on narrow screens with a sticky first column. */
-export default function ComparisonTable({ caption, columns, rows, accent = '#1D4ED8', accentSoft = '#E8EEFC' }: Props) {
+export default function ComparisonTable({
+  caption,
+  columns,
+  rows,
+  accent = '#1D4ED8',
+  accentSoft = '#E8EEFC',
+  payOnceLabel = 'Pay once',
+}: Props) {
   return (
     <div className="overflow-x-auto rounded-[24px] bg-white shadow-[0_0_0_1px_var(--color-line)]">
       <table className="w-full border-collapse text-left" style={{ minWidth: 180 + columns.length * 150 }}>
@@ -36,7 +44,7 @@ export default function ComparisonTable({ caption, columns, rows, accent = '#1D4
               >
                 {c.highlight && (
                   <span className="mb-2 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold tracking-wide text-white uppercase" style={{ background: accent }}>
-                    Pay once
+                    {payOnceLabel}
                   </span>
                 )}
                 <span className="block text-[15px] font-semibold text-ink @3xl:text-[17px]">{c.name}</span>

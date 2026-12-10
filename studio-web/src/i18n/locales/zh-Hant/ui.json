@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "defaultTitle": "HelpfulBench — 寧靜、重視隱私的一次買斷 iOS App",
+    "titleTemplate": "%s | HelpfulBench",
+    "description": "HelpfulBench 打造寧靜、重視隱私的 iPhone App：PulseLog、ClosetCraft 與 Kanso。無廣告、免帳號、資料僅存於裝置本機，且只需付費一次。"
+  },
+  "nav": {
+    "apps": "App 產品",
+    "freeTools": "免費工具",
+    "blog": "部落格",
+    "compare": "比較指南",
+    "getTheApps": "取得 App",
+    "openMenu": "開啟選單",
+    "closeMenu": "關閉選單",
+    "homeAria": "HelpfulBench 首頁",
+    "primaryAria": "主要導覽",
+    "primaryMobileAria": "行動版主要導覽"
+  },
+  "lang": {
+    "switchLabel": "語言",
+    "searchPlaceholder": "搜尋語言…",
+    "noResults": "找不到符合的語言",
+    "countLabel": "{count} 種語言"
+  },
+  "common": {
+    "home": "首頁",
+    "apps": "App 產品",
+    "freeTools": "免費工具",
+    "blog": "部落格",
+    "compare": "比較指南",
+    "about": "關於我們",
+    "privacy": "隱私權",
+    "pressKit": "媒體資料包",
+    "contact": "聯絡我們",
+    "components": "元件",
+    "support": "支援",
+    "breadcrumbAria": "導覽路徑",
+    "learnMore": "了解更多",
+    "learnMoreAbout": "關於 {name}",
+    "allApps": "所有 App",
+    "allFreeTools": "所有免費工具",
+    "allPosts": "所有文章",
+    "allComparisons": "所有比較",
+    "updated": "更新於 {date}",
+    "fromApp": "來自 {name}",
+    "freeToolFrom": "來自 {name} 的免費工具",
+    "appForIphone": "iPhone 版 {name}",
+    "appPrivacyPolicy": "{name} 隱私權政策",
+    "appSupportFaq": "{name} 支援與常見問題",
+    "appSupport": "{name} 支援",
+    "backToApp": "返回 {name}",
+    "visitAppSupport": "前往 {name} 支援",
+    "readAppPrivacy": "閱讀 {name} 隱私權政策",
+    "faqBackupRestore": "常見問題、備份與還原",
+    "onThisPage": "本頁內容",
+    "contents": "目錄",
+    "faqTitle": "常見問題",
+    "moreFromBlog": "更多部落格文章",
+    "moreFreeTools": "更多免費工具",
+    "byHelpfulBench": "HelpfulBench 團隊撰寫",
+    "published": "發佈日期",
+    "lastUpdated": "最後更新：{date}",
+    "freeProOnce": "免費使用 · Pro 一次買斷",
+    "payOnce": "一次買斷",
+    "familySharing": "Family Sharing",
+    "downloadOnThe": "於以下平台下載：",
+    "appStore": "App Store",
+    "noAds": "無廣告",
+    "noAccount": "免帳號",
+    "onDevice": "裝置端處理",
+    "dataStaysOnDevice": "資料留於本機",
+    "principlesAria": "{name} 原則",
+    "disclaimerAria": "免責聲明",
+    "resourcesAria": "{name} 資源",
+    "getAppAria": "取得 {name}",
+    "bestFor": "最適合：",
+    "pros": "優點",
+    "cons": "缺點",
+    "trademarksTitle": "商標聲明。",
+    "shortVerdict": "簡短結論",
+    "tldr": "TL;DR",
+    "howWeCompared": "比較方式",
+    "lastReviewed": "最後審閱",
+    "method": "評估方法",
+    "disclosure": "利益揭露",
+    "sources": "資料來源",
+    "spottedOutOfDate": "發現過時資訊？",
+    "theProblem": "常見痛點",
+    "theFix": "解決方案",
+    "prevScreenshots": "上一張螢幕截圖",
+    "nextScreenshots": "下一張螢幕截圖",
+    "screenshotPosition": "螢幕截圖位置",
+    "goToScreenshot": "前往螢幕截圖 {index}：{title}",
+    "allCategories": "全部",
+    "originalInEnglish": "英文原文文章",
+    "filterPostsAria": "依分類篩選文章",
+    "ratingsCount": "{count} 則評分",
+    "ratedOutOfFive": "評分 {rating} / 5",
+    "ratedOutOfFiveCount": "來自 {count} 則 App Store 評分，平均 {rating} / 5 顆星",
+    "whatThisMeans": "這代表什麼",
+    "vs": "對比",
+    "iosMinVersion": "iPhone（iOS 17+）",
+    "freePlusLifetime": "免費下載 + {price} 終身 Pro",
+    "accentLabel": "強調色 {accent}",
+    "categoryLabels": {
+      "Health": "健康",
+      "Lifestyle": "生活風格",
+      "Finance": "財經",
+      "Money": "理財",
+      "Style": "穿搭風格"
+    }
+  },
+  "footer": {
+    "tagline": "寧靜、重視隱私的一次買斷 iOS App。無廣告、免帳號，且您的資料絕不離開裝置。",
+    "columns": {
+      "apps": "App 產品",
+      "freeTools": "免費工具",
+      "compare": "比較指南",
+      "studio": "工作室"
+    },
+    "allTools": "所有工具",
+    "allComparisons": "所有比較",
+    "compareLinks": {
+      "kanso": "Bobby 與 Rocket Money 替代方案",
+      "pulselog": "PulseLog 與雲端健康 App 比較",
+      "closetcraft": "ClosetCraft 與訂閱制衣櫥 App 比較"
+    },
+    "copyright": "© 2026 HelpfulBench。獨立營運且自給自足。",
+    "noTrackers": "本網站不使用任何追蹤器或第三方 Cookie。"
+  },
+  "brandValues": {
+    "ads": {
+      "title": "絕無廣告",
+      "body": "沒有任何元素會爭搶您的注意力。App 本身就是完整的產品。"
+    },
+    "account": {
+      "title": "免註冊帳號",
+      "body": "打開 App 即可開始使用。無須電子郵件、無須密碼，也沒有註冊牆。"
+    },
+    "device": {
+      "title": "資料留於本機",
+      "body": "您的所有紀錄都存在自己的 iPhone 上。我們絕不查看、販售或同步您的資料。"
+    },
+    "price": {
+      "title": "一次買斷",
+      "body": "單一誠實定價。無訂閱制，也沒有會悄悄自動續訂的試用陷阱。"
+    }
+  },
+  "apps": {
+    "pulselog": {
+      "category": "健康",
+      "short": "血壓日誌",
+      "tagline": "幾秒內記錄血壓數值，呈現醫師一目了然的趨勢報告。",
+      "description": "記錄量測數值、加上備註，並匯出整潔的就診 PDF 報告。所有資料皆儲存在您的 iPhone 本機，絕不上傳伺服器。"
+    },
+    "closetcraft": {
+      "category": "生活風格",
+      "short": "數位衣櫥與穿搭規劃",
+      "tagline": "把衣櫃裡的現有衣物，搭配出真正會穿出門的造型。",
+      "description": "整理您的衣櫥單品、建立穿搭造型，並重新發掘被遺忘的衣物。您的衣櫥始終保有完全隱私。"
+    },
+    "kanso": {
+      "category": "財經",
+      "short": "訂閱與免費試用追蹤器",
+      "tagline": "在扣款前及早攔截每一筆自動續訂與免費試用。",
+      "description": "手動新增訂閱項目、在每次續訂前收到提醒，並查看取消後省下的金額。完全無須登入銀行帳號。",
+      "highlightLabel": "追蹤省下金額"
+    }
+  },
+  "toolsMeta": {
+    "blood-pressure-chart": {
+      "title": "血壓對照表與分級檢查器",
+      "body": "以白話清楚的範圍說明，查看量測數值屬於哪個血壓分級。"
+    },
+    "subscription-cost-calculator": {
+      "title": "訂閱費用計算機",
+      "body": "加總所有訂閱服務，算出一年實際花費多少錢。"
+    },
+    "free-trial-end-date": {
+      "title": "免費試用到期日計算機",
+      "body": "找出免費試用轉為付費的確切日期，以及最晚該何時取消。"
+    },
+    "cost-per-wear-calculator": {
+      "title": "單次穿搭成本計算機",
+      "body": "算出哪些衣服真正值得留在您的衣櫥裡。"
+    }
+  },
+  "home": {
+    "seo": {
+      "title": "HelpfulBench：寧靜、重視隱私的一次買斷 iOS App",
+      "description": "HelpfulBench 打造寧靜、重視隱私的 iPhone App：PulseLog、ClosetCraft 與 Kanso。無廣告、免帳號、資料留於裝置本機，只需付費一次。"
+    },
+    "heroBadge": "獨立 iOS 開發工作室",
+    "heroTitle": "寧靜、重視隱私且尊重您的 App",
+    "heroSubtitle": "無廣告。免帳號。一次買斷。",
+    "seeOurApps": "瀏覽我們的 App",
+    "whyWeBuild": "我們的設計理念",
+    "appsSection": {
+      "eyebrow": "我們的 App",
+      "title": "為日常大小事打造的精巧 App",
+      "intro": "每款 App 都專注把一件事做到極致、支援離線使用，且價格比多數訂閱服務幾個月的費用還低。",
+      "action": "所有 App"
+    },
+    "whySection": {
+      "eyebrow": "為什麼選擇我們",
+      "title": "不打擾您的實用軟體",
+      "intro": "我們每一款作品背後的三大承諾。",
+      "pillars": [
+        {
+          "title": "從設計落實隱私",
+          "body": "您的紀錄都儲存在自己的 iPhone 中。無須建立帳號，我們也沒有任何伺服器能接觸到您的資料。",
+          "points": ["免註冊、免電子郵件", "無分析工具或追蹤器", "可選用 Face ID 鎖定"]
+        },
+        {
+          "title": "一次買斷",
+          "body": "App Store 上的單一誠實價格。提供免費入門版本與終身 Pro 選項，並包含後續所有更新。",
+          "points": ["包含 Family Sharing", "終身免費更新", "絕不強迫訂閱"]
+        },
+        {
+          "title": "為真實問題而生",
+          "body": "每款 App 都源自我們研究數千則使用者評論後發現的日常痛點，並始終專注於解決該問題。",
+          "points": ["幾秒內完成記錄", "支援完整離線使用", "隨時匯出您的資料"]
+        }
+      ]
+    },
+    "toolsSection": {
+      "eyebrow": "免費工具",
+      "title": "直接在瀏覽器運作的實用小工具",
+      "intro": "涵蓋健康、理財與衣櫥管理的快速計算機與對照表。免註冊，且不儲存任何資料。",
+      "action": "所有免費工具"
+    },
+    "blogSection": {
+      "eyebrow": "部落格精選",
+      "title": "關於健康、金錢與少即是多",
+      "action": "所有文章"
+    }
+  },
+  "appsPage": {
+    "seo": {
+      "title": "我們的 iPhone App — PulseLog、ClosetCraft 與 Kanso",
+      "description": "探索 HelpfulBench 打造的寧靜私密 iPhone App：PulseLog 血壓日誌、ClosetCraft 數位衣櫥，以及 Kanso 訂閱與免費試用追蹤器。"
+    },
+    "eyebrow": "iPhone App",
+    "title": "三款專注實用的 App，無廣告也免帳號",
+    "intro": "每款 App 都能免費開始，讓您實際融入日常生活測試，所有資料僅存於 iPhone 本機，並提供誠實的一次買斷終身 Pro 解鎖方案。",
+    "standardsEyebrow": "每款 App 皆具備",
+    "standardsTitle": "工作室一貫的靜謐高標準",
+    "ctaTitle": "不確定該先使用哪個工具嗎？",
+    "ctaBody": "試試我們免費的瀏覽器計算機——免註冊，也不會儲存任何資料。",
+    "ctaSecondary": "瀏覽免費工具"
+  },
+  "toolsPage": {
+    "seo": {
+      "title": "免費瀏覽器工具 — 健康、訂閱與衣櫥計算機",
+      "description": "完全在瀏覽器本機運作的免費互動計算機：血壓分級檢查器、訂閱費用計算機、免費試用到期日計算機與單次穿搭成本計算機。"
+    },
+    "eyebrow": "免費工具",
+    "title": "直接在瀏覽器執行的實用計算機",
+    "intro": "免註冊、無需輸入電子郵件，您輸入的任何資料都不會被儲存或傳送至任何伺服器。",
+    "badges": ["100% 免費", "免註冊", "於瀏覽器離線運作"],
+    "ctaTitle": "想把這些工具帶在身邊嗎？",
+    "ctaBody": "我們的 iPhone App 提供到期提醒、離線記錄與整潔匯出功能，同樣零廣告且免帳號。",
+    "ctaSecondary": "查看所有 App"
+  },
+  "comparePage": {
+    "seo": {
+      "title": "App 比較指南 — 無聯盟行銷偏見的誠實評比",
+      "description": "PulseLog、ClosetCraft 與 Kanso 對比雲端健康 App、訂閱制衣櫥與需綁定銀行的訂閱追蹤服務。"
+    },
+    "eyebrow": "比較指南",
+    "title": "誠實比較，包含什麼情況下不建議選我們",
+    "intro": "每篇指南都清楚列出定價、隱私保護、離線支援，以及競爭產品真正更適合您的情境。",
+    "ctaTitle": "更喜歡親自實際試用嗎？",
+    "ctaBody": "三款 HelpfulBench App 皆提供實用的免費版，無須建立帳號即可在 iPhone 上體驗。",
+    "ctaSecondary": "瀏覽 App"
+  },
+  "blogPage": {
+    "seo": {
+      "title": "部落格 — 健康、理財與簡約生活筆記",
+      "description": "來自 HelpfulBench 的實用寧靜指南：正確量測血壓、盤點遺忘的訂閱項目，以及打造膠囊衣櫥。"
+    },
+    "eyebrow": "部落格",
+    "title": "實用指南與靜謐靈感",
+    "intro": "涵蓋追蹤健康、精簡重複訂閱開銷，以及提升現有衣物穿搭率的實用清單。",
+    "ctaTitle": "圍繞真實日常生活打造",
+    "ctaBody": "探索我們的三款私密 iPhone App——無廣告、免帳號、一次買斷。",
+    "ctaSecondary": "瀏覽 App"
+  },
+  "aboutPage": {
+    "seo": {
+      "title": "關於 HelpfulBench — 我們如何打造 App",
+      "description": "HelpfulBench 是一間獨立 App 工作室，打造寧靜、本機優先的 iPhone 實用工具，零廣告、免強制帳號，並採用誠實的一次買斷 Pro 定價。"
+    },
+    "eyebrow": "關於我們",
+    "title": "我們打造尊重您注意力的小巧軟體",
+    "intro": "每一款 HelpfulBench App 的起點，都是閱讀數百則日常實用工具（血壓記錄、數位衣櫥與訂閱追蹤）的 1 星與 2 星評論，只為徹底解決讓使用者厭煩的痛點。",
+    "steps": [
+      {
+        "step": "01",
+        "title": "研究真實客訴",
+        "body": "大家很少抱怨缺少 AI 行銷噱頭；人們真正受夠的是滿版廣告、強制註冊，以及把基本工具鎖在付費牆後面。"
+      },
+      {
+        "step": "02",
+        "title": "一切保留於裝置端",
+        "body": "透過 Apple Vision、SwiftData 與 HealthKit，我們能直接在您的 iPhone 上執行 OCR、去背與統計分析，完全不經由任何伺服器。"
+      },
+      {
+        "step": "03",
+        "title": "提供誠實的擁有權",
+        "body": "提供充足的免費額度讓您完整測試真實工作流程，並搭配一次買斷且支援 Family Sharing 的終身 Pro 解鎖方案。"
+      }
+    ],
+    "promisesTitle": "我們的四大承諾",
+    "appsTitle": "工作室旗下 App",
+    "ctaTitle": "有任何問題或意見回饋嗎？",
+    "ctaBody": "我們是獨立工作室，每一封來信都會由我們親自閱讀。",
+    "ctaSecondary": "聯絡我們"
+  },
+  "contactPage": {
+    "seo": {
+      "title": "聯絡與支援 — HelpfulBench",
+      "description": "聯繫 HelpfulBench 取得 App 技術支援、回報錯誤、指正比較指南資訊或洽詢媒體合作。"
+    },
+    "eyebrow": "聯絡我們",
+    "title": "直接與開發團隊對話",
+    "intro": "我們會親自閱讀每一封客服信件、功能許願與比較資訊勘誤，並於 2 個工作天內回覆。",
+    "supportCard": {
+      "title": "App 支援與錯誤回報",
+      "body": "若遇到異常狀況，請附上 App 名稱、iPhone 機型與 iOS 版本。無須提供任何帳號 ID。",
+      "cta": "寄信至 support@helpfulbench.com"
+    },
+    "pressCard": {
+      "title": "比較資料勘誤與媒體洽詢",
+      "body": "在比較指南中發現過時的競品價格或功能資訊，或是正在撰寫評測報導嗎？",
+      "cta": "寄信至 press@helpfulbench.com"
+    },
+    "selfServiceTitle": "依 App 瀏覽快速自助支援",
+    "needHelpTitle": "需要專人協助嗎？",
+    "needHelpBody": "歡迎直接寄信給我們，並附上您的 iPhone 機型與 iOS 版本。我們會在 2 個工作天內回覆。",
+    "emailSupportBtn": "寄信給 {email}",
+    "lookingForPrivacy": "想了解隱私權相關細節嗎？"
+  },
+  "pressPage": {
+    "seo": {
+      "title": "媒體資料包 — HelpfulBench",
+      "description": "供報導 HelpfulBench 的記者與評測者使用的工作室簡介、App 規格表、定價細節與視覺識別規範。"
+    },
+    "eyebrow": "媒體資料包",
+    "title": "新聞與媒體資源",
+    "introPrefix": "記者、電子報編輯與評測者報導 PulseLog、ClosetCraft 與 Kanso 所需的一切資訊都在這裡。如需 App Store 兌換碼或高解析度截圖，請寄信至",
+    "introSuffix": "。",
+    "boilerplateTitle": "工作室簡介",
+    "boilerplateBody": "HelpfulBench 是一間獨立且自給自足的 iOS App 工作室，致力於打造零廣告、免強制註冊帳號且資料 100% 儲存於裝置本機的寧靜日常工具。旗下產品包括 PulseLog（血壓日誌）、ClosetCraft（私密數位衣櫥與穿搭規劃）以及 Kanso（訂閱與免費試用追蹤器）。每款 App 皆提供實用的免費版，並搭配支援 Family Sharing 的一次買斷終身 Pro 升級方案。",
+    "factsTitle": "App 規格一覽表",
+    "tableHeaders": {
+      "app": "App",
+      "category": "類別",
+      "platform": "平台",
+      "pricing": "定價",
+      "highlights": "亮點"
+    },
+    "brandMarksTitle": "品牌標誌與 App 圖示",
+    "wordmarkTitle": "HelpfulBench 標準字標誌",
+    "wordmarkTokens": "墨色 #0F172A · 畫布 #F6F8FB",
+    "iconSuffix": "{name} 圖示"
+  },
+  "privacyPage": {
+    "seo": {
+      "title": "隱私權政策 — HelpfulBench",
+      "description": "HelpfulBench 針對網站與 iOS App 的隱私承諾：零追蹤器、零第三方 Cookie，資料完全存於裝置端。"
+    },
+    "eyebrow": "隱私權",
+    "title": "HelpfulBench 隱私權政策",
+    "intro": "我們的商業模式很單純：我們販售直覺實用的 iOS App，而不是販售您的個人資料或廣告曝光。",
+    "badges": ["無廣告 SDK", "本網站無追蹤 Cookie", "App 資料僅留於您的 iPhone"],
+    "sections": [
+      {
+        "title": "本網站與瀏覽器工具",
+        "body": "helpfulbench.com 不使用任何第三方廣告追蹤器、行為分析腳本或侵入性 Cookie。您在免費網頁計算機中輸入的所有資料（血壓數值、訂閱項目、試用日期或衣物花費）皆僅在您的瀏覽器本機運行，關閉或重新整理分頁即會清除。"
+      },
+      {
+        "title": "電子郵件聯繫",
+        "body": "當您寄信至 support@helpfulbench.com 尋求技術支援或媒體聯繫時，我們僅會使用您的電子郵件地址來回覆您的訊息，絕不與第三方分享或販售。"
+      },
+      {
+        "title": "各款 App 專屬隱私權政策",
+        "body": "每款 iOS App 皆設有對應的 App Store 隱私權政策，詳細說明裝置端儲存、Apple Vision 掃描、HealthKit 與 StoreKit 購買機制："
+      }
+    ]
+  },
+  "notFound": {
+    "title": "找不到該頁面",
+    "body": "該連結可能已經移動或輸入有誤。您可以從下方瀏覽我們的 App 或免費工具。",
+    "backHome": "返回首頁",
+    "browseApps": "瀏覽 App",
+    "freeTools": "免費工具"
+  },
+  "toolWidgets": {
+    "bloodPressure": {
+      "cats": {
+        "normal": { "label": "正常", "sys": "低於 120", "join": "且", "dia": "低於 80" },
+        "elevated": { "label": "血壓偏高", "sys": "120–129", "join": "且", "dia": "低於 80" },
+        "stage1": { "label": "高血壓：第 1 期", "sys": "130–139", "join": "或", "dia": "80–89" },
+        "stage2": { "label": "高血壓：第 2 期", "sys": "140 以上", "join": "或", "dia": "90 以上" },
+        "crisis": { "label": "重度（危象範圍）", "sys": "高於 180", "join": "且／或", "dia": "高於 120" }
+      },
+      "chartAria": "在血壓分級圖表上標示 {sys}/{dia} mmHg",
+      "chartAriaDefault": "血壓分級圖表",
+      "diastolicAxis": "舒張壓（下方數字）",
+      "systolicCaption": "縱軸為收縮壓（上方數字），單位為 mmHg",
+      "sysLabel": "收縮壓（上方）",
+      "diaLabel": "舒張壓（下方）",
+      "ageLabel": "年齡（選填）",
+      "mmHg": "mmHg",
+      "yearsUnit": "歲",
+      "tableCaption": "成人（18 歲以上）血壓標準對照表",
+      "colCategory": "分級",
+      "colSystolic": "收縮壓",
+      "colCombinedWith": "搭配條件",
+      "colDiastolic": "舒張壓",
+      "sourceNote": "資料來源：2017 ACC/AHA 血壓指引分級。若兩個數值落入不同分級，則以較高分級為準。",
+      "yourReading": "您的量測數值",
+      "invalidHint": "請輸入血壓計上的兩個數字。上方數字（收縮壓）應大於下方數字（舒張壓）。",
+      "headlineEmpty": "請在上方輸入量測數值以查看分級。",
+      "headlineCrisis": "{sys}/{dia} 已達重度範圍，請立即留意身體症狀。",
+      "headlineNormal": "{sys}/{dia} mmHg 屬於成人的「{category}」範圍。",
+      "insightCrisis": "若您出現胸痛、呼吸急促、背痛、肢體麻木、無力、視力改變或說話困難，請立即撥打緊急救援電話。若無上述症狀，請靜待五分鐘後重新量測；若數值依然如此偏高，請立刻聯繫醫師。",
+      "insightSplit": "您的收縮壓屬於「{sCat}」範圍，而舒張壓屬於「{dCat}」範圍。當兩者不同時，以較高的分級為準。",
+      "insightNotDiagnosis": "單次量測並不能作為診斷依據。血壓在一天之中會有所波動，醫師通常會參考不同天數多次量測的平均值。",
+      "insightPosture": "量測前請靜坐五分鐘，背部靠穩、雙腳平放地面，並將壓脈帶綁在裸露的上臂且與心臟同高。",
+      "insightChild": "此分級標準僅適用於成人。兒童與青少年的血壓會依年齡、性別與身高對照百分位圖表來評估，請諮詢小兒科醫師。",
+      "insightAdultAge": "此分級適用於各年齡層成人，包含 {age} 歲。您的醫師可能會依您的健康狀況設定個人化目標。",
+      "insightTalkDoctor": "若您的量測數值經常落在此範圍，請諮詢醫師以了解這對您的健康有何意義。"
+    },
+    "subscriptionCalc": {
+      "cycles": {
+        "weekly": "每週",
+        "monthly": "每月",
+        "quarterly": "每 3 個月",
+        "yearly": "每年"
+      },
+      "quickAdd": ["影音串流", "音樂", "雲端空間", "新聞", "健身", "VPN", "遊戲", "食材訂閱盒"],
+      "examples": ["影音串流", "音樂", "雲端空間", "新聞 App", "健身 App", "修圖軟體"],
+      "colService": "服務名稱",
+      "colPrice": "金額",
+      "colBilled": "計費週期",
+      "colFreeTrial": "免費試用",
+      "serviceNameAria": "服務 {index} 名稱",
+      "servicePlaceholder": "例如：影音串流",
+      "priceAria": "{name} 金額",
+      "serviceFallback": "服務 {index}",
+      "cycleAria": "{name} 計費週期",
+      "trialOn": "試用中",
+      "trialOff": "無試用",
+      "removeAria": "移除 {name}",
+      "trialEndsLabel": "試用結束日",
+      "convertsSingle": "{days} 天後轉為付費",
+      "convertsPlural": "{days} 天後轉為付費",
+      "addButton": "新增訂閱項目",
+      "clearAll": "全部清除",
+      "resetExample": "重設範例",
+      "quickAddLabel": "快速新增",
+      "youSpendAbout": "您每年約花費",
+      "perYearUnit": "/ 年",
+      "emptyHint": "新增服務與金額即可查看總支出。",
+      "monthlyDailyLine": "每月 {monthly} · 每天 {daily}",
+      "unnamed": "未命名",
+      "trialTag": "試用",
+      "perYrShort": "{amount}/年",
+      "moreItems": "另有 {count} 項",
+      "saveTrialsSingle": "在試用轉為付費前取消這 {count} 項試用，每年可省下 {amount}。",
+      "saveTrialsPlural": "在試用轉為付費前取消這 {count} 項試用，每年可省下 {amount}。",
+      "mobileSummary": "{monthly}/月 · {yearly}/年",
+      "headlineEmpty": "在上方新增您的訂閱項目，看看錢都花去哪裡。",
+      "headlineFull": "每年合計花費 {yearly}",
+      "headlineFullWithTrialsSingle": "每年合計花費 {yearly}——且有 {count} 項免費試用將在未來 30 天內結束。",
+      "headlineFullWithTrialsPlural": "每年合計花費 {yearly}——且有 {count} 項免費試用將在未來 30 天內結束。",
+      "insightTrialsSingle": "未來 30 天內有 {count} 項免費試用即將到期。若轉為正式付費，每年將增加 {amount} 支出。",
+      "insightTrialsPlural": "未來 30 天內有 {count} 項免費試用即將到期。若轉為正式付費，每年將增加 {amount} 支出。",
+      "insightBiggest": "您花費最高的項目是「{name}」，每年達 {amount}。",
+      "insightUnnamedService": "一項未命名的服務",
+      "insightWeekly": "每週扣款累積很快：每週 {weekPrice} 相當於每月 {monthPrice}。",
+      "insightYearly": "年繳方案一次扣款金額較高，建議記下續訂日期以免措手不及。",
+      "insightCheckStatements": "此處金額依據您的輸入計算，建議對照 App Store 與銀行帳單確認是否有遺漏項目。"
+    },
+    "freeTrial": {
+      "presets": {
+        "3d": "3 天",
+        "7d": "7 天",
+        "14d": "14 天",
+        "30d": "30 天",
+        "1m": "1 個月",
+        "custom": "自訂天數"
+      },
+      "channels": {
+        "apple": {
+          "label": "Apple App Store",
+          "note": "Apple 規定須在續訂時間點至少 24 小時前取消。"
+        },
+        "google": {
+          "label": "Google Play",
+          "note": "請至少在試用結束前 24 小時取消，以免系統自動扣款。"
+        },
+        "web": {
+          "label": "官網直接訂閱",
+          "note": "提早一天取消可避免因 UTC 時區切換而誤被扣款。"
+        }
+      },
+      "serviceLabel": "服務名稱（選填）",
+      "servicePlaceholder": "例如：串流平台或 AI App",
+      "startDateLabel": "試用開始日期",
+      "trialLengthLabel": "試用期間",
+      "customDaysLabel": "天數",
+      "channelLabel": "訂閱管道",
+      "priceLabel": "試用結束後價格（選填）",
+      "priceHint": "用於估算續訂費用",
+      "priceAria": "試用結束後價格",
+      "safeCancelDate": "最晚安全取消日期",
+      "safeCancelFallbackLabel": "安全取消日期",
+      "safeCancelFallbackHint": "請選擇試用開始日期。",
+      "daysFromTodaySingle": "距離今天還有 {days} 天",
+      "daysFromTodayPlural": "距離今天還有 {days} 天",
+      "cancelToday": "請於今天取消以避免續訂扣款",
+      "passedDaysAgoSingle": "已過期 {days} 天",
+      "passedDaysAgoPlural": "已過期 {days} 天",
+      "convertsOn": "試用轉付費日期",
+      "chargeIfForgotten": "忘記取消將扣款",
+      "downloadIcsBtn": "下載行事曆提醒（.ics）",
+      "icsFallbackName": "免費試用",
+      "icsSummary": "在續訂前取消「{name}」免費試用",
+      "icsDescription": "試用結束日期：{date}。{note}",
+      "fallbackService": "此試用項目",
+      "headlineUrgent": "請立即取消「{name}」——已進入續訂扣款時段。",
+      "headlineSafe": "請於 {date} 當日或之前取消「{name}」。",
+      "insightTimeline": "您的試用自 {startDate} 開始，並將於 {endDate} 自動轉為付費方案。",
+      "insightIphoneKeep": "在 iPhone 上立即取消免費試用後，通常仍可繼續使用至試用期結束——實際請以取消確認畫面為準。",
+      "insightAvoidCharge": "在 {cancelBy} 前取消，即可避免自動扣款 {amount}。",
+      "insightEnterPrice": "在上方輸入試用後的方案價格，即可查看忘記取消的費用。"
+    },
+    "costPerWear": {
+      "examples": ["羊毛大衣", "派對上衣", "日常運動鞋"],
+      "colItem": "單品",
+      "colPricePaid": "購入價格",
+      "colWearsMonth": "每月穿著次數",
+      "colYearsKept": "持有年數",
+      "itemFallback": "單品 {index}",
+      "itemNameAria": "單品 {index} 名稱",
+      "itemPlaceholder": "例如：牛仔外套",
+      "removeAria": "移除 {name}",
+      "priceAria": "{name} 購入價格",
+      "wearsAria": "{name} 每月穿著次數",
+      "yearsAria": "{name} 持有年數",
+      "mobileHint": "價格 · 每月次數 · 持有年數",
+      "addButton": "新增單品",
+      "resetExample": "重設範例",
+      "tip": "小提示：多新增幾件衣物即可互相比較。點選任一列查看詳細結果。",
+      "thisItem": "此單品",
+      "itemCosts": "{name} 的平均成本",
+      "perWearUnit": "每次穿著",
+      "wearsSummarySingle": "以 {price} 購入，{years} 年共穿 {wears} 次",
+      "wearsSummaryPlural": "以 {price} 購入，{years} 年共穿 {wears} 次",
+      "comparedLabel": "比較結果，依單次穿搭成本由低到高排列",
+      "unnamed": "未命名",
+      "emptyLabel": "單次穿搭成本",
+      "emptyHint": "請輸入價格與穿著頻率。",
+      "mobileSummary": "{name}：每次 {cpw}",
+      "mobileItemFallback": "單品",
+      "headlineEmpty": "在上方新增一件衣物，查看它的單次穿搭成本。",
+      "headlineResult": "您的「{name}」每次穿出門的成本約為 {cpw}。",
+      "headlineItemFallback": "單品",
+      "insightDropBelow1Single": "再穿 {count} 次，單次穿搭成本就會降到 $1 以下。",
+      "insightDropBelow1Plural": "再穿 {count} 次，單次穿搭成本就會降到 $1 以下。",
+      "insightMatchBest": "若要達到「{bestName}」每次 {bestCpw} 的水準，這件衣物總共需要穿 {need} 次。",
+      "insightBestFallback": "最划算的單品",
+      "insightDoubleYears": "若能保留 {yearsDouble} 年而非 {years} 年，單次穿搭成本將減半至 {halfCpw}。",
+      "insightIgnoreCare": "此計算未計入洗護與修補費用。您可將相關花費加入價格中，獲得更完整的估算。"
+    }
+  }
+}

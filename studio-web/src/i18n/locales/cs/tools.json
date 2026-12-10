@@ -1,0 +1,328 @@
+{
+  "blood-pressure-chart": {
+    "seo": {
+      "title": "Tabulka krevního tlaku podle věku a kontrola kategorií | PulseLog",
+      "description": "Ověřte si, do jaké kategorie spadá vaše měření krevního tlaku, pomocí přehledné tabulky hodnot pro dospělé a jejich významu v každém věku. Zdarma, soukromě, bez registrace."
+    },
+    "breadcrumbLabel": "Tabulka krevního tlaku",
+    "title": "Tabulka krevního tlaku podle věku a kontrola kategorií",
+    "titleTail": "",
+    "intro": "Zadejte obě čísla z tlakoměru a zjistěte, do jaké kategorie vaše měření spadá a jak si stojí v přehledové tabulce.",
+    "badges": ["Zdarma", "Bez registrace", "Nic se neukládá ani neodesílá"],
+    "cta": {
+      "title": "Veďte si deník krevního tlaku, který lékař snadno přečte",
+      "body": "PulseLog zapisuje měření během vteřin, naskenuje displej vašeho tlakoměru a vytvoří přehledné PDF pro lékaře. Vaše data zůstávají v iPhonu.",
+      "points": ["Stažení zdarma", "Pro $12.99 jednorázově", "Bez reklam"]
+    },
+    "howTo": {
+      "title": "Jak zkontrolovat kategorii krevního tlaku",
+      "steps": [
+        {
+          "title": "Změřte se správně",
+          "body": "Seďte v klidu pět minut s opřenými zády, chodidly položenými na zemi a manžetou na holé paži ve výši srdce."
+        },
+        {
+          "title": "Zadejte obě hodnoty",
+          "body": "Zapište systolický (horní) a diastolický (spodní) tlak v mmHg. Věk je volitelný."
+        },
+        {
+          "title": "Přečtěte si kategorii",
+          "body": "Nástroj zvýrazní odpovídající řádek v tabulce. Pokud obě hodnoty spadají do různých kategorií, platí ta vyšší."
+        },
+        {
+          "title": "Sledujte trend, ne jedno číslo",
+          "body": "Měření opakujte po několik dnů a průměr sdílejte se svým lékařem. Jediné měření není diagnóza."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Mění se normální krevní tlak s věkem?",
+          "paragraphs": [
+            "Pro dospělé jsou kategorie v této tabulce stejné v každém věku. Hodnota 128/76 spadá do kategorie „Zvýšený“, ať je vám 25, nebo 75 let.",
+            "Průměrný krevní tlak s věkem mívá tendenci stoupat a váš lékař vám může stanovit individuální cíl podle věku a zdravotního stavu. U dětí a dospívajících se hodnocení provádí odlišně pomocí percentilových grafů podle věku, pohlaví a výšky."
+          ],
+          "list": []
+        },
+        {
+          "title": "Co znamenají jednotlivá čísla",
+          "paragraphs": [
+            "Systolický tlak (horní číslo) vyjadřuje tlak v tepnách ve chvíli, kdy srdce tepe. Diastolický tlak (spodní číslo) je tlak mezi údery srdce. Obě hodnoty se měří v milimetrech rtuťového sloupce (mmHg)."
+          ],
+          "list": [
+            "Normální: pod 120 a pod 80",
+            "Zvýšený: 120–129 a pod 80",
+            "Vysoký, 1. stupeň: 130–139 nebo 80–89",
+            "Vysoký, 2. stupeň: 140 a více nebo 90 a více",
+            "Závažný: více než 180 a/nebo více než 120"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Dokáže můj iPhone změřit krevní tlak?",
+          "a": "Ne. iPhone sám o sobě krevní tlak změřit neumí a aplikace, které tvrdí, že to zvládnou přes fotoaparát, nejsou přesné. Potřebujete validovaný pažní tlakoměr s manžetou. Některé chytré hodinky dokážou upozornit na možné známky vysokého tlaku, ale přesnou hodnotu nezměří."
+        },
+        {
+          "q": "Které číslo je důležitější, systolické nebo diastolické?",
+          "a": "Důležitá jsou obě. Výsledná kategorie se určuje podle hodnoty, která spadá do vyššího rozmezí."
+        },
+        {
+          "q": "Liší se tato tabulka pro seniory?",
+          "a": "Kategorie pro dospělé jsou stejné v každém věku. Váš lékař vám však může doporučit individuální cílovou hodnotu vzhledem k vašemu zdraví a dalším onemocněním."
+        },
+        {
+          "q": "Ukládáte moje měření?",
+          "a": "Ne. Tato stránka nic, co zadáte, neukládá ani nikam neodesílá. Obnovením stránky se údaje vymažou."
+        },
+        {
+          "q": "Co mám dělat, když je moje hodnota velmi vysoká?",
+          "a": "Pokud je nad 180/120 a máte příznaky jako bolest na hrudi, dušnost, bolest zad, necitlivost, slabost, změny vidění nebo potíže s řečí, volejte tísňovou linku. Bez příznaků počkejte pět minut a měření zopakujte; pokud je hodnota stále takto vysoká, okamžitě kontaktujte lékaře."
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Zdravotní upozornění.",
+      "body": "Tento nástroj slouží pouze pro obecnou informaci a nepředstavuje lékařskou radu. Nediagnostikuje žádné onemocnění. Kategorie vycházejí z doporučení ACC/AHA pro dospělé z roku 2017 a mohou se lišit od hodnot, které vám stanovil váš lékař. O svých hodnotách se vždy poraďte s kvalifikovaným zdravotníkem. V naléhavých případech volejte místní tísňovou linku."
+    }
+  },
+  "subscription-cost-calculator": {
+    "seo": {
+      "title": "Kalkulačka nákladů na předplatná: kolik doopravdy utrácíte? | Kanso",
+      "description": "Bezplatná kalkulačka nákladů na předplatná. Přidejte streaming, aplikace a členství a zjistěte svůj skutečný měsíční a roční součet i to, které zkušební verze brzy končí. Bez registrace."
+    },
+    "breadcrumbLabel": "Kalkulačka nákladů na předplatná",
+    "title": "Kalkulačka nákladů na předplatná",
+    "titleTail": "kolik doopravdy utrácíte?",
+    "intro": "Přidejte každou službu, její cenu a frekvenci účtování. Měsíční a roční součty se aktualizují ihned při psaní.",
+    "badges": ["Zdarma", "Bez registrace", "Nic se neukládá ani neodesílá"],
+    "cta": {
+      "title": "Získejte upozornění na zkušební verze přímo do iPhonu",
+      "body": "Kanso vám včas připomene konec bezplatných zkušebních verzí i obnovení předplatných, abyste platili jen za to, co opravdu využíváte.",
+      "points": ["Zdarma pro 5 aktivních položek", "Pro $14.99 jednorázově", "Bez bankovního přihlášení"]
+    },
+    "howTo": {
+      "title": "Jak používat kalkulačku nákladů na předplatná",
+      "steps": [
+        {
+          "title": "Sepište všechny pravidelné platby",
+          "body": "Zkontrolujte svá předplatná v App Store, e-mailové účtenky a výpisy z účtu nebo karty za poslední dva měsíce."
+        },
+        {
+          "title": "Zadejte cenu a frekvenci platby",
+          "body": "Zvolte týdně, měsíčně, každé 3 měsíce nebo ročně. Kalkulačka vše přepočítá na měsíční a roční částku."
+        },
+        {
+          "title": "Označte zkušební verze",
+          "body": "Zapněte přepínač „Zkušební“ a doplňte datum konce, abyste viděli, které zkušební verze se brzy převedou a kolik by stály."
+        },
+        {
+          "title": "Rozhodněte se, co si necháte",
+          "body": "Seřaďte si největší výdaje a zrušte vše, k čemu byste se dnes už znovu nepřihlásili."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Proč je snadné náklady na předplatná podcenit",
+          "paragraphs": [
+            "Každá platba vypadá samostatně jako drobná částka a odchází v různé dny i cyklech. Týdenní tarif, roční obnovení a několik měsíčních aplikací se v hlavě sčítají jen těžko.",
+            "Situaci zhoršují bezplatné zkušební verze. Mnohé z nich se automaticky převedou na placený tarif, pokud je nezrušíte před datem ukončení, na což se snadno zapomene."
+          ],
+          "list": []
+        },
+        {
+          "title": "Jak najít předplatná, na která jste zapomněli",
+          "paragraphs": ["Rychlá kontrola obvykle odhalí alespoň jednu platbu, kterou už nevyužíváte."],
+          "list": [
+            "Na iPhonu otevřete Nastavení, klepněte na své jméno a poté na Předplatná.",
+            "Vyhledejte v e-mailu výrazy jako „účtenka“, „obnovení“, „receipt“, „renewal“ nebo „trial“.",
+            "Projdete-li si výpisy z karty za dva měsíce, všimnete si opakujících se částek.",
+            "Zkontrolujte rodinné nebo sdílené tarify, za které možná platíte dvakrát."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Je tato kalkulačka zdarma?",
+          "a": "Ano. Je zcela zdarma, nevyžaduje registraci a funguje kompletně ve vašem prohlížeči."
+        },
+        {
+          "q": "Ukládáte to, co zadám?",
+          "a": "Ne. Nic z toho, co napíšete, se neukládá ani nikam neodesílá. Obnovením stránky se vše vymaže."
+        },
+        {
+          "q": "Jak počítáte měsíční náklady u týdenních nebo ročních tarifů?",
+          "a": "Týdenní ceny se vynásobí 52 a vydělí 12. Tarify účtované každé 3 měsíce se dělí 3 a roční tarify 12. Roční součet pak odpovídá dvanáctinásobku měsíčního součtu."
+        },
+        {
+          "q": "Zahrnuje kalkulačka daně?",
+          "a": "Pouze pokud je započítáte přímo do ceny. Pro nejpřesnější součet zadejte částku, která se vám skutečně strhává."
+        },
+        {
+          "q": "Jak si nechat připomenout konec zkušební verze?",
+          "a": "Nastavte si připomínku v kalendáři několik dnů před koncem zkušebního období nebo použijte aplikaci jako Kanso, která vás upozorní před převodem zkušební verze i před obnovením předplatného."
+        }
+      ]
+    }
+  },
+  "free-trial-end-date": {
+    "seo": {
+      "title": "Kalkulačka konce zkušební verze: kdy ji zrušit? | Kanso",
+      "description": "Zjistěte přesné datum, kdy se 3denní, 7denní, 14denní nebo 1měsíční zkušební verze převede na placený tarif, i bezpečný termín pro zrušení v Apple App Store nebo Google Play."
+    },
+    "breadcrumbLabel": "Kalkulačka konce zkušební verze",
+    "title": "Kalkulačka konce zkušební verze",
+    "titleTail": "zjistěte přesný den ke zrušení",
+    "intro": "Zadejte, kdy jste zkušební verzi aktivovali a jak dlouho trvá. Zjistíte datum převodu, bezpečný nejzazší termín zrušení a můžete si stáhnout připomínku do kalendáře.",
+    "badges": ["Zdarma", "Bez registrace", "Nic se neukládá ani neodesílá"],
+    "cta": {
+      "title": "Získejte upozornění 3 dny, 24 h a 2 h před stržením platby",
+      "body": "Kanso hlídá každou zkušební verzi ve vašem iPhonu a jedním klepnutím otevře oficiální stránku pro zrušení. Bez přihlášení do banky, bez účtu.",
+      "points": ["Zdarma pro 5 aktivních položek", "Pro $14.99 jednorázově", "100% v zařízení"]
+    },
+    "howTo": {
+      "title": "Jak se vyhnout stržení platby po skončení zkušební verze",
+      "steps": [
+        {
+          "title": "Vyberte datum začátku a délku",
+          "body": "Použijte přesný den, kdy jste klepli na Spustit zkušební verzi — včetně 3denních a 7denních zkušebních verzí běžných v aplikacích pro iPhone."
+        },
+        {
+          "title": "Počítejte s 24hodinovou rezervou obchodu",
+          "body": "Apple App Store i Google Play vyžadují zrušení nejméně 24 hodin před časem obnovení."
+        },
+        {
+          "title": "Nastavte si připomínku o den dříve",
+          "body": "Stáhněte si výše soubor .ics pro kalendář nebo zkušební verze sledujte automaticky v aplikaci Kanso."
+        },
+        {
+          "title": "Zrušte předplatné přímo v nastavení obchodu",
+          "body": "Na iPhonu otevřete Nastavení, klepněte na své jméno a pak na Předplatná — pouhé smazání ikony aplikace předplatné nezruší."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Proč smazání aplikace nezruší její zkušební verzi",
+          "paragraphs": [
+            "Předplatná a zkušební verze aplikací spravuje vaše Apple ID nebo účet Google, nikoli samotná aplikace na ploše. Odstraněním aplikace zůstává fakturace aktivní.",
+            "Jakmile zkušební verzi zrušíte v Předplatných iOS, většina aplikací vám nechá zkušební funkce dostupné až do původního data konce bez stržení peněz z karty."
+          ],
+          "list": []
+        },
+        {
+          "title": "Vysvětlení 24hodinového pravidla obnovení",
+          "paragraphs": ["Platební systémy obchodů s aplikacemi zařazují obnovovací platby do fronty až 24 hodin před přesným časem, kdy jste předplatné aktivovali."],
+          "list": [
+            "U 7denní zkušební verze spuštěné v pondělí ráno ji zrušte nejpozději v neděli ráno.",
+            "U 3denní zkušební verze se rozhodněte už 2. den, aby vás nezaskočily rozdíly časových pásem.",
+            "U 1měsíčních zkušebních verzí spuštěných 31. dne končí kratší měsíce 28. nebo 30. dnem."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Zruší smazání aplikace i bezplatnou zkušební verzi?",
+          "a": "Ne. Musíte ji zrušit v iPhonu v Nastavení → vaše jméno → Předplatná, v Předplatných Google Play nebo přímo na webu dané služby."
+        },
+        {
+          "q": "Proč mi kalkulačka radí zrušit ji o den dříve?",
+          "a": "Fakturační pravidla společností Apple a Google stanovují, že zrušení musí proběhnout nejméně 24 hodin před koncem zkušebního období, abyste měli jistotu, že nedojde k platbě."
+        },
+        {
+          "q": "Když ji zruším hned, ztratím přístup okamžitě?",
+          "a": "V Apple App Store a Google Play si téměř vždy ponecháte přístup po zbytek zkušební doby až do data jejího konce. Několik webů při přímé registraci přístup ukončí ihned, proto si vždy zkontrolujte obrazovku potvrzení zrušení."
+        },
+        {
+          "q": "Ukládáte data zkušebních verzí, která sem zadám?",
+          "a": "Ne. Vše běží ve vašem prohlížeči a nic se neodesílá na žádný server."
+        }
+      ]
+    }
+  },
+  "cost-per-wear-calculator": {
+    "seo": {
+      "title": "Kalkulačka ceny za nošení: vyplatí se ten kousek? | ClosetCraft",
+      "description": "Bezplatná kalkulačka ceny za nošení. Zadejte, kolik jste zaplatili, jak často kus nosíte a jak dlouho si ho necháte, a zjistěte jeho reálnou cenu. Porovnejte kousky vedle sebe."
+    },
+    "breadcrumbLabel": "Kalkulačka ceny za nošení",
+    "title": "Kalkulačka ceny za nošení",
+    "titleTail": "kolik každý kousek doopravdy stojí?",
+    "intro": "Zadejte cenu, jak často kousek nosíte a kolik let ho plánujete mít. Přidejte další položky pro jejich porovnání.",
+    "badges": ["Zdarma", "Bez registrace", "Nic se neukládá ani neodesílá"],
+    "cta": {
+      "title": "Spočítejte si cenu za nošení pro celý svůj šatník",
+      "body": "ClosetCraft sleduje, co nosíte, a plánuje outfity z oblečení, které už vlastníte, takže z každého kousku vytěžíte maximum.",
+      "points": ["Zdarma až pro 60 položek", "Pro $19.99 jednorázově", "Bez reklam"]
+    },
+    "howTo": {
+      "title": "Jak vypočítat cenu za nošení",
+      "steps": [
+        {
+          "title": "Zadejte zaplacenou cenu",
+          "body": "Použijte skutečnou částku, případně včetně ceny krejčovských úprav pro přesnější obrázek."
+        },
+        {
+          "title": "Odhadněte, jak často kus nosíte",
+          "body": "Představte si běžný měsíc. Sezónní kabát může v celoročním průměru vycházet na 4 až 8 nošení měsíčně."
+        },
+        {
+          "title": "Zvolte, kolik let si ho necháte",
+          "body": "Buďte realističtí. Kvalitní základy vydrží několik let, zatímco krátkodobé trendy ne."
+        },
+        {
+          "title": "Porovnejte kousky",
+          "body": "Přidejte více položek a podívejte se, které vám dávají nejlepší poměr ceny a využití a které si zaslouží více outfitů."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Vzorec ceny za nošení",
+          "paragraphs": [
+            "Cena za nošení je pořizovací cena vydělená počtem nošení. Tato kalkulačka odhaduje celkový počet nošení jako počet nošení za měsíc × 12 × počet let.",
+            "Například kabát za $180 nošený 8krát měsíčně po dobu 4 let oblečete přibližně 384krát, což dělá zhruba $0.47 za nošení. Top za $40 nošený jednou za měsíc po dobu jednoho roku vyjde zhruba na $3.33 za nošení."
+          ],
+          "list": []
+        },
+        {
+          "title": "Jak snížit cenu za nošení",
+          "paragraphs": ["Nejlevnější kousek je často ten, který už máte ve skříni a pravidelně ho nosíte."],
+          "list": [
+            "Sestavujte nové outfity kolem věcí, které berete na sebe jen zřídka.",
+            "Pečujte o oblečení, aby vydrželo déle: perte na nižší teplotu, sušte na vzduchu a včas opravujte.",
+            "Před nákupem si položte otázku, kolikrát si danou věc reálně oblečete.",
+            "Vybírejte univerzální barvy a střihy, které ladí s tím, co už doma máte."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Jaká je dobrá cena za nošení?",
+          "a": "Záleží na vašem rozpočtu i typu oblečení. Porovnávat kousky přímo v rámci vlastního šatníku je užitečnější než pevně dané číslo."
+        },
+        {
+          "q": "Mám započítat i čištění a opravy?",
+          "a": "Můžete. Přičtěte tyto náklady k ceně, abyste dostali úplnější obrázek. Kalkulačka počítá s jakoukoli částkou, kterou zadáte."
+        },
+        {
+          "q": "Má dražší kus vždy lepší hodnotu?",
+          "a": "Ne. Lepší hodnotu má jen tehdy, když ho dostatečně často nosíte. V porovnání uvidíte, kolikrát byste ho museli obléknout, aby dorovnal jiný kousek."
+        },
+        {
+          "q": "Ukládáte moje položky?",
+          "a": "Ne. Nic se neukládá ani nikam neodesílá. Obnovením stránky se seznam smaže."
+        },
+        {
+          "q": "Jak mohu nošení sledovat automaticky?",
+          "a": "Aplikace jako ClosetCraft umožňují zapisovat outfity tak, jak je nosíte, takže se cena za nošení aktualizuje postupně sama."
+        }
+      ]
+    }
+  }
+}

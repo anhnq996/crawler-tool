@@ -3,6 +3,9 @@ import type { CSSProperties } from 'react'
 import AppStoreBadge from './AppStoreBadge'
 import { CheckIcon } from './Icons'
 import { Reveal } from './MotionPrimitives'
+import { DEFAULT_LOCALE, localePath, type Locale } from '@/i18n/config'
+import type { UiMessages } from '@/i18n/I18nProvider'
+import enUi from '@/i18n/locales/en/ui.json'
 
 type Props = {
   title: string
@@ -14,9 +17,9 @@ type Props = {
   variant?: 'ink' | 'accent' | 'soft'
   accent?: string
   accentSoft?: string
+  locale?: Locale
+  ui?: UiMessages
 }
-
-const TRUST = ['No ads', 'No account', 'Data stays on device']
 
 export default function CtaBand({
   title,
@@ -27,10 +30,14 @@ export default function CtaBand({
   variant = 'ink',
   accent = '#1D4ED8',
   accentSoft = '#E8EEFC',
+  locale = DEFAULT_LOCALE,
+  ui = enUi,
 }: Props) {
   const dark = variant !== 'soft'
   const bg = variant === 'ink' ? '#0F172A' : variant === 'accent' ? accent : accentSoft
   const vars = { '--accent': accent } as CSSProperties
+  const trust = [ui.common.noAds, ui.common.noAccount, ui.common.dataStaysOnDevice]
+
   return (
     <section style={vars} className="mx-auto max-w-[1200px] px-5 @3xl:px-10">
       <Reveal y={24} scale={0.985}>
@@ -48,7 +55,7 @@ export default function CtaBand({
               </h2>
               {body && <p className={`mt-4 text-[17px] leading-relaxed @3xl:text-[18px] ${dark ? 'text-white/75' : 'text-ink-soft'}`}>{body}</p>}
               <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
-                {TRUST.map((t) => (
+                {trust.map((t) => (
                   <li key={t} className={`flex items-center gap-1.5 text-[14px] font-medium ${dark ? 'text-white/85' : 'text-ink-soft'}`}>
                     <CheckIcon width={16} height={16} strokeWidth={2.5} className={dark ? 'text-white' : 'text-(--accent)'} />
                     {t}
@@ -57,11 +64,11 @@ export default function CtaBand({
               </ul>
             </div>
             <div className="flex flex-wrap items-center gap-4">
-              <AppStoreBadge href={appStoreUrl} appName={appName} tone={dark ? 'light' : 'dark'} size="lg" />
+              <AppStoreBadge href={appStoreUrl} appName={appName} tone={dark ? 'light' : 'dark'} size="lg" ui={ui} />
               {secondary &&
                 (secondary.href.startsWith('/') ? (
                   <Link
-                    href={secondary.href}
+                    href={localePath(secondary.href, locale)}
                     className={`hb-btn-sheen inline-flex h-14 items-center rounded-[13px] px-5 text-[15px] font-medium ${
                       dark ? 'text-white ring-1 ring-white/30 hover:bg-white/10' : 'text-ink ring-1 ring-line-strong hover:bg-white'
                     }`}

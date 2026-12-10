@@ -1,0 +1,328 @@
+{
+  "blood-pressure-chart": {
+    "seo": {
+      "title": "Tableau de tension artérielle par âge et analyseur | PulseLog",
+      "description": "Vérifiez dans quelle catégorie se situe votre mesure de tension artérielle grâce à un tableau clair des seuils adultes et de leur signification à tout âge. Gratuit, privé, sans inscription."
+    },
+    "breadcrumbLabel": "Tableau de tension artérielle",
+    "title": "Tableau de tension artérielle par âge et analyseur",
+    "titleTail": "",
+    "intro": "Saisissez les deux chiffres affichés sur votre tensiomètre pour découvrir la catégorie correspondante et la situer sur le graphique.",
+    "badges": ["Gratuit", "Sans inscription", "Rien n’est enregistré ni envoyé"],
+    "cta": {
+      "title": "Tenez un carnet de tension lisible par votre médecin",
+      "body": "PulseLog enregistre vos mesures en quelques secondes, scanne votre tensiomètre et crée un PDF prêt pour le médecin. Vos données restent sur votre iPhone.",
+      "points": ["Téléchargement gratuit", "Pro à $12.99 en 1 fois", "Sans pub"]
+    },
+    "howTo": {
+      "title": "Comment vérifier votre catégorie de tension artérielle",
+      "steps": [
+        {
+          "title": "Prenez la mesure correctement",
+          "body": "Restez assis au calme cinq minutes, le dos soutenu, les pieds à plat et le brassard posé sur le bras nu à hauteur du cœur."
+        },
+        {
+          "title": "Saisissez les deux chiffres",
+          "body": "Indiquez les valeurs systolique (chiffre du haut) et diastolique (chiffre du bas) en mmHg. L’âge est facultatif."
+        },
+        {
+          "title": "Lisez la catégorie",
+          "body": "L’analyseur met en surbrillance la ligne correspondante dans le tableau. Si vos deux chiffres relèvent de catégories différentes, la plus élevée s’applique."
+        },
+        {
+          "title": "Observez la tendance, pas un seul chiffre",
+          "body": "Répétez la mesure sur plusieurs jours et partagez la moyenne avec votre médecin. Une mesure isolée ne constitue pas un diagnostic."
+        }
+      ],
+      "sections": [
+        {
+          "title": "La tension normale change-t-elle avec l’âge ?",
+          "paragraphs": [
+            "Pour les adultes, les catégories de ce tableau restent identiques à tout âge. Une mesure de 128/76 est considérée comme « Élevée » que vous ayez 25 ou 75 ans.",
+            "La tension moyenne a toutefois tendance à augmenter avec l’âge, et votre médecin peut définir un objectif personnel selon votre âge et votre état de santé. Les enfants et adolescents sont évalués différemment, à l’aide de courbes de percentiles tenant compte de l’âge, du sexe et de la taille."
+          ],
+          "list": []
+        },
+        {
+          "title": "Que signifient les chiffres",
+          "paragraphs": [
+            "La systolique, le chiffre du haut, mesure la pression dans vos artères lorsque le cœur bat. La diastolique, le chiffre du bas, mesure la pression entre deux battements. Toutes deux s’expriment en millimètres de mercure (mmHg)."
+          ],
+          "list": [
+            "Normale : inférieure à 120 et inférieure à 80",
+            "Élevée : 120–129 et inférieure à 80",
+            "Hypertension, stade 1 : 130–139 ou 80–89",
+            "Hypertension, stade 2 : 140 ou plus, ou 90 ou plus",
+            "Sévère : supérieure à 180 et/ou supérieure à 120"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Mon iPhone peut-il mesurer ma tension artérielle ?",
+          "a": "Non. Un iPhone ne peut pas mesurer la tension artérielle par lui-même, et les apps qui prétendent y parvenir via l’appareil photo ne sont pas fiables. Il vous faut un tensiomètre à brassard validé. Certaines montres connectées peuvent alerter sur de possibles signes d’hypertension, mais elles ne fournissent pas de mesure chiffrée."
+        },
+        {
+          "q": "Quel chiffre compte le plus, systolique ou diastolique ?",
+          "a": "Les deux comptent. La catégorie retenue correspond toujours à celui des deux chiffres qui se situe dans la plage la plus élevée."
+        },
+        {
+          "q": "Ce tableau est-il différent pour les seniors ?",
+          "a": "Les catégories pour adultes sont identiques à tout âge. Votre médecin peut toutefois recommander un objectif personnel différent en fonction de votre santé et de vos antécédents."
+        },
+        {
+          "q": "Enregistrez-vous mes mesures ?",
+          "a": "Non. Cette page ne sauvegarde et n’envoie aucune des données que vous saisissez. Actualiser la page efface tout."
+        },
+        {
+          "q": "Que faire si ma mesure est très élevée ?",
+          "a": "Si elle dépasse 180/120 et que vous ressentez des symptômes tels qu’une douleur thoracique, un essoufflement, une douleur dorsale, un engourdissement, une faiblesse, des troubles de la vision ou des difficultés à parler, appelez les secours. Sans symptôme, attendez cinq minutes et reprenez la mesure, puis contactez immédiatement votre médecin si elle reste aussi haute."
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Avertissement médical.",
+      "body": "Cet outil est fourni à titre purement informatif et ne constitue pas un avis médical. Il ne permet de diagnostiquer aucune pathologie. Les catégories suivent les recommandations adultes ACC/AHA de 2017 et peuvent différer des objectifs fixés par votre médecin. Consultez toujours un professionnel de santé qualifié au sujet de vos mesures. En cas d’urgence, appelez les services d’urgence locaux."
+    }
+  },
+  "subscription-cost-calculator": {
+    "seo": {
+      "title": "Calculateur d’abonnements : combien dépensez-vous vraiment ? | Kanso",
+      "description": "Calculateur gratuit du coût de vos abonnements. Ajoutez vos services de streaming, apps et adhésions pour voir votre vrai total mensuel et annuel ainsi que les essais qui se terminent bientôt. Sans inscription."
+    },
+    "breadcrumbLabel": "Calculateur d’abonnements",
+    "title": "Calculateur du coût de vos abonnements",
+    "titleTail": "combien dépensez-vous vraiment ?",
+    "intro": "Ajoutez chaque service, son tarif et sa fréquence de facturation. Vos totaux mensuels et annuels se mettent à jour en direct.",
+    "badges": ["Gratuit", "Sans inscription", "Rien n’est enregistré ni envoyé"],
+    "cta": {
+      "title": "Recevez des alertes d’essai sur votre iPhone",
+      "body": "Kanso vous prévient avant que vos essais gratuits ne deviennent payants et avant chaque renouvellement, pour ne payer que ce que vous utilisez encore.",
+      "points": ["Gratuit pour 5 actifs", "Pro à $14.99 en 1 fois", "Sans connexion bancaire"]
+    },
+    "howTo": {
+      "title": "Comment utiliser le calculateur d’abonnements",
+      "steps": [
+        {
+          "title": "Listez chaque prélèvement récurrent",
+          "body": "Vérifiez vos abonnements App Store, vos reçus par e-mail et les deux derniers mois de relevés bancaires ou de carte."
+        },
+        {
+          "title": "Saisissez le prix et le cycle",
+          "body": "Choisissez hebdomadaire, mensuel, tous les 3 mois ou annuel. Le calculateur convertit tout en montant mensuel et annuel."
+        },
+        {
+          "title": "Signalez les essais gratuits",
+          "body": "Activez « Essai » et ajoutez la date de fin pour voir quels essais deviennent bientôt payants et ce qu’ils vous coûteraient."
+        },
+        {
+          "title": "Décidez quoi conserver",
+          "body": "Repérez vos plus grosses dépenses et résiliez tout ce que vous ne souscririez pas à nouveau aujourd’hui."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Pourquoi on sous-estime facilement ses abonnements",
+          "paragraphs": [
+            "Chaque prélèvement paraît modeste pris isolément, et ils tombent à des dates et des rythmes différents. Entre un forfait hebdomadaire, un renouvellement annuel et quelques apps mensuelles, le calcul mental devient vite flou.",
+            "Les essais gratuits amplifient le problème. Beaucoup basculent automatiquement vers un abonnement payant si vous ne résiliez pas avant la date limite, facile à oublier."
+          ],
+          "list": []
+        },
+        {
+          "title": "Comment retrouver les abonnements oubliés",
+          "paragraphs": ["Un rapide tour d’horizon révèle presque toujours au moins un prélèvement dont vous ne vous servez plus."],
+          "list": [
+            "Sur iPhone, ouvrez Réglages, touchez votre nom, puis Abonnements.",
+            "Recherchez dans vos e-mails les mots « reçu », « renouvellement » et « essai » (ou « receipt », « renewal », « trial »).",
+            "Parcourez deux mois de relevés bancaires pour repérer les montants récurrents.",
+            "Vérifiez les offres familiales ou partagées que vous payez peut-être en double."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Ce calculateur est-il gratuit ?",
+          "a": "Oui. Il est gratuit, ne nécessite aucune inscription et fonctionne entièrement dans votre navigateur."
+        },
+        {
+          "q": "Enregistrez-vous ce que je saisis ?",
+          "a": "Non. Rien de ce que vous tapez n’est sauvegardé ni envoyé où que ce soit. Actualiser la page efface tout."
+        },
+        {
+          "q": "Comment calculez-vous le coût mensuel des formules hebdomadaires ou annuelles ?",
+          "a": "Les tarifs hebdomadaires sont multipliés par 52 puis divisés par 12. Les forfaits facturés tous les 3 mois sont divisés par 3, et les forfaits annuels par 12. Le total annuel correspond au total mensuel multiplié par 12."
+        },
+        {
+          "q": "Le calculateur inclut-il les taxes ?",
+          "a": "Uniquement si vous les incluez dans le prix saisi. Entrez le montant réellement débité sur votre compte pour obtenir le total le plus fidèle."
+        },
+        {
+          "q": "Comment être averti avant la fin d’un essai gratuit ?",
+          "a": "Ajoutez un rappel dans votre calendrier quelques jours avant l’échéance, ou utilisez une app comme Kanso qui vous prévient avant que les essais ne deviennent payants et que les abonnements ne se renouvellent."
+        }
+      ]
+    }
+  },
+  "free-trial-end-date": {
+    "seo": {
+      "title": "Calculateur de fin d’essai gratuit : quand résilier ? | Kanso",
+      "description": "Calculez la date exacte à laquelle un essai gratuit de 3, 7, 14 jours ou 1 mois devient payant, ainsi que la date limite sûre pour résilier sur Apple App Store ou Google Play."
+    },
+    "breadcrumbLabel": "Calculateur de fin d’essai gratuit",
+    "title": "Calculateur de fin d’essai gratuit",
+    "titleTail": "trouvez le jour exact pour résilier",
+    "intro": "Indiquez la date de début et la durée de votre essai. Découvrez la date de conversion, la date limite sûre pour résilier et téléchargez un rappel calendrier.",
+    "badges": ["Gratuit", "Sans inscription", "Rien n’est enregistré ni envoyé"],
+    "cta": {
+      "title": "Soyez prévenu 3 jours, 24 h et 2 h avant d’être débité",
+      "body": "Kanso surveille chaque essai gratuit sur votre iPhone et ouvre la page de résiliation officielle en un geste. Sans connexion bancaire, sans compte.",
+      "points": ["Gratuit pour 5 actifs", "Pro à $14.99 en 1 fois", "100 % sur l’appareil"]
+    },
+    "howTo": {
+      "title": "Comment éviter d’être facturé à la fin d’un essai gratuit",
+      "steps": [
+        {
+          "title": "Choisissez la date de début et la durée",
+          "body": "Utilisez le jour exact où vous avez activé l’essai — y compris pour les essais courts de 3 ou 7 jours fréquents sur iPhone."
+        },
+        {
+          "title": "Vérifiez la marge de 24 heures des boutiques",
+          "body": "Apple App Store et Google Play imposent de résilier au moins 24 heures avant l’heure exacte de renouvellement."
+        },
+        {
+          "title": "Programmez un rappel la veille",
+          "body": "Téléchargez le fichier calendrier .ics juste au-dessus, ou suivez automatiquement vos essais dans Kanso."
+        },
+        {
+          "title": "Résiliez dans les réglages du store",
+          "body": "Sur iPhone, ouvrez Réglages, touchez votre nom, puis Abonnements — supprimer l’icône d’une app ne résilie jamais un essai."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Pourquoi supprimer une app ne résilie pas son essai gratuit",
+          "paragraphs": [
+            "Les abonnements et essais d’apps sont gérés par votre identifiant Apple ou votre compte Google, pas par l’app installée sur votre écran d’accueil. Supprimer l’app laisse la facturation active.",
+            "Une fois l’essai résilié via Abonnements sur iOS, la plupart des apps vous laissent profiter de l’accès jusqu’à la date de fin initiale sans débiter votre carte."
+          ],
+          "list": []
+        },
+        {
+          "title": "La règle des 24 heures expliquée",
+          "paragraphs": ["Les systèmes de facturation des boutiques préparent le renouvellement jusqu’à 24 heures avant l’heure exacte de votre souscription."],
+          "list": [
+            "Pour un essai de 7 jours commencé lundi matin, résiliez au plus tard dimanche matin.",
+            "Pour un essai de 3 jours, tranchez dès le 2e jour afin d’éviter toute mauvaise surprise liée aux fuseaux horaires.",
+            "Pour les essais d’1 mois commencés le 31, les mois plus courts s’achèvent le 28 ou le 30."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Supprimer une app annule-t-il l’essai gratuit ?",
+          "a": "Non. Vous devez obligatoirement résilier dans Réglages de l’iPhone → votre nom → Abonnements, dans Abonnements Google Play ou sur le site web du service."
+        },
+        {
+          "q": "Pourquoi le calculateur recommande-t-il de résilier un jour plus tôt ?",
+          "a": "Les conditions de facturation d’Apple et de Google précisent qu’il faut résilier au moins 24 heures avant la fin de la période d’essai pour garantir qu’aucun prélèvement n’aura lieu."
+        },
+        {
+          "q": "Si je résilie tout de suite, est-ce que je perds l’accès immédiatement ?",
+          "a": "Sur Apple App Store et Google Play, vous conservez presque toujours l’accès jusqu’à la date de fin de l’essai. Quelques sites web directs coupent l’accès aussitôt : vérifiez l’écran de confirmation lors de la résiliation."
+        },
+        {
+          "q": "Enregistrez-vous les dates d’essai que je saisis ici ?",
+          "a": "Non. Tout fonctionne localement dans votre navigateur et rien n’est envoyé à un serveur."
+        }
+      ]
+    }
+  },
+  "cost-per-wear-calculator": {
+    "seo": {
+      "title": "Calculateur de coût par utilisation : cet achat vaut-il le coup ? | ClosetCraft",
+      "description": "Calculateur gratuit de coût par utilisation. Indiquez le prix payé, la fréquence de port et la durée de conservation pour connaître le coût réel de chaque pièce et les comparer côte à côte."
+    },
+    "breadcrumbLabel": "Calculateur de coût par utilisation",
+    "title": "Calculateur de coût par utilisation",
+    "titleTail": "que coûte vraiment chaque pièce ?",
+    "intro": "Saisissez le prix, la fréquence à laquelle vous portez la pièce et combien de temps vous comptez la garder. Ajoutez d’autres articles pour les comparer.",
+    "badges": ["Gratuit", "Sans inscription", "Rien n’est enregistré ni envoyé"],
+    "cta": {
+      "title": "Suivez le coût par utilisation de tout votre dressing",
+      "body": "ClosetCraft suit ce que vous portez et compose des tenues avec les vêtements que vous possédez déjà, pour rentabiliser chaque pièce.",
+      "points": ["Gratuit jusqu’à 60 pièces", "Pro à $19.99 en 1 fois", "Sans pub"]
+    },
+    "howTo": {
+      "title": "Comment calculer le coût par utilisation",
+      "steps": [
+        {
+          "title": "Saisissez le prix payé",
+          "body": "Indiquez le montant réel, retouches incluses si vous souhaitez une vue plus complète."
+        },
+        {
+          "title": "Estimez votre fréquence de port",
+          "body": "Pensez sur un mois moyen. Un manteau saisonnier peut par exemple être porté 4 à 8 fois par mois en moyenne sur l’année."
+        },
+        {
+          "title": "Indiquez combien d’années vous allez le garder",
+          "body": "Restez réaliste. De bons basiques durent souvent plusieurs années, contrairement aux pièces très éphémères."
+        },
+        {
+          "title": "Comparez vos pièces",
+          "body": "Ajoutez plusieurs articles pour repérer ceux qui sont les plus rentables et ceux qu’il faudrait intégrer à davantage de tenues."
+        }
+      ],
+      "sections": [
+        {
+          "title": "La formule du coût par utilisation",
+          "paragraphs": [
+            "Le coût par utilisation divise le prix d’achat par le nombre de fois où vous portez la pièce. Ce calculateur estime le total des ports via : ports par mois × 12 × années gardées.",
+            "Par exemple, un manteau à $180 porté 8 fois par mois pendant 4 ans représente environ 384 ports, soit près de $0.47 par utilisation. Un haut à $40 porté une fois par mois pendant un an revient à environ $3.33 par utilisation."
+          ],
+          "list": []
+        },
+        {
+          "title": "Comment faire baisser votre coût par utilisation",
+          "paragraphs": ["La pièce la plus économique est souvent celle que vous avez déjà et que vous portez régulièrement."],
+          "list": [
+            "Construisez de nouvelles tenues autour des pièces que vous portez peu.",
+            "Prenez soin de vos vêtements pour prolonger leur durée de vie : lavage à froid, séchage à l’air libre, réparations rapides.",
+            "Avant d’acheter, demandez-vous combien de fois vous le porterez réellement.",
+            "Privilégiez des coupes et couleurs faciles à associer avec votre garde-robe actuelle."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Quel est un bon coût par utilisation ?",
+          "a": "Cela dépend de votre budget et du type d’article. Comparer les pièces au sein de votre propre dressing est bien plus parlant qu’un seuil arbitraire."
+        },
+        {
+          "q": "Dois-je inclure le pressing et les retouches ?",
+          "a": "Vous le pouvez. Ajoutez ces frais au prix d’achat pour un calcul plus complet : l’outil se base directement sur le montant que vous indiquez."
+        },
+        {
+          "q": "Un vêtement plus cher est-il toujours plus rentable ?",
+          "a": "Non. Il n’est plus rentable que si vous le portez suffisamment souvent. Servez-vous de la comparaison pour voir combien de ports sont nécessaires pour égaler une autre pièce."
+        },
+        {
+          "q": "Enregistrez-vous mes articles ?",
+          "a": "Non. Rien n’est enregistré ni envoyé. Actualiser la page vide votre liste."
+        },
+        {
+          "q": "Comment suivre automatiquement ce que je porte ?",
+          "a": "Des apps comme ClosetCraft vous permettent d’enregistrer vos tenues au fil des jours pour actualiser automatiquement le coût par utilisation."
+        }
+      ]
+    }
+  }
+}

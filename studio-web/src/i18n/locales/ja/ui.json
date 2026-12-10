@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "defaultTitle": "HelpfulBench — 買い切りで使える、穏やかでプライベートなiOSアプリ",
+    "titleTemplate": "%s | HelpfulBench",
+    "description": "HelpfulBenchは、PulseLog、ClosetCraft、Kansoなど、穏やかでプライバシーを重視したiPhoneアプリを開発しています。広告なし、アカウント登録不要、データは端末内に保存、買い切りでご利用いただけます。"
+  },
+  "nav": {
+    "apps": "アプリ",
+    "freeTools": "無料ツール",
+    "blog": "ブログ",
+    "compare": "比較",
+    "getTheApps": "アプリを入手",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる",
+    "homeAria": "HelpfulBench ホーム",
+    "primaryAria": "メインナビゲーション",
+    "primaryMobileAria": "モバイルメニュー"
+  },
+  "lang": {
+    "switchLabel": "言語",
+    "searchPlaceholder": "言語を検索…",
+    "noResults": "該当する言語がありません",
+    "countLabel": "{count}言語"
+  },
+  "common": {
+    "home": "ホーム",
+    "apps": "アプリ",
+    "freeTools": "無料ツール",
+    "blog": "ブログ",
+    "compare": "比較",
+    "about": "スタジオについて",
+    "privacy": "プライバシー",
+    "pressKit": "プレスキット",
+    "contact": "お問い合わせ",
+    "components": "コンポーネント",
+    "support": "サポート",
+    "breadcrumbAria": "パンくずリスト",
+    "learnMore": "詳しく見る",
+    "learnMoreAbout": "{name}について",
+    "allApps": "すべてのアプリ",
+    "allFreeTools": "すべての無料ツール",
+    "allPosts": "すべての記事",
+    "allComparisons": "すべての比較ガイド",
+    "updated": "更新日: {date}",
+    "fromApp": "{name}より",
+    "freeToolFrom": "{name}の無料ツール",
+    "appForIphone": "iPhone版 {name}",
+    "appPrivacyPolicy": "{name} プライバシーポリシー",
+    "appSupportFaq": "{name} サポート・よくある質問",
+    "appSupport": "{name} サポート",
+    "backToApp": "{name}に戻る",
+    "visitAppSupport": "{name} サポートを見る",
+    "readAppPrivacy": "{name} プライバシーポリシーを読む",
+    "faqBackupRestore": "よくある質問・バックアップと復元",
+    "onThisPage": "このページの内容",
+    "contents": "目次",
+    "faqTitle": "よくある質問",
+    "moreFromBlog": "ブログのほかの記事",
+    "moreFreeTools": "その他の無料ツール",
+    "byHelpfulBench": "HelpfulBench",
+    "published": "公開日",
+    "lastUpdated": "最終更新日: {date}",
+    "freeProOnce": "無料・Proは買い切り",
+    "payOnce": "買い切り",
+    "familySharing": "Family Sharing",
+    "downloadOnThe": "ダウンロードはこちら",
+    "appStore": "App Store",
+    "noAds": "広告なし",
+    "noAccount": "アカウント不要",
+    "onDevice": "端末内完結",
+    "dataStaysOnDevice": "データは端末内に保存",
+    "principlesAria": "{name}の基本方針",
+    "disclaimerAria": "免責事項",
+    "resourcesAria": "{name}関連リンク",
+    "getAppAria": "{name}を入手",
+    "bestFor": "こんな方におすすめ:",
+    "pros": "メリット",
+    "cons": "デメリット",
+    "trademarksTitle": "商標について",
+    "shortVerdict": "結論まとめ",
+    "tldr": "TL;DR",
+    "howWeCompared": "比較方法について",
+    "lastReviewed": "最終確認日",
+    "method": "調査方法",
+    "disclosure": "開示事項",
+    "sources": "参照元",
+    "spottedOutOfDate": "古い情報をお見かけですか？",
+    "theProblem": "よくあるお悩み",
+    "theFix": "解決策",
+    "prevScreenshots": "前のスクリーンショット",
+    "nextScreenshots": "次のスクリーンショット",
+    "screenshotPosition": "スクリーンショットの位置",
+    "goToScreenshot": "スクリーンショット{index}（{title}）へ移動",
+    "allCategories": "すべて",
+    "originalInEnglish": "英語のオリジナル記事",
+    "filterPostsAria": "カテゴリで記事を絞り込む",
+    "ratingsCount": "{count}件の評価",
+    "ratedOutOfFive": "5段階中 {rating}",
+    "ratedOutOfFiveCount": "App Storeの{count}件の評価で5段階中 {rating}",
+    "whatThisMeans": "判定のポイント",
+    "vs": "vs",
+    "iosMinVersion": "iPhone（iOS 17以降）",
+    "freePlusLifetime": "無料 + 永久版Pro {price}",
+    "accentLabel": "アクセント {accent}",
+    "categoryLabels": {
+      "Health": "ヘルスケア",
+      "Lifestyle": "ライフスタイル",
+      "Finance": "ファイナンス",
+      "Money": "お金",
+      "Style": "スタイル"
+    }
+  },
+  "footer": {
+    "tagline": "買い切りで使える、穏やかでプライベートなiOSアプリ。広告もアカウントも不要で、データが端末の外に出ることはありません。",
+    "columns": {
+      "apps": "アプリ",
+      "freeTools": "無料ツール",
+      "compare": "比較",
+      "studio": "スタジオ"
+    },
+    "allTools": "すべてのツール",
+    "allComparisons": "すべての比較",
+    "compareLinks": {
+      "kanso": "Bobby・Rocket Moneyの代替アプリ",
+      "pulselog": "PulseLog vs クラウド型血圧アプリ",
+      "closetcraft": "ClosetCraft vs サブスク型クローゼットアプリ"
+    },
+    "copyright": "© 2026 HelpfulBench. 独立系・自己資金スタジオ。",
+    "noTrackers": "当サイトはトラッカーやサードパーティCookieを一切使用しません。"
+  },
+  "brandValues": {
+    "ads": {
+      "title": "広告は一切なし",
+      "body": "あなたの注意を奪うものは何もありません。アプリそのものがすべてです。"
+    },
+    "account": {
+      "title": "アカウント不要",
+      "body": "アプリを開いたらすぐ使えます。メールアドレスもパスワードも登録画面もありません。"
+    },
+    "device": {
+      "title": "データは端末内に保存",
+      "body": "記録はあなたのiPhoneの中にだけ保存されます。私たちがデータを見たり、販売したり、サーバーに同期したりすることはありません。"
+    },
+    "price": {
+      "title": "買い切り価格",
+      "body": "誠実なワンプライス。サブスクリプションも、いつの間にか自動更新されるトライアルもありません。"
+    }
+  },
+  "apps": {
+    "pulselog": {
+      "category": "ヘルスケア",
+      "short": "血圧記録ノート",
+      "tagline": "数秒で血圧を記録し、医師が見やすい推移グラフを作成します。",
+      "description": "測定値を記録し、メモを添えて、診察時にそのまま渡せるきれいなPDFに出力できます。データはすべてiPhone内に保存され、サーバーには一切送信されません。"
+    },
+    "closetcraft": {
+      "category": "ライフスタイル",
+      "short": "デジタルクローゼット＆コーデ管理",
+      "tagline": "手持ちの服を、本当に着たくなるコーディネートに。",
+      "description": "持っている服を整理し、組み合わせを考え、忘れていた一着を再発見できます。あなたのクローゼットは完全にプライベートです。"
+    },
+    "kanso": {
+      "category": "ファイナンス",
+      "short": "サブスク＆無料トライアル管理",
+      "tagline": "すべての更新日と無料トライアルを、課金される前にしっかり把握。",
+      "description": "手動でサブスクを追加し、更新前にリマインダーを受け取り、解約によっていくら節約できたかを確認できます。銀行ログインは一切不要です。",
+      "highlightLabel": "節約額を記録"
+    }
+  },
+  "toolsMeta": {
+    "blood-pressure-chart": {
+      "title": "血圧基準値チャート＆区分チェッカー",
+      "body": "測定値がどの区分に当てはまるか、わかりやすい基準で確認できます。"
+    },
+    "subscription-cost-calculator": {
+      "title": "サブスク年間コスト計算機",
+      "body": "契約中のサブスクが年間いくらかかっているか合計します。"
+    },
+    "free-trial-end-date": {
+      "title": "無料トライアル終了日計算機",
+      "body": "有料プランへ移行する正確な日付と、安全な解約期限を算出します。"
+    },
+    "cost-per-wear-calculator": {
+      "title": "1回あたり着用コスト計算機",
+      "body": "どの服がクローゼットの中で元を取れているか計算します。"
+    }
+  },
+  "home": {
+    "seo": {
+      "title": "HelpfulBench: 買い切りで使える、穏やかでプライベートなiOSアプリ",
+      "description": "HelpfulBenchは、PulseLog、ClosetCraft、Kansoなど、穏やかでプライバシーを重視したiPhoneアプリを開発しています。広告なし、アカウント不要、データは端末内保存、買い切り価格。"
+    },
+    "heroBadge": "独立系iOSアプリスタジオ",
+    "heroTitle": "あなたを尊重する、穏やかでプライベートなアプリ",
+    "heroSubtitle": "広告なし。アカウント不要。買い切り。",
+    "seeOurApps": "アプリを見る",
+    "whyWeBuild": "私たちがこう作る理由",
+    "appsSection": {
+      "eyebrow": "開発アプリ",
+      "title": "毎日の暮らしのための、3つの小さなアプリ",
+      "intro": "それぞれが1つの役割を丁寧にこなし、オフラインで動作し、一般的なサブスク数か月分よりも手頃な価格です。",
+      "action": "すべてのアプリ"
+    },
+    "whySection": {
+      "eyebrow": "選ばれる理由",
+      "title": "邪魔にならないソフトウェア",
+      "intro": "私たちが作るすべての製品に共通する3つの約束。",
+      "pillars": [
+        {
+          "title": "設計段階からのプライバシー保護",
+          "body": "記録はすべてあなたのiPhone内に保存されます。アカウント作成は不要で、私たちのサーバーがあなたのデータを見ることは一度もありません。",
+          "points": ["サインアップ・メール登録不要", "解析ツール・トラッカーなし", "Face IDロックに対応（任意）"]
+        },
+        {
+          "title": "安心の買い切り",
+          "body": "App Storeでの誠実なワンプライス。今後のアップデートもすべて含まれ、無料版で試してから永久版Proを選べます。",
+          "points": ["Family Sharing対応", "ずっと無料のアップデート", "強制的なサブスクなし"]
+        },
+        {
+          "title": "実際の困りごとから開発",
+          "body": "どのアプリも、何千件ものユーザーレビューで見つかった日常の小さなストレスを解消することに特化して設計されています。",
+          "points": ["数秒で記録完了", "完全オフラインで動作", "いつでもデータをエクスポート"]
+        }
+      ]
+    },
+    "toolsSection": {
+      "eyebrow": "無料ツール",
+      "title": "ブラウザですぐ使える便利な計算ツール",
+      "intro": "健康・お金・クローゼットに関するちょっとした確認に使える計算機とチャート。登録不要で、入力内容は一切保存されません。",
+      "action": "すべての無料ツール"
+    },
+    "blogSection": {
+      "eyebrow": "ブログより",
+      "title": "健康、お金、持ち物を減らす暮らしのノート",
+      "action": "すべての記事"
+    }
+  },
+  "appsPage": {
+    "seo": {
+      "title": "iPhoneアプリ一覧 — PulseLog・ClosetCraft・Kanso",
+      "description": "HelpfulBenchによる穏やかでプライベートなiPhoneアプリ一覧：血圧記録のPulseLog、デジタルクローゼットのClosetCraft、サブスク管理のKanso。"
+    },
+    "eyebrow": "iPhoneアプリ",
+    "title": "広告もアカウントもなしで使える、3つの専用アプリ",
+    "intro": "どのアプリもまずは無料で実際の生活の中で試すことができ、すべてのデータはiPhone内に保存され、納得できたら誠実な買い切り版Proへアップグレードできます。",
+    "standardsEyebrow": "全アプリ共通",
+    "standardsTitle": "スタジオ全体で守っている静かな基準",
+    "ctaTitle": "どのツールから試すべきか迷っていますか？",
+    "ctaBody": "まずは登録不要・データ保存なしの無料ブラウザ計算ツールをお試しください。",
+    "ctaSecondary": "無料ツールを見る"
+  },
+  "toolsPage": {
+    "seo": {
+      "title": "無料ブラウザツール — 健康・サブスク・クローゼット計算機",
+      "description": "ブラウザ上で完結する無料のインタラクティブ計算ツール：血圧区分チェッカー、サブスク年間コスト計算機、無料トライアル終了日計算機、1回あたり着用コスト計算機。"
+    },
+    "eyebrow": "無料ツール",
+    "title": "ブラウザですぐに使える便利な計算ツール",
+    "intro": "登録もメールアドレスの入力も不要。入力した内容が保存されたり、サーバーに送信されたりすることは一切ありません。",
+    "badges": ["完全無料", "登録不要", "ブラウザ内でオフライン動作"],
+    "ctaTitle": "これらのツールをポケットに入れて持ち歩きませんか？",
+    "ctaBody": "iPhoneアプリなら、リマインダーやオフライン記録、きれいなエクスポート機能が、広告なし・アカウントなしで使えます。",
+    "ctaSecondary": "すべてのアプリを見る"
+  },
+  "comparePage": {
+    "seo": {
+      "title": "アプリ比較ガイド — アフィリエイト目的ではない正直な比較",
+      "description": "PulseLog、ClosetCraft、Kansoを、クラウド型健康アプリ、サブスク型クローゼット、銀行連携トラッカーと項目別に比較しました。"
+    },
+    "eyebrow": "比較",
+    "title": "他社アプリが合うケースも含めた、正直な比較",
+    "intro": "各ガイドでは、価格、プライバシー、オフライン対応、そして競合アプリのほうが本当に向いている場面をそのまま記載しています。",
+    "ctaTitle": "まずは自分で試してみたいですか？",
+    "ctaBody": "HelpfulBenchの3つのアプリはすべて充実した無料版を用意しています。アカウントなしでiPhone上ですぐお試しください。",
+    "ctaSecondary": "アプリを見る"
+  },
+  "blogPage": {
+    "seo": {
+      "title": "ブログ — 健康・お金・持ち物を減らす暮らしのノート",
+      "description": "HelpfulBenchによる実践的で穏やかなガイド：正しい血圧の測り方、忘れていたサブスクの整理、カプセルワードローブの作り方。"
+    },
+    "eyebrow": "ブログ",
+    "title": "実用ガイドと静かなアイデア",
+    "intro": "健康管理のコツ、気づかぬうちに増えたサブスクの削減方法、クローゼットの服をもっと着回すための実践チェックリスト。",
+    "ctaTitle": "毎日の実際のルーティンに合わせて設計",
+    "ctaBody": "広告なし・アカウントなし・買い切りで使える3つのプライベートiPhoneアプリをご覧ください。",
+    "ctaSecondary": "アプリを見る"
+  },
+  "aboutPage": {
+    "seo": {
+      "title": "HelpfulBenchについて — アプリ開発の姿勢",
+      "description": "HelpfulBenchは、広告ゼロ・強制アカウントゼロ・誠実な買い切りPro価格を掲げ、穏やかでローカル完結のiPhoneユーティリティを作る独立系アプリスタジオです。"
+    },
+    "eyebrow": "スタジオについて",
+    "title": "あなたの集中と時間を大切にする、小さなソフトウェア",
+    "intro": "HelpfulBenchのすべてのアプリは、血圧ノート、デジタルクローゼット、サブスク管理といった日常ツールの星1・星2レビューを何百件も読むことから始まり、ユーザーが本当にうんざりしている点を解消するために作られています。",
+    "steps": [
+      {
+        "step": "01",
+        "title": "実際の不満に耳を傾ける",
+        "body": "人々が不満を抱くのは、流行りのAI機能がないことではありません。全画面広告、強制的な会員登録、基本機能への課金壁です。"
+      },
+      {
+        "step": "02",
+        "title": "すべてを端末内で完結させる",
+        "body": "Apple Vision、SwiftData、HealthKitを活用することで、OCR読み取りや背景切り抜き、データ集計をサーバーなしでiPhone上で直接実行できます。"
+      },
+      {
+        "step": "03",
+        "title": "誠実な所有体験を提供する",
+        "body": "実際の使い勝手をしっかり確認できる充実した無料枠と、Family Sharing対応の買い切り型永久版Proを組み合わせています。"
+      }
+    ],
+    "promisesTitle": "私たちが守る4つの約束",
+    "appsTitle": "スタジオのアプリ一覧",
+    "ctaTitle": "ご質問やご意見がありますか？",
+    "ctaBody": "小さな独立スタジオですので、いただいたメッセージはすべて開発者自身が直接拝見しています。",
+    "ctaSecondary": "お問い合わせ"
+  },
+  "contactPage": {
+    "seo": {
+      "title": "お問い合わせ・サポート — HelpfulBench",
+      "description": "アプリのサポート、不具合報告、比較記事の修正依頼、取材・プレスのご相談はこちらからご連絡ください。"
+    },
+    "eyebrow": "お問い合わせ",
+    "title": "開発チームへ直接ご連絡いただけます",
+    "intro": "サポートメール、機能のご要望、比較情報の修正依頼はすべて開発者が直接確認し、2営業日以内に返信いたします。",
+    "supportCard": {
+      "title": "アプリサポート・不具合のご報告",
+      "body": "表示や動作がおかしい場合は、アプリ名、iPhoneの機種、iOSのバージョンをお知らせください。アカウントIDは不要です。",
+      "cta": "support@helpfulbench.com にメール"
+    },
+    "pressCard": {
+      "title": "比較情報の修正・取材のお問い合わせ",
+      "body": "比較ガイド内の他社価格や機能が古くなっている場合や、レビュー記事の執筆をご検討の場合はこちらへご連絡ください。",
+      "cta": "press@helpfulbench.com にメール"
+    },
+    "selfServiceTitle": "アプリ別セルフサービスサポート",
+    "needHelpTitle": "個別のサポートが必要ですか？",
+    "needHelpBody": "お使いのiPhoneの機種とiOSバージョンを明記のうえ、メールにて直接ご連絡ください。2営業日以内にご返信いたします。",
+    "emailSupportBtn": "{email} にメールする",
+    "lookingForPrivacy": "プライバシーに関する詳細をお探しですか？"
+  },
+  "pressPage": {
+    "seo": {
+      "title": "プレスキット — HelpfulBench",
+      "description": "HelpfulBenchを取材・レビューされる記者やメディア関係者の方向けのスタジオ概要、アプリ情報シート、価格詳細、ビジュアル素材。"
+    },
+    "eyebrow": "プレスキット",
+    "title": "プレス・メディア向け資料",
+    "introPrefix": "PulseLog、ClosetCraft、Kansoのご紹介・レビューに必要な情報をまとめています。App Storeプロモコードやスクリーンショットが必要な場合は、",
+    "introSuffix": "までメールにてご連絡ください。",
+    "boilerplateTitle": "スタジオ紹介文（定型文）",
+    "boilerplateBody": "HelpfulBenchは、広告ゼロ・アカウント登録不要・100%端末内データ保存を徹底し、穏やかな日常ユーティリティを開発する独立系・自己資金のiOSアプリスタジオです。ラインナップはPulseLog（血圧記録ノート）、ClosetCraft（プライベートなデジタルクローゼット＆コーデ管理）、Kanso（サブスク＆無料トライアル管理）の3つ。各アプリとも実用的な無料枠に加え、Family Sharing対応の買い切り型永久版Proを提供しています。",
+    "factsTitle": "アプリ基本情報シート",
+    "tableHeaders": {
+      "app": "アプリ",
+      "category": "カテゴリ",
+      "platform": "対応プラットフォーム",
+      "pricing": "価格",
+      "highlights": "主な特長"
+    },
+    "brandMarksTitle": "ブランドロゴ＆アプリアイコン",
+    "wordmarkTitle": "HelpfulBench ワードマーク",
+    "wordmarkTokens": "Ink #0F172A · Canvas #F6F8FB",
+    "iconSuffix": "{name} アイコン"
+  },
+  "privacyPage": {
+    "seo": {
+      "title": "プライバシーポリシー — HelpfulBench",
+      "description": "当ウェブサイトおよびiOSアプリにおけるHelpfulBenchのプライバシー方針：トラッカーなし、サードパーティCookieなし、端末内保存。"
+    },
+    "eyebrow": "プライバシー",
+    "title": "HelpfulBench プライバシーポリシー",
+    "intro": "私たちのビジネスモデルはシンプルです。個人データや広告表示ではなく、実直なiOSアプリそのものを販売しています。",
+    "badges": ["広告SDK不使用", "当サイトでの追跡Cookieなし", "アプリ内の記録はiPhone内に保存"],
+    "sections": [
+      {
+        "title": "当ウェブサイトとブラウザツールについて",
+        "body": "helpfulbench.comでは、サードパーティの広告トラッカー、行動プロファイリング用スクリプト、追跡型Cookieを一切使用していません。無料のWeb計算ツール（血圧値、サブスク費用、トライアル終了日、衣類の着用コストなど）に入力した内容はすべてブラウザ内のみで処理され、タブを閉じるか更新すると消去されます。"
+      },
+      {
+        "title": "メールでのお問い合わせについて",
+        "body": "サポートや取材に関して support@helpfulbench.com 宛てにメールをお送りいただいた場合、いただいたメールアドレスはメッセージへの返信のみに使用し、第三者と共有したり販売したりすることは決してありません。"
+      },
+      {
+        "title": "各アプリのプライバシーポリシー",
+        "body": "端末内保存、Apple Visionによるスキャン、HealthKit、StoreKitでの購入などについては、各iOSアプリ個別のプライバシーポリシーで詳しく定めています。"
+      }
+    ]
+  },
+  "notFound": {
+    "title": "お探しのページが見つかりませんでした",
+    "body": "リンクが移動されたか、URLに誤りがある可能性があります。下記からアプリや無料ツールをご覧いただけます。",
+    "backHome": "ホームへ戻る",
+    "browseApps": "アプリ一覧を見る",
+    "freeTools": "無料ツール"
+  },
+  "toolWidgets": {
+    "bloodPressure": {
+      "cats": {
+        "normal": { "label": "正常", "sys": "120未満", "join": "かつ", "dia": "80未満" },
+        "elevated": { "label": "血圧上昇", "sys": "120–129", "join": "かつ", "dia": "80未満" },
+        "stage1": { "label": "高血圧（ステージ1）", "sys": "130–139", "join": "または", "dia": "80–89" },
+        "stage2": { "label": "高血圧（ステージ2）", "sys": "140以上", "join": "または", "dia": "90以上" },
+        "crisis": { "label": "重度（緊急域）", "sys": "180超", "join": "および／または", "dia": "120超" }
+      },
+      "chartAria": "血圧区分チャート上に {sys}/{dia} mmHg を表示したグラフ",
+      "chartAriaDefault": "血圧区分チャート",
+      "diastolicAxis": "拡張期血圧（下の血圧）",
+      "systolicCaption": "縦軸は収縮期血圧（上の血圧）、単位は mmHg",
+      "sysLabel": "収縮期血圧（上）",
+      "diaLabel": "拡張期血圧（下）",
+      "ageLabel": "年齢（任意）",
+      "mmHg": "mmHg",
+      "yearsUnit": "歳",
+      "tableCaption": "成人（18歳以上）の血圧基準値チャート",
+      "colCategory": "区分",
+      "colSystolic": "収縮期血圧（上）",
+      "colCombinedWith": "条件",
+      "colDiastolic": "拡張期血圧（下）",
+      "sourceNote": "出典: 2017年 ACC/AHA ガイドライン区分。上下の数値が異なる区分に該当する場合は、より高い方の区分が適用されます。",
+      "yourReading": "あなたの測定値",
+      "invalidHint": "血圧計に表示された両方の数値を入力してください。上の数値は下の数値より大きい必要があります。",
+      "headlineEmpty": "上に測定値を入力すると、該当する区分が表示されます。",
+      "headlineCrisis": "{sys}/{dia} は重度（緊急域）の範囲です。今すぐ体調に異変がないか確認してください。",
+      "headlineNormal": "{sys}/{dia} mmHg は、成人の「{category}」の範囲に該当します。",
+      "insightCrisis": "胸の痛み、息切れ、背中の痛み、しびれ、脱力感、視覚の変化、話しづらさなどの症状がある場合は、直ちに救急車を呼んでください。症状がない場合は、5分ほど安静にしてからもう一度測定し、それでも数値が高いままであればすぐに医師へ連絡してください。",
+      "insightSplit": "上の数値は「{sCat}」、下の数値は「{dCat}」の範囲です。上下で区分が異なる場合、より高い方の区分が適用されます。",
+      "insightNotDiagnosis": "1回の測定だけでは診断になりません。血圧は1日の中で変動するため、医師は異なる日に測った複数回の平均値を参考にします。",
+      "insightPosture": "背もたれに寄りかかって足を床につけ、5分ほど静かに座ってから、心臓と同じ高さの素肌の上腕にカフを巻いて測定してください。",
+      "insightChild": "これらの区分は成人向けです。子どもや10代の場合は年齢・性別・身長に基づくパーセンタイル表で評価されるため、小児科医にご相談ください。",
+      "insightAdultAge": "{age}歳を含め、どの年齢の成人にも同じ区分が適用されます。健康状態に応じて、医師が個別の目標値を設定することがあります。",
+      "insightTalkDoctor": "測定値が継続的にこの範囲にある場合は、ご自身にとってどのような意味があるのか医師にご相談ください。"
+    },
+    "subscriptionCalc": {
+      "cycles": {
+        "weekly": "毎週",
+        "monthly": "毎月",
+        "quarterly": "3か月ごと",
+        "yearly": "毎年"
+      },
+      "quickAdd": ["動画配信", "音楽", "クラウド容量", "ニュース", "フィットネス", "VPN", "ゲーム", "ミールキット"],
+      "examples": ["動画配信", "音楽", "クラウド容量", "ニュースアプリ", "フィットネスアプリ", "写真編集"],
+      "colService": "サービス",
+      "colPrice": "料金",
+      "colBilled": "請求サイクル",
+      "colFreeTrial": "無料トライアル",
+      "serviceNameAria": "サービス{index}の名前",
+      "servicePlaceholder": "例：動画配信",
+      "priceAria": "{name}の料金",
+      "serviceFallback": "サービス {index}",
+      "cycleAria": "{name}の請求サイクル",
+      "trialOn": "トライアル中",
+      "trialOff": "なし",
+      "removeAria": "{name}を削除",
+      "trialEndsLabel": "トライアル終了日",
+      "convertsSingle": "あと{days}日で有料プランへ移行",
+      "convertsPlural": "あと{days}日で有料プランへ移行",
+      "addButton": "サブスクを追加",
+      "clearAll": "すべてクリア",
+      "resetExample": "入力例をリセット",
+      "quickAddLabel": "かんたん追加",
+      "youSpendAbout": "年間の概算支出",
+      "perYearUnit": "/ 年",
+      "emptyHint": "サービスと料金を追加すると合計額が表示されます。",
+      "monthlyDailyLine": "月あたり {monthly} ・ 1日あたり {daily}",
+      "unnamed": "名称未設定",
+      "trialTag": "トライアル",
+      "perYrShort": "{amount}/年",
+      "moreItems": "ほか {count}件",
+      "saveTrialsSingle": "期限前に{count}件のトライアルを解約すると、年間 {amount} 節約できます。",
+      "saveTrialsPlural": "期限前に{count}件のトライアルを解約すると、年間 {amount} 節約できます。",
+      "mobileSummary": "{monthly}/月 ・ {yearly}/年",
+      "headlineEmpty": "上に契約中のサブスクを追加して、支出の全体像を確認しましょう。",
+      "headlineFull": "年間で {yearly} かかっています",
+      "headlineFullWithTrialsSingle": "年間で {yearly} かかっています — 30日以内に終了するトライアルが{count}件あります。",
+      "headlineFullWithTrialsPlural": "年間で {yearly} かかっています — 30日以内に終了するトライアルが{count}件あります。",
+      "insightTrialsSingle": "30日以内に終了する無料トライアルが{count}件あります。そのまま移行すると、年間 {amount} が加算されます。",
+      "insightTrialsPlural": "30日以内に終了する無料トライアルが{count}件あります。そのまま移行すると、年間 {amount} が加算されます。",
+      "insightBiggest": "最も大きな支出は「{name}」で、年間 {amount} です。",
+      "insightUnnamedService": "名称未設定のサービス1件",
+      "insightWeekly": "週払いは意外と大きくなります。週 {weekPrice} は月あたり {monthPrice} になります。",
+      "insightYearly": "年額プランはまとまった金額が一括で引き落とされます。見落とさないよう更新日を控えておきましょう。",
+      "insightCheckStatements": "ここには入力した金額のみが反映されます。見落としがないか、App Storeやクレジットカード明細も確認してみてください。"
+    },
+    "freeTrial": {
+      "presets": {
+        "3d": "3日間",
+        "7d": "7日間",
+        "14d": "14日間",
+        "30d": "30日間",
+        "1m": "1か月間",
+        "custom": "日数を指定"
+      },
+      "channels": {
+        "apple": {
+          "label": "Apple App Store",
+          "note": "Appleの規定により、更新時刻の少なくとも24時間前までに解約する必要があります。"
+        },
+        "google": {
+          "label": "Google Play",
+          "note": "自動課金を防ぐため、トライアル終了の少なくとも24時間前までに解約してください。"
+        },
+        "web": {
+          "label": "公式サイト（Web直接契約）",
+          "note": "UTCタイムゾーンの日付ズレを防ぐため、1日前に解約しておくと安心です。"
+        }
+      },
+      "serviceLabel": "サービス名（任意）",
+      "servicePlaceholder": "例：動画配信やAIアプリ",
+      "startDateLabel": "トライアル開始日",
+      "trialLengthLabel": "トライアル期間",
+      "customDaysLabel": "日数",
+      "channelLabel": "契約した場所",
+      "priceLabel": "トライアル終了後の料金（任意）",
+      "priceHint": "更新時の請求額の目安に使用します",
+      "priceAria": "トライアル終了後の料金",
+      "safeCancelDate": "安全な解約期限",
+      "safeCancelFallbackLabel": "安全な解約期限",
+      "safeCancelFallbackHint": "トライアル開始日を選択してください。",
+      "daysFromTodaySingle": "今日から {days}日後",
+      "daysFromTodayPlural": "今日から {days}日後",
+      "cancelToday": "更新を防ぐため本日中に解約してください",
+      "passedDaysAgoSingle": "{days}日前に経過",
+      "passedDaysAgoPlural": "{days}日前に経過",
+      "convertsOn": "有料プランへの移行日",
+      "chargeIfForgotten": "解約を忘れた場合の請求額",
+      "downloadIcsBtn": "カレンダー用リマインダーをダウンロード（.ics）",
+      "icsFallbackName": "無料トライアル",
+      "icsSummary": "{name}の無料トライアルを更新前に解約する",
+      "icsDescription": "トライアル終了日: {date}。{note}",
+      "fallbackService": "このトライアル",
+      "headlineUrgent": "{name}は今すぐ解約してください — すでにお手続きが必要な期間に入っています。",
+      "headlineSafe": "{name}は {date} までに解約してください。",
+      "insightTimeline": "トライアルは {startDate} に開始し、{endDate} に自動で有料プランへ移行します。",
+      "insightIphoneKeep": "iPhoneでは、無料トライアルをすぐに解約しても終了日まではそのまま使い続けられるのが一般的です。念のため確認画面の表示をご参照ください。",
+      "insightAvoidCharge": "{cancelBy} までに解約すれば、{amount} の自動請求を回避できます。",
+      "insightEnterPrice": "上にトライアル後の料金を入力すると、解約を忘れた場合にかかる金額を確認できます。"
+    },
+    "costPerWear": {
+      "examples": ["ウールコート", "お出かけ用トップス", "普段履きスニーカー"],
+      "colItem": "アイテム",
+      "colPricePaid": "購入価格",
+      "colWearsMonth": "着用回数 / 月",
+      "colYearsKept": "着用年数",
+      "itemFallback": "アイテム {index}",
+      "itemNameAria": "アイテム{index}の名前",
+      "itemPlaceholder": "例：デニムジャケット",
+      "removeAria": "{name}を削除",
+      "priceAria": "{name}の購入価格",
+      "wearsAria": "{name}の月間着用回数",
+      "yearsAria": "{name}の着用年数",
+      "mobileHint": "価格 ・ 月の着用回数 ・ 着用年数",
+      "addButton": "アイテムを追加",
+      "resetExample": "入力例をリセット",
+      "tip": "ヒント：複数の服を追加して比較できます。行を選択すると結果が表示されます。",
+      "thisItem": "選択中のアイテム",
+      "itemCosts": "{name} の着用コスト",
+      "perWearUnit": "/ 1回",
+      "wearsSummarySingle": "{price} を {years}年間で {wears}回着用",
+      "wearsSummaryPlural": "{price} を {years}年間で {wears}回着用",
+      "comparedLabel": "比較一覧（1回あたりのコストが低い順）",
+      "unnamed": "名称未設定",
+      "emptyLabel": "1回あたりの着用コスト",
+      "emptyHint": "価格と着用頻度を入力してください。",
+      "mobileSummary": "{name}: 1回あたり {cpw}",
+      "mobileItemFallback": "アイテム",
+      "headlineEmpty": "上に服の情報を追加すると、1回あたりの着用コストが計算されます。",
+      "headlineResult": "「{name}」の1回あたりの着用コストは {cpw} です。",
+      "headlineItemFallback": "アイテム",
+      "insightDropBelow1Single": "あと{count}回着ると、1回あたり$1未満になります。",
+      "insightDropBelow1Plural": "あと{count}回着ると、1回あたり$1未満になります。",
+      "insightMatchBest": "{bestName}（1回あたり {bestCpw}）と同じコスパにするには、合計 {need}回着る必要があります。",
+      "insightBestFallback": "最もコスパの良いアイテム",
+      "insightDoubleYears": "{years}年ではなく {yearsDouble}年間大切に着続ければ、1回あたりのコストは半額の {halfCpw} になります。",
+      "insightIgnoreCare": "この計算にはクリーニング代や修繕費は含まれていません。より正確に計算したい場合は購入価格に合算してください。"
+    }
+  }
+}

@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "defaultTitle": "HelpfulBench — Rolige, private iOS-apper du betaler for én gang",
+    "titleTemplate": "%s | HelpfulBench",
+    "description": "HelpfulBench lager rolige, private iPhone-apper: PulseLog, ClosetCraft og Kanso. Ingen reklame, ingen kontoer, data forblir på enheten din, og du betaler én gang."
+  },
+  "nav": {
+    "apps": "Apper",
+    "freeTools": "Gratisverktøy",
+    "blog": "Blogg",
+    "compare": "Sammenlign",
+    "getTheApps": "Last ned appene",
+    "openMenu": "Åpne meny",
+    "closeMenu": "Lukk meny",
+    "homeAria": "HelpfulBench hjem",
+    "primaryAria": "Hovedmeny",
+    "primaryMobileAria": "Hovedmeny mobil"
+  },
+  "lang": {
+    "switchLabel": "Språk",
+    "searchPlaceholder": "Søk etter språk…",
+    "noResults": "Ingen matchende språk",
+    "countLabel": "{count} språk"
+  },
+  "common": {
+    "home": "Hjem",
+    "apps": "Apper",
+    "freeTools": "Gratisverktøy",
+    "blog": "Blogg",
+    "compare": "Sammenlign",
+    "about": "Om oss",
+    "privacy": "Personvern",
+    "pressKit": "Pressemateriell",
+    "contact": "Kontakt",
+    "components": "Komponenter",
+    "support": "Brukerstøtte",
+    "breadcrumbAria": "Brødsmulesti",
+    "learnMore": "Les mer",
+    "learnMoreAbout": "om {name}",
+    "allApps": "Alle apper",
+    "allFreeTools": "Alle gratisverktøy",
+    "allPosts": "Alle innlegg",
+    "allComparisons": "Alle sammenligninger",
+    "updated": "Oppdatert {date}",
+    "fromApp": "Fra {name}",
+    "freeToolFrom": "Gratisverktøy fra {name}",
+    "appForIphone": "{name} til iPhone",
+    "appPrivacyPolicy": "Personvernerklæring for {name}",
+    "appSupportFaq": "Brukerstøtte og vanlige spørsmål for {name}",
+    "appSupport": "Brukerstøtte for {name}",
+    "backToApp": "Tilbake til {name}",
+    "visitAppSupport": "Gå til brukerstøtte for {name}",
+    "readAppPrivacy": "Les personvernerklæringen for {name}",
+    "faqBackupRestore": "Vanlige spørsmål, sikkerhetskopi og gjenoppretting",
+    "onThisPage": "På denne siden",
+    "contents": "Innhold",
+    "faqTitle": "Vanlige spørsmål",
+    "moreFromBlog": "Mer fra bloggen",
+    "moreFreeTools": "Flere gratisverktøy",
+    "byHelpfulBench": "Av HelpfulBench",
+    "published": "Publisert",
+    "lastUpdated": "Sist oppdatert: {date}",
+    "freeProOnce": "Gratis · Pro én gang",
+    "payOnce": "Betal én gang",
+    "familySharing": "Family Sharing",
+    "downloadOnThe": "Last ned fra",
+    "appStore": "App Store",
+    "noAds": "Ingen reklame",
+    "noAccount": "Ingen konto",
+    "onDevice": "På enheten",
+    "dataStaysOnDevice": "Data forblir på enheten",
+    "principlesAria": "Prinsipper for {name}",
+    "disclaimerAria": "Ansvarsfraskrivelse",
+    "resourcesAria": "Ressurser for {name}",
+    "getAppAria": "Last ned {name}",
+    "bestFor": "Best for:",
+    "pros": "Fordeler",
+    "cons": "Ulemper",
+    "trademarksTitle": "Varemerker.",
+    "shortVerdict": "Kort oppsummert",
+    "tldr": "TL;DR",
+    "howWeCompared": "Slik sammenlignet vi",
+    "lastReviewed": "Sist gjennomgått",
+    "method": "Metode",
+    "disclosure": "Åpenhet",
+    "sources": "Kilder",
+    "spottedOutOfDate": "Funnet noe som er utdatert?",
+    "theProblem": "Problemet",
+    "theFix": "Løsningen",
+    "prevScreenshots": "Forrige skjermbilder",
+    "nextScreenshots": "Neste skjermbilder",
+    "screenshotPosition": "Skjermbildeposisjon",
+    "goToScreenshot": "Gå til skjermbilde {index}: {title}",
+    "allCategories": "Alle",
+    "originalInEnglish": "Artikkel på engelsk",
+    "filterPostsAria": "Filtrer innlegg etter kategori",
+    "ratingsCount": "{count} vurderinger",
+    "ratedOutOfFive": "Vurdert til {rating} av 5",
+    "ratedOutOfFiveCount": "Vurdert til {rating} av 5 basert på {count} App Store-vurderinger",
+    "whatThisMeans": "Hva dette betyr",
+    "vs": "mot",
+    "iosMinVersion": "iPhone (iOS 17+)",
+    "freePlusLifetime": "Gratis + {price} Livstids-Pro",
+    "accentLabel": "Aksent {accent}",
+    "categoryLabels": {
+      "Health": "Helse",
+      "Lifestyle": "Livsstil",
+      "Finance": "Økonomi",
+      "Money": "Penger",
+      "Style": "Stil"
+    }
+  },
+  "footer": {
+    "tagline": "Rolige, private iOS-apper du betaler for én gang. Ingen reklame, ingen kontoer, og dataene dine forlater aldri enheten din.",
+    "columns": {
+      "apps": "Apper",
+      "freeTools": "Gratisverktøy",
+      "compare": "Sammenlign",
+      "studio": "Studio"
+    },
+    "allTools": "Alle verktøy",
+    "allComparisons": "Alle sammenligninger",
+    "compareLinks": {
+      "kanso": "Alternativ til Bobby & Rocket Money",
+      "pulselog": "PulseLog mot skybaserte helseapper",
+      "closetcraft": "ClosetCraft mot garderobeapper med abonnement"
+    },
+    "copyright": "© 2026 HelpfulBench. Uavhengig og selvfinansiert.",
+    "noTrackers": "Dette nettstedet bruker ingen sporere eller tredjeparts informasjonskapsler."
+  },
+  "brandValues": {
+    "ads": {
+      "title": "Aldri reklame",
+      "body": "Ingenting konkurrerer om oppmerksomheten din. Appen er hele produktet."
+    },
+    "account": {
+      "title": "Ingen konto",
+      "body": "Åpne appen og kom i gang. Ingen e-post, passord eller påloggingsmur."
+    },
+    "device": {
+      "title": "Data forblir på enheten",
+      "body": "Registreringene dine ligger på din iPhone. Vi ser, selger eller synkroniserer dem aldri."
+    },
+    "price": {
+      "title": "Betal én gang",
+      "body": "Én ærlig pris. Ingen abonnementer, ingen prøveperioder som fornyes i det stille."
+    }
+  },
+  "apps": {
+    "pulselog": {
+      "category": "Helse",
+      "short": "Blodtrykksdagbok",
+      "tagline": "Logg blodtrykket på sekunder og se trender legen din enkelt kan lese.",
+      "description": "Registrer målinger, legg til notater og eksporter en ryddig PDF til legetimen. Alt lagres på din iPhone, aldri på en server."
+    },
+    "closetcraft": {
+      "category": "Livsstil",
+      "short": "Digitalt klesskap og antrekksplanlegger",
+      "tagline": "Gjør klærne du allerede eier om til antrekk du faktisk vil bruke.",
+      "description": "Katalogiser garderoben, sett sammen antrekk og gjenoppdag plagg du hadde glemt. Klesskapet ditt forblir privat."
+    },
+    "kanso": {
+      "category": "Økonomi",
+      "short": "Sporing av abonnementer og prøveperioder",
+      "tagline": "Fang opp hver fornyelse og gratis prøveperiode før du blir belastet.",
+      "description": "Legg inn abonnementer manuelt, få varsel før hver fornyelse og se hvor mye du sparer på å si opp. Ingen bankinnlogging.",
+      "highlightLabel": "Sporer besparelser"
+    }
+  },
+  "toolsMeta": {
+    "blood-pressure-chart": {
+      "title": "Blodtrykkstabell og kategorisjekk",
+      "body": "Se hvilken kategori en måling tilhører, med lettfattelige grenser."
+    },
+    "subscription-cost-calculator": {
+      "title": "Kostnadskalkulator for abonnementer",
+      "body": "Regn sammen hva abonnementene dine faktisk koster i året."
+    },
+    "free-trial-end-date": {
+      "title": "Kalkulator for utløp av gratis prøveperiode",
+      "body": "Finn nøyaktig dato for når en prøveperiode går over til betalt, og når du må si opp."
+    },
+    "cost-per-wear-calculator": {
+      "title": "Kalkulator for pris per bruk",
+      "body": "Finn ut hvilke plagg som virkelig gjør seg fortjent til plassen i klesskapet."
+    }
+  },
+  "home": {
+    "seo": {
+      "title": "HelpfulBench: rolige, private iOS-apper du betaler for én gang",
+      "description": "HelpfulBench lager rolige, private iPhone-apper: PulseLog, ClosetCraft og Kanso. Ingen reklame, ingen kontoer, data forblir på enheten din, og du betaler én gang."
+    },
+    "heroBadge": "Et uavhengig iOS-studio",
+    "heroTitle": "Rolige, private apper som respekterer deg",
+    "heroSubtitle": "Ingen reklame. Ingen kontoer. Betal én gang.",
+    "seeOurApps": "Se appene våre",
+    "whyWeBuild": "Hvorfor vi bygger slik",
+    "appsSection": {
+      "eyebrow": "Appene våre",
+      "title": "Tre små apper for hverdagslige ting",
+      "intro": "Hver app gjør én jobb skikkelig, fungerer uten nett og koster mindre enn et par måneder med de fleste abonnementer.",
+      "action": "Alle apper"
+    },
+    "whySection": {
+      "eyebrow": "Hvorfor våre apper",
+      "title": "Programvare som ikke står i veien",
+      "intro": "Tre løfter bak alt vi lager.",
+      "pillars": [
+        {
+          "title": "Privat fra bunnen av",
+          "body": "Registreringene dine bor på din iPhone. Det finnes ingen konto å opprette og ingen server hos oss som noen gang ser dataene dine.",
+          "points": ["Ingen registrering eller e-post", "Ingen analyse eller sporere", "Valgfri Face ID-lås"]
+        },
+        {
+          "title": "Betal én gang",
+          "body": "Én ærlig pris i App Store. Hver oppdatering er inkludert, med gratis startnivåer og Pro-alternativ for livstid.",
+          "points": ["Family Sharing inkludert", "Gratis oppdateringer livet ut", "Ingen tvungne abonnementer"]
+        },
+        {
+          "title": "Bygget for ekte problemer",
+          "body": "Hver app starter med en hverdagsfrustrasjon vi har studert i tusenvis av brukeranmeldelser, og holder fokus på å løse akkurat den.",
+          "points": ["Logg noe på sekunder", "Fungerer helt uten nett", "Eksporter dataene dine når som helst"]
+        }
+      ]
+    },
+    "toolsSection": {
+      "eyebrow": "Gratisverktøy",
+      "title": "Nyttige verktøy som kjører i nettleseren din",
+      "intro": "Raske kalkulatorer og tabeller for helse, økonomi og garderobe. Ingen registrering, og ingenting lagres.",
+      "action": "Alle gratisverktøy"
+    },
+    "blogSection": {
+      "eyebrow": "Fra bloggen",
+      "title": "Notater om helse, penger og å eie mindre",
+      "action": "Alle innlegg"
+    }
+  },
+  "appsPage": {
+    "seo": {
+      "title": "Våre iPhone-apper — PulseLog, ClosetCraft og Kanso",
+      "description": "Utforsk alle rolige, private iPhone-apper fra HelpfulBench: blodtrykksdagboken PulseLog, den digitale garderoben ClosetCraft og abonnementssporeren Kanso."
+    },
+    "eyebrow": "iPhone-apper",
+    "title": "Tre fokuserte apper, bygget uten reklame eller kontoer",
+    "intro": "Hver app starter gratis så du kan teste den i din egen hverdag, lagrer alt på din iPhone og tilbyr én ærlig engangsbetaling for Pro livet ut.",
+    "standardsEyebrow": "Hver app inkluderer",
+    "standardsTitle": "De samme rolige standardene i hele studioet",
+    "ctaTitle": "Usikker på hvilket verktøy du trenger først?",
+    "ctaBody": "Prøv en av våre gratis nettleserkalkulatorer — ingen registrering, ingen lagrede data.",
+    "ctaSecondary": "Se gratisverktøy"
+  },
+  "toolsPage": {
+    "seo": {
+      "title": "Gratis nettleserverktøy — Kalkulatorer for helse, abonnement og garderobe",
+      "description": "Gratis interaktive kalkulatorer som kjører helt i nettleseren din: blodtrykkssjekk, kostnadskalkulator for abonnementer, prøveperiodekalkulator og pris per bruk."
+    },
+    "eyebrow": "Gratisverktøy",
+    "title": "Nyttige kalkulatorer rett i nettleseren din",
+    "intro": "Ingen registrering, ingen e-postmur, og ingenting du skriver inn blir lagret eller sendt til noen server.",
+    "badges": ["100 % gratis", "Ingen registrering", "Kjører lokalt i nettleseren"],
+    "ctaTitle": "Vil du ha disse verktøyene i lomma?",
+    "ctaBody": "Våre iPhone-apper gir deg påminnelser, lokal logging og ryddig eksport uten reklame og uten konto.",
+    "ctaSecondary": "Se alle apper"
+  },
+  "comparePage": {
+    "seo": {
+      "title": "Appsammenligninger — Ærlige guider uten affiliate-bindinger",
+      "description": "Side-ved-side-sammenligninger av PulseLog, ClosetCraft og Kanso mot skybaserte helseapper, klesskapsapper med abonnement og bankkoblede sporere."
+    },
+    "eyebrow": "Sammenlign",
+    "title": "Ærlige sammenligninger, inkludert når du ikke bør velge oss",
+    "intro": "Hver guide går gjennom pris, personvern, frakoblet bruk og hvor konkurrentene faktisk passer bedre.",
+    "ctaTitle": "Foretrekker du å teste selv først?",
+    "ctaBody": "Alle tre HelpfulBench-appene har rause gratisversjoner — prøv dem på din iPhone uten konto.",
+    "ctaSecondary": "Se apper"
+  },
+  "blogPage": {
+    "seo": {
+      "title": "Blogg — Notater om helse, penger og å eie mindre",
+      "description": "Praktiske, rolige guider fra HelpfulBench: å ta nøyaktige blodtrykksmålinger, rydde opp i glemte abonnementer og bygge en kapselgarderobe."
+    },
+    "eyebrow": "Blogg",
+    "title": "Guider og rolige tanker",
+    "intro": "Praktiske sjekklister for å følge opp helsen, kutte unødvendige abonnementer og få mer bruk ut av klesskapet ditt.",
+    "ctaTitle": "Bygget rundt ekte hverdagsrutiner",
+    "ctaBody": "Utforsk våre tre private iPhone-apper — ingen reklame, ingen konto, betal én gang.",
+    "ctaSecondary": "Se apper"
+  },
+  "aboutPage": {
+    "seo": {
+      "title": "Om HelpfulBench — Slik bygger vi apper",
+      "description": "HelpfulBench er et uavhengig appstudio som lager rolige, lokale iPhone-verktøy uten reklame, uten kontotvang og med ærlig engangsbetaling for Pro."
+    },
+    "eyebrow": "Om oss",
+    "title": "Vi lager liten programvare som respekterer oppmerksomheten din",
+    "intro": "Hver HelpfulBench-app begynner med å lese hundrevis av 1-stjerners og 2-stjerners anmeldelser av hverdagsverktøy — blodtrykkslogger, digitale klesskap og abonnementssporere — for å fikse akkurat det brukerne er lei av.",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Studer ekte klager",
+        "body": "Folk klager sjelden på manglende AI-moteord. De klager på fullskjermsreklame, påtvunget registrering og betalingsmurer på grunnleggende verktøy."
+      },
+      {
+        "step": "02",
+        "title": "Hold alt på enheten",
+        "body": "Apple Vision, SwiftData og HealthKit lar oss kjøre OCR, bakgrunnsfjerning og analyse direkte på din iPhone uten servere."
+      },
+      {
+        "step": "03",
+        "title": "Tilby ærlig eierskap",
+        "body": "Rause gratisnivåer så du får testet den faktiske arbeidsflyten, kombinert med én enkelt engangsbetaling for Pro livet ut med Family Sharing."
+      }
+    ],
+    "promisesTitle": "Våre fire løfter",
+    "appsTitle": "Apper fra studioet vårt",
+    "ctaTitle": "Spørsmål eller tilbakemeldinger?",
+    "ctaBody": "Vi er et uavhengig studio og leser hver melding selv.",
+    "ctaSecondary": "Kontakt oss"
+  },
+  "contactPage": {
+    "seo": {
+      "title": "Kontakt og brukerstøtte — HelpfulBench",
+      "description": "Ta kontakt med HelpfulBench for appstøtte, feilrapporter, rettelser i sammenligninger eller pressehendvendelser."
+    },
+    "eyebrow": "Kontakt",
+    "title": "Snakk direkte med teamet",
+    "intro": "Vi leser hver e-post om brukerstøtte, funksjonsønsker og rettelser personlig, og svarer innen 2 virkedager.",
+    "supportCard": {
+      "title": "Appstøtte og feilrapporter",
+      "body": "Oppgi appnavn, iPhone-modell og iOS-versjon hvis noe ikke stemmer. Ingen konto-ID er nødvendig.",
+      "cta": "Send e-post til support@helpfulbench.com"
+    },
+    "pressCard": {
+      "title": "Rettelser i sammenligninger og presse",
+      "body": "Sett en utdatert konkurrentpris eller funksjon i en av sammenligningene våre, eller skal du skrive en omtale?",
+      "cta": "Send e-post til press@helpfulbench.com"
+    },
+    "selfServiceTitle": "Rask selvhjelp etter app",
+    "needHelpTitle": "Trenger du personlig hjelp?",
+    "needHelpBody": "Send oss en e-post direkte og ta med iPhone-modell og iOS-versjon. Vi svarer innen 2 virkedager.",
+    "emailSupportBtn": "Send e-post til {email}",
+    "lookingForPrivacy": "Leter du etter personverndetaljer?"
+  },
+  "pressPage": {
+    "seo": {
+      "title": "Pressemateriell — HelpfulBench",
+      "description": "Studiopresentasjon, faktaark for appene, prisdetaljer og visuelle profilkoder for journalister og anmeldere som skriver om HelpfulBench."
+    },
+    "eyebrow": "Pressemateriell",
+    "title": "Ressurser for presse og medier",
+    "introPrefix": "Alt journalister, nyhetsbrev og anmeldere trenger for å omtale PulseLog, ClosetCraft og Kanso. Send e-post til",
+    "introSuffix": "for App Store-kampanjekoder eller skjermbilder.",
+    "boilerplateTitle": "Studiopresentasjon",
+    "boilerplateBody": "HelpfulBench er et uavhengig, selvfinansiert iOS-appstudio som lager rolige hverdagsverktøy uten reklame, uten kontotvang og med 100 % lokal lagring på enheten. Utvalget består av PulseLog (blodtrykksdagbok), ClosetCraft (privat digitalt klesskap og antrekksplanlegger) og Kanso (sporing av abonnementer og gratis prøveperioder). Hver app tilbyr et praktisk gratisnivå samt én engangsoppgradering til Livstids-Pro med Family Sharing.",
+    "factsTitle": "Faktaark for appene",
+    "tableHeaders": {
+      "app": "App",
+      "category": "Kategori",
+      "platform": "Plattform",
+      "pricing": "Pris",
+      "highlights": "Høydepunkter"
+    },
+    "brandMarksTitle": "Merkevareelementer og appikoner",
+    "wordmarkTitle": "HelpfulBench-ordmerke",
+    "wordmarkTokens": "Blekk #0F172A · Bakgrunn #F6F8FB",
+    "iconSuffix": "{name}-ikon"
+  },
+  "privacyPage": {
+    "seo": {
+      "title": "Personvernerklæring — HelpfulBench",
+      "description": "HelpfulBench sitt personvernløfte for nettstedet og iOS-appene våre: ingen sporere, ingen tredjeparts informasjonskapsler og lokal lagring på enheten."
+    },
+    "eyebrow": "Personvern",
+    "title": "Personvernerklæring for HelpfulBench",
+    "intro": "Forretningsmodellen vår er enkel: vi selger ryddige iOS-apper, ikke personopplysninger eller annonsevisninger.",
+    "badges": ["Ingen reklame-SDK-er", "Ingen sporingskapsler på dette nettstedet", "Appdata forblir på din iPhone"],
+    "sections": [
+      {
+        "title": "Dette nettstedet og nettleserverktøyene",
+        "body": "helpfulbench.com bruker ingen tredjeparts annonsesporere, atferdsprofileringskoder eller inngripende informasjonskapsler. Alt du skriver inn i våre gratis nettkalkulatorer (blodtrykksmålinger, abonnementer, prøveperiodedatoer eller kleskostnader) kjører lokalt i nettleseren din og slettes når du lukker eller laster inn fanen på nytt."
+      },
+      {
+        "title": "E-postkorrespondanse",
+        "body": "Hvis du sender oss en e-post for brukerstøtte eller pressehendvendelser på support@helpfulbench.com, bruker vi e-postadressen din utelukkende til å svare på meldingen din og deler eller selger den aldri."
+      },
+      {
+        "title": "Egne personvernerklæringer for hver app",
+        "body": "Hver iOS-app har sin egen personvernerklæring for App Store som dekker lokal lagring, skanning med Apple Vision, HealthKit og StoreKit-kjøp:"
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Fant ikke siden",
+    "body": "Lenken kan ha blitt flyttet eller skrevet feil. Du kan utforske appene eller gratisverktøyene våre nedenfor.",
+    "backHome": "Tilbake til forsiden",
+    "browseApps": "Se apper",
+    "freeTools": "Gratisverktøy"
+  },
+  "toolWidgets": {
+    "bloodPressure": {
+      "cats": {
+        "normal": { "label": "Normalt", "sys": "Under 120", "join": "og", "dia": "Under 80" },
+        "elevated": { "label": "Forhøyet", "sys": "120–129", "join": "og", "dia": "Under 80" },
+        "stage1": { "label": "Høyt: Stadium 1", "sys": "130–139", "join": "eller", "dia": "80–89" },
+        "stage2": { "label": "Høyt: Stadium 2", "sys": "140 eller høyere", "join": "eller", "dia": "90 eller høyere" },
+        "crisis": { "label": "Alvorlig (kriseområde)", "sys": "Høyere enn 180", "join": "og/eller", "dia": "Høyere enn 120" }
+      },
+      "chartAria": "Diagram som viser {sys}/{dia} mmHg plottet mot blodtrykkskategorier",
+      "chartAriaDefault": "Diagram over blodtrykkskategorier",
+      "diastolicAxis": "Diastolisk (nedre tall)",
+      "systolicCaption": "Systolisk (øvre tall) på den loddrette aksen, i mmHg",
+      "sysLabel": "Systolisk (øvre)",
+      "diaLabel": "Diastolisk (nedre)",
+      "ageLabel": "Alder (valgfritt)",
+      "mmHg": "mmHg",
+      "yearsUnit": "År",
+      "tableCaption": "Blodtrykkstabell for voksne (18+)",
+      "colCategory": "Kategori",
+      "colSystolic": "Systolisk",
+      "colCombinedWith": "Kombinert med",
+      "colDiastolic": "Diastolisk",
+      "sourceNote": "Kilde: ACC/AHA-retningslinjene fra 2017. Hvis de to tallene faller i ulike kategorier, gjelder den høyeste.",
+      "yourReading": "Din måling",
+      "invalidHint": "Skriv inn begge tallene fra måleren din. Det øvre tallet må være høyere enn det nedre.",
+      "headlineEmpty": "Skriv inn en måling ovenfor for å se kategorien.",
+      "headlineCrisis": "{sys}/{dia} er i alvorlig område. Se etter symptomer nå.",
+      "headlineNormal": "{sys}/{dia} mmHg faller i kategorien {category} for voksne.",
+      "insightCrisis": "Hvis du har brystsmerter, tung pust, ryggsmerter, nummenhet, svakhet, synsforstyrrelser eller vansker med å snakke, ring nødetatene umiddelbart. Ellers venter du fem minutter og måler på nytt; hvis trykket fortsatt er så høyt, kontakt lege med én gang.",
+      "insightSplit": "Det øvre tallet ditt er i kategorien {sCat}, og det nedre tallet er i kategorien {dCat}. Når de er forskjellige, gjelder den høyeste kategorien.",
+      "insightNotDiagnosis": "Én enkelt måling er ingen diagnose. Blodtrykket varierer gjennom dagen, så leger ser på gjennomsnittet av flere målinger tatt på ulike dager.",
+      "insightPosture": "Sitt rolig i fem minutter med støtte i ryggen, føttene flatt på gulvet og mansjetten på bar overarm i hjertehøyde.",
+      "insightChild": "Disse kategoriene gjelder for voksne. Barn og ungdom vurderes med persentiltabeller basert på alder, kjønn og høyde, så rådfør deg med lege.",
+      "insightAdultAge": "De samme kategoriene gjelder for voksne i alle aldre, også ved {age} år. Legen din kan sette et personlig mål basert på helsen din.",
+      "insightTalkDoctor": "Hvis målingene dine jevnlig ligger i dette området, bør du snakke med legen din om hva det betyr for deg."
+    },
+    "subscriptionCalc": {
+      "cycles": {
+        "weekly": "Ukentlig",
+        "monthly": "Månedlig",
+        "quarterly": "Hver 3. måned",
+        "yearly": "Årlig"
+      },
+      "quickAdd": ["Videostrømming", "Musikk", "Skylagring", "Nyheter", "Trening", "VPN", "Spill", "Matkasse"],
+      "examples": ["Videostrømming", "Musikk", "Skylagring", "Nyhetsapp", "Treningsapp", "Bilderedigering"],
+      "colService": "Tjeneste",
+      "colPrice": "Pris",
+      "colBilled": "Faktureres",
+      "colFreeTrial": "Gratis prøveperiode",
+      "serviceNameAria": "Navn på tjeneste {index}",
+      "servicePlaceholder": "f.eks. Videostrømming",
+      "priceAria": "Pris for {name}",
+      "serviceFallback": "Tjeneste {index}",
+      "cycleAria": "Betalingsintervall for {name}",
+      "trialOn": "Prøveperiode",
+      "trialOff": "Ingen prøve",
+      "removeAria": "Fjern {name}",
+      "trialEndsLabel": "Prøveperioden utløper",
+      "convertsSingle": "Går over til betalt om {days} dag",
+      "convertsPlural": "Går over til betalt om {days} dager",
+      "addButton": "Legg til abonnement",
+      "clearAll": "Tøm alt",
+      "resetExample": "Tilbakestill eksempel",
+      "quickAddLabel": "Hurtigtillegg",
+      "youSpendAbout": "Du bruker omtrent",
+      "perYearUnit": "/ år",
+      "emptyHint": "Legg til en tjeneste og prisen for å se totalen.",
+      "monthlyDailyLine": "{monthly} per måned · {daily} per dag",
+      "unnamed": "Uten navn",
+      "trialTag": "prøve",
+      "perYrShort": "{amount}/år",
+      "moreItems": "+ {count} til",
+      "saveTrialsSingle": "Avslutt din {count} prøveperiode før den fornyes og spar {amount} i året.",
+      "saveTrialsPlural": "Avslutt dine {count} prøveperioder før de fornyes og spar {amount} i året.",
+      "mobileSummary": "{monthly}/mnd · {yearly}/år",
+      "headlineEmpty": "Legg til abonnementene dine ovenfor for å se hvor pengene går.",
+      "headlineFull": "Det blir {yearly} i året",
+      "headlineFullWithTrialsSingle": "Det blir {yearly} i året — og {count} prøveperiode utløper i løpet av de neste 30 dagene.",
+      "headlineFullWithTrialsPlural": "Det blir {yearly} i året — og {count} prøveperioder utløper i løpet av de neste 30 dagene.",
+      "insightTrialsSingle": "{count} gratis prøveperiode utløper i løpet av de neste 30 dagene. Hvis den fornyes, utgjør det {amount} ekstra i året.",
+      "insightTrialsPlural": "{count} gratis prøveperioder utløper i løpet av de neste 30 dagene. Hvis de fornyes, utgjør det {amount} ekstra i året.",
+      "insightBiggest": "Din største utgift er {name} på {amount} i året.",
+      "insightUnnamedService": "én tjeneste uten navn",
+      "insightWeekly": "Ukentlig fakturering blir fort dyrt: {weekPrice} i uken tilsvarer {monthPrice} i måneden.",
+      "insightYearly": "Årlige planer fornyes med ett større beløp. Noter datoene så de ikke kommer som en overraskelse.",
+      "insightCheckStatements": "Prisene her er det du har lagt inn. Sjekk App Store og kontoutskrifter for å se om noe mangler."
+    },
+    "freeTrial": {
+      "presets": {
+        "3d": "3 dager",
+        "7d": "7 dager",
+        "14d": "14 dager",
+        "30d": "30 dager",
+        "1m": "1 måned",
+        "custom": "Egendefinerte dager"
+      },
+      "channels": {
+        "apple": {
+          "label": "Apple App Store",
+          "note": "Apple krever at du sier opp minst 24 timer før fornyelsestidspunktet."
+        },
+        "google": {
+          "label": "Google Play",
+          "note": "Si opp minst 24 timer før prøveperioden utløper for å unngå automatisk trekk."
+        },
+        "web": {
+          "label": "Direkte på nettside",
+          "note": "Å si opp én dag før beskytter mot tidssoneoverganger i UTC."
+        }
+      },
+      "serviceLabel": "Navn på tjeneste (valgfritt)",
+      "servicePlaceholder": "f.eks. Strømming eller AI-app",
+      "startDateLabel": "Startdato for prøveperiode",
+      "trialLengthLabel": "Varighet på prøveperiode",
+      "customDaysLabel": "Antall dager",
+      "channelLabel": "Hvor du registrerte deg",
+      "priceLabel": "Pris etter prøveperiode (valgfritt)",
+      "priceHint": "Brukes til å beregne fornyelseskostnad",
+      "priceAria": "Pris etter prøveperiode",
+      "safeCancelDate": "Trygg dato å si opp innen",
+      "safeCancelFallbackLabel": "Trygg oppsigelsesdato",
+      "safeCancelFallbackHint": "Velg startdato for prøveperioden.",
+      "daysFromTodaySingle": "Om {days} dag fra i dag",
+      "daysFromTodayPlural": "Om {days} dager fra i dag",
+      "cancelToday": "Si opp i dag for å unngå fornyelse",
+      "passedDaysAgoSingle": "Utløp for {days} dag siden",
+      "passedDaysAgoPlural": "Utløp for {days} dager siden",
+      "convertsOn": "Prøveperioden går over til betalt",
+      "chargeIfForgotten": "Belastning hvis den glemmes",
+      "downloadIcsBtn": "Last ned kalenderpåminnelse (.ics)",
+      "icsFallbackName": "Gratis prøveperiode",
+      "icsSummary": "Si opp gratis prøveperiode på {name} før den fornyes",
+      "icsDescription": "Prøveperioden utløper {date}. {note}",
+      "fallbackService": "denne prøveperioden",
+      "headlineUrgent": "Si opp {name} med en gang — fornyelsesvinduet er allerede i gang.",
+      "headlineSafe": "Si opp {name} senest {date}.",
+      "insightTimeline": "Prøveperioden starter {startDate} og går automatisk over til betalt {endDate}.",
+      "insightIphoneKeep": "På iPhone beholder du som regel tilgangen frem til prøveperiodens sluttdato selv om du sier opp med én gang — sjekk bekreftelsesskjermen.",
+      "insightAvoidCharge": "Ved å si opp før {cancelBy} unngår du en automatisk belastning på {amount}.",
+      "insightEnterPrice": "Skriv inn prisen etter prøveperioden ovenfor for å se hva det koster å glemme den."
+    },
+    "costPerWear": {
+      "examples": ["Ullkåpe", "Festtopp", "Hverdagssneakers"],
+      "colItem": "Plagg",
+      "colPricePaid": "Betalt pris",
+      "colWearsMonth": "Bruk / måned",
+      "colYearsKept": "År beholdt",
+      "itemFallback": "Plagg {index}",
+      "itemNameAria": "Navn på plagg {index}",
+      "itemPlaceholder": "f.eks. Dongerijakke",
+      "removeAria": "Fjern {name}",
+      "priceAria": "Betalt pris for {name}",
+      "wearsAria": "Antall gangers bruk per måned for {name}",
+      "yearsAria": "Antall år beholdt for {name}",
+      "mobileHint": "Pris · bruk per måned · år beholdt",
+      "addButton": "Legg til plagg",
+      "resetExample": "Tilbakestill eksempel",
+      "tip": "Tips: legg til flere plagg for å sammenligne dem. Velg en rad for å se resultatet.",
+      "thisItem": "Dette plagget",
+      "itemCosts": "{name} koster",
+      "perWearUnit": "per bruk",
+      "wearsSummarySingle": "{wears} gangers bruk over {years} år for {price}",
+      "wearsSummaryPlural": "{wears} gangers bruk over {years} år for {price}",
+      "comparedLabel": "Sammenlignet, lavest pris per bruk først",
+      "unnamed": "Uten navn",
+      "emptyLabel": "Pris per bruk",
+      "emptyHint": "Skriv inn pris og hvor ofte du bruker det.",
+      "mobileSummary": "{name}: {cpw} per bruk",
+      "mobileItemFallback": "Plagg",
+      "headlineEmpty": "Legg til et klesplagg ovenfor for å se prisen per bruk.",
+      "headlineResult": "Kostnaden for {name} blir {cpw} per bruk.",
+      "headlineItemFallback": "plagget",
+      "insightDropBelow1Single": "Bruk det {count} gang til, så faller prisen under $1 per bruk.",
+      "insightDropBelow1Plural": "Bruk det {count} ganger til, så faller prisen under $1 per bruk.",
+      "insightMatchBest": "For å matche {bestName} på {bestCpw} per bruk, må du bruke dette {need} ganger totalt.",
+      "insightBestFallback": "ditt mest lønnsomme plagg",
+      "insightDoubleYears": "Hvis du beholder det i {yearsDouble} år i stedet for {years}, halveres kostnaden til {halfCpw} per bruk.",
+      "insightIgnoreCare": "Pris per bruk tar ikke hensyn til vask, vedlikehold og reparasjoner. Legg til disse i prisen for et mer fullstendig bilde."
+    }
+  }
+}

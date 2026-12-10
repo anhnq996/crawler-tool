@@ -1,0 +1,328 @@
+{
+  "blood-pressure-chart": {
+    "seo": {
+      "title": "Blodtryksskema efter alder og kategoritjek | PulseLog",
+      "description": "Tjek, hvilken blodtrykskategori din måling ligger i, med et tydeligt skema over voksenintervaller og hvad de betyder i enhver alder. Gratis, privat og uden tilmelding."
+    },
+    "breadcrumbLabel": "Blodtryksskema",
+    "title": "Blodtryksskema efter alder og kategoritjek",
+    "titleTail": "",
+    "intro": "Indtast de to tal fra din måler for at se, hvilken kategori målingen ligger i, og hvordan den placerer sig i skemaet.",
+    "badges": ["Gratis", "Ingen tilmelding", "Intet gemmes eller sendes"],
+    "cta": {
+      "title": "Før en blodtryksdagbog, som din læge let kan læse",
+      "body": "PulseLog registrerer målinger på få sekunder, scanner din blodtryksmåler og laver en lægeklar PDF. Dine data bliver på din iPhone.",
+      "points": ["Gratis at hente", "Pro $12.99 én gang", "Ingen reklamer"]
+    },
+    "howTo": {
+      "title": "Sådan tjekker du din blodtrykskategori",
+      "steps": [
+        {
+          "title": "Tag en måling på den rigtige måde",
+          "body": "Sid roligt i fem minutter med støtte til ryggen, fødderne fladt på gulvet og manchetten på din bare overarm i hjertehøjde."
+        },
+        {
+          "title": "Indtast begge tal",
+          "body": "Indtast det systoliske (øverste) og diastoliske (nederste) tal i mmHg. Alder er valgfri."
+        },
+        {
+          "title": "Læs kategorien",
+          "body": "Tjekværktøjet fremhæver den matchende række i skemaet. Hvis dine to tal ligger i forskellige kategorier, gælder den højeste."
+        },
+        {
+          "title": "Se på mønsteret, ikke på ét enkelt tal",
+          "body": "Gentag over flere dage, og del gennemsnittet med din læge. En enkelt måling er ikke en diagnose."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Ændrer normalt blodtryk sig med alderen?",
+          "paragraphs": [
+            "For voksne er kategorierne i dette skema de samme i alle aldre. En måling på 128/76 er “Forhøjet”, uanset om du er 25 eller 75.",
+            "Det gennemsnitlige blodtryk har dog en tendens til at stige med alderen, og din læge kan fastsætte et personligt mål ud fra din alder og dit helbred. Børn og unge vurderes anderledes ved hjælp af percentilkurver baseret på alder, køn og højde."
+          ],
+          "list": []
+        },
+        {
+          "title": "Hvad tallene betyder",
+          "paragraphs": [
+            "Systolisk, det øverste tal, er trykket i pulsårerne, når hjertet slår. Diastolisk, det nederste tal, er trykket mellem hjerteslagene. Begge måles i millimeter kviksølv (mmHg)."
+          ],
+          "list": [
+            "Normalt: under 120 og under 80",
+            "Forhøjet: 120–129 og under 80",
+            "Højt, trin 1: 130–139 eller 80–89",
+            "Højt, trin 2: 140 eller højere, eller 90 eller højere",
+            "Alvorligt: højere end 180 og/eller højere end 120"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Kan min iPhone måle blodtryk?",
+          "a": "Nej. En iPhone kan ikke måle blodtryk af sig selv, og apps, der påstår at kunne gøre det gennem kameraet, er ikke præcise. Du skal bruge en valideret overarmsmanchet. Nogle smartwatches kan advare om mulige tegn på forhøjet blodtryk, men de giver ikke en egentlig måling."
+        },
+        {
+          "q": "Hvilket tal betyder mest, systolisk eller diastolisk?",
+          "a": "Begge dele betyder noget. Kategorien bestemmes af det af tallene, der ligger i det højeste område."
+        },
+        {
+          "q": "Er dette skema anderledes for ældre voksne?",
+          "a": "Kategorierne for voksne er de samme i alle aldre. Din læge kan anbefale et andet personligt mål ud fra dit helbred og eventuelle øvrige sygdomme."
+        },
+        {
+          "q": "Gemmer I mine målinger?",
+          "a": "Nej. Denne side gemmer eller sender intet af det, du indtaster. Genindlæser du siden, ryddes alt."
+        },
+        {
+          "q": "Hvad skal jeg gøre, hvis min måling er meget høj?",
+          "a": "Hvis den er over 180/120, og du har symptomer som brystsmerter, åndenød, rygsmerter, følelsesløshed, svaghed, synsforstyrrelser eller talebesvær, skal du ringe 112. Uden symptomer bør du vente fem minutter og måle igen og kontakte din læge med det samme, hvis den stadig er så høj."
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Medicinsk ansvarsfraskrivelse.",
+      "body": "Dette værktøj er kun til generel information og er ikke lægefaglig rådgivning. Det stiller ingen diagnoser. Kategorierne følger 2017 ACC/AHA-retningslinjerne for voksne og kan afvige fra de mål, din læge sætter for dig. Tal altid med en kvalificeret sundhedsfaglig person om dine målinger. Ved akut nødstilfælde skal du ringe til dit lokale alarmnummer."
+    }
+  },
+  "subscription-cost-calculator": {
+    "seo": {
+      "title": "Beregner til abonnementsudgifter: Hvor meget bruger du reelt? | Kanso",
+      "description": "Gratis beregner til abonnementsudgifter. Tilføj dine streamingtjenester, apps og medlemskaber for at se din reelle månedlige og årlige udgift, og hvilke prøveperioder der snart slutter. Ingen tilmelding."
+    },
+    "breadcrumbLabel": "Beregner til abonnementsudgifter",
+    "title": "Beregner til abonnementsudgifter",
+    "titleTail": "hvor meget bruger du reelt?",
+    "intro": "Tilføj hver tjeneste, dens pris og hvor ofte den opkræves. Dine månedlige og årlige totaler opdateres, mens du taster.",
+    "badges": ["Gratis", "Ingen tilmelding", "Intet gemmes eller sendes"],
+    "cta": {
+      "title": "Få prøvepåmindelser på din iPhone",
+      "body": "Kanso minder dig om det, før gratis prøveperioder overgår til betaling og abonnementer fornyes, så du kun betaler for det, du stadig bruger.",
+      "points": ["Gratis for 5 aktive poster", "Pro $14.99 én gang", "Intet banklogin"]
+    },
+    "howTo": {
+      "title": "Sådan bruger du beregneren til abonnementsudgifter",
+      "steps": [
+        {
+          "title": "Skriv hver fast opkrævning på listen",
+          "body": "Tjek dine App Store-abonnementer, kvitteringer i e-mail og de seneste to måneders kontoudtog."
+        },
+        {
+          "title": "Indtast pris og betalingsinterval",
+          "body": "Vælg ugentligt, månedligt, hver 3. måned eller årligt. Beregneren omregner alt til et månedligt og årligt beløb."
+        },
+        {
+          "title": "Marker gratis prøveperioder",
+          "body": "Slå “Prøveperiode” til, og indtast slutdatoen for at se, hvilke prøveperioder der snart overgår til betaling, og hvad de koster."
+        },
+        {
+          "title": "Beslut, hvad du vil beholde",
+          "body": "Sorter efter dine største udgifter, og opsig alt, hvad du ikke ville tilmelde dig igen i dag."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Hvorfor det er nemt at undervurdere sine abonnementsudgifter",
+          "paragraphs": [
+            "Hver opkrævning ser lille ud for sig, og de falder på forskellige dage og med forskellige intervaller. En ugepris, en årlig fornyelse og et par månedlige apps er svære at lægge sammen i hovedet.",
+            "Gratis prøveperioder gør det endnu værre. Mange overgår automatisk til betaling, medmindre du opsiger før slutdatoen, hvilket er let at glemme."
+          ],
+          "list": []
+        },
+        {
+          "title": "Sådan finder du abonnementer, du har glemt",
+          "paragraphs": ["Et hurtigt tjek afslører som regel mindst én opkrævning, du ikke længere bruger."],
+          "list": [
+            "På iPhone skal du åbne Indstillinger, trykke på dit navn og derefter på Abonnementer.",
+            "Søg i din e-mail efter “kvittering”, “fornyelse” og “prøveperiode”.",
+            "Gennemgå to måneders kontoudtog for tilbagevendende beløb.",
+            "Tjek familie- eller delte planer, som du måske betaler dobbelt for."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Er denne beregner gratis?",
+          "a": "Ja. Den er gratis, kræver ingen tilmelding og kører udelukkende i din browser."
+        },
+        {
+          "q": "Gemmer I det, jeg indtaster?",
+          "a": "Nej. Intet af det, du taster ind, bliver gemt eller sendt nogen steder. Genindlæser du siden, ryddes alt."
+        },
+        {
+          "q": "Hvordan beregner I den månedlige udgift for ugentlige eller årlige planer?",
+          "a": "Ugentlige priser ganges med 52 og divideres med 12. Planer, der opkræves hver 3. måned, divideres med 3, og årlige planer divideres med 12. Den årlige total er den månedlige total ganget med 12."
+        },
+        {
+          "q": "Inkluderer beregneren moms eller afgifter?",
+          "a": "Kun hvis du tager dem med i prisen. Indtast det beløb, du reelt bliver opkrævet, for at få det mest præcise resultat."
+        },
+        {
+          "q": "Hvordan kan jeg blive mindet om det, før en gratis prøveperiode slutter?",
+          "a": "Tilføj en kalenderpåmindelse et par dage før slutdatoen, eller brug en app som Kanso, der minder dig om det, før prøveperioder overgår til betaling og abonnementer fornyes."
+        }
+      ]
+    }
+  },
+  "free-trial-end-date": {
+    "seo": {
+      "title": "Beregner til udløb af gratis prøveperiode: Hvornår bør du opsige? | Kanso",
+      "description": "Find den præcise dato, hvor en gratis prøveperiode på 3 dage, 7 dage, 14 dage eller 1 måned overgår til betaling, samt den sikre frist for opsigelse i Apple App Store eller Google Play."
+    },
+    "breadcrumbLabel": "Beregner til udløb af gratis prøveperiode",
+    "title": "Beregner til udløb af gratis prøveperiode",
+    "titleTail": "find den præcise dag at opsige",
+    "intro": "Indtast, hvornår du startede en prøveperiode, og hvor lang den er. Se betalingsdatoen, den sikre opsigelsesfrist, og hent en kalenderpåmindelse.",
+    "badges": ["Gratis", "Ingen tilmelding", "Intet gemmes eller sendes"],
+    "cta": {
+      "title": "Få besked 3 dage, 24 timer og 2 timer før en prøveperiode trækker penge",
+      "body": "Kanso holder øje med alle gratis prøveperioder på din iPhone og åbner den officielle opsigelsesside med ét tryk. Intet banklogin, ingen konto.",
+      "points": ["Gratis for 5 aktive poster", "Pro $14.99 én gang", "100 % på enheden"]
+    },
+    "howTo": {
+      "title": "Sådan undgår du at blive opkrævet, når en gratis prøveperiode slutter",
+      "steps": [
+        {
+          "title": "Vælg startdato og længde",
+          "body": "Brug den præcise dag, du trykkede Start gratis prøveperiode — også ved 3-dages og 7-dages prøveperioder, som er almindelige i iPhone-apps."
+        },
+        {
+          "title": "Tjek butikkens 24-timers buffer",
+          "body": "Apple App Store og Google Play kræver opsigelse mindst 24 timer før fornyelsestidspunktet."
+        },
+        {
+          "title": "Sæt en påmindelse en dag tidligere",
+          "body": "Hent .ics-kalenderfilen lige ovenfor, eller følg prøveperioderne automatisk i Kanso."
+        },
+        {
+          "title": "Opsig direkte i butikkens indstillinger",
+          "body": "På iPhone skal du åbne Indstillinger, trykke på dit navn og derefter på Abonnementer — at slette et appikon opsiger ikke en prøveperiode."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Hvorfor det ikke opsiger prøveperioden at slette en app",
+          "paragraphs": [
+            "App-abonnementer og prøveperioder styres af dit Apple ID eller din Google-konto, ikke af selve appen på din Hjemmeskærm. Fjerner du appen, fortsætter betalingen.",
+            "Når du opsiger en prøveperiode via iOS Abonnementer, lader de fleste apps dig fortsat bruge prøvefunktionerne frem til den oprindelige slutdato uden at trække penge fra dit kort."
+          ],
+          "list": []
+        },
+        {
+          "title": "24-timers fornyelsesreglen forklaret",
+          "paragraphs": ["Appbutikkernes betalingssystemer sætter fornyelsesopkrævninger i kø op til 24 timer før det klokkeslæt, hvor du tilmeldte dig."],
+          "list": [
+            "Ved en 7-dages prøveperiode startet mandag morgen bør du opsige senest søndag morgen.",
+            "Ved en 3-dages prøveperiode bør du beslutte dig på dag 2, så tidszoneforskelle aldrig overrumpler dig.",
+            "Ved 1-måneds prøveperioder startet den 31. slutter kortere måneder den 28. eller 30."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Opsiger man en gratis prøveperiode ved at slette appen?",
+          "a": "Nej. Du skal opsige i iPhone Indstillinger → dit navn → Abonnementer, i Google Play Abonnementer eller på tjenestens hjemmeside."
+        },
+        {
+          "q": "Hvorfor beder beregneren mig om at opsige en dag før?",
+          "a": "Apples og Googles betalingsregler siger, at du skal opsige mindst 24 timer før prøveperiodens udløb for at være sikker på ikke at blive opkrævet."
+        },
+        {
+          "q": "Mister jeg adgangen med det samme, hvis jeg opsiger straks?",
+          "a": "I Apple App Store og Google Play beholder du næsten altid adgangen frem til prøveperiodens slutdato. Enkelte direkte hjemmesider lukker adgangen med det samme, så tjek bekræftelsesskærmen ved opsigelse."
+        },
+        {
+          "q": "Gemmer I de prøvedatoer, jeg indtaster her?",
+          "a": "Nej. Alt kører i din browser, og intet sendes til en server."
+        }
+      ]
+    }
+  },
+  "cost-per-wear-calculator": {
+    "seo": {
+      "title": "Beregner til pris pr. brug: Er det pengene værd? | ClosetCraft",
+      "description": "Gratis beregner til pris pr. brug. Indtast, hvad du betalte, hvor ofte du bruger tøjet, og hvor længe du beholder det, for at se den reelle pris pr. gang. Sammenlign tøj side om side."
+    },
+    "breadcrumbLabel": "Beregner til pris pr. brug",
+    "title": "Beregner til pris pr. brug",
+    "titleTail": "hvad koster hvert stykke tøj reelt?",
+    "intro": "Indtast prisen, hvor ofte du bruger det, og hvor længe du regner med at beholde det. Tilføj flere dele for at sammenligne dem.",
+    "badges": ["Gratis", "Ingen tilmelding", "Intet gemmes eller sendes"],
+    "cta": {
+      "title": "Se prisen pr. brug for hele din garderobe",
+      "body": "ClosetCraft holder styr på, hvad du tager på, og planlægger outfits ud fra tøj, du allerede ejer, så du får mere ud af hvert stykke tøj.",
+      "points": ["Gratis op til 60 dele", "Pro $19.99 én gang", "Ingen reklamer"]
+    },
+    "howTo": {
+      "title": "Sådan beregner du pris pr. brug",
+      "steps": [
+        {
+          "title": "Indtast den pris, du betalte",
+          "body": "Brug det faktiske beløb, eventuelt inklusive tilretninger, hvis du vil have det fulde billede."
+        },
+        {
+          "title": "Vurder, hvor ofte du bruger det",
+          "body": "Tænk på en typisk måned. En sæsonjakke bruges måske i gennemsnit 4 til 8 gange om måneden set over hele året."
+        },
+        {
+          "title": "Vælg, hvor mange år du beholder det",
+          "body": "Vær realistisk. Velsyede basisting holder ofte i flere år; hurtige trendkøb gør måske ikke."
+        },
+        {
+          "title": "Sammenlign delene",
+          "body": "Tilføj flere stykker tøj for at se, hvilke der giver mest værdi, og hvilke der skal ind i flere outfits."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Formlen for pris pr. brug",
+          "paragraphs": [
+            "Pris pr. brug er prisen divideret med det samlede antal gange, du tager tøjet på. Denne beregner anslår det samlede antal ganges brug som brug pr. måned × 12 × år beholdt.",
+            "For eksempel bliver en frakke til $180 brugt 8 gange om måneden i 4 år taget på cirka 384 gange, eller omkring $0.47 pr. brug. En top til $40 brugt én gang om måneden i et år koster omkring $3.33 pr. brug."
+          ],
+          "list": []
+        },
+        {
+          "title": "Sådan sænker du din pris pr. brug",
+          "paragraphs": ["Det billigste stykke tøj er ofte det, du allerede ejer og bruger tit."],
+          "list": [
+            "Byg nye outfits omkring dele, du sjældent tager på.",
+            "Pas på dit tøj, så det holder længere: vask ved lav temperatur, lufttør og reparer i tide.",
+            "Før du køber noget nyt, så spørg dig selv, hvor mange gange du realistisk vil gå med det.",
+            "Vælg alsidige farver og snit, der passer til det, du allerede har."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Hvad er en god pris pr. brug?",
+          "a": "Det afhænger af dit budget og typen af tøj. Det giver mere mening at sammenligne delene i din egen garderobe end at sigte efter et fast tal."
+        },
+        {
+          "q": "Skal jeg regne rens og reparationer med?",
+          "a": "Det kan du godt. Læg de udgifter til prisen for et mere retvisende tal. Beregneren bruger den pris, du indtaster."
+        },
+        {
+          "q": "Er et dyrere stykke tøj altid et bedre køb?",
+          "a": "Nej. Det giver kun bedre værdi, hvis du bruger det nok. Brug sammenligningen til at se, hvor mange ganges brug et stykke tøj skal op på for at matche et andet."
+        },
+        {
+          "q": "Gemmer I mine tøjdele?",
+          "a": "Nej. Intet gemmes eller sendes. Genindlæser du siden, ryddes din liste."
+        },
+        {
+          "q": "Hvordan kan jeg spore brug automatisk?",
+          "a": "Apps som ClosetCraft lader dig logge outfits, efterhånden som du går med dem, så pris pr. brug opdaterer sig selv over tid."
+        }
+      ]
+    }
+  }
+}

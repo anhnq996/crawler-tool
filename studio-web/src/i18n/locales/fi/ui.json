@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "defaultTitle": "HelpfulBench — Rauhalliset, yksityiset iOS-sovellukset kertamaksulla",
+    "titleTemplate": "%s | HelpfulBench",
+    "description": "HelpfulBench tekee rauhallisia ja yksityisiä iPhone-sovelluksia: PulseLog, ClosetCraft ja Kanso. Ei mainoksia, ei tilejä, tiedot pysyvät laitteellasi ja maksat vain kerran."
+  },
+  "nav": {
+    "apps": "Sovellukset",
+    "freeTools": "Ilmaiset työkalut",
+    "blog": "Blogi",
+    "compare": "Vertaile",
+    "getTheApps": "Hanki sovellukset",
+    "openMenu": "Avaa valikko",
+    "closeMenu": "Sulje valikko",
+    "homeAria": "HelpfulBench etusivu",
+    "primaryAria": "Päävalikko",
+    "primaryMobileAria": "Mobiilipäävalikko"
+  },
+  "lang": {
+    "switchLabel": "Kieli",
+    "searchPlaceholder": "Etsi kieltä…",
+    "noResults": "Vastaavaa kieltä ei löytynyt",
+    "countLabel": "{count} kieltä"
+  },
+  "common": {
+    "home": "Etusivu",
+    "apps": "Sovellukset",
+    "freeTools": "Ilmaiset työkalut",
+    "blog": "Blogi",
+    "compare": "Vertailu",
+    "about": "Tietoa meistä",
+    "privacy": "Tietosuoja",
+    "pressKit": "Mediapaketti",
+    "contact": "Yhteystiedot",
+    "components": "Komponentit",
+    "support": "Tuki",
+    "breadcrumbAria": "Murupolku",
+    "learnMore": "Lue lisää",
+    "learnMoreAbout": "sovelluksesta {name}",
+    "allApps": "Kaikki sovellukset",
+    "allFreeTools": "Kaikki ilmaiset työkalut",
+    "allPosts": "Kaikki artikkelit",
+    "allComparisons": "Kaikki vertailut",
+    "updated": "Päivitetty {date}",
+    "fromApp": "Sovellukselta {name}",
+    "freeToolFrom": "Ilmainen työkalu sovellukselta {name}",
+    "appForIphone": "{name} iPhonelle",
+    "appPrivacyPolicy": "{name} – Tietosuojakäytäntö",
+    "appSupportFaq": "{name} – Tuki ja UKK",
+    "appSupport": "{name} – Tuki",
+    "backToApp": "Takaisin sovellukseen {name}",
+    "visitAppSupport": "Siirry sovelluksen {name} tukeen",
+    "readAppPrivacy": "Lue sovelluksen {name} tietosuojakäytäntö",
+    "faqBackupRestore": "UKK, varmuuskopiot ja palautus",
+    "onThisPage": "Tällä sivulla",
+    "contents": "Sisältö",
+    "faqTitle": "Usein kysytyt kysymykset",
+    "moreFromBlog": "Lisää blogista",
+    "moreFreeTools": "Lisää ilmaisia työkaluja",
+    "byHelpfulBench": "Tekijä: HelpfulBench",
+    "published": "Julkaistu",
+    "lastUpdated": "Viimeksi päivitetty: {date}",
+    "freeProOnce": "Ilmainen · Pro kertamaksulla",
+    "payOnce": "Maksa kerran",
+    "familySharing": "Family Sharing",
+    "downloadOnThe": "Lataa",
+    "appStore": "App Storesta",
+    "noAds": "Ei mainoksia",
+    "noAccount": "Ei tiliä",
+    "onDevice": "Laitteella",
+    "dataStaysOnDevice": "Tiedot pysyvät laitteella",
+    "principlesAria": "Sovelluksen {name} periaatteet",
+    "disclaimerAria": "Vastuuvapauslauseke",
+    "resourcesAria": "Sovelluksen {name} resurssit",
+    "getAppAria": "Hanki {name}",
+    "bestFor": "Parhaiten sopii:",
+    "pros": "Plussat",
+    "cons": "Miinukset",
+    "trademarksTitle": "Tavaramerkit.",
+    "shortVerdict": "Lyhyt arvio",
+    "tldr": "TL;DR",
+    "howWeCompared": "Näin vertailimme",
+    "lastReviewed": "Viimeksi tarkistettu",
+    "method": "Menetelmä",
+    "disclosure": "Sidonnaisuudet",
+    "sources": "Lähteet",
+    "spottedOutOfDate": "Huomasitko vanhentunutta tietoa?",
+    "theProblem": "Ongelma",
+    "theFix": "Ratkaisu",
+    "prevScreenshots": "Edelliset kuvakaappaukset",
+    "nextScreenshots": "Seuraavat kuvakaappaukset",
+    "screenshotPosition": "Kuvakaappauksen sijainti",
+    "goToScreenshot": "Siirry kuvakaappaukseen {index}: {title}",
+    "allCategories": "Kaikki",
+    "originalInEnglish": "Artikkeli englanniksi",
+    "filterPostsAria": "Suodata artikkelit kategorian mukaan",
+    "ratingsCount": "{count} arviota",
+    "ratedOutOfFive": "Arvosana {rating} / 5",
+    "ratedOutOfFiveCount": "Arvosana {rating} / 5 ({count} App Store -arviota)",
+    "whatThisMeans": "Mitä tämä tarkoittaa",
+    "vs": "vs.",
+    "iosMinVersion": "iPhone (iOS 17+)",
+    "freePlusLifetime": "Ilmainen + {price} Elinikäinen Pro",
+    "accentLabel": "Korostusväri {accent}",
+    "categoryLabels": {
+      "Health": "Terveys",
+      "Lifestyle": "Elämäntyyli",
+      "Finance": "Talous",
+      "Money": "Raha",
+      "Style": "Tyyli"
+    }
+  },
+  "footer": {
+    "tagline": "Rauhallisia, yksityisiä iOS-sovelluksia kertamaksulla. Ei mainoksia, ei tilejä, eivätkä tietosi koskaan poistu laitteeltasi.",
+    "columns": {
+      "apps": "Sovellukset",
+      "freeTools": "Ilmaiset työkalut",
+      "compare": "Vertaile",
+      "studio": "Studio"
+    },
+    "allTools": "Kaikki työkalut",
+    "allComparisons": "Kaikki vertailut",
+    "compareLinks": {
+      "kanso": "Bobby & Rocket Money -vaihtoehto",
+      "pulselog": "PulseLog vs. pilvipohjaiset terveyssovellukset",
+      "closetcraft": "ClosetCraft vs. tilauspohjaiset vaatekaappisovellukset"
+    },
+    "copyright": "© 2026 HelpfulBench. Itsenäinen ja omarahoitteinen.",
+    "noTrackers": "Tämä sivusto ei käytä seuraimia tai kolmannen osapuolen evästeitä."
+  },
+  "brandValues": {
+    "ads": {
+      "title": "Ei koskaan mainoksia",
+      "body": "Mikään ei kilpaile huomiostasi. Sovellus on koko tuote."
+    },
+    "account": {
+      "title": "Ei tiliä",
+      "body": "Avaa sovellus ja aloita. Ei sähköpostia, ei salasanaa, ei kirjautumispakkoa."
+    },
+    "device": {
+      "title": "Tiedot pysyvät laitteella",
+      "body": "Merkintäsi elävät iPhonessasi. Emme koskaan näe, myy tai synkronoi niitä."
+    },
+    "price": {
+      "title": "Maksa kerran",
+      "body": "Yksi rehellinen hinta. Ei tilauksia, ei huomaamatta uusiutuvia kokeilujaksoja."
+    }
+  },
+  "apps": {
+    "pulselog": {
+      "category": "Terveys",
+      "short": "Verenpainepäiväkirja",
+      "tagline": "Kirjaa verenpaine sekunneissa ja näe trendit, joita lääkärisi voi lukea.",
+      "description": "Tallenna mittaukset, lisää muistiinpanot ja vie siisti PDF lääkärikäyntiä varten. Kaikki tallennetaan iPhonellesi, ei koskaan palvelimelle."
+    },
+    "closetcraft": {
+      "category": "Elämäntyyli",
+      "short": "Digitaalinen vaatekaappi ja asusuunnittelija",
+      "tagline": "Muuta omistamasi vaatteet asuiksi, joita todella käytät.",
+      "description": "Luetteloi vaatekaappisi, kokoa asukokonaisuuksia ja löydä uudelleen unohtamasi vaatteet. Vaatekaappisi pysyy yksityisenä."
+    },
+    "kanso": {
+      "category": "Talous",
+      "short": "Tilausten ja ilmaisten kokeilujen seuranta",
+      "tagline": "Nappaa jokainen uusiminen ja ilmainen kokeilu ennen kuin sinulta veloitetaan.",
+      "description": "Lisää tilaukset käsin, saa muistutus ennen jokaista uusimista ja näe, kuinka paljon säästät peruuttamalla. Ei pankkitunnuksia.",
+      "highlightLabel": "Seuraa säästöjä"
+    }
+  },
+  "toolsMeta": {
+    "blood-pressure-chart": {
+      "title": "Verenpainetaulukko ja -luokittelija",
+      "body": "Katso selkeistä viitearvoista, mihin luokkaan mittauksesi kuuluu."
+    },
+    "subscription-cost-calculator": {
+      "title": "Tilausten kustannuslaskuri",
+      "body": "Laske yhteen, paljonko tilauksesi todella maksavat vuodessa."
+    },
+    "free-trial-end-date": {
+      "title": "Ilmaisen kokeilun päättymispäivälaskuri",
+      "body": "Selvitä tarkka päivä, jolloin kokeilu muuttuu maksulliseksi ja milloin se kannattaa peruuttaa."
+    },
+    "cost-per-wear-calculator": {
+      "title": "Käyttökertahinnan laskuri",
+      "body": "Selvitä, mitkä vaatteet todella ansaitsevat paikkansa kaapissasi."
+    }
+  },
+  "home": {
+    "seo": {
+      "title": "HelpfulBench: rauhalliset, yksityiset iOS-sovellukset kertamaksulla",
+      "description": "HelpfulBench tekee rauhallisia ja yksityisiä iPhone-sovelluksia: PulseLog, ClosetCraft ja Kanso. Ei mainoksia, ei tilejä, tiedot pysyvät laitteellasi ja maksat vain kerran."
+    },
+    "heroBadge": "Itsenäinen iOS-studio",
+    "heroTitle": "Rauhalliset, yksityiset sovellukset, jotka kunnioittavat sinua",
+    "heroSubtitle": "Ei mainoksia. Ei tilejä. Maksa kerran.",
+    "seeOurApps": "Katso sovelluksemme",
+    "whyWeBuild": "Miksi rakennamme näin",
+    "appsSection": {
+      "eyebrow": "Sovelluksemme",
+      "title": "Kolme pientä sovellusta arjen asioihin",
+      "intro": "Jokainen hoitaa yhden tehtävän hyvin, toimii ilman nettiä ja maksaa vähemmän kuin parin kuukauden tyypillinen tilaus.",
+      "action": "Kaikki sovellukset"
+    },
+    "whySection": {
+      "eyebrow": "Miksi sovelluksemme",
+      "title": "Ohjelmisto, joka pysyy pois tieltäsi",
+      "intro": "Kolme lupausta kaiken tekemämme taustalla.",
+      "pillars": [
+        {
+          "title": "Yksityinen alusta alkaen",
+          "body": "Merkintäsi pysyvät iPhonessasi. Tiliä ei tarvitse luoda, eikä yksikään palvelimemme koskaan näe tietojasi.",
+          "points": ["Ei rekisteröitymistä tai sähköpostia", "Ei analytiikkaa tai seuraimia", "Valinnainen Face ID -lukitus"]
+        },
+        {
+          "title": "Maksa kerran",
+          "body": "Yksi rehellinen hinta App Storessa. Kaikki päivitykset sisältyvät, ja tarjolla on maksuton alkuversio sekä elinikäinen Pro-vaihtoehto.",
+          "points": ["Family Sharing sisältyy", "Ilmaiset päivitykset ikuisesti", "Ei pakotettuja tilauksia"]
+        },
+        {
+          "title": "Tehty todellisiin ongelmiin",
+          "body": "Jokainen sovellus sai alkunsa arjen turhautumisesta, jota tutkimme tuhansista käyttäjäarvosteluista, ja keskittyy ratkaisemaan juuri sen.",
+          "points": ["Kirjaa sekunneissa", "Toimii täysin offline-tilassa", "Vie tietosi milloin tahansa"]
+        }
+      ]
+    },
+    "toolsSection": {
+      "eyebrow": "Ilmaiset työkalut",
+      "title": "Kätevät työkalut suoraan selaimessasi",
+      "intro": "Nopeat laskurit ja taulukot terveyteen, rahaan ja vaatekaappiin liittyviin kysymyksiin. Ei rekisteröitymistä, eikä mitään tallenneta.",
+      "action": "Kaikki ilmaiset työkalut"
+    },
+    "blogSection": {
+      "eyebrow": "Blogista",
+      "title": "Ajatuksia terveydestä, rahasta ja vähemmän omistamisesta",
+      "action": "Kaikki artikkelit"
+    }
+  },
+  "appsPage": {
+    "seo": {
+      "title": "iPhone-sovelluksemme — PulseLog, ClosetCraft & Kanso",
+      "description": "Tutustu kaikkiin HelpfulBenchin rauhallisiin, yksityisiin iPhone-sovelluksiin: PulseLog-verenpainepäiväkirja, ClosetCraft-vaatekaappi ja Kanso-tilausten seuranta."
+    },
+    "eyebrow": "iPhone-sovellukset",
+    "title": "Kolme keskittynyttä sovellusta ilman mainoksia tai tilejä",
+    "intro": "Jokainen sovellus alkaa maksuttomana versiona oikean arjen kokeiluun, tallentaa kaiken iPhonellesi ja tarjoaa rehellisen elinikäisen Pro-kertamaksun.",
+    "standardsEyebrow": "Jokainen sovellus sisältää",
+    "standardsTitle": "Samat rauhalliset periaatteet koko studiossamme",
+    "ctaTitle": "Etkö ole varma, minkä työkalun tarvitset ensin?",
+    "ctaBody": "Kokeile ilmaisia selainlaskureitamme — ei rekisteröitymistä, ei tallennettavia tietoja.",
+    "ctaSecondary": "Selaa ilmaisia työkaluja"
+  },
+  "toolsPage": {
+    "seo": {
+      "title": "Ilmaiset selaintyökalut — Terveys-, tilaus- ja vaatekaappilaskurit",
+      "description": "Ilmaiset interaktiiviset laskurit suoraan selaimessa: verenpaineluokittelija, tilausten kustannuslaskuri, ilmaisen kokeilun päättymispäivälaskuri ja käyttökertahinnan laskuri."
+    },
+    "eyebrow": "Ilmaiset työkalut",
+    "title": "Kätevät laskurit suoraan selaimessasi",
+    "intro": "Ei rekisteröitymistä, ei sähköpostimuuria, eikä mitään syöttämääsi tallenneta tai lähetetä palvelimelle.",
+    "badges": ["100 % ilmainen", "Ei rekisteröitymistä", "Toimii offline-tilassa selaimessasi"],
+    "ctaTitle": "Haluatko nämä työkalut taskuusi?",
+    "ctaBody": "iPhone-sovelluksemme tuovat mukanasi muistutukset, offline-lokit ja siistit viennit ilman mainoksia ja tilejä.",
+    "ctaSecondary": "Katso kaikki sovellukset"
+  },
+  "comparePage": {
+    "seo": {
+      "title": "Sovellusvertailut — Rehelliset oppaat ilman mainoslinkkejä",
+      "description": "Rinnakkaiset vertailut PulseLog-, ClosetCraft- ja Kanso-sovelluksista verrattuna pilvipohjaisiin terveyssovelluksiin, tilausvaatekaappeihin ja pankkitunnuksia vaativiin seurantoihin."
+    },
+    "eyebrow": "Vertaile",
+    "title": "Rehelliset vertailut — myös silloin kun me emme ole paras valinta",
+    "intro": "Jokainen opas käy läpi hinnoittelun, tietosuojan, offline-tuen ja tilanteet, joissa kilpailija sopii aidosti paremmin.",
+    "ctaTitle": "Kokeiletko mieluummin itse käytännössä?",
+    "ctaBody": "Kaikissa kolmessa HelpfulBench-sovelluksessa on reilut ilmaisversiot — kokeile iPhonellasi täysin ilman tiliä.",
+    "ctaSecondary": "Selaa sovelluksia"
+  },
+  "blogPage": {
+    "seo": {
+      "title": "Blogi — Ajatuksia terveydestä, rahasta ja vähemmän omistamisesta",
+      "description": "Käytännönläheiset ja rauhalliset oppaat HelpfulBenchiltä: tarkan verenpainemittauksen tekeminen, unohdettujen tilausten karsiminen ja kapselivaatekaapin rakentaminen."
+    },
+    "eyebrow": "Blogi",
+    "title": "Oppaita ja rauhallisia ajatuksia",
+    "intro": "Käytännölliset tarkistuslistat terveyden seurantaan, turhien tilausten karsimiseen ja vaatteiden monipuolisempaan käyttöön.",
+    "ctaTitle": "Rakennettu arjen oikeiden rutiinien ympärille",
+    "ctaBody": "Tutustu kolmeen yksityiseen iPhone-sovellukseemme — ei mainoksia, ei tilejä, maksa kerran.",
+    "ctaSecondary": "Selaa sovelluksia"
+  },
+  "aboutPage": {
+    "seo": {
+      "title": "Tietoa HelpfulBenchistä — Näin rakennamme sovelluksia",
+      "description": "HelpfulBench on itsenäinen sovellusstudio, joka tekee rauhallisia, laitteella toimivia iPhone-työkaluja ilman mainoksia, pakollisia tilejä ja rehellisellä Pro-kertamaksulla."
+    },
+    "eyebrow": "Tietoa meistä",
+    "title": "Rakennamme pieniä ohjelmistoja, jotka kunnioittavat huomiotasi",
+    "intro": "Jokainen HelpfulBench-sovellus alkaa lukemalla satoja 1 ja 2 tähden arvosteluja arkisista hyötyohjelmista — verenpainelokeista, digitaalisista vaatekaapeista ja tilausseurannoista — jotta voimme korjata juuri ne asiat, joihin käyttäjät ovat kyllästyneet.",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Tutki todellisia valituksia",
+        "body": "Ihmiset valittavat harvoin puuttuvista tekoälymuotisanoista. He valittavat koko näytön mainoksista, pakollisista rekisteröitymisistä ja perustoimintojen maksumuureista."
+      },
+      {
+        "step": "02",
+        "title": "Pidä kaikki laitteella",
+        "body": "Apple Vision, SwiftData ja HealthKit mahdollistavat tekstintunnistuksen, taustan poiston ja analytiikan suoraan iPhonessasi ilman yhtäkään palvelinta."
+      },
+      {
+        "step": "03",
+        "title": "Tarjoa rehellinen omistus",
+        "body": "Reilut ilmaisversiot oikean työnkulun testaamiseen sekä yksi kertamaksullinen elinikäinen Pro-avaus, johon kuuluu Family Sharing."
+      }
+    ],
+    "promisesTitle": "Neljä lupaustamme",
+    "appsTitle": "Studiomme sovellukset",
+    "ctaTitle": "Kysymyksiä tai palautetta?",
+    "ctaBody": "Olemme itsenäinen studio ja luemme jokaisen viestin itse.",
+    "ctaSecondary": "Ota yhteyttä"
+  },
+  "contactPage": {
+    "seo": {
+      "title": "Yhteystiedot ja tuki — HelpfulBench",
+      "description": "Ota yhteyttä HelpfulBenchiin sovellustuen, vikailmoitusten, vertailukorjausten tai lehdistötiedustelujen tiimoilta."
+    },
+    "eyebrow": "Yhteystiedot",
+    "title": "Keskustele suoraan tiimin kanssa",
+    "intro": "Luemme henkilökohtaisesti jokaisen tukiviestin, ominaisuustoiveen ja vertailukorjauksen ja vastaamme 2 arkipäivän kuluessa.",
+    "supportCard": {
+      "title": "Sovellustuki ja vikailmoitukset",
+      "body": "Mainitse sovelluksen nimi, iPhone-mallisi ja iOS-versiosi, jos jokin näyttää olevan pielessä. Tilitunnusta ei tarvita.",
+      "cta": "Lähetä sähköpostia: support@helpfulbench.com"
+    },
+    "pressCard": {
+      "title": "Vertailukorjaukset ja lehdistö",
+      "body": "Huomasitko vertailuoppaassamme vanhentuneen kilpailijan hinnan tai ominaisuuden, vai oletko kirjoittamassa arvostelua?",
+      "cta": "Lähetä sähköpostia: press@helpfulbench.com"
+    },
+    "selfServiceTitle": "Nopea itsepalvelutuki sovelluksittain",
+    "needHelpTitle": "Tarvitsetko henkilökohtaista apua?",
+    "needHelpBody": "Lähetä meille suoraan sähköpostia ja mainitse iPhone-mallisi sekä iOS-versiosi. Vastaamme 2 arkipäivän kuluessa.",
+    "emailSupportBtn": "Lähetä sähköpostia osoitteeseen {email}",
+    "lookingForPrivacy": "Etsitkö tietosuojatietoja?"
+  },
+  "pressPage": {
+    "seo": {
+      "title": "Mediapaketti — HelpfulBench",
+      "description": "Studion esittelyteksti, sovellusten faktatiedot, hinnoittelutiedot ja visuaalisen ilmeen elementit toimittajille ja arvostelijoille."
+    },
+    "eyebrow": "Mediapaketti",
+    "title": "Lehdistö- ja mediamateriaalit",
+    "introPrefix": "Kaikki mitä toimittajat, uutiskirjeet ja arvostelijat tarvitsevat PulseLog-, ClosetCraft- ja Kanso-sovellusten käsittelyyn. Lähetä sähköpostia osoitteeseen",
+    "introSuffix": "saadaksesi App Store -promokoodeja tai kuvakaappauksia.",
+    "boilerplateTitle": "Studion esittely",
+    "boilerplateBody": "HelpfulBench on itsenäinen, omarahoitteinen iOS-sovellusstudio, joka rakentaa rauhallisia arjen apuohjelmia ilman mainoksia, ilman pakollisia tilejä ja 100 % laitteella tapahtuvalla tallennuksella. Valikoimaan kuuluvat PulseLog (verenpainepäiväkirja), ClosetCraft (yksityinen digitaalinen vaatekaappi ja asusuunnittelija) sekä Kanso (tilausten ja ilmaisten kokeilujen seuranta). Jokaisessa sovelluksessa on käytännöllinen ilmaisversio sekä kertamaksullinen Elinikäinen Pro -päivitys Family Sharing -tuella.",
+    "factsTitle": "Sovellusten faktataulukko",
+    "tableHeaders": {
+      "app": "Sovellus",
+      "category": "Kategoria",
+      "platform": "Alusta",
+      "pricing": "Hinnoittelu",
+      "highlights": "Kohokohdat"
+    },
+    "brandMarksTitle": "Brändimerkit ja sovelluskuvakkeet",
+    "wordmarkTitle": "HelpfulBench-sanamerkki",
+    "wordmarkTokens": "Ink #0F172A · Canvas #F6F8FB",
+    "iconSuffix": "{name}-kuvake"
+  },
+  "privacyPage": {
+    "seo": {
+      "title": "Tietosuojakäytäntö — HelpfulBench",
+      "description": "HelpfulBenchin tietosuojalupaus verkkosivustollemme ja iOS-sovelluksillemme: ei seuraimia, ei kolmannen osapuolen evästeitä ja laitekohtainen tallennus."
+    },
+    "eyebrow": "Tietosuoja",
+    "title": "HelpfulBench-tietosuojakäytäntö",
+    "intro": "Liiketoimintamallimme on yksinkertainen: myymme selkeitä iOS-sovelluksia emmekä henkilötietoja tai mainosnäyttöjä.",
+    "badges": ["Ei mainos-SDK:ita", "Ei seurantaevästeitä tällä sivustolla", "Sovellusmerkinnät pysyvät iPhonessasi"],
+    "sections": [
+      {
+        "title": "Tämä verkkosivusto ja selaintyökalut",
+        "body": "helpfulbench.com ei käytä kolmannen osapuolen mainosseuraimia, käyttäytymisen profilointiskriptejä tai tungettelevia evästeitä. Kaikki ilmaisiin verkkolaskureihimme syöttämäsi tiedot (verenpainelukemat, tilaukset, kokeilupäivät tai vaatekustannukset) käsitellään paikallisesti selaimessasi ja tyhjennetään, kun suljet tai päivität välilehden."
+      },
+      {
+        "title": "Sähköpostikirjeenvaihto",
+        "body": "Jos lähetät meille tuki- tai lehdistöviestin osoitteeseen support@helpfulbench.com, käytämme sähköpostiosoitettasi ainoastaan viestiisi vastaamiseen emmekä koskaan jaa tai myy sitä."
+      },
+      {
+        "title": "Sovelluskohtaiset tietosuojakäytännöt",
+        "body": "Jokaisella iOS-sovelluksella on oma App Store -tietosuojakäytäntönsä, joka kattaa laitteella säilytyksen, Apple Vision -skannauksen, HealthKitin ja StoreKit-ostot:"
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Sivua ei löytynyt",
+    "body": "Linkki on saattanut siirtyä tai siinä voi olla kirjoitusvirhe. Voit tutustua sovelluksiimme tai ilmaisiin työkaluihimme alla.",
+    "backHome": "Takaisin etusivulle",
+    "browseApps": "Selaa sovelluksia",
+    "freeTools": "Ilmaiset työkalut"
+  },
+  "toolWidgets": {
+    "bloodPressure": {
+      "cats": {
+        "normal": { "label": "Normaali", "sys": "Alle 120", "join": "ja", "dia": "Alle 80" },
+        "elevated": { "label": "Koholla", "sys": "120–129", "join": "ja", "dia": "Alle 80" },
+        "stage1": { "label": "Korkea: vaihe 1", "sys": "130–139", "join": "tai", "dia": "80–89" },
+        "stage2": { "label": "Korkea: vaihe 2", "sys": "140 tai enemmän", "join": "tai", "dia": "90 tai enemmän" },
+        "crisis": { "label": "Vakava (kriisiraja)", "sys": "Yli 180", "join": "ja/tai", "dia": "Yli 120" }
+      },
+      "chartAria": "Kaavio, joka näyttää lukeman {sys}/{dia} mmHg sijoitettuna verenpaineluokkiin",
+      "chartAriaDefault": "Verenpaineluokkien kaavio",
+      "diastolicAxis": "Diastolinen (alapaine)",
+      "systolicCaption": "Systolinen (yläpaine) pystyakselilla, yksikkö mmHg",
+      "sysLabel": "Systolinen (yläpaine)",
+      "diaLabel": "Diastolinen (alapaine)",
+      "ageLabel": "Ikä (valinnainen)",
+      "mmHg": "mmHg",
+      "yearsUnit": "Vuotta",
+      "tableCaption": "Aikuisten verenpainetaulukko (18+)",
+      "colCategory": "Luokka",
+      "colSystolic": "Systolinen",
+      "colCombinedWith": "Yhdistettynä",
+      "colDiastolic": "Diastolinen",
+      "sourceNote": "Lähde: vuoden 2017 ACC/AHA-suosituksen luokat. Jos kaksi lukua osuu eri luokkiin, korkeampi luokka määrää tuloksen.",
+      "yourReading": "Sinun lukemasi",
+      "invalidHint": "Syötä molemmat luvut mittaristasi. Yläpaineen tulee olla suurempi kuin alapaineen.",
+      "headlineEmpty": "Syötä mittaus ylle nähdäksesi sen luokan.",
+      "headlineCrisis": "{sys}/{dia} on vakavalla alueella. Tarkista oireet heti.",
+      "headlineNormal": "{sys}/{dia} mmHg kuuluu aikuisilla luokkaan {category}.",
+      "insightCrisis": "Jos sinulla on rintakipua, hengenahdistusta, selkäkipua, puutumista, heikkoutta, näköhäiriöitä tai puhevaikeuksia, soita hätänumeroon heti. Muussa tapauksessa odota viisi minuuttia ja mittaa uudelleen; jos lukema on edelleen näin korkea, ota heti yhteyttä lääkäriin.",
+      "insightSplit": "Yläpaineesi kuuluu luokkaan {sCat} ja alapaineesi luokkaan {dCat}. Kun ne eroavat toisistaan, korkeampi luokka on määräävä.",
+      "insightNotDiagnosis": "Yksi mittaus ei ole diagnoosi. Verenpaine vaihtelee päivän mittaan, joten lääkärit tarkastelevat useiden eri päivinä tehtyjen mittausten keskiarvoa.",
+      "insightPosture": "Istu rauhassa viisi minuuttia selkä tuettuna ja jalat lattialla, mansetti paljaalla olkavarrella sydämen tasolla.",
+      "insightChild": "Nämä luokat on tarkoitettu aikuisille. Lasten ja nuorten verenpainetta arvioidaan iän, sukupuolen ja pituuden mukaisilla prosenttipistekäyrillä, joten kysy lastenlääkäriltä.",
+      "insightAdultAge": "Samat luokat koskevat kaikenikäisiä aikuisia, myös {age}-vuotiaana. Lääkärisi voi asettaa sinulle henkilökohtaisen tavoitteen terveydentilasi perusteella.",
+      "insightTalkDoctor": "Jos lukemasi ovat säännöllisesti tällä alueella, keskustele lääkärisi kanssa siitä, mitä ne tarkoittavat kohdallasi."
+    },
+    "subscriptionCalc": {
+      "cycles": {
+        "weekly": "Viikoittain",
+        "monthly": "Kuukausittain",
+        "quarterly": "3 kk välein",
+        "yearly": "Vuosittain"
+      },
+      "quickAdd": ["Videoiden suoratoisto", "Musiikki", "Pilvitallennus", "Uutiset", "Kuntoilu", "VPN", "Pelaaminen", "Ateriaboksi"],
+      "examples": ["Videoiden suoratoisto", "Musiikki", "Pilvitallennus", "Uutissovellus", "Kuntoilusovellus", "Kuvaeditori"],
+      "colService": "Palvelu",
+      "colPrice": "Hinta",
+      "colBilled": "Laskutus",
+      "colFreeTrial": "Ilmainen kokeilu",
+      "serviceNameAria": "Palvelun {index} nimi",
+      "servicePlaceholder": "esim. Videoiden suoratoisto",
+      "priceAria": "Palvelun {name} hinta",
+      "serviceFallback": "Palvelu {index}",
+      "cycleAria": "Palvelun {name} laskutusväli",
+      "trialOn": "Kokeilu",
+      "trialOff": "Ei kokeilua",
+      "removeAria": "Poista {name}",
+      "trialEndsLabel": "Kokeilu päättyy",
+      "convertsSingle": "Muuttuu maksulliseksi {days} päivän päästä",
+      "convertsPlural": "Muuttuu maksulliseksi {days} päivän päästä",
+      "addButton": "Lisää tilaus",
+      "clearAll": "Tyhjennä kaikki",
+      "resetExample": "Palauta esimerkki",
+      "quickAddLabel": "Pikalisäys",
+      "youSpendAbout": "Kulutat arviolta",
+      "perYearUnit": "/ vuosi",
+      "emptyHint": "Lisää palvelu ja sen hinta nähdäksesi kokonaissumman.",
+      "monthlyDailyLine": "{monthly} kuukaudessa · {daily} päivässä",
+      "unnamed": "Nimetön",
+      "trialTag": "kokeilu",
+      "perYrShort": "{amount}/v",
+      "moreItems": "+ {count} muuta",
+      "saveTrialsSingle": "Peruuta {count} kokeilu ennen sen muuttumista maksulliseksi ja säästä {amount} vuodessa.",
+      "saveTrialsPlural": "Peruuta {count} kokeilua ennen niiden muuttumista maksullisiksi ja säästä {amount} vuodessa.",
+      "mobileSummary": "{monthly}/kk · {yearly}/v",
+      "headlineEmpty": "Lisää tilauksesi ylle nähdäksesi, mihin rahasi menevät.",
+      "headlineFull": "Se tekee {yearly} vuodessa",
+      "headlineFullWithTrialsSingle": "Se tekee {yearly} vuodessa — ja {count} kokeilu päättyy seuraavan 30 päivän aikana.",
+      "headlineFullWithTrialsPlural": "Se tekee {yearly} vuodessa — ja {count} kokeilua päättyy seuraavan 30 päivän aikana.",
+      "insightTrialsSingle": "{count} ilmainen kokeilu päättyy seuraavan 30 päivän aikana. Jos se muuttuu maksulliseksi, se lisää kuluja {amount} vuodessa.",
+      "insightTrialsPlural": "{count} ilmaista kokeilua päättyy seuraavan 30 päivän aikana. Jos ne muuttuvat maksullisiksi, ne lisäävät kuluja {amount} vuodessa.",
+      "insightBiggest": "Suurin kulusi on {name}, joka maksaa {amount} vuodessa.",
+      "insightUnnamedService": "yksi nimetön palvelu",
+      "insightWeekly": "Viikkolaskutus kertyy nopeasti: {weekPrice} viikossa on {monthPrice} kuukaudessa.",
+      "insightYearly": "Vuositilaukset uusiutuvat kerralla suurempana veloituksena. Merkitse päivät muistiin, jotta ne eivät yllätä.",
+      "insightCheckStatements": "Hinnat perustuvat syöttämiisi lukuihin. Tarkista App Store -tilauksesi ja tiliotteesi puuttuvien kulujen varalta."
+    },
+    "freeTrial": {
+      "presets": {
+        "3d": "3 päivää",
+        "7d": "7 päivää",
+        "14d": "14 päivää",
+        "30d": "30 päivää",
+        "1m": "1 kuukausi",
+        "custom": "Oma päivämäärä"
+      },
+      "channels": {
+        "apple": {
+          "label": "Apple App Store",
+          "note": "Apple edellyttää peruuttamista vähintään 24 tuntia ennen uusimishetkeä."
+        },
+        "google": {
+          "label": "Google Play",
+          "note": "Peruuta vähintään 24 tuntia ennen kokeilun päättymistä välttääksesi automaattisen veloituksen."
+        },
+        "web": {
+          "label": "Suora verkkosivusto",
+          "note": "Päivää aikaisempi peruuttaminen suojaa UTC-aikavyöhykkeiden vaihtumisilta."
+        }
+      },
+      "serviceLabel": "Palvelun nimi (valinnainen)",
+      "servicePlaceholder": "esim. Suoratoisto tai tekoälysovellus",
+      "startDateLabel": "Kokeilun aloituspäivä",
+      "trialLengthLabel": "Kokeilun pituus",
+      "customDaysLabel": "Päivien määrä",
+      "channelLabel": "Missä teit tilauksen",
+      "priceLabel": "Hinta kokeilun jälkeen (valinnainen)",
+      "priceHint": "Käytetään uusimiskulun arviointiin",
+      "priceAria": "Hinta kokeilun jälkeen",
+      "safeCancelDate": "Turvallinen viimeinen peruutuspäivä",
+      "safeCancelFallbackLabel": "Turvallinen peruutuspäivä",
+      "safeCancelFallbackHint": "Valitse kokeilun aloituspäivä.",
+      "daysFromTodaySingle": "{days} päivän päästä tästä päivästä",
+      "daysFromTodayPlural": "{days} päivän päästä tästä päivästä",
+      "cancelToday": "Peruuta tänään välttääksesi uusimisen",
+      "passedDaysAgoSingle": "Meni umpeen {days} päivä sitten",
+      "passedDaysAgoPlural": "Meni umpeen {days} päivää sitten",
+      "convertsOn": "Kokeilu muuttuu maksulliseksi",
+      "chargeIfForgotten": "Veloitus jos unohtuu",
+      "downloadIcsBtn": "Lataa kalenterimuistutus (.ics)",
+      "icsFallbackName": "Ilmainen kokeilu",
+      "icsSummary": "Peruuta palvelun {name} ilmainen kokeilu ennen uusimista",
+      "icsDescription": "Kokeilu päättyy {date}. {note}",
+      "fallbackService": "tämä kokeilu",
+      "headlineUrgent": "Peruuta {name} heti — uusimisikkuna on jo käsillä.",
+      "headlineSafe": "Peruuta {name} viimeistään {date}.",
+      "insightTimeline": "Kokeilujaksosi alkaa {startDate} ja muuttuu automaattisesti maksulliseksi {endDate}.",
+      "insightIphoneKeep": "iPhonella ilmaisen kokeilun välitön peruuttaminen säilyttää yleensä käyttöoikeuden kokeilujakson loppuun asti — tarkista vahvistusnäkymä.",
+      "insightAvoidCharge": "Peruuttamalla ennen päivämäärää {cancelBy} vältät automaattisen {amount} veloituksen.",
+      "insightEnterPrice": "Syötä kokeilun jälkeinen hinta ylle nähdäksesi, mitä unohtaminen maksaisi."
+    },
+    "costPerWear": {
+      "examples": ["Villakangastakki", "Juhlapusero", "Arkilenkkarit"],
+      "colItem": "Vaate",
+      "colPricePaid": "Maksettu hinta",
+      "colWearsMonth": "Käyttökerrat / kk",
+      "colYearsKept": "Käyttövuodet",
+      "itemFallback": "Tuote {index}",
+      "itemNameAria": "Tuotteen {index} nimi",
+      "itemPlaceholder": "esim. Farkkutakki",
+      "removeAria": "Poista {name}",
+      "priceAria": "Tuotteen {name} maksettu hinta",
+      "wearsAria": "Tuotteen {name} käyttökerrat kuukaudessa",
+      "yearsAria": "Tuotteen {name} käyttövuodet",
+      "mobileHint": "Hinta · käyttökerrat/kk · käyttövuodet",
+      "addButton": "Lisää tuote",
+      "resetExample": "Palauta esimerkki",
+      "tip": "Vinkki: lisää useita vaatteita vertaillaksesi niitä. Valitse rivi nähdäksesi sen tuloksen.",
+      "thisItem": "Tämä tuote",
+      "itemCosts": "{name} maksaa",
+      "perWearUnit": "per käyttökerta",
+      "wearsSummarySingle": "{wears} käyttökertaa {years} vuoden aikana hintaan {price}",
+      "wearsSummaryPlural": "{wears} käyttökertaa {years} vuoden aikana hintaan {price}",
+      "comparedLabel": "Vertailu, edullisin käyttökertahinta ensin",
+      "unnamed": "Nimetön",
+      "emptyLabel": "Käyttökertahinta",
+      "emptyHint": "Syötä hinta ja kuinka usein käytät sitä.",
+      "mobileSummary": "{name}: {cpw} per käyttökerta",
+      "mobileItemFallback": "Tuote",
+      "headlineEmpty": "Lisää vaate ylle nähdäksesi sen käyttökertahinnan.",
+      "headlineResult": "Tuotteen {name} hinnaksi tulee {cpw} joka kerta kun käytät sitä.",
+      "headlineItemFallback": "tuote",
+      "insightDropBelow1Single": "Käytä sitä vielä {count} kerran, niin hinta putoaa alle $1 per käyttökerta.",
+      "insightDropBelow1Plural": "Käytä sitä vielä {count} kertaa, niin hinta putoaa alle $1 per käyttökerta.",
+      "insightMatchBest": "Päästäksesi samanarvoiseen käyttökertahintaan kuin {bestName} ({bestCpw} per käyttökerta), sinun pitäisi käyttää tätä yhteensä {need} kertaa.",
+      "insightBestFallback": "parhaan hinta-laatusuhteen tuotteesi",
+      "insightDoubleYears": "Jos pidät sen {yearsDouble} vuotta {years} vuoden sijaan, käyttökertahinta puolittuu tasolle {halfCpw} per käyttökerta.",
+      "insightIgnoreCare": "Käyttökertahinta ei huomioi huoltoa ja korjauksia. Lisää ne hintaan saadaksesi tarkemman kuvan."
+    }
+  }
+}

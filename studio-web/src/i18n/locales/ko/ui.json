@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "defaultTitle": "HelpfulBench — 한 번 결제로 평생 쓰는 차분하고 안전한 iOS 앱",
+    "titleTemplate": "%s | HelpfulBench",
+    "description": "HelpfulBench는 차분하고 프라이버시를 지키는 iPhone 앱 PulseLog, ClosetCraft, Kanso를 만듭니다. 광고와 계정 가입 없이, 내 기기 안에만 데이터가 저장되며 단 한 번만 결제합니다."
+  },
+  "nav": {
+    "apps": "앱",
+    "freeTools": "무료 도구",
+    "blog": "블로그",
+    "compare": "비교",
+    "getTheApps": "앱 다운로드",
+    "openMenu": "메뉴 열기",
+    "closeMenu": "메뉴 닫기",
+    "homeAria": "HelpfulBench 홈",
+    "primaryAria": "주 메뉴",
+    "primaryMobileAria": "모바일 주 메뉴"
+  },
+  "lang": {
+    "switchLabel": "언어",
+    "searchPlaceholder": "언어 검색…",
+    "noResults": "일치하는 언어가 없습니다",
+    "countLabel": "{count}개 언어"
+  },
+  "common": {
+    "home": "홈",
+    "apps": "앱",
+    "freeTools": "무료 도구",
+    "blog": "블로그",
+    "compare": "비교",
+    "about": "소개",
+    "privacy": "개인정보 처리방침",
+    "pressKit": "프레스 키트",
+    "contact": "문의",
+    "components": "구성 요소",
+    "support": "지원",
+    "breadcrumbAria": "현재 위치",
+    "learnMore": "자세히 보기",
+    "learnMoreAbout": "{name} 자세히 보기",
+    "allApps": "모든 앱 보기",
+    "allFreeTools": "모든 무료 도구 보기",
+    "allPosts": "모든 글 보기",
+    "allComparisons": "모든 비교 보기",
+    "updated": "{date} 업데이트",
+    "fromApp": "{name} 제공",
+    "freeToolFrom": "{name}에서 제공하는 무료 도구",
+    "appForIphone": "iPhone용 {name}",
+    "appPrivacyPolicy": "{name} 개인정보 처리방침",
+    "appSupportFaq": "{name} 지원 및 FAQ",
+    "appSupport": "{name} 지원",
+    "backToApp": "{name} 페이지로 돌아가기",
+    "visitAppSupport": "{name} 지원 페이지 보기",
+    "readAppPrivacy": "{name} 개인정보 처리방침 보기",
+    "faqBackupRestore": "FAQ, 백업 및 복원",
+    "onThisPage": "이 페이지 목차",
+    "contents": "목차",
+    "faqTitle": "자주 묻는 질문",
+    "moreFromBlog": "블로그 더 보기",
+    "moreFreeTools": "다른 무료 도구 보기",
+    "byHelpfulBench": "HelpfulBench 작성",
+    "published": "발행일",
+    "lastUpdated": "최종 업데이트: {date}",
+    "freeProOnce": "무료 · Pro 1회 결제",
+    "payOnce": "1회 결제",
+    "familySharing": "Family Sharing",
+    "downloadOnThe": "다운로드하기",
+    "appStore": "App Store",
+    "noAds": "광고 없음",
+    "noAccount": "계정 불필요",
+    "onDevice": "기기 내 처리",
+    "dataStaysOnDevice": "데이터 기기 내 저장",
+    "principlesAria": "{name} 원칙",
+    "disclaimerAria": "안내 및 면책 조항",
+    "resourcesAria": "{name} 관련 자료",
+    "getAppAria": "{name} 다운로드",
+    "bestFor": "추천 대상:",
+    "pros": "장점",
+    "cons": "단점",
+    "trademarksTitle": "상표권 안내.",
+    "shortVerdict": "핵심 요약",
+    "tldr": "TL;DR",
+    "howWeCompared": "비교 기준",
+    "lastReviewed": "최종 검토일",
+    "method": "조사 방법",
+    "disclosure": "투명성 고지",
+    "sources": "참고 자료",
+    "spottedOutOfDate": "오래된 정보를 발견하셨나요?",
+    "theProblem": "기존의 불편함",
+    "theFix": "해결 방식",
+    "prevScreenshots": "이전 스크린샷",
+    "nextScreenshots": "다음 스크린샷",
+    "screenshotPosition": "스크린샷 위치",
+    "goToScreenshot": "{index}번 스크린샷으로 이동: {title}",
+    "allCategories": "전체",
+    "originalInEnglish": "영어 원문 글",
+    "filterPostsAria": "카테고리별 글 필터",
+    "ratingsCount": "평가 {count}개",
+    "ratedOutOfFive": "5점 만점에 {rating}점",
+    "ratedOutOfFiveCount": "App Store 평가 {count}개 기준 5점 만점에 {rating}점",
+    "whatThisMeans": "수치의 의미",
+    "vs": "vs",
+    "iosMinVersion": "iPhone (iOS 17 이상)",
+    "freePlusLifetime": "무료 + 평생 Pro {price}",
+    "accentLabel": "강조 색상 {accent}",
+    "categoryLabels": {
+      "Health": "건강",
+      "Lifestyle": "라이프스타일",
+      "Finance": "금융",
+      "Money": "돈 관리",
+      "Style": "스타일"
+    }
+  },
+  "footer": {
+    "tagline": "한 번 결제로 평생 쓰는 차분하고 안전한 iOS 앱. 광고와 계정이 없으며, 데이터는 절대 기기 밖으로 나가지 않아요.",
+    "columns": {
+      "apps": "앱",
+      "freeTools": "무료 도구",
+      "compare": "비교",
+      "studio": "스튜디오"
+    },
+    "allTools": "모든 도구",
+    "allComparisons": "모든 비교",
+    "compareLinks": {
+      "kanso": "Bobby 및 Rocket Money 대안",
+      "pulselog": "PulseLog vs. 클라우드 건강 앱",
+      "closetcraft": "ClosetCraft vs. 구독형 옷장 앱"
+    },
+    "copyright": "© 2026 HelpfulBench. 독립 자립형 스튜디오.",
+    "noTrackers": "이 사이트는 추적기나 서드파티 쿠키를 전혀 사용하지 않아요."
+  },
+  "brandValues": {
+    "ads": {
+      "title": "평생 광고 없음",
+      "body": "사용자의 시선을 빼앗는 요소가 없어요. 앱 본연의 기능에만 집중합니다."
+    },
+    "account": {
+      "title": "계정 가입 불필요",
+      "body": "앱을 열자마자 바로 시작하세요. 이메일, 비밀번호, 로그인 화면이 없어요."
+    },
+    "device": {
+      "title": "데이터 기기 내 저장",
+      "body": "모든 기록은 내 iPhone 안에만 저장돼요. 저희가 데이터를 보거나 판매하거나 동기화하지 않습니다."
+    },
+    "price": {
+      "title": "단 한 번의 결제",
+      "body": "정직한 단일 가격이에요. 정기 구독도, 몰래 자동 결제되는 체험판도 없어요."
+    }
+  },
+  "apps": {
+    "pulselog": {
+      "category": "건강",
+      "short": "혈압 기록 다이어리",
+      "tagline": "몇 초 만에 혈압을 기록하고 의사에게 보여줄 수 있는 추이를 한눈에 확인하세요.",
+      "description": "혈압 수치를 기록하고 메모를 남긴 뒤, 진료에 바로 쓸 수 있는 깔끔한 PDF로 내보내세요. 모든 기록은 서버가 아닌 내 iPhone에만 저장돼요."
+    },
+    "closetcraft": {
+      "category": "라이프스타일",
+      "short": "디지털 옷장 & 코디 플래너",
+      "tagline": "이미 가진 옷으로 실제로 매일 손이 가는 코디를 완성하세요.",
+      "description": "옷장을 정리하고 코디를 조합하며 잊고 있던 옷을 다시 발견해 보세요. 내 옷장은 철저히 비공개로 유지돼요."
+    },
+    "kanso": {
+      "category": "금융",
+      "short": "구독 & 무료 체험 관리",
+      "tagline": "결제되기 전에 모든 정기 구독과 무료 체험 종료일을 미리 챙기세요.",
+      "description": "구독을 직접 추가하고 갱신 전에 알림을 받으며, 해지로 절약한 금액을 확인하세요. 은행 로그인은 필요 없어요.",
+      "highlightLabel": "절약 금액 추적"
+    }
+  },
+  "toolsMeta": {
+    "blood-pressure-chart": {
+      "title": "혈압 기준표 및 단계 확인기",
+      "body": "측정한 혈압 수치가 어느 단계에 해당하는지 쉬운 기준으로 확인해 보세요."
+    },
+    "subscription-cost-calculator": {
+      "title": "구독 비용 계산기",
+      "body": "이용 중인 구독 서비스에 연간 실제로 얼마를 쓰는지 합산해 보세요."
+    },
+    "free-trial-end-date": {
+      "title": "무료 체험 종료일 계산기",
+      "body": "유료로 전환되는 정확한 날짜와 안전하게 해지해야 할 마감일을 계산하세요."
+    },
+    "cost-per-wear-calculator": {
+      "title": "1회 착용 비용 계산기",
+      "body": "내 옷장에서 실제로 제값을 다하는 옷이 무엇인지 계산해 보세요."
+    }
+  },
+  "home": {
+    "seo": {
+      "title": "HelpfulBench: 한 번 결제로 평생 쓰는 차분하고 안전한 iOS 앱",
+      "description": "HelpfulBench는 차분하고 프라이버시를 지키는 iPhone 앱 PulseLog, ClosetCraft, Kanso를 만듭니다. 광고와 계정 가입 없이, 데이터는 기기 안에만 저장되며 단 한 번만 결제합니다."
+    },
+    "heroBadge": "독립 iOS 앱 스튜디오",
+    "heroTitle": "사용자를 존중하는 차분하고 안전한 앱",
+    "heroSubtitle": "광고 없음. 계정 불필요. 단 한 번의 결제.",
+    "seeOurApps": "앱 둘러보기",
+    "whyWeBuild": "우리의 개발 원칙",
+    "appsSection": {
+      "eyebrow": "우리의 앱",
+      "title": "일상의 문제를 덜어주는 세 가지 작은 앱",
+      "intro": "각 앱은 한 가지 본질에 충실하고, 오프라인에서도 동작하며, 흔한 구독 서비스 한두 달 요금보다 저렴해요.",
+      "action": "모든 앱 보기"
+    },
+    "whySection": {
+      "eyebrow": "왜 우리 앱인가요",
+      "title": "일상을 방해하지 않고 조용히 돕는 소프트웨어",
+      "intro": "우리가 만드는 모든 앱에 담긴 세 가지 약속이에요.",
+      "pillars": [
+        {
+          "title": "설계부터 철저한 프라이버시",
+          "body": "모든 기록은 내 iPhone 안에만 남아요. 계정을 만들 필요도, 우리의 서버로 데이터가 전송될 일도 전혀 없습니다.",
+          "points": ["회원가입 및 이메일 불필요", "분석 도구 및 추적기 없음", "선택형 Face ID 잠금"]
+        },
+        {
+          "title": "단 한 번의 결제",
+          "body": "App Store에서 정직한 단일 가격으로 만나보세요. 무료 기본 플랜과 평생 소장용 Pro 옵션을 제공하며 모든 업데이트가 포함돼요.",
+          "points": ["Family Sharing 포함", "평생 무료 업데이트", "강제 정기 구독 없음"]
+        },
+        {
+          "title": "실제 불편함에서 출발한 설계",
+          "body": "수천 개의 사용자 리뷰에서 반복되는 일상의 불편함을 연구한 뒤, 그 문제를 해결하는 데만 집중해 만들었어요.",
+          "points": ["몇 초 만에 간편 기록", "완벽한 오프라인 지원", "언제든 내 데이터 내보내기"]
+        }
+      ]
+    },
+    "toolsSection": {
+      "eyebrow": "무료 도구",
+      "title": "브라우저에서 바로 쓰는 간편한 도구",
+      "intro": "건강, 구독 지출, 옷장 정리에 필요한 계산기와 기준표를 모았어요. 회원가입도, 데이터 저장도 전혀 없습니다.",
+      "action": "모든 무료 도구 보기"
+    },
+    "blogSection": {
+      "eyebrow": "블로그",
+      "title": "건강, 돈 관리, 덜 소유하는 삶에 관한 기록",
+      "action": "모든 글 보기"
+    }
+  },
+  "appsPage": {
+    "seo": {
+      "title": "iPhone 앱 라인업 — PulseLog, ClosetCraft & Kanso",
+      "description": "HelpfulBench의 차분하고 안전한 iPhone 앱을 살펴보세요: 혈압 다이어리 PulseLog, 디지털 옷장 ClosetCraft, 구독 및 체험 관리 앱 Kanso."
+    },
+    "eyebrow": "iPhone 앱",
+    "title": "광고도 계정도 없이 핵심에만 집중한 세 가지 앱",
+    "intro": "모든 앱은 무료로 시작해 실제 일상에 맞는지 충분히 써볼 수 있으며, 모든 데이터는 iPhone에 저장되고 정직한 1회 결제 평생 Pro 업그레이드를 지원해요.",
+    "standardsEyebrow": "모든 앱의 기본 원칙",
+    "standardsTitle": "스튜디오 전체를 관통하는 조용한 기준",
+    "ctaTitle": "어떤 도구가 먼저 필요한지 고민되시나요?",
+    "ctaBody": "회원가입이나 데이터 저장 없이 브라우저에서 바로 쓸 수 있는 무료 계산기를 먼저 써보세요.",
+    "ctaSecondary": "무료 도구 둘러보기"
+  },
+  "toolsPage": {
+    "seo": {
+      "title": "무료 브라우저 도구 — 건강, 구독 & 옷장 계산기",
+      "description": "브라우저에서 100% 자체 실행되는 무료 인터랙티브 계산기: 혈압 단계 확인기, 구독 비용 계산기, 무료 체험 종료일 계산기, 1회 착용 비용 계산기."
+    },
+    "eyebrow": "무료 도구",
+    "title": "브라우저에서 바로 동작하는 실용적인 계산기",
+    "intro": "회원가입도 이메일 입력도 필요 없으며, 입력한 어떤 내용도 저장되거나 서버로 전송되지 않아요.",
+    "badges": ["100% 무료", "가입 불필요", "브라우저 내 오프라인 실행"],
+    "ctaTitle": "이 도구들을 주머니 속에 넣고 다니고 싶으신가요?",
+    "ctaBody": "우리의 iPhone 앱은 광고와 계정 없이 알림, 오프라인 기록, 깔끔한 내보내기 기능까지 더해 드립니다.",
+    "ctaSecondary": "모든 앱 보기"
+  },
+  "comparePage": {
+    "seo": {
+      "title": "앱 비교 — 제휴 편향 없는 솔직한 가이드",
+      "description": "PulseLog, ClosetCraft, Kanso를 클라우드 건강 앱, 구독형 옷장 앱, 은행 연동 구독 관리 앱과 항목별로 비교해 드립니다."
+    },
+    "eyebrow": "비교",
+    "title": "우리 앱을 선택하지 말아야 할 경우까지 담은 솔직한 비교",
+    "intro": "모든 비교 가이드는 가격, 프라이버시, 오프라인 지원 여부는 물론 경쟁 앱이 더 잘 맞는 상황까지 투명하게 정리했어요.",
+    "ctaTitle": "직접 써보고 결정하고 싶으신가요?",
+    "ctaBody": "HelpfulBench의 세 앱 모두 넉넉한 무료 버전을 제공해요. 계정 없이 iPhone에서 바로 테스트해 보세요.",
+    "ctaSecondary": "앱 둘러보기"
+  },
+  "blogPage": {
+    "seo": {
+      "title": "블로그 — 건강, 돈 관리 & 덜 소유하는 삶에 관한 노트",
+      "description": "HelpfulBench의 차분하고 실용적인 가이드: 정확한 혈압 측정법, 잊힌 구독 점검하기, 캡슐 옷장 만들기."
+    },
+    "eyebrow": "블로그",
+    "title": "실용 가이드와 차분한 생각들",
+    "intro": "건강 기록 관리, 불필요한 정기 구독 정리, 옷장의 활용도를 높이는 실전 체크리스트를 만나보세요.",
+    "ctaTitle": "실제 일상의 루틴을 중심으로 설계했습니다",
+    "ctaBody": "광고와 계정 없이 한 번 결제해 쓰는 프라이빗 iPhone 앱 세 가지를 살펴보세요.",
+    "ctaSecondary": "앱 둘러보기"
+  },
+  "aboutPage": {
+    "seo": {
+      "title": "HelpfulBench 소개 — 우리가 앱을 만드는 방식",
+      "description": "HelpfulBench는 광고, 강제 회원가입 없이 정직한 1회 결제 Pro 가격으로 차분한 로컬 우선 iPhone 유틸리티를 만드는 독립 앱 스튜디오입니다."
+    },
+    "eyebrow": "소개",
+    "title": "사용자의 집중력을 존중하는 작은 소프트웨어를 만듭니다",
+    "intro": "HelpfulBench의 모든 앱은 혈압 기록장, 디지털 옷장, 구독 관리 앱에 남겨진 수백 개의 별점 1~2점 리뷰를 읽으며 사용자들이 진정으로 지친 지점을 해결하는 데서 시작해요.",
+    "steps": [
+      {
+        "step": "01",
+        "title": "진짜 불만 살펴보기",
+        "body": "사람들은 거창한 AI 유행어가 없다고 불평하지 않아요. 전체 화면 광고, 강제 회원가입, 기본 기능마다 가로막는 결제 창에 지쳐 있습니다."
+      },
+      {
+        "step": "02",
+        "title": "모든 처리는 기기 안에서",
+        "body": "Apple Vision, SwiftData, HealthKit을 활용해 서버 없이도 iPhone 안에서 직접 OCR 인식, 배경 제거, 분석을 처리해요."
+      },
+      {
+        "step": "03",
+        "title": "정직한 소유권 제공",
+        "body": "실제 사용 흐름을 충분히 테스트할 수 있는 넉넉한 무료 버전과 Family Sharing이 포함된 1회 결제 평생 Pro 업그레이드를 제공합니다."
+      }
+    ],
+    "promisesTitle": "우리의 네 가지 약속",
+    "appsTitle": "스튜디오의 앱",
+    "ctaTitle": "질문이나 의견이 있으신가요?",
+    "ctaBody": "독립 스튜디오로서 보내주시는 모든 메시지를 직접 읽고 답장합니다.",
+    "ctaSecondary": "문의하기"
+  },
+  "contactPage": {
+    "seo": {
+      "title": "문의 및 지원 — HelpfulBench",
+      "description": "앱 지원, 버그 제보, 비교 정보 수정 요청, 언론 문의를 위해 HelpfulBench에 연락하세요."
+    },
+    "eyebrow": "문의",
+    "title": "개발팀과 직접 소통하세요",
+    "intro": "모든 지원 이메일, 기능 제안, 비교표 수정 요청을 직접 확인하며 영업일 기준 2일 이내에 답변드려요.",
+    "supportCard": {
+      "title": "앱 지원 및 버그 제보",
+      "body": "문제가 있을 때는 앱 이름, iPhone 모델, iOS 버전을 함께 알려주세요. 계정 ID는 필요하지 않습니다.",
+      "cta": "support@helpfulbench.com으로 메일 보내기"
+    },
+    "pressCard": {
+      "title": "비교 정보 수정 및 언론 문의",
+      "body": "비교 가이드에서 오래된 경쟁사 가격이나 기능을 발견하셨거나 리뷰 기사를 작성 중이신가요?",
+      "cta": "press@helpfulbench.com으로 메일 보내기"
+    },
+    "selfServiceTitle": "앱별 빠른 셀프 지원",
+    "needHelpTitle": "직접 도움이 필요하신가요?",
+    "needHelpBody": "iPhone 모델과 iOS 버전을 적어 바로 이메일을 보내주세요. 영업일 기준 2일 이내에 답변드립니다.",
+    "emailSupportBtn": "이메일 보내기 ({email})",
+    "lookingForPrivacy": "개인정보 보호 관련 세부 내용이 궁금하신가요?"
+  },
+  "pressPage": {
+    "seo": {
+      "title": "프레스 키트 — HelpfulBench",
+      "description": "HelpfulBench를 취재하는 기자와 리뷰어를 위한 스튜디오 소개글, 앱 팩트 시트, 가격 정보 및 시각적 브랜드 자산입니다."
+    },
+    "eyebrow": "프레스 키트",
+    "title": "언론 및 미디어 자료",
+    "introPrefix": "기자, 뉴스레터 에디터, 리뷰어가 PulseLog, ClosetCraft, Kanso를 소개하는 데 필요한 모든 자료가 준비되어 있습니다. App Store 프로모션 코드나 스크린샷이 필요하시면",
+    "introSuffix": "으로 문의해 주세요.",
+    "boilerplateTitle": "스튜디오 소개",
+    "boilerplateBody": "HelpfulBench는 광고, 필수 계정 가입 없이 100% 기기 내 데이터 저장을 원칙으로 차분한 일상 유틸리티를 개발하는 독립 자립형 iOS 앱 스튜디오입니다. 라인업에는 PulseLog(혈압 기록 다이어리), ClosetCraft(프라이빗 디지털 옷장 & 코디 플래너), Kanso(구독 & 무료 체험 관리 앱)가 있습니다. 모든 앱은 실용적인 무료 버전과 Family Sharing이 포함된 1회 결제 평생 Pro 업그레이드를 제공합니다.",
+    "factsTitle": "앱 팩트 시트",
+    "tableHeaders": {
+      "app": "앱",
+      "category": "카테고리",
+      "platform": "플랫폼",
+      "pricing": "가격",
+      "highlights": "주요 특징"
+    },
+    "brandMarksTitle": "브랜드 마크 & 앱 아이콘",
+    "wordmarkTitle": "HelpfulBench 워드마크",
+    "wordmarkTokens": "Ink #0F172A · Canvas #F6F8FB",
+    "iconSuffix": "{name} 아이콘"
+  },
+  "privacyPage": {
+    "seo": {
+      "title": "개인정보 처리방침 — HelpfulBench",
+      "description": "웹사이트와 iOS 앱에 대한 HelpfulBench의 개인정보 보호 원칙: 추적기 없음, 서드파티 쿠키 없음, 기기 내 저장."
+    },
+    "eyebrow": "개인정보 보호",
+    "title": "HelpfulBench 개인정보 처리방침",
+    "intro": "우리의 비즈니스 모델은 단순해요. 개인정보나 광고 노출을 파는 대신 정직하고 깔끔한 iOS 앱을 판매합니다.",
+    "badges": ["광고 SDK 없음", "사이트 내 추적 쿠키 없음", "앱 기록은 iPhone에만 저장"],
+    "sections": [
+      {
+        "title": "웹사이트 및 브라우저 도구",
+        "body": "helpfulbench.com은 서드파티 광고 추적기, 행동 프로파일링 스크립트, 침해형 쿠키를 일절 사용하지 않아요. 무료 웹 계산기(혈압 수치, 구독 내역, 무료 체험 날짜, 옷 비용 등)에 입력하는 모든 정보는 브라우저 내부에서만 처리되며 탭을 닫거나 새로고침하면 즉시 사라집니다."
+      },
+      {
+        "title": "이메일 문의",
+        "body": "지원이나 언론 문의를 위해 support@helpfulbench.com으로 이메일을 보내실 경우, 이메일 주소는 오직 답변을 드리는 용도로만 사용하며 절대 제3자에게 공유하거나 판매하지 않아요."
+      },
+      {
+        "title": "앱별 전용 개인정보 처리방침",
+        "body": "각 iOS 앱은 기기 내 저장, Apple Vision 스캔, HealthKit, StoreKit 결제 처리 내용을 다룬 개별 App Store 개인정보 처리방침을 갖추고 있습니다:"
+      }
+    ]
+  },
+  "notFound": {
+    "title": "페이지를 찾을 수 없습니다",
+    "body": "링크 주소가 변경되었거나 잘못 입력되었을 수 있어요. 아래에서 앱이나 무료 도구를 둘러보실 수 있습니다.",
+    "backHome": "홈으로 돌아가기",
+    "browseApps": "앱 둘러보기",
+    "freeTools": "무료 도구"
+  },
+  "toolWidgets": {
+    "bloodPressure": {
+      "cats": {
+        "normal": { "label": "정상", "sys": "120 미만", "join": "그리고", "dia": "80 미만" },
+        "elevated": { "label": "주의 혈압", "sys": "120–129", "join": "그리고", "dia": "80 미만" },
+        "stage1": { "label": "고혈압 1기", "sys": "130–139", "join": "또는", "dia": "80–89" },
+        "stage2": { "label": "고혈압 2기", "sys": "140 이상", "join": "또는", "dia": "90 이상" },
+        "crisis": { "label": "고혈압 위기(심각)", "sys": "180 초과", "join": "및/또는", "dia": "120 초과" }
+      },
+      "chartAria": "혈압 단계 기준에 따라 {sys}/{dia} mmHg 수치를 표시한 차트",
+      "chartAriaDefault": "혈압 단계 기준 차트",
+      "diastolicAxis": "이완기 (아래 수치)",
+      "systolicCaption": "세로축은 수축기(위 수치)를 나타내며 단위는 mmHg입니다",
+      "sysLabel": "수축기 (위)",
+      "diaLabel": "이완기 (아래)",
+      "ageLabel": "나이 (선택)",
+      "mmHg": "mmHg",
+      "yearsUnit": "세",
+      "tableCaption": "성인(만 18세 이상) 혈압 기준표",
+      "colCategory": "단계",
+      "colSystolic": "수축기",
+      "colCombinedWith": "기준 조건",
+      "colDiastolic": "이완기",
+      "sourceNote": "출처: 2017 ACC/AHA 혈압 가이드라인 기준. 두 수치가 서로 다른 단계에 속할 경우 더 높은 단계가 적용됩니다.",
+      "yourReading": "입력한 수치",
+      "invalidHint": "혈압계에 표시된 두 숫자를 모두 입력하세요. 위 수치(수축기)가 아래 수치(이완기)보다 커야 합니다.",
+      "headlineEmpty": "위 칸에 혈압 수치를 입력하면 해당 단계를 보여드려요.",
+      "headlineCrisis": "{sys}/{dia} 수치는 매우 높은 위급 범위입니다. 지금 바로 증상을 확인하세요.",
+      "headlineNormal": "{sys}/{dia} mmHg는 성인 기준 '{category}' 단계에 해당해요.",
+      "insightCrisis": "가슴 통증, 호흡 곤란, 등 통증, 감각 마비, 힘 빠짐, 시야 변화, 말하기 어려움이 있다면 즉시 응급 구조대에 연락하세요. 별다른 증상이 없더라도 5분간 안정을 취한 뒤 다시 측정하고, 여전히 높다면 바로 의사에게 연락하세요.",
+      "insightSplit": "위 수치(수축기)는 '{sCat}' 단계이고, 아래 수치(이완기)는 '{dCat}' 단계예요. 두 수치의 단계가 다르면 더 높은 단계가 적용됩니다.",
+      "insightNotDiagnosis": "단 한 번의 측정만으로 진단이 내려지지는 않아요. 혈압은 하루에도 수시로 변하므로, 의사는 여러 날에 걸쳐 측정한 평균치를 살핍니다.",
+      "insightPosture": "등받이에 등을 대고 두 발을 바닥에 평평하게 둔 채 5분간 조용히 앉은 뒤, 맨팔 윗부분 심장 높이에 커프를 감고 측정하세요.",
+      "insightChild": "이 기준은 성인용입니다. 어린이와 청소년은 나이, 성별, 키에 따른 백분위수 차트로 평가하므로 소아과 전문의와 상담하세요.",
+      "insightAdultAge": "{age}세를 포함한 모든 연령의 성인에게 동일한 혈압 단계가 적용됩니다. 다만 담당 의사가 개인의 건강 상태에 맞춰 별도의 목표 수치를 정할 수 있어요.",
+      "insightTalkDoctor": "측정값이 꾸준히 이 범위에 머문다면, 개인에게 어떤 의미가 있는지 의사와 상의해 보세요."
+    },
+    "subscriptionCalc": {
+      "cycles": {
+        "weekly": "매주",
+        "monthly": "매월",
+        "quarterly": "3개월마다",
+        "yearly": "매년"
+      },
+      "quickAdd": ["영상 스트리밍", "음악", "클라우드 저장소", "뉴스", "피트니스", "VPN", "게임", "밀키트"],
+      "examples": ["영상 스트리밍", "음악", "클라우드 저장소", "뉴스 앱", "피트니스 앱", "사진 편집기"],
+      "colService": "서비스",
+      "colPrice": "가격",
+      "colBilled": "결제 주기",
+      "colFreeTrial": "무료 체험",
+      "serviceNameAria": "서비스 {index} 이름",
+      "servicePlaceholder": "예: 영상 스트리밍",
+      "priceAria": "{name} 가격",
+      "serviceFallback": "서비스 {index}",
+      "cycleAria": "{name} 결제 주기",
+      "trialOn": "체험 중",
+      "trialOff": "체험 아님",
+      "removeAria": "{name} 삭제",
+      "trialEndsLabel": "체험 종료일",
+      "convertsSingle": "{days}일 후 유료 전환",
+      "convertsPlural": "{days}일 후 유료 전환",
+      "addButton": "구독 추가",
+      "clearAll": "모두 지우기",
+      "resetExample": "예시로 초기화",
+      "quickAddLabel": "빠른 추가",
+      "youSpendAbout": "예상 지출액",
+      "perYearUnit": "/ 년",
+      "emptyHint": "서비스와 금액을 추가하면 총합을 보여드려요.",
+      "monthlyDailyLine": "월 {monthly} · 하루 {daily}",
+      "unnamed": "이름 없음",
+      "trialTag": "무료 체험",
+      "perYrShort": "연 {amount}",
+      "moreItems": "+ {count}개 더",
+      "saveTrialsSingle": "유료 전환 전 무료 체험 {count}개를 해지하면 연간 {amount} 절약할 수 있어요.",
+      "saveTrialsPlural": "유료 전환 전 무료 체험 {count}개를 해지하면 연간 {amount} 절약할 수 있어요.",
+      "mobileSummary": "월 {monthly} · 연 {yearly}",
+      "headlineEmpty": "위에서 구독 항목을 추가해 지출 현황을 확인해 보세요.",
+      "headlineFull": "연간 총 {yearly} 지출하고 있어요",
+      "headlineFullWithTrialsSingle": "연간 총 {yearly} 지출 중이며, 앞으로 30일 이내에 무료 체험 {count}개가 종료돼요.",
+      "headlineFullWithTrialsPlural": "연간 총 {yearly} 지출 중이며, 앞으로 30일 이내에 무료 체험 {count}개가 종료돼요.",
+      "insightTrialsSingle": "30일 이내에 무료 체험 {count}개가 끝나요. 유료로 전환되면 연간 {amount}만큼 지출이 늘어납니다.",
+      "insightTrialsPlural": "30일 이내에 무료 체험 {count}개가 끝나요. 유료로 전환되면 연간 {amount}만큼 지출이 늘어납니다.",
+      "insightBiggest": "가장 큰 지출 항목은 '{name}'이며 연간 {amount}입니다.",
+      "insightUnnamedService": "이름 없는 서비스 1개",
+      "insightWeekly": "주간 결제는 생각보다 빠르게 누적돼요. 주 {weekPrice}는 월 {monthPrice}에 해당합니다.",
+      "insightYearly": "연간 요금제는 큰 금액이 한꺼번에 결제돼요. 놓치지 않도록 날짜를 메모해 두세요.",
+      "insightCheckStatements": "여기에 표시된 금액은 직접 입력하신 값입니다. 누락된 항목이 없는지 App Store와 카드 명세서도 함께 확인해 보세요."
+    },
+    "freeTrial": {
+      "presets": {
+        "3d": "3일",
+        "7d": "7일",
+        "14d": "14일",
+        "30d": "30일",
+        "1m": "1개월",
+        "custom": "직접 입력"
+      },
+      "channels": {
+        "apple": {
+          "label": "Apple App Store",
+          "note": "Apple은 갱신 시각 기준 최소 24시간 전까지 해지할 것을 요구해요."
+        },
+        "google": {
+          "label": "Google Play",
+          "note": "자동 결제를 막으려면 체험 종료 최소 24시간 전에 해지하세요."
+        },
+        "web": {
+          "label": "공식 웹사이트 직접 가입",
+          "note": "UTC 시간대 차이로 인한 오차를 피하려면 하루 먼저 해지하는 것이 안전해요."
+        }
+      },
+      "serviceLabel": "서비스 이름 (선택)",
+      "servicePlaceholder": "예: 스트리밍 또는 AI 앱",
+      "startDateLabel": "무료 체험 시작일",
+      "trialLengthLabel": "체험 기간",
+      "customDaysLabel": "일수 입력",
+      "channelLabel": "가입 경로",
+      "priceLabel": "체험 후 결제 금액 (선택)",
+      "priceHint": "갱신 시 예상 비용 계산에 사용돼요",
+      "priceAria": "체험 후 결제 금액",
+      "safeCancelDate": "안전한 해지 마감일",
+      "safeCancelFallbackLabel": "안전한 해지일",
+      "safeCancelFallbackHint": "무료 체험 시작일을 선택하세요.",
+      "daysFromTodaySingle": "오늘로부터 {days}일 뒤",
+      "daysFromTodayPlural": "오늘로부터 {days}일 뒤",
+      "cancelToday": "갱신을 막으려면 오늘 해지하세요",
+      "passedDaysAgoSingle": "{days}일 전에 이미 지남",
+      "passedDaysAgoPlural": "{days}일 전에 이미 지남",
+      "convertsOn": "유료 전환 예정일",
+      "chargeIfForgotten": "해지를 잊을 경우 청구액",
+      "downloadIcsBtn": "캘린더 알림 파일 다운로드 (.ics)",
+      "icsFallbackName": "무료 체험",
+      "icsSummary": "갱신 전 {name} 무료 체험 해지하기",
+      "icsDescription": "체험 종료일: {date}. {note}",
+      "fallbackService": "이 무료 체험",
+      "headlineUrgent": "{name} 무료 체험을 지금 바로 해지하세요 — 이미 갱신 기간이 시작되었어요.",
+      "headlineSafe": "{date} 또는 그 전에 {name} 무료 체험을 해지하세요.",
+      "insightTimeline": "무료 체험은 {startDate}에 시작되어 {endDate}에 자동으로 유료 전환됩니다.",
+      "insightIphoneKeep": "iPhone에서는 무료 체험을 바로 해지해도 보통 원래 종료일까지는 계속 이용할 수 있어요. 해지 확인 화면의 안내를 살펴보세요.",
+      "insightAvoidCharge": "{cancelBy} 전에 해지하면 {amount} 자동 결제를 피할 수 있어요.",
+      "insightEnterPrice": "해지를 잊었을 때 얼마가 결제되는지 보려면 위 칸에 체험 후 가격을 입력해 보세요."
+    },
+    "costPerWear": {
+      "examples": ["울 코트", "파티용 상의", "데일리 스니커즈"],
+      "colItem": "옷 이름",
+      "colPricePaid": "구매 가격",
+      "colWearsMonth": "월 착용 횟수",
+      "colYearsKept": "보관 연수",
+      "itemFallback": "아이템 {index}",
+      "itemNameAria": "아이템 {index} 이름",
+      "itemPlaceholder": "예: 데님 재킷",
+      "removeAria": "{name} 삭제",
+      "priceAria": "{name} 구매 가격",
+      "wearsAria": "{name} 월 착용 횟수",
+      "yearsAria": "{name} 보관 연수",
+      "mobileHint": "가격 · 월 착용 횟수 · 보관 연수",
+      "addButton": "아이템 추가",
+      "resetExample": "예시로 초기화",
+      "tip": "팁: 여러 벌을 추가해 서로 비교해 보세요. 행을 선택하면 상세 결과가 표시됩니다.",
+      "thisItem": "선택한 옷",
+      "itemCosts": "{name}의 1회 착용 비용",
+      "perWearUnit": "/ 회",
+      "wearsSummarySingle": "{years}년 동안 {wears}회 착용 · 총 {price}",
+      "wearsSummaryPlural": "{years}년 동안 {wears}회 착용 · 총 {price}",
+      "comparedLabel": "비교 결과 (1회 착용 비용이 낮은 순)",
+      "unnamed": "이름 없음",
+      "emptyLabel": "1회 착용 비용",
+      "emptyHint": "가격과 얼마나 자주 입는지 입력하세요.",
+      "mobileSummary": "{name}: 회당 {cpw}",
+      "mobileItemFallback": "아이템",
+      "headlineEmpty": "위에 옷 정보를 추가해 1회 착용 비용을 확인해 보세요.",
+      "headlineResult": "'{name}'의 1회 착용 비용은 약 {cpw}예요.",
+      "headlineItemFallback": "선택한 옷",
+      "insightDropBelow1Single": "{count}번만 더 입으면 1회 착용 비용이 $1 미만으로 내려가요.",
+      "insightDropBelow1Plural": "{count}번만 더 입으면 1회 착용 비용이 $1 미만으로 내려가요.",
+      "insightMatchBest": "가장 효율적인 '{bestName}'(회당 {bestCpw})과 같은 가성비가 되려면 이 옷을 총 {need}번 입어야 해요.",
+      "insightBestFallback": "가장 가성비 높은 옷",
+      "insightDoubleYears": "{years}년이 아니라 {yearsDouble}년 동안 입으면 1회 비용이 절반인 {halfCpw}로 줄어들어요.",
+      "insightIgnoreCare": "1회 착용 비용 계산에는 세탁비와 수선비가 포함되지 않아요. 더 정확한 계산을 원하시면 가격에 더해 입력하세요."
+    }
+  }
+}

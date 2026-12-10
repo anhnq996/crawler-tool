@@ -1,0 +1,328 @@
+{
+  "blood-pressure-chart": {
+    "seo": {
+      "title": "Verenpainetaulukko iän mukaan ja luokittelija | PulseLog",
+      "description": "Tarkista, mihin verenpaineluokkaan lukemasi kuuluu, selkeällä aikuisten viitearvotaulukolla ja tiedolla siitä, mitä arvot tarkoittavat eri ikäisenä. Ilmainen, yksityinen, ei rekisteröitymistä."
+    },
+    "breadcrumbLabel": "Verenpainetaulukko",
+    "title": "Verenpainetaulukko iän mukaan ja luokittelija",
+    "titleTail": "",
+    "intro": "Syötä mittarisi kaksi lukua nähdäksesi, mihin luokkaan mittaus kuuluu ja miten se sijoittuu taulukolle.",
+    "badges": ["Ilmainen", "Ei rekisteröitymistä", "Mitään ei tallenneta tai lähetetä"],
+    "cta": {
+      "title": "Pidä verenpainepäiväkirjaa, jota lääkärisi voi lukea",
+      "body": "PulseLog tallentaa lukemat sekunneissa, skannaa mittarisi ja luo lääkärille valmiin PDF:n. Tietosi pysyvät iPhonessasi.",
+      "points": ["Ilmainen ladata", "Pro $12.99 kerran", "Ei mainoksia"]
+    },
+    "howTo": {
+      "title": "Näin tarkistat verenpaineluokkasi",
+      "steps": [
+        {
+          "title": "Mittaa verenpaine oikein",
+          "body": "Istu rauhassa viisi minuuttia selkä tuettuna, jalat lattialla ja mansetti paljaalla olkavarrella sydämen tasolla."
+        },
+        {
+          "title": "Syötä molemmat luvut",
+          "body": "Kirjoita systolinen (yläpaine) ja diastolinen (alapaine) luku yksikössä mmHg. Ikä on valinnainen."
+        },
+        {
+          "title": "Lue luokka",
+          "body": "Tarkastaja korostaa vastaavan rivin taulukossa. Jos kaksi lukua osuu eri luokkiin, korkeampi luokka on määräävä."
+        },
+        {
+          "title": "Katso kokonaiskuvaa, älä yhtä lukua",
+          "body": "Toista mittaus useana päivänä ja jaa keskiarvo lääkärillesi. Yksi mittaus ei ole diagnoosi."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Muuttuuko normaali verenpaine iän myötä?",
+          "paragraphs": [
+            "Aikuisilla tämän taulukon luokat ovat samat kaikenikäisillä. Lukema 128/76 on ”Koholla”, olitpa 25- tai 75-vuotias.",
+            "Keskimääräinen verenpaine pyrkii kuitenkin nousemaan iän myötä, ja lääkärisi voi asettaa sinulle henkilökohtaisen tavoitteen ikäsi ja terveydentilasi perusteella. Lasten ja nuorten verenpainetta arvioidaan eri tavalla, iän, sukupuolen ja pituuden mukaisilla prosenttipistekäyrillä."
+          ],
+          "list": []
+        },
+        {
+          "title": "Mitä luvut tarkoittavat",
+          "paragraphs": [
+            "Systolinen eli yläpaine on paine valtimoissasi sydämen lyödessä. Diastolinen eli alapaine on paine lyöntien välillä. Molemmat mitataan elohopeamillimetreinä (mmHg)."
+          ],
+          "list": [
+            "Normaali: alle 120 ja alle 80",
+            "Koholla: 120–129 ja alle 80",
+            "Korkea, vaihe 1: 130–139 tai 80–89",
+            "Korkea, vaihe 2: 140 tai enemmän, tai 90 tai enemmän",
+            "Vakava: yli 180 ja/tai yli 120"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Voiko iPhoneni mitata verenpaineen?",
+          "a": "Ei. iPhone ei pysty mittaamaan verenpainetta yksinään, eivätkä kameralla mittaamista lupaavat sovellukset ole tarkkoja. Tarvitset validoidun olkavarsimittarin. Jotkin älykellot voivat tunnistaa mahdollisen korkean verenpaineen suuntauksen, mutta ne eivät anna lukemaa."
+        },
+        {
+          "q": "Kumpi luku on tärkeämpi, systolinen vai diastolinen?",
+          "a": "Molemmat ovat tärkeitä. Luokka määräytyy sen luvun mukaan, joka osuu korkeammalle alueelle."
+        },
+        {
+          "q": "Onko tämä taulukko erilainen ikääntyneille?",
+          "a": "Aikuisten luokat ovat samat kaikenikäisillä. Lääkärisi voi suositella toista henkilökohtaista tavoitetta terveydentilasi ja muiden sairauksien perusteella."
+        },
+        {
+          "q": "Tallennatteko mittaukseni?",
+          "a": "Emme. Tämä sivu ei tallenna tai lähetä mitään syöttämääsi. Sivun päivittäminen tyhjentää tiedot."
+        },
+        {
+          "q": "Mitä minun pitäisi tehdä, jos lukemani on erittäin korkea?",
+          "a": "Jos se on yli 180/120 ja sinulla on oireita, kuten rintakipua, hengenahdistusta, selkäkipua, puutumista, heikkoutta, näköhäiriöitä tai puhevaikeuksia, soita hätänumeroon. Jos oireita ei ole, odota viisi minuuttia ja mittaa uudelleen, ja ota heti yhteyttä lääkäriin, jos lukema on edelleen yhtä korkea."
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Lääketieteellinen vastuuvapauslauseke.",
+      "body": "Tämä työkalu on tarkoitettu vain yleiseksi tiedoksi eikä se ole lääketieteellistä neuvontaa. Se ei diagnosoi mitään sairautta. Luokat noudattavat vuoden 2017 ACC/AHA-aikuissuositusta ja voivat poiketa lääkärisi sinulle asettamista tavoitteista. Keskustele aina pätevän terveydenhuollon ammattilaisen kanssa lukemistasi. Hätätilanteessa soita paikalliseen hätänumeroon."
+    }
+  },
+  "subscription-cost-calculator": {
+    "seo": {
+      "title": "Tilausten kustannuslaskuri: paljonko todella kulutat? | Kanso",
+      "description": "Ilmainen tilausten kustannuslaskuri. Lisää suoratoistopalvelut, sovellukset ja jäsenyydet nähdäksesi todellisen kuukausi- ja vuosisumman sekä pian päättyvät kokeilut. Ei rekisteröitymistä."
+    },
+    "breadcrumbLabel": "Tilausten kustannuslaskuri",
+    "title": "Tilausten kustannuslaskuri",
+    "titleTail": "paljonko todella kulutat?",
+    "intro": "Lisää jokainen palvelu, sen hinta ja laskutusväli. Kuukausi- ja vuosisummasi päivittyvät samalla kun kirjoitat.",
+    "badges": ["Ilmainen", "Ei rekisteröitymistä", "Mitään ei tallenneta tai lähetetä"],
+    "cta": {
+      "title": "Saa kokeiluhälytykset iPhonellesi",
+      "body": "Kanso muistuttaa sinua ennen kuin ilmaiset kokeilut muuttuvat maksullisiksi ja tilaukset uusiutuvat, joten maksat vain siitä mitä yhä käytät.",
+      "points": ["Ilmainen 5 aktiiviseen asti", "Pro $14.99 kerran", "Ei pankkitunnuksia"]
+    },
+    "howTo": {
+      "title": "Näin käytät tilausten kustannuslaskuria",
+      "steps": [
+        {
+          "title": "Listaa jokainen toistuva veloitus",
+          "body": "Tarkista App Store -tilauksesi, sähköpostikuitit sekä kahden viime kuukauden tiliotteet tai korttilaskut."
+        },
+        {
+          "title": "Syötä hinta ja laskutusväli",
+          "body": "Valitse viikoittain, kuukausittain, 3 kk välein tai vuosittain. Laskuri muuntaa kaiken kuukausi- ja vuosiluvuksi."
+        },
+        {
+          "title": "Merkitse ilmaiset kokeilut",
+          "body": "Ota ”Kokeilu” käyttöön ja lisää päättymispäivä nähdäksesi, mitkä kokeilut muuttuvat pian maksullisiksi ja mitä ne maksaisivat."
+        },
+        {
+          "title": "Päätä mitä pidät",
+          "body": "Katso suurimpia kulujasi ja peruuta kaikki, mitä et tilaisi tänään uudelleen."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Miksi tilauskuluja on helppo aliarvioida",
+          "paragraphs": [
+            "Jokainen veloitus näyttää yksinään pieneltä, ja ne tulevat eri päivinä ja sykleillä. Viikkotilausta, vuosiuusimista ja muutamaa kuukausisovellusta on vaikea laskea yhteen päässä.",
+            "Ilmaiset kokeilut pahentavat tilannetta. Monet muuttuvat automaattisesti maksullisiksi, ellet peruuta ennen päättymispäivää, mikä on helppo unohtaa."
+          ],
+          "list": []
+        },
+        {
+          "title": "Näin löydät unohtamasi tilaukset",
+          "paragraphs": ["Nopea tarkistus paljastaa yleensä vähintään yhden veloituksen, jota et enää käytä."],
+          "list": [
+            "Avaa iPhonessa Asetukset, napauta nimeäsi ja sitten Tilaukset.",
+            "Hae sähköpostistasi sanoilla ”kuitti”, ”uusiminen”, ”receipt” ja ”trial”.",
+            "Käy läpi kahden kuukauden korttitapahtumat toistuvien summien varalta.",
+            "Tarkista perhe- tai yhteistilaukset, joista saatat maksaa kahteen kertaan."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Onko tämä laskuri ilmainen?",
+          "a": "Kyllä. Se on ilmainen, ei vaadi rekisteröitymistä ja toimii kokonaan selaimessasi."
+        },
+        {
+          "q": "Tallennatteko syöttämäni tiedot?",
+          "a": "Emme. Mitään kirjoittamaasi ei tallenneta tai lähetetä minnekään. Sivun päivittäminen tyhjentää tiedot."
+        },
+        {
+          "q": "Miten laskette viikko- tai vuositilausten kuukausikustannuksen?",
+          "a": "Viikkohinnat kerrotaan 52:lla ja jaetaan 12:lla. Kolmen kuukauden välein laskutettavat tilaukset jaetaan 3:lla ja vuositilaukset 12:lla. Vuosisumma on kuukausisumma kerrottuna 12:lla."
+        },
+        {
+          "q": "Sisältääkö laskuri verot?",
+          "a": "Vain jos sisällytät ne hintaan. Syötä todellinen veloitettava summa tarkimman lopputuloksen saamiseksi."
+        },
+        {
+          "q": "Miten voin saada muistutuksen ennen ilmaisen kokeilun päättymistä?",
+          "a": "Lisää kalenterimuistutus muutamaa päivää ennen päättymispäivää tai käytä Kanson kaltaista sovellusta, joka muistuttaa ennen kokeilujen muuttumista maksullisiksi ja tilausten uusiutumista."
+        }
+      ]
+    }
+  },
+  "free-trial-end-date": {
+    "seo": {
+      "title": "Ilmaisen kokeilun päättymispäivälaskuri: milloin kannattaa peruuttaa? | Kanso",
+      "description": "Selvitä tarkka päivä, jolloin 3 päivän, 7 päivän, 14 päivän tai 1 kuukauden ilmainen kokeilu muuttuu maksulliseksi, sekä turvallinen takaraja peruuttamiseen Apple App Storessa tai Google Playssa."
+    },
+    "breadcrumbLabel": "Ilmaisen kokeilun päättymispäivälaskuri",
+    "title": "Ilmaisen kokeilun päättymispäivälaskuri",
+    "titleTail": "löydä tarkka peruutuspäivä",
+    "intro": "Syötä milloin aloitit kokeilun ja sen pituus. Näe muuntumispäivä, turvallinen viimeinen peruutuspäivä ja lataa kalenterimuistutus.",
+    "badges": ["Ilmainen", "Ei rekisteröitymistä", "Mitään ei tallenneta tai lähetetä"],
+    "cta": {
+      "title": "Saa muistutus 3 pv, 24 h ja 2 h ennen kokeilun veloitusta",
+      "body": "Kanso vahtii jokaista ilmaista kokeilua iPhonellasi ja avaa virallisen peruutussivun yhdellä napautuksella. Ei pankkitunnuksia, ei tiliä.",
+      "points": ["Ilmainen 5 aktiiviseen asti", "Pro $14.99 kerran", "100 % laitteella"]
+    },
+    "howTo": {
+      "title": "Näin vältät laskutuksen ilmaisen kokeilun päättyessä",
+      "steps": [
+        {
+          "title": "Valitse aloituspäivä ja pituus",
+          "body": "Käytä tarkkaa päivää, jona napautit Aloita ilmainen kokeilu — mukaan lukien iPhone-sovelluksissa yleiset 3 ja 7 päivän kokeilut."
+        },
+        {
+          "title": "Huomioi 24 tunnin kauppapuskuri",
+          "body": "Apple App Store ja Google Play edellyttävät peruuttamista vähintään 24 tuntia ennen uusimishetkeä."
+        },
+        {
+          "title": "Aseta muistutus päivää aikaisemmaksi",
+          "body": "Lataa .ics-kalenteritiedosto suoraan yltä tai seuraa kokeiluja automaattisesti Kansossa."
+        },
+        {
+          "title": "Peruuta suoraan kaupan asetuksissa",
+          "body": "Avaa iPhonessa Asetukset, napauta nimeäsi ja sitten Tilaukset — sovelluskuvakkeen poistaminen ei peruuta kokeilua."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Miksi sovelluksen poistaminen ei peruuta ilmaista kokeilua",
+          "paragraphs": [
+            "Sovellustilauksia ja kokeiluja hallinnoidaan Apple ID- tai Google-tilisi kautta, ei kotinäyttösi sovelluskuvakkeella. Sovelluksen poistaminen jättää laskutuksen voimaan.",
+            "Kun peruutat kokeilun iOS-tilausten kautta, useimmat sovellukset antavat sinun jatkaa kokeiluominaisuuksien käyttöä alkuperäiseen päättymispäivään saakka veloittamatta korttiasi."
+          ],
+          "list": []
+        },
+        {
+          "title": "24 tunnin uusimissääntö selitettynä",
+          "paragraphs": ["Kauppojen laskutusjärjestelmät asettavat uusimisveloitukset jonoon jopa 24 tuntia ennen tilaushetken aikaleimaa."],
+          "list": [
+            "Maanantaiaamuna aloitetun 7 päivän kokeilun kohdalla peruuta viimeistään sunnuntaiaamuna.",
+            "3 päivän kokeilussa tee päätös 2. päivänä, jotta aikavyöhyke-erot eivät yllätä.",
+            "31. päivänä aloitetuissa 1 kuukauden kokeiluissa lyhyemmät kuukaudet päättyvät 28. tai 30. päivänä."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Peruuttaako sovelluksen poistaminen ilmaisen kokeilun?",
+          "a": "Ei. Sinun on peruutettava iPhonen polussa Asetukset → oma nimesi → Tilaukset, Google Play -tilauksissa tai palvelun verkkosivustolla."
+        },
+        {
+          "q": "Miksi laskuri kehottaa peruuttamaan päivää etukäteen?",
+          "a": "Applen ja Googlen laskutussääntöjen mukaan sinun on peruutettava vähintään 24 tuntia ennen kokeilujakson päättymistä varmistaaksesi, ettei sinulta veloiteta."
+        },
+        {
+          "q": "Jos peruutan heti, menetänkö käyttöoikeuden välittömästi?",
+          "a": "Apple App Storessa ja Google Playssa säilytät kokeilun käyttöoikeuden lähes aina kokeilujakson loppuun asti. Pieni osa suorista verkkosivustoista katkaisee pääsyn heti, joten tarkista peruutusvahvistus."
+        },
+        {
+          "q": "Tallennatteko tänne syöttämäni kokeilupäivät?",
+          "a": "Emme. Kaikki toimii selaimessasi eikä mitään lähetetä palvelimelle."
+        }
+      ]
+    }
+  },
+  "cost-per-wear-calculator": {
+    "seo": {
+      "title": "Käyttökertahinnan laskuri: onko se hintansa arvoinen? | ClosetCraft",
+      "description": "Ilmainen käyttökertahinnan laskuri. Syötä maksamasi hinta, kuinka usein käytät vaatetta ja kuinka kauan pidät sen nähdäksesi todellisen kappalehinnan. Vertaile tuotteita rinnakkain."
+    },
+    "breadcrumbLabel": "Käyttökertahinnan laskuri",
+    "title": "Käyttökertahinnan laskuri",
+    "titleTail": "paljonko jokainen vaate todella maksaa?",
+    "intro": "Syötä hinta, kuinka usein käytät vaatetta ja kuinka kauan arvioit pitäväsi sen. Lisää muita tuotteita vertaillaksesi niitä.",
+    "badges": ["Ilmainen", "Ei rekisteröitymistä", "Mitään ei tallenneta tai lähetetä"],
+    "cta": {
+      "title": "Näe koko vaatekaappisi käyttökertahinta",
+      "body": "ClosetCraft seuraa mitä käytät ja suunnittelee asuja jo omistamistasi vaatteista, jotta saat enemmän irti jokaisesta kappaleesta.",
+      "points": ["Ilmainen 60 vaatteeseen asti", "Pro $19.99 kerran", "Ei mainoksia"]
+    },
+    "howTo": {
+      "title": "Näin lasket käyttökertahinnan",
+      "steps": [
+        {
+          "title": "Syötä maksamasi hinta",
+          "body": "Käytä todellista summaa, mukaan lukien mahdolliset korjausompelut, jos haluat täydellisemmän kuvan."
+        },
+        {
+          "title": "Arvioi kuinka usein käytät sitä",
+          "body": "Mieti tyypillistä kuukautta. Sesonkitakkia saatetaan käyttää keskimäärin 4–8 kertaa kuukaudessa vuoden ympäri."
+        },
+        {
+          "title": "Valitse kuinka monta vuotta pidät sen",
+          "body": "Ole realistinen. Hyvin tehdyt perusvaatteet kestävät usein vuosia; trendivaatteet eivät välttämättä."
+        },
+        {
+          "title": "Vertaile vaatteita",
+          "body": "Lisää lisää tuotteita nähdäksesi, mitkä antavat parhaan vastineen rahalle ja mitkä tarvitsevat lisää asukertoja."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Käyttökertahinnan kaava",
+          "paragraphs": [
+            "Käyttökertahinta on hinta jaettuna käyttökertojen määrällä. Tämä laskuri arvioi kokonaiskäyttökerrat kaavalla käyttökerrat kuukaudessa × 12 × käyttövuodet.",
+            "Esimerkiksi $180 takki, jota käytetään 8 kertaa kuukaudessa 4 vuoden ajan, tulee käytetyksi noin 384 kertaa, eli noin $0.47 per käyttökerta. Kerran kuussa vuoden ajan käytetty $40 yläosa maksaa noin $3.33 per käyttökerta."
+          ],
+          "list": []
+        },
+        {
+          "title": "Näin lasket käyttökertahintaasi",
+          "paragraphs": ["Edullisin vaate on usein se, jonka jo omistat ja jota käytät usein."],
+          "list": [
+            "Rakenna uusia asuja harvemmin käyttämiisi vaatteisiin nojaten.",
+            "Hoida vaatteita jotta ne kestävät pidempään: pese viileässä, ilmakuivaa, korjaa ajoissa.",
+            "Kysy ennen ostoa, kuinka monta kertaa tulet realistisesti käyttämään vaatetta.",
+            "Valitse monipuolisia värejä ja leikkauksia, jotka sopivat jo omistamiisi vaatteisiin."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Mikä on hyvä käyttökertahinta?",
+          "a": "Se riippuu budjetistasi ja vaatteesta. Oman vaatekaapin tuotteiden vertailu keskenään on hyödyllisempää kuin kiinteä luku."
+        },
+        {
+          "q": "Pitäisikö pesula ja korjaukset laskea mukaan?",
+          "a": "Voit halutessasi tehdä niin. Lisää ne kappalehintaan saadaksesi kattavamman luvun. Laskuri käyttää syöttämääsi hintaa."
+        },
+        {
+          "q": "Onko kalliimpi vaate aina parempaa vastinetta rahalle?",
+          "a": "Ei. Se on parempaa vastinetta vain, jos käytät sitä tarpeeksi. Vertailun avulla näet, montako käyttökertaa tuote vaatii yltääkseen toisen tasolle."
+        },
+        {
+          "q": "Tallennatteko tuotteeni?",
+          "a": "Emme. Mitään ei tallenneta tai lähetetä. Sivun päivittäminen tyhjentää listasi."
+        },
+        {
+          "q": "Miten voin seurata käyttökertoja automaattisesti?",
+          "a": "ClosetCraftin kaltaiset sovellukset antavat sinun kirjata asut pukeutuessasi, jolloin käyttökertahinta päivittyy ajan myötä."
+        }
+      ]
+    }
+  }
+}

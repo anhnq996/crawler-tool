@@ -1,0 +1,328 @@
+{
+  "blood-pressure-chart": {
+    "seo": {
+      "title": "Blood Pressure Chart by Age & Category Checker | PulseLog",
+      "description": "Check which blood pressure category your reading falls into, with a clear chart of adult ranges and what they mean at every age. Free, private, no sign-up."
+    },
+    "breadcrumbLabel": "Blood pressure chart",
+    "title": "Blood Pressure Chart by Age & Category Checker",
+    "titleTail": "",
+    "intro": "Enter the two numbers from your monitor to see which category the reading falls into, and how it compares on the chart.",
+    "badges": ["Free", "No sign-up", "Nothing is saved or sent"],
+    "cta": {
+      "title": "Keep a blood pressure log your doctor can read",
+      "body": "PulseLog records readings in seconds, scans your cuff monitor, and creates a doctor-ready PDF. Your data stays on your iPhone.",
+      "points": ["Free to download", "Pro $12.99 once", "No ads"]
+    },
+    "howTo": {
+      "title": "How to check your blood pressure category",
+      "steps": [
+        {
+          "title": "Take a reading the right way",
+          "body": "Sit quietly for five minutes with your back supported, feet flat, and the cuff on your bare upper arm at heart level."
+        },
+        {
+          "title": "Enter both numbers",
+          "body": "Type the systolic (top) and diastolic (bottom) numbers in mmHg. Age is optional."
+        },
+        {
+          "title": "Read the category",
+          "body": "The checker highlights the matching row on the chart. If your two numbers fall in different categories, the higher one applies."
+        },
+        {
+          "title": "Look at the pattern, not one number",
+          "body": "Repeat over several days and share the average with your doctor. A single reading is not a diagnosis."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Does normal blood pressure change with age?",
+          "paragraphs": [
+            "For adults, the categories on this chart are the same at every age. A reading of 128/76 is “Elevated” whether you are 25 or 75.",
+            "Average blood pressure does tend to rise with age, and your doctor may set a personal target based on your age and health. Children and teenagers are assessed differently, using percentile charts based on age, sex, and height."
+          ],
+          "list": []
+        },
+        {
+          "title": "What the numbers mean",
+          "paragraphs": [
+            "Systolic, the top number, is the pressure in your arteries when your heart beats. Diastolic, the bottom number, is the pressure between beats. Both are measured in millimetres of mercury (mmHg)."
+          ],
+          "list": [
+            "Normal: below 120 and below 80",
+            "Elevated: 120–129 and below 80",
+            "High, Stage 1: 130–139 or 80–89",
+            "High, Stage 2: 140 or higher, or 90 or higher",
+            "Severe: higher than 180 and/or higher than 120"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Can my iPhone measure blood pressure?",
+          "a": "No. An iPhone cannot measure blood pressure by itself, and apps that claim to do it through the camera are not accurate. You need a validated upper-arm cuff monitor. Some smartwatches can flag possible high blood pressure patterns, but they do not give you a reading."
+        },
+        {
+          "q": "Which number matters more, systolic or diastolic?",
+          "a": "Both matter. The category is set by whichever number is in the higher range."
+        },
+        {
+          "q": "Is this chart different for older adults?",
+          "a": "The adult categories are the same at every age. Your doctor may recommend a different personal target based on your health and other conditions."
+        },
+        {
+          "q": "Do you store my readings?",
+          "a": "No. This page does not save or send anything you enter. Refreshing the page clears it."
+        },
+        {
+          "q": "What should I do if my reading is very high?",
+          "a": "If it is above 180/120 and you have symptoms such as chest pain, shortness of breath, back pain, numbness, weakness, vision changes, or trouble speaking, call emergency services. Without symptoms, wait five minutes and measure again, and contact your doctor straight away if it is still that high."
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Medical disclaimer.",
+      "body": "This tool is for general information only and is not medical advice. It does not diagnose any condition. Categories follow the 2017 ACC/AHA adult guideline and may differ from the targets your doctor sets for you. Always talk to a qualified healthcare professional about your readings. In an emergency, call your local emergency number."
+    }
+  },
+  "subscription-cost-calculator": {
+    "seo": {
+      "title": "Subscription Cost Calculator: How Much Do You Really Spend? | Kanso",
+      "description": "Free subscription cost calculator. Add your streaming, apps, and memberships to see your real monthly and yearly total, and which free trials end soon. No sign-up."
+    },
+    "breadcrumbLabel": "Subscription cost calculator",
+    "title": "Subscription Cost Calculator",
+    "titleTail": "how much do you really spend?",
+    "intro": "Add each service, its price, and how often it bills. Your monthly and yearly totals update as you type.",
+    "badges": ["Free", "No sign-up", "Nothing is saved or sent"],
+    "cta": {
+      "title": "Get trial alerts on your iPhone",
+      "body": "Kanso reminds you before free trials convert and subscriptions renew, so you only pay for what you still use.",
+      "points": ["Free for 5 active items", "Pro $14.99 once", "No bank login"]
+    },
+    "howTo": {
+      "title": "How to use the subscription cost calculator",
+      "steps": [
+        {
+          "title": "List every recurring charge",
+          "body": "Check your App Store subscriptions, email receipts, and the last two months of bank or card statements."
+        },
+        {
+          "title": "Enter the price and billing cycle",
+          "body": "Choose weekly, monthly, every 3 months, or yearly. The calculator converts everything to a monthly and yearly figure."
+        },
+        {
+          "title": "Mark free trials",
+          "body": "Turn on “Trial” and add the end date to see which trials convert soon and what they would cost."
+        },
+        {
+          "title": "Decide what to keep",
+          "body": "Sort by your biggest costs, and cancel anything you would not sign up for again today."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Why subscription costs are easy to underestimate",
+          "paragraphs": [
+            "Each charge looks small on its own, and they arrive on different days and cycles. A weekly plan, a yearly renewal, and a few monthly apps are hard to add up in your head.",
+            "Free trials add to the problem. Many convert to paid automatically unless you cancel before the end date, which is easy to forget."
+          ],
+          "list": []
+        },
+        {
+          "title": "How to find subscriptions you have forgotten",
+          "paragraphs": ["A quick audit usually turns up at least one charge you no longer use."],
+          "list": [
+            "On iPhone, open Settings, tap your name, then Subscriptions.",
+            "Search your email for “receipt”, “renewal”, and “trial”.",
+            "Scan two months of card statements for repeating amounts.",
+            "Check family or shared plans you may be paying for twice."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Is this calculator free?",
+          "a": "Yes. It is free, needs no sign-up, and works entirely in your browser."
+        },
+        {
+          "q": "Do you save what I enter?",
+          "a": "No. Nothing you type is saved or sent anywhere. Refreshing the page clears it."
+        },
+        {
+          "q": "How do you calculate the monthly cost of weekly or yearly plans?",
+          "a": "Weekly prices are multiplied by 52 and divided by 12. Plans billed every 3 months are divided by 3, and yearly plans by 12. The yearly total is the monthly total times 12."
+        },
+        {
+          "q": "Does the calculator include taxes?",
+          "a": "Only if you include them in the price. Enter the amount you are actually charged for the most accurate total."
+        },
+        {
+          "q": "How can I get reminded before a free trial ends?",
+          "a": "Add a calendar reminder a few days before the end date, or use an app like Kanso that reminds you before trials convert and subscriptions renew."
+        }
+      ]
+    }
+  },
+  "free-trial-end-date": {
+    "seo": {
+      "title": "Free Trial End-Date Calculator: When Should You Cancel? | Kanso",
+      "description": "Find the exact date a 3-day, 7-day, 14-day, or 1-month free trial converts to a paid plan, plus the safe deadline to cancel on Apple App Store or Google Play."
+    },
+    "breadcrumbLabel": "Free trial end-date calculator",
+    "title": "Free Trial End-Date Calculator",
+    "titleTail": "find the exact day to cancel",
+    "intro": "Enter when you started a trial and its length. See the conversion date, the safe cancel-by date, and download a calendar reminder.",
+    "badges": ["Free", "No sign-up", "Nothing is saved or sent"],
+    "cta": {
+      "title": "Get reminded 3 days, 24h, and 2h before a trial charges you",
+      "body": "Kanso watches every free trial on your iPhone and opens the official cancel page in one tap. No bank login, no account.",
+      "points": ["Free for 5 active items", "Pro $14.99 once", "100% on-device"]
+    },
+    "howTo": {
+      "title": "How to avoid getting billed when a free trial ends",
+      "steps": [
+        {
+          "title": "Pick the start date and length",
+          "body": "Use the exact day you tapped Start Free Trial — including 3-day and 7-day trials common in iPhone apps."
+        },
+        {
+          "title": "Check the 24-hour store buffer",
+          "body": "Apple App Store and Google Play require cancelling at least 24 hours before the renewal timestamp."
+        },
+        {
+          "title": "Set a reminder one day earlier",
+          "body": "Download the .ics calendar file right above, or track trials automatically inside Kanso."
+        },
+        {
+          "title": "Cancel directly in store settings",
+          "body": "On iPhone, open Settings, tap your name, then Subscriptions — deleting an app icon does not cancel a trial."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Why deleting an app does not cancel its free trial",
+          "paragraphs": [
+            "App subscriptions and trials are managed by your Apple ID or Google account, not by the app binary on your Home Screen. Removing the app leaves billing active.",
+            "Once you cancel a trial through iOS Subscriptions, most apps let you keep using the trial features until the original end date without charging your card."
+          ],
+          "list": []
+        },
+        {
+          "title": "The 24-hour renewal rule explained",
+          "paragraphs": ["Store billing systems queue renewal charges up to 24 hours ahead of the timestamp when you subscribed."],
+          "list": [
+            "For a 7-day trial started Monday morning, cancel by Sunday morning at the latest.",
+            "For a 3-day trial, decide on day 2 so time zone differences never catch you.",
+            "For 1-month trials started on the 31st, shorter months end on the 28th or 30th."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Does deleting an app cancel the free trial?",
+          "a": "No. You must cancel inside iPhone Settings → your name → Subscriptions, Google Play Subscriptions, or the service website."
+        },
+        {
+          "q": "Why does the calculator tell me to cancel a day early?",
+          "a": "Apple and Google billing rules state you must cancel at least 24 hours before the end of the trial period to guarantee you are not charged."
+        },
+        {
+          "q": "If I cancel straight away, do I lose access immediately?",
+          "a": "On the Apple App Store and Google Play, you almost always keep trial access until the trial end date. A small number of direct websites end access immediately, so check the cancel confirmation screen."
+        },
+        {
+          "q": "Do you save the trial dates I enter here?",
+          "a": "No. Everything runs in your browser and nothing is sent to a server."
+        }
+      ]
+    }
+  },
+  "cost-per-wear-calculator": {
+    "seo": {
+      "title": "Cost Per Wear Calculator: Is It Worth It? | ClosetCraft",
+      "description": "Free cost per wear calculator. Enter what you paid, how often you wear it, and how long you will keep it to see the real cost of each piece. Compare items side by side."
+    },
+    "breadcrumbLabel": "Cost per wear calculator",
+    "title": "Cost Per Wear Calculator",
+    "titleTail": "what does each piece really cost?",
+    "intro": "Enter the price, how often you wear it, and how long you expect to keep it. Add more items to compare them.",
+    "badges": ["Free", "No sign-up", "Nothing is saved or sent"],
+    "cta": {
+      "title": "See cost per wear for your whole wardrobe",
+      "body": "ClosetCraft tracks what you wear and plans outfits from clothes you already own, so you get more from every piece.",
+      "points": ["Free up to 60 items", "Pro $19.99 once", "No ads"]
+    },
+    "howTo": {
+      "title": "How to calculate cost per wear",
+      "steps": [
+        {
+          "title": "Enter the price you paid",
+          "body": "Use the actual amount, including any alterations if you want a fuller picture."
+        },
+        {
+          "title": "Estimate how often you wear it",
+          "body": "Think in a typical month. A seasonal coat might average 4 to 8 wears a month across the year."
+        },
+        {
+          "title": "Choose how many years you will keep it",
+          "body": "Be realistic. Well-made basics often last several years; trend pieces may not."
+        },
+        {
+          "title": "Compare pieces",
+          "body": "Add more items to see which ones give you the best value, and which need more outfits."
+        }
+      ],
+      "sections": [
+        {
+          "title": "The cost per wear formula",
+          "paragraphs": [
+            "Cost per wear is the price divided by the number of times you wear something. This calculator estimates total wears as wears per month × 12 × years kept.",
+            "For example, a $180 coat worn 8 times a month for 4 years is worn about 384 times, or roughly $0.47 per wear. A $40 top worn once a month for a year costs about $3.33 per wear."
+          ],
+          "list": []
+        },
+        {
+          "title": "How to lower your cost per wear",
+          "paragraphs": ["The cheapest piece is often the one you already own and wear often."],
+          "list": [
+            "Build new outfits around pieces you rarely wear.",
+            "Care for clothes so they last longer: wash cool, air-dry, repair early.",
+            "Before buying, ask how many times you will realistically wear it.",
+            "Choose versatile colours and cuts that pair with what you have."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "What is a good cost per wear?",
+          "a": "It depends on your budget and the item. Comparing pieces in your own wardrobe is more useful than a fixed number."
+        },
+        {
+          "q": "Should I include cleaning and repairs?",
+          "a": "You can. Add those costs to the price for a more complete figure. The calculator uses whatever price you enter."
+        },
+        {
+          "q": "Is a more expensive item always better value?",
+          "a": "No. It is better value only if you wear it enough. Use the comparison to see how many wears an item needs to match another."
+        },
+        {
+          "q": "Do you save my items?",
+          "a": "No. Nothing is saved or sent. Refreshing the page clears your list."
+        },
+        {
+          "q": "How can I track wears automatically?",
+          "a": "Apps like ClosetCraft let you log outfits as you wear them, so cost per wear updates over time."
+        }
+      ]
+    }
+  }
+}

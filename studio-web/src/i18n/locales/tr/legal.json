@@ -1,0 +1,253 @@
+{
+  "privacy": {
+    "pulselog": {
+      "updated": "1 Aralık 2026",
+      "summary": [
+        "Kişisel veri toplanmaz",
+        "Reklam veya analitik SDK'sı yok",
+        "Ölçümler iPhone'unuzda kalır"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Topladığımız veriler",
+          "body": [
+            "PulseLog hesap, e-posta adresi veya oturum açma gerektirmez. Tansiyon ölçümlerinizi, nabız kayıtlarınızı, ilaçlarınızı, notlarınızı veya aile profillerinizi depolayan sunucular çalıştırmıyoruz.",
+            "Tüm ölçümler ve profil ayrıntıları, Apple SwiftData kullanılarak iPhone'unuzda yerel olarak saklanır."
+          ]
+        },
+        {
+          "id": "apple-health",
+          "title": "2. Apple Sağlık verileri",
+          "body": [
+            "Apple Sağlık entegrasyonu varsayılan olarak kapalıdır. Ayarlar'dan çift yönlü eşzamanlamayı etkinleştirmeyi seçerseniz PulseLog, cihazınızda doğrudan Apple HealthKit ile kan basıncı ve kalp atış hızı örneklerini okur ve yazar.",
+            "Sağlık verileri asla reklam veya analitik amacıyla kullanılmaz ve üçüncü taraflarla paylaşılmaz."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "3. Kamera ve fotoğraf arşivi (cihaz ekranı OCR)",
+          "body": [
+            "Bir tansiyon cihazı ekranını taradığınızda görüntü işleme Apple Vision kullanılarak %100 cihaz üzerinde çalışır. Cihazınızın fotoğrafları sayıları okumak için bellekte işlenir ve asla harici sunuculara yüklenmez veya saklanmaz."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Satın alımlar ve yedeklemeler",
+          "body": [
+            "Uygulama içi satın alımlar (PulseLog Pro Ömür Boyu veya Yıllık) tamamen Apple StoreKit tarafından işlenir. Ödeme kartı bilgilerinizi asla görmeyiz.",
+            "Bir Doktor PDF raporu, CSV veya JSON yedeği dışa aktarırsanız, dosya yalnızca iOS Paylaşım Sayfası aracılığıyla açıkça gönderdiğiniz yere gider."
+          ]
+        },
+        {
+          "id": "medical-note",
+          "title": "5. Tıbbi yardımcı bildirimi",
+          "body": [
+            "PulseLog, doğrulanmış bir manşonlu tansiyon cihazıyla yapılan ölçümler için kişisel bir kayıt defteridir. Telefon kameranızla tansiyon ölçmez ve tıbbi tanı sağlamaz."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "6. İletişim",
+          "body": [
+            "Gizlilikle ilgili sorularınız mı var? support@helpfulbench.com adresine e-posta gönderin; 2 iş günü içinde yanıt veririz."
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "updated": "1 Aralık 2026",
+      "summary": [
+        "Kıyafet fotoğrafları cihazda kalır",
+        "Sosyal izleme veya reklam yok",
+        "Çevrimdışı yerel yedeklemeler"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Topladığımız veriler",
+          "body": [
+            "ClosetCraft sıfır hesap oluşturma gerektirir ve hiçbir kişisel profil verisi, analitik olayı veya reklam tanımlayıcısı toplamaz.",
+            "Kıyafet kataloğunuz, kesilmiş görselleriniz, kombinleriniz, giyim takviminiz ve seyahat valiz listeleriniz iPhone'unuzda yerel olarak saklanır."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "2. Fotoğraflar ve cihaz içi arka plan kaldırma",
+          "body": [
+            "Giysi kesme işlemi Apple Vision (VNGenerateForegroundInstanceMaskRequest) kullanılarak doğrudan iPhone'unuzda çalışır. Fotoğraflar asla bulut sunucularına veya harici yapay zeka API'lerine yüklenmez."
+          ]
+        },
+        {
+          "id": "backups",
+          "title": "3. Otomatik yerel anlık görüntüler ve dışa aktarımlar",
+          "body": [
+            "ClosetCraft, kazara veri kaybını önlemek için cihazda dönüşümlü yerel kurtarma anlık görüntüleri tutar. CSV dışa aktarımları ve JSON yedeklemeleri yerel olarak oluşturulur ve yalnızca seçtiğiniz yere kaydedilir."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Satın alımlar",
+          "body": [
+            "ClosetCraft Pro (Ömür Boyu veya Yıllık), Ömür Boyu sürüm için isteğe bağlı Family Sharing ile Apple App Store / StoreKit 2 üzerinden güvenli bir şekilde işlenir."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. İletişim",
+          "body": [
+            "Verileriniz veya yedeklemeleriniz konusunda yardıma mı ihtiyacınız var? support@helpfulbench.com adresine e-posta gönderin."
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "updated": "1 Aralık 2026",
+      "summary": [
+        "Sıfır banka girişi",
+        "Sıfır reklam veya izleyici",
+        "Fiş taramaları cihazda kalır"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Topladığımız veriler",
+          "body": [
+            "Kanso asla bankanıza bağlanmaz, asla kart bilgilerinizi istemez ve asla hesap gerektirmez. Abonelikleriniz, ücretsiz denemeleriniz, fiyatlarınız ve tasarruf geçmişiniz iPhone'unuzda yerel olarak saklanır."
+          ]
+        },
+        {
+          "id": "receipt-scan",
+          "title": "2. Fiş ve ekran görüntüsü tarayıcı",
+          "body": [
+            "Bir App Store ekran görüntüsü veya fiş taradığınızda metin tanıma Apple Vision OCR kullanılarak %100 yerel olarak iPhone'unuzda çalışır. Fiş görüntüleri hiçbir yere yüklenmez."
+          ]
+        },
+        {
+          "id": "notifications",
+          "title": "3. Bildirimler",
+          "body": [
+            "Deneme ve yenileme uyarıları iOS UserNotifications kullanılarak cihazınızda yerel olarak planlanır — hiçbir uzak anlık bildirim sunucusu abonelik listenizi almaz."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Satın alımlar ve dışa aktarımlar",
+          "body": [
+            "Kanso Pro satın alımları yalnızca Apple StoreKit tarafından işlenir. CSV ve JSON dışa aktarımları siz tetiklediğinizde cihaz üzerinde oluşturulur."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. İletişim",
+          "body": [
+            "Sorularınız veya gizlilik talepleriniz mi var? support@helpfulbench.com adresine e-posta gönderin."
+          ]
+        }
+      ]
+    }
+  },
+  "support": {
+    "pulselog": {
+      "intro": "Cihaz ekranı tarama, Doktor PDF raporları, Apple Sağlık eşzamanlama ve Pro satın alımlarını geri yükleme konusunda yardım.",
+      "groups": [
+        {
+          "title": "Başlarken ve tarama",
+          "items": [
+            {
+              "q": "Tansiyon cihazımı nasıl tararım?",
+              "a": "\"+ Log\" (veya Kayıt Ekle) düğmesine dokunun, \"Scan Monitor\" (Cihazı Tara) seçeneğine geçin ve iyi aydınlatmada LCD rakamları çerçevenin içine sığdırın. Kaydet'e dokunmadan önce algılanan SYS, DIA ve Nabız değerlerini mutlaka kontrol edin."
+            },
+            {
+              "q": "PulseLog parmağımı kameraya koyarak tansiyon ölçebilir mi?",
+              "a": "Hayır. Hiçbir iPhone kamerası veya optik sensör tansiyonu güvenilir biçimde ölçemez. PulseLog, fiziksel bir manşonlu cihazdan alınan ölçümleri kaydeder."
+            },
+            {
+              "q": "Dili Vietnamca olarak nasıl değiştiririm?",
+              "a": "PulseLog içinde Ayarlar → Dil bölümünü açın ve yeniden başlatmaya gerek kalmadan System Default, English ve Tiếng Việt arasında anında geçiş yapın."
+            }
+          ]
+        },
+        {
+          "title": "Raporlar, HealthKit ve Satın Alımlar",
+          "items": [
+            {
+              "q": "Doktor PDF raporunu nasıl oluştururum?",
+              "a": "Geçmiş sekmesine gidin, Doktor Raporu kartında \"Rapor Oluştur\"a dokunun, tarih aralığınızı seçin (7G, 30G, 90G veya özel) ve AirDrop, E-posta ya da Yazdır ile paylaşın."
+            },
+            {
+              "q": "Pro satın alımımı yeni bir iPhone'da nasıl geri yüklerim?",
+              "a": "Ayarlar'ı açın → ilk satın alımda kullanılan aynı Apple ID ile oturum açmış durumdayken \"Satın Alımları Geri Yükle\"ye dokunun. Hesap veya giriş gerekmez."
+            },
+            {
+              "q": "Ölçümlerimi nasıl dışa aktarır veya yedeklerim?",
+              "a": "Ayarlar → Veri ve Yedekleme'yi açın. CSV dışa aktarabilir (Ücretsiz sürümde son 30 gün, Pro'da tam geçmiş) veya tam bir JSON yedekleme dosyası oluşturabilirsiniz."
+            }
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "intro": "Ücretsiz arka plan kaldırma, kombin tuvali, seyahat valizi hazırlama ve dolap yedeklemeleri konusunda yardım.",
+      "groups": [
+        {
+          "title": "Arka plan kaldırma ve Dolap",
+          "items": [
+            {
+              "q": "Bir giysi kesimi neden arka planın bir kısmını da dahil etti?",
+              "a": "Giysiyi parlak ve doğrudan olmayan ışık altında zıt renkli düz bir yüzeye (beyaz çarşaf veya ahşap zemin gibi) düz şekilde serin. Dilerseniz istediğiniz zaman \"Orijinali Kullan\"a dokunabilirsiniz."
+            },
+            {
+              "q": "Tuval üzerinde bir kombini nasıl düzenlerim?",
+              "a": "Kombinler'i açın, bir kombine dokunun ve Tuvali Düzenle'yi seçin. Taşımak için sürükleyin, yeniden boyutlandırmak veya döndürmek için iki parmakla kıstırın ve parçaları katmanlamak için Öne Getir / Arkaya Gönder'i kullanın."
+            }
+          ]
+        },
+        {
+          "title": "Yedeklemeler ve Satın Alımlar",
+          "items": [
+            {
+              "q": "Yanlışlıkla bir şeyi silersem nasıl kurtarırım?",
+              "a": "Önceki yerel anlık görüntünüze geri dönmek veya bir JSON yedeğini içe aktarmak için İçgörüler → dişli simgesi (Ayarlar) → Otomatik Anlık Görüntüden Geri Yükle yolunu izleyin."
+            },
+            {
+              "q": "ClosetCraft Pro'yu nasıl geri yüklerim?",
+              "a": "Ömür Boyu veya Yıllık Pro'yu satın alan Apple ID'yi kullanarak uygulama içinde Ayarlar'ı açın ve \"Satın Alımları Geri Yükle\"ye dokunun."
+            }
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "intro": "Deneme hatırlatıcıları, fiş tarama, tek dokunuşla iptal rehberleri ve Pro'yu geri yükleme konusunda yardım.",
+      "groups": [
+        {
+          "title": "Denemeler ve İptal rehberleri",
+          "items": [
+            {
+              "q": "Kanso neden deneme bitiş tarihimden 24 saat önce beni uyardı?",
+              "a": "Apple App Store ve çoğu abonelik sağlayıcısı, ücretlendirilmemeniz için yenileme saatinden en az 24 saat önce iptal etmenizi gerektirir."
+            },
+            {
+              "q": "İptal edilen abonelikler 5 öğelik Ücretsiz sınırı nasıl etkiler?",
+              "a": "Yalnızca aktif abonelikler ve aktif ücretsiz denemeler 5 ücretsiz yuva sınırına dahil edilir. Bir öğeyi iptal edildi olarak işaretlediğinizde yuvası hemen boşalır."
+            }
+          ]
+        },
+        {
+          "title": "Fiş tarama ve Satın Alımlar",
+          "items": [
+            {
+              "q": "Bir fişi veya Apple Abonelikleri ekran görüntüsünü nasıl tararım?",
+              "a": "\"+\" düğmesine dokunun, ardından Hızlı Ekle'nin üst kısmındaki \"Fiş / Ekran Görüntüsü Tara\"ya dokunun. Bir fotoğraf seçin veya çekin; çıkarılan fiyatı, döngüyü ve tarihi doğrulayın."
+            },
+            {
+              "q": "Kanso Pro'yu nasıl geri yüklerim?",
+              "a": "Satın alımınız için kullandığınız Apple ID ile oturum açmış durumdayken Ayarlar → Satın Alımları Geri Yükle yolunu izleyin."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

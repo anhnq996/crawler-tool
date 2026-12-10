@@ -1,0 +1,328 @@
+{
+  "blood-pressure-chart": {
+    "seo": {
+      "title": "Bảng Huyết áp theo Tuổi & Kiểm tra Phân loại | PulseLog",
+      "description": "Kiểm tra chỉ số huyết áp của bạn thuộc mức nào với bảng ngưỡng rõ ràng cho người lớn và ý nghĩa theo từng độ tuổi. Miễn phí, riêng tư, không cần đăng ký."
+    },
+    "breadcrumbLabel": "Bảng huyết áp",
+    "title": "Bảng Huyết áp theo Tuổi & Kiểm tra Phân loại",
+    "titleTail": "",
+    "intro": "Nhập hai chỉ số từ máy đo để xem kết quả nằm ở phân loại nào và vị trí trên bảng chuẩn.",
+    "badges": ["Miễn phí", "Không cần đăng ký", "Không lưu hay gửi dữ liệu"],
+    "cta": {
+      "title": "Giữ nhật ký huyết áp để bác sĩ dễ theo dõi",
+      "body": "PulseLog ghi chỉ số trong vài giây, quét máy đo vòng bít và tạo tệp PDF chuẩn phòng khám. Dữ liệu nằm trên iPhone của bạn.",
+      "points": ["Tải về miễn phí", "Pro $12.99 một lần", "Không quảng cáo"]
+    },
+    "howTo": {
+      "title": "Cách kiểm tra phân loại huyết áp",
+      "steps": [
+        {
+          "title": "Đo huyết áp đúng tư thế",
+          "body": "Ngồi yên tĩnh trong năm phút với lưng tựa thẳng, bàn chân đặt phẳng trên sàn và vòng bít quấn trên bắp tay trần ngang tầm tim."
+        },
+        {
+          "title": "Nhập cả hai chỉ số",
+          "body": "Gõ chỉ số tâm thu (số trên) và tâm trương (số dưới) theo đơn vị mmHg. Độ tuổi là tùy chọn."
+        },
+        {
+          "title": "Đọc mức phân loại",
+          "body": "Công cụ sẽ tô sáng hàng tương ứng trên bảng. Nếu hai chỉ số thuộc hai mức khác nhau, mức cao hơn sẽ được áp dụng."
+        },
+        {
+          "title": "Theo dõi xu hướng, đừng chỉ nhìn một lần đo",
+          "body": "Đo lặp lại trong nhiều ngày và trao đổi giá trị trung bình với bác sĩ. Một lần đo đơn lẻ không phải là chẩn đoán."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Huyết áp bình thường có thay đổi theo tuổi không?",
+          "paragraphs": [
+            "Với người lớn, các mức phân loại trên bảng này giống nhau ở mọi độ tuổi. Mức 128/76 đều thuộc nhóm “Huyết áp tăng” dù bạn 25 hay 75 tuổi.",
+            "Huyết áp trung bình có xu hướng tăng dần theo tuổi tác, và bác sĩ có thể đặt mục tiêu riêng dựa trên độ tuổi cùng tình trạng sức khỏe của bạn. Trẻ em và thanh thiếu niên được đánh giá khác, dùng biểu đồ bách phân vị theo tuổi, giới tính và chiều cao."
+          ],
+          "list": []
+        },
+        {
+          "title": "Ý nghĩa của các con số",
+          "paragraphs": [
+            "Tâm thu (chỉ số trên) là áp lực trong động mạch khi tim co bóp. Tâm trương (chỉ số dưới) là áp lực giữa hai nhịp đập. Cả hai được đo bằng milimét thủy ngân (mmHg)."
+          ],
+          "list": [
+            "Bình thường: dưới 120 và dưới 80",
+            "Huyết áp tăng: 120–129 và dưới 80",
+            "Cao, Giai đoạn 1: 130–139 hoặc 80–89",
+            "Cao, Giai đoạn 2: từ 140 trở lên, hoặc từ 90 trở lên",
+            "Nặng: trên 180 và/hoặc trên 120"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "iPhone của tôi có đo huyết áp được không?",
+          "a": "Không. iPhone không thể tự đo huyết áp, và các ứng dụng quảng cáo đo qua camera đều không chính xác. Bạn cần máy đo vòng bít bắp tay đạt chuẩn. Một số đồng hồ thông minh có thể cảnh báo dấu hiệu tăng huyết áp nhưng không cho ra chỉ số đo."
+        },
+        {
+          "q": "Chỉ số nào quan trọng hơn, tâm thu hay tâm trương?",
+          "a": "Cả hai đều quan trọng. Phân loại huyết áp được xác định theo chỉ số nào rơi vào mức cao hơn."
+        },
+        {
+          "q": "Bảng này có khác đối với người lớn tuổi không?",
+          "a": "Các mức phân loại cho người lớn giống nhau ở mọi độ tuổi. Tuy nhiên bác sĩ có thể khuyến nghị mục tiêu cá nhân khác nhau tùy vào sức khỏe và các bệnh lý đi kèm của bạn."
+        },
+        {
+          "q": "Trang web có lưu lại chỉ số của tôi không?",
+          "a": "Không. Trang này không lưu trữ hay gửi đi bất kỳ thông tin nào bạn nhập. Tải lại trang sẽ xóa sạch."
+        },
+        {
+          "q": "Tôi nên làm gì nếu chỉ số đo rất cao?",
+          "a": "Nếu chỉ số vượt 180/120 kèm triệu chứng như đau ngực, khó thở, đau lưng, tê bì, yếu liệt, nhìn mờ hoặc khó nói, hãy gọi cấp cứu ngay. Nếu không có triệu chứng, hãy nghỉ năm phút rồi đo lại và liên hệ bác sĩ ngay nếu chỉ số vẫn cao như vậy."
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Miễn trừ trách nhiệm y tế.",
+      "body": "Công cụ này chỉ mang tính tham khảo chung và không phải lời khuyên y khoa, cũng như không chẩn đoán bất kỳ bệnh lý nào. Các ngưỡng phân loại tuân theo hướng dẫn cho người lớn của ACC/AHA 2017 và có thể khác với mục tiêu riêng mà bác sĩ đặt cho bạn. Luôn trao đổi với nhân viên y tế có chuyên môn về chỉ số của bạn. Trong tình huống khẩn cấp, hãy gọi số cấp cứu tại địa phương."
+    }
+  },
+  "subscription-cost-calculator": {
+    "seo": {
+      "title": "Công cụ Tính Chi phí Gói đăng ký: Bạn Đang Chi Thực tế Bao nhiêu? | Kanso",
+      "description": "Công cụ tính chi phí gói đăng ký miễn phí. Nhập các gói xem phim, ứng dụng và hội viên để xem tổng tiền thực tế theo tháng, năm và gói dùng thử sắp hết hạn. Không cần đăng ký."
+    },
+    "breadcrumbLabel": "Tính chi phí gói đăng ký",
+    "title": "Công cụ Tính Chi phí Gói đăng ký",
+    "titleTail": "bạn đang chi thực tế bao nhiêu?",
+    "intro": "Thêm từng dịch vụ, mức giá và chu kỳ thu phí. Tổng chi hằng tháng và hằng năm sẽ tự cập nhật ngay khi bạn nhập.",
+    "badges": ["Miễn phí", "Không cần đăng ký", "Không lưu hay gửi dữ liệu"],
+    "cta": {
+      "title": "Nhận nhắc nhở dùng thử ngay trên iPhone",
+      "body": "Kanso nhắc bạn trước khi gói dùng thử tự chuyển tính phí và gói đăng ký gia hạn, để bạn chỉ trả tiền cho những gì thực sự còn dùng.",
+      "points": ["Miễn phí 5 mục đang chạy", "Pro $14.99 một lần", "Không đăng nhập ngân hàng"]
+    },
+    "howTo": {
+      "title": "Cách dùng công cụ tính chi phí gói đăng ký",
+      "steps": [
+        {
+          "title": "Liệt kê mọi khoản thu định kỳ",
+          "body": "Kiểm tra mục Đăng ký trên App Store, biên lai email và sao kê thẻ/ngân hàng trong hai tháng gần nhất."
+        },
+        {
+          "title": "Nhập giá và chu kỳ thanh toán",
+          "body": "Chọn theo tuần, tháng, mỗi 3 tháng hoặc hằng năm. Công cụ sẽ quy đổi tất cả về mức chi mỗi tháng và mỗi năm."
+        },
+        {
+          "title": "Đánh dấu gói dùng thử miễn phí",
+          "body": "Bật nút “Dùng thử” và thêm ngày kết thúc để biết gói nào sắp chuyển tính phí và mức tiền tương ứng."
+        },
+        {
+          "title": "Quyết định gói nào nên giữ",
+          "body": "Sắp xếp từ khoản tốn nhiều nhất và hủy những dịch vụ mà nếu hôm nay chưa có, bạn sẽ không đăng ký lại."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Vì sao chi phí gói đăng ký rất dễ bị đánh giá thấp",
+          "paragraphs": [
+            "Từng khoản riêng lẻ trông khá nhỏ, lại trừ tiền vào những ngày và chu kỳ khác nhau. Rất khó nhẩm gộp một gói thu theo tuần, một gói gia hạn theo năm và vài ứng dụng thu theo tháng.",
+            "Gói dùng thử miễn phí càng làm tổng chi tăng âm thầm. Nhiều gói tự động chuyển sang thu phí nếu bạn không hủy trước ngày hết hạn — điều rất dễ bị quên."
+          ],
+          "list": []
+        },
+        {
+          "title": "Cách tìm các gói đăng ký bạn đã quên",
+          "paragraphs": ["Chỉ cần rà soát nhanh là thường phát hiện ít nhất một khoản bạn không còn dùng nữa."],
+          "list": [
+            "Trên iPhone, mở Cài đặt, chạm vào tên bạn, rồi chọn Đăng ký (Subscriptions).",
+            "Tìm trong hộp thư email với các từ khóa “receipt”, “renewal” và “trial” (hoặc “biên lai”, “gia hạn”).",
+            "Quét nhanh sao kê thẻ hai tháng gần đây để tìm các số tiền lặp lại.",
+            "Kiểm tra các gói gia đình hoặc gói dùng chung xem bạn có đang trả trùng hai lần không."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Công cụ tính này có miễn phí không?",
+          "a": "Có. Hoàn toàn miễn phí, không cần đăng ký tài khoản và chạy trực tiếp trong trình duyệt của bạn."
+        },
+        {
+          "q": "Trang web có lưu những gì tôi nhập không?",
+          "a": "Không. Không có thông tin nào bạn nhập được lưu trữ hay gửi đi đâu cả. Tải lại trang sẽ xóa sạch."
+        },
+        {
+          "q": "Chi phí hằng tháng của gói tuần hoặc gói năm được tính thế nào?",
+          "a": "Giá theo tuần được nhân 52 rồi chia 12. Gói thu mỗi 3 tháng được chia 3, còn gói năm được chia 12. Tổng hằng năm bằng tổng hằng tháng nhân 12."
+        },
+        {
+          "q": "Công cụ có tính cả thuế không?",
+          "a": "Chỉ khi bạn nhập sẵn phần thuế vào giá. Hãy điền đúng số tiền thực tế bị trừ để có kết quả chính xác nhất."
+        },
+        {
+          "q": "Làm sao để được nhắc trước khi gói dùng thử kết thúc?",
+          "a": "Hãy đặt lời nhắc trên lịch vài ngày trước hạn chót, hoặc dùng ứng dụng như Kanso để nhận thông báo trước khi gói dùng thử chuyển tính phí và gói đăng ký gia hạn."
+        }
+      ]
+    }
+  },
+  "free-trial-end-date": {
+    "seo": {
+      "title": "Công cụ Tính Ngày hết Dùng thử: Khi nào Nên Hủy? | Kanso",
+      "description": "Tìm chính xác ngày gói dùng thử 3 ngày, 7 ngày, 14 ngày hoặc 1 tháng chuyển sang trả phí, cùng hạn chót hủy an toàn trên Apple App Store hoặc Google Play."
+    },
+    "breadcrumbLabel": "Tính ngày kết thúc dùng thử",
+    "title": "Công cụ Tính Ngày kết thúc Dùng thử",
+    "titleTail": "tìm đúng ngày cần hủy",
+    "intro": "Nhập ngày bạn bắt đầu dùng thử và thời hạn gói. Xem ngày chuyển sang trả phí, ngày hủy an toàn và tải lời nhắc lịch.",
+    "badges": ["Miễn phí", "Không cần đăng ký", "Không lưu hay gửi dữ liệu"],
+    "cta": {
+      "title": "Nhận nhắc nhở trước 3 ngày, 24h và 2h trước khi bị trừ tiền",
+      "body": "Kanso theo dõi mọi gói dùng thử trên iPhone và mở trang hủy chính thức chỉ với một chạm. Không đăng nhập ngân hàng, không tài khoản.",
+      "points": ["Miễn phí 5 mục đang chạy", "Pro $14.99 một lần", "100% trên thiết bị"]
+    },
+    "howTo": {
+      "title": "Cách tránh bị trừ tiền khi gói dùng thử kết thúc",
+      "steps": [
+        {
+          "title": "Chọn ngày bắt đầu và thời hạn",
+          "body": "Dùng đúng ngày bạn bấm Bắt đầu dùng thử miễn phí — bao gồm các gói 3 ngày và 7 ngày rất phổ biến trên ứng dụng iPhone."
+        },
+        {
+          "title": "Chừa khoảng đệm 24 giờ của kho ứng dụng",
+          "body": "Apple App Store và Google Play đều yêu cầu hủy ít nhất 24 giờ trước mốc thời gian gia hạn."
+        },
+        {
+          "title": "Đặt lời nhắc sớm hơn một ngày",
+          "body": "Tải tệp lịch .ics ngay phía trên, hoặc theo dõi tự động toàn bộ gói dùng thử trong Kanso."
+        },
+        {
+          "title": "Hủy trực tiếp trong cài đặt cửa hàng",
+          "body": "Trên iPhone, mở Cài đặt, chạm vào tên bạn rồi chọn Đăng ký — việc xóa biểu tượng ứng dụng khỏi màn hình không hủy gói dùng thử."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Vì sao xóa ứng dụng không làm hủy gói dùng thử",
+          "paragraphs": [
+            "Các gói đăng ký và dùng thử do Apple ID hoặc tài khoản Google quản lý, không phải do tệp ứng dụng trên Màn hình chính. Xóa ứng dụng vẫn giữ nguyên trạng thái thu phí.",
+            "Sau khi bạn hủy dùng thử trong mục Đăng ký của iOS, phần lớn ứng dụng vẫn cho bạn dùng tiếp tính năng thử nghiệm cho đến hết ngày kết thúc ban đầu mà không trừ tiền thẻ."
+          ],
+          "list": []
+        },
+        {
+          "title": "Giải thích quy tắc gia hạn 24 giờ",
+          "paragraphs": ["Hệ thống thanh toán của kho ứng dụng có thể xếp lệnh thu tiền gia hạn trước tới 24 giờ so với thời điểm bạn đăng ký."],
+          "list": [
+            "Với gói dùng thử 7 ngày bắt đầu sáng thứ Hai, hãy hủy chậm nhất vào sáng Chủ nhật.",
+            "Với gói dùng thử 3 ngày, hãy quyết định vào ngày thứ 2 để chênh lệch múi giờ không làm bạn bất ngờ.",
+            "Với gói dùng thử 1 tháng bắt đầu ngày 31, những tháng ngắn ngày hơn sẽ kết thúc vào ngày 28 hoặc 30."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Xóa ứng dụng có hủy luôn gói dùng thử không?",
+          "a": "Không. Bạn bắt buộc phải hủy trong Cài đặt iPhone → tên bạn → Đăng ký, mục Thanh toán & gói thuê bao của Google Play, hoặc trang web của dịch vụ."
+        },
+        {
+          "q": "Vì sao công cụ lại khuyên hủy sớm một ngày?",
+          "a": "Quy định thanh toán của Apple và Google nêu rõ bạn phải hủy ít nhất 24 giờ trước khi hết kỳ dùng thử để chắc chắn không bị trừ tiền."
+        },
+        {
+          "q": "Nếu tôi hủy ngay bây giờ thì có bị mất quyền sử dụng liền không?",
+          "a": "Trên Apple App Store và Google Play, hầu như bạn vẫn được giữ quyền truy cập cho tới ngày hết hạn dùng thử. Một số ít trang web trực tiếp sẽ ngắt ngay, nên hãy đọc kỹ màn hình xác nhận hủy."
+        },
+        {
+          "q": "Trang web có lưu lại ngày dùng thử tôi nhập không?",
+          "a": "Không. Mọi tính toán chạy trên trình duyệt của bạn và không có gì được gửi lên máy chủ."
+        }
+      ]
+    }
+  },
+  "cost-per-wear-calculator": {
+    "seo": {
+      "title": "Công cụ Tính Chi phí Mỗi lần Mặc: Có Đáng Mua Không? | ClosetCraft",
+      "description": "Công cụ tính chi phí mỗi lần mặc miễn phí. Nhập giá tiền, tần suất mặc và thời gian giữ món đồ để biết chi phí thực sự cho mỗi lần diện. So sánh nhiều món cạnh nhau."
+    },
+    "breadcrumbLabel": "Tính chi phí mỗi lần mặc",
+    "title": "Công cụ Tính Chi phí Mỗi lần Mặc",
+    "titleTail": "mỗi món đồ thực sự tốn bao nhiêu?",
+    "intro": "Nhập giá mua, số lần mặc ước tính và thời gian dự định giữ món đồ. Thêm nhiều món khác để so sánh.",
+    "badges": ["Miễn phí", "Không cần đăng ký", "Không lưu hay gửi dữ liệu"],
+    "cta": {
+      "title": "Xem chi phí mỗi lần mặc cho cả tủ đồ",
+      "body": "ClosetCraft ghi nhận những gì bạn mặc và lên đồ từ quần áo bạn đã có, giúp tận dụng tối đa từng món đồ.",
+      "points": ["Miễn phí tới 60 món", "Pro $19.99 một lần", "Không quảng cáo"]
+    },
+    "howTo": {
+      "title": "Cách tính chi phí mỗi lần mặc",
+      "steps": [
+        {
+          "title": "Nhập số tiền bạn đã trả",
+          "body": "Dùng đúng số tiền thực mua, có thể cộng thêm phí sửa đồ nếu muốn tính trọn vẹn hơn."
+        },
+        {
+          "title": "Ước tính tần suất mặc",
+          "body": "Nghĩ theo một tháng điển hình. Một chiếc áo khoác theo mùa có thể đạt trung bình 4 đến 8 lần mặc mỗi tháng tính cả năm."
+        },
+        {
+          "title": "Chọn số năm bạn sẽ giữ món đồ",
+          "body": "Hãy ước lượng thực tế. Đồ cơ bản may kỹ thường dùng được nhiều năm; đồ chạy theo xu hướng thì khó bền hơn."
+        },
+        {
+          "title": "So sánh các món với nhau",
+          "body": "Thêm nhiều món để thấy món nào mang lại giá trị tốt nhất và món nào cần được lên đồ nhiều hơn."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Công thức tính chi phí mỗi lần mặc",
+          "paragraphs": [
+            "Chi phí mỗi lần mặc bằng giá mua chia cho tổng số lần bạn mặc món đồ đó. Công cụ này ước tính tổng số lần mặc = số lần mặc mỗi tháng × 12 × số năm giữ.",
+            "Ví dụ, một chiếc áo khoác giá $180 mặc 8 lần mỗi tháng trong 4 năm sẽ có khoảng 384 lần mặc, tức xấp xỉ $0.47 cho mỗi lần mặc. Một chiếc áo $40 chỉ mặc mỗi tháng một lần trong một năm tốn tới khoảng $3.33 mỗi lần mặc."
+          ],
+          "list": []
+        },
+        {
+          "title": "Cách giảm chi phí mỗi lần mặc",
+          "paragraphs": ["Món đồ tiết kiệm nhất thường là món bạn đã sở hữu sẵn và mặc thường xuyên."],
+          "list": [
+            "Phối thêm set đồ mới xoay quanh những món bạn ít khi đụng tới.",
+            "Chăm sóc quần áo đúng cách để bền lâu: giặt nước lạnh, phơi khô tự nhiên, sửa sớm khi sứt chỉ.",
+            "Trước khi mua món mới, tự hỏi mình sẽ thực sự mặc nó bao nhiêu lần.",
+            "Ưu tiên màu sắc và phom dáng dễ kết hợp với tủ đồ hiện có."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Mức chi phí mỗi lần mặc bao nhiêu là tốt?",
+          "a": "Điều này tùy thuộc vào ngân sách của bạn và loại trang phục. So sánh các món ngay trong chính tủ đồ của bạn sẽ hữu ích hơn một con số cố định."
+        },
+        {
+          "q": "Tôi có nên cộng thêm chi phí giặt hấp và sửa đồ không?",
+          "a": "Bạn hoàn toàn có thể làm vậy. Cộng các khoản đó vào giá mua để có con số sát thực tế hơn; công cụ sẽ tính theo bất kỳ mức giá nào bạn nhập."
+        },
+        {
+          "q": "Món đồ đắt hơn có luôn đáng tiền hơn không?",
+          "a": "Không hẳn. Nó chỉ đáng tiền hơn nếu bạn thực sự mặc đủ nhiều. Hãy dùng bảng so sánh để xem một món cần mặc bao nhiêu lần mới hiệu quả bằng món khác."
+        },
+        {
+          "q": "Trang web có lưu danh sách đồ của tôi không?",
+          "a": "Không. Không có dữ liệu nào được lưu hay gửi đi. Tải lại trang sẽ xóa danh sách của bạn."
+        },
+        {
+          "q": "Làm sao để theo dõi số lần mặc tự động?",
+          "a": "Các ứng dụng như ClosetCraft cho phép bạn ghi lại set đồ đã mặc mỗi ngày, nhờ đó chi phí mỗi lần mặc tự động cập nhật theo thời gian."
+        }
+      ]
+    }
+  }
+}

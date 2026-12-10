@@ -1,0 +1,328 @@
+{
+  "blood-pressure-chart": {
+    "seo": {
+      "title": "Tabela ciśnienia krwi według wieku i sprawdzanie kategorii | PulseLog",
+      "description": "Sprawdź, do której kategorii należy Twój pomiar ciśnienia krwi, wraz z przejrzystą tabelą zakresów dla dorosłych i ich znaczeniem w każdym wieku. Za darmo, prywatnie, bez rejestracji."
+    },
+    "breadcrumbLabel": "Tabela ciśnienia krwi",
+    "title": "Tabela ciśnienia krwi według wieku i sprawdzanie kategorii",
+    "titleTail": "",
+    "intro": "Wpisz dwie wartości z ciśnieniomierza, aby zobaczyć, do której kategorii należy pomiar i jak wypada w tabeli.",
+    "badges": ["Za darmo", "Bez rejestracji", "Nic nie jest zapisywane ani wysyłane"],
+    "cta": {
+      "title": "Prowadź dziennik ciśnienia czytelny dla lekarza",
+      "body": "PulseLog zapisuje pomiary w kilka sekund, skanuje ciśnieniomierz z mankietem i tworzy gotowy dla lekarza plik PDF. Twoje dane zostają na iPhonie.",
+      "points": ["Pobranie za darmo", "Pro $12.99 jednorazowo", "Bez reklam"]
+    },
+    "howTo": {
+      "title": "Jak sprawdzić swoją kategorię ciśnienia krwi",
+      "steps": [
+        {
+          "title": "Wykonaj pomiar prawidłowo",
+          "body": "Usiądź spokojnie na pięć minut z podpartymi plecami, stopami płasko na podłodze oraz mankietem na gołym ramieniu na wysokości serca."
+        },
+        {
+          "title": "Wpisz obie wartości",
+          "body": "Podaj ciśnienie skurczowe (górna liczba) i rozkurczowe (dolna liczba) w mmHg. Wiek jest opcjonalny."
+        },
+        {
+          "title": "Odczytaj kategorię",
+          "body": "Narzędzie podświetli pasujący wiersz w tabeli. Jeśli dwie wartości trafiają do różnych kategorii, obowiązuje wyższa z nich."
+        },
+        {
+          "title": "Patrz na trend, nie na jeden wynik",
+          "body": "Powtarzaj pomiary przez kilka dni i pokaż średnią lekarzowi. Pojedynczy wynik nie stanowi diagnozy."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Czy prawidłowe ciśnienie krwi zmienia się z wiekiem?",
+          "paragraphs": [
+            "U dorosłych kategorie w tej tabeli są takie same w każdym wieku. Wynik 128/76 oznacza „Podwyższone”, niezależnie od tego, czy masz 25, czy 75 lat.",
+            "Średnie ciśnienie krwi ma tendencję do wzrostu z wiekiem, a lekarz może wyznaczyć indywidualny cel zależny od Twojego wieku i zdrowia. Dzieci oraz nastolatków ocenia się inaczej — przy użyciu siatek centylowych uwzględniających wiek, płeć i wzrost."
+          ],
+          "list": []
+        },
+        {
+          "title": "Co oznaczają poszczególne liczby",
+          "paragraphs": [
+            "Ciśnienie skurczowe (górna liczba) to ciśnienie w tętnicach podczas skurczu serca. Ciśnienie rozkurczowe (dolna liczba) to ciśnienie między uderzeniami. Oba mierzy się w milimetrach słupa rtęci (mmHg)."
+          ],
+          "list": [
+            "Prawidłowe: poniżej 120 i poniżej 80",
+            "Podwyższone: 120–129 i poniżej 80",
+            "Wysokie, stopień 1: 130–139 lub 80–89",
+            "Wysokie, stopień 2: 140 lub więcej albo 90 lub więcej",
+            "Ciężkie: powyżej 180 i/lub powyżej 120"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Czy mój iPhone potrafi zmierzyć ciśnienie krwi?",
+          "a": "Nie. Sam iPhone nie jest w stanie zmierzyć ciśnienia krwi, a aplikacje obiecujące pomiar przez aparat nie są dokładne. Potrzebujesz zwalidowanego ciśnieniomierza naramiennego z mankietem. Niektóre smartwatche mogą sygnalizować możliwe wzorce nadciśnienia, ale nie podają dokładnego odczytu."
+        },
+        {
+          "q": "Która liczba jest ważniejsza — skurczowa czy rozkurczowa?",
+          "a": "Obie są ważne. O kategorii decyduje ta wartość, która mieści się w wyższym przedziale."
+        },
+        {
+          "q": "Czy ta tabela różni się dla osób starszych?",
+          "a": "Kategorie dla dorosłych są jednakowe w każdym wieku. Lekarz może zalecić inny indywidualny cel ze względu na Twoje zdrowie i inne schorzenia."
+        },
+        {
+          "q": "Czy zapisujecie moje pomiary?",
+          "a": "Nie. Ta strona niczego nie zapisuje ani nie wysyła. Odświeżenie strony usuwa wszystkie wpisane dane."
+        },
+        {
+          "q": "Co zrobić, jeśli mój wynik jest bardzo wysoki?",
+          "a": "Jeśli wynik przekracza 180/120 i towarzyszą mu objawy takie jak ból w klatce piersiowej, duszność, ból pleców, drętwienie, osłabienie, zaburzenia widzenia lub trudności z mówieniem, wezwij pogotowie ratunkowe. Bez objawów odczekaj pięć minut, zmierz ponownie, a jeśli nadal jest tak wysoki, od razu skontaktuj się z lekarzem."
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Zastrzeżenie medyczne.",
+      "body": "To narzędzie służy wyłącznie celom informacyjnym i nie jest poradą medyczną. Nie diagnozuje żadnej choroby. Kategorie bazują na wytycznych 2017 ACC/AHA dla dorosłych i mogą różnić się od celów ustalonych przez Twojego lekarza. Zawsze konsultuj wyniki z wykwalifikowanym specjalistą. W nagłym wypadku zadzwoń pod lokalny numer alarmowy."
+    }
+  },
+  "subscription-cost-calculator": {
+    "seo": {
+      "title": "Kalkulator kosztów subskrypcji: ile naprawdę wydajesz? | Kanso",
+      "description": "Darmowy kalkulator kosztów subskrypcji. Dodaj streaming, aplikacje i członkostwa, aby zobaczyć rzeczywistą sumę miesięczną i roczną oraz kończące się wkrótce okresy próbne. Bez rejestracji."
+    },
+    "breadcrumbLabel": "Kalkulator kosztów subskrypcji",
+    "title": "Kalkulator kosztów subskrypcji",
+    "titleTail": "ile naprawdę wydajesz?",
+    "intro": "Dodaj każdą usługę, jej cenę oraz częstotliwość płatności. Sumy miesięczne i roczne aktualizują się na bieżąco podczas wpisywania.",
+    "badges": ["Za darmo", "Bez rejestracji", "Nic nie jest zapisywane ani wysyłane"],
+    "cta": {
+      "title": "Otrzymuj alerty o okresach próbnych na iPhonie",
+      "body": "Kanso przypomina przed konwersją okresów próbnych i odnowieniem subskrypcji, dzięki czemu płacisz tylko za to, z czego nadal korzystasz.",
+      "points": ["Za darmo dla 5 aktywnych pozycji", "Pro $14.99 jednorazowo", "Bez logowania do banku"]
+    },
+    "howTo": {
+      "title": "Jak korzystać z kalkulatora kosztów subskrypcji",
+      "steps": [
+        {
+          "title": "Wypisz każdą cykliczną opłatę",
+          "body": "Sprawdź subskrypcje w App Store, potwierdzenia na e-mailu oraz wyciągi z banku lub karty z ostatnich dwóch miesięcy."
+        },
+        {
+          "title": "Wpisz cenę i cykl rozliczeniowy",
+          "body": "Wybierz rozliczenie tygodniowe, miesięczne, co 3 miesiące lub roczne. Kalkulator przelicza wszystko na koszt miesięczny i roczny."
+        },
+        {
+          "title": "Oznacz okresy próbne",
+          "body": "Włącz opcję „Próbny” i podaj datę zakończenia, aby sprawdzić, które okresy próbne kończą się wkrótce i ile będą kosztować."
+        },
+        {
+          "title": "Zdecyduj, co zostawić",
+          "body": "Spójrz na największe wydatki i zrezygnuj ze wszystkiego, na co nie zapisałbyś się dzisiaj ponownie."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Dlaczego koszty subskrypcji tak łatwo zaniżyć",
+          "paragraphs": [
+            "Pojedynczo każda opłata wydaje się niewielka, a do tego przychodzą w różne dni i w różnych cyklach. Trudno w pamięci dodać plan tygodniowy, roczne odnowienie i kilka miesięcznych aplikacji.",
+            "Sprawę pogarszają okresy próbne. Wiele z nich automatycznie przechodzi na płatny plan, jeśli nie anulujesz przed końcową datą, o której łatwo zapomnieć."
+          ],
+          "list": []
+        },
+        {
+          "title": "Jak znaleźć subskrypcje, o których zapomniałeś",
+          "paragraphs": ["Szybki przegląd zazwyczaj ujawnia przynajmniej jedną opłatę, z której już nie korzystasz."],
+          "list": [
+            "Na iPhonie otwórz Ustawienia, stuknij swoje imię i nazwisko, a następnie Subskrypcje.",
+            "Przeszukaj skrzynkę e-mail pod kątem słów „rachunek”, „odnowienie” i „okres próbny”.",
+            "Przejrzyj wyciągi z karty z dwóch miesięcy w poszukiwaniu powtarzających się kwot.",
+            "Sprawdź plany rodzinne lub współdzielone, za które możecie płacić podwójnie."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Czy ten kalkulator jest darmowy?",
+          "a": "Tak. Jest darmowy, nie wymaga rejestracji i działa w całości w Twojej przeglądarce."
+        },
+        {
+          "q": "Czy zapisujecie to, co wpiszę?",
+          "a": "Nie. Nic z tego, co wpisujesz, nie jest zapisywane ani nigdzie wysyłane. Odświeżenie strony czyści formularz."
+        },
+        {
+          "q": "Jak wyliczacie miesięczny koszt planów tygodniowych lub rocznych?",
+          "a": "Ceny tygodniowe są mnożone przez 52 i dzielone przez 12. Plany rozliczane co 3 miesiące dzieli się przez 3, a roczne przez 12. Suma roczna to suma miesięczna pomnożona przez 12."
+        },
+        {
+          "q": "Czy kalkulator uwzględnia podatki?",
+          "a": "Tylko jeśli uwzględnisz je w cenie. Dla najdokładniejszego wyniku wpisuj kwotę, która faktycznie schodzi z konta."
+        },
+        {
+          "q": "Jak ustawić przypomnienie przed końcem okresu próbnego?",
+          "a": "Dodaj przypomnienie w kalendarzu na kilka dni przed końcem albo użyj aplikacji takiej jak Kanso, która ostrzega przed przejściem okresu próbnego w płatny oraz przed odnowieniami."
+        }
+      ]
+    }
+  },
+  "free-trial-end-date": {
+    "seo": {
+      "title": "Kalkulator daty końca okresu próbnego: kiedy anulować? | Kanso",
+      "description": "Znajdź dokładną datę przejścia 3-, 7-, 14-dniowego lub 1-miesięcznego okresu próbnego na plan płatny oraz bezpieczny termin rezygnacji w Apple App Store lub Google Play."
+    },
+    "breadcrumbLabel": "Kalkulator końca okresu próbnego",
+    "title": "Kalkulator końca okresu próbnego",
+    "titleTail": "sprawdź dokładny dzień rezygnacji",
+    "intro": "Wpisz dzień rozpoczęcia okresu próbnego oraz jego długość. Zobacz datę przejścia na plan płatny, bezpieczny termin anulowania i pobierz przypomnienie do kalendarza.",
+    "badges": ["Za darmo", "Bez rejestracji", "Nic nie jest zapisywane ani wysyłane"],
+    "cta": {
+      "title": "Otrzymuj przypomnienie na 3 dni, 24 h i 2 h przed pobraniem opłaty",
+      "body": "Kanso pilnuje każdego okresu próbnego na iPhonie i otwiera oficjalną stronę anulowania jednym stuknięciem. Bez logowania do banku, bez konta.",
+      "points": ["Za darmo dla 5 aktywnych pozycji", "Pro $14.99 jednorazowo", "100% na urządzeniu"]
+    },
+    "howTo": {
+      "title": "Jak uniknąć opłaty po zakończeniu okresu próbnego",
+      "steps": [
+        {
+          "title": "Wybierz datę startu i czas trwania",
+          "body": "Użyj dokładnego dnia, w którym kliknięto Rozpocznij okres próbny — w tym częstych w aplikacjach na iPhone’a prób 3- i 7-dniowych."
+        },
+        {
+          "title": "Uwzględnij 24-godzinny bufor sklepu",
+          "body": "Apple App Store i Google Play wymagają anulowania co najmniej 24 godziny przed godziną odnowienia."
+        },
+        {
+          "title": "Ustaw przypomnienie dzień wcześniej",
+          "body": "Pobierz plik kalendarza .ics powyżej albo śledź okresy próbne automatycznie w aplikacji Kanso."
+        },
+        {
+          "title": "Anuluj bezpośrednio w ustawieniach sklepu",
+          "body": "Na iPhonie otwórz Ustawienia, stuknij swoje imię i nazwisko, a potem Subskrypcje — usunięcie ikony aplikacji nie anuluje okresu próbnego."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Dlaczego usunięcie aplikacji nie anuluje okresu próbnego",
+          "paragraphs": [
+            "Subskrypcjami i okresami próbnymi zarządza Twoje konto Apple ID lub konto Google, a nie sama ikona aplikacji na ekranie głównym. Usunięcie aplikacji zostawia płatności aktywne.",
+            "Po anulowaniu okresu próbnego w Subskrypcjach iOS większość aplikacji pozwala nadal korzystać z funkcji próbnych aż do pierwotnej daty końcowej bez obciążania karty."
+          ],
+          "list": []
+        },
+        {
+          "title": "Zasada 24 godzin przy odnowieniu",
+          "paragraphs": ["Systemy rozliczeniowe sklepów kolejkują płatności za odnowienie nawet do 24 godzin przed godziną zawarcia subskrypcji."],
+          "list": [
+            "Przy 7-dniowej próbie zaczętej w poniedziałek rano anuluj najpóźniej w niedzielę rano.",
+            "Przy 3-dniowej próbie podejmij decyzję już 2. dnia, aby różnice stref czasowych Cię nie zaskoczyły.",
+            "Przy 1-miesięcznych próbach zaczętych 31. dnia krótsze miesiące kończą się 28. lub 30."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Czy usunięcie aplikacji anuluje okres próbny?",
+          "a": "Nie. Musisz anulować go w Ustawieniach iPhone’a → Twoje imię i nazwisko → Subskrypcje, w Subskrypcjach Google Play lub bezpośrednio na stronie usługi."
+        },
+        {
+          "q": "Dlaczego kalkulator zaleca anulowanie dzień wcześniej?",
+          "a": "Zasady rozliczeń Apple i Google mówią, że trzeba anulować co najmniej 24 godziny przed końcem okresu próbnego, aby mieć pewność braku opłaty."
+        },
+        {
+          "q": "Jeśli anuluję od razu, czy natychmiast stracę dostęp?",
+          "a": "W Apple App Store i Google Play niemal zawsze zachowujesz dostęp aż do daty zakończenia okresu próbnego. Niewielka część stron internetowych kończy dostęp od razu, więc sprawdź ekran potwierdzenia anulowania."
+        },
+        {
+          "q": "Czy zapisujecie wpisane tu daty okresów próbnych?",
+          "a": "Nie. Wszystko działa lokalnie w Twojej przeglądarce i nic nie trafia na serwer."
+        }
+      ]
+    }
+  },
+  "cost-per-wear-calculator": {
+    "seo": {
+      "title": "Kalkulator kosztu za założenie: czy warto kupić? | ClosetCraft",
+      "description": "Darmowy kalkulator kosztu za założenie (CPW). Wpisz zapłaconą cenę, jak często nosisz ubranie i jak długo je zachowasz, aby poznać realny koszt każdej rzeczy. Porównuj elementy obok siebie."
+    },
+    "breadcrumbLabel": "Kalkulator kosztu za założenie",
+    "title": "Kalkulator kosztu za założenie",
+    "titleTail": "ile naprawdę kosztuje każda rzecz?",
+    "intro": "Wpisz cenę, częstotliwość noszenia i zakładany czas posiadania. Dodaj więcej pozycji, aby je porównać.",
+    "badges": ["Za darmo", "Bez rejestracji", "Nic nie jest zapisywane ani wysyłane"],
+    "cta": {
+      "title": "Sprawdź koszt za założenie dla całej swojej szafy",
+      "body": "ClosetCraft śledzi, co nosisz, i układa stylizacje z ubrań, które już masz, więc wyciskasz więcej z każdej rzeczy.",
+      "points": ["Za darmo do 60 rzeczy", "Pro $19.99 jednorazowo", "Bez reklam"]
+    },
+    "howTo": {
+      "title": "Jak obliczyć koszt za założenie",
+      "steps": [
+        {
+          "title": "Wpisz zapłaconą cenę",
+          "body": "Podaj rzeczywistą kwotę, ewentualnie z poprawkami krawieckimi dla pełniejszego obrazu."
+        },
+        {
+          "title": "Oszacuj, jak często rzecz nosisz",
+          "body": "Pomyśl o typowym miesiącu. Płaszcz sezonowy może dawać średnio od 4 do 8 założeń miesięcznie w skali roku."
+        },
+        {
+          "title": "Określ, przez ile lat ją zachowasz",
+          "body": "Bądź realistą. Dobrze wykonane klasyki często służą kilka lat; sezonowe trendy niekoniecznie."
+        },
+        {
+          "title": "Porównaj rzeczy",
+          "body": "Dodaj kolejne elementy, aby sprawdzić, które dają największą wartość, a które potrzebują więcej stylizacji."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Wzór na koszt za założenie",
+          "paragraphs": [
+            "Koszt za założenie to cena podzielona przez liczbę założeń danego ubrania. Ten kalkulator szacuje łączną liczbę założeń jako: założenia miesięcznie × 12 × lata noszenia.",
+            "Przykładowo płaszcz za $180 noszony 8 razy w miesiącu przez 4 lata zostanie założony około 384 razy, czyli wyjdzie w przybliżeniu $0.47 za założenie. Top za $40 założony raz w miesiącu przez rok kosztuje około $3.33 za założenie."
+          ],
+          "list": []
+        },
+        {
+          "title": "Jak obniżyć koszt za założenie",
+          "paragraphs": ["Najtańsza rzecz to często ta, którą już masz w szafie i regularnie nosisz."],
+          "list": [
+            "Buduj nowe stylizacje wokół ubrań, po które rzadko sięgasz.",
+            "Dbaj o rzeczy, by służyły dłużej: pierz w chłodnej wodzie, susz na powietrzu, wcześnie naprawiaj.",
+            "Przed zakupem zapytaj siebie, ile razy realistycznie to założysz.",
+            "Wybieraj uniwersalne kolory i kroje pasujące do tego, co już masz."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Jaki koszt za założenie jest dobry?",
+          "a": "To zależy od Twojego budżetu i rodzaju ubrania. Porównywanie rzeczy w obrębie własnej szafy jest bardziej przydatne niż sztywna kwota."
+        },
+        {
+          "q": "Czy wliczać pranie chemiczne i naprawy?",
+          "a": "Możesz. Dodaj te wydatki do ceny, aby uzyskać pełniejszy rachunek. Kalkulator używa dokładnie tej kwoty, którą wpiszesz."
+        },
+        {
+          "q": "Czy droższa rzecz zawsze bardziej się opłaca?",
+          "a": "Nie. Opłaca się bardziej tylko wtedy, gdy nosisz ją wystarczająco często. Użyj porównania, aby sprawdzić, ile założeń potrzeba do wyrównania wyniku z inną rzeczą."
+        },
+        {
+          "q": "Czy zapisujecie moje ubrania?",
+          "a": "Nie. Nic nie jest zapisywane ani wysyłane. Odświeżenie strony czyści listę."
+        },
+        {
+          "q": "Jak automatycznie śledzić liczbę założeń?",
+          "a": "Aplikacje takie jak ClosetCraft pozwalają odhaczać noszone stylizacje, więc koszt za założenie aktualizuje się sam na bieżąco."
+        }
+      ]
+    }
+  }
+}

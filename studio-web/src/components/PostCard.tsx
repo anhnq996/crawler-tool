@@ -1,12 +1,32 @@
 import Link from 'next/link'
 import { appBySlug, type PostInfo } from './data'
+import { DEFAULT_LOCALE, getLanguageOption, localePath, type Locale } from '@/i18n/config'
+import type { UiMessages } from '@/i18n/I18nProvider'
+import enUi from '@/i18n/locales/en/ui.json'
 
-const fmt = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+const fmt = (d: string, locale: Locale) =>
+  new Date(d + 'T00:00:00').toLocaleDateString(getLanguageOption(locale).hreflang, {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  })
 
 /** Typographic blog card with optional cover thumbnail. Category takes its related app's accent. */
-export default function PostCard({ post, headingLevel = 'h3' }: { post: PostInfo; headingLevel?: 'h3' | 'h4' }) {
+export default function PostCard({
+  post,
+  headingLevel = 'h3',
+  locale = DEFAULT_LOCALE,
+  ui = enUi,
+}: {
+  post: PostInfo
+  headingLevel?: 'h3' | 'h4'
+  locale?: Locale
+  ui?: UiMessages
+}) {
   const app = appBySlug(post.app)
   const H = headingLevel
+  const href = localePath(post.href, locale)
+  const catLabel = ui.common.categoryLabels[post.category as keyof UiMessages['common']['categoryLabels']] ?? post.category
   return (
     <article
       className="group relative flex h-full flex-col border-t-2 pt-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
@@ -30,19 +50,19 @@ export default function PostCard({ post, headingLevel = 'h3' }: { post: PostInfo
       )}
       <p className="flex items-center gap-2 text-[13px] text-ink-muted">
         <span className="font-semibold" style={{ color: app.accent }}>
-          {post.category}
+          {catLabel}
         </span>
         <span aria-hidden>&middot;</span>
         {post.readTime}
       </p>
       <H className="mt-3 text-[20px] leading-snug font-semibold tracking-[-0.015em] text-balance text-ink @3xl:text-[22px]">
-        <Link href={post.href} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-line-strong group-hover:underline-offset-4">
+        <Link href={href} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-line-strong group-hover:underline-offset-4">
           {post.title}
         </Link>
       </H>
       <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{post.excerpt}</p>
       <time dateTime={post.date} className="mt-auto pt-5 text-[13px] text-ink-muted">
-        {fmt(post.date)}
+        {fmt(post.date, locale)}
       </time>
     </article>
   )

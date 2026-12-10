@@ -2,50 +2,31 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { CalendarIcon } from '../Icons'
-import { Field, InsightCard, MoneyInput, ResultBig, ToolPanel, cleanDecimal, inputCls, num, usd } from './ToolUI'
+import { Field, InsightCard, MoneyInput, ResultBig, ToolPanel, cleanDecimal, inputCls, num, renderTemplate, usd } from './ToolUI'
+import { useI18n } from '@/i18n/I18nProvider'
+import { getLanguageOption, interpolate } from '@/i18n/config'
 
 type Preset = '3d' | '7d' | '14d' | '30d' | '1m' | 'custom'
 type Channel = 'apple' | 'google' | 'web'
 
-const PRESETS: { id: Preset; label: string; days?: number; months?: number }[] = [
-  { id: '3d', label: '3 days', days: 3 },
-  { id: '7d', label: '7 days', days: 7 },
-  { id: '14d', label: '14 days', days: 14 },
-  { id: '30d', label: '30 days', days: 30 },
-  { id: '1m', label: '1 month', months: 1 },
-  { id: 'custom', label: 'Custom days' },
+const PRESETS: { id: Preset; days?: number; months?: number }[] = [
+  { id: '3d', days: 3 },
+  { id: '7d', days: 7 },
+  { id: '14d', days: 14 },
+  { id: '30d', days: 30 },
+  { id: '1m', months: 1 },
+  { id: 'custom' },
 ]
 
-const CHANNELS: { id: Channel; label: string; bufferDays: number; note: string }[] = [
-  {
-    id: 'apple',
-    label: 'Apple App Store',
-    bufferDays: 1,
-    note: 'Apple requires canceling at least 24 hours before the renewal time.',
-  },
-  {
-    id: 'google',
-    label: 'Google Play',
-    bufferDays: 1,
-    note: 'Cancel at least 24 hours before the trial ends to avoid an automated charge.',
-  },
-  {
-    id: 'web',
-    label: 'Direct website',
-    bufferDays: 1,
-    note: 'Canceling a day early protects against UTC timezone rollovers.',
-  },
-]
+const CHANNEL_IDS: Channel[] = ['apple', 'google', 'web']
 
 const addDays = (date: Date, days: number) => {
-  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate() + days)
-  return d
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days)
 }
 
 const addMonths = (date: Date, months: number) => {
   const targetMonth = date.getMonth() + months
   const d = new Date(date.getFullYear(), targetMonth, date.getDate())
-  // Handle month-end overflow (e.g. Jan 31 + 1 month -> Feb 28)
   if (d.getMonth() !== ((targetMonth % 12) + 12) % 12) {
     return new Date(date.getFullYear(), targetMonth + 1, 0)
   }
@@ -59,12 +40,16 @@ const toIsoDate = (d: Date) => {
   return `${y}-${m}-${day}`
 }
 
-const fmtDate = (d: Date) =>
-  d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })
+const fmtDate = (d: Date, bcpTag: string) =>
+  d.toLocaleDateString(bcpTag, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })
 
 const fmtIcsDate = (d: Date) => toIsoDate(d).replace(/-/g, '')
 
 export default function FreeTrialCalculator() {
+  const { locale, ui } = useI18n()
+  const tw = ui.toolWidgets.freeTrial
+  const bcpTag = getLanguageOption(locale).hreflang
+
   const [service, setService] = useState('Claude Pro')
   const [startDate, setStartDate] = useState('2026-12-10')
   const [preset, setPreset] = useState<Preset>('7d')
@@ -92,20 +77,20 @@ export default function FreeTrialCalculator() {
           ? addMonths(start, p.months)
           : addDays(start, p.days ?? 7)
 
-    const ch = CHANNELS.find((c) => c.id === channel)!
-    const cancelBy = addDays(endDate, -ch.bufferDays)
+    const chCopy = tw.channels[channel]
+    const cancelBy = addDays(endDate, -1)
     const [ty, tm, td] = todayIso.split('-').map(Number)
     const today = new Date(ty, tm - 1, td)
     const daysLeft = Math.round((endDate.getTime() - today.getTime()) / 86400000)
     const cancelDaysLeft = Math.round((cancelBy.getTime() - today.getTime()) / 86400000)
     const monthlyCost = num(price)
 
-    return { start, endDate, cancelBy, ch, daysLeft, cancelDaysLeft, monthlyCost }
-  }, [startDate, preset, customDays, channel, price, todayIso])
+    return { start, endDate, cancelBy, chNote: chCopy.note, daysLeft, cancelDaysLeft, monthlyCost }
+  }, [startDate, preset, customDays, channel, price, todayIso, tw])
 
   const downloadIcs = () => {
     if (!r) return
-    const name = service.trim() || 'Free trial'
+    const name = service.trim() || tw.icsFallbackName
     const dtStart = fmtIcsDate(r.cancelBy)
     const dtEnd = fmtIcsDate(addDays(r.cancelBy, 1))
     const ics = [
@@ -116,8 +101,8 @@ export default function FreeTrialCalculator() {
       `UID:kanso-trial-${dtStart}@helpfulbench.com`,
       `DTSTART;VALUE=DATE:${dtStart}`,
       `DTEND;VALUE=DATE:${dtEnd}`,
-      `SUMMARY:Cancel ${name} free trial before it renews`,
-      `DESCRIPTION:Trial ends ${fmtDate(r.endDate)}. ${r.ch.note}`,
+      `SUMMARY:${interpolate(tw.icsSummary, { name })}`,
+      `DESCRIPTION:${interpolate(tw.icsDescription, { date: fmtDate(r.endDate, bcpTag), note: r.chNote })}`,
       'END:VEVENT',
       'END:VCALENDAR',
     ].join('\r\n')
@@ -133,16 +118,16 @@ export default function FreeTrialCalculator() {
   const inputs = (
     <div className="space-y-6">
       <div className="grid gap-4 @xl:grid-cols-2">
-        <Field label="Service name (optional)" htmlFor="ft-service">
+        <Field label={tw.serviceLabel} htmlFor="ft-service">
           <input
             id="ft-service"
             value={service}
-            placeholder="e.g. Streaming or AI app"
+            placeholder={tw.servicePlaceholder}
             onChange={(e) => setService(e.target.value)}
             className={inputCls}
           />
         </Field>
-        <Field label="Trial start date" htmlFor="ft-start">
+        <Field label={tw.startDateLabel} htmlFor="ft-start">
           <input
             id="ft-start"
             type="date"
@@ -154,7 +139,7 @@ export default function FreeTrialCalculator() {
       </div>
 
       <div>
-        <p className="mb-2 text-[14px] font-medium text-ink">Trial length</p>
+        <p className="mb-2 text-[14px] font-medium text-ink">{tw.trialLengthLabel}</p>
         <div className="flex flex-wrap gap-2">
           {PRESETS.map((p) => {
             const on = preset === p.id
@@ -168,14 +153,14 @@ export default function FreeTrialCalculator() {
                   on ? 'bg-(--accent) text-white ring-(--accent)' : 'bg-canvas text-ink-soft ring-line hover:bg-white hover:text-ink'
                 }`}
               >
-                {p.label}
+                {tw.presets[p.id]}
               </button>
             )
           })}
         </div>
         {preset === 'custom' && (
           <div className="mt-3 max-w-[200px]">
-            <Field label="Number of days" htmlFor="ft-custom-days">
+            <Field label={tw.customDaysLabel} htmlFor="ft-custom-days">
               <input
                 id="ft-custom-days"
                 inputMode="numeric"
@@ -189,22 +174,22 @@ export default function FreeTrialCalculator() {
       </div>
 
       <div className="grid gap-4 @xl:grid-cols-2">
-        <Field label="Where you signed up" htmlFor="ft-channel">
+        <Field label={tw.channelLabel} htmlFor="ft-channel">
           <select
             id="ft-channel"
             value={channel}
             onChange={(e) => setChannel(e.target.value as Channel)}
             className={`${inputCls} appearance-none bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%2364748B' stroke-width='1.8'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E")] bg-[right_12px_center] bg-no-repeat pr-8`}
           >
-            {CHANNELS.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.label}
+            {CHANNEL_IDS.map((cid) => (
+              <option key={cid} value={cid}>
+                {tw.channels[cid].label}
               </option>
             ))}
           </select>
         </Field>
-        <Field label="Price after trial (optional)" htmlFor="ft-price" hint="Used to estimate renewal cost">
-          <MoneyInput id="ft-price" label="Price after trial" value={price} onChange={setPrice} />
+        <Field label={tw.priceLabel} htmlFor="ft-price" hint={tw.priceHint}>
+          <MoneyInput id="ft-price" label={tw.priceAria} value={price} onChange={setPrice} />
         </Field>
       </div>
     </div>
@@ -212,26 +197,28 @@ export default function FreeTrialCalculator() {
 
   const result = r ? (
     <div>
-      <p className="text-[14px] font-medium text-ink-soft">Safe date to cancel by</p>
+      <p className="text-[14px] font-medium text-ink-soft">{tw.safeCancelDate}</p>
       <p className="mt-2 text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink @xl:text-[36px]">
-        {fmtDate(r.cancelBy)}
+        {fmtDate(r.cancelBy, bcpTag)}
       </p>
       <p className="mt-2 text-[14px] text-ink-muted">
         {r.cancelDaysLeft > 0
-          ? `${r.cancelDaysLeft} day${r.cancelDaysLeft === 1 ? '' : 's'} from today`
+          ? interpolate(r.cancelDaysLeft === 1 ? tw.daysFromTodaySingle : tw.daysFromTodayPlural, { days: r.cancelDaysLeft })
           : r.cancelDaysLeft === 0
-            ? 'Cancel today to avoid renewal'
-            : `Passed ${Math.abs(r.cancelDaysLeft)} day${Math.abs(r.cancelDaysLeft) === 1 ? '' : 's'} ago`}
+            ? tw.cancelToday
+            : interpolate(Math.abs(r.cancelDaysLeft) === 1 ? tw.passedDaysAgoSingle : tw.passedDaysAgoPlural, {
+                days: Math.abs(r.cancelDaysLeft),
+              })}
       </p>
 
       <div className="mt-6 rounded-2xl bg-white p-4 ring-1 ring-line">
         <div className="flex items-center justify-between text-[14px]">
-          <span className="text-ink-muted">Trial converts on</span>
-          <span className="font-semibold text-ink">{fmtDate(r.endDate)}</span>
+          <span className="text-ink-muted">{tw.convertsOn}</span>
+          <span className="font-semibold text-ink">{fmtDate(r.endDate, bcpTag)}</span>
         </div>
         {r.monthlyCost > 0 && (
           <div className="mt-2.5 flex items-center justify-between border-t border-line pt-2.5 text-[14px]">
-            <span className="text-ink-muted">Charge if forgotten</span>
+            <span className="text-ink-muted">{tw.chargeIfForgotten}</span>
             <span className="font-semibold text-ink tabular-nums">{usd(r.monthlyCost)}</span>
           </div>
         )}
@@ -243,23 +230,25 @@ export default function FreeTrialCalculator() {
         className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 text-[14px] font-medium text-white transition hover:bg-[#1e293b]"
       >
         <CalendarIcon width={16} height={16} />
-        Download calendar reminder (.ics)
+        {tw.downloadIcsBtn}
       </button>
     </div>
   ) : (
-    <ResultBig label="Safe cancel date" value="—" sub={<p className="text-ink-muted">Choose a trial start date.</p>} />
+    <ResultBig label={tw.safeCancelFallbackLabel} value="—" sub={<p className="text-ink-muted">{tw.safeCancelFallbackHint}</p>} />
   )
 
   const insights = r
     ? [
-        r.ch.note,
-        `Your trial starts ${fmtDate(r.start)} and automatically converts on ${fmtDate(r.endDate)}.`,
-        'On iPhone, canceling a free trial immediately usually keeps access running until the trial end date — check the confirmation screen.',
+        r.chNote,
+        interpolate(tw.insightTimeline, { startDate: fmtDate(r.start, bcpTag), endDate: fmtDate(r.endDate, bcpTag) }),
+        tw.insightIphoneKeep,
         r.monthlyCost > 0
-          ? `Canceling before ${fmtDate(r.cancelBy)} avoids an automatic ${usd(r.monthlyCost)} charge.`
-          : 'Enter the post-trial price above to see what forgetting would cost.',
+          ? interpolate(tw.insightAvoidCharge, { cancelBy: fmtDate(r.cancelBy, bcpTag), amount: usd(r.monthlyCost) })
+          : tw.insightEnterPrice,
       ]
     : []
+
+  const svcName = service.trim() || tw.fallbackService
 
   return (
     <>
@@ -268,16 +257,12 @@ export default function FreeTrialCalculator() {
         <InsightCard
           tone={r.cancelDaysLeft <= 0 ? 'warning' : undefined}
           headline={
-            r.cancelDaysLeft <= 0 ? (
-              <>
-                Cancel {service.trim() || 'this trial'} right away — the renewal window is already here.
-              </>
-            ) : (
-              <>
-                Cancel {service.trim() || 'this trial'} on or before{' '}
-                <span style={{ color: 'var(--accent)' }}>{fmtDate(r.cancelBy)}</span>.
-              </>
-            )
+            r.cancelDaysLeft <= 0
+              ? interpolate(tw.headlineUrgent, { name: svcName })
+              : renderTemplate(tw.headlineSafe, {
+                  name: svcName,
+                  date: <span style={{ color: 'var(--accent)' }}>{fmtDate(r.cancelBy, bcpTag)}</span>,
+                })
           }
           items={insights}
         />

@@ -1,0 +1,585 @@
+{
+  "pulselog": {
+    "seo": {
+      "title": "Sledování a deník krevního tlaku pro iPhone | PulseLog",
+      "description": "PulseLog je soukromý deník krevního tlaku pro iPhone. Zapisujte měření během vteřin, naskenujte displej tlakoměru a sdílejte přehledné PDF pro lékaře. Bez reklam, bez účtu, jednorázová platba."
+    },
+    "hero": {
+      "title": "Sledování a deník krevního tlaku pro iPhone",
+      "subtitle": "Zapisujte měření během vteřin, naskenujte displej tlakoměru a sdílejte PDF připravené pro lékaře. Bez reklam, bez účtu.",
+      "trust": ["Stažení zdarma", "Pro jednorázově za $12.99", "Data zůstávají v iPhonu"]
+    },
+    "pain": {
+      "eyebrow": "Proč PulseLog",
+      "title": "Už vás nebaví papírové záznamy a aplikace plné reklam?",
+      "intro": "Vedení záznamů o krevním tlaku má zabrat pár vteřin, ne vyžadovat pevnou vůli.",
+      "fixLabel": "S PulseLog",
+      "items": [
+        {
+          "pain": "Papírové záznamy se rozmažou, ztratí nebo zůstanou doma právě v den kontroly u lékaře.",
+          "fix": "Každé měření je uloženo s časem, paží i poznámkami a připraveno ke sdílení jako PDF."
+        },
+        {
+          "pain": "Bezplatné aplikace zakrývají vaše hodnoty reklamními bannery a neustálými výzvami k upgradu.",
+          "fix": "Nikdy žádné reklamy. Základní zapisování je zdarma a verze Pro je jeden nákup za $12.99 navždy."
+        },
+        {
+          "pain": "Mnoho aplikací vás nutí k registraci a nahrávání zdravotních údajů na své servery.",
+          "fix": "Vůbec žádný účet. Měření zůstávají ve vašem iPhonu, pokud se je sami nerozhodnete sdílet."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Funkce",
+      "title": "Vše, co potřebujete pro přehledný záznam krevního tlaku",
+      "intro": "Pět věcí, které PulseLog dělá skvěle, a nic, co by překáželo.",
+      "items": [
+        {
+          "eyebrow": "Rychlé zadání",
+          "tag": "Pro",
+          "title": "Naskenujte svůj tlakoměr",
+          "body": "Namiřte fotoaparát na displej pažního tlakoměru. PulseLog přečte systolický tlak, diastolický tlak a tep zhruba za vteřinu a před uložením hodnoty potvrdíte.",
+          "points": [
+            "Funguje s většinou digitálních tlakoměrů",
+            "Zpracování v zařízení, fotky se nikdy neukládají",
+            "Ruční zadání je vždy na jedno klepnutí"
+          ]
+        },
+        {
+          "eyebrow": "Sdílení",
+          "tag": "Pro",
+          "title": "PDF zpráva pro lékaře",
+          "body": "Proměňte týdny měření v jednostránkový souhrn, který lékař přehlédne za minutu — s průměry, grafem i kompletní tabulkou hodnot.",
+          "points": [
+            "Výběr libovolného časového období",
+            "E-mail, AirDrop nebo tisk",
+            "Obsahuje vaše poznámky i použitou paži"
+          ]
+        },
+        {
+          "eyebrow": "Přehledy",
+          "tag": "Pro",
+          "title": "Ranní vs. večerní trendy",
+          "body": "Krevní tlak se během dne často mění. Porovnejte své ranní a večerní průměry vedle sebe a sledujte, jak se mění měsíc po měsíci.",
+          "points": [
+            "Přehledy za 7, 30 a 90 dnů",
+            "Srozumitelné slovní shrnutí",
+            "Barvy odpovídají standardním rozmezím"
+          ]
+        },
+        {
+          "eyebrow": "Domácnost",
+          "tag": "Pro",
+          "title": "Rodinné profily",
+          "body": "Sledujte měření pro partnera nebo rodiče na stejném iPhonu. Každý profil má vlastní historii, připomínky i zprávy.",
+          "points": [
+            "Neomezený počet profilů",
+            "Samostatné PDF zprávy",
+            "Rychlé přepnutí z obrazovky Dnes"
+          ]
+        },
+        {
+          "eyebrow": "Propojení",
+          "tag": "",
+          "title": "Synchronizace s Apple Health",
+          "body": "Volitelně čtěte a zapisujte hodnoty krevního tlaku a tepové frekvence s Apple Health, takže data z ostatních aplikací a zařízení máte na jednom místě.",
+          "points": [
+            "Vypnuto, dokud jej sami nezapnete",
+            "Přesná volba toho, co sdílet",
+            "Zdarma pro každého"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Ukázky z aplikace",
+      "title": "Bližší pohled na PulseLog",
+      "intro": "Klidné obrazovky, velká čísla a nic, co byste museli složitě hledat.",
+      "items": [
+        { "title": "Dnes", "caption": "Vaše poslední měření a týdenní rozsah na první pohled." },
+        { "title": "Skenování", "caption": "Načtěte hodnoty přímo z displeje tlakoměru." },
+        { "title": "Trendy", "caption": "Ranní a večerní průměry přehledně vedle sebe." },
+        { "title": "Zpráva", "caption": "PDF připravené pro lékaře za libovolné období." },
+        { "title": "Rodina", "caption": "Oddělené profily na jednom iPhonu." },
+        { "title": "Apple Health", "caption": "Volitelná obousměrná synchronizace pod vaší kontrolou." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Ceník",
+      "title": "Zdarma do začátku. Jedna platba za Pro.",
+      "intro": "Žádné předplatné, žádná zkušební verze s tichým obnovením, žádné reklamy v žádné verzi.",
+      "note": "Pro je jednorázový nákup v aplikaci s podporou Family Sharing. Všechny budoucí aktualizace jsou v ceně.",
+      "plans": [
+        {
+          "name": "Zdarma",
+          "price": "$0",
+          "cadence": "navždy",
+          "description": "Vše, co potřebujete pro spolehlivý každodenní deník.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Stáhněte si aplikaci a začněte zapisovat ihned.",
+          "features": [
+            "Neomezené ruční záznamy",
+            "Přehled Dnes a 30denní grafy",
+            "Synchronizace s Apple Health",
+            "Zámek přes Face ID",
+            "Žádné reklamy, žádný účet"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$12.99",
+          "cadence": "jednorázově, doživotně",
+          "description": "Rychlejší zapisování a zprávy na kontroly k lékaři.",
+          "featuresLabel": "Vše z verze Zdarma a navíc:",
+          "tag": "Doživotní",
+          "ctaNote": "Verzi Pro odemknete přímo v aplikaci po stažení.",
+          "features": [
+            "Skenování pažního tlakoměru",
+            "PDF zprávy připravené pro lékaře",
+            "Ranní vs. večerní trendy",
+            "Rodinné profily",
+            "Kompletní historie a export CSV"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Porovnání",
+      "title": "PulseLog vs. běžné aplikace na krevní tlak",
+      "intro": "Jak si PulseLog stojí v porovnání s aplikacemi podporovanými reklamou a předplatným v App Store.",
+      "caption": "Porovnání PulseLog s běžnými aplikacemi pro sledování krevního tlaku",
+      "linkLabel": "Přečíst celé porovnání",
+      "columnNames": ["PulseLog", "Běžné aplikace na tlak"],
+      "columnNotes": ["", "S reklamami nebo předplatným"],
+      "rows": [
+        { "label": "Reklamy", "cells": ["Nikdy žádné", "V bezplatných verzích běžné"] },
+        { "label": "Nutnost účtu", "cells": ["Bez účtu", "Obvykle vyžadován"] },
+        { "label": "PDF zpráva pro lékaře", "cells": ["Součástí Pro", "Často jen v předplatném"] },
+        { "label": "Cena", "cells": ["Zdarma, nebo $12.99 jednorázově", "$3–10 měsíčně"] }
+      ]
+    },
+    "faq": {
+      "title": "Časté dotazy k PulseLog",
+      "intro": "Upřímné odpovědi o tom, co PulseLog umí a co neumí.",
+      "items": [
+        {
+          "q": "Dokáže můj iPhone změřit krevní tlak?",
+          "a": "Ne. iPhone sám o sobě krevní tlak změřit neumí a aplikace, které tvrdí, že to zvládnou přes fotoaparát nebo přiložením prstu na čočku, nejsou přesné. Některé chytré hodinky umí upozornit na možné známky vysokého tlaku, ale přesnou hodnotu nezměří. Pro skutečná čísla potřebujete validovaný pažní tlakoměr s manžetou. PulseLog vám pomůže naměřené hodnoty z tohoto přístroje zapisovat, skenovat a lépe jim rozumět."
+        },
+        {
+          "q": "Je PulseLog zdarma?",
+          "a": "Ano. Ruční zapisování, grafy, synchronizace s Apple Health i zámek Face ID jsou zdarma a bez reklam. PulseLog Pro je jednorázový nákup za $12.99, který přidává skenování tlakoměru, PDF zprávy pro lékaře, ranní a večerní trendy a rodinné profily. Nejde o předplatné a podporuje Family Sharing."
+        },
+        {
+          "q": "Potřebuji účet a kde jsou moje data uložena?",
+          "a": "Účet nepotřebujete. Vaše měření jsou uložena přímo ve vašem iPhonu. Pokud máte zapnutou zálohu na iCloud, jsou šifrovaná ve vašem vlastním účtu iCloud, ke kterému nemáme přístup. Neprovozujeme žádné servery, které by vaše zdravotní data shromažďovaly."
+        },
+        {
+          "q": "Které tlakoměry fungují se skenováním?",
+          "a": "Skenování funguje s většinou digitálních tlakoměrů, které na běžném displeji zobrazují systolický tlak, diastolický tlak a tep. PulseLog čísla přečte přímo ve vašem zařízení a před uložením vás vždy požádá o potvrzení. Hodnotu můžete kdykoli zadat i ručně na pár klepnutí."
+        },
+        {
+          "q": "Mohu své záznamy sdílet s lékařem?",
+          "a": "Ano. PulseLog Pro vytvoří přehledné PDF s vašimi průměry, srovnáním rána a večera, grafem a úplnou tabulkou měření za libovolné období. Před kontrolou ho můžete poslat e-mailem, přes AirDrop nebo vytisknout."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Začněte si vést deník krevního tlaku ještě dnes",
+      "body": "Stažení zdarma. Přejděte na Pro jednorázově za $12.99 a mějte ho napořád.",
+      "secondaryLabel": "Zobrazit ceník"
+    },
+    "disclaimer": {
+      "title": "Zdravotní upozornění.",
+      "body": "PulseLog není zdravotnický prostředek a neměří krevní tlak. Slouží pouze jako záznamník hodnot naměřených samostatným tlakoměrem a není určen k diagnostice, léčbě ani prevenci jakéhokoli onemocnění. O svých hodnotách a před jakoukoli změnou léků či léčby se vždy poraďte s kvalifikovaným zdravotníkem. Pokud máte podezření na akutní zdravotní stav, volejte tísňovou linku."
+    },
+    "schemaDescription": "Soukromý deník a sledování krevního tlaku pro iPhone."
+  },
+  "closetcraft": {
+    "seo": {
+      "title": "Digitální šatník a plánovač outfitů pro iPhone — soukromý, bez reklam | ClosetCraft",
+      "description": "Uspořádejte si šatník pomocí bezplatného odstranění pozadí přímo v zařízení, chytrých návrhů outfitů, kalendáře nošení a balicích seznamů na cesty. Žádná sociální síť, žádné reklamy."
+    },
+    "hero": {
+      "title": "Digitální šatník a plánovač outfitů — soukromý, bez reklam",
+      "subtitle": "Vyfoťte své oblečení, získejte čisté výřezy zdarma přímo v iPhonu, skládejte outfity a sbalte se na cesty. Žádný sociální feed, žádný účet.",
+      "trust": ["Odstranění pozadí zdarma", "Bez sociálního feedu", "Pro jednorázově za $19.99"]
+    },
+    "pain": {
+      "eyebrow": "Proč ClosetCraft",
+      "title": "Aplikace na šatník by neměly připomínat sociální sítě",
+      "intro": "Váš šatník je osobní věc. Výběr oblečení má být klidný, rychlý a bez cizích příspěvků nebo limitů kreditů.",
+      "fixLabel": "S ClosetCraft",
+      "items": [
+        {
+          "pain": "Jiné aplikace na šatník zamykají odstranění pozadí za kredity nebo měsíční předplatné.",
+          "fix": "Neomezené odstranění pozadí přímo v iPhonu je zdarma navždy."
+        },
+        {
+          "pain": "Mnoho šatníkových aplikací vnucuje feedy influencerů, nákupní odkazy a rušivá oznámení.",
+          "fix": "Žádný sociální feed, žádné reklamy a žádné účty. Jen oblečení, které už vlastníte."
+        },
+        {
+          "pain": "Snadno sklouznete k nošení stejných 10 věcí, zatímco na polovinu skříně padá prach.",
+          "fix": "Sledování ceny za nošení a upozornění na nenošené kusy vám pomohou šatník prostřídat a znovu objevit zapomenuté kousky."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Funkce",
+      "title": "Vše, co potřebujete, abyste nosili víc z toho, co máte",
+      "intro": "Pět klidných nástrojů postavených kolem vašeho skutečného šatníku.",
+      "items": [
+        {
+          "eyebrow": "AI v zařízení",
+          "tag": "",
+          "title": "Bezplatné odstranění pozadí",
+          "body": "Vyfoťte jakýkoli kousek na posteli nebo na ramínku. ClosetCraft odstraní pozadí přímo ve vašem iPhonu a automaticky rozpozná hlavní barvu.",
+          "points": [
+            "Neomezené výřezy v bezplatné verzi",
+            "Žádné nahrávání do cloudu ani AI kredity",
+            "Funguje kompletně offline"
+          ]
+        },
+        {
+          "eyebrow": "Nápady na outfity",
+          "tag": "",
+          "title": "Chytrý navrhovač včetně doplňků",
+          "body": "Vyberte roční období a příležitost, připněte jeden kousek, který si chcete obléct, a promíchejte kombinace z čistého oblečení — včetně kabelek, bot a šperků.",
+          "points": [
+            "Připněte libovolný kus a kombinujte kolem něj",
+            "Přeskakuje kousky označené v prádle",
+            "Zapněte nebo vypněte doplňky podle potřeby"
+          ]
+        },
+        {
+          "eyebrow": "Lookbook",
+          "tag": "",
+          "title": "Volné plátno pro outfity",
+          "body": "Skládejte výřezy volně jako na stránce módního časopisu. Přetahujte, upravujte velikost gestem, otáčejte a měňte pořadí vrstev bez samovolného zarovnávání.",
+          "points": [
+            "Plynulé vrstvení a otáčení",
+            "Ukládání outfitů podle příležitosti a sezóny",
+            "Opakované použití uložených outfitů v kalendáři"
+          ]
+        },
+        {
+          "eyebrow": "Kalendář a cestování",
+          "tag": "Pro na cesty",
+          "title": "Kalendář nošení a balení na cesty",
+          "body": "Zapisujte si do kalendáře ranní, denní, večerní nebo sportovní outfity. Na cesty stačí vybrat outfity a automaticky získáte seznam k sbalení bez duplicit.",
+          "points": [
+            "Více outfitů za jeden den",
+            "Automatické počítání nošení pro každý kus",
+            "Ukáže, kolik outfitů každá věc pokryje"
+          ]
+        },
+        {
+          "eyebrow": "Matematika šatníku",
+          "tag": "Pro",
+          "title": "Cena za nošení a upozornění na nenošené",
+          "body": "Sledujte celkovou hodnotu šatníku, nejvýhodnější kousky i věci, kterých jste se 90 dnů nedotkli — abyste věděli, co si vzít příště nebo co poslat dál.",
+          "points": [
+            "Žebříček ceny za nošení",
+            "Rozdělení podle kategorií a barevné palety",
+            "Automatické lokální snímky a záloha JSON"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Ukázky z aplikace",
+      "title": "Uvnitř ClosetCraft",
+      "intro": "Příjemné, klidné obrazovky navržené tak, aby vyniklo vaše oblečení.",
+      "items": [
+        { "title": "Šatník", "caption": "Procházejte čisté výřezy podle kategorie, sezóny nebo stavu prádla." },
+        { "title": "Výřez", "caption": "Odstranění pozadí přímo v zařízení bez nahrávání na server." },
+        { "title": "Návrhy", "caption": "Připněte oblíbený kus a generujte nápady na outfity." },
+        { "title": "Plátno", "caption": "Vrstvěte, otáčejte a upravujte velikost prvků přirozeně." },
+        { "title": "Balení na cesty", "caption": "Seznamy bez duplicit sestavené přímo z vašich outfitů." },
+        { "title": "Přehledy", "caption": "Sledujte cenu za nošení a odhalte opomíjené kousky." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Ceník",
+      "title": "Štědrá bezplatná verze. Jednorázová platba za Pro.",
+      "intro": "Začněte si katalogizovat šatník zdarma. Upgradujte jednou, až budete chtít neomezený počet věcí a balení na cesty.",
+      "note": "Doživotní Pro je jeden nákup v aplikaci s podporou Family Sharing. Všechny budoucí aktualizace jsou zahrnuty.",
+      "plans": [
+        {
+          "name": "Zdarma",
+          "price": "$0",
+          "cadence": "navždy",
+          "description": "Vše potřebné pro digitalizaci kapsulového nebo běžného šatníku.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Stáhněte si aplikaci a vyfoťte své první kousky ihned.",
+          "features": [
+            "Až 60 kusů oblečení a 25 outfitů",
+            "Neomezené odstranění pozadí zdarma",
+            "Chytrý navrhovač outfitů a plátno",
+            "Kalendář nošení a export CSV",
+            "Žádné reklamy, žádný účet"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$19.99",
+          "cadence": "jednorázově, doživotně",
+          "description": "Pro kompletní šatníky a časté cestovatele.",
+          "featuresLabel": "Vše z verze Zdarma a navíc:",
+          "tag": "Doživotní",
+          "ctaNote": "Nebo $9.99/rok, pokud dáváte přednost roční platbě. Doživotní verze zahrnuje Family Sharing.",
+          "features": [
+            "Neomezeně oblečení a outfitů",
+            "Chytré balicí seznamy na cesty",
+            "Plné přehledy ceny za nošení a nenošených kusů",
+            "Widgety na plochu",
+            "Kompletní záloha a obnova JSON"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Porovnání",
+      "title": "ClosetCraft vs. šatníkové aplikace s předplatným",
+      "intro": "Proč jsme vynechali sociální feedy, závislost na cloudu a placené kredity.",
+      "caption": "Porovnání ClosetCraft s běžnými sociálními a předplatnými aplikacemi na šatník",
+      "linkLabel": "Přečíst celé porovnání",
+      "columnNames": ["ClosetCraft", "Běžné šatníkové aplikace"],
+      "columnNotes": ["", "Sociální sítě nebo předplatné"],
+      "rows": [
+        { "label": "Odstranění pozadí", "cells": ["Zdarma a neomezeně v zařízení", "Kredity nebo tarif Pro"] },
+        { "label": "Sociální feed / reklamy", "cells": ["Nikdy žádné", "Feedy, nákupní odkazy nebo reklamy"] },
+        { "label": "Nutnost účtu", "cells": ["Bez účtu", "Obvykle vyžadován"] },
+        { "label": "Cena", "cells": ["Zdarma, nebo $19.99 jednorázově", "$5–15 měsíčně"] }
+      ]
+    },
+    "faq": {
+      "title": "Časté dotazy ke ClosetCraft",
+      "intro": "Jasné odpovědi o soukromí, odstraňování pozadí a cenách.",
+      "items": [
+        {
+          "q": "Nahrávají se fotky mého oblečení na nějaký server?",
+          "a": "Ne. Odstranění pozadí běží přímo ve vašem iPhonu pomocí Apple Vision. Vaše fotografie i plány outfitů zůstávají v zařízení a našich serverů se nikdy nedotknou."
+        },
+        {
+          "q": "Jak kvalitní je bezplatné odstranění pozadí?",
+          "a": "Využívá vestavěný systém iOS pro izolaci objektů, takže svetry, košile, boty i kabelky vyřízne čistě zhruba za vteřinu bez cloudových kreditů a vodoznaků. Kdykoli můžete také ponechat původní fotku."
+        },
+        {
+          "q": "Co je v bezplatné verzi a co ve verzi Pro?",
+          "a": "Bezplatná verze nabízí až 60 kusů oblečení, 25 uložených outfitů, neomezené odstranění pozadí v zařízení, zápis do kalendáře nošení a export do CSV. ClosetCraft Pro ($19.99 jednorázově nebo $9.99/rok) odemyká neomezený počet věcí i outfitů, balicí seznamy na cesty, kompletní analýzu ceny za nošení, widgety a zálohu JSON."
+        },
+        {
+          "q": "Mohu přidávat kabelky, boty a doplňky?",
+          "a": "Ano. Doplňky mají 8 vyhrazených kategorií (tašky a kabelky, šperky, pokrývky hlavy, pásky, ponožky, brýle, šály a ostatní) a při generování outfitů si můžete zapnout nebo vypnout jejich zahrnutí."
+        },
+        {
+          "q": "Obsahuje aplikace sociální síť nebo nákupní odkazy influencerů?",
+          "a": "Ne. ClosetCraft nemá žádné veřejné profily, žádné sledující ani sponzorované odkazy na oblečení. Je vytvořen čistě jako soukromý nástroj pro váš vlastní šatník."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Zamilujte se znovu do svého šatníku",
+      "body": "Zdarma až pro 60 kousků s neomezeným odstraněním pozadí v zařízení. Kdykoli odemkněte Pro jednorázově za $19.99.",
+      "secondaryLabel": "Zobrazit ceník"
+    },
+    "schemaDescription": "Soukromý digitální šatník a plánovač outfitů s bezplatným odstraněním pozadí přímo v iPhonu."
+  },
+  "kanso": {
+    "seo": {
+      "title": "Sledování předplatných a zkušebních verzí bez bankovního přihlášení | Kanso",
+      "description": "Sledujte každé předplatné i bezplatnou zkušební verzi na jedné klidné obrazovce. Upozornění před stržením platby, skenování účtenek v zařízení a návody ke zrušení na 1 klepnutí. Bez přihlášení do banky, jednorázová platba."
+    },
+    "hero": {
+      "title": "Sledování předplatných a zkušebních verzí — bez bankovního přihlášení",
+      "subtitle": "Každé předplatné i bezplatná zkušební verze na jedné klidné obrazovce. Získejte upozornění před převodem na placenou a zrušte je jedním klepnutím.",
+      "trust": ["Bez bankovního přihlášení", "Zdarma až 5 aktivních", "Pro jednorázově za $14.99"]
+    },
+    "pain": {
+      "eyebrow": "Proč Kanso",
+      "title": "Zkušební verze jsou navržené tak, abyste na ně zapomněli",
+      "intro": "Zachycení jediné zapomenuté roční zkušební verze vám Kanso zaplatí hned několikrát.",
+      "fixLabel": "S Kanso",
+      "items": [
+        {
+          "pain": "Aktivujete si 7denní zkušební verzi, zapomenete ji zrušit 24 hodin předem a strhne se vám platba za celý rok.",
+          "fix": "Vícekroková upozornění 3 dny, 24 hodin a 2 hodiny před uzávěrkou pro zrušení."
+        },
+        {
+          "pain": "Většina aplikací na předplatná chce přihlašovací údaje do vašeho bankovnictví nebo si sama účtuje měsíční poplatek.",
+          "fix": "Žádné napojení na banku a žádné účty. Vše zůstává offline ve vašem iPhonu."
+        },
+        {
+          "pain": "Když se rozhodnete předplatné zrušit, hledání správné stránky pro zrušení zabere deset minut klikání.",
+          "fix": "Ověřené návody na 1 klepnutí vás vezmou přímo do Předplatných Apple nebo na stránku zrušení daného poskytovatele."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Funkce",
+      "title": "Navrženo tak, aby zastavilo nechtěná obnovení dřív, než nastanou",
+      "intro": "Rychlé zadávání, poctivé návody ke zrušení a jasný přehled toho, co každý měsíc odchází z vaší peněženky.",
+      "items": [
+        {
+          "eyebrow": "Rychlé zadání",
+          "tag": "",
+          "title": "Přes 55 šablon služeb a skenování v zařízení",
+          "body": "Vyberte si z oblíbených světových i regionálních služeb — nebo vyfoťte účtenku či snímek obrazovky z App Store. Kanso vytáhne cenu, cyklus i datum obnovení lokálně přímo v iPhonu.",
+          "points": [
+            "Předvyplněné odkazy ke zrušení a ikony",
+            "Apple Vision OCR běží 100% offline",
+            "Podporuje USD, EUR, VND, JPY, KRW a další"
+          ]
+        },
+        {
+          "eyebrow": "Dotažení do konce",
+          "tag": "",
+          "title": "Poctivé návody ke zrušení na 1 klepnutí",
+          "body": "Když dorazí upozornění na zkušební verzi, jedním klepnutím otevřete Předplatná Apple nebo přesnou stránku zrušení u poskytovatele, projděte krátký postup a zaznamenejte úsporu.",
+          "points": [
+            "Žádné falešné sliby automatického zrušení",
+            "Přímý odkaz do předplatných Apple ID",
+            "Zaznamenává roční ušetřenou částku"
+          ]
+        },
+        {
+          "eyebrow": "Předpověď",
+          "tag": "",
+          "title": "Vizuální platební kalendář",
+          "body": "Podívejte se na každé nadcházející obnovení a konec zkušební verze v přehledné měsíční mřížce spolu s celkovou zbývající částkou do konce měsíce.",
+          "points": [
+            "Odděluje zkušební verze od běžných obnovení",
+            "Barevné tečky pro každou službu",
+            "Měsíční a roční součty na první pohled"
+          ]
+        },
+        {
+          "eyebrow": "Přehledy",
+          "tag": "Pro",
+          "title": "Výdaje podle kategorií a ušetřené peníze",
+          "body": "Podívejte se, kolik utrácíte za streaming, AI nástroje, hudbu a cloudová úložiště — a sledujte, jak vaše kumulativní úspora roste pokaždé, když zrušíte nevyužívanou zkušební verzi.",
+          "points": [
+            "Sleduje celkové úspory ze zrušených položek",
+            "Ukazuje úsporu při přechodu z měsíčního na roční tarif",
+            "Export CSV a JSON kdykoli"
+          ]
+        },
+        {
+          "eyebrow": "Stále na očích",
+          "tag": "Pro",
+          "title": "Widgety na plochu a zamčenou obrazovku",
+          "body": "Mějte nejbližší obnovované předplatné nebo končící zkušební verzi přímo na ploše nebo zamčeném displeji, aniž byste museli aplikaci otevírat.",
+          "points": [
+            "Malé i střední widgety na plochu",
+            "Odpočítávání na zamčené obrazovce",
+            "Podpora více než 20 měn"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Ukázky z aplikace",
+      "title": "Bližší pohled na Kanso",
+      "intro": "Klidná čísla, jasná varování před zkušebními verzemi a žádný vizuální nepořádek.",
+      "items": [
+        { "title": "Radar", "caption": "Měsíční útrata, urgentní zkušební verze a blížící se platby." },
+        { "title": "Sken účtenky", "caption": "Vytáhněte ceny a data přímo ze snímků obrazovky." },
+        { "title": "Návod ke zrušení", "caption": "Postup krok za krokem s přímým odkazem." },
+        { "title": "Kalendář", "caption": "Odhalte finančně náročné týdny dřív, než přijdou." },
+        { "title": "Přehledy", "caption": "Rozpis kategorií a úspory ze zrušených zkušebních verzí." },
+        { "title": "Widgety", "caption": "Odpočty na ploše i na zamčené obrazovce." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Ceník",
+      "title": "Správce předplatných, který sám není dalším předplatným",
+      "intro": "Začněte zdarma s až 5 aktivními položkami. Upgradujte jednou, až budete chtít neomezené sledování.",
+      "note": "Příklad: zrušení čtyř nepoužívaných zkušebních verzí za $5 měsíčně ušetří $240 ročně — mnohem víc než jednorázové odemknutí Pro za $14.99.",
+      "plans": [
+        {
+          "name": "Zdarma",
+          "price": "$0",
+          "cadence": "navždy",
+          "description": "Dostatek prostoru pro hlídání aktivních zkušebních verzí a hlavních plateb.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Žádné reklamy, žádné přihlášení do banky, žádný účet.",
+          "features": [
+            "Až 5 aktivních předplatných nebo zkušebních verzí",
+            "Zrušené položky se do limitu 5 míst nepočítají",
+            "Kompletní 3stupňová upozornění (3 dny, 24 h, 2 h)",
+            "Všechny ověřené návody ke zrušení na 1 klepnutí",
+            "Více než 20 měn a export CSV"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$14.99",
+          "cadence": "jednorázově, doživotně",
+          "description": "Pro sledování všech služeb, účtenek a měn bez omezení.",
+          "featuresLabel": "Vše z verze Zdarma a navíc:",
+          "tag": "Doživotní",
+          "ctaNote": "Nebo $7.99/rok, pokud preferujete roční tarif. Doživotní verze zahrnuje Family Sharing.",
+          "features": [
+            "Neomezeně předplatných a zkušebních verzí",
+            "Neomezené skenování účtenek a snímků obrazovky v zařízení",
+            "Widgety s odpočtem na plochu i zamčenou obrazovku",
+            "Kompletní přehledy kategorií a úspor",
+            "Záloha a obnova JSON"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Porovnání",
+      "title": "Kanso vs. sledovače předplatných napojené na banku",
+      "intro": "Jak si Kanso stojí oproti aplikaci Rocket Money a ručním sledovačům jako Bobby.",
+      "caption": "Porovnání Kanso s aplikacemi napojenými na banku a ručními správci předplatných",
+      "linkLabel": "Přečíst celé porovnání",
+      "columnNames": ["Kanso", "Aplikace napojené na banku"],
+      "columnNotes": ["", "např. Rocket Money"],
+      "rows": [
+        { "label": "Vyžaduje bankovní přihlášení", "cells": ["Nikdy nevyžaduje", "Základ fungování aplikace"] },
+        { "label": "Upozornění na zkušební verze", "cells": ["3 dny, 24 h a 2 h před termínem", "Většinou až po stržení platby"] },
+        { "label": "Nutnost účtu", "cells": ["Bez účtu", "Vyžadován"] },
+        { "label": "Cena", "cells": ["Zdarma, nebo $14.99 jednorázově", "Měsíční předplatné"] }
+      ]
+    },
+    "faq": {
+      "title": "Časté dotazy ke Kanso",
+      "intro": "Upřímné odpovědi o soukromí, upozorněních na zkušební verze a rušení předplatných.",
+      "items": [
+        {
+          "q": "Připojuje se Kanso k mému bankovnímu účtu?",
+          "a": "Ne. Kanso nikdy nežádá přihlašovací údaje do banky, čísla karet ani přístup přes Plaid. Předplatná přidáte během vteřin z vestavěného katalogu nebo naskenováním snímku účtenky přímo v iPhonu."
+        },
+        {
+          "q": "Jak fungují upozornění na zkušební verze?",
+          "a": "Apple i většina ostatních služeb vyžadují zrušení nejméně 24 hodin před koncem zkušebního období. Kanso naplánuje lokální oznámení 3 dny, 24 hodin a 2 hodiny před touto lhůtou, abyste měli dost času se rozhodnout."
+        },
+        {
+          "q": "Dokáže Kanso předplatná zrušit automaticky za mě?",
+          "a": "Ne — a žádná soukromá aplikace, která nedrží vaše heslo k Apple ID nebo bance, nemůže legitimně rušit služby vaším jménem. Místo toho vám Kanso nabídne ověřený návod na 1 klepnutí, který otevře přímo Předplatná Apple nebo stránku zrušení dané služby."
+        },
+        {
+          "q": "Co je v bezplatné verzi a co v Pro?",
+          "a": "Bezplatná verze pokrývá až 5 aktivních předplatných nebo zkušebních verzí (zrušené položky se do limitu nepočítají), kompletní 3stupňová upozornění, všechny návody ke zrušení a export CSV. Verze Pro ($14.99 jednorázově nebo $7.99/rok) odemyká neomezené položky, neomezené skenování účtenek, widgety, plné přehledy a zálohu JSON."
+        },
+        {
+          "q": "Jaké měny Kanso podporuje?",
+          "a": "Kanso podporuje přes 20 měn včetně USD, EUR, GBP, JPY, KRW a VND a automaticky přepočítává součty do vámi zvolené základní měny."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Už nikdy neplaťte za zapomenutou zkušební verzi",
+      "body": "Zdarma až pro 5 aktivních položek s plnými upozorněními. Upgradujte jednou za $14.99 — bez bankovního přihlášení.",
+      "secondaryLabel": "Zobrazit ceník"
+    },
+    "schemaDescription": "Soukromý sledovač předplatných a zkušebních verzí pro iPhone bez přihlášení do banky a s jednorázovou platbou za Pro."
+  }
+}

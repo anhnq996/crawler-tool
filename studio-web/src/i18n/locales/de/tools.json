@@ -1,0 +1,328 @@
+{
+  "blood-pressure-chart": {
+    "seo": {
+      "title": "Blutdrucktabelle nach Alter & Kategorien-Check | PulseLog",
+      "description": "Prüfe, in welche Blutdruck-Kategorie dein Messwert fällt – mit einer klaren Übersicht für Erwachsene und was die Werte in jedem Alter bedeuten. Kostenlos, privat, ohne Anmeldung."
+    },
+    "breadcrumbLabel": "Blutdrucktabelle",
+    "title": "Blutdrucktabelle nach Alter & Kategorien-Check",
+    "titleTail": "",
+    "intro": "Gib die beiden Zahlen von deinem Messgerät ein, um zu sehen, in welche Kategorie der Wert fällt und wo er auf der Tabelle liegt.",
+    "badges": ["Kostenlos", "Keine Anmeldung", "Nichts wird gespeichert oder gesendet"],
+    "cta": {
+      "title": "Führe ein Blutdruck-Tagebuch, das deine Ärztin oder dein Arzt sofort lesen kann",
+      "body": "PulseLog erfasst Werte in Sekunden, scannt dein Blutdruckmessgerät und erstellt ein arztfertiges PDF. Deine Daten bleiben auf deinem iPhone.",
+      "points": ["Kostenlos laden", "Pro einmalig $12.99", "Keine Werbung"]
+    },
+    "howTo": {
+      "title": "So prüfst du deine Blutdruck-Kategorie",
+      "steps": [
+        {
+          "title": "Richtig messen",
+          "body": "Sitze fünf Minuten lang ruhig mit angelehntem Rücken und flach aufgestellten Füßen; die Manschette liegt auf dem unbekleideten Oberarm auf Herzhöhe."
+        },
+        {
+          "title": "Beide Zahlen eingeben",
+          "body": "Tippe den systolischen (oberen) und diastolischen (unteren) Wert in mmHg ein. Das Alter ist optional."
+        },
+        {
+          "title": "Kategorie ablesen",
+          "body": "Der Checker hebt die passende Zeile in der Tabelle hervor. Fallen deine beiden Zahlen in verschiedene Kategorien, gilt die höhere."
+        },
+        {
+          "title": "Auf das Muster achten, nicht auf einen Einzelwert",
+          "body": "Wiederhole die Messung über mehrere Tage und teile den Durchschnitt in deiner Arztpraxis. Ein einzelner Wert ist noch keine Diagnose."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Verändert sich der normale Blutdruck mit dem Alter?",
+          "paragraphs": [
+            "Für Erwachsene sind die Kategorien in dieser Tabelle in jedem Alter gleich. Ein Wert von 128/76 gilt als „Erhöht“, egal ob du 25 oder 75 Jahre alt bist.",
+            "Zwar steigt der durchschnittliche Blutdruck mit dem Alter tendenziell etwas an, und deine Ärztin oder dein Arzt legt je nach Alter und Gesundheit eventuell einen persönlichen Zielwert fest. Kinder und Jugendliche werden anders beurteilt – anhand von Perzentilkurven nach Alter, Geschlecht und Körpergröße."
+          ],
+          "list": []
+        },
+        {
+          "title": "Was die Zahlen bedeuten",
+          "paragraphs": [
+            "Der systolische (obere) Wert ist der Druck in deinen Arterien, wenn das Herz schlägt. Der diastolische (untere) Wert ist der Druck zwischen zwei Schlägen. Beide werden in Millimeter Quecksilbersäule (mmHg) gemessen."
+          ],
+          "list": [
+            "Normal: unter 120 und unter 80",
+            "Erhöht: 120–129 und unter 80",
+            "Bluthochdruck, Stufe 1: 130–139 oder 80–89",
+            "Bluthochdruck, Stufe 2: 140 oder höher, oder 90 oder höher",
+            "Schwer (Krise): über 180 und/oder über 120"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Kann mein iPhone den Blutdruck messen?",
+          "a": "Nein. Ein iPhone kann keinen Blutdruck eigenständig messen, und Apps, die das über die Kamera versprechen, sind ungenau. Du brauchst ein validiertes Oberarm-Manschettenmessgerät. Manche Smartwatches können auf mögliche Bluthochdruck-Muster hinweisen, liefern aber keinen Messwert."
+        },
+        {
+          "q": "Welcher Wert ist wichtiger, systolisch oder diastolisch?",
+          "a": "Beide sind wichtig. Die Kategorie richtet sich immer nach dem Wert, der im höheren Bereich liegt."
+        },
+        {
+          "q": "Gilt für ältere Erwachsene eine andere Tabelle?",
+          "a": "Die Kategorien für Erwachsene sind in jedem Alter gleich. Deine Ärztin oder dein Arzt kann dir abhängig von deinem Gesundheitszustand und Begleiterkrankungen jedoch einen anderen persönlichen Zielwert empfehlen."
+        },
+        {
+          "q": "Speichert ihr meine Messwerte?",
+          "a": "Nein. Diese Seite speichert und sendet nichts von dem, was du eingibst. Ein Neuladen der Seite löscht alle Eingaben."
+        },
+        {
+          "q": "Was sollte ich tun, wenn mein Wert sehr hoch ist?",
+          "a": "Liegt er über 180/120 und hast du Symptome wie Brustschmerzen, Atemnot, Rückenschmerzen, Taubheitsgefühle, Schwäche, Sehstörungen oder Sprachprobleme, rufe den Notruf. Ohne Symptome warte fünf Minuten, miss erneut und kontaktiere umgehend deine Ärztin oder deinen Arzt, falls der Wert weiterhin so hoch ist."
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Medizinischer Hinweis.",
+      "body": "Dieses Tool dient ausschließlich der allgemeinen Information und ersetzt keine medizinische Beratung. Es stellt keine Diagnose. Die Kategorien folgen der Erwachsenen-Leitlinie der ACC/AHA (2017) und können von deinen ärztlich festgelegten Zielwerten abweichen. Besprich deine Messwerte immer mit qualifiziertem medizinischem Fachpersonal. Im Notfall wähle deinen örtlichen Notruf."
+    }
+  },
+  "subscription-cost-calculator": {
+    "seo": {
+      "title": "Abo-Kostenrechner: Wie viel gibst du wirklich aus? | Kanso",
+      "description": "Kostenloser Abo-Kostenrechner. Trage Streaming, Apps und Mitgliedschaften ein, sieh deine echten Monats- und Jahreskosten und welche Probeabos bald enden. Ohne Anmeldung."
+    },
+    "breadcrumbLabel": "Abo-Kostenrechner",
+    "title": "Abo-Kostenrechner",
+    "titleTail": "Wie viel gibst du wirklich aus?",
+    "intro": "Füge jeden Dienst mit Preis und Abrechnungszyklus hinzu. Deine Monats- und Jahressummen aktualisieren sich sofort beim Tippen.",
+    "badges": ["Kostenlos", "Keine Anmeldung", "Nichts wird gespeichert oder gesendet"],
+    "cta": {
+      "title": "Erhalte Probeabo-Erinnerungen direkt auf deinem iPhone",
+      "body": "Kanso erinnert dich, bevor Probeabos kostenpflichtig werden und Abos sich verlängern – so zahlst du nur für das, was du noch nutzt.",
+      "points": ["Kostenlos für 5 aktive Einträge", "Pro einmalig $14.99", "Kein Bank-Login"]
+    },
+    "howTo": {
+      "title": "So nutzt du den Abo-Kostenrechner",
+      "steps": [
+        {
+          "title": "Alle wiederkehrenden Abbuchungen sammeln",
+          "body": "Prüfe deine App Store-Abonnements, E-Mail-Belege und die Konto- oder Kreditkartenauszüge der letzten zwei Monate."
+        },
+        {
+          "title": "Preis und Abrechnungszyklus eingeben",
+          "body": "Wähle wöchentlich, monatlich, alle 3 Monate oder jährlich. Der Rechner rechnet alles auf Monats- und Jahreswerte um."
+        },
+        {
+          "title": "Probeabos markieren",
+          "body": "Aktiviere „Probeabo“ und trage das Enddatum ein, um zu sehen, welche Testphasen bald kostenpflichtig werden und wie viel sie kosten."
+        },
+        {
+          "title": "Entscheiden, was bleibt",
+          "body": "Schau auf deine größten Posten und kündige alles, was du heute nicht noch einmal abschließen würdest."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Warum sich Abo-Kosten so leicht unterschätzen lassen",
+          "paragraphs": [
+            "Jede einzelne Abbuchung wirkt klein – und sie treffen an verschiedenen Tagen und in unterschiedlichen Zyklen ein. Ein Wochenabo, eine Jahresverlängerung und ein paar Monats-Apps lassen sich im Kopf kaum zusammenrechnen.",
+            "Probeabos verstärken das Problem. Viele wandeln sich automatisch in ein kostenpflichtiges Abo um, wenn du nicht rechtzeitig vor Ablauf kündigst – und das vergisst man leicht."
+          ],
+          "list": []
+        },
+        {
+          "title": "So findest du vergessene Abos",
+          "paragraphs": ["Ein kurzer Check deckt fast immer mindestens eine Abbuchung auf, die du nicht mehr brauchst."],
+          "list": [
+            "Öffne auf dem iPhone die Einstellungen, tippe auf deinen Namen und dann auf „Abonnements“.",
+            "Durchsuche dein E-Mail-Postfach nach „Beleg“, „Verlängerung“, „Rechnung“ und „Probeabo“.",
+            "Prüfe zwei Monate deiner Kartenabrechnungen auf wiederkehrende Beträge.",
+            "Achte auf Familien- oder Kombipakete, für die du möglicherweise doppelt zahlst."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Ist dieser Rechner kostenlos?",
+          "a": "Ja. Er ist kostenlos, erfordert keine Anmeldung und läuft vollständig in deinem Browser."
+        },
+        {
+          "q": "Speichert ihr meine Eingaben?",
+          "a": "Nein. Nichts, was du eintippst, wird gespeichert oder irgendwohin gesendet. Beim Neuladen der Seite wird alles gelöscht."
+        },
+        {
+          "q": "Wie berechnet ihr die monatlichen Kosten von Wochen- oder Jahresabos?",
+          "a": "Wöchentliche Preise werden mit 52 multipliziert und durch 12 geteilt. Abbuchungen alle 3 Monate werden durch 3 geteilt, Jahrespreise durch 12. Die Jahressumme entspricht der Monatssumme mal 12."
+        },
+        {
+          "q": "Berücksichtigt der Rechner Steuern?",
+          "a": "Nur dann, wenn du sie in den Preis einrechnest. Gib am besten den Betrag ein, der dir tatsächlich abgebucht wird."
+        },
+        {
+          "q": "Wie kann ich mich rechtzeitig vor Ablauf eines Probeabos erinnern lassen?",
+          "a": "Lege ein paar Tage vor Ablauf eine Kalendererinnerung an oder nutze eine App wie Kanso, die dich erinnert, bevor Probeabos kostenpflichtig werden und Abos sich verlängern."
+        }
+      ]
+    }
+  },
+  "free-trial-end-date": {
+    "seo": {
+      "title": "Probeabo-Enddatum-Rechner: Wann solltest du kündigen? | Kanso",
+      "description": "Finde das genaue Datum heraus, an dem ein 3-Tage-, 7-Tage-, 14-Tage- oder 1-Monats-Probeabo kostenpflichtig wird – plus die sichere Kündigungsfrist für Apple App Store und Google Play."
+    },
+    "breadcrumbLabel": "Probeabo-Enddatum-Rechner",
+    "title": "Probeabo-Enddatum-Rechner",
+    "titleTail": "Finde den genauen Kündigungstag",
+    "intro": "Gib ein, wann du ein Probeabo gestartet hast und wie lange es läuft. Sieh das Umwandlungsdatum, die sichere Kündigungsfrist und lade eine Kalendererinnerung herunter.",
+    "badges": ["Kostenlos", "Keine Anmeldung", "Nichts wird gespeichert oder gesendet"],
+    "cta": {
+      "title": "Lass dich 3 Tage, 24h und 2h vor einer Abbuchung erinnern",
+      "body": "Kanso behält jedes Probeabo auf deinem iPhone im Blick und öffnet die offizielle Kündigungsseite mit einem Tipp. Kein Bank-Login, kein Konto.",
+      "points": ["Kostenlos für 5 aktive Einträge", "Pro einmalig $14.99", "100 % lokal auf dem Gerät"]
+    },
+    "howTo": {
+      "title": "So vermeidest du Abbuchungen am Ende eines Probeabos",
+      "steps": [
+        {
+          "title": "Startdatum und Laufzeit wählen",
+          "body": "Nutze den genauen Tag, an dem du auf „Kostenlos testen“ getippt hast – inklusive der bei iPhone-Apps üblichen 3-Tage- und 7-Tage-Testphasen."
+        },
+        {
+          "title": "Den 24-Stunden-Puffer des Stores beachten",
+          "body": "Apple App Store und Google Play verlangen eine Kündigung mindestens 24 Stunden vor dem Zeitpunkt der Verlängerung."
+        },
+        {
+          "title": "Erinnerung einen Tag früher setzen",
+          "body": "Lade direkt oben die .ics-Kalenderdatei herunter oder verfolge Probeabos automatisch in Kanso."
+        },
+        {
+          "title": "Direkt in den Store-Einstellungen kündigen",
+          "body": "Öffne auf dem iPhone Einstellungen → dein Name → Abonnements – das Löschen des App-Symbols kündigt kein Probeabo."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Warum das Löschen einer App das Probeabo nicht beendet",
+          "paragraphs": [
+            "App-Abos und Testphasen werden über deine Apple-ID oder dein Google-Konto verwaltet, nicht über das App-Symbol auf deinem Home-Bildschirm. Wenn du die App löschst, läuft die Abrechnung einfach weiter.",
+            "Wenn du ein Probeabo über die iOS-Abonnements kündigst, kannst du die Testfunktionen bei den meisten Apps noch bis zum ursprünglichen Enddatum weiternutzen, ohne dass deine Karte belastet wird."
+          ],
+          "list": []
+        },
+        {
+          "title": "Die 24-Stunden-Verlängerungsregel erklärt",
+          "paragraphs": ["Die Abrechnungssysteme der Stores planen Verlängerungsabbuchungen bis zu 24 Stunden vor dem genauen Zeitpunkt deines Abschlusses ein."],
+          "list": [
+            "Bei einem 7-Tage-Probeabo ab Montagmorgen solltest du spätestens bis Sonntagmorgen kündigen.",
+            "Bei einem 3-Tage-Probeabo entscheide dich am besten schon an Tag 2, damit Zeitzonen dir keinen Strich durch die Rechnung machen.",
+            "Bei 1-Monats-Testphasen, die am 31. starten, enden kürzere Monate bereits am 28. oder 30."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Beendet das Löschen einer App das kostenlose Probeabo?",
+          "a": "Nein. Du musst direkt unter iPhone Einstellungen → dein Name → Abonnements, in den Google Play-Abos oder auf der Website des Anbieters kündigen."
+        },
+        {
+          "q": "Warum empfiehlt der Rechner, einen Tag früher zu kündigen?",
+          "a": "Die Abrechnungsregeln von Apple und Google schreiben vor, dass du mindestens 24 Stunden vor Ende der Testphase kündigst, um sicher nicht belastet zu werden."
+        },
+        {
+          "q": "Verliere ich sofort den Zugriff, wenn ich direkt kündige?",
+          "a": "Im Apple App Store und bei Google Play behältst du den Zugriff fast immer bis zum Enddatum der Testphase. Einige wenige Anbieter über direkte Websites beenden den Zugang sofort – prüfe daher den Bestätigungsbildschirm."
+        },
+        {
+          "q": "Speichert ihr die hier eingegebenen Probeabo-Daten?",
+          "a": "Nein. Alles läuft direkt in deinem Browser und nichts wird an einen Server gesendet."
+        }
+      ]
+    }
+  },
+  "cost-per-wear-calculator": {
+    "seo": {
+      "title": "Kosten-pro-Tragen-Rechner: Lohnt sich der Kauf? | ClosetCraft",
+      "description": "Kostenloser Kosten-pro-Tragen-Rechner. Gib Kaufpreis, Tragehäufigkeit und geplante Nutzungsdauer ein und sieh, was dich jedes Teil pro Tragen kostet. Vergleiche Stücke direkt miteinander."
+    },
+    "breadcrumbLabel": "Kosten-pro-Tragen-Rechner",
+    "title": "Kosten-pro-Tragen-Rechner",
+    "titleTail": "Was kostet dich jedes Teil wirklich?",
+    "intro": "Gib den Preis, die Tragehäufigkeit und deine geschätzte Nutzungsdauer ein. Füge weitere Stücke hinzu, um sie zu vergleichen.",
+    "badges": ["Kostenlos", "Keine Anmeldung", "Nichts wird gespeichert oder gesendet"],
+    "cta": {
+      "title": "Sieh die Kosten pro Tragen für deinen ganzen Schrank",
+      "body": "ClosetCraft zählt mit, was du trägst, und plant Outfits aus deiner vorhandenen Kleidung – damit du aus jedem Stück mehr herausholst.",
+      "points": ["Kostenlos bis 60 Teile", "Pro einmalig $19.99", "Keine Werbung"]
+    },
+    "howTo": {
+      "title": "So berechnest du die Kosten pro Tragen",
+      "steps": [
+        {
+          "title": "Kaufpreis eingeben",
+          "body": "Nutze den tatsächlich gezahlten Betrag – inklusive möglicher Änderungen durch die Schneiderei für ein genaueres Bild."
+        },
+        {
+          "title": "Tragehäufigkeit schätzen",
+          "body": "Denke an einen typischen Monat. Ein Saisonmantel kommt über das ganze Jahr gerechnet vielleicht auf durchschnittlich 4 bis 8 Einsätze pro Monat."
+        },
+        {
+          "title": "Nutzungsdauer in Jahren wählen",
+          "body": "Bleib realistisch. Gut verarbeitete Basics halten oft viele Jahre, kurzlebige Trendteile meist nicht."
+        },
+        {
+          "title": "Kleidungsstücke vergleichen",
+          "body": "Füge weitere Stücke hinzu, um zu sehen, welche dir den besten Gegenwert bieten – und welche öfter in Outfits vorkommen sollten."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Die Formel für Kosten pro Tragen",
+          "paragraphs": [
+            "Die Kosten pro Tragen sind der Kaufpreis geteilt durch die Anzahl der Trageeinsätze. Dieser Rechner schätzt die Gesamtzahl als Tragen pro Monat × 12 × Nutzungsjahre.",
+            "Ein Beispiel: Ein Mantel für $180, den du 4 Jahre lang 8-mal im Monat trägst, kommt auf rund 384 Einsätze – also etwa $0.47 pro Tragen. Ein Oberteil für $40, das ein Jahr lang einmal im Monat getragen wird, kostet rund $3.33 pro Tragen."
+          ],
+          "list": []
+        },
+        {
+          "title": "So senkst du deine Kosten pro Tragen",
+          "paragraphs": ["Das günstigste Kleidungsstück ist oft das, das du bereits besitzt und gerne trägst."],
+          "list": [
+            "Baue neue Outfits rund um Teile auf, zu denen du selten greifst.",
+            "Pflege deine Kleidung, damit sie länger hält: kühl waschen, an der Luft trocknen, frühzeitig reparieren.",
+            "Frage dich vor jedem Kauf, wie oft du das Stück realistisch anziehen wirst.",
+            "Wähle vielseitige Farben und Schnitte, die zu deinem vorhandenen Schrank passen."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Was sind gute Kosten pro Tragen?",
+          "a": "Das hängt von deinem Budget und dem jeweiligen Kleidungsstück ab. Stücke im eigenen Schrank miteinander zu vergleichen bringt mehr als ein starrer Richtwert."
+        },
+        {
+          "q": "Sollte ich Reinigung und Reparaturen einrechnen?",
+          "a": "Das kannst du gerne tun. Rechne diese Kosten zum Kaufpreis dazu, um ein vollständigeres Bild zu bekommen. Der Rechner nutzt genau den Preis, den du eingibst."
+        },
+        {
+          "q": "Hat ein teureres Teil immer das bessere Preis-Leistungs-Verhältnis?",
+          "a": "Nein. Es lohnt sich nur dann mehr, wenn du es auch entsprechend oft trägst. Im Vergleich siehst du, wie oft du ein Teil tragen musst, um mit einem anderen gleichzuziehen."
+        },
+        {
+          "q": "Speichert ihr meine Kleidungsstücke?",
+          "a": "Nein. Nichts wird gespeichert oder gesendet. Ein Neuladen der Seite leert deine Liste."
+        },
+        {
+          "q": "Wie kann ich meine Trageeinsätze automatisch verfolgen?",
+          "a": "Mit Apps wie ClosetCraft protokollierst du deine Outfits direkt beim Anziehen, sodass sich die Kosten pro Tragen fortlaufend aktualisieren."
+        }
+      ]
+    }
+  }
+}

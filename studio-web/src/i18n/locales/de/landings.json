@@ -1,0 +1,585 @@
+{
+  "pulselog": {
+    "seo": {
+      "title": "Blutdruck-Tracker & Tagebuch fürs iPhone | PulseLog",
+      "description": "PulseLog ist ein privater Blutdruck-Tracker fürs iPhone. Werte in Sekunden erfassen, Messgerät scannen und ein arztfertiges PDF teilen. Ohne Werbung, ohne Konto, einmal zahlen."
+    },
+    "hero": {
+      "title": "Blutdruck-Tracker & Tagebuch fürs iPhone",
+      "subtitle": "Erfasse Messwerte in Sekunden, scanne dein Blutdruckmessgerät und teile ein arztfertiges PDF. Ohne Werbung, ohne Konto.",
+      "trust": ["Kostenlos laden", "Pro einmalig $12.99", "Daten bleiben auf deinem iPhone"]
+    },
+    "pain": {
+      "eyebrow": "Warum PulseLog",
+      "title": "Genug von Papierzetteln und werbeüberladenen Apps?",
+      "intro": "Ein Blutdruck-Tagebuch zu führen sollte Sekunden dauern – keine Überwindung kosten.",
+      "fixLabel": "Mit PulseLog",
+      "items": [
+        {
+          "pain": "Papierzettel verschmieren, gehen verloren oder bleiben am Tag des Arzttermins zu Hause liegen.",
+          "fix": "Jeder Messwert wird mit Uhrzeit, Arm und Notizen gespeichert und lässt sich direkt als PDF teilen."
+        },
+        {
+          "pain": "Kostenlose Tracker-Apps verdecken deine Werte mit Werbebannern und ständigen Upgrade-Hinweisen.",
+          "fix": "Niemals Werbung. Die Basiserfassung ist kostenlos, und Pro ist ein einmaliger Kauf für $12.99 – für immer deins."
+        },
+        {
+          "pain": "Viele Apps zwingen dich zur Registrierung und laden deine Gesundheitsdaten auf ihre Server hoch.",
+          "fix": "Gar kein Konto nötig. Deine Werte bleiben auf deinem iPhone, solange du sie nicht selbst teilst."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Funktionen",
+      "title": "Alles, was du für eine klare Blutdruck-Dokumentation brauchst",
+      "intro": "Fünf Dinge, die PulseLog richtig gut kann – und nichts, was dich ablenkt.",
+      "items": [
+        {
+          "eyebrow": "Schnelle Eingabe",
+          "tag": "Pro",
+          "title": "Messgerät scannen",
+          "body": "Richte die Kamera auf das Display deines Blutdruckmessgeräts. PulseLog liest systolischen Wert, diastolischen Wert und Puls in etwa einer Sekunde aus – vor dem Speichern bestätigst du kurz.",
+          "points": [
+            "Funktioniert mit den meisten digitalen Messgeräten",
+            "Verarbeitung auf dem Gerät, Fotos werden nie gespeichert",
+            "Manuelle Eingabe jederzeit nur einen Tipp entfernt"
+          ]
+        },
+        {
+          "eyebrow": "Teilen",
+          "tag": "Pro",
+          "title": "PDF-Bericht für die Arztpraxis",
+          "body": "Mach aus Wochen voller Messwerte eine einseitige Zusammenfassung, die deine Ärztin oder dein Arzt in einer Minute überblickt – mit Durchschnittswerten, Diagramm und vollständiger Tabelle.",
+          "points": [
+            "Beliebigen Zeitraum wählen",
+            "Per E-Mail, AirDrop oder Ausdruck teilen",
+            "Enthält deine Notizen und die Armposition"
+          ]
+        },
+        {
+          "eyebrow": "Auswertungen",
+          "tag": "Pro",
+          "title": "Morgen- vs. Abendtrends",
+          "body": "Der Blutdruck schwankt oft über den Tag. Vergleiche deine Morgen- und Abenddurchschnitte direkt nebeneinander und verfolge Veränderungen von Monat zu Monat.",
+          "points": [
+            "Klare 7-, 30- und 90-Tage-Ansichten",
+            "Verständliche Zusammenfassungen in Alltagssprache",
+            "Farben orientieren sich an Standardbereichen"
+          ]
+        },
+        {
+          "eyebrow": "Haushalt",
+          "tag": "Pro",
+          "title": "Familienprofile",
+          "body": "Erfasse Werte für deine Partnerin, deinen Partner oder ein Elternteil auf demselben iPhone. Jedes Profil behält seinen eigenen Verlauf, eigene Erinnerungen und Berichte.",
+          "points": [
+            "Unbegrenzte Profile",
+            "Getrennte PDF-Berichte",
+            "Schneller Wechsel direkt auf dem Heute-Bildschirm"
+          ]
+        },
+        {
+          "eyebrow": "Integrationen",
+          "tag": "",
+          "title": "Apple Health-Synchronisation",
+          "body": "Lies und schreibe Blutdruck und Herzfrequenz optional mit Apple Health, sodass Messwerte anderer Apps und Geräte an einem Ort zusammenlaufen.",
+          "points": [
+            "Ausgeschaltet, bis du es aktivierst",
+            "Genau festlegen, was geteilt wird",
+            "Für alle kostenlos"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Screenshots",
+      "title": "Ein genauerer Blick auf PulseLog",
+      "intro": "Ruhige Ansichten, große Zahlen – und nichts, wonach du lange suchen musst.",
+      "items": [
+        { "title": "Heute", "caption": "Dein letzter Messwert und dein Wochenbereich auf einen Blick." },
+        { "title": "Scan", "caption": "Werte direkt vom Display deines Messgeräts erfassen." },
+        { "title": "Trends", "caption": "Morgen- und Abenddurchschnitte direkt im Vergleich." },
+        { "title": "Bericht", "caption": "Ein arztfertiges PDF für jeden gewünschten Zeitraum." },
+        { "title": "Familie", "caption": "Getrennte Profile auf einem einzigen iPhone." },
+        { "title": "Apple Health", "caption": "Optionale Zwei-Wege-Synchronisation unter deiner Kontrolle." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Preise",
+      "title": "Kostenlos starten. Einmal für Pro zahlen.",
+      "intro": "Kein Abo, keine Testphase, die sich heimlich verlängert, keine Werbung in keiner Version.",
+      "note": "Pro ist ein einmaliger In-App-Kauf mit Family Sharing. Alle künftigen Updates sind enthalten.",
+      "plans": [
+        {
+          "name": "Kostenlos",
+          "price": "$0",
+          "cadence": "für immer",
+          "description": "Alles, was du für ein verlässliches tägliches Tagebuch brauchst.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Herunterladen und sofort mit der Erfassung starten.",
+          "features": [
+            "Unbegrenzte manuelle Messwerte",
+            "Heute-Ansicht und 30-Tage-Diagramme",
+            "Apple Health-Synchronisation",
+            "Face ID-Sperre",
+            "Keine Werbung, kein Konto"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$12.99",
+          "cadence": "einmalig, lebenslang",
+          "description": "Schneller erfassen und Berichte für Arzttermine erstellen.",
+          "featuresLabel": "Alles aus Kostenlos, plus:",
+          "tag": "Lebenslang",
+          "ctaNote": "Pro nach dem Download direkt in der App freischalten.",
+          "features": [
+            "Blutdruckmessgerät per Kamera scannen",
+            "Arztfertige PDF-Berichte",
+            "Morgen- vs. Abendtrends",
+            "Familienprofile",
+            "Vollständiger Verlauf & CSV-Export"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Vergleich",
+      "title": "PulseLog vs. typische Blutdruck-Apps",
+      "intro": "Wie sich PulseLog gegen werbefinanzierte und Abo-Tracker im App Store schlägt.",
+      "caption": "PulseLog im Vergleich zu typischen Blutdruck-Tracking-Apps",
+      "linkLabel": "Vollständigen Vergleich lesen",
+      "columnNames": ["PulseLog", "Typische Blutdruck-Apps"],
+      "columnNotes": ["", "Werbefinanziert oder mit Abo"],
+      "rows": [
+        { "label": "Werbung", "cells": ["Niemals", "In Gratis-Versionen üblich"] },
+        { "label": "Konto erforderlich", "cells": ["Kein Konto", "Meist erforderlich"] },
+        { "label": "PDF-Bericht für Ärztinnen & Ärzte", "cells": ["In Pro enthalten", "Oft nur im Abo"] },
+        { "label": "Preis", "cells": ["Kostenlos oder einmalig $12.99", "$3–10 pro Monat"] }
+      ]
+    },
+    "faq": {
+      "title": "Fragen zu PulseLog beantwortet",
+      "intro": "Ehrliche Antworten darauf, was PulseLog kann – und was nicht.",
+      "items": [
+        {
+          "q": "Kann mein iPhone den Blutdruck messen?",
+          "a": "Nein. Ein iPhone kann den Blutdruck nicht eigenständig messen, und Apps, die das über die Kamera oder einen Finger auf der Linse versprechen, sind ungenau. Manche Smartwatches können auf mögliche Bluthochdruck-Muster hinweisen, liefern aber keinen Messwert. Für echte Zahlen brauchst du ein validiertes Oberarm-Manschettenmessgerät. PulseLog hilft dir, die Werte dieses Geräts zu erfassen, zu scannen und einzuordnen."
+        },
+        {
+          "q": "Ist PulseLog kostenlos?",
+          "a": "Ja. Manuelle Eingabe, Diagramme, Apple Health-Synchronisation und die Face ID-Sperre sind kostenlos und werbefrei. PulseLog Pro ist ein einmaliger Kauf für $12.99, der Geräte-Scans, arztfertige PDF-Berichte, Morgen- vs. Abendtrends und Familienprofile hinzufügt. Es ist kein Abo, und Family Sharing wird unterstützt."
+        },
+        {
+          "q": "Brauche ich ein Konto, und wo werden meine Daten gespeichert?",
+          "a": "Es ist kein Konto nötig. Deine Messwerte werden auf deinem iPhone gespeichert. Wenn du iCloud-Backup aktivierst, liegen sie verschlüsselt in deinem eigenen iCloud-Konto, auf das wir keinen Zugriff haben. Wir betreiben keine Server, die deine Gesundheitsdaten sammeln."
+        },
+        {
+          "q": "Welche Blutdruckmessgeräte funktionieren beim Scannen?",
+          "a": "Das Scannen funktioniert mit den meisten digitalen Messgeräten, die Systole, Diastole und Puls auf einem Standard-Display anzeigen. PulseLog liest die Zahlen lokal auf deinem Gerät aus und bittet vor dem Speichern immer um Bestätigung. Du kannst jeden Wert auch mit wenigen Tipps von Hand eingeben."
+        },
+        {
+          "q": "Kann ich meine Werte mit meiner Ärztin oder meinem Arzt teilen?",
+          "a": "Ja. PulseLog Pro erstellt ein klares PDF mit deinen Durchschnittswerten, einer Aufschlüsselung nach morgens und abends, einem Diagramm und einer vollständigen Wertetabelle für jeden Zeitraum. Du kannst es vor dem Termin per E-Mail oder AirDrop senden oder ausdrucken."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Starte heute dein Blutdruck-Tagebuch",
+      "body": "Kostenlos herunterladen. Einmal für $12.99 auf Pro upgraden und für immer behalten.",
+      "secondaryLabel": "Preise ansehen"
+    },
+    "disclaimer": {
+      "title": "Medizinischer Hinweis.",
+      "body": "PulseLog ist kein Medizinprodukt und misst keinen Blutdruck. Es ist ein Protokoll-Tool für Messwerte, die mit einem separaten Messgerät erhoben wurden, und dient nicht der Diagnose, Behandlung, Heilung oder Vorbeugung von Krankheiten. Sprich immer mit medizinischem Fachpersonal über deine Werte und bevor du Medikamente oder Therapien änderst. Wenn du einen medizinischen Notfall vermutest, wähle sofort deinen örtlichen Notruf."
+    },
+    "schemaDescription": "Privater Blutdruck-Tracker und Tagebuch fürs iPhone."
+  },
+  "closetcraft": {
+    "seo": {
+      "title": "Digitaler Kleiderschrank & Outfit-Planer fürs iPhone — Privat, ohne Werbung | ClosetCraft",
+      "description": "Organisiere deine Garderobe mit kostenloser lokaler Hintergrundentfernung, smarten Outfit-Vorschlägen, Tragekalender und Packlisten für Reisen. Kein Social Feed, keine Werbung."
+    },
+    "hero": {
+      "title": "Digitaler Kleiderschrank & Outfit-Planer — privat, ohne Werbung",
+      "subtitle": "Fotografiere deine Kleidung, erhalte kostenlos saubere Freisteller auf deinem iPhone, plane Outfits und packe für Reisen. Kein Social Feed, kein Konto.",
+      "trust": ["Kostenlose Hintergrundentfernung", "Kein Social Feed", "Pro einmalig $19.99"]
+    },
+    "pain": {
+      "eyebrow": "Warum ClosetCraft",
+      "title": "Kleiderschrank-Apps sollten sich nicht wie Social Media anfühlen",
+      "intro": "Deine Garderobe ist privat. Sich anzuziehen sollte ruhig, schnell und frei von Feeds oder Credit-Limits sein.",
+      "fixLabel": "Mit ClosetCraft",
+      "items": [
+        {
+          "pain": "Andere Kleiderschrank-Apps verstecken die Hintergrundentfernung hinter Credits oder Monatsabos.",
+          "fix": "Unbegrenzte lokale Hintergrundentfernung ist auf deinem iPhone für immer kostenlos."
+        },
+        {
+          "pain": "Viele Garderoben-Apps drängen dir Influencer-Feeds, Shopping-Links und laute Mitteilungen auf.",
+          "fix": "Kein Social Feed, keine Werbung und kein Konto. Nur die Kleidung, die du bereits besitzt."
+        },
+        {
+          "pain": "Man greift leicht immer zu denselben 10 Teilen, während die Hälfte des Schranks verstaubt.",
+          "fix": "Kosten-pro-Tragen-Tracking und Hinweise auf Ungetragenes helfen dir, Abwechslung zu schaffen und vergessene Teile wiederzuentdecken."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Funktionen",
+      "title": "Alles, damit du mehr von dem trägst, was du hast",
+      "intro": "Fünf ruhige Werkzeuge rund um deine echte Garderobe.",
+      "items": [
+        {
+          "eyebrow": "Lokale KI",
+          "tag": "",
+          "title": "Kostenlose Hintergrundentfernung",
+          "body": "Fotografiere jedes Kleidungsstück auf dem Bett oder einem Bügel. ClosetCraft entfernt den Hintergrund direkt auf deinem iPhone und erkennt automatisch die Hauptfarbe.",
+          "points": [
+            "Unbegrenzte Freisteller in der Gratis-Version",
+            "Keine Cloud-Uploads oder KI-Credits",
+            "Funktioniert vollständig offline"
+          ]
+        },
+        {
+          "eyebrow": "Outfit-Ideen",
+          "tag": "",
+          "title": "Smarter Vorschlags-Generator mit Accessoires",
+          "body": "Wähle Jahreszeit und Anlass, pinne ein Teil fest, das du tragen möchtest, und würfle Kombinationen aus deinen sauberen Sachen – inklusive Taschen, Schuhen und Schmuck.",
+          "points": [
+            "Beliebiges Teil anpinnen und darum herum kombinieren",
+            "Überspringt Teile, die als Wäsche markiert sind",
+            "Accessoires nach Wunsch ein- oder ausblenden"
+          ]
+        },
+        {
+          "eyebrow": "Lookbook",
+          "tag": "",
+          "title": "Frei gestaltbare Outfit-Leinwand",
+          "body": "Ordne Freisteller frei wie auf einer digitalen Magazinseite an. Ziehen, mit zwei Fingern skalieren, drehen und Ebenen sortieren – ganz ohne Zurückschnappen.",
+          "points": [
+            "Flüssiges Überlagern und Drehen",
+            "Looks nach Anlass und Jahreszeit speichern",
+            "Gespeicherte Outfits im Kalender wiederverwenden"
+          ]
+        },
+        {
+          "eyebrow": "Kalender & Reisen",
+          "tag": "Pro für Reisen",
+          "title": "Tragekalender und Reisepackliste",
+          "body": "Trage Morgen-, Tages-, Abend- oder Sport-Outfits im Kalender ein. Wähle für Reisen deine Outfits aus und erhalte automatisch eine bereinigte Packliste ohne Doppelungen.",
+          "points": [
+            "Mehrere Outfits pro Tag",
+            "Tragehäufigkeit für jedes Teil automatisch mitgezählt",
+            "Zeigt, wie viele Outfits jedes Teil abdeckt"
+          ]
+        },
+        {
+          "eyebrow": "Garderoben-Statistik",
+          "tag": "Pro",
+          "title": "Kosten pro Tragen & Hinweise zu Ungetragenem",
+          "body": "Sieh den Gesamtwert deines Schranks, deine lohnendsten Teile und Stücke, die seit 90 Tagen unberührt hängen – so weißt du, was du als Nächstes anziehen oder aussortieren kannst.",
+          "points": [
+            "Rangliste nach Kosten pro Tragen",
+            "Aufschlüsselung nach Kategorien und Farbpalette",
+            "Automatische lokale Schnappschüsse & JSON-Backup"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Screenshots",
+      "title": "Einblicke in ClosetCraft",
+      "intro": "Warme, ruhige Oberflächen, die deine Kleidung in den Mittelpunkt stellen.",
+      "items": [
+        { "title": "Schrank", "caption": "Durchstöbere saubere Freisteller nach Kategorie, Saison oder Wäschestatus." },
+        { "title": "Freisteller", "caption": "Hintergrundentfernung direkt auf dem Gerät ohne Uploads." },
+        { "title": "Vorschläge", "caption": "Pinne ein Lieblingsteil an und würfle Outfit-Ideen." },
+        { "title": "Leinwand", "caption": "Lege Teile übereinander, drehe und skaliere Outfits ganz natürlich." },
+        { "title": "Reisepacken", "caption": "Packlisten ohne Doppelungen, direkt aus deinen Outfits erstellt." },
+        { "title": "Auswertungen", "caption": "Verfolge Kosten pro Tragen und entdecke vergessene Stücke." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Preise",
+      "title": "Großzügige Gratis-Version. Einmal für Pro zahlen.",
+      "intro": "Starte kostenlos mit der Katalogisierung deines Schranks. Upgrade einmalig, wenn du unbegrenzte Teile und Reisepacklisten brauchst.",
+      "note": "Pro auf Lebenszeit ist ein einzelner In-App-Kauf mit Family Sharing. Alle künftigen Updates sind inklusive.",
+      "plans": [
+        {
+          "name": "Kostenlos",
+          "price": "$0",
+          "cadence": "für immer",
+          "description": "Alles Nötige, um eine Capsule Wardrobe oder einen Alltagsschrank zu digitalisieren.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Herunterladen und sofort deine ersten Teile fotografieren.",
+          "features": [
+            "Bis zu 60 Kleidungsstücke & 25 Outfits",
+            "Unbegrenzte kostenlose Hintergrundentfernung",
+            "Smarter Outfit-Generator & Leinwand",
+            "Tragekalender & CSV-Export",
+            "Keine Werbung, kein Konto"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$19.99",
+          "cadence": "einmalig, lebenslang",
+          "description": "Gemacht für volle Kleiderschränke und Vielreisende.",
+          "featuresLabel": "Alles aus Kostenlos, plus:",
+          "tag": "Lebenslang",
+          "ctaNote": "Oder $9.99/Jahr, wenn dir das lieber ist. Family Sharing bei der Lebenszeit-Version inklusive.",
+          "features": [
+            "Unbegrenzte Kleidungsstücke & Outfits",
+            "Smarte Reisepacklisten",
+            "Volle Auswertungen zu Kosten pro Tragen & Ungetragenem",
+            "Home-Bildschirm-Widgets",
+            "Vollständiges JSON-Backup & Wiederherstellung"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Vergleich",
+      "title": "ClosetCraft vs. Abo-Kleiderschrank-Apps",
+      "intro": "Warum wir Social Feeds, Cloud-Bindung und Credit-Schranken weggelassen haben.",
+      "caption": "ClosetCraft im Vergleich zu typischen Abo- und Social-Kleiderschrank-Apps",
+      "linkLabel": "Vollständigen Vergleich lesen",
+      "columnNames": ["ClosetCraft", "Typische Kleiderschrank-Apps"],
+      "columnNotes": ["", "Social oder mit Abo"],
+      "rows": [
+        { "label": "Hintergrundentfernung", "cells": ["Kostenlos & unbegrenzt lokal", "Credits oder Pro-Stufe"] },
+        { "label": "Social Feed / Werbung", "cells": ["Niemals", "Feeds, Shop-Links oder Werbung"] },
+        { "label": "Konto erforderlich", "cells": ["Kein Konto", "Meist erforderlich"] },
+        { "label": "Preis", "cells": ["Kostenlos oder einmalig $19.99", "$5–15 pro Monat"] }
+      ]
+    },
+    "faq": {
+      "title": "Fragen zu ClosetCraft beantwortet",
+      "intro": "Klare Antworten zu Datenschutz, Hintergrundentfernung und Preisen.",
+      "items": [
+        {
+          "q": "Werden meine Kleidungsfotos auf einen Server hochgeladen?",
+          "a": "Nein. Die Hintergrundentfernung läuft mit Apple Vision direkt auf deinem iPhone. Deine Fotos und Outfit-Pläne bleiben auf deinem Gerät und berühren niemals unsere Server."
+        },
+        {
+          "q": "Wie gut ist die kostenlose Hintergrundentfernung?",
+          "a": "Sie nutzt die integrierte iOS-Motiverkennung, sodass Pullover, Hemden, Schuhe und Taschen in etwa einer Sekunde sauber freigestellt werden – ohne Cloud-Credits oder Wasserzeichen. Wenn du möchtest, kannst du jederzeit das Originalfoto behalten."
+        },
+        {
+          "q": "Was ist in der Gratis-Version im Vergleich zu Pro enthalten?",
+          "a": "Die kostenlose Version bietet bis zu 60 Kleidungsstücke, 25 gespeicherte Outfits, unbegrenzte lokale Hintergrundentfernung, den Tragekalender und CSV-Export. ClosetCraft Pro ($19.99 einmalig oder $9.99/Jahr) schaltet unbegrenzte Teile und Outfits, Reisepacklisten, vollständige Kosten-pro-Tragen-Auswertungen, Widgets und JSON-Backups frei."
+        },
+        {
+          "q": "Kann ich Taschen, Schuhe und Accessoires hinzufügen?",
+          "a": "Ja. Für Accessoires gibt es 8 eigene Typen (Taschen, Schmuck, Hüte, Gürtel, Socken, Brillen, Schals und Sonstiges), und du kannst beim Erstellen von Outfits festlegen, ob Accessoires einbezogen werden sollen."
+        },
+        {
+          "q": "Gibt es einen Social Feed oder einen Influencer-Marktplatz?",
+          "a": "Nein. ClosetCraft hat keine öffentlichen Profile, keine Follower und keine gesponserten Shopping-Links. Die App ist ausschließlich als privates Werkzeug für deinen eigenen Kleiderschrank gedacht."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Verliebe dich neu in deinen Kleiderschrank",
+      "body": "Kostenlos für bis zu 60 Teile mit unbegrenzter lokaler Hintergrundentfernung. Jederzeit einmalig für $19.99 upgraden.",
+      "secondaryLabel": "Preise ansehen"
+    },
+    "schemaDescription": "Privater digitaler Kleiderschrank und Outfit-Planer mit kostenloser lokaler Hintergrundentfernung fürs iPhone."
+  },
+  "kanso": {
+    "seo": {
+      "title": "Abo- & Probeabo-Tracker ohne Bank-Login | Kanso",
+      "description": "Behalte jedes Abo und Probeabo auf einem ruhigen Bildschirm im Blick. Erinnerungen vor Abbuchungen, lokaler Beleg-Scan und 1-Tipp-Kündigungsanleitungen. Kein Bank-Login, einmal zahlen."
+    },
+    "hero": {
+      "title": "Abo- & Probeabo-Tracker — ohne Bank-Login",
+      "subtitle": "Alle Abos und Probeabos auf einem ruhigen Bildschirm. Rechtzeitige Warnung vor Ablauf und Kündigung mit einem Tipp.",
+      "trust": ["Kein Bank-Login", "Kostenlos bis 5 aktive Abos", "Pro einmalig $14.99"]
+    },
+    "pain": {
+      "eyebrow": "Warum Kanso",
+      "title": "Probeabos sind darauf ausgelegt, vergessen zu werden",
+      "intro": "Schon ein einziges rechtzeitig abgefangenes Jahres-Probeabo zahlt Kanso mehrfach wieder ein.",
+      "fixLabel": "Mit Kanso",
+      "items": [
+        {
+          "pain": "Du startest eine 7-tägige Testphase, vergisst 24 Stunden vorher zu kündigen und zahlst ein ganzes Jahr.",
+          "fix": "Mehrstufige Erinnerungen 3 Tage, 24 Stunden und 2 Stunden vor der Kündigungsfrist."
+        },
+        {
+          "pain": "Die meisten Abo-Tracker verlangen deine Bank-Zugangsdaten oder kosten selbst eine monatliche Gebühr.",
+          "fix": "Keine Bankverbindung und kein Konto. Alles bleibt offline auf deinem iPhone."
+        },
+        {
+          "pain": "Wenn du kündigen willst, kostet die Suche nach der richtigen Kündigungsseite zehn Minuten Zeit.",
+          "fix": "Geprüfte 1-Tipp-Kündigungsanleitungen führen dich direkt zu den Apple-Abos oder zur Kündigungsseite des Anbieters."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Funktionen",
+      "title": "Gebaut, um versehentliche Verlängerungen zu stoppen, bevor sie passieren",
+      "intro": "Schnelle Erfassung, ehrliche Kündigungshilfen und ein klarer Überblick, was jeden Monat abgeht.",
+      "items": [
+        {
+          "eyebrow": "Schnelle Eingabe",
+          "tag": "",
+          "title": "Über 55 Dienst-Vorlagen & lokaler Scan",
+          "body": "Wähle aus beliebten globalen und regionalen Diensten – oder fotografiere einen Beleg bzw. App Store-Screenshot. Kanso erkennt Preis, Zyklus und Verlängerungsdatum lokal auf deinem iPhone.",
+          "points": [
+            "Vorausgefüllte Kündigungslinks und Icons",
+            "Apple Vision OCR läuft zu 100 % offline",
+            "Funktioniert mit USD, EUR, VND, JPY, KRW und mehr"
+          ]
+        },
+        {
+          "eyebrow": "Dranbleiben",
+          "tag": "",
+          "title": "Ehrliche 1-Tipp-Kündigungsanleitungen",
+          "body": "Sobald eine Erinnerung auslöst, öffnest du mit einem Tipp Apple-Abos oder die genaue Kündigungsseite des Anbieters, folgst der Checkliste und verbuchst deine Ersparnis.",
+          "points": [
+            "Keine falschen Versprechen automatischer Kündigung",
+            "Direkter Deep-Link zu Apple-ID-Abonnements",
+            "Erfasst deine hochgerechnete Jahresersparnis"
+          ]
+        },
+        {
+          "eyebrow": "Vorschau",
+          "tag": "",
+          "title": "Visueller Abrechnungskalender",
+          "body": "Sieh jede anstehende Verlängerung und jedes Probeabo-Ende in einer klaren Monatsansicht – inklusive deiner restlichen Ausgaben bis Monatsende.",
+          "points": [
+            "Trennt Probeabos von regulären Verlängerungen",
+            "Farbpunkte je Dienst",
+            "Monats- und Jahressummen auf einen Blick"
+          ]
+        },
+        {
+          "eyebrow": "Auswertungen",
+          "tag": "Pro",
+          "title": "Ausgaben nach Kategorie & gespartes Geld",
+          "body": "Sieh genau, wie viel in Streaming, KI-Tools, Musik und Cloud-Speicher fließt – und wie deine Gesamtersparnis mit jedem gekündigten Testabo wächst.",
+          "points": [
+            "Verfolgt kumulierte Ersparnis durch Kündigungen",
+            "Zeigt Sparpotenzial bei Wechsel von Monats- auf Jahreszahlung",
+            "CSV- & JSON-Export jederzeit möglich"
+          ]
+        },
+        {
+          "eyebrow": "Immer im Blick",
+          "tag": "Pro",
+          "title": "Home- & Sperrbildschirm-Widgets",
+          "body": "Behalte das nächste fällige Abo oder ablaufende Probeabo direkt auf dem Home- oder Sperrbildschirm im Auge, ohne die App zu öffnen.",
+          "points": [
+            "Kleine & mittlere Home-Widgets",
+            "Countdown-Anzeige für den Sperrbildschirm",
+            "Über 20 Währungen unterstützt"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Screenshots",
+      "title": "Ein genauerer Blick auf Kanso",
+      "intro": "Ruhige Zahlen, klare Probeabo-Warnungen und nichts Überladenes.",
+      "items": [
+        { "title": "Radar", "caption": "Monatsausgaben, dringende Probeabos und nächste Abbuchungen." },
+        { "title": "Beleg-Scan", "caption": "Preise und Termine direkt aus Screenshots auslesen." },
+        { "title": "Kündigungshilfe", "caption": "Schritt-für-Schritt-Anleitung mit direktem Link." },
+        { "title": "Kalender", "caption": "Teure Abrechnungswochen erkennen, bevor sie anstehen." },
+        { "title": "Auswertungen", "caption": "Kategorien und Ersparnis durch gekündigte Probeabos." },
+        { "title": "Widgets", "caption": "Countdowns direkt auf deinem Home- und Sperrbildschirm." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Preise",
+      "title": "Ein Abo-Tracker, der nicht das nächste Abo ist",
+      "intro": "Starte kostenlos mit bis zu 5 aktiven Einträgen. Upgrade einmalig, sobald du unbegrenztes Tracking willst.",
+      "note": "Beispiel: Vier ungenutzte $5/Monat-Testabos zu kündigen spart $240/Jahr – weit mehr als der einmalige Pro-Preis von $14.99.",
+      "plans": [
+        {
+          "name": "Kostenlos",
+          "price": "$0",
+          "cadence": "für immer",
+          "description": "Genug, um deine aktiven Probeabos und wichtigsten Fixkosten im Griff zu behalten.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Keine Werbung, kein Bank-Login, kein Konto nötig.",
+          "features": [
+            "Bis zu 5 aktive Abos oder Probeabos",
+            "Gekündigte Einträge zählen nicht gegen deine 5 Plätze",
+            "Volle 3-stufige Probeabo-Erinnerungen (3T, 24h, 2h)",
+            "Alle geprüften 1-Tipp-Kündigungsanleitungen",
+            "Über 20 Währungen & CSV-Export"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$14.99",
+          "cadence": "einmalig, lebenslang",
+          "description": "Für alle Dienste, Belege und Währungen ohne Limit.",
+          "featuresLabel": "Alles aus Kostenlos, plus:",
+          "tag": "Lebenslang",
+          "ctaNote": "Oder $7.99/Jahr, wenn dir das lieber ist. Family Sharing bei der Lebenszeit-Version inklusive.",
+          "features": [
+            "Unbegrenzte Abos & Probeabos",
+            "Unbegrenzte lokale Beleg- & Screenshot-Scans",
+            "Countdown-Widgets für Home- & Sperrbildschirm",
+            "Volle Kategorie- & Ersparnis-Auswertungen",
+            "JSON-Backup & Wiederherstellung"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Vergleich",
+      "title": "Kanso vs. bankverknüpfte Abo-Tracker",
+      "intro": "Wie Kanso im Vergleich zu Rocket Money und manuellen Trackern wie Bobby abschneidet.",
+      "caption": "Kanso im Vergleich zu bankverknüpften und manuellen Abo-Apps",
+      "linkLabel": "Vollständigen Vergleich lesen",
+      "columnNames": ["Kanso", "Bankverknüpfte Apps"],
+      "columnNotes": ["", "z. B. Rocket Money"],
+      "rows": [
+        { "label": "Bank-Login nötig", "cells": ["Wird nie verlangt", "Kern der Funktionsweise"] },
+        { "label": "Probeabo-Erinnerungen", "cells": ["3T, 24h & 2h vor Frist", "Meist erst nach Abbuchung"] },
+        { "label": "Konto erforderlich", "cells": ["Kein Konto", "Erforderlich"] },
+        { "label": "Preis", "cells": ["Kostenlos oder einmalig $14.99", "Monatsabo"] }
+      ]
+    },
+    "faq": {
+      "title": "Fragen zu Kanso beantwortet",
+      "intro": "Ehrliche Antworten zu Datenschutz, Erinnerungen und Kündigung.",
+      "items": [
+        {
+          "q": "Verbindet sich Kanso mit meinem Bankkonto?",
+          "a": "Nein. Kanso fragt niemals nach Bank-Logins, Kartennummern oder Plaid-Zugangsdaten. Du fügst Abos in Sekunden über den integrierten Katalog oder durch Scannen eines Beleg-Screenshots auf deinem iPhone hinzu."
+        },
+        {
+          "q": "Wie funktionieren die Probeabo-Erinnerungen?",
+          "a": "Apple und die meisten Anbieter verlangen eine Kündigung mindestens 24 Stunden vor Ende der Testphase. Kanso plant lokale Mitteilungen 3 Tage, 24 Stunden und 2 Stunden vor der Frist ein, damit du genug Zeit für deine Entscheidung hast."
+        },
+        {
+          "q": "Kann Kanso Abos automatisch für mich kündigen?",
+          "a": "Nein – und keine private App ohne deine Apple-ID- oder Bank-Zugangsdaten kann rechtmäßig in deinem Namen kündigen. Stattdessen bietet dir Kanso geprüfte 1-Tipp-Anleitungen, die direkt Apple-Abos oder die Kündigungsseite des Anbieters öffnen."
+        },
+        {
+          "q": "Was ist in Kostenlos gegenüber Pro enthalten?",
+          "a": "Die kostenlose Version deckt bis zu 5 aktive Abos oder Probeabos ab (gekündigte Einträge zählen nicht gegen das Limit) – inklusive voller 3-stufiger Erinnerungen, aller Kündigungsanleitungen und CSV-Export. Pro ($14.99 einmalig oder $7.99/Jahr) schaltet unbegrenzte Einträge, unbegrenzte Beleg-Scans, Widgets, volle Auswertungen und JSON-Backups frei."
+        },
+        {
+          "q": "Welche Währungen unterstützt Kanso?",
+          "a": "Kanso unterstützt über 20 Währungen, darunter USD, EUR, GBP, JPY, KRW und VND, und rechnet Summen automatisch in deine gewählte Basiswährung um."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Nie wieder für ein vergessenes Probeabo zahlen",
+      "body": "Kostenlos bis zu 5 aktive Einträge mit vollen Erinnerungen. Einmal für $14.99 upgraden – ganz ohne Bank-Login.",
+      "secondaryLabel": "Preise ansehen"
+    },
+    "schemaDescription": "Privater Abo- und Probeabo-Tracker fürs iPhone ohne Bank-Login und mit Einmalkauf-Pro."
+  }
+}

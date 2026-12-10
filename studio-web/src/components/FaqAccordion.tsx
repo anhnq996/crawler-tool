@@ -4,6 +4,7 @@ import { useId, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { PlusIcon } from './Icons'
 import { EASE_CALM, Reveal } from './MotionPrimitives'
+import { useI18n } from '@/i18n/I18nProvider'
 
 export type FaqItem = { q: string; a: string }
 
@@ -20,7 +21,9 @@ type Props = {
 }
 
 /** Accessible animated accordion with smooth height transitions + FAQPage JSON-LD. */
-export default function FaqAccordion({ items, title = 'Frequently asked questions', intro, withSchema = true, flush = false, id }: Props) {
+export default function FaqAccordion({ items, title, intro, withSchema = true, flush = false, id }: Props) {
+  const { ui } = useI18n()
+  const resolvedTitle = title ?? ui.common.faqTitle
   const titleId = useId()
   const baseId = useId()
   const [openIndex, setOpenIndex] = useState<number | null>(0)
@@ -40,7 +43,7 @@ export default function FaqAccordion({ items, title = 'Frequently asked question
       <div className={flush ? 'grid gap-6' : 'grid gap-10 @5xl:grid-cols-[360px_1fr] @5xl:gap-20'}>
         <Reveal y={18}>
           <h2 id={titleId} className={`leading-[1.15] font-semibold tracking-[-0.025em] text-ink ${flush ? 'text-[26px] @3xl:text-[32px]' : 'text-[28px] @3xl:text-[40px]'}`}>
-            {title}
+            {resolvedTitle}
           </h2>
           {intro && <p className="mt-4 text-[17px] leading-relaxed text-ink-soft">{intro}</p>}
         </Reveal>

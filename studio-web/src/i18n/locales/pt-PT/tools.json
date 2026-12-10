@@ -1,0 +1,328 @@
+{
+  "blood-pressure-chart": {
+    "seo": {
+      "title": "Tabela de Tensão Arterial por Idade e Verificador de Categoria | PulseLog",
+      "description": "Verifique em que categoria de tensão arterial se enquadra a sua medição, com uma tabela clara de intervalos para adultos e o que significam em cada idade. Gratuito, privado, sem registo."
+    },
+    "breadcrumbLabel": "Tabela de tensão arterial",
+    "title": "Tabela de Tensão Arterial por Idade e Verificador de Categoria",
+    "titleTail": "",
+    "intro": "Introduza os dois valores do seu tensiómetro para ver em que categoria se enquadra a medição e como se compara na tabela.",
+    "badges": ["Gratuito", "Sem registo", "Nada é guardado ou enviado"],
+    "cta": {
+      "title": "Mantenha um diário de tensão arterial que o seu médico consiga ler",
+      "body": "A PulseLog regista medições em segundos, digitaliza o seu tensiómetro de braçadeira e cria um PDF pronto para o médico. Os seus dados ficam no seu iPhone.",
+      "points": ["Transferência gratuita", "Pro $12.99 uma vez", "Sem anúncios"]
+    },
+    "howTo": {
+      "title": "Como verificar a sua categoria de tensão arterial",
+      "steps": [
+        {
+          "title": "Meça a tensão da forma correta",
+          "body": "Sente-se em silêncio durante cinco minutos com as costas apoiadas, os pés assentes no chão e a braçadeira no braço nu ao nível do coração."
+        },
+        {
+          "title": "Introduza ambos os números",
+          "body": "Escreva os valores sistólico (superior) e diastólico (inferior) em mmHg. A idade é opcional."
+        },
+        {
+          "title": "Leia a categoria",
+          "body": "O verificador destaca a linha correspondente na tabela. Se os dois valores caírem em categorias diferentes, aplica-se a mais elevada."
+        },
+        {
+          "title": "Olhe para o padrão, não para um único número",
+          "body": "Repita ao longo de vários dias e partilhe a média com o seu médico. Uma única medição não constitui diagnóstico."
+        }
+      ],
+      "sections": [
+        {
+          "title": "A tensão arterial normal muda com a idade?",
+          "paragraphs": [
+            "Para adultos, as categorias desta tabela são iguais em todas as idades. Uma medição de 128/76 é considerada «Elevada», quer tenha 25 ou 75 anos.",
+            "A tensão arterial média tende, de facto, a subir com a idade, e o seu médico pode definir um valor-alvo pessoal consoante a sua idade e estado de saúde. Crianças e adolescentes são avaliados de forma diferente, através de tabelas de percentis baseadas na idade, sexo e altura."
+          ],
+          "list": []
+        },
+        {
+          "title": "O que significam os números",
+          "paragraphs": [
+            "A sistólica, o número superior, é a pressão nas artérias quando o coração bate. A diastólica, o número inferior, é a pressão entre batimentos. Ambas são medidas em milímetros de mercúrio (mmHg)."
+          ],
+          "list": [
+            "Normal: abaixo de 120 e abaixo de 80",
+            "Elevada: 120–129 e abaixo de 80",
+            "Alta, Fase 1: 130–139 ou 80–89",
+            "Alta, Fase 2: 140 ou superior, ou 90 ou superior",
+            "Grave: superior a 180 e/ou superior a 120"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "O meu iPhone consegue medir a tensão arterial?",
+          "a": "Não. Um iPhone não consegue medir a tensão arterial por si só, e as apps que afirmam fazê-lo através da câmara não são fiáveis. Precisa de um tensiómetro de braçadeira validado. Alguns relógios inteligentes podem assinalar possíveis padrões de tensão alta, mas não lhe dão uma medição exata."
+        },
+        {
+          "q": "Que número importa mais, o sistólico ou o diastólico?",
+          "a": "Ambos importam. A categoria é definida pelo número que se encontrar no intervalo mais elevado."
+        },
+        {
+          "q": "Esta tabela é diferente para pessoas mais velhas?",
+          "a": "As categorias para adultos são as mesmas em qualquer idade. O seu médico pode recomendar um objetivo pessoal diferente consoante a sua saúde e outras condições clínicas."
+        },
+        {
+          "q": "Guardam as minhas medições?",
+          "a": "Não. Esta página não guarda nem envia nada do que introduz. Ao atualizar a página, tudo é limpo."
+        },
+        {
+          "q": "O que devo fazer se a minha medição for muito alta?",
+          "a": "Se estiver acima de 180/120 e tiver sintomas como dor no peito, falta de ar, dor nas costas, dormência, fraqueza, alterações na visão ou dificuldade em falar, ligue para os serviços de emergência. Sem sintomas, aguarde cinco minutos e meça novamente; contacte o seu médico de imediato se continuar assim tão elevada."
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Aviso médico.",
+      "body": "Esta ferramenta destina-se apenas a informação geral e não constitui aconselhamento médico. Não diagnostica qualquer condição. As categorias seguem as diretrizes para adultos ACC/AHA de 2017 e podem diferir dos objetivos definidos pelo seu médico para si. Fale sempre com um profissional de saúde qualificado sobre as suas medições. Em caso de emergência, ligue para o número de emergência local."
+    }
+  },
+  "subscription-cost-calculator": {
+    "seo": {
+      "title": "Calculadora de Custo de Subscrições: Quanto Gasta Realmente? | Kanso",
+      "description": "Calculadora gratuita de custo de subscrições. Adicione serviços de streaming, apps e adesões para ver o seu total real mensal e anual, e quais os testes gratuitos que terminam em breve. Sem registo."
+    },
+    "breadcrumbLabel": "Calculadora de custo de subscrições",
+    "title": "Calculadora de Custo de Subscrições",
+    "titleTail": "quanto gasta realmente?",
+    "intro": "Adicione cada serviço, o respetivo preço e a frequência de faturação. Os seus totais mensais e anuais atualizam-se à medida que escreve.",
+    "badges": ["Gratuita", "Sem registo", "Nada é guardado ou enviado"],
+    "cta": {
+      "title": "Receba alertas de testes gratuitos no seu iPhone",
+      "body": "A Kanso lembra-o antes de os testes gratuitos converterem e as subscrições renovarem, para que pague apenas pelo que ainda utiliza.",
+      "points": ["Gratuita para 5 itens ativos", "Pro $14.99 uma vez", "Sem acesso bancário"]
+    },
+    "howTo": {
+      "title": "Como utilizar a calculadora de custo de subscrições",
+      "steps": [
+        {
+          "title": "Liste todas as cobranças recorrentes",
+          "body": "Verifique as subscrições da App Store, os recibos por e-mail e os últimos dois meses de extratos bancários ou do cartão."
+        },
+        {
+          "title": "Introduza o preço e o ciclo de faturação",
+          "body": "Escolha semanal, mensal, a cada 3 meses ou anual. A calculadora converte tudo num valor mensal e anual."
+        },
+        {
+          "title": "Assinale os testes gratuitos",
+          "body": "Ative «Teste» e indique a data de fim para ver quais os testes que convertem em breve e quanto custariam."
+        },
+        {
+          "title": "Decida o que manter",
+          "body": "Ordene pelos maiores custos e cancele tudo o que não voltaria a subscrever hoje."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Porque é tão fácil subestimar o custo das subscrições",
+          "paragraphs": [
+            "Cada cobrança parece pequena isoladamente e acontece em dias e ciclos diferentes. Um plano semanal, uma renovação anual e algumas apps mensais são difíceis de somar de cabeça.",
+            "Os testes gratuitos agravam o problema. Muitos passam automaticamente a planos pagos, a menos que cancele antes da data de fim, o que é fácil de esquecer."
+          ],
+          "list": []
+        },
+        {
+          "title": "Como encontrar subscrições de que se esqueceu",
+          "paragraphs": ["Uma auditoria rápida revela quase sempre pelo menos uma cobrança que já não utiliza."],
+          "list": [
+            "No iPhone, abra Definições, toque no seu nome e depois em Subscrições.",
+            "Pesquise no e-mail por «recibo», «renovação» e «teste gratuito».",
+            "Analise dois meses de extratos do cartão à procura de valores repetidos.",
+            "Verifique planos familiares ou partilhados pelos quais possa estar a pagar em duplicado."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Esta calculadora é gratuita?",
+          "a": "Sim. É gratuita, não requer registo e funciona inteiramente no seu navegador."
+        },
+        {
+          "q": "Guardam o que introduzo?",
+          "a": "Não. Nada do que escreve é guardado nem enviado para lado nenhum. Atualizar a página limpa tudo."
+        },
+        {
+          "q": "Como calculam o custo mensal de planos semanais ou anuais?",
+          "a": "Os preços semanais são multiplicados por 52 e divididos por 12. Os planos faturados a cada 3 meses são divididos por 3 e os planos anuais por 12. O total anual corresponde ao total mensal multiplicado por 12."
+        },
+        {
+          "q": "A calculadora inclui impostos?",
+          "a": "Apenas se os incluir no preço. Introduza o montante que lhe é efetivamente cobrado para obter o total mais exato."
+        },
+        {
+          "q": "Como posso ser lembrado antes de um teste gratuito terminar?",
+          "a": "Adicione um lembrete de calendário alguns dias antes da data de fim, ou utilize uma app como a Kanso que o avisa antes de os testes converterem e de as subscrições renovarem."
+        }
+      ]
+    }
+  },
+  "free-trial-end-date": {
+    "seo": {
+      "title": "Calculadora da Data de Fim de Teste Gratuito: Quando Deve Cancelar? | Kanso",
+      "description": "Descubra a data exata em que um teste gratuito de 3, 7, 14 dias ou 1 mês passa a plano pago, bem como o prazo seguro para cancelar na Apple App Store ou Google Play."
+    },
+    "breadcrumbLabel": "Calculadora da data de fim de teste gratuito",
+    "title": "Calculadora da Data de Fim de Teste Gratuito",
+    "titleTail": "descubra o dia exato para cancelar",
+    "intro": "Indique quando iniciou um teste gratuito e a respetiva duração. Veja a data de conversão, a data segura para cancelar e transfira um lembrete de calendário.",
+    "badges": ["Gratuita", "Sem registo", "Nada é guardado ou enviado"],
+    "cta": {
+      "title": "Receba avisos 3 dias, 24 h e 2 h antes de um teste lhe cobrar",
+      "body": "A Kanso vigia todos os testes gratuitos no seu iPhone e abre a página oficial de cancelamento com um toque. Sem acesso bancário, sem conta.",
+      "points": ["Gratuita para 5 itens ativos", "Pro $14.99 uma vez", "100% no dispositivo"]
+    },
+    "howTo": {
+      "title": "Como evitar ser cobrado quando um teste gratuito termina",
+      "steps": [
+        {
+          "title": "Escolha a data de início e a duração",
+          "body": "Utilize o dia exato em que tocou em Iniciar teste gratuito — incluindo testes de 3 e 7 dias comuns em apps para iPhone."
+        },
+        {
+          "title": "Tenha em conta a margem de 24 horas da loja",
+          "body": "A Apple App Store e a Google Play exigem o cancelamento pelo menos 24 horas antes da hora de renovação."
+        },
+        {
+          "title": "Defina um lembrete um dia antes",
+          "body": "Transfira o ficheiro de calendário .ics logo acima ou acompanhe os testes automaticamente dentro da Kanso."
+        },
+        {
+          "title": "Cancele diretamente nas definições da loja",
+          "body": "No iPhone, abra Definições, toque no seu nome e depois em Subscrições — apagar o ícone de uma app não cancela um teste."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Porque apagar uma app não cancela o respetivo teste gratuito",
+          "paragraphs": [
+            "As subscrições e testes de apps são geridos pela sua conta Apple ou Google, e não pelo ícone da app no seu Ecrã Principal. Remover a app mantém a faturação ativa.",
+            "Depois de cancelar um teste através das Subscrições do iOS, a maioria das apps permite-lhe continuar a usar as funcionalidades de teste até à data de fim original sem cobrar o seu cartão."
+          ],
+          "list": []
+        },
+        {
+          "title": "A regra das 24 horas de renovação explicada",
+          "paragraphs": ["Os sistemas de faturação das lojas agendam as cobranças de renovação até 24 horas antes da hora exata em que subscreveu."],
+          "list": [
+            "Num teste de 7 dias iniciado na manhã de segunda-feira, cancele o mais tardar na manhã de domingo.",
+            "Num teste de 3 dias, decida logo no 2.º dia para que diferenças de fuso horário não o apanhem desprevenido.",
+            "Em testes de 1 mês iniciados no dia 31, os meses mais curtos terminam no dia 28 ou 30."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Apagar uma app cancela o teste gratuito?",
+          "a": "Não. Tem de cancelar em Definições do iPhone → o seu nome → Subscrições, em Subscrições da Google Play ou no site do serviço."
+        },
+        {
+          "q": "Porque é que a calculadora me diz para cancelar um dia antes?",
+          "a": "As regras de faturação da Apple e da Google determinam que tem de cancelar pelo menos 24 horas antes do fim do período experimental para garantir que não é cobrado."
+        },
+        {
+          "q": "Se cancelar logo, perco o acesso imediatamente?",
+          "a": "Na Apple App Store e na Google Play, mantém quase sempre o acesso ao teste até à data de fim. Um pequeno número de sites diretos termina o acesso de imediato, pelo que convém verificar o ecrã de confirmação do cancelamento."
+        },
+        {
+          "q": "Guardam as datas de teste que introduzo aqui?",
+          "a": "Não. Tudo corre no seu navegador e nada é enviado para qualquer servidor."
+        }
+      ]
+    }
+  },
+  "cost-per-wear-calculator": {
+    "seo": {
+      "title": "Calculadora de Custo por Utilização: Vale a Pena? | ClosetCraft",
+      "description": "Calculadora gratuita de custo por utilização. Introduza quanto pagou, com que frequência usa e durante quanto tempo vai manter a peça para ver o custo real de cada uso. Compare peças lado a lado."
+    },
+    "breadcrumbLabel": "Calculadora de custo por utilização",
+    "title": "Calculadora de Custo por Utilização",
+    "titleTail": "quanto custa realmente cada peça?",
+    "intro": "Introduza o preço, quantas vezes usa a peça e por quanto tempo espera mantê-la. Adicione mais peças para as comparar.",
+    "badges": ["Gratuita", "Sem registo", "Nada é guardado ou enviado"],
+    "cta": {
+      "title": "Veja o custo por utilização de todo o seu guarda-roupa",
+      "body": "A ClosetCraft acompanha o que veste e planeia conjuntos a partir da roupa que já tem, para tirar mais partido de cada peça.",
+      "points": ["Gratuita até 60 peças", "Pro $19.99 uma vez", "Sem anúncios"]
+    },
+    "howTo": {
+      "title": "Como calcular o custo por utilização",
+      "steps": [
+        {
+          "title": "Introduza o preço pago",
+          "body": "Use o montante real, incluindo eventuais arranjos, se quiser uma visão mais completa."
+        },
+        {
+          "title": "Estime com que frequência a usa",
+          "body": "Pense num mês típico. Um casaco de estação pode ter uma média de 4 a 8 utilizações por mês ao longo do ano."
+        },
+        {
+          "title": "Escolha quantos anos vai manter a peça",
+          "body": "Seja realista. Básicos bem feitos duram frequentemente vários anos; peças de tendência passageira talvez não."
+        },
+        {
+          "title": "Compare peças",
+          "body": "Adicione mais artigos para ver quais lhe dão melhor retorno e quais precisam de mais conjuntos."
+        }
+      ],
+      "sections": [
+        {
+          "title": "A fórmula do custo por utilização",
+          "paragraphs": [
+            "O custo por utilização é o preço dividido pelo número de vezes que veste uma peça. Esta calculadora estima o total de utilizações como utilizações por mês × 12 × anos de uso.",
+            "Por exemplo, um casaco de $180 usado 8 vezes por mês durante 4 anos é vestido cerca de 384 vezes, ou aproximadamente $0.47 por utilização. Um top de $40 usado uma vez por mês durante um ano custa cerca de $3.33 por utilização."
+          ],
+          "list": []
+        },
+        {
+          "title": "Como baixar o custo por utilização",
+          "paragraphs": ["A peça mais económica é muitas vezes aquela que já possui e veste com frequência."],
+          "list": [
+            "Construa novos conjuntos à volta de peças que raramente veste.",
+            "Cuide da roupa para durar mais tempo: lave a baixa temperatura, seque ao ar e arranje cedo.",
+            "Antes de comprar, pergunte quantas vezes a vai usar de forma realista.",
+            "Escolha cores e cortes versáteis que combinem com o que já tem."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "O que é um bom custo por utilização?",
+          "a": "Depende do seu orçamento e do tipo de peça. Comparar artigos dentro do seu próprio guarda-roupa é mais útil do que um número fixo."
+        },
+        {
+          "q": "Devo incluir lavandaria e arranjos?",
+          "a": "Pode fazê-lo. Some esses custos ao preço para obter um valor mais completo. A calculadora usa o preço que introduzir."
+        },
+        {
+          "q": "Uma peça mais cara compensa sempre mais?",
+          "a": "Não. Só compensa se a usar o suficiente. Utilize a comparação para ver quantas utilizações uma peça precisa para igualar outra."
+        },
+        {
+          "q": "Guardam as minhas peças?",
+          "a": "Não. Nada é guardado nem enviado. Atualizar a página limpa a sua lista."
+        },
+        {
+          "q": "Como posso acompanhar as utilizações automaticamente?",
+          "a": "Apps como a ClosetCraft permitem-lhe registar os conjuntos à medida que os veste, atualizando o custo por utilização ao longo do tempo."
+        }
+      ]
+    }
+  }
+}

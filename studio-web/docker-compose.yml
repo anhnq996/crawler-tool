@@ -3,6 +3,11 @@ services:
     build: .
     container_name: helpfulbench-web
     restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - /opt/helpfulbench-content/posts:/app/content/posts:ro
+      - /opt/helpfulbench-content/images:/app/content/images:ro
     networks:
       - proxy
 

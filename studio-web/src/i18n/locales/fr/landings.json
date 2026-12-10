@@ -1,0 +1,585 @@
+{
+  "pulselog": {
+    "seo": {
+      "title": "Carnet et suivi de tension artérielle pour iPhone | PulseLog",
+      "description": "PulseLog est un carnet de tension artérielle privé pour iPhone. Saisissez vos mesures en quelques secondes, scannez votre tensiomètre et partagez un PDF prêt pour le médecin. Sans pub, sans compte, paiement unique."
+    },
+    "hero": {
+      "title": "Carnet et suivi de tension artérielle pour iPhone",
+      "subtitle": "Notez vos mesures en quelques secondes, scannez votre tensiomètre et partagez un PDF prêt pour votre médecin. Sans pub, sans compte.",
+      "trust": ["Téléchargement gratuit", "Pro à $12.99 en 1 fois", "Données sur votre iPhone"]
+    },
+    "pain": {
+      "eyebrow": "Pourquoi PulseLog",
+      "title": "Lassé des carnets papier et des apps truffées de pubs ?",
+      "intro": "Tenir un suivi de tension artérielle devrait prendre quelques secondes, pas de la volonté.",
+      "fixLabel": "Avec PulseLog",
+      "items": [
+        {
+          "pain": "Les carnets papier se froissent, s’égarent ou restent oubliés à la maison le jour de la consultation.",
+          "fix": "Chaque mesure est enregistrée avec l’heure, le bras utilisé et vos notes, prête à être partagée en PDF."
+        },
+        {
+          "pain": "Les apps de suivi gratuites noient vos chiffres sous des bannières pub et des relances d’abonnement incessantes.",
+          "fix": "Aucune pub, jamais. L’enregistrement de base est gratuit, et Pro est un achat unique à $12.99 que vous gardez pour toujours."
+        },
+        {
+          "pain": "Beaucoup d’apps vous obligent à créer un compte et envoient vos données de santé sur leurs serveurs.",
+          "fix": "Aucun compte requis. Vos mesures restent sur votre iPhone tant que vous ne choisissez pas de les partager."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Fonctionnalités",
+      "title": "Tout ce qu’il faut pour un suivi clair de votre tension",
+      "intro": "Cinq fonctions que PulseLog maîtrise parfaitement, et rien qui vienne vous gêner.",
+      "items": [
+        {
+          "eyebrow": "Saisie rapide",
+          "tag": "Pro",
+          "title": "Scannez votre tensiomètre",
+          "body": "Pointez votre appareil photo vers l’écran de votre tensiomètre. PulseLog lit la systole, la diastole et le pouls en une seconde environ, puis vous validez avant l’enregistrement.",
+          "points": [
+            "Compatible avec la plupart des tensiomètres numériques",
+            "Traitement sur l’appareil, aucune photo conservée",
+            "Saisie manuelle toujours accessible en un geste"
+          ]
+        },
+        {
+          "eyebrow": "Partage",
+          "tag": "Pro",
+          "title": "Rapport PDF pour le médecin",
+          "body": "Transformez des semaines de mesures en une synthèse claire que votre médecin peut parcourir en une minute, avec moyennes, graphique et tableau complet.",
+          "points": [
+            "Choisissez n’importe quelle plage de dates",
+            "E-mail, AirDrop ou impression",
+            "Inclut vos notes et le bras utilisé"
+          ]
+        },
+        {
+          "eyebrow": "Tendances",
+          "tag": "Pro",
+          "title": "Tendances matin vs soir",
+          "body": "La tension varie souvent au fil de la journée. Comparez vos moyennes du matin et du soir côte à côte, ainsi que leur évolution mois après mois.",
+          "points": [
+            "Vues claires sur 7, 30 et 90 jours",
+            "Résumés en langage simple",
+            "Couleurs conformes aux seuils de référence"
+          ]
+        },
+        {
+          "eyebrow": "Foyer",
+          "tag": "Pro",
+          "title": "Profils familiaux",
+          "body": "Suivez les mesures de votre conjoint ou d’un parent sur le même iPhone. Chaque profil conserve son propre historique, ses rappels et ses rapports.",
+          "points": [
+            "Profils illimités",
+            "Rapports PDF distincts",
+            "Changement rapide depuis l’écran Aujourd’hui"
+          ]
+        },
+        {
+          "eyebrow": "Intégrations",
+          "tag": "",
+          "title": "Synchronisation Apple Santé",
+          "body": "Lisez et écrivez en option votre tension artérielle et votre fréquence cardiaque avec Apple Santé, afin de regrouper les mesures d’autres apps et appareils au même endroit.",
+          "points": [
+            "Désactivée tant que vous ne l’activez pas",
+            "Vous choisissez exactement quoi partager",
+            "Gratuite pour tout le monde"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Captures d’écran",
+      "title": "PulseLog en images",
+      "intro": "Des écrans apaisants, des chiffres bien lisibles et aucune option cachée.",
+      "items": [
+        { "title": "Aujourd’hui", "caption": "Votre dernière mesure et votre plage hebdomadaire d’un coup d’œil." },
+        { "title": "Scan", "caption": "Capturez une mesure directement depuis votre tensiomètre." },
+        { "title": "Tendances", "caption": "Moyennes du matin et du soir, côte à côte." },
+        { "title": "Rapport", "caption": "Un PDF prêt pour le médecin sur la période de votre choix." },
+        { "title": "Famille", "caption": "Des profils séparés sur un seul iPhone." },
+        { "title": "Apple Santé", "caption": "Synchronisation bidirectionnelle facultative sous votre contrôle." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Tarifs",
+      "title": "Gratuit pour démarrer. Un seul paiement pour Pro.",
+      "intro": "Sans abonnement, sans essai qui se renouvelle tout seul, sans publicité dans aucune version.",
+      "note": "Pro est un achat intégré unique avec Family Sharing. Toutes les futures mises à jour sont incluses.",
+      "plans": [
+        {
+          "name": "Gratuit",
+          "price": "$0",
+          "cadence": "pour toujours",
+          "description": "Tout le nécessaire pour tenir un carnet quotidien fiable.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Téléchargez l’app et notez vos mesures sans attendre.",
+          "features": [
+            "Mesures manuelles illimitées",
+            "Vue Aujourd’hui et graphiques sur 30 jours",
+            "Synchronisation Apple Santé",
+            "Verrouillage par Face ID",
+            "Sans pub, sans compte"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$12.99",
+          "cadence": "paiement unique, à vie",
+          "description": "Une saisie plus rapide et des rapports prêts pour vos consultations.",
+          "featuresLabel": "Tout ce qui est inclus dans Gratuit, plus :",
+          "tag": "À vie",
+          "ctaNote": "Débloquez Pro directement dans l’app après téléchargement.",
+          "features": [
+            "Scan de votre tensiomètre",
+            "Rapports PDF pour le médecin",
+            "Tendances matin vs soir",
+            "Profils familiaux",
+            "Historique complet et export CSV"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Comparer",
+      "title": "PulseLog face aux apps de tension classiques",
+      "intro": "Comment PulseLog se positionne face aux trackers financés par la pub ou par abonnement sur l’App Store.",
+      "caption": "PulseLog comparé aux apps de suivi de tension artérielle classiques",
+      "linkLabel": "Lire le comparatif complet",
+      "columnNames": ["PulseLog", "Apps de tension classiques"],
+      "columnNotes": ["", "Avec pub ou abonnement"],
+      "rows": [
+        { "label": "Publicités", "cells": ["Aucune, jamais", "Fréquentes en version gratuite"] },
+        { "label": "Compte obligatoire", "cells": ["Aucun compte", "Généralement requis"] },
+        { "label": "Rapport PDF médecin", "cells": ["Inclus dans Pro", "Souvent réservé à l’abonnement"] },
+        { "label": "Prix", "cells": ["Gratuit, ou $12.99 en 1 fois", "$3–10 par mois"] }
+      ]
+    },
+    "faq": {
+      "title": "Vos questions sur PulseLog",
+      "intro": "Des réponses franches sur ce que PulseLog peut faire — et ne peut pas faire.",
+      "items": [
+        {
+          "q": "Mon iPhone peut-il mesurer ma tension artérielle ?",
+          "a": "Non. Un iPhone ne peut pas mesurer la tension artérielle tout seul, et les apps qui prétendent le faire avec l’appareil photo ou un doigt sur l’objectif ne sont pas fiables. Certaines montres connectées peuvent signaler d’éventuelles tendances d’hypertension, mais elles ne donnent pas de mesure chiffrée. Pour obtenir de vrais chiffres, il vous faut un tensiomètre à brassard validé. PulseLog vous aide à enregistrer, scanner et interpréter les mesures de cet appareil."
+        },
+        {
+          "q": "PulseLog est-elle gratuite ?",
+          "a": "Oui. La saisie manuelle, les graphiques, la synchronisation Apple Santé et le verrouillage Face ID sont gratuits et sans publicité. PulseLog Pro est un achat unique à $12.99 qui ajoute le scan du tensiomètre, les rapports PDF pour le médecin, les tendances matin vs soir et les profils familiaux. Ce n’est pas un abonnement, et Family Sharing est pris en charge."
+        },
+        {
+          "q": "Faut-il un compte et où sont stockées mes données ?",
+          "a": "Aucun compte n’est nécessaire. Vos mesures sont enregistrées sur votre iPhone. Si vous activez la sauvegarde iCloud, elles sont chiffrées dans votre propre compte iCloud, auquel nous n’avons pas accès. Nous n’exploitons aucun serveur collectant vos données de santé."
+        },
+        {
+          "q": "Quels tensiomètres sont compatibles avec le scan ?",
+          "a": "Le scan fonctionne avec la majorité des tensiomètres numériques qui affichent la systole, la diastole et le pouls sur un écran classique. PulseLog lit les chiffres localement sur votre appareil et vous demande toujours confirmation avant d’enregistrer. Vous pouvez aussi saisir une mesure à la main en deux gestes."
+        },
+        {
+          "q": "Puis-je partager mes mesures avec mon médecin ?",
+          "a": "Oui. PulseLog Pro génère un PDF soigné contenant vos moyennes, la répartition matin vs soir, un graphique et le tableau complet des mesures sur la période choisie. Envoyez-le par e-mail, AirDrop ou imprimez-le avant votre rendez-vous."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Commencez votre carnet de tension dès aujourd’hui",
+      "body": "Téléchargement gratuit. Passez à Pro en une fois pour $12.99 et gardez-le pour toujours.",
+      "secondaryLabel": "Voir les tarifs"
+    },
+    "disclaimer": {
+      "title": "Avertissement médical.",
+      "body": "PulseLog n’est pas un dispositif médical et ne mesure pas la tension artérielle. Il s’agit d’un outil de suivi destiné aux mesures prises avec un tensiomètre distinct, et il n’a pas vocation à diagnostiquer, traiter, guérir ou prévenir une quelconque maladie. Consultez toujours un professionnel de santé qualifié au sujet de vos mesures et avant de modifier tout traitement ou médicament. Si vous pensez vivre une urgence médicale, appelez immédiatement le numéro d’urgence local."
+    },
+    "schemaDescription": "Carnet et suivi privé de tension artérielle pour iPhone."
+  },
+  "closetcraft": {
+    "seo": {
+      "title": "Dressing numérique et tenues pour iPhone — Privé, sans pub | ClosetCraft",
+      "description": "Organisez votre garde-robe avec le détourage gratuit sur l’appareil, des suggestions de tenues intelligentes, un calendrier de ports et des listes de valise. Sans réseau social, sans pub."
+    },
+    "hero": {
+      "title": "Dressing numérique et tenues — privé, sans pub",
+      "subtitle": "Photographiez vos vêtements, profitez d’un détourage gratuit sur votre iPhone, composez vos tenues et préparez vos valises. Sans fil social, sans compte.",
+      "trust": ["Détourage gratuit", "Aucun fil social", "Pro à $19.99 en 1 fois"]
+    },
+    "pain": {
+      "eyebrow": "Pourquoi ClosetCraft",
+      "title": "Une app de dressing ne devrait pas ressembler à un réseau social",
+      "intro": "Votre garde-robe est personnelle. S’habiller devrait être simple, rapide et sans fil d’actualité ni système de crédits.",
+      "fixLabel": "Avec ClosetCraft",
+      "items": [
+        {
+          "pain": "Les autres apps de dressing bloquent le détourage derrière des crédits ou des abonnements mensuels.",
+          "fix": "Le détourage illimité sur votre iPhone est gratuit pour toujours."
+        },
+        {
+          "pain": "Beaucoup d’apps de garde-robe poussent des fils d’influenceurs, des liens marchands et des notifications envahissantes.",
+          "fix": "Zéro réseau social, zéro pub et zéro compte. Uniquement les vêtements que vous possédez déjà."
+        },
+        {
+          "pain": "On finit vite par porter toujours les mêmes 10 pièces pendant que la moitié du dressing prend la poussière.",
+          "fix": "Le suivi du coût par utilisation et les alertes de pièces non portées vous aident à faire tourner votre garde-robe et à redécouvrir vos oubliés."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Fonctionnalités",
+      "title": "Tout pour porter davantage ce que vous possédez déjà",
+      "intro": "Cinq outils discrets bâtis autour de votre vraie garde-robe.",
+      "items": [
+        {
+          "eyebrow": "IA sur l’appareil",
+          "tag": "",
+          "title": "Détourage gratuit",
+          "body": "Photographiez n’importe quel vêtement posé sur votre lit ou sur un cintre. ClosetCraft supprime l’arrière-plan directement sur votre iPhone et détecte automatiquement la couleur dominante.",
+          "points": [
+            "Détourages illimités dans la version gratuite",
+            "Aucun envoi vers le cloud ni crédit IA",
+            "Fonctionne entièrement hors ligne"
+          ]
+        },
+        {
+          "eyebrow": "Idées de tenues",
+          "tag": "",
+          "title": "Suggestions intelligentes avec accessoires",
+          "body": "Choisissez la saison et l’occasion, épinglez une pièce que vous voulez porter et brassez des associations à partir de vos vêtements propres — sacs, chaussures et bijoux inclus.",
+          "points": [
+            "Épinglez n’importe quel vêtement et composez autour",
+            "Écarte les pièces marquées au linge sale",
+            "Activez ou masquez les accessoires à la demande"
+          ]
+        },
+        {
+          "eyebrow": "Lookbook",
+          "tag": "",
+          "title": "Tableau libre de tenues",
+          "body": "Disposez vos vêtements détourés comme sur une page de magazine numérique. Déplacez, pincez pour redimensionner, pivotez et ajustez l’ordre des calques avec précision.",
+          "points": [
+            "Superposition et rotation fluides",
+            "Enregistrez vos looks par occasion et saison",
+            "Réutilisez vos tenues enregistrées dans le calendrier"
+          ]
+        },
+        {
+          "eyebrow": "Calendrier et voyage",
+          "tag": "Pro pour Voyages",
+          "title": "Calendrier de ports et préparation de valise",
+          "body": "Enregistrez vos tenues du matin, de la journée, du soir ou de sport sur le calendrier. Pour vos voyages, sélectionnez vos tenues et obtenez automatiquement une liste de valise sans doublons.",
+          "points": [
+            "Plusieurs tenues possibles par jour",
+            "Comptage automatique des ports pour chaque pièce",
+            "Affiche combien de tenues couvre chaque article"
+          ]
+        },
+        {
+          "eyebrow": "Statistiques",
+          "tag": "Pro",
+          "title": "Coût par utilisation et pièces oubliées",
+          "body": "Visualisez la valeur totale de votre dressing, vos pièces les plus rentables et celles restées intactes depuis 90 jours pour savoir quoi porter ensuite — ou donner.",
+          "points": [
+            "Classement par coût par utilisation",
+            "Répartition par catégorie et palette de couleurs",
+            "Instantanés locaux automatiques et sauvegarde JSON"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Captures d’écran",
+      "title": "À l’intérieur de ClosetCraft",
+      "intro": "Des écrans chaleureux et épurés pensés pour mettre vos vêtements en valeur.",
+      "items": [
+        { "title": "Dressing", "caption": "Parcourez vos pièces détourées par catégorie, saison ou statut de linge." },
+        { "title": "Détourage", "caption": "Suppression de l’arrière-plan sur l’appareil, sans aucun envoi en ligne." },
+        { "title": "Suggestions", "caption": "Épinglez une pièce favorite et testez de nouvelles tenues." },
+        { "title": "Tableau", "caption": "Superposez, pivotez et ajustez vos tenues librement." },
+        { "title": "Valise de voyage", "caption": "Listes sans doublons générées directement depuis vos tenues." },
+        { "title": "Statistiques", "caption": "Suivez le coût par utilisation et repérez les pièces oubliées." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Tarifs",
+      "title": "Une version gratuite généreuse. Un seul paiement pour Pro.",
+      "intro": "Commencez à cataloguer votre dressing gratuitement. Passez à Pro en une fois si vous voulez des articles illimités et les listes de voyage.",
+      "note": "Pro À vie est un achat intégré unique avec Family Sharing. Toutes les futures mises à jour sont incluses.",
+      "plans": [
+        {
+          "name": "Gratuit",
+          "price": "$0",
+          "cadence": "pour toujours",
+          "description": "Tout ce qu’il faut pour numériser une garde-robe capsule ou quotidienne.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Téléchargez l’app et photographiez vos premières pièces dès maintenant.",
+          "features": [
+            "Jusqu’à 60 vêtements et 25 tenues",
+            "Détourage gratuit et illimité",
+            "Suggestions intelligentes et tableau libre",
+            "Calendrier de ports et export CSV",
+            "Sans pub, sans compte"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$19.99",
+          "cadence": "paiement unique, à vie",
+          "description": "Pensé pour les garde-robes complètes et les voyageurs fréquents.",
+          "featuresLabel": "Tout ce qui est inclus dans Gratuit, plus :",
+          "tag": "À vie",
+          "ctaNote": "Ou $9.99/an si vous préférez. Family Sharing inclus avec la licence à vie.",
+          "features": [
+            "Vêtements et tenues illimités",
+            "Listes de valise intelligentes",
+            "Analyses complètes de coût par utilisation et pièces non portées",
+            "Widgets pour l’écran d’accueil",
+            "Sauvegarde et restauration JSON complètes"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Comparer",
+      "title": "ClosetCraft face aux apps de dressing par abonnement",
+      "intro": "Pourquoi nous avons écarté les fils sociaux, le verrouillage cloud et les systèmes de crédits.",
+      "caption": "ClosetCraft comparé aux apps de dressing sociales et par abonnement",
+      "linkLabel": "Lire le comparatif complet",
+      "columnNames": ["ClosetCraft", "Apps de dressing classiques"],
+      "columnNotes": ["", "Sociales ou par abonnement"],
+      "rows": [
+        { "label": "Détourage de l’arrière-plan", "cells": ["Gratuit et illimité sur l’appareil", "Crédits ou offre Pro"] },
+        { "label": "Fil social / publicités", "cells": ["Aucun, jamais", "Fils sociaux, liens marchands ou pubs"] },
+        { "label": "Compte obligatoire", "cells": ["Aucun compte", "Généralement requis"] },
+        { "label": "Prix", "cells": ["Gratuit, ou $19.99 en 1 fois", "$5–15 par mois"] }
+      ]
+    },
+    "faq": {
+      "title": "Vos questions sur ClosetCraft",
+      "intro": "Des réponses directes sur la confidentialité, le détourage et les tarifs.",
+      "items": [
+        {
+          "q": "Mes photos de vêtements sont-elles envoyées sur un serveur ?",
+          "a": "Non. La suppression de l’arrière-plan s’effectue directement sur votre iPhone grâce à Apple Vision. Vos photos et vos tenues restent sur votre appareil et ne touchent jamais nos serveurs."
+        },
+        {
+          "q": "Quelle est la qualité du détourage gratuit ?",
+          "a": "Il s’appuie sur le moteur d’isolation du sujet intégré à iOS : pulls, chemises, chaussures et sacs se détoureront proprement en environ une seconde, sans crédits cloud ni filigrane. Vous pouvez toujours garder la photo d’origine si vous préférez."
+        },
+        {
+          "q": "Qu’est-ce qui est inclus dans la version gratuite vs Pro ?",
+          "a": "La version gratuite comprend jusqu’à 60 vêtements, 25 tenues enregistrées, le détourage illimité sur l’appareil, le calendrier de ports et l’export CSV. ClosetCraft Pro ($19.99 en une fois ou $9.99/an) débloque les articles et tenues illimités, les listes de valise pour voyager, l’analyse complète du coût par utilisation, les widgets et la sauvegarde JSON."
+        },
+        {
+          "q": "Puis-je ajouter des sacs, des chaussures et des accessoires ?",
+          "a": "Oui. Les accessoires disposent de 8 types dédiés (sacs, bijoux, chapeaux, ceintures, chaussettes, lunettes, foulards et autre), et vous pouvez choisir de les inclure ou non lors de la génération de tenues."
+        },
+        {
+          "q": "Y a-t-il un fil social ou une boutique d’influenceurs ?",
+          "a": "Non. ClosetCraft ne propose ni profil public, ni abonnés, ni liens sponsorisés. Elle est conçue uniquement comme un outil privé pour votre propre garde-robe."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Redonnez envie à votre dressing",
+      "body": "Gratuit jusqu’à 60 pièces avec détourage illimité sur l’appareil. Passez à Pro en une fois pour $19.99 quand vous voulez.",
+      "secondaryLabel": "Voir les tarifs"
+    },
+    "schemaDescription": "Dressing numérique privé et planificateur de tenues avec détourage gratuit sur iPhone."
+  },
+  "kanso": {
+    "seo": {
+      "title": "Suivi d’abonnements et d’essais gratuits sans connexion bancaire | Kanso",
+      "description": "Suivez tous vos abonnements et essais gratuits sur un écran apaisé. Alertes avant facturation, scan de reçus sur l’appareil et guides de résiliation en 1 geste. Sans connexion bancaire, paiement unique."
+    },
+    "hero": {
+      "title": "Suivi d’abonnements et d’essais gratuits — sans connexion bancaire",
+      "subtitle": "Tous vos abonnements et essais gratuits sur un seul écran clair. Recevez une alerte avant qu’un essai ne devienne payant et résiliez en un geste.",
+      "trust": ["Sans connexion bancaire", "Gratuit jusqu’à 5 actifs", "Pro à $14.99 en 1 fois"]
+    },
+    "pain": {
+      "eyebrow": "Pourquoi Kanso",
+      "title": "Les essais gratuits sont conçus pour être oubliés",
+      "intro": "Éviter ne serait-ce qu’un seul essai annuel oublié rentabilise Kanso plusieurs fois.",
+      "fixLabel": "Avec Kanso",
+      "items": [
+        {
+          "pain": "Vous lancez un essai de 7 jours, oubliez de résilier 24 heures avant et êtes facturé pour toute une année.",
+          "fix": "Alertes progressives à 3 jours, 24 heures et 2 heures avant la date limite de résiliation."
+        },
+        {
+          "pain": "La plupart des gestionnaires d’abonnements réclament vos identifiants bancaires ou imposent eux-mêmes un abonnement mensuel.",
+          "fix": "Aucune connexion bancaire et aucun compte. Tout reste hors ligne sur votre iPhone."
+        },
+        {
+          "pain": "Le jour où vous voulez résilier, trouver la bonne page d’annulation prend dix minutes de recherche.",
+          "fix": "Des guides de résiliation vérifiés en 1 geste vous mènent directement vers les Abonnements Apple ou la page d’annulation du service."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Fonctionnalités",
+      "title": "Conçue pour stopper les renouvellements accidentels avant qu’ils n’arrivent",
+      "intro": "Une saisie rapide, des guides de résiliation honnêtes et une vue nette de ce qui sort de votre compte chaque mois.",
+      "items": [
+        {
+          "eyebrow": "Saisie rapide",
+          "tag": "",
+          "title": "55+ modèles de services et scan local",
+          "body": "Choisissez parmi les services mondiaux et régionaux courants — ou photographiez un reçu ou une capture d’écran App Store. Kanso extrait le tarif, le cycle et la date de renouvellement localement sur votre iPhone.",
+          "points": [
+            "Liens de résiliation et icônes préremplis",
+            "L’OCR Apple Vision fonctionne 100 % hors ligne",
+            "Compatible USD, EUR, VND, JPY, KRW et plus"
+          ]
+        },
+        {
+          "eyebrow": "Passage à l’action",
+          "tag": "",
+          "title": "Des guides de résiliation honnêtes en 1 geste",
+          "body": "Quand une alerte d’essai se déclenche, touchez une fois pour ouvrir les Abonnements Apple ou la page exacte du fournisseur, suivez la check-list et enregistrez vos économies.",
+          "points": [
+            "Aucune fausse promesse de résiliation automatique",
+            "Lien direct vers les abonnements de l’identifiant Apple",
+            "Enregistre les économies annualisées"
+          ]
+        },
+        {
+          "eyebrow": "Prévisions",
+          "tag": "",
+          "title": "Calendrier visuel des échéances",
+          "body": "Visualisez chaque renouvellement et chaque fin d’essai à venir sur une grille mensuelle épurée, avec le total restant à prélever d’ici la fin du mois.",
+          "points": [
+            "Distingue les essais des renouvellements réguliers",
+            "Pastilles de couleur par service",
+            "Totaux mensuels et annuels en un coup d’œil"
+          ]
+        },
+        {
+          "eyebrow": "Analyses",
+          "tag": "Pro",
+          "title": "Dépenses par catégorie et économies réalisées",
+          "body": "Voyez combien part dans le streaming, les outils d’IA, la musique et le stockage cloud — et observez vos économies cumulées grandir à chaque essai inutile résilié.",
+          "points": [
+            "Suit le cumul des économies après résiliation",
+            "Met en évidence les économies entre mensuel et annuel",
+            "Export CSV et JSON à tout moment"
+          ]
+        },
+        {
+          "eyebrow": "Toujours visible",
+          "tag": "Pro",
+          "title": "Widgets d’écran d’accueil et verrouillé",
+          "body": "Gardez votre prochain renouvellement ou essai gratuit expirant directement sur votre écran d’accueil ou votre écran verrouillé sans même ouvrir l’app.",
+          "points": [
+            "Widgets Petit et Moyen sur l’écran d’accueil",
+            "Jauge de compte à rebours sur l’écran verrouillé",
+            "Plus de 20 devises prises en charge"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Captures d’écran",
+      "title": "Kanso en images",
+      "intro": "Des chiffres lisibles, des alertes d’essai claires et aucune surcharge.",
+      "items": [
+        { "title": "Radar", "caption": "Dépenses mensuelles, essais urgents et prochains prélèvements." },
+        { "title": "Scan de reçu", "caption": "Extrayez prix et dates directement depuis vos captures." },
+        { "title": "Guide d’annulation", "caption": "Instructions étape par étape avec lien direct." },
+        { "title": "Calendrier", "caption": "Repérez les semaines chargées avant les prélèvements." },
+        { "title": "Analyses", "caption": "Répartition par catégorie et économies sur les essais annulés." },
+        { "title": "Widgets", "caption": "Comptes à rebours sur l’écran d’accueil et l’écran verrouillé." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Tarifs",
+      "title": "Un gestionnaire d’abonnements qui n’est pas un abonnement de plus",
+      "intro": "Commencez gratuitement jusqu’à 5 éléments actifs. Passez à Pro en une fois dès que vous voulez un suivi illimité.",
+      "note": "Exemple : résilier quatre essais inutilisés à $5/mois fait économiser $240/an — bien plus que le déblocage Pro unique à $14.99.",
+      "plans": [
+        {
+          "name": "Gratuit",
+          "price": "$0",
+          "cadence": "pour toujours",
+          "description": "Largement suffisant pour surveiller vos essais en cours et vos factures principales.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Sans pub, sans connexion bancaire, sans compte.",
+          "features": [
+            "Jusqu’à 5 abonnements ou essais actifs",
+            "Les éléments résiliés ne comptent pas dans vos 5 emplacements",
+            "Alertes d’essai complètes en 3 étapes (3 j, 24 h, 2 h)",
+            "Tous les guides de résiliation en 1 geste vérifiés",
+            "20+ devises et export CSV"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$14.99",
+          "cadence": "paiement unique, à vie",
+          "description": "Pour suivre chaque service, reçu et devise sans limite.",
+          "featuresLabel": "Tout ce qui est inclus dans Gratuit, plus :",
+          "tag": "À vie",
+          "ctaNote": "Ou $7.99/an si vous préférez. Family Sharing inclus avec la licence à vie.",
+          "features": [
+            "Abonnements et essais gratuits illimités",
+            "Scans illimités de reçus et captures sur l’appareil",
+            "Widgets compte à rebours sur écran d’accueil et verrouillé",
+            "Analyses complètes par catégorie et économies",
+            "Sauvegarde et restauration JSON"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Comparer",
+      "title": "Kanso face aux apps reliées aux banques",
+      "intro": "Comment Kanso se compare à Rocket Money et aux suivis manuels comme Bobby.",
+      "caption": "Kanso comparée aux applications d’abonnements reliées aux banques ou manuelles",
+      "linkLabel": "Lire le comparatif complet",
+      "columnNames": ["Kanso", "Apps reliées aux banques"],
+      "columnNotes": ["", "ex. Rocket Money"],
+      "rows": [
+        { "label": "Connexion bancaire requise", "cells": ["Jamais demandée", "Au cœur du fonctionnement"] },
+        { "label": "Alertes d’essai gratuit", "cells": ["3 j, 24 h et 2 h avant la limite", "Surtout après prélèvement"] },
+        { "label": "Compte obligatoire", "cells": ["Aucun compte", "Obligatoire"] },
+        { "label": "Prix", "cells": ["Gratuit, ou $14.99 en 1 fois", "Abonnement mensuel"] }
+      ]
+    },
+    "faq": {
+      "title": "Vos questions sur Kanso",
+      "intro": "Des réponses franches sur la confidentialité, les alertes d’essai et la résiliation.",
+      "items": [
+        {
+          "q": "Kanso se connecte-t-elle à mon compte bancaire ?",
+          "a": "Non. Kanso ne demande jamais vos identifiants bancaires, vos numéros de carte ni d’accès Plaid. Vous ajoutez vos abonnements en quelques secondes depuis le catalogue intégré ou en scannant la capture d’un reçu sur votre iPhone."
+        },
+        {
+          "q": "Comment fonctionnent les alertes d’essai gratuit ?",
+          "a": "Apple et la plupart des services exigent de résilier au moins 24 heures avant la fin de l’essai. Kanso programme des notifications locales 3 jours, 24 heures et 2 heures avant la date limite pour vous laisser largement le temps de décider."
+        },
+        {
+          "q": "Kanso peut-elle résilier les abonnements automatiquement pour moi ?",
+          "a": "Non — et aucune app respectueuse de votre vie privée ne détenant ni votre identifiant Apple ni votre mot de passe bancaire ne peut légitimement résilier à votre place. À la place, Kanso vous fournit un guide vérifié en 1 geste qui ouvre directement les Abonnements Apple ou la page d’annulation du service."
+        },
+        {
+          "q": "Quelles sont les différences entre Gratuit et Pro ?",
+          "a": "La version gratuite couvre jusqu’à 5 abonnements ou essais gratuits actifs (les éléments résiliés ne comptent pas dans la limite), les alertes d’essai complètes en 3 étapes, tous les guides de résiliation et l’export CSV. Pro ($14.99 en une fois ou $7.99/an) débloque les éléments illimités, les scans de reçus illimités, les widgets, les analyses complètes et la sauvegarde JSON."
+        },
+        {
+          "q": "Quelles devises Kanso prend-elle en charge ?",
+          "a": "Kanso prend en charge plus de 20 devises dont USD, EUR, GBP, JPY, KRW et VND, et convertit automatiquement les totaux vers votre devise principale."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Ne payez plus jamais pour un essai oublié",
+      "body": "Gratuit jusqu’à 5 éléments actifs avec alertes d’essai complètes. Passez à Pro en une fois pour $14.99 — sans connexion bancaire.",
+      "secondaryLabel": "Voir les tarifs"
+    },
+    "schemaDescription": "Suivi privé d’abonnements et d’essais gratuits pour iPhone, sans connexion bancaire et avec option Pro à paiement unique."
+  }
+}

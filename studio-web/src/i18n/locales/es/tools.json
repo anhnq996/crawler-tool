@@ -1,0 +1,328 @@
+{
+  "blood-pressure-chart": {
+    "seo": {
+      "title": "Tabla de presión arterial por edad y comprobador de categoría | PulseLog",
+      "description": "Comprueba en qué categoría de presión arterial entra tu medición, con una tabla clara de rangos para adultos y qué significan a cada edad. Gratis, privado, sin registro."
+    },
+    "breadcrumbLabel": "Tabla de presión arterial",
+    "title": "Tabla de presión arterial por edad y comprobador de categoría",
+    "titleTail": "",
+    "intro": "Introduce los dos números de tu monitor para ver en qué categoría cae la lectura y cómo se compara en la tabla.",
+    "badges": ["Gratis", "Sin registro", "No se guarda ni se envía nada"],
+    "cta": {
+      "title": "Lleva un diario de presión arterial que tu médico entienda",
+      "body": "PulseLog registra mediciones en segundos, escanea tu tensiómetro de brazo y genera un PDF listo para el médico. Tus datos se quedan en tu iPhone.",
+      "points": ["Descarga gratuita", "Pro $12.99 pago único", "Sin anuncios"]
+    },
+    "howTo": {
+      "title": "Cómo comprobar tu categoría de presión arterial",
+      "steps": [
+        {
+          "title": "Toma la medición de la forma correcta",
+          "body": "Siéntate en calma durante cinco minutos con la espalda apoyada, los pies planos en el suelo y el brazalete sobre el brazo desnudo a la altura del corazón."
+        },
+        {
+          "title": "Introduce ambos números",
+          "body": "Escribe el número sistólico (arriba) y el diastólico (abajo) en mmHg. La edad es opcional."
+        },
+        {
+          "title": "Lee la categoría",
+          "body": "El comprobador resalta la fila correspondiente en la tabla. Si tus dos números caen en categorías diferentes, aplica la más alta."
+        },
+        {
+          "title": "Observa el patrón, no una sola cifra",
+          "body": "Repite la toma durante varios días y comparte el promedio con tu médico. Una sola lectura no es un diagnóstico."
+        }
+      ],
+      "sections": [
+        {
+          "title": "¿Cambia la presión arterial normal con la edad?",
+          "paragraphs": [
+            "Para los adultos, las categorías de esta tabla son las mismas a cualquier edad. Una medición de 128/76 es «Elevada» tanto si tienes 25 como 75 años.",
+            "La presión arterial promedio sí tiende a subir con los años, y tu médico puede fijar un objetivo personal según tu edad y tu estado de salud. Los niños y adolescentes se evalúan de otra manera, mediante tablas de percentiles según la edad, el sexo y la estatura."
+          ],
+          "list": []
+        },
+        {
+          "title": "Qué significan los números",
+          "paragraphs": [
+            "La sistólica, el número superior, es la presión en tus arterias cuando late el corazón. La diastólica, el número inferior, es la presión entre latidos. Ambas se miden en milímetros de mercurio (mmHg)."
+          ],
+          "list": [
+            "Normal: menos de 120 y menos de 80",
+            "Elevada: 120–129 y menos de 80",
+            "Alta, Etapa 1: 130–139 o 80–89",
+            "Alta, Etapa 2: 140 o más, o 90 o más",
+            "Grave: más de 180 y/o más de 120"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "¿Puede mi iPhone medir la presión arterial?",
+          "a": "No. Un iPhone no puede medir la presión arterial por sí mismo, y las apps que afirman hacerlo a través de la cámara no son precisas. Necesitas un tensiómetro de brazo validado. Algunos relojes inteligentes pueden avisar sobre posibles patrones de presión alta, pero no dan una medición."
+        },
+        {
+          "q": "¿Qué número importa más, el sistólico o el diastólico?",
+          "a": "Importan ambos. La categoría la determina el número que se encuentre en el rango más alto."
+        },
+        {
+          "q": "¿Esta tabla es distinta para personas mayores?",
+          "a": "Las categorías para adultos son iguales a cualquier edad. Tu médico puede recomendarte un objetivo personal distinto según tu salud y otras condiciones."
+        },
+        {
+          "q": "¿Guardan mis mediciones?",
+          "a": "No. Esta página no guarda ni envía nada de lo que introduces. Al recargar la página se borra."
+        },
+        {
+          "q": "¿Qué debo hacer si mi medición es muy alta?",
+          "a": "Si supera 180/120 y tienes síntomas como dolor en el pecho, falta de aire, dolor de espalda, entumecimiento, debilidad, cambios en la visión o dificultad para hablar, llama a los servicios de emergencia. Sin síntomas, espera cinco minutos y vuelve a medir; si sigue así de alta, contacta a tu médico de inmediato."
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Aviso médico.",
+      "body": "Esta herramienta tiene fines exclusivamente informativos y no constituye consejo médico. No diagnostica ninguna afección. Las categorías siguen la guía para adultos ACC/AHA de 2017 y pueden diferir de los objetivos que fije tu médico para ti. Consulta siempre con un profesional de la salud cualificado sobre tus lecturas. En caso de emergencia, llama a tu número local de emergencias."
+    }
+  },
+  "subscription-cost-calculator": {
+    "seo": {
+      "title": "Calculadora de costo de suscripciones: ¿Cuánto gastas de verdad? | Kanso",
+      "description": "Calculadora gratuita de costo de suscripciones. Añade tu streaming, apps y membresías para ver tu total mensual y anual real, y qué pruebas gratuitas terminan pronto. Sin registro."
+    },
+    "breadcrumbLabel": "Calculadora de costo de suscripciones",
+    "title": "Calculadora de costo de suscripciones",
+    "titleTail": "¿cuánto gastas de verdad?",
+    "intro": "Añade cada servicio, su precio y la frecuencia de cobro. Tus totales mensuales y anuales se actualizan mientras escribes.",
+    "badges": ["Gratis", "Sin registro", "No se guarda ni se envía nada"],
+    "cta": {
+      "title": "Recibe avisos de pruebas en tu iPhone",
+      "body": "Kanso te avisa antes de que se cobren las pruebas gratuitas y se renueven tus suscripciones, para que solo pagues por lo que sigues usando.",
+      "points": ["Gratis para 5 elementos activos", "Pro $14.99 pago único", "Sin acceso bancario"]
+    },
+    "howTo": {
+      "title": "Cómo usar la calculadora de costo de suscripciones",
+      "steps": [
+        {
+          "title": "Anota cada cargo recurrente",
+          "body": "Revisa tus suscripciones del App Store, los recibos por correo y los dos últimos meses de extractos de tu banco o tarjeta."
+        },
+        {
+          "title": "Introduce el precio y el ciclo de cobro",
+          "body": "Elige semanal, mensual, cada 3 meses o anual. La calculadora convierte todo a una cifra mensual y anual."
+        },
+        {
+          "title": "Marca las pruebas gratuitas",
+          "body": "Activa «Prueba» y añade la fecha de fin para ver qué pruebas se cobran pronto y cuánto costarían."
+        },
+        {
+          "title": "Decide qué conservar",
+          "body": "Ordena por tus mayores gastos y cancela todo aquello a lo que hoy no volverías a suscribirte."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Por qué es fácil subestimar el costo de las suscripciones",
+          "paragraphs": [
+            "Cada cargo parece pequeño por separado y llega en días y ciclos distintos. Un plan semanal, una renovación anual y varias apps mensuales son difíciles de sumar de cabeza.",
+            "Las pruebas gratuitas agravan el problema. Muchas pasan a ser de pago automáticamente si no cancelas antes de la fecha límite, algo muy fácil de olvidar."
+          ],
+          "list": []
+        },
+        {
+          "title": "Cómo encontrar suscripciones que habías olvidado",
+          "paragraphs": ["Una revisión rápida suele sacar a la luz al menos un cargo que ya no usas."],
+          "list": [
+            "En iPhone, abre Ajustes, toca tu nombre y luego Suscripciones.",
+            "Busca en tu correo palabras como «recibo», «renovación» y «prueba».",
+            "Revisa dos meses de movimientos de tarjeta buscando importes repetidos.",
+            "Comprueba planes familiares o compartidos que quizá estés pagando por duplicado."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "¿Esta calculadora es gratis?",
+          "a": "Sí. Es gratuita, no requiere registro y funciona por completo en tu navegador."
+        },
+        {
+          "q": "¿Guardan lo que introduzco?",
+          "a": "No. Nada de lo que escribes se guarda ni se envía a ningún sitio. Al recargar la página se borra."
+        },
+        {
+          "q": "¿Cómo calculan el costo mensual de los planes semanales o anuales?",
+          "a": "Los precios semanales se multiplican por 52 y se dividen entre 12. Los planes cobrados cada 3 meses se dividen entre 3, y los anuales entre 12. El total anual es el total mensual multiplicado por 12."
+        },
+        {
+          "q": "¿La calculadora incluye impuestos?",
+          "a": "Solo si los incluyes en el precio. Introduce el importe que realmente te cobran para obtener el total más exacto."
+        },
+        {
+          "q": "¿Cómo puedo recibir un recordatorio antes de que termine una prueba gratuita?",
+          "a": "Añade un recordatorio en el calendario unos días antes de la fecha límite, o usa una app como Kanso que te avisa antes de que las pruebas se cobren y las suscripciones se renueven."
+        }
+      ]
+    }
+  },
+  "free-trial-end-date": {
+    "seo": {
+      "title": "Calculadora de fecha límite de prueba gratuita: ¿Cuándo cancelar? | Kanso",
+      "description": "Calcula la fecha exacta en que una prueba gratuita de 3 días, 7 días, 14 días o 1 mes pasa a ser de pago, más el plazo seguro para cancelar en Apple App Store o Google Play."
+    },
+    "breadcrumbLabel": "Calculadora de fin de prueba gratuita",
+    "title": "Calculadora de fecha límite de prueba gratuita",
+    "titleTail": "encuentra el día exacto para cancelar",
+    "intro": "Introduce cuándo empezó la prueba y su duración. Consulta la fecha de cobro, la fecha límite segura para cancelar y descarga un recordatorio para tu calendario.",
+    "badges": ["Gratis", "Sin registro", "No se guarda ni se envía nada"],
+    "cta": {
+      "title": "Recibe avisos 3 días, 24h y 2h antes de que una prueba te cobre",
+      "body": "Kanso vigila cada prueba gratuita en tu iPhone y abre la página oficial de cancelación en un toque. Sin acceso bancario, sin cuenta.",
+      "points": ["Gratis para 5 elementos activos", "Pro $14.99 pago único", "100 % en el dispositivo"]
+    },
+    "howTo": {
+      "title": "Cómo evitar que te cobren cuando termina una prueba gratuita",
+      "steps": [
+        {
+          "title": "Elige la fecha de inicio y la duración",
+          "body": "Usa el día exacto en que tocaste Iniciar prueba gratuita — incluidas las pruebas de 3 y 7 días habituales en apps de iPhone."
+        },
+        {
+          "title": "Ten en cuenta el margen de 24 horas de la tienda",
+          "body": "Apple App Store y Google Play exigen cancelar al menos 24 horas antes de la hora exacta de renovación."
+        },
+        {
+          "title": "Pon un recordatorio un día antes",
+          "body": "Descarga el archivo de calendario .ics justo arriba o sigue tus pruebas automáticamente dentro de Kanso."
+        },
+        {
+          "title": "Cancela directo en los ajustes de la tienda",
+          "body": "En iPhone, abre Ajustes, toca tu nombre y luego Suscripciones; borrar el ícono de la app no cancela la prueba."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Por qué borrar una app no cancela su prueba gratuita",
+          "paragraphs": [
+            "Las suscripciones y pruebas de apps las gestiona tu Apple ID o tu cuenta de Google, no el ícono en tu pantalla de inicio. Eliminar la app deja la facturación activa.",
+            "Una vez cancelas una prueba desde Suscripciones en iOS, la mayoría de las apps te dejan seguir usando las funciones de prueba hasta la fecha de fin original sin cobrar tu tarjeta."
+          ],
+          "list": []
+        },
+        {
+          "title": "La regla de renovación de 24 horas, explicada",
+          "paragraphs": ["Los sistemas de cobro de las tiendas programan los cargos de renovación hasta 24 horas antes de la hora en que te suscribiste."],
+          "list": [
+            "Para una prueba de 7 días iniciada el lunes por la mañana, cancela como muy tarde el domingo por la mañana.",
+            "Para una prueba de 3 días, decide el día 2 para que las diferencias de huso horario nunca te alcancen.",
+            "Para pruebas de 1 mes iniciadas el día 31, los meses más cortos terminan el 28 o el 30."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "¿Borrar una app cancela la prueba gratuita?",
+          "a": "No. Debes cancelar desde Ajustes del iPhone → tu nombre → Suscripciones, en Suscripciones de Google Play o en el sitio web del servicio."
+        },
+        {
+          "q": "¿Por qué la calculadora me dice que cancele un día antes?",
+          "a": "Las normas de facturación de Apple y Google indican que debes cancelar al menos 24 horas antes de que termine el periodo de prueba para garantizar que no se realice el cobro."
+        },
+        {
+          "q": "Si cancelo de inmediato, ¿pierdo el acceso al instante?",
+          "a": "En Apple App Store y Google Play casi siempre conservas el acceso hasta la fecha de fin de la prueba. Un pequeño número de sitios web directos cortan el acceso de inmediato, así que revisa la pantalla de confirmación al cancelar."
+        },
+        {
+          "q": "¿Guardan las fechas de prueba que introduzco aquí?",
+          "a": "No. Todo se ejecuta en tu navegador y no se envía nada a ningún servidor."
+        }
+      ]
+    }
+  },
+  "cost-per-wear-calculator": {
+    "seo": {
+      "title": "Calculadora de costo por uso: ¿Merece la pena? | ClosetCraft",
+      "description": "Calculadora gratuita de costo por uso. Introduce lo que pagaste, cuántas veces te la pones y cuánto tiempo la conservarás para ver el costo real de cada prenda. Compara piezas lado a lado."
+    },
+    "breadcrumbLabel": "Calculadora de costo por uso",
+    "title": "Calculadora de costo por uso",
+    "titleTail": "¿cuánto cuesta realmente cada prenda?",
+    "intro": "Introduce el precio, con qué frecuencia la usas y cuánto tiempo esperas conservarla. Añade más prendas para compararlas.",
+    "badges": ["Gratis", "Sin registro", "No se guarda ni se envía nada"],
+    "cta": {
+      "title": "Consulta el costo por uso de todo tu armario",
+      "body": "ClosetCraft registra lo que te pones y planifica conjuntos con la ropa que ya tienes, para sacar más partido a cada prenda.",
+      "points": ["Gratis hasta 60 prendas", "Pro $19.99 pago único", "Sin anuncios"]
+    },
+    "howTo": {
+      "title": "Cómo calcular el costo por uso",
+      "steps": [
+        {
+          "title": "Introduce el precio que pagaste",
+          "body": "Usa el importe real, incluyendo arreglos si quieres tener una visión más completa."
+        },
+        {
+          "title": "Estima cuántas veces la usas",
+          "body": "Piensa en un mes típico. Un abrigo de temporada puede promediar entre 4 y 8 usos al mes a lo largo del año."
+        },
+        {
+          "title": "Elige cuántos años la conservarás",
+          "body": "Sé realista. Los básicos bien hechos suelen durar varios años; las prendas de tendencia quizá no."
+        },
+        {
+          "title": "Compara prendas",
+          "body": "Añade más artículos para ver cuáles te ofrecen mejor relación costo-uso y cuáles necesitan más combinaciones."
+        }
+      ],
+      "sections": [
+        {
+          "title": "La fórmula del costo por uso",
+          "paragraphs": [
+            "El costo por uso es el precio dividido entre el número de veces que te pones algo. Esta calculadora estima los usos totales como usos al mes × 12 × años que la conservas.",
+            "Por ejemplo, un abrigo de $180 usado 8 veces al mes durante 4 años se usa unas 384 veces, es decir, unos $0.47 por uso. Un top de $40 usado una vez al mes durante un año cuesta unos $3.33 por uso."
+          ],
+          "list": []
+        },
+        {
+          "title": "Cómo bajar tu costo por uso",
+          "paragraphs": ["La prenda más barata suele ser la que ya tienes y te pones con frecuencia."],
+          "list": [
+            "Arma nuevos conjuntos alrededor de prendas que casi no usas.",
+            "Cuida la ropa para que dure más: lava en frío, seca al aire y repara pronto.",
+            "Antes de comprar, pregúntate cuántas veces te la pondrás de forma realista.",
+            "Elige colores y cortes versátiles que combinen con lo que ya tienes."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "¿Cuál es un buen costo por uso?",
+          "a": "Depende de tu presupuesto y de la prenda. Comparar piezas de tu propio armario resulta más útil que fijar una cifra rígida."
+        },
+        {
+          "q": "¿Debo incluir tintorería y arreglos?",
+          "a": "Puedes hacerlo. Suma esos gastos al precio para obtener una cifra más completa. La calculadora usa el precio que tú introduzcas."
+        },
+        {
+          "q": "¿Una prenda más cara siempre sale más rentable?",
+          "a": "No. Solo sale más rentable si la usas lo suficiente. Usa la comparativa para ver cuántos usos necesita una prenda para igualar a otra."
+        },
+        {
+          "q": "¿Guardan mis prendas?",
+          "a": "No. No se guarda ni se envía nada. Recargar la página borra tu lista."
+        },
+        {
+          "q": "¿Cómo puedo registrar los usos automáticamente?",
+          "a": "Apps como ClosetCraft te permiten anotar los conjuntos según te los pones, para que el costo por uso se actualice con el tiempo."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "privacy": {
+    "pulselog": {
+      "updated": "1 de dezembro de 2026",
+      "summary": [
+        "Sem recolha de dados pessoais",
+        "Sem anúncios nem SDKs de analítica",
+        "As medições ficam no seu iPhone"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Dados que recolhemos",
+          "body": [
+            "A PulseLog não exige conta, endereço de e-mail nem início de sessão. Não operamos servidores que armazenem as suas medições de tensão arterial, registos de pulso, medicamentos, notas ou perfis familiares.",
+            "Todas as medições e detalhes dos perfis são guardados localmente no seu iPhone através do Apple SwiftData."
+          ]
+        },
+        {
+          "id": "apple-health",
+          "title": "2. Dados do Apple Health",
+          "body": [
+            "A integração com o Apple Health está desativada por predefinição. Se optar por ativar a sincronização bidirecional nas Definições, a PulseLog lê e escreve registos de tensão arterial e frequência cardíaca diretamente com o Apple HealthKit no seu dispositivo.",
+            "Os dados de saúde nunca são utilizados para publicidade ou analítica, nem partilhados com terceiros."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "3. Câmara e fototeca (OCR do tensiómetro)",
+          "body": [
+            "Quando digitaliza o visor de um tensiómetro, o processamento da imagem decorre 100% no dispositivo através do Apple Vision. As fotografias do aparelho são processadas em memória para ler os números e nunca são enviadas nem guardadas em servidores externos."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Compras e cópias de segurança",
+          "body": [
+            "As compras na app (PulseLog Pro Vitalício ou Anual) são processadas inteiramente pelo Apple StoreKit. Nunca temos acesso aos dados do seu cartão de pagamento.",
+            "Se exportar um relatório PDF para o médico, um ficheiro CSV ou uma cópia de segurança JSON, o ficheiro vai apenas para onde o enviar explicitamente através da folha de partilha do iOS (iOS Share Sheet)."
+          ]
+        },
+        {
+          "id": "medical-note",
+          "title": "5. Aviso de acompanhamento médico",
+          "body": [
+            "A PulseLog é um diário pessoal para registar medições obtidas com um tensiómetro de braçadeira validado. Não mede a tensão arterial com a câmara do telemóvel nem fornece diagnósticos médicos."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "6. Contacto",
+          "body": [
+            "Dúvidas sobre privacidade? Envie um e-mail para support@helpfulbench.com e responderemos no prazo de 2 dias úteis."
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "updated": "1 de dezembro de 2026",
+      "summary": [
+        "As fotografias de roupa ficam no dispositivo",
+        "Sem rastreio social nem anúncios",
+        "Cópias de segurança locais offline"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Dados que recolhemos",
+          "body": [
+            "A ClosetCraft não requer criação de conta e não recolhe quaisquer dados de perfil pessoal, eventos de analítica ou identificadores publicitários.",
+            "O seu catálogo de vestuário, imagens recortadas, conjuntos, calendário de utilização e listas de mala de viagem vivem localmente no seu iPhone."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "2. Fotografias e remoção de fundo no dispositivo",
+          "body": [
+            "O processamento de recorte de peças decorre diretamente no seu iPhone através do Apple Vision (VNGenerateForegroundInstanceMaskRequest). As fotografias nunca são carregadas para servidores na nuvem nem para APIs externas de IA."
+          ]
+        },
+        {
+          "id": "backups",
+          "title": "3. Cópias locais automáticas e exportações",
+          "body": [
+            "A ClosetCraft mantém cópias instantâneas locais rotativas no dispositivo para evitar perdas acidentais de dados. As exportações CSV e cópias de segurança JSON são geradas localmente e guardadas apenas onde escolher."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Compras",
+          "body": [
+            "O ClosetCraft Pro (Vitalício ou Anual) é processado de forma segura através da Apple App Store / StoreKit 2, com Family Sharing opcional na versão Vitalícia."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Contacto",
+          "body": [
+            "Precisa de ajuda com os seus dados ou cópias de segurança? Envie um e-mail para support@helpfulbench.com."
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "updated": "1 de dezembro de 2026",
+      "summary": [
+        "Zero acessos bancários",
+        "Zero anúncios ou rastreadores",
+        "As leituras de recibos ficam no dispositivo"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Dados que recolhemos",
+          "body": [
+            "A Kanso nunca se liga ao seu banco, nunca pede credenciais de cartões e nunca exige conta. As suas subscrições, testes gratuitos, preços e histórico de poupanças ficam guardados localmente no seu iPhone."
+          ]
+        },
+        {
+          "id": "receipt-scan",
+          "title": "2. Leitor de recibos e capturas de ecrã",
+          "body": [
+            "Quando digitaliza uma captura de ecrã da App Store ou um recibo, o reconhecimento de texto decorre 100% localmente no seu iPhone através do Apple Vision OCR. As imagens dos recibos não são carregadas para lado nenhum."
+          ]
+        },
+        {
+          "id": "notifications",
+          "title": "3. Notificações",
+          "body": [
+            "Os alertas de testes gratuitos e renovações são agendados localmente no seu dispositivo através de iOS UserNotifications — nenhum servidor remoto de notificações push recebe a sua lista de subscrições."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Compras e exportações",
+          "body": [
+            "As compras do Kanso Pro são processadas exclusivamente pelo Apple StoreKit. As exportações CSV e JSON são criadas no dispositivo quando as solicita."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Contacto",
+          "body": [
+            "Dúvidas ou pedidos relacionados com privacidade? Envie um e-mail para support@helpfulbench.com."
+          ]
+        }
+      ]
+    }
+  },
+  "support": {
+    "pulselog": {
+      "intro": "Ajuda com a digitalização do tensiómetro, relatórios PDF para o médico, sincronização com Apple Health e restauro de compras Pro.",
+      "groups": [
+        {
+          "title": "Primeiros passos e digitalização",
+          "items": [
+            {
+              "q": "Como digitalizo o meu tensiómetro?",
+              "a": "Toque em «+ Registar», mude para «Digitalizar tensiómetro» e enquadre os números do visor LCD dentro da moldura com boa iluminação. Reveja sempre os valores detetados de SYS, DIA e Pulso antes de tocar em Guardar."
+            },
+            {
+              "q": "A PulseLog consegue medir a tensão arterial com o dedo na câmara?",
+              "a": "Não. Nenhuma câmara ou sensor ótico do iPhone consegue medir com fiabilidade a tensão arterial. A PulseLog regista medições obtidas a partir de um tensiómetro físico de braçadeira."
+            },
+            {
+              "q": "Como mudo o idioma para vietnamita?",
+              "a": "Abra as Definições dentro da PulseLog → Idioma e mude de imediato entre Predefinição do Sistema, English e Tiếng Việt sem reiniciar a app."
+            }
+          ]
+        },
+        {
+          "title": "Relatórios, HealthKit e Compras",
+          "items": [
+            {
+              "q": "Como crio um relatório PDF para o médico?",
+              "a": "Aceda ao separador Histórico, toque em «Criar relatório» no cartão Relatório Médico, escolha o intervalo de datas (7D, 30D, 90D ou personalizado) e partilhe por AirDrop, E-mail ou Impressão."
+            },
+            {
+              "q": "Como reponho a minha compra Pro num iPhone novo?",
+              "a": "Abra as Definições → toque em «Repor compras» enquanto estiver com sessão iniciada no mesmo ID Apple utilizado originalmente. Não é necessária nenhuma conta nem início de sessão."
+            },
+            {
+              "q": "Como exporto ou faço uma cópia de segurança das minhas medições?",
+              "a": "Abra as Definições → Dados e cópia de segurança. Pode exportar CSV (últimos 30 dias na versão Gratuita, histórico completo na Pro) ou criar um ficheiro completo de cópia de segurança JSON."
+            }
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "intro": "Ajuda com a remoção de fundo gratuita, quadro de conjuntos, mala de viagem e cópias de segurança do guarda-roupa.",
+      "groups": [
+        {
+          "title": "Remoção de fundo e Guarda-roupa",
+          "items": [
+            {
+              "q": "Porque é que o recorte de uma peça incluiu parte do fundo?",
+              "a": "Estenda a peça numa superfície lisa e contrastante (como um lençol branco ou chão de madeira) com luz indireta brilhante. Pode tocar em «Usar original» a qualquer momento, se preferir."
+            },
+            {
+              "q": "Como edito um conjunto no Quadro?",
+              "a": "Abra Conjuntos, toque num conjunto e escolha Editar quadro. Arraste para mover, faça pinça para redimensionar ou rodar e utilize Trazer para a frente / Enviar para trás para ordenar as camadas."
+            }
+          ]
+        },
+        {
+          "title": "Cópias de segurança e Compras",
+          "items": [
+            {
+              "q": "Como recupero algo se apagar por engano?",
+              "a": "Vá a Análises → ícone da roda dentada (Definições) → Repor a partir de cópia automática para recuar até à sua cópia local anterior, ou importe uma cópia de segurança JSON."
+            },
+            {
+              "q": "Como reponho o ClosetCraft Pro?",
+              "a": "Abra as Definições dentro da app e toque em «Repor compras» com o ID Apple que comprou a versão Pro Vitalícia ou Anual."
+            }
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "intro": "Ajuda com lembretes de testes gratuitos, digitalização de recibos, guias de cancelamento em 1 toque e restauro do Pro.",
+      "groups": [
+        {
+          "title": "Testes gratuitos e Guias de cancelamento",
+          "items": [
+            {
+              "q": "Porque é que a Kanso me lembrou 24 horas antes da data de fim do teste?",
+              "a": "A Apple App Store e a maioria dos fornecedores exigem o cancelamento pelo menos 24 horas antes da hora de renovação para não lhe ser cobrado."
+            },
+            {
+              "q": "Como afetam as subscrições canceladas o limite de 5 itens gratuitos?",
+              "a": "Apenas as subscrições ativas e os testes gratuitos ativos contam para as 5 vagas gratuitas. Assim que marcar um item como cancelado, a respetiva vaga fica livre de imediato."
+            }
+          ]
+        },
+        {
+          "title": "Leitura de recibos e Compras",
+          "items": [
+            {
+              "q": "Como digitalizo um recibo ou uma captura de ecrã das Subscrições da Apple?",
+              "a": "Toque em «+» e depois em «Digitalizar recibo / captura de ecrã» no topo de Adição rápida. Escolha uma fotografia ou tire uma foto e confirme o preço, o ciclo e a data extraídos."
+            },
+            {
+              "q": "Como reponho o Kanso Pro?",
+              "a": "Abra as Definições → Repor compras com sessão iniciada no ID Apple utilizado na compra."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

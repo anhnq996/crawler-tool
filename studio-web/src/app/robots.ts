@@ -24,12 +24,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: ['/', '/llms.txt', '/llms-full.txt', '/ai-catalog.json', '/feed.xml'],
-        disallow: ['/api/', '/components'],
+        disallow: ['/api/', '/components', '/*/components'],
       },
       ...AI_AND_SEARCH_BOTS.map((userAgent) => ({
         userAgent,
         allow: ['/', '/llms.txt', '/llms-full.txt', '/ai-catalog.json', '/feed.xml'],
-        disallow: ['/api/', '/components'],
+        disallow: ['/api/', '/components', '/*/components'],
       })),
     ],
     sitemap: 'https://helpfulbench.com/sitemap.xml',

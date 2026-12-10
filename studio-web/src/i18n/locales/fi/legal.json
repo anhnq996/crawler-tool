@@ -1,0 +1,253 @@
+{
+  "privacy": {
+    "pulselog": {
+      "updated": "1. joulukuuta 2026",
+      "summary": [
+        "Henkilötietoja ei kerätä",
+        "Ei mainoksia tai analytiikka-SDK:ita",
+        "Lukemat pysyvät iPhonessasi"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Keräämämme tiedot",
+          "body": [
+            "PulseLog ei vaadi tiliä, sähköpostiosoitetta tai kirjautumista. Emme ylläpidä palvelimia, jotka tallentaisivat verenpainelukemiasi, sykemerkintöjäsi, lääkityksiäsi, muistiinpanojasi tai perheprofiilejasi.",
+            "Kaikki lukemat ja profiilitiedot tallennetaan paikallisesti iPhonellesi Apple SwiftDatan avulla."
+          ]
+        },
+        {
+          "id": "apple-health",
+          "title": "2. Apple Health -tiedot",
+          "body": [
+            "Apple Health -integraatio on oletuksena pois päältä. Jos päätät ottaa kaksisuuntaisen synkronoinnin käyttöön Asetuksissa, PulseLog lukee ja kirjoittaa verenpaine- ja sykenäytteitä suoraan Apple HealthKitin kanssa laitteellasi.",
+            "Terveystietoja ei koskaan käytetä mainontaan tai analytiikkaan eikä jaeta kolmansille osapuolille."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "3. Kamera ja kuvakirjasto (mittarin tekstintunnistus)",
+          "body": [
+            "Kun skannaat verenpainemittarin näytön, kuvankäsittely tapahtuu 100 % laitteella Apple Visionin avulla. Mittaristasi otetut kuvat käsitellään muistissa numeroiden lukemiseksi, eikä niitä koskaan ladata tai säilytetä ulkoisilla palvelimilla."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Ostot ja varmuuskopiot",
+          "body": [
+            "Sovelluksen sisäiset ostot (PulseLog Pro Elinikäinen tai Vuositilaus) käsitellään kokonaan Apple StoreKitin kautta. Emme koskaan näe maksukorttisi tietoja.",
+            "Jos viet lääkärin PDF-raportin, CSV-tiedoston tai JSON-varmuuskopion, tiedosto siirtyy vain sinne, minne sen itse lähetät iOS:n jakoikkunan kautta."
+          ]
+        },
+        {
+          "id": "medical-note",
+          "title": "5. Huomautus lääkintäapuvälineestä",
+          "body": [
+            "PulseLog on henkilökohtainen lokikirja validoidulla olkavarsimittarilla mitatuille lukemille. Se ei mittaa verenpainetta puhelimen kameralla eikä anna lääketieteellisiä diagnooseja."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "6. Yhteydenotto",
+          "body": [
+            "Kysyttävää tietosuojasta? Lähetä sähköpostia osoitteeseen support@helpfulbench.com, niin vastaamme 2 arkipäivän kuluessa."
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "updated": "1. joulukuuta 2026",
+      "summary": [
+        "Vaatekuvat pysyvät laitteella",
+        "Ei someseurantaa tai mainoksia",
+        "Paikalliset offline-varmuuskopiot"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Keräämämme tiedot",
+          "body": [
+            "ClosetCraft ei vaadi tilin luomista lainkaan eikä kerää henkilökohtaisia profiilitietoja, analytiikkatapahtumia tai mainostunnisteita.",
+            "Vaateluettelosi, leikekuvasi, asusi, käyttökalenterisi ja matkapakkauslistasi pysyvät paikallisesti iPhonessasi."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "2. Kuvat ja laitekohtainen taustan poisto",
+          "body": [
+            "Vaatteiden leikkauskäsittely toimii suoraan iPhonessasi Apple Visionin (VNGenerateForegroundInstanceMaskRequest) avulla. Kuvia ei koskaan ladata pilvipalvelimille tai ulkoisiin tekoälyrajapintoihin."
+          ]
+        },
+        {
+          "id": "backups",
+          "title": "3. Automaattiset paikalliset vedokset ja viennit",
+          "body": [
+            "ClosetCraft ylläpitää laitteella kiertäviä paikallisia palautusvedoksia vahingossa tapahtuvan tietojen menetyksen estämiseksi. CSV-viennit ja JSON-varmuuskopiot luodaan paikallisesti ja tallennetaan vain valitsemaasi paikkaan."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Ostot",
+          "body": [
+            "ClosetCraft Pro (Elinikäinen tai Vuositilaus) käsitellään turvallisesti Apple App Storen / StoreKit 2:n kautta, ja elinikäiseen versioon sisältyy valinnainen Family Sharing."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Yhteydenotto",
+          "body": [
+            "Tarvitsetko apua tietojesi tai varmuuskopioidesi kanssa? Lähetä sähköpostia osoitteeseen support@helpfulbench.com."
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "updated": "1. joulukuuta 2026",
+      "summary": [
+        "Nolla pankkitunnusta",
+        "Nolla mainosta tai seurainta",
+        "Kuittiskannaukset pysyvät laitteella"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Keräämämme tiedot",
+          "body": [
+            "Kanso ei koskaan yhdisty pankkiisi, ei koskaan kysy korttitietoja eikä koskaan vaadi tiliä. Tilauksesi, ilmaiset kokeilusi, hintasi ja säästöhistoriasi tallennetaan paikallisesti iPhonellesi."
+          ]
+        },
+        {
+          "id": "receipt-scan",
+          "title": "2. Kuitti- ja kuvakaappausskanneri",
+          "body": [
+            "Kun skannaat App Store -kuvakaappauksen tai kuitin, tekstintunnistus toimii 100 % paikallisesti iPhonessasi Apple Vision OCR:n avulla. Kuittikuvia ei ladata minnekään."
+          ]
+        },
+        {
+          "id": "notifications",
+          "title": "3. Ilmoitukset",
+          "body": [
+            "Kokeilu- ja uusimishälytykset ajastetaan paikallisesti laitteellasi iOS UserNotifications -toiminnolla — yksikään etäpalvelin ei vastaanota tilauslistaasi."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Ostot ja viennit",
+          "body": [
+            "Kanso Pro -ostot käsitellään yksinomaan Apple StoreKitin kautta. CSV- ja JSON-viennit luodaan laitteella, kun käynnistät ne."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Yhteydenotto",
+          "body": [
+            "Kysymyksiä tai tietosuojapyyntöjä? Lähetä sähköpostia osoitteeseen support@helpfulbench.com."
+          ]
+        }
+      ]
+    }
+  },
+  "support": {
+    "pulselog": {
+      "intro": "Apua mittarin skannaukseen, lääkärin PDF-raportteihin, Apple Health -synkronointiin ja Pro-ostojen palauttamiseen.",
+      "groups": [
+        {
+          "title": "Aloittaminen ja skannaus",
+          "items": [
+            {
+              "q": "Miten skannaan verenpainemittarini?",
+              "a": "Napauta ”+ Log”, vaihda kohtaan ”Scan Monitor” ja sovita LCD-numerot kehyksen sisään hyvässä valaistuksessa. Tarkista aina tunnistetut SYS-, DIA- ja Pulse-arvot ennen Tallenna-napautusta."
+            },
+            {
+              "q": "Voiko PulseLog mitata verenpaineen sormella kameran päältä?",
+              "a": "Ei. Mikään iPhonen kamera tai optinen sensori ei pysty mittaamaan verenpainetta luotettavasti. PulseLog kirjaa lukemia fyysisestä mansettimittarista."
+            },
+            {
+              "q": "Miten vaihdan kielen vietnamiksi?",
+              "a": "Avaa PulseLogissa Asetukset → Kieli ja vaihda heti vaihtoehtojen System Default, English ja Tiếng Việt välillä ilman uudelleenkäynnistystä."
+            }
+          ]
+        },
+        {
+          "title": "Raportit, HealthKit ja ostot",
+          "items": [
+            {
+              "q": "Miten luon lääkärin PDF-raportin?",
+              "a": "Siirry Historia-välilehdelle, napauta ”Create Report” Lääkärin raportti -kortista, valitse aikaväli (7 pv, 30 pv, 90 pv tai mukautettu) ja jaa AirDropilla, sähköpostilla tai tulosta."
+            },
+            {
+              "q": "Miten palautan Pro-ostoni uudessa iPhonessa?",
+              "a": "Avaa Asetukset → napauta ”Restore Purchases” ollessasi kirjautuneena samalla Apple ID:llä, jota käytit alun perin. Tiliä tai kirjautumista ei tarvita."
+            },
+            {
+              "q": "Miten vien tai varmuuskopioin lukemani?",
+              "a": "Avaa Asetukset → Tiedot ja varmuuskopiointi. Voit viedä CSV-tiedoston (viimeiset 30 päivää ilmaisversiossa, koko historia Prossa) tai luoda täyden JSON-varmuuskopiotiedoston."
+            }
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "intro": "Apua ilmaiseen taustan poistoon, asupohjaan, matkapakkaukseen ja vaatekaapin varmuuskopioihin.",
+      "groups": [
+        {
+          "title": "Taustan poisto ja vaatekaappi",
+          "items": [
+            {
+              "q": "Miksi vaatteen leikkeeseen jäi mukaan osa taustaa?",
+              "a": "Aseta vaate tasaisesti kontrastiselle yksiväriselle pinnalle (kuten valkoiselle lakanalle tai puulattialle) kirkkaassa epäsuorassa valossa. Voit halutessasi napauttaa ”Use Original” milloin tahansa."
+            },
+            {
+              "q": "Miten muokkaan asua asupohjalla?",
+              "a": "Avaa Asut, napauta asua ja valitse Edit Canvas. Vedä siirtääksesi, nipistä muuttaaksesi kokoa tai kiertääksesi ja käytä Bring Forward / Send Back -valintoja vaatteiden kerrostamiseen."
+            }
+          ]
+        },
+        {
+          "title": "Varmuuskopiot ja ostot",
+          "items": [
+            {
+              "q": "Miten palautan tiedot, jos poistin jotain vahingossa?",
+              "a": "Siirry kohtaan Näkymät → rataskuvake (Asetukset) → Restore from Automatic Snapshot palataksesi edelliseen paikalliseen vedokseen, tai tuo JSON-varmuuskopio."
+            },
+            {
+              "q": "Miten palautan ClosetCraft Pron?",
+              "a": "Avaa Asetukset sovelluksen sisällä ja napauta ”Restore Purchases” käyttäen Apple ID:tä, jolla ostit Elinikäisen tai Vuositilaus-Pron."
+            }
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "intro": "Apua kokeilumuistutuksiin, kuittien skannaukseen, 1 napautuksen peruutusoppaisiin ja Pron palauttamiseen.",
+      "groups": [
+        {
+          "title": "Kokeilut ja peruutusoppaat",
+          "items": [
+            {
+              "q": "Miksi Kanso muistutti minua 24 tuntia ennen kokeilun päättymispäivää?",
+              "a": "Apple App Store ja useimmat tilauspalvelut vaativat peruuttamista vähintään 24 tuntia ennen uusimishetkeä, jotta sinulta ei veloiteta."
+            },
+            {
+              "q": "Miten peruutetut tilaukset vaikuttavat ilmaisversion 5 kohteen rajaan?",
+              "a": "Vain aktiiviset tilaukset ja aktiiviset ilmaiset kokeilut lasketaan mukaan 5 ilmaiseen paikkaan. Kun merkitset kohteen peruutetuksi, sen paikka vapautuu välittömästi."
+            }
+          ]
+        },
+        {
+          "title": "Kuittiskannaus ja ostot",
+          "items": [
+            {
+              "q": "Miten skannaan kuitin tai Apple-tilausten kuvakaappauksen?",
+              "a": "Napauta ”+” ja napauta sitten ”Scan Receipt / Screenshot” Pikalisäyksen yläreunasta. Valitse kuva tai ota valokuva ja tarkista poimittu hinta, laskutusväli ja päivämäärä."
+            },
+            {
+              "q": "Miten palautan Kanso Pron?",
+              "a": "Avaa Asetukset → Restore Purchases ollessasi kirjautuneena Apple ID:hen, jota käytit ostossa."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

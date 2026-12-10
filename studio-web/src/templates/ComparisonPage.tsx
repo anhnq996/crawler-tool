@@ -13,6 +13,9 @@ import ProsCons, { type ProsConsEntry } from '../components/compare/ProsCons'
 import MigrationSteps, { type MigrationStep } from '../components/compare/MigrationSteps'
 import Methodology, { type MethodologyContent } from '../components/compare/Methodology'
 import type { Competitor } from '../components/compare/Contender'
+import { DEFAULT_LOCALE, getLanguageOption, type Locale } from '@/i18n/config'
+import type { UiMessages } from '@/i18n/I18nProvider'
+import enUi from '@/i18n/locales/en/ui.json'
 
 /** Builds the standard H1: "Best {A} Alternative in {year} — No Ads, Pay Once". */
 export const comparisonTitle = (competitors: string[], year: number, promise = 'No Ads, Pay Once') =>
@@ -47,16 +50,26 @@ function Block({ id, title, intro, children }: { id: string; title: string; intr
   )
 }
 
-export default function ComparisonPage({ content: c }: { content: ComparisonContent }) {
+export default function ComparisonPage({
+  content: c,
+  locale = DEFAULT_LOCALE,
+  ui = enUi,
+}: {
+  content: ComparisonContent
+  locale?: Locale
+  ui?: UiMessages
+}) {
   const toc = [
-    { id: 'verdict', label: 'The short verdict' },
+    { id: 'verdict', label: ui.common.shortVerdict },
     { id: 'comparison', label: c.table.title },
     c.whoShouldSwitch && { id: 'who-should-switch', label: c.whoShouldSwitch.title },
     c.prosCons && { id: 'pros-cons', label: c.prosCons.title },
     c.migration && { id: 'how-to-switch', label: c.migration.title },
-    c.methodology && { id: 'methodology', label: 'How we compared' },
-    c.faq && { id: 'faq', label: 'FAQ' },
+    c.methodology && { id: 'methodology', label: ui.common.howWeCompared },
+    c.faq && { id: 'faq', label: ui.common.faqTitle },
   ].filter(Boolean) as { id: string; label: string }[]
+
+  const langOpt = getLanguageOption(locale)
 
   const schema = [
     {
@@ -65,6 +78,7 @@ export default function ComparisonPage({ content: c }: { content: ComparisonCont
       headline: c.hero.title,
       description: c.seo.description,
       dateModified: c.hero.updated.iso,
+      inLanguage: langOpt.hreflang,
       author: { '@type': 'Organization', name: 'HelpfulBench' },
       publisher: { '@type': 'Organization', name: 'HelpfulBench' },
       mainEntityOfPage: c.seo.canonical,
@@ -73,6 +87,7 @@ export default function ComparisonPage({ content: c }: { content: ComparisonCont
       '@context': 'https://schema.org',
       '@type': 'HowTo',
       name: c.migration.title,
+      inLanguage: langOpt.hreflang,
       step: c.migration.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.body })),
     },
   ].filter(Boolean)
@@ -97,32 +112,39 @@ export default function ComparisonPage({ content: c }: { content: ComparisonCont
       <Header current="Compare" />
 
       <main>
-        <CompareHero app={c.app} competitors={c.competitors} breadcrumb={c.breadcrumb} {...c.hero} />
+        <CompareHero app={c.app} competitors={c.competitors} breadcrumb={c.breadcrumb} {...c.hero} ui={ui} />
 
         <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-12 @3xl:px-10 @3xl:py-20 @5xl:grid-cols-[230px_minmax(0,1fr)] @5xl:gap-16">
           <aside className="@5xl:sticky @5xl:top-28 @5xl:self-start">
-            <nav aria-label="On this page" className="hidden @5xl:block">
-              <p className="mb-3 px-3 text-[12px] font-semibold tracking-[0.08em] text-ink uppercase">On this page</p>
+            <nav aria-label={ui.common.onThisPage} className="hidden @5xl:block">
+              <p className="mb-3 px-3 text-[12px] font-semibold tracking-[0.08em] text-ink uppercase">{ui.common.onThisPage}</p>
               <TocLinks />
             </nav>
             <details className="group rounded-2xl bg-white ring-1 ring-line @5xl:hidden">
               <summary className="flex cursor-pointer items-center justify-between px-5 py-4 text-[15px] font-medium text-ink">
-                On this page
+                {ui.common.onThisPage}
                 <span aria-hidden className="text-ink-muted transition-transform group-open:rotate-45">
                   +
                 </span>
               </summary>
-              <nav aria-label="On this page" className="border-t border-line p-2">
+              <nav aria-label={ui.common.onThisPage} className="border-t border-line p-2">
                 <TocLinks />
               </nav>
             </details>
           </aside>
 
           <article className="@container flex max-w-[820px] min-w-0 flex-col gap-16 @3xl:gap-20">
-            <VerdictBox id="verdict" content={c.verdict} />
+            <VerdictBox id="verdict" content={c.verdict} ui={ui} />
 
             <Block id="comparison" title={c.table.title} intro={c.table.intro}>
-              <ComparisonTable caption={c.table.caption} columns={c.table.columns} rows={c.table.rows} accent={c.app.accent} accentSoft={c.app.accentSoft} />
+              <ComparisonTable
+                caption={c.table.caption}
+                columns={c.table.columns}
+                rows={c.table.rows}
+                accent={c.app.accent}
+                accentSoft={c.app.accentSoft}
+                payOnceLabel={ui.common.payOnce}
+              />
               {c.table.footnote && <p className="mt-4 text-[13px] leading-relaxed text-ink-muted">{c.table.footnote}</p>}
             </Block>
 
@@ -134,7 +156,7 @@ export default function ComparisonPage({ content: c }: { content: ComparisonCont
 
             {c.prosCons && (
               <Block id="pros-cons" title={c.prosCons.title} intro={c.prosCons.intro}>
-                <ProsCons entries={c.prosCons.entries} />
+                <ProsCons entries={c.prosCons.entries} ui={ui} />
               </Block>
             )}
 
@@ -144,7 +166,7 @@ export default function ComparisonPage({ content: c }: { content: ComparisonCont
               </Block>
             )}
 
-            {c.methodology && <Methodology id="methodology" content={c.methodology} />}
+            {c.methodology && <Methodology id="methodology" content={c.methodology} ui={ui} />}
 
             {c.faq && <FaqAccordion id="faq" flush title={c.faq.title} items={c.faq.items} />}
           </article>
@@ -160,11 +182,13 @@ export default function ComparisonPage({ content: c }: { content: ComparisonCont
             appStoreUrl={c.app.appStoreUrl}
             accent={c.app.accent}
             accentSoft={c.app.accentSoft}
+            locale={locale}
+            ui={ui}
           />
         </div>
       </main>
 
-      <Footer disclaimer={c.trademarkNote ? { title: 'Trademarks.', body: c.trademarkNote } : undefined} />
+      <Footer disclaimer={c.trademarkNote ? { title: ui.common.trademarksTitle, body: c.trademarkNote } : undefined} locale={locale} ui={ui} />
     </div>
   )
 }

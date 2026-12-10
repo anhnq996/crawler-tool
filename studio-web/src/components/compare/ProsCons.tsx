@@ -1,10 +1,12 @@
 import { CheckIcon, MinusIcon } from '../Icons'
 import { ContenderName, type Competitor } from './Contender'
 import type { AppInfo } from '../data'
+import type { UiMessages } from '@/i18n/I18nProvider'
+import enUi from '@/i18n/locales/en/ui.json'
 
 export type ProsConsEntry = { app?: AppInfo; competitor?: Competitor; bestFor: string; pros: string[]; cons: string[] }
 
-export default function ProsCons({ entries }: { entries: ProsConsEntry[] }) {
+export default function ProsCons({ entries, ui = enUi }: { entries: ProsConsEntry[]; ui?: UiMessages }) {
   return (
     <ul className="space-y-4">
       {entries.map((e) => {
@@ -16,12 +18,12 @@ export default function ProsCons({ entries }: { entries: ProsConsEntry[] }) {
                 <ContenderName app={e.app} competitor={e.competitor} />
               </h3>
               <p className="text-[14px] text-ink-muted">
-                <span className="font-medium text-ink-soft">Best for:</span> {e.bestFor}
+                <span className="font-medium text-ink-soft">{ui.common.bestFor}</span> {e.bestFor}
               </p>
             </div>
             <div className="mt-6 grid gap-6 border-t border-line pt-6 @xl:grid-cols-2">
               <div>
-                <h4 className="text-[13px] font-semibold tracking-[0.06em] text-ink uppercase">Pros</h4>
+                <h4 className="text-[13px] font-semibold tracking-[0.06em] text-ink uppercase">{ui.common.pros}</h4>
                 <ul className="mt-3 space-y-2.5">
                   {e.pros.map((p) => (
                     <li key={p} className="flex gap-2.5 text-[15px] leading-relaxed text-ink">
@@ -32,7 +34,7 @@ export default function ProsCons({ entries }: { entries: ProsConsEntry[] }) {
                 </ul>
               </div>
               <div>
-                <h4 className="text-[13px] font-semibold tracking-[0.06em] text-ink uppercase">Cons</h4>
+                <h4 className="text-[13px] font-semibold tracking-[0.06em] text-ink uppercase">{ui.common.cons}</h4>
                 <ul className="mt-3 space-y-2.5">
                   {e.cons.map((c) => (
                     <li key={c} className="flex gap-2.5 text-[15px] leading-relaxed text-ink-soft">

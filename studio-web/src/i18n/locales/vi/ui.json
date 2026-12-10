@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "defaultTitle": "HelpfulBench — Ứng dụng iOS nhẹ nhàng, riêng tư, trả phí một lần",
+    "titleTemplate": "%s | HelpfulBench",
+    "description": "HelpfulBench tạo ra các ứng dụng iPhone nhẹ nhàng, riêng tư: PulseLog, ClosetCraft và Kanso. Không quảng cáo, không cần tài khoản, dữ liệu lưu trên thiết bị và trả phí một lần."
+  },
+  "nav": {
+    "apps": "Ứng dụng",
+    "freeTools": "Công cụ miễn phí",
+    "blog": "Blog",
+    "compare": "So sánh",
+    "getTheApps": "Tải ứng dụng",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu",
+    "homeAria": "Trang chủ HelpfulBench",
+    "primaryAria": "Điều hướng chính",
+    "primaryMobileAria": "Điều hướng di động chính"
+  },
+  "lang": {
+    "switchLabel": "Ngôn ngữ",
+    "searchPlaceholder": "Tìm ngôn ngữ…",
+    "noResults": "Không có ngôn ngữ phù hợp",
+    "countLabel": "{count} ngôn ngữ"
+  },
+  "common": {
+    "home": "Trang chủ",
+    "apps": "Ứng dụng",
+    "freeTools": "Công cụ miễn phí",
+    "blog": "Blog",
+    "compare": "So sánh",
+    "about": "Giới thiệu",
+    "privacy": "Quyền riêng tư",
+    "pressKit": "Bộ tư liệu báo chí",
+    "contact": "Liên hệ",
+    "components": "Thành phần",
+    "support": "Hỗ trợ",
+    "breadcrumbAria": "Đường dẫn",
+    "learnMore": "Tìm hiểu thêm",
+    "learnMoreAbout": "về {name}",
+    "allApps": "Tất cả ứng dụng",
+    "allFreeTools": "Tất cả công cụ miễn phí",
+    "allPosts": "Tất cả bài viết",
+    "allComparisons": "Tất cả bài so sánh",
+    "updated": "Cập nhật {date}",
+    "fromApp": "Từ {name}",
+    "freeToolFrom": "Công cụ miễn phí từ {name}",
+    "appForIphone": "{name} cho iPhone",
+    "appPrivacyPolicy": "Chính sách quyền riêng tư {name}",
+    "appSupportFaq": "Hỗ trợ & Câu hỏi thường gặp {name}",
+    "appSupport": "Hỗ trợ {name}",
+    "backToApp": "Quay lại {name}",
+    "visitAppSupport": "Truy cập trang hỗ trợ {name}",
+    "readAppPrivacy": "Đọc chính sách quyền riêng tư {name}",
+    "faqBackupRestore": "Câu hỏi thường gặp, sao lưu & khôi phục",
+    "onThisPage": "Trên trang này",
+    "contents": "Nội dung",
+    "faqTitle": "Câu hỏi thường gặp",
+    "moreFromBlog": "Thêm từ blog",
+    "moreFreeTools": "Thêm công cụ miễn phí",
+    "byHelpfulBench": "Bởi HelpfulBench",
+    "published": "Đã xuất bản",
+    "lastUpdated": "Cập nhật lần cuối: {date}",
+    "freeProOnce": "Miễn phí · Pro trả 1 lần",
+    "payOnce": "Trả phí một lần",
+    "familySharing": "Family Sharing",
+    "downloadOnThe": "Tải về trên",
+    "appStore": "App Store",
+    "noAds": "Không quảng cáo",
+    "noAccount": "Không tài khoản",
+    "onDevice": "Trên thiết bị",
+    "dataStaysOnDevice": "Dữ liệu lưu trên thiết bị",
+    "principlesAria": "Nguyên tắc của {name}",
+    "disclaimerAria": "Tuyên bố miễn trừ",
+    "resourcesAria": "Tài nguyên của {name}",
+    "getAppAria": "Tải {name}",
+    "bestFor": "Phù hợp nhất cho:",
+    "pros": "Ưu điểm",
+    "cons": "Nhược điểm",
+    "trademarksTitle": "Nhãn hiệu.",
+    "shortVerdict": "Kết luận nhanh",
+    "tldr": "TL;DR",
+    "howWeCompared": "Cách chúng tôi so sánh",
+    "lastReviewed": "Rà soát lần cuối",
+    "method": "Phương pháp",
+    "disclosure": "Công bố minh bạch",
+    "sources": "Nguồn tham khảo",
+    "spottedOutOfDate": "Phát hiện thông tin đã cũ?",
+    "theProblem": "Vấn đề",
+    "theFix": "Giải pháp",
+    "prevScreenshots": "Ảnh chụp màn hình trước",
+    "nextScreenshots": "Ảnh chụp màn hình tiếp theo",
+    "screenshotPosition": "Vị trí ảnh chụp màn hình",
+    "goToScreenshot": "Chuyển đến ảnh chụp màn hình {index}: {title}",
+    "allCategories": "Tất cả",
+    "originalInEnglish": "Bài viết bằng tiếng Anh",
+    "filterPostsAria": "Lọc bài viết theo danh mục",
+    "ratingsCount": "{count} lượt đánh giá",
+    "ratedOutOfFive": "Đạt {rating} trên 5",
+    "ratedOutOfFiveCount": "Đạt {rating} trên 5 từ {count} lượt đánh giá trên App Store",
+    "whatThisMeans": "Ý nghĩa của kết quả này",
+    "vs": "so với",
+    "iosMinVersion": "iPhone (iOS 17 trở lên)",
+    "freePlusLifetime": "Miễn phí + Pro trọn đời {price}",
+    "accentLabel": "Màu nhấn {accent}",
+    "categoryLabels": {
+      "Health": "Sức khỏe",
+      "Lifestyle": "Lối sống",
+      "Finance": "Tài chính",
+      "Money": "Tiền bạc",
+      "Style": "Phong cách"
+    }
+  },
+  "footer": {
+    "tagline": "Ứng dụng iOS nhẹ nhàng, riêng tư, trả phí một lần. Không quảng cáo, không tài khoản và dữ liệu không bao giờ rời khỏi thiết bị của bạn.",
+    "columns": {
+      "apps": "Ứng dụng",
+      "freeTools": "Công cụ miễn phí",
+      "compare": "So sánh",
+      "studio": "Studio"
+    },
+    "allTools": "Tất cả công cụ",
+    "allComparisons": "Tất cả bài so sánh",
+    "compareLinks": {
+      "kanso": "Giải pháp thay thế Bobby & Rocket Money",
+      "pulselog": "PulseLog so với các ứng dụng sức khỏe đám mây",
+      "closetcraft": "ClosetCraft so với các ứng dụng tủ đồ trả phí định kỳ"
+    },
+    "copyright": "© 2026 HelpfulBench. Độc lập và tự chủ tài chính.",
+    "noTrackers": "Trang web này không dùng trình theo dõi hay cookie bên thứ ba."
+  },
+  "brandValues": {
+    "ads": {
+      "title": "Không quảng cáo, mãi mãi",
+      "body": "Không gì tranh giành sự chú ý của bạn. Chính ứng dụng là toàn bộ sản phẩm."
+    },
+    "account": {
+      "title": "Không cần tài khoản",
+      "body": "Mở ứng dụng và bắt đầu ngay. Không email, không mật khẩu, không rào cản đăng ký."
+    },
+    "device": {
+      "title": "Dữ liệu lưu trên thiết bị",
+      "body": "Mọi dữ liệu của bạn nằm trên iPhone. Chúng tôi không bao giờ xem, bán hay đồng bộ dữ liệu đó."
+    },
+    "price": {
+      "title": "Trả phí một lần",
+      "body": "Một mức giá minh bạch. Không gói đăng ký định kỳ, không dùng thử âm thầm gia hạn."
+    }
+  },
+  "apps": {
+    "pulselog": {
+      "category": "Sức khỏe",
+      "short": "Nhật ký huyết áp",
+      "tagline": "Ghi huyết áp chỉ trong vài giây và xem xu hướng để bác sĩ dễ theo dõi.",
+      "description": "Lưu chỉ số đo, thêm ghi chú và xuất file PDF gọn gàng cho buổi khám. Mọi thứ được lưu trên iPhone của bạn, không bao giờ gửi lên máy chủ."
+    },
+    "closetcraft": {
+      "category": "Lối sống",
+      "short": "Tủ đồ số & lên đồ mỗi ngày",
+      "tagline": "Biến quần áo bạn đang có thành những bộ trang phục thực sự muốn mặc.",
+      "description": "Số hóa tủ quần áo, phối đồ nhanh và tìm lại những món đồ bị lãng quên. Tủ đồ của bạn luôn riêng tư."
+    },
+    "kanso": {
+      "category": "Tài chính",
+      "short": "Theo dõi gói đăng ký & dùng thử",
+      "tagline": "Nhắc mọi lần gia hạn và gói dùng thử trước khi bạn bị trừ tiền.",
+      "description": "Thêm gói đăng ký thủ công, nhận nhắc nhở trước mỗi kỳ gia hạn và xem bạn tiết kiệm được bao nhiêu khi hủy. Không cần đăng nhập ngân hàng.",
+      "highlightLabel": "Theo dõi tiền tiết kiệm"
+    }
+  },
+  "toolsMeta": {
+    "blood-pressure-chart": {
+      "title": "Bảng huyết áp & kiểm tra phân loại",
+      "body": "Xem chỉ số đo thuộc mức nào với các ngưỡng giải thích dễ hiểu."
+    },
+    "subscription-cost-calculator": {
+      "title": "Công cụ tính chi phí gói đăng ký",
+      "body": "Cộng tổng số tiền thực tế bạn đang chi cho các gói đăng ký mỗi năm."
+    },
+    "free-trial-end-date": {
+      "title": "Công cụ tính ngày kết thúc dùng thử",
+      "body": "Tìm đúng ngày gói dùng thử chuyển sang tính phí và thời điểm nên hủy."
+    },
+    "cost-per-wear-calculator": {
+      "title": "Công cụ tính chi phí mỗi lần mặc",
+      "body": "Tính xem món đồ nào trong tủ thực sự xứng đáng với số tiền bỏ ra."
+    }
+  },
+  "home": {
+    "seo": {
+      "title": "HelpfulBench: ứng dụng iOS nhẹ nhàng, riêng tư, trả phí một lần",
+      "description": "HelpfulBench tạo ra các ứng dụng iPhone nhẹ nhàng, riêng tư: PulseLog, ClosetCraft và Kanso. Không quảng cáo, không cần tài khoản, dữ liệu lưu trên thiết bị và trả phí một lần."
+    },
+    "heroBadge": "Studio iOS độc lập",
+    "heroTitle": "Ứng dụng nhẹ nhàng, riêng tư và tôn trọng bạn",
+    "heroSubtitle": "Không quảng cáo. Không tài khoản. Trả phí một lần.",
+    "seeOurApps": "Xem các ứng dụng",
+    "whyWeBuild": "Vì sao chúng tôi làm theo cách này",
+    "appsSection": {
+      "eyebrow": "Ứng dụng của chúng tôi",
+      "title": "Ba ứng dụng nhỏ gọn cho những việc hằng ngày",
+      "intro": "Mỗi ứng dụng làm tốt một việc duy nhất, hoạt động ngoại tuyến và có giá thấp hơn vài tháng tiền thuê bao của hầu hết ứng dụng khác.",
+      "action": "Tất cả ứng dụng"
+    },
+    "whySection": {
+      "eyebrow": "Vì sao chọn ứng dụng của chúng tôi",
+      "title": "Phần mềm gọn gàng, không làm phiền bạn",
+      "intro": "Ba lời hứa đằng sau mọi sản phẩm chúng tôi tạo ra.",
+      "pillars": [
+        {
+          "title": "Riêng tư từ thiết kế",
+          "body": "Dữ liệu của bạn nằm gọn trên iPhone. Không cần tạo tài khoản và không có máy chủ nào của chúng tôi từng chạm vào dữ liệu đó.",
+          "points": ["Không đăng ký hay email", "Không công cụ phân tích hay theo dõi", "Tùy chọn khóa Face ID"]
+        },
+        {
+          "title": "Trả phí một lần",
+          "body": "Một mức giá minh bạch trên App Store. Mọi bản cập nhật đều được bao gồm, có bản dùng miễn phí và tùy chọn Pro trọn đời.",
+          "points": ["Hỗ trợ Family Sharing", "Cập nhật miễn phí trọn đời", "Không ép đăng ký định kỳ"]
+        },
+        {
+          "title": "Giải quyết vấn đề có thật",
+          "body": "Mỗi ứng dụng bắt nguồn từ một sự bất tiện hằng ngày mà chúng tôi đọc thấy trong hàng nghìn đánh giá người dùng, rồi tập trung giải quyết triệt để đúng việc đó.",
+          "points": ["Ghi chép trong vài giây", "Hoạt động hoàn toàn ngoại tuyến", "Xuất dữ liệu bất cứ lúc nào"]
+        }
+      ]
+    },
+    "toolsSection": {
+      "eyebrow": "Công cụ miễn phí",
+      "title": "Công cụ tiện ích chạy ngay trên trình duyệt",
+      "intro": "Các bảng tra cứu và công cụ tính nhanh về sức khỏe, tiền bạc và tủ đồ. Không cần đăng ký, không lưu dữ liệu.",
+      "action": "Tất cả công cụ miễn phí"
+    },
+    "blogSection": {
+      "eyebrow": "Từ blog",
+      "title": "Ghi chép về sức khỏe, tiền bạc và sống tinh gọn",
+      "action": "Tất cả bài viết"
+    }
+  },
+  "appsPage": {
+    "seo": {
+      "title": "Ứng dụng iPhone của chúng tôi — PulseLog, ClosetCraft & Kanso",
+      "description": "Khám phá tất cả ứng dụng iPhone nhẹ nhàng, riêng tư của HelpfulBench: nhật ký huyết áp PulseLog, tủ đồ số ClosetCraft và trình theo dõi gói đăng ký Kanso."
+    },
+    "eyebrow": "Ứng dụng iPhone",
+    "title": "Ba ứng dụng chuyên biệt, không quảng cáo và không tài khoản",
+    "intro": "Mỗi ứng dụng đều bắt đầu miễn phí để bạn thử theo thói quen thực tế, lưu toàn bộ dữ liệu trên iPhone và cho phép mở khóa Pro trọn đời chỉ với một lần trả phí.",
+    "standardsEyebrow": "Mỗi ứng dụng đều có",
+    "standardsTitle": "Cùng một tiêu chuẩn tĩnh lặng trong toàn studio",
+    "ctaTitle": "Chưa chắc mình cần công cụ nào trước?",
+    "ctaBody": "Hãy thử một trong các công cụ miễn phí trên trình duyệt — không đăng ký, không lưu dữ liệu.",
+    "ctaSecondary": "Xem công cụ miễn phí"
+  },
+  "toolsPage": {
+    "seo": {
+      "title": "Công cụ trình duyệt miễn phí — Tính toán Sức khỏe, Gói đăng ký & Tủ đồ",
+      "description": "Các công cụ tính tương tác miễn phí chạy hoàn toàn trong trình duyệt: kiểm tra phân loại huyết áp, tính chi phí gói đăng ký, tính ngày hết dùng thử và tính chi phí mỗi lần mặc."
+    },
+    "eyebrow": "Công cụ miễn phí",
+    "title": "Công cụ tính tiện lợi chạy ngay trong trình duyệt",
+    "intro": "Không cần đăng ký, không yêu cầu email và mọi thông tin bạn nhập đều không được lưu hay gửi tới máy chủ nào.",
+    "badges": ["Miễn phí 100%", "Không cần đăng ký", "Chạy ngoại tuyến trong trình duyệt"],
+    "ctaTitle": "Muốn mang các công cụ này theo bên mình?",
+    "ctaBody": "Các ứng dụng iPhone của chúng tôi có thêm nhắc nhở, lưu lịch sử ngoại tuyến và xuất báo cáo gọn gàng — không quảng cáo, không tài khoản.",
+    "ctaSecondary": "Xem tất cả ứng dụng"
+  },
+  "comparePage": {
+    "seo": {
+      "title": "So sánh ứng dụng — Hướng dẫn trung thực, không thiên vị tiếp thị liên kết",
+      "description": "So sánh trực tiếp PulseLog, ClosetCraft và Kanso với các ứng dụng sức khỏe đám mây, tủ đồ thu phí định kỳ và ứng dụng tài chính liên kết ngân hàng."
+    },
+    "eyebrow": "So sánh",
+    "title": "So sánh trung thực, kể cả khi bạn không nên chọn chúng tôi",
+    "intro": "Mỗi bài hướng dẫn đều trình bày rõ giá cả, quyền riêng tư, khả năng dùng ngoại tuyến và những trường hợp đối thủ thực sự phù hợp hơn.",
+    "ctaTitle": "Muốn tự mình trải nghiệm trực tiếp?",
+    "ctaBody": "Cả ba ứng dụng của HelpfulBench đều có gói miễn phí rộng rãi — hãy dùng thử trên iPhone mà không cần tài khoản.",
+    "ctaSecondary": "Xem các ứng dụng"
+  },
+  "blogPage": {
+    "seo": {
+      "title": "Blog — Ghi chép về Sức khỏe, Tiền bạc & Sống tinh gọn",
+      "description": "Các hướng dẫn thực tế, nhẹ nhàng từ HelpfulBench: đo huyết áp chính xác, rà soát gói đăng ký bị quên và xây dựng tủ đồ tối giản."
+    },
+    "eyebrow": "Blog",
+    "title": "Hướng dẫn & những ý tưởng bình dị",
+    "intro": "Checklist thực tế về theo dõi sức khỏe, cắt giảm gói đăng ký thừa và tận dụng tốt hơn tủ quần áo sẵn có.",
+    "ctaTitle": "Xây dựng xoay quanh thói quen hằng ngày",
+    "ctaBody": "Khám phá ba ứng dụng iPhone riêng tư của chúng tôi — không quảng cáo, không tài khoản, trả phí một lần.",
+    "ctaSecondary": "Xem các ứng dụng"
+  },
+  "aboutPage": {
+    "seo": {
+      "title": "Giới thiệu HelpfulBench — Cách chúng tôi làm ứng dụng",
+      "description": "HelpfulBench là một studio độc lập tạo ra các tiện ích iPhone nhẹ nhàng, ưu tiên lưu cục bộ, không quảng cáo, không ép tạo tài khoản và mở khóa Pro trả phí một lần."
+    },
+    "eyebrow": "Giới thiệu",
+    "title": "Chúng tôi làm phần mềm nhỏ gọn, tôn trọng sự tập trung của bạn",
+    "intro": "Mỗi ứng dụng HelpfulBench bắt đầu từ việc đọc hàng trăm đánh giá 1 sao và 2 sao của các tiện ích quen thuộc — nhật ký huyết áp, tủ đồ số và trình theo dõi gói đăng ký — để sửa đúng những điều người dùng đã quá mệt mỏi.",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Nghiên cứu phàn nàn thực tế",
+        "body": "Người dùng hiếm khi than phiền vì thiếu tính năng AI hào nhoáng. Họ khó chịu vì quảng cáo toàn màn hình, ép đăng ký tài khoản và khóa trả phí ngay cả những thao tác cơ bản."
+      },
+      {
+        "step": "02",
+        "title": "Giữ mọi thứ trên thiết bị",
+        "body": "Apple Vision, SwiftData và HealthKit cho phép chúng tôi chạy OCR, tách nền và phân tích trực tiếp trên iPhone mà không cần máy chủ."
+      },
+      {
+        "step": "03",
+        "title": "Quyền sở hữu minh bạch",
+        "body": "Bản miễn phí đủ rộng rãi để bạn kiểm nghiệm quy trình thực tế, đi kèm một lần mở khóa Pro trọn đời hỗ trợ Family Sharing."
+      }
+    ],
+    "promisesTitle": "Bốn cam kết của chúng tôi",
+    "appsTitle": "Các ứng dụng từ studio",
+    "ctaTitle": "Có câu hỏi hoặc góp ý?",
+    "ctaBody": "Chúng tôi là studio độc lập và tự đọc mọi tin nhắn gửi về.",
+    "ctaSecondary": "Liên hệ với chúng tôi"
+  },
+  "contactPage": {
+    "seo": {
+      "title": "Liên hệ & Hỗ trợ — HelpfulBench",
+      "description": "Liên hệ HelpfulBench để được hỗ trợ ứng dụng, báo lỗi, đính chính thông tin so sánh hoặc trao đổi báo chí."
+    },
+    "eyebrow": "Liên hệ",
+    "title": "Trao đổi trực tiếp với đội ngũ phát triển",
+    "intro": "Chúng tôi trực tiếp đọc mọi email hỗ trợ, đề xuất tính năng cũng như góp ý chỉnh sửa bài so sánh và phản hồi trong vòng 2 ngày làm việc.",
+    "supportCard": {
+      "title": "Hỗ trợ ứng dụng & báo lỗi",
+      "body": "Vui lòng ghi rõ tên ứng dụng, dòng iPhone và phiên bản iOS nếu có lỗi hiển thị. Không cần mã tài khoản.",
+      "cta": "Gửi email tới support@helpfulbench.com"
+    },
+    "pressCard": {
+      "title": "Đính chính so sánh & báo chí",
+      "body": "Phát hiện mức giá hoặc tính năng của đối thủ đã thay đổi trong bài so sánh, hoặc bạn đang viết bài đánh giá?",
+      "cta": "Gửi email tới press@helpfulbench.com"
+    },
+    "selfServiceTitle": "Tự tra cứu hỗ trợ nhanh theo ứng dụng",
+    "needHelpTitle": "Cần hỗ trợ trực tiếp?",
+    "needHelpBody": "Hãy gửi email trực tiếp kèm dòng iPhone và phiên bản iOS của bạn. Chúng tôi phản hồi trong 2 ngày làm việc.",
+    "emailSupportBtn": "Gửi email {email}",
+    "lookingForPrivacy": "Đang tìm thông tin về quyền riêng tư?"
+  },
+  "pressPage": {
+    "seo": {
+      "title": "Bộ tư liệu báo chí — HelpfulBench",
+      "description": "Thông tin giới thiệu studio, bảng thông số ứng dụng, chi tiết giá và nhận diện thương hiệu cho phóng viên và người viết đánh giá về HelpfulBench."
+    },
+    "eyebrow": "Bộ tư liệu báo chí",
+    "title": "Tài nguyên dành cho báo chí & truyền thông",
+    "introPrefix": "Mọi thông tin nhà báo, bản tin và người đánh giá cần để đưa tin về PulseLog, ClosetCraft và Kanso. Gửi email tới",
+    "introSuffix": "để nhận mã khuyến mãi App Store hoặc ảnh chụp màn hình.",
+    "boilerplateTitle": "Giới thiệu chung về studio",
+    "boilerplateBody": "HelpfulBench là một studio ứng dụng iOS độc lập, tự chủ tài chính, chuyên tạo ra các tiện ích hằng ngày nhẹ nhàng, không quảng cáo, không bắt buộc tài khoản và lưu dữ liệu 100% trên thiết bị. Danh mục sản phẩm gồm PulseLog (nhật ký huyết áp), ClosetCraft (tủ đồ số & lên đồ riêng tư) và Kanso (theo dõi gói đăng ký & dùng thử miễn phí). Mỗi ứng dụng đều có bản miễn phí thiết thực cùng gói nâng cấp Pro trọn đời trả phí một lần hỗ trợ Family Sharing.",
+    "factsTitle": "Bảng thông tin ứng dụng",
+    "tableHeaders": {
+      "app": "Ứng dụng",
+      "category": "Danh mục",
+      "platform": "Nền tảng",
+      "pricing": "Giá",
+      "highlights": "Điểm nổi bật"
+    },
+    "brandMarksTitle": "Biểu trưng thương hiệu & icon ứng dụng",
+    "wordmarkTitle": "Logo chữ HelpfulBench",
+    "wordmarkTokens": "Mực #0F172A · Nền #F6F8FB",
+    "iconSuffix": "Icon {name}"
+  },
+  "privacyPage": {
+    "seo": {
+      "title": "Chính sách quyền riêng tư — HelpfulBench",
+      "description": "Cam kết quyền riêng tư của HelpfulBench cho trang web và các ứng dụng iOS: không trình theo dõi, không cookie bên thứ ba và lưu trữ trên thiết bị."
+    },
+    "eyebrow": "Quyền riêng tư",
+    "title": "Chính sách quyền riêng tư của HelpfulBench",
+    "intro": "Mô hình kinh doanh của chúng tôi rất đơn giản: bán các ứng dụng iOS rõ ràng, minh bạch thay vì dữ liệu cá nhân hay lượt hiển thị quảng cáo.",
+    "badges": ["Không SDK quảng cáo", "Không cookie theo dõi trên trang này", "Dữ liệu ứng dụng nằm trên iPhone của bạn"],
+    "sections": [
+      {
+        "title": "Trang web & công cụ trình duyệt này",
+        "body": "helpfulbench.com không sử dụng trình theo dõi quảng cáo của bên thứ ba, mã lập hồ sơ hành vi hay cookie xâm phạm quyền riêng tư. Mọi thông tin bạn nhập vào các công cụ tính miễn phí trên web (chỉ số huyết áp, gói đăng ký, ngày dùng thử hay giá quần áo) đều xử lý cục bộ trong trình duyệt và sẽ bị xóa khi bạn đóng hoặc tải lại thẻ."
+      },
+      {
+        "title": "Trao đổi qua email",
+        "body": "Nếu bạn gửi email yêu cầu hỗ trợ hoặc liên hệ báo chí tới support@helpfulbench.com, chúng tôi chỉ dùng địa chỉ email của bạn để trả lời tin nhắn và tuyệt đối không chia sẻ hay bán cho bên khác."
+      },
+      {
+        "title": "Chính sách quyền riêng tư riêng của từng ứng dụng",
+        "body": "Mỗi ứng dụng iOS có chính sách quyền riêng tư riêng trên App Store, nêu rõ việc lưu trữ trên thiết bị, quét bằng Apple Vision, HealthKit và thanh toán qua StoreKit:"
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang này",
+    "body": "Liên kết có thể đã được di chuyển hoặc nhập nhầm. Bạn có thể xem các ứng dụng hoặc công cụ miễn phí bên dưới.",
+    "backHome": "Về trang chủ",
+    "browseApps": "Xem ứng dụng",
+    "freeTools": "Công cụ miễn phí"
+  },
+  "toolWidgets": {
+    "bloodPressure": {
+      "cats": {
+        "normal": { "label": "Bình thường", "sys": "Dưới 120", "join": "và", "dia": "Dưới 80" },
+        "elevated": { "label": "Huyết áp tăng", "sys": "120–129", "join": "và", "dia": "Dưới 80" },
+        "stage1": { "label": "Cao: Giai đoạn 1", "sys": "130–139", "join": "hoặc", "dia": "80–89" },
+        "stage2": { "label": "Cao: Giai đoạn 2", "sys": "140 trở lên", "join": "hoặc", "dia": "90 trở lên" },
+        "crisis": { "label": "Nặng (ngưỡng nguy kịch)", "sys": "Trên 180", "join": "và/hoặc", "dia": "Trên 120" }
+      },
+      "chartAria": "Biểu đồ biểu diễn mức {sys}/{dia} mmHg theo các phân loại huyết áp",
+      "chartAriaDefault": "Biểu đồ phân loại huyết áp",
+      "diastolicAxis": "Tâm trương (chỉ số dưới)",
+      "systolicCaption": "Tâm thu (chỉ số trên) ở trục dọc, tính bằng mmHg",
+      "sysLabel": "Tâm thu (chỉ số trên)",
+      "diaLabel": "Tâm trương (chỉ số dưới)",
+      "ageLabel": "Tuổi (tùy chọn)",
+      "mmHg": "mmHg",
+      "yearsUnit": "Tuổi",
+      "tableCaption": "Bảng phân loại huyết áp cho người lớn (18+)",
+      "colCategory": "Phân loại",
+      "colSystolic": "Tâm thu",
+      "colCombinedWith": "Kết hợp với",
+      "colDiastolic": "Tâm trương",
+      "sourceNote": "Nguồn: phân loại theo hướng dẫn ACC/AHA 2017. Nếu hai chỉ số nằm ở hai mức khác nhau, áp dụng mức cao hơn.",
+      "yourReading": "Chỉ số của bạn",
+      "invalidHint": "Hãy nhập đủ cả hai số từ máy đo. Chỉ số trên phải lớn hơn chỉ số dưới.",
+      "headlineEmpty": "Nhập chỉ số đo ở trên để xem phân loại.",
+      "headlineCrisis": "{sys}/{dia} thuộc mức nặng. Hãy kiểm tra triệu chứng ngay.",
+      "headlineNormal": "{sys}/{dia} mmHg nằm trong mức {category} đối với người lớn.",
+      "insightCrisis": "Nếu bạn bị đau ngực, khó thở, đau lưng, tê bì, yếu liệt, thay đổi thị lực hoặc khó nói, hãy gọi cấp cứu ngay. Nếu không có triệu chứng, hãy đợi năm phút rồi đo lại; nếu vẫn cao như vậy, hãy liên hệ bác sĩ ngay lập tức.",
+      "insightSplit": "Chỉ số trên của bạn thuộc mức {sCat} và chỉ số dưới thuộc mức {dCat}. Khi hai chỉ số lệch mức, phân loại sẽ lấy theo mức cao hơn.",
+      "insightNotDiagnosis": "Một lần đo không phải là chẩn đoán. Huyết áp thay đổi trong ngày, vì vậy bác sĩ thường dựa vào giá trị trung bình của nhiều lần đo vào các ngày khác nhau.",
+      "insightPosture": "Ngồi yên tĩnh trong năm phút, tựa lưng thẳng, bàn chân đặt phẳng trên sàn và vòng bít quấn trên bắp tay trần ngang tầm tim.",
+      "insightChild": "Các phân loại này dành cho người lớn. Trẻ em và thanh thiếu niên được đánh giá theo biểu đồ bách phân vị dựa trên tuổi, giới tính và chiều cao, nên hãy hỏi bác sĩ nhi khoa.",
+      "insightAdultAge": "Các mức phân loại giống nhau cho mọi người lớn ở mọi độ tuổi, kể cả ở tuổi {age}. Bác sĩ có thể đặt mục tiêu riêng tùy theo tình trạng sức khỏe của bạn.",
+      "insightTalkDoctor": "Nếu các lần đo của bạn thường xuyên ở mức này, hãy trao đổi với bác sĩ về ý nghĩa cụ thể đối với bạn."
+    },
+    "subscriptionCalc": {
+      "cycles": {
+        "weekly": "Hằng tuần",
+        "monthly": "Hằng tháng",
+        "quarterly": "Mỗi 3 tháng",
+        "yearly": "Hằng năm"
+      },
+      "quickAdd": ["Xem phim trực tuyến", "Âm nhạc", "Lưu trữ đám mây", "Tin tức", "Thể dục", "VPN", "Trò chơi", "Gói bữa ăn"],
+      "examples": ["Xem phim trực tuyến", "Âm nhạc", "Lưu trữ đám mây", "Ứng dụng tin tức", "Ứng dụng tập luyện", "Chỉnh sửa ảnh"],
+      "colService": "Dịch vụ",
+      "colPrice": "Giá",
+      "colBilled": "Chu kỳ thu phí",
+      "colFreeTrial": "Dùng thử",
+      "serviceNameAria": "Tên dịch vụ {index}",
+      "servicePlaceholder": "VD: Xem phim trực tuyến",
+      "priceAria": "Giá của {name}",
+      "serviceFallback": "Dịch vụ {index}",
+      "cycleAria": "Chu kỳ thanh toán của {name}",
+      "trialOn": "Dùng thử",
+      "trialOff": "Không dùng thử",
+      "removeAria": "Xóa {name}",
+      "trialEndsLabel": "Hết dùng thử",
+      "convertsSingle": "Chuyển sang trả phí sau {days} ngày",
+      "convertsPlural": "Chuyển sang trả phí sau {days} ngày",
+      "addButton": "Thêm gói đăng ký",
+      "clearAll": "Xóa tất cả",
+      "resetExample": "Đặt lại ví dụ",
+      "quickAddLabel": "Thêm nhanh",
+      "youSpendAbout": "Bạn chi khoảng",
+      "perYearUnit": "/ năm",
+      "emptyHint": "Thêm một dịch vụ và mức giá để xem tổng chi phí.",
+      "monthlyDailyLine": "{monthly} mỗi tháng · {daily} mỗi ngày",
+      "unnamed": "Chưa đặt tên",
+      "trialTag": "dùng thử",
+      "perYrShort": "{amount}/năm",
+      "moreItems": "+ {count} mục nữa",
+      "saveTrialsSingle": "Hủy {count} gói dùng thử trước khi tự chuyển đổi để tiết kiệm {amount} mỗi năm.",
+      "saveTrialsPlural": "Hủy {count} gói dùng thử trước khi tự chuyển đổi để tiết kiệm {amount} mỗi năm.",
+      "mobileSummary": "{monthly}/tháng · {yearly}/năm",
+      "headlineEmpty": "Thêm các gói đăng ký của bạn ở trên để xem tiền đang đi đâu.",
+      "headlineFull": "Tổng cộng là {yearly} mỗi năm",
+      "headlineFullWithTrialsSingle": "Tổng cộng là {yearly} mỗi năm — và có {count} gói dùng thử sắp kết thúc trong 30 ngày tới.",
+      "headlineFullWithTrialsPlural": "Tổng cộng là {yearly} mỗi năm — và có {count} gói dùng thử sắp kết thúc trong 30 ngày tới.",
+      "insightTrialsSingle": "Có {count} gói dùng thử miễn phí kết thúc trong 30 ngày tới. Nếu chuyển sang trả phí, bạn sẽ tốn thêm {amount} mỗi năm.",
+      "insightTrialsPlural": "Có {count} gói dùng thử miễn phí kết thúc trong 30 ngày tới. Nếu chuyển sang trả phí, bạn sẽ tốn thêm {amount} mỗi năm.",
+      "insightBiggest": "Khoản tốn nhiều nhất là {name} với {amount} mỗi năm.",
+      "insightUnnamedService": "một dịch vụ chưa đặt tên",
+      "insightWeekly": "Gói thu phí theo tuần cộng dồn rất nhanh: {weekPrice} mỗi tuần tương đương {monthPrice} mỗi tháng.",
+      "insightYearly": "Các gói theo năm gia hạn một lần với số tiền lớn hơn. Hãy ghi chú ngày gia hạn để không bị bất ngờ.",
+      "insightCheckStatements": "Mức giá ở đây là số bạn nhập. Hãy kiểm tra thêm mục Đăng ký trên App Store và sao kê ngân hàng để tránh sót."
+    },
+    "freeTrial": {
+      "presets": {
+        "3d": "3 ngày",
+        "7d": "7 ngày",
+        "14d": "14 ngày",
+        "30d": "30 ngày",
+        "1m": "1 tháng",
+        "custom": "Tùy chỉnh số ngày"
+      },
+      "channels": {
+        "apple": {
+          "label": "Apple App Store",
+          "note": "Apple yêu cầu hủy ít nhất 24 giờ trước thời điểm gia hạn."
+        },
+        "google": {
+          "label": "Google Play",
+          "note": "Hủy ít nhất 24 giờ trước khi hết thời gian dùng thử để tránh bị thu tiền tự động."
+        },
+        "web": {
+          "label": "Trang web trực tiếp",
+          "note": "Hủy sớm một ngày giúp tránh rủi ro lệch múi giờ UTC."
+        }
+      },
+      "serviceLabel": "Tên dịch vụ (tùy chọn)",
+      "servicePlaceholder": "VD: Xem phim hoặc ứng dụng AI",
+      "startDateLabel": "Ngày bắt đầu dùng thử",
+      "trialLengthLabel": "Thời hạn dùng thử",
+      "customDaysLabel": "Số ngày",
+      "channelLabel": "Nơi bạn đã đăng ký",
+      "priceLabel": "Giá sau khi hết dùng thử (tùy chọn)",
+      "priceHint": "Dùng để ước tính khoản gia hạn",
+      "priceAria": "Giá sau dùng thử",
+      "safeCancelDate": "Ngày an toàn cần hủy trước",
+      "safeCancelFallbackLabel": "Ngày hủy an toàn",
+      "safeCancelFallbackHint": "Chọn ngày bắt đầu dùng thử.",
+      "daysFromTodaySingle": "Còn {days} ngày nữa tính từ hôm nay",
+      "daysFromTodayPlural": "Còn {days} ngày nữa tính từ hôm nay",
+      "cancelToday": "Hủy ngay hôm nay để tránh bị gia hạn",
+      "passedDaysAgoSingle": "Đã qua {days} ngày",
+      "passedDaysAgoPlural": "Đã qua {days} ngày",
+      "convertsOn": "Ngày chuyển sang trả phí",
+      "chargeIfForgotten": "Số tiền bị trừ nếu quên",
+      "downloadIcsBtn": "Tải lời nhắc lịch (.ics)",
+      "icsFallbackName": "Dùng thử miễn phí",
+      "icsSummary": "Hủy dùng thử {name} trước khi gia hạn",
+      "icsDescription": "Dùng thử kết thúc vào {date}. {note}",
+      "fallbackService": "gói dùng thử này",
+      "headlineUrgent": "Hủy {name} ngay — đã sát hoặc vào khung giờ gia hạn.",
+      "headlineSafe": "Hủy {name} vào hoặc trước ngày {date}.",
+      "insightTimeline": "Gói dùng thử bắt đầu từ {startDate} và tự động chuyển sang trả phí vào {endDate}.",
+      "insightIphoneKeep": "Trên iPhone, việc hủy sớm thường vẫn giữ nguyên quyền dùng thử cho đến ngày kết thúc — hãy kiểm tra lại trên màn hình xác nhận.",
+      "insightAvoidCharge": "Hủy trước {cancelBy} sẽ tránh bị trừ tự động {amount}.",
+      "insightEnterPrice": "Nhập mức giá sau dùng thử ở trên để biết bạn sẽ mất bao nhiêu nếu quên hủy."
+    },
+    "costPerWear": {
+      "examples": ["Áo khoác len", "Áo dự tiệc", "Giày sneaker hằng ngày"],
+      "colItem": "Món đồ",
+      "colPricePaid": "Giá mua",
+      "colWearsMonth": "Số lần mặc / tháng",
+      "colYearsKept": "Số năm giữ lại",
+      "itemFallback": "Món đồ {index}",
+      "itemNameAria": "Tên món đồ {index}",
+      "itemPlaceholder": "VD: Áo khoác jean",
+      "removeAria": "Xóa {name}",
+      "priceAria": "Giá mua của {name}",
+      "wearsAria": "Số lần mặc mỗi tháng của {name}",
+      "yearsAria": "Số năm giữ của {name}",
+      "mobileHint": "Giá · số lần mặc/tháng · số năm giữ",
+      "addButton": "Thêm món đồ",
+      "resetExample": "Đặt lại ví dụ",
+      "tip": "Mẹo: thêm nhiều món để so sánh với nhau. Chọn một dòng để xem kết quả chi tiết.",
+      "thisItem": "Món đồ này",
+      "itemCosts": "{name} có chi phí",
+      "perWearUnit": "mỗi lần mặc",
+      "wearsSummarySingle": "{wears} lần mặc trong {years} năm với giá {price}",
+      "wearsSummaryPlural": "{wears} lần mặc trong {years} năm với giá {price}",
+      "comparedLabel": "Xếp hạng so sánh, chi phí mỗi lần mặc thấp nhất trước",
+      "unnamed": "Chưa đặt tên",
+      "emptyLabel": "Chi phí mỗi lần mặc",
+      "emptyHint": "Nhập giá tiền và tần suất bạn mặc.",
+      "mobileSummary": "{name}: {cpw} mỗi lần mặc",
+      "mobileItemFallback": "Món đồ",
+      "headlineEmpty": "Thêm một món đồ ở trên để xem chi phí mỗi lần mặc.",
+      "headlineResult": "Món {name} của bạn tính ra hết {cpw} cho mỗi lần mặc.",
+      "headlineItemFallback": "đồ",
+      "insightDropBelow1Single": "Mặc thêm {count} lần nữa là chi phí mỗi lần mặc sẽ xuống dưới $1.",
+      "insightDropBelow1Plural": "Mặc thêm {count} lần nữa là chi phí mỗi lần mặc sẽ xuống dưới $1.",
+      "insightMatchBest": "Để đạt mức {bestCpw} mỗi lần mặc như {bestName}, bạn cần mặc món này tổng cộng {need} lần.",
+      "insightBestFallback": "món đồ hiệu quả nhất của bạn",
+      "insightDoubleYears": "Giữ món đồ trong {yearsDouble} năm thay vì {years} năm sẽ giảm một nửa chi phí xuống còn {halfCpw} mỗi lần mặc.",
+      "insightIgnoreCare": "Chi phí mỗi lần mặc chưa tính tiền giặt ủi và sửa chữa. Hãy cộng thêm vào giá mua để có con số đầy đủ hơn."
+    }
+  }
+}

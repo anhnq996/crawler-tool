@@ -1,0 +1,253 @@
+{
+  "privacy": {
+    "pulselog": {
+      "updated": "1. prosince 2026",
+      "summary": [
+        "Žádné shromažďování osobních údajů",
+        "Žádné reklamy ani analytické SDK",
+        "Měření zůstávají ve vašem iPhonu"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Údaje, které shromažďujeme",
+          "body": [
+            "PulseLog nevyžaduje žádný účet, e-mailovou adresu ani přihlášení. Neprovozujeme žádné servery, které by ukládaly vaše hodnoty krevního tlaku, záznamy tepu, léky, poznámky ani rodinné profily.",
+            "Všechna měření a podrobnosti profilů jsou uloženy lokálně ve vašem iPhonu pomocí Apple SwiftData."
+          ]
+        },
+        {
+          "id": "apple-health",
+          "title": "2. Data v Apple Health",
+          "body": [
+            "Propojení s Apple Health je ve výchozím nastavení vypnuté. Pokud se rozhodnete zapnout obousměrnou synchronizaci v Nastavení, PulseLog čte a zapisuje hodnoty krevního tlaku a srdečního tepu přímo s Apple HealthKit ve vašem zařízení.",
+            "Zdravotní údaje se nikdy nepoužívají k reklamě, analytice ani se nesdílejí se třetími stranami."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "3. Fotoaparát a knihovna fotek (OCR tlakoměru)",
+          "body": [
+            "Když naskenujete displej tlakoměru, zpracování obrazu probíhá ze 100 % přímo v zařízení pomocí Apple Vision. Fotografie vašeho tlakoměru se zpracovávají pouze v operační paměti pro přečtení čísel a nikdy se nenahrávají ani neukládají na externí servery."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Nákupy a zálohy",
+          "body": [
+            "Nákupy v aplikaci (PulseLog Pro doživotně nebo ročně) kompletně zpracovává Apple StoreKit. Údaje o vaší platební kartě nikdy nevidíme.",
+            "Pokud exportujete PDF zprávu pro lékaře, CSV nebo zálohu JSON, soubor putuje pouze tam, kam ho sami výslovně odešlete přes systémovou nabídku sdílení iOS."
+          ]
+        },
+        {
+          "id": "medical-note",
+          "title": "5. Upozornění ke zdravotnímu doplňku",
+          "body": [
+            "PulseLog je osobní deník pro záznamy změřené validovaným pažním tlakoměrem. Neměří krevní tlak fotoaparátem telefonu a neposkytuje lékařské diagnózy."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "6. Kontakt",
+          "body": [
+            "Máte dotazy k ochraně soukromí? Napište na support@helpfulbench.com a odpovíme vám do 2 pracovních dnů."
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "updated": "1. prosince 2026",
+      "summary": [
+        "Fotky oblečení zůstávají v zařízení",
+        "Žádné sociální sledování ani reklamy",
+        "Lokální offline zálohy"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Údaje, které shromažďujeme",
+          "body": [
+            "ClosetCraft nevyžaduje vytvoření účtu a neshromažďuje žádná osobní profilová data, analytické události ani reklamní identifikátory.",
+            "Váš katalog oblečení, vyříznuté obrázky, outfity, kalendář nošení i balicí seznamy na cesty žijí lokálně ve vašem iPhonu."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "2. Fotografie a odstranění pozadí v zařízení",
+          "body": [
+            "Zpracování výřezů oblečení běží přímo ve vašem iPhonu pomocí Apple Vision (VNGenerateForegroundInstanceMaskRequest). Fotografie se nikdy nenahrávají na cloudové servery ani do externích AI rozhraní."
+          ]
+        },
+        {
+          "id": "backups",
+          "title": "3. Automatické lokální snímky a exporty",
+          "body": [
+            "ClosetCraft udržuje v zařízení průběžně obměňované lokální snímky obnovení, aby předešel nechtěné ztrátě dat. Exporty CSV a zálohy JSON vznikají lokálně a ukládají se pouze tam, kam sami zvolíte."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Nákupy",
+          "body": [
+            "ClosetCraft Pro (doživotní nebo roční) probíhá bezpečně přes Apple App Store / StoreKit 2 s volitelným Family Sharing u doživotní verze."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Kontakt",
+          "body": [
+            "Potřebujete pomoci se svými daty nebo zálohami? Napište na support@helpfulbench.com."
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "updated": "1. prosince 2026",
+      "summary": [
+        "Žádná bankovní přihlášení",
+        "Žádné reklamy ani trackery",
+        "Skeny účtenek zůstávají v zařízení"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Údaje, které shromažďujeme",
+          "body": [
+            "Kanso se nikdy nepřipojuje k vaší bance, nikdy nežádá údaje o kartě a nikdy nevyžaduje účet. Vaše předplatná, zkušební verze, ceny i historie úspor jsou uloženy lokálně ve vašem iPhonu."
+          ]
+        },
+        {
+          "id": "receipt-scan",
+          "title": "2. Skener účtenek a snímků obrazovky",
+          "body": [
+            "Když naskenujete snímek obrazovky z App Store nebo účtenku, rozpoznávání textu běží ze 100 % lokálně ve vašem iPhonu pomocí Apple Vision OCR. Obrázky účtenek se nikam nenahrávají."
+          ]
+        },
+        {
+          "id": "notifications",
+          "title": "3. Oznámení",
+          "body": [
+            "Upozornění na konec zkušebních verzí a obnovení se plánují lokálně ve vašem zařízení pomocí iOS UserNotifications — žádný vzdálený push server váš seznam předplatných nedostává."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Nákupy a exporty",
+          "body": [
+            "Nákupy Kanso Pro zpracovává výhradně Apple StoreKit. Exporty CSV a JSON se vytvářejí v zařízení ve chvíli, kdy je sami spustíte."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Kontakt",
+          "body": [
+            "Dotazy nebo požadavky týkající se soukromí? Napište na support@helpfulbench.com."
+          ]
+        }
+      ]
+    }
+  },
+  "support": {
+    "pulselog": {
+      "intro": "Nápověda ke skenování tlakoměru, PDF zprávám pro lékaře, synchronizaci Apple Health a obnově nákupů Pro.",
+      "groups": [
+        {
+          "title": "Začínáme a skenování",
+          "items": [
+            {
+              "q": "Jak naskenuji svůj tlakoměr?",
+              "a": "Klepněte na „+ Zapsat“, přepněte na „Skenovat měřič“ a za dobrého světla vyrovnejte čísla na displeji do rámečku. Před klepnutím na Uložit vždy zkontrolujte rozpoznané hodnoty SYS, DIA a Tep."
+            },
+            {
+              "q": "Umí PulseLog změřit krevní tlak přiložením prstu na fotoaparát?",
+              "a": "Ne. Žádný fotoaparát ani optický senzor iPhonu nedokáže spolehlivě změřit krevní tlak. PulseLog ukládá hodnoty naměřené fyzickým pažním tlakoměrem."
+            },
+            {
+              "q": "Jak přepnu jazyk do vietnamštiny?",
+              "a": "Otevřete v PulseLog Nastavení → Jazyk a okamžitě přepněte mezi možnostmi System Default, English a Tiếng Việt bez nutnosti restartu."
+            }
+          ]
+        },
+        {
+          "title": "Zprávy, HealthKit a nákupy",
+          "items": [
+            {
+              "q": "Jak vytvořím PDF zprávu pro lékaře?",
+              "a": "Přejděte na kartu Historie, na kartě Zpráva pro lékaře klepněte na „Vytvořit zprávu“, vyberte časové období (7D, 30D, 90D nebo vlastní) a sdílejte ji přes AirDrop, E-mail nebo Tisk."
+            },
+            {
+              "q": "Jak obnovím svůj nákup Pro na novém iPhonu?",
+              "a": "Otevřete Nastavení → klepněte na „Obnovit nákupy“, zatímco jste přihlášeni pod stejným Apple ID, které jste použili původně. Žádný účet ani přihlášení není potřeba."
+            },
+            {
+              "q": "Jak exportuji nebo zazálohuji svá měření?",
+              "a": "Otevřete Nastavení → Data a záloha. Můžete exportovat CSV (posledních 30 dnů Zdarma, kompletní historie v Pro) nebo vytvořit kompletní záložní soubor JSON."
+            }
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "intro": "Nápověda k bezplatnému odstranění pozadí, plátnu pro outfity, balení na cesty a zálohám šatníku.",
+      "groups": [
+        {
+          "title": "Odstranění pozadí a šatník",
+          "items": [
+            {
+              "q": "Proč výřez oblečení zachytil i část pozadí?",
+              "a": "Položte oblečení naplocho na kontrastní jednobarevný povrch (například bílé prostěradlo nebo dřevěnou podlahu) při jasném nepřímém světle. Pokud chcete, můžete kdykoli klepnout na „Použít originál“."
+            },
+            {
+              "q": "Jak upravím outfit na plátně?",
+              "a": "Otevřete Outfity, klepněte na vybraný outfit a zvolte Upravit plátno. Přetažením položky přesunete, sevřením/roztáhnutím změníte velikost nebo je otočíte a pomocí Přenést dopředu / Odeslat dozadu upravíte pořadí vrstev."
+            }
+          ]
+        },
+        {
+          "title": "Zálohy a nákupy",
+          "items": [
+            {
+              "q": "Jak obnovím data, když jsem omylem něco smazal?",
+              "a": "Přejděte do Přehledů → ikona ozubeného kolečka (Nastavení) → Obnovit z automatického snímku pro návrat k předchozímu lokálnímu snímku, nebo importujte zálohu JSON."
+            },
+            {
+              "q": "Jak obnovím ClosetCraft Pro?",
+              "a": "Otevřete Nastavení přímo v aplikaci a klepněte na „Obnovit nákupy“ pod stejným Apple ID, kterým jste zakoupili doživotní nebo roční Pro."
+            }
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "intro": "Nápověda k upozorněním na zkušební verze, skenování účtenek, návodům ke zrušení na 1 klepnutí a obnově Pro.",
+      "groups": [
+        {
+          "title": "Zkušební verze a návody ke zrušení",
+          "items": [
+            {
+              "q": "Proč mě Kanso upozornilo 24 hodin před koncem zkušební verze?",
+              "a": "Apple App Store i většina poskytovatelů předplatných vyžaduje zrušení nejméně 24 hodin před časem obnovení, aby vám nebyla naúčtována platba."
+            },
+            {
+              "q": "Jak zrušená předplatná ovlivňují limit 5 položek zdarma?",
+              "a": "Do limitu 5 bezplatných míst se počítají pouze aktivní předplatná a aktivní zkušební verze. Jakmile položku označíte jako zrušenou, její místo se okamžitě uvolní."
+            }
+          ]
+        },
+        {
+          "title": "Skenování účtenek a nákupy",
+          "items": [
+            {
+              "q": "Jak naskenuji účtenku nebo snímek obrazovky z Předplatných Apple?",
+              "a": "Klepněte na „+“ a poté v horní části Rychlého přidání klepněte na „Naskenovat účtenku / snímek obrazovky“. Vyberte fotku nebo pořiďte snímek a zkontrolujte rozpoznanou cenu, cyklus a datum."
+            },
+            {
+              "q": "Jak obnovím Kanso Pro?",
+              "a": "Otevřete Nastavení → Obnovit nákupy, zatímco jste přihlášeni k Apple ID použitému při nákupu."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

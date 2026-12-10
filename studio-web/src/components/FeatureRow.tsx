@@ -2,6 +2,8 @@ import type { CSSProperties, ReactNode, SVGProps } from 'react'
 import { CheckIcon, VALUE_ICONS } from './Icons'
 import { BRAND_VALUES } from './data'
 import { Reveal, StaggerGroup, StaggerItem } from './MotionPrimitives'
+import { getLocalizedBrandValues } from '@/i18n/shared'
+import type { UiMessages } from '@/i18n/I18nProvider'
 
 type RowProps = {
   eyebrow?: string
@@ -162,9 +164,10 @@ export function PhoneMock({ accent, accentSoft, kind = 'chart', secondary }: { a
 export type GridItem = { key: string; title: string; body: string; icon: (p: SVGProps<SVGSVGElement>) => ReactNode }
 
 /** Bordered set of feature items. Defaults to the four brand values. */
-export function FeatureGrid({ headingLevel = 'h3', items }: { headingLevel?: 'h2' | 'h3'; items?: GridItem[] }) {
+export function FeatureGrid({ headingLevel = 'h3', items, ui }: { headingLevel?: 'h2' | 'h3'; items?: GridItem[]; ui?: UiMessages }) {
   const H = headingLevel
-  const list: GridItem[] = items ?? BRAND_VALUES.map((v) => ({ ...v, icon: VALUE_ICONS[v.key] }))
+  const values = ui ? getLocalizedBrandValues(ui) : BRAND_VALUES
+  const list: GridItem[] = items ?? values.map((v) => ({ ...v, icon: VALUE_ICONS[v.key] }))
   const cols = list.length === 3 ? '@3xl:grid-cols-3' : '@xl:grid-cols-2 @5xl:grid-cols-4'
   return (
     <StaggerGroup className={`mx-auto grid max-w-[1200px] gap-px overflow-hidden rounded-[24px] bg-line shadow-[0_0_0_1px_var(--color-line)] ${cols}`}>

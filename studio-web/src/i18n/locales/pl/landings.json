@@ -1,0 +1,585 @@
+{
+  "pulselog": {
+    "seo": {
+      "title": "Dziennik i monitor ciśnienia krwi na iPhone’a | PulseLog",
+      "description": "PulseLog to prywatny monitor ciśnienia krwi na iPhone’a. Zapisuj pomiary w kilka sekund, skanuj ciśnieniomierz z mankietem i udostępniaj lekarzowi przejrzysty PDF. Bez reklam, bez konta, płacisz raz."
+    },
+    "hero": {
+      "title": "Dziennik i monitor ciśnienia krwi na iPhone’a",
+      "subtitle": "Zapisuj pomiary w kilka sekund, skanuj ekran ciśnieniomierza i udostępniaj lekarzowi przejrzysty PDF. Bez reklam, bez konta.",
+      "trust": ["Pobranie za darmo", "Pro za $12.99 jednorazowo", "Dane zostają na iPhonie"]
+    },
+    "pain": {
+      "eyebrow": "Dlaczego PulseLog",
+      "title": "Masz dość papierowych zeszytów i aplikacji pełnych reklam?",
+      "intro": "Prowadzenie dziennika ciśnienia powinno zajmować sekundy, a nie wymagać silnej woli.",
+      "fixLabel": "Z PulseLog",
+      "items": [
+        {
+          "pain": "Papierowe zapiski rozmazują się, giną albo zostają w domu w dniu wizyty lekarskiej.",
+          "fix": "Każdy pomiar zapisuje się z godziną, ręką i notatką oraz jest gotowy do wysłania jako PDF."
+        },
+        {
+          "pain": "Darmowe aplikacje przykrywają Twoje wyniki banerami reklamowymi i ciągłymi zachętami do subskrypcji.",
+          "fix": "Zero reklam, na zawsze. Podstawowe zapisywanie jest darmowe, a Pro to jeden zakup za $12.99 na stałe."
+        },
+        {
+          "pain": "Wiele aplikacji zmusza do rejestracji i wysyłania danych zdrowotnych na własne serwery.",
+          "fix": "Żadnego konta. Pomiary zostają na Twoim iPhonie, dopóki sam nie zdecydujesz ich udostępnić."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Funkcje",
+      "title": "Wszystko, czego potrzeba do przejrzystego zapisu ciśnienia krwi",
+      "intro": "Pięć rzeczy, które PulseLog robi świetnie — i nic, co wchodzi w drogę.",
+      "items": [
+        {
+          "eyebrow": "Szybki wpis",
+          "tag": "Pro",
+          "title": "Skanowanie ciśnieniomierza",
+          "body": "Skieruj aparat na wyświetlacz ciśnieniomierza z mankietem. PulseLog odczytuje ciśnienie skurczowe, rozkurczowe i tętno w około sekundę, a Ty zatwierdzasz wynik przed zapisaniem.",
+          "points": [
+            "Działa z większością ciśnieniomierzy cyfrowych",
+            "Przetwarzane na urządzeniu, zdjęcia nigdy nie są zapisywane",
+            "Ręczny wpis zawsze pod ręką jednym stuknięciem"
+          ]
+        },
+        {
+          "eyebrow": "Udostępnianie",
+          "tag": "Pro",
+          "title": "Raport PDF dla lekarza",
+          "body": "Zamień tygodnie pomiarów w jednostronicowe podsumowanie, które lekarz przejrzy w minutę — ze średnimi, wykresem i pełną tabelą pomiarów.",
+          "points": [
+            "Wybierz dowolny zakres dat",
+            "E-mail, AirDrop lub wydruk",
+            "Zawiera notatki i wybraną rękę pomiaru"
+          ]
+        },
+        {
+          "eyebrow": "Analiza",
+          "tag": "Pro",
+          "title": "Trendy poranne i wieczorne",
+          "body": "Ciśnienie krwi często zmienia się w ciągu dnia. Zobacz średnie poranne i wieczorne obok siebie oraz ich zmiany z miesiąca na miesiąc.",
+          "points": [
+            "Przejrzyste widoki 7-, 30- i 90-dniowe",
+            "Podsumowania prostym językiem",
+            "Kolory zgodne ze standardowymi zakresami"
+          ]
+        },
+        {
+          "eyebrow": "Domownicy",
+          "tag": "Pro",
+          "title": "Profile rodzinne",
+          "body": "Zapisuj pomiary dla partnera lub rodzica na tym samym iPhonie. Każdy profil ma własną historię, przypomnienia i raporty.",
+          "points": [
+            "Nieograniczona liczba profili",
+            "Osobne raporty PDF",
+            "Szybkie przełączanie z ekranu Dzisiaj"
+          ]
+        },
+        {
+          "eyebrow": "Integracje",
+          "tag": "",
+          "title": "Synchronizacja z Apple Health",
+          "body": "Opcjonalnie odczytuj i zapisuj ciśnienie krwi oraz tętno w Apple Health, aby pomiary z innych aplikacji i urządzeń były w jednym miejscu.",
+          "points": [
+            "Wyłączona, dopóki sam jej nie włączysz",
+            "Wybierz dokładnie, co udostępniasz",
+            "Za darmo dla każdego"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Zrzuty ekranu",
+      "title": "PulseLog z bliska",
+      "intro": "Spokojne ekrany, duże cyfry i zero zbędnego szukania.",
+      "items": [
+        { "title": "Dzisiaj", "caption": "Ostatni pomiar i tygodniowy zakres na pierwszy rzut oka." },
+        { "title": "Skanowanie", "caption": "Odczytaj wynik prosto z ekranu ciśnieniomierza." },
+        { "title": "Trendy", "caption": "Średnie poranne i wieczorne obok siebie." },
+        { "title": "Raport", "caption": "Gotowy dla lekarza plik PDF za dowolny okres." },
+        { "title": "Rodzina", "caption": "Osobne profile na jednym iPhonie." },
+        { "title": "Apple Health", "caption": "Opcjonalna dwukierunkowa synchronizacja pod Twoją kontrolą." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Cennik",
+      "title": "Zacznij za darmo. Zapłać raz za Pro.",
+      "intro": "Bez subskrypcji, bez po cichu odnawiających się okresów próbnych, bez reklam w żadnej wersji.",
+      "note": "Pro to jednorazowy zakup w aplikacji z obsługą Family Sharing. Każda przyszła aktualizacja jest wliczona.",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "cadence": "na zawsze",
+          "description": "Wszystko, czego potrzebujesz do prowadzenia solidnego codziennego dziennika.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Pobierz i od razu zacznij zapisywać pomiary.",
+          "features": [
+            "Nielimitowane wpisy ręczne",
+            "Widok Dzisiaj i wykresy 30-dniowe",
+            "Synchronizacja z Apple Health",
+            "Blokada Face ID",
+            "Bez reklam, bez konta"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$12.99",
+          "cadence": "jednorazowo, dożywotnio",
+          "description": "Szybsze zapisywanie i raporty na wizyty lekarskie.",
+          "featuresLabel": "Wszystko z wersji Free oraz:",
+          "tag": "Dożywotnio",
+          "ctaNote": "Odblokuj Pro w aplikacji po jej pobraniu.",
+          "features": [
+            "Skanowanie ciśnieniomierza",
+            "Raporty PDF gotowe dla lekarza",
+            "Trendy poranne vs wieczorne",
+            "Profile rodzinne",
+            "Pełna historia i eksport CSV"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Porównanie",
+      "title": "PulseLog vs typowe aplikacje do ciśnienia krwi",
+      "intro": "Jak PulseLog wypada na tle utrzymywanych z reklam i subskrypcyjnych trackerów w App Store.",
+      "caption": "Porównanie PulseLog z typowymi aplikacjami do zapisywania ciśnienia krwi",
+      "linkLabel": "Przeczytaj pełne porównanie",
+      "columnNames": ["PulseLog", "Typowe aplikacje BP"],
+      "columnNotes": ["", "Z reklamami lub subskrypcją"],
+      "rows": [
+        { "label": "Reklamy", "cells": ["Żadnych, nigdy", "Powszechne w darmowych wersjach"] },
+        { "label": "Wymagane konto", "cells": ["Bez konta", "Zazwyczaj wymagane"] },
+        { "label": "Raport PDF dla lekarza", "cells": ["W cenie wersji Pro", "Często tylko w subskrypcji"] },
+        { "label": "Cena", "cells": ["Za darmo lub $12.99 raz", "$3–10 miesięcznie"] }
+      ]
+    },
+    "faq": {
+      "title": "Pytania o PulseLog — odpowiedzi",
+      "intro": "Szczere odpowiedzi na temat tego, co PulseLog potrafi, a czego nie robi.",
+      "items": [
+        {
+          "q": "Czy mój iPhone potrafi zmierzyć ciśnienie krwi?",
+          "a": "Nie. Sam iPhone nie zmierzy ciśnienia krwi, a aplikacje twierdzące, że robią to aparatem lub palcem na obiektywie, nie są dokładne. Niektóre smartwatche mogą wykrywać możliwe oznaki nadciśnienia, ale nie podają konkretnego wyniku. Do prawdziwych pomiarów potrzebujesz zweryfikowanego ciśnieniomierza naramiennego z mankietem. PulseLog pomaga zapisywać, skanować i rozumieć wyniki z takiego urządzenia."
+        },
+        {
+          "q": "Czy PulseLog jest darmowy?",
+          "a": "Tak. Ręczne zapisywanie, wykresy, synchronizacja z Apple Health i blokada Face ID są darmowe i bez reklam. PulseLog Pro to jednorazowy zakup za $12.99, który dodaje skanowanie ekranu ciśnieniomierza, raporty PDF dla lekarza, trendy poranne i wieczorne oraz profile rodzinne. To nie jest subskrypcja, a funkcja Family Sharing jest obsługiwana."
+        },
+        {
+          "q": "Czy muszę zakładać konto i gdzie zapisywane są moje dane?",
+          "a": "Konto nie jest potrzebne. Twoje pomiary są przechowywane na iPhonie. Jeśli włączysz kopię zapasową iCloud, są szyfrowane na Twoim własnym koncie iCloud, do którego nie mamy dostępu. Nie prowadzimy serwerów zbierających Twoje dane zdrowotne."
+        },
+        {
+          "q": "Jakie ciśnieniomierze współpracują ze skanowaniem?",
+          "a": "Skanowanie działa z większością cyfrowych ciśnieniomierzy pokazujących wartość skurczową, rozkurczową i puls na standardowym wyświetlaczu. PulseLog odczytuje liczby bezpośrednio na urządzeniu i zawsze prosi o potwierdzenie przed zapisem. Możesz też wpisać pomiar ręcznie kilkoma stuknięciami."
+        },
+        {
+          "q": "Czy mogę udostępnić pomiary mojemu lekarzowi?",
+          "a": "Tak. PulseLog Pro tworzy czytelny plik PDF ze średnimi, podziałem na poranki i wieczory, wykresem oraz pełną tabelą pomiarów z dowolnego zakresu dat. Wyślij go e-mailem, przez AirDrop lub wydrukuj przed wizytą."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Zacznij prowadzić dziennik ciśnienia już dziś",
+      "body": "Pobierz za darmo. Przejdź na Pro raz za $12.99 i zachowaj na zawsze.",
+      "secondaryLabel": "Zobacz cennik"
+    },
+    "disclaimer": {
+      "title": "Zastrzeżenie medyczne.",
+      "body": "PulseLog nie jest wyrobem medycznym i nie mierzy ciśnienia krwi. To dziennik służący do zapisywania pomiarów wykonanych osobnym ciśnieniomierzem i nie jest przeznaczony do diagnozowania, leczenia ani zapobiegania jakimkolwiek chorobom. Zawsze konsultuj swoje wyniki z wykwalifikowanym specjalistą medycznym przed zmianą leków lub terapii. Jeśli podejrzewasz stan nagłego zagrożenia zdrowia, zadzwoń pod lokalny numer alarmowy."
+    },
+    "schemaDescription": "Prywatny dziennik i monitor ciśnienia krwi na iPhone’a."
+  },
+  "closetcraft": {
+    "seo": {
+      "title": "Cyfrowa szafa i planer stylizacji na iPhone’a — prywatna, bez reklam | ClosetCraft",
+      "description": "Uporządkuj swoją garderobę dzięki darmowemu usuwaniu tła na urządzeniu, inteligentnym podpowiedziom stylizacji, kalendarzowi noszenia i listom pakowania na wyjazd. Bez tablicy społecznościowej, bez reklam."
+    },
+    "hero": {
+      "title": "Cyfrowa szafa i planer stylizacji — prywatnie, bez reklam",
+      "subtitle": "Zrób zdjęcia ubraniom, usuń tło za darmo na iPhonie, twórz zestawy i spakuj się na wyjazd. Bez feedu społecznościowego, bez konta.",
+      "trust": ["Darmowe usuwanie tła", "Bez tablicy społecznościowej", "Pro za $19.99 jednorazowo"]
+    },
+    "pain": {
+      "eyebrow": "Dlaczego ClosetCraft",
+      "title": "Aplikacje do szafy nie powinny udawać mediów społecznościowych",
+      "intro": "Twoja garderoba to prywatna sprawa. Wybór stroju powinien być spokojny, szybki i wolny od tablic czy limitów kredytów.",
+      "fixLabel": "Z ClosetCraft",
+      "items": [
+        {
+          "pain": "Inne aplikacje do szafy blokują usuwanie tła za systemem kredytów lub miesięcznych subskrypcji.",
+          "fix": "Nielimitowane usuwanie tła na urządzeniu jest na Twoim iPhonie darmowe na zawsze."
+        },
+        {
+          "pain": "Wiele aplikacji garderobianych wciska profile influencerów, linki zakupowe i głośne powiadomienia.",
+          "fix": "Zero tablicy społecznościowej, zero reklam i zero kont. Tylko ubrania, które już masz."
+        },
+        {
+          "pain": "Łatwo w kółko nosić te same 10 rzeczy, podczas gdy połowa szafy zbiera kurz.",
+          "fix": "Śledzenie kosztu za założenie i alerty o nienoszonych ubraniach pomagają rotować i odkryć zapomniane rzeczy."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Funkcje",
+      "title": "Wszystko, czego potrzeba, by nosić więcej z tego, co już masz",
+      "intro": "Pięć spokojnych narzędzi zbudowanych wokół Twojej prawdziwej szafy.",
+      "items": [
+        {
+          "eyebrow": "AI na urządzeniu",
+          "tag": "",
+          "title": "Darmowe usuwanie tła",
+          "body": "Sfotografuj dowolne ubranie na łóżku albo na wieszaku. ClosetCraft wycina tło bezpośrednio na iPhonie i automatycznie rozpoznaje kolor dominujący.",
+          "points": [
+            "Nielimitowane wycinki w darmowej wersji",
+            "Zero wysyłania do chmury i kredytów AI",
+            "Działa całkowicie offline"
+          ]
+        },
+        {
+          "eyebrow": "Pomysły na strój",
+          "tag": "",
+          "title": "Inteligentne propozycje z dodatkami",
+          "body": "Wybierz porę roku i okazję, przypnij jedną rzecz, którą chcesz założyć, i losuj połączenia z czystych ubrań — w tym torebek, butów i biżuterii.",
+          "points": [
+            "Przypnij dowolną rzecz i dobierz resztę wokół niej",
+            "Pomija rzeczy oznaczone jako w praniu",
+            "Włączaj lub wyłączaj dodatki jednym przełącznikiem"
+          ]
+        },
+        {
+          "eyebrow": "Lookbook",
+          "tag": "",
+          "title": "Swobodne płótno stylizacji",
+          "body": "Układaj wycięte ubrania swobodnie jak w cyfrowym magazynie modowym. Przeciągaj, powiększaj gestem, obracaj i zmieniaj kolejność warstw bez sztywnych siatek.",
+          "points": [
+            "Płynne nakładanie warstw i obracanie",
+            "Zapisuj zestawy według okazji i pory roku",
+            "Wykorzystuj ponownie zapisane stylizacje w kalendarzu"
+          ]
+        },
+        {
+          "eyebrow": "Kalendarz i podróże",
+          "tag": "Pro na wyjazdy",
+          "title": "Kalendarz noszenia i pakowanie na wyjazd",
+          "body": "Zapisuj w kalendarzu zestawy poranne, dzienne, wieczorne lub treningowe. Przed wyjazdem wskaż stylizacje, a otrzymasz automatyczną listę pakowania bez duplikatów.",
+          "points": [
+            "Wiele stylizacji jednego dnia",
+            "Automatyczne zliczanie założeń dla każdej rzeczy",
+            "Podgląd, w ilu zestawach występuje dany element"
+          ]
+        },
+        {
+          "eyebrow": "Matematyka szafy",
+          "tag": "Pro",
+          "title": "Koszt za założenie i alerty nienoszenia",
+          "body": "Zobacz łączną wartość szafy, najbardziej opłacalne ubrania oraz rzeczy nieruszane od 90 dni, aby wiedzieć, co założyć jako następne — albo z czego zrezygnować.",
+          "points": [
+            "Ranking kosztu za założenie",
+            "Rozkład kategorii i palety kolorów",
+            "Automatyczne lokalne migawki i kopia JSON"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Zrzuty ekranu",
+      "title": "Wewnątrz ClosetCraft",
+      "intro": "Ciepłe, spokojne ekrany zaprojektowane tak, by na pierwszym planie były Twoje ubrania.",
+      "items": [
+        { "title": "Szafa", "caption": "Przeglądaj czyste wycinki według kategorii, pory roku lub statusu prania." },
+        { "title": "Wycinanie", "caption": "Usuwanie tła na urządzeniu bez wysyłania zdjęć." },
+        { "title": "Propozycje", "caption": "Przypnij ulubioną rzecz i losuj pomysły na stylizacje." },
+        { "title": "Płótno", "caption": "Układaj warstwy, obracaj i skaluj elementy naturalnie." },
+        { "title": "Pakowanie na wyjazd", "caption": "Listy bez duplikatów tworzone wprost z wybranych zestawów." },
+        { "title": "Statystyki", "caption": "Śledź koszt za założenie i wyłapuj zapomniane rzeczy." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Cennik",
+      "title": "Hojna wersja darmowa. Zapłać raz za Pro.",
+      "intro": "Zacznij katalogować szafę za darmo. Ulepsz raz, jeśli potrzebujesz nielimitowanych ubrań i pakowania na wyjazdy.",
+      "note": "Pro Lifetime to pojedynczy zakup w aplikacji z obsługą Family Sharing. Wszystkie przyszłe aktualizacje są wliczone.",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "cadence": "na zawsze",
+          "description": "Wszystko, co potrzebne do zdigitalizowania szafy kapsułowej lub codziennej.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Pobierz i od razu sfotografuj pierwsze ubrania.",
+          "features": [
+            "Do 60 ubrań i 25 stylizacji",
+            "Nielimitowane darmowe usuwanie tła",
+            "Inteligentne propozycje i płótno stylizacji",
+            "Kalendarz noszenia i eksport CSV",
+            "Bez reklam, bez konta"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$19.99",
+          "cadence": "jednorazowo, dożywotnio",
+          "description": "Dla pełnych garderób i osób często podróżujących.",
+          "featuresLabel": "Wszystko z wersji Free oraz:",
+          "tag": "Dożywotnio",
+          "ctaNote": "Lub $9.99/rok, jeśli wolisz. Family Sharing w cenie przy zakupie dożywotnim.",
+          "features": [
+            "Nielimitowane ubrania i stylizacje",
+            "Inteligentne listy pakowania na wyjazdy",
+            "Pełne statystyki kosztu za założenie i rzeczy nienoszonych",
+            "Widżety na ekran główny",
+            "Pełna kopia zapasowa JSON i przywracanie"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Porównanie",
+      "title": "ClosetCraft vs subskrypcyjne aplikacje do szafy",
+      "intro": "Dlaczego zrezygnowaliśmy z tablic społecznościowych, chmury i limitów kredytów.",
+      "caption": "Porównanie ClosetCraft z typowymi subskrypcyjnymi i społecznościowymi aplikacjami garderobianymi",
+      "linkLabel": "Przeczytaj pełne porównanie",
+      "columnNames": ["ClosetCraft", "Typowe aplikacje do szafy"],
+      "columnNotes": ["", "Społecznościowe lub subskrypcyjne"],
+      "rows": [
+        { "label": "Usuwanie tła", "cells": ["Za darmo i bez limitu na urządzeniu", "Kredyty lub płatny plan Pro"] },
+        { "label": "Tablica społecznościowa / reklamy", "cells": ["Żadnych, nigdy", "Tablice, linki do sklepów lub reklamy"] },
+        { "label": "Wymagane konto", "cells": ["Bez konta", "Zazwyczaj wymagane"] },
+        { "label": "Cena", "cells": ["Za darmo lub $19.99 raz", "$5–15 miesięcznie"] }
+      ]
+    },
+    "faq": {
+      "title": "Pytania o ClosetCraft — odpowiedzi",
+      "intro": "Konkretne odpowiedzi o prywatności, usuwaniu tła i cenniku.",
+      "items": [
+        {
+          "q": "Czy zdjęcia moich ubrań są wysyłane na serwer?",
+          "a": "Nie. Usuwanie tła działa bezpośrednio na Twoim iPhonie dzięki Apple Vision. Twoje zdjęcia i plany stylizacji zostają na urządzeniu i nigdy nie trafiają na nasze serwery."
+        },
+        {
+          "q": "Jak dobra jest jakość darmowego usuwania tła?",
+          "a": "Korzysta z wbudowanego silnika izolowania obiektów w iOS, więc swetry, koszule, buty i torebki wycinają się czysto w około sekundę — bez chmurowych kredytów ani znaków wodnych. Zawsze możesz też zachować oryginalne zdjęcie."
+        },
+        {
+          "q": "Co zawiera wersja darmowa, a co Pro?",
+          "a": "Wersja darmowa obejmuje do 60 ubrań, 25 zapisanych stylizacji, nielimitowane usuwanie tła na urządzeniu, kalendarz noszenia i eksport CSV. ClosetCraft Pro ($19.99 jednorazowo lub $9.99/rok) odblokowuje nielimitowaną liczbę rzeczy i zestawów, listy pakowania na wyjazdy, pełne analizy kosztu za założenie, widżety oraz kopię JSON."
+        },
+        {
+          "q": "Czy mogę dodawać torebki, buty i dodatki?",
+          "a": "Tak. Dodatki mają 8 dedykowanych typów (torby, biżuteria, nakrycia głowy, paski, skarpety, okulary, szaliki i inne), a przy losowaniu zestawów możesz włączyć lub wyłączyć ich dobieranie."
+        },
+        {
+          "q": "Czy w aplikacji jest tablica społecznościowa lub rynek influencerów?",
+          "a": "Nie. ClosetCraft nie ma publicznych profili, obserwujących ani sponsorowanych linków do sklepów. Powstał wyłącznie jako prywatne narzędzie do Twojej własnej garderoby."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Polub swoją szafę na nowo",
+      "body": "Za darmo do 60 rzeczy z nielimitowanym usuwaniem tła na urządzeniu. Odblokuj pełną wersję raz za $19.99 w dowolnym momencie.",
+      "secondaryLabel": "Zobacz cennik"
+    },
+    "schemaDescription": "Prywatna cyfrowa szafa i planer stylizacji z darmowym usuwaniem tła na urządzeniu dla iPhone’a."
+  },
+  "kanso": {
+    "seo": {
+      "title": "Monitor subskrypcji i okresów próbnych, bez logowania do banku | Kanso",
+      "description": "Śledź każdą subskrypcję i okres próbny na jednym spokojnym ekranie. Alerty zanim pobiorą opłatę, skanowanie paragonów na urządzeniu i instrukcje anulowania w 1 stuknięcie. Bez logowania do banku, płatność jednorazowa."
+    },
+    "hero": {
+      "title": "Monitor subskrypcji i okresów próbnych — bez logowania do banku",
+      "subtitle": "Wszystkie subskrypcje i okresy próbne na jednym spokojnym ekranie. Otrzymaj alert przed obciążeniem i przejdź do anulowania jednym stuknięciem.",
+      "trust": ["Bez logowania do banku", "Za darmo do 5 aktywnych", "Pro za $14.99 jednorazowo"]
+    },
+    "pain": {
+      "eyebrow": "Dlaczego Kanso",
+      "title": "Okresy próbne są projektowane po to, by o nich zapomnieć",
+      "intro": "Złapanie choćby jednego zapomnianego rocznego okresu próbnego zwraca koszt Kanso wielokrotnie.",
+      "fixLabel": "Z Kanso",
+      "items": [
+        {
+          "pain": "Zapisujesz się na 7-dniowy okres próbny, zapominasz anulować 24 godziny wcześniej i płacisz za cały rok z góry.",
+          "fix": "Wielostopniowe alerty na 3 dni, 24 godziny i 2 godziny przed ostatecznym terminem rezygnacji."
+        },
+        {
+          "pain": "Większość trackerów subskrypcji chce loginu i hasła do banku albo sama pobiera miesięczną opłatę.",
+          "fix": "Zero połączeń z bankiem i zero kont. Wszystko zostaje offline na Twoim iPhonie."
+        },
+        {
+          "pain": "Gdy już zdecydujesz się zrezygnować, znalezienie właściwej strony anulowania zajmuje dziesięć minut szukania.",
+          "fix": "Zweryfikowane instrukcje anulowania w 1 stuknięcie kierują prosto do Subskrypcji Apple lub strony rezygnacji dostawcy."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Funkcje",
+      "title": "Stworzone, by zatrzymać przypadkowe odnowienia, zanim się wydarzą",
+      "intro": "Szybkie dodawanie, uczciwe instrukcje rezygnacji i jasny obraz tego, co co miesiąc znika z portfela.",
+      "items": [
+        {
+          "eyebrow": "Szybki wpis",
+          "tag": "",
+          "title": "55+ szablonów usług i skanowanie na urządzeniu",
+          "body": "Wybierz spośród popularnych usług globalnych i lokalnych — albo zrób zdjęcie paragonu lub zrzutu ekranu z App Store. Kanso odczytuje cenę, cykl i datę odnowienia lokalnie na Twoim iPhonie.",
+          "points": [
+            "Wstępnie uzupełnione linki do rezygnacji i ikony",
+            "Apple Vision OCR działa w 100% offline",
+            "Obsługuje USD, EUR, VND, JPY, KRW i wiele innych"
+          ]
+        },
+        {
+          "eyebrow": "Skuteczne działanie",
+          "tag": "",
+          "title": "Uczciwe instrukcje anulowania w 1 stuknięcie",
+          "body": "Gdy zadzwoni alert okresu próbnego, stuknij raz, aby otworzyć Subskrypcje Apple lub dokładny ekran anulowania dostawcy, przejdź przez listę kroków i zapisz oszczędność.",
+          "points": [
+            "Bez fałszywych obietnic automatycznego anulowania",
+            "Bezpośredni link do subskrypcji Apple ID",
+            "Zlicza zaoszczędzone pieniądze w skali roku"
+          ]
+        },
+        {
+          "eyebrow": "Prognoza",
+          "tag": "",
+          "title": "Wizualny kalendarz płatności",
+          "body": "Zobacz każde nadchodzące odnowienie i koniec okresu próbnego na przejrzystej siatce miesiąca wraz z pozostałymi wydatkami do końca bieżącego miesiąca.",
+          "points": [
+            "Oddziela okresy próbne od stałych odnowień",
+            "Kolorowe kropki dla każdej usługi",
+            "Sumy miesięczne i roczne na pierwszy rzut oka"
+          ]
+        },
+        {
+          "eyebrow": "Analiza",
+          "tag": "Pro",
+          "title": "Wydatki według kategorii i zaoszczędzone środki",
+          "body": "Zobacz, ile idzie na streaming, narzędzia AI, muzykę i chmurę — i obserwuj, jak rosną Twoje łączne oszczędności za każdym razem, gdy zrezygnujesz z nieużywanego okresu próbnego.",
+          "points": [
+            "Śledzi skumulowane oszczędności z anulowań",
+            "Podkreśla oszczędność przy zmianie planu z miesięcznego na roczny",
+            "Eksport CSV i JSON w dowolnej chwili"
+          ]
+        },
+        {
+          "eyebrow": "Zawsze pod ręką",
+          "tag": "Pro",
+          "title": "Widżety ekranu głównego i blokady",
+          "body": "Miej kolejną odnawiającą się subskrypcję lub wygasający okres próbny wprost na ekranie głównym lub ekranie blokady bez otwierania aplikacji.",
+          "points": [
+            "Małe i średnie widżety na ekran główny",
+            "Licznik odliczania na ekranie blokady",
+            "Obsługa ponad 20 walut"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Zrzuty ekranu",
+      "title": "Kanso z bliska",
+      "intro": "Spokojne liczby, wyraźne ostrzeżenia przed końcem okresu próbnego i zero bałaganu.",
+      "items": [
+        { "title": "Radar", "caption": "Wydatki miesięczne, pilne okresy próbne i nadchodzące opłaty." },
+        { "title": "Skan paragonu", "caption": "Wyciągaj ceny i daty prosto ze zrzutów ekranu." },
+        { "title": "Przewodnik anulowania", "caption": "Instrukcja krok po kroku z bezpośrednim linkiem." },
+        { "title": "Kalendarz", "caption": "Wypatruj cięższych tygodni płatności, zanim nadejdą." },
+        { "title": "Statystyki", "caption": "Podział na kategorie i oszczędności z anulowanych prób." },
+        { "title": "Widżety", "caption": "Odliczanie na ekranie głównym i blokady." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Cennik",
+      "title": "Tracker subskrypcji, który sam nie jest kolejną subskrypcją",
+      "intro": "Zacznij za darmo z maksymalnie 5 aktywnymi pozycjami. Ulepsz raz, gdy zechcesz śledzić bez limitu.",
+      "note": "Przykład: anulowanie czterech nieużywanych okresów próbnych po $5/mies. oszczędza $240/rok — znacznie więcej niż jednorazowe odblokowanie Pro za $14.99.",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "cadence": "na zawsze",
+          "description": "Wystarczająco, by wyłapać aktywne okresy próbne i główne rachunki.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Bez reklam, bez logowania do banku, bez konta.",
+          "features": [
+            "Do 5 aktywnych subskrypcji lub okresów próbnych",
+            "Anulowane pozycje nie zmniejszają limitu 5 miejsc",
+            "Pełne 3-etapowe alerty próbne (3d, 24h, 2h)",
+            "Wszystkie zweryfikowane przewodniki anulowania w 1 stuknięcie",
+            "20+ walut i eksport CSV"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$14.99",
+          "cadence": "jednorazowo, dożywotnio",
+          "description": "Do śledzenia każdej usługi, paragonu i waluty bez ograniczeń.",
+          "featuresLabel": "Wszystko z wersji Free oraz:",
+          "tag": "Dożywotnio",
+          "ctaNote": "Lub $7.99/rok, jeśli wolisz. Family Sharing w cenie przy zakupie dożywotnim.",
+          "features": [
+            "Nielimitowane subskrypcje i okresy próbne",
+            "Nielimitowane skany paragonów i zrzutów na urządzeniu",
+            "Widżety odliczania na ekran główny i blokady",
+            "Pełne statystyki kategorii i oszczędności",
+            "Kopia zapasowa JSON i przywracanie"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Porównanie",
+      "title": "Kanso vs trackery subskrypcji podpięte do banku",
+      "intro": "Jak Kanso wypada w porównaniu z Rocket Money oraz ręcznymi aplikacjami jak Bobby.",
+      "caption": "Porównanie Kanso z bankowymi i ręcznymi aplikacjami do subskrypcji",
+      "linkLabel": "Przeczytaj pełne porównanie",
+      "columnNames": ["Kanso", "Aplikacje z dostępem do banku"],
+      "columnNotes": ["", "np. Rocket Money"],
+      "rows": [
+        { "label": "Wymagane logowanie do banku", "cells": ["Nigdy nie prosi", "Podstawa działania"] },
+        { "label": "Alerty okresów próbnych", "cells": ["3d, 24h i 2h przed terminem", "Głównie powiadomienia po opłacie"] },
+        { "label": "Wymagane konto", "cells": ["Bez konta", "Wymagane"] },
+        { "label": "Cena", "cells": ["Za darmo lub $14.99 raz", "Miesięczna subskrypcja"] }
+      ]
+    },
+    "faq": {
+      "title": "Pytania o Kanso — odpowiedzi",
+      "intro": "Szczere odpowiedzi na temat prywatności, powiadomień o okresach próbnych i anulowania.",
+      "items": [
+        {
+          "q": "Czy Kanso łączy się z moim kontem bankowym?",
+          "a": "Nie. Kanso nigdy nie pyta o loginy bankowe, numery kart ani dane logowania Plaid. Subskrypcje dodajesz w kilka sekund z wbudowanego katalogu lub skanując zrzut ekranu paragonu na iPhonie."
+        },
+        {
+          "q": "Jak działają alerty o okresach próbnych?",
+          "a": "Apple i większość usług wymagają rezygnacji co najmniej 24 godziny przed końcem okresu próbnego. Kanso planuje lokalne powiadomienia na 3 dni, 24 godziny i 2 godziny przed terminem, aby dać Ci czas na spokojną decyzję."
+        },
+        {
+          "q": "Czy Kanso może anulować subskrypcje automatycznie za mnie?",
+          "a": "Nie — żadna prywatna aplikacja nieposiadająca Twojego hasła do Apple ID ani banku nie może legalnie anulować usług w Twoim imieniu. Zamiast tego Kanso daje Ci sprawdzoną instrukcję anulowania w 1 stuknięcie, która otwiera bezpośrednio Subskrypcje Apple lub stronę rezygnacji usługi."
+        },
+        {
+          "q": "Co obejmuje wersja Free, a co Pro?",
+          "a": "Wersja darmowa obejmuje do 5 aktywnych subskrypcji lub okresów próbnych (anulowane nie wliczają się do limitu), pełne 3-etapowe alerty, wszystkie instrukcje rezygnacji oraz eksport CSV. Pro ($14.99 jednorazowo lub $7.99/rok) odblokowuje nielimitowane pozycje, nielimitowane skany paragonów, widżety, pełne statystyki i kopię JSON."
+        },
+        {
+          "q": "Jakie waluty obsługuje Kanso?",
+          "a": "Kanso obsługuje ponad 20 walut, w tym USD, EUR, GBP, JPY, KRW i VND, oraz automatycznie przelicza sumy na wybraną walutę bazową."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Nigdy więcej nie płać za zapomniany okres próbny",
+      "body": "Za darmo do 5 aktywnych pozycji z pełnymi alertami o okresach próbnych. Ulepsz raz za $14.99 — bez logowania do banku.",
+      "secondaryLabel": "Zobacz cennik"
+    },
+    "schemaDescription": "Prywatny monitor subskrypcji i okresów próbnych na iPhone’a bez logowania do banku i z jednorazową wersją Pro."
+  }
+}

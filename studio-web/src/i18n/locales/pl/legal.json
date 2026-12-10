@@ -1,0 +1,253 @@
+{
+  "privacy": {
+    "pulselog": {
+      "updated": "1 grudnia 2026",
+      "summary": [
+        "Brak zbierania danych osobowych",
+        "Brak reklam i SDK analitycznych",
+        "Pomiary zostają na Twoim iPhonie"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Jakie dane zbieramy",
+          "body": [
+            "PulseLog nie wymaga zakładania konta, podawania adresu e-mail ani logowania. Nie prowadzimy żadnych serwerów przechowujących Twoje pomiary ciśnienia krwi, tętno, leki, notatki ani profile rodzinne.",
+            "Wszystkie pomiary i szczegóły profili są zapisywane lokalnie na Twoim iPhonie za pomocą Apple SwiftData."
+          ]
+        },
+        {
+          "id": "apple-health",
+          "title": "2. Dane Apple Health",
+          "body": [
+            "Integracja z Apple Health jest domyślnie wyłączona. Jeśli zdecydujesz się włączyć dwukierunkową synchronizację w Ustawieniach, PulseLog odczytuje i zapisuje próbki ciśnienia krwi oraz tętna bezpośrednio z Apple HealthKit na Twoim urządzeniu.",
+            "Dane zdrowotne nigdy nie są wykorzystywane do reklam, analityki ani udostępniane podmiotom trzecim."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "3. Aparat i biblioteka zdjęć (OCR ciśnieniomierza)",
+          "body": [
+            "Gdy skanujesz wyświetlacz ciśnieniomierza, przetwarzanie obrazu odbywa się w 100% na urządzeniu z użyciem Apple Vision. Zdjęcia ekranu są analizowane wyłącznie w pamięci operacyjnej w celu odczytania liczb i nigdy nie są przesyłane ani zapisywane na zewnętrznych serwerach."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Zakupy i kopie zapasowe",
+          "body": [
+            "Zakupy w aplikacji (PulseLog Pro dożywotni lub roczny) są w całości obsługiwane przez Apple StoreKit. Nigdy nie widzimy danych Twojej karty płatniczej.",
+            "Jeśli eksportujesz raport PDF dla lekarza, plik CSV lub kopię zapasową JSON, plik trafia wyłącznie tam, gdzie sam go wyślesz za pomocą arkusza udostępniania iOS."
+          ]
+        },
+        {
+          "id": "medical-note",
+          "title": "5. Informacja o zastosowaniu niemedycznym",
+          "body": [
+            "PulseLog to osobisty dziennik do zapisywania pomiarów wykonanych zweryfikowanym ciśnieniomierzem z mankietem. Aplikacja nie mierzy ciśnienia krwi aparatem telefonu i nie stawia diagnoz medycznych."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "6. Kontakt",
+          "body": [
+            "Masz pytania dotyczące prywatności? Napisz na support@helpfulbench.com, a odpowiemy w ciągu 2 dni roboczych."
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "updated": "1 grudnia 2026",
+      "summary": [
+        "Zdjęcia ubrań zostają na urządzeniu",
+        "Brak śledzenia społecznościowego i reklam",
+        "Lokalne kopie zapasowe offline"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Jakie dane zbieramy",
+          "body": [
+            "ClosetCraft nie wymaga tworzenia konta i nie zbiera żadnych danych profilowych, zdarzeń analitycznych ani identyfikatorów reklamowych.",
+            "Twój katalog ubrań, wycięte zdjęcia, stylizacje, kalendarz noszenia oraz listy pakowania na wyjazdy znajdują się lokalnie na Twoim iPhonie."
+          ]
+        },
+        {
+          "id": "camera-photos",
+          "title": "2. Zdjęcia i usuwanie tła na urządzeniu",
+          "body": [
+            "Wycinanie ubrań z tła działa bezpośrednio na Twoim iPhonie przy użyciu Apple Vision (VNGenerateForegroundInstanceMaskRequest). Zdjęcia nigdy nie są wysyłane na serwery w chmurze ani do zewnętrznych interfejsów AI."
+          ]
+        },
+        {
+          "id": "backups",
+          "title": "3. Automatyczne lokalne migawki i eksporty",
+          "body": [
+            "ClosetCraft utrzymuje rotacyjne lokalne migawki awaryjne na urządzeniu, aby zapobiec przypadkowej utracie danych. Eksporty CSV i kopie zapasowe JSON są generowane lokalnie i zapisywane wyłącznie tam, gdzie wskażesz."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Zakupy",
+          "body": [
+            "Zakup ClosetCraft Pro (dożywotni lub roczny) jest bezpiecznie realizowany przez Apple App Store / StoreKit 2 z opcjonalnym Family Sharing dla wersji dożywotniej."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Kontakt",
+          "body": [
+            "Potrzebujesz pomocy z danymi lub kopiami zapasowymi? Napisz na support@helpfulbench.com."
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "updated": "1 grudnia 2026",
+      "summary": [
+        "Zero logowania do banku",
+        "Zero reklam i trackerów",
+        "Skany paragonów zostają na urządzeniu"
+      ],
+      "sections": [
+        {
+          "id": "data-collection",
+          "title": "1. Jakie dane zbieramy",
+          "body": [
+            "Kanso nigdy nie łączy się z Twoim bankiem, nigdy nie prosi o dane karty i nigdy nie wymaga konta. Twoje subskrypcje, okresy próbne, ceny i historia oszczędności są zapisywane lokalnie na Twoim iPhonie."
+          ]
+        },
+        {
+          "id": "receipt-scan",
+          "title": "2. Skaner paragonów i zrzutów ekranu",
+          "body": [
+            "Gdy skanujesz zrzut ekranu z App Store lub paragon, rozpoznawanie tekstu działa w 100% lokalnie na Twoim iPhonie dzięki Apple Vision OCR. Obrazy paragonów nie są nigdzie wysyłane."
+          ]
+        },
+        {
+          "id": "notifications",
+          "title": "3. Powiadomienia",
+          "body": [
+            "Alerty o końcach okresów próbnych i odnowieniach są planowane lokalnie na Twoim urządzeniu za pomocą iOS UserNotifications — żadne zdalne serwery powiadomień push nie otrzymują listy Twoich subskrypcji."
+          ]
+        },
+        {
+          "id": "purchases",
+          "title": "4. Zakupy i eksporty",
+          "body": [
+            "Zakupy Kanso Pro są obsługiwane wyłącznie przez Apple StoreKit. Eksporty CSV i JSON powstają na urządzeniu w momencie, gdy sam je uruchomisz."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "5. Kontakt",
+          "body": [
+            "Pytania lub wnioski dotyczące prywatności? Napisz na support@helpfulbench.com."
+          ]
+        }
+      ]
+    }
+  },
+  "support": {
+    "pulselog": {
+      "intro": "Pomoc ze skanowaniem ciśnieniomierza, raportami PDF dla lekarza, synchronizacją z Apple Health i przywracaniem zakupów Pro.",
+      "groups": [
+        {
+          "title": "Pierwsze kroki i skanowanie",
+          "items": [
+            {
+              "q": "Jak zeskanować mój ciśnieniomierz?",
+              "a": "Stuknij „+ Zapisz”, przełącz na „Skanuj ciśnieniomierz” i zmieść cyfry ekranu LCD w ramce przy dobrym oświetleniu. Zawsze sprawdź rozpoznane wartości SYS, DIA oraz tętna przed stuknięciem Zapisz."
+            },
+            {
+              "q": "Czy PulseLog może zmierzyć ciśnienie krwi palcem na aparacie?",
+              "a": "Nie. Żaden aparat ani czujnik optyczny w iPhonie nie potrafi wiarygodnie zmierzyć ciśnienia krwi. PulseLog zapisuje wyniki z fizycznego ciśnieniomierza z mankietem."
+            },
+            {
+              "q": "Jak zmienić język na wietnamski?",
+              "a": "Otwórz Ustawienia w PulseLog → Język i natychmiast przełącz się między opcjami System Default, English oraz Tiếng Việt bez ponownego uruchamiania aplikacji."
+            }
+          ]
+        },
+        {
+          "title": "Raporty, HealthKit i zakupy",
+          "items": [
+            {
+              "q": "Jak utworzyć raport PDF dla lekarza?",
+              "a": "Przejdź do karty Historia, stuknij „Utwórz raport” na karcie Raport dla lekarza, wybierz zakres dat (7D, 30D, 90D lub własny) i udostępnij przez AirDrop, e-mail lub wydruk."
+            },
+            {
+              "q": "Jak przywrócić zakup Pro na nowym iPhonie?",
+              "a": "Otwórz Ustawienia → stuknij „Przywróć zakupy”, będąc zalogowanym na to samo Apple ID, którego użyto pierwotnie. Konto ani logowanie w aplikacji nie są potrzebne."
+            },
+            {
+              "q": "Jak wyeksportować lub zarchiwizować moje pomiary?",
+              "a": "Otwórz Ustawienia → Dane i kopia zapasowa. Możesz wyeksportować plik CSV (ostatnie 30 dni w Free, pełna historia w Pro) albo utworzyć pełny plik kopii zapasowej JSON."
+            }
+          ]
+        }
+      ]
+    },
+    "closetcraft": {
+      "intro": "Pomoc z darmowym usuwaniem tła, płótnem stylizacji, pakowaniem na wyjazdy i kopiami zapasowymi szafy.",
+      "groups": [
+        {
+          "title": "Usuwanie tła i szafa",
+          "items": [
+            {
+              "q": "Dlaczego wycięte ubranie zawiera fragment tła?",
+              "a": "Połóż ubranie płasko na jednolitym, kontrastowym tle (np. białym prześcieradle lub drewnianej podłodze) w jasnym, rozproszonym świetle. W każdej chwili możesz też stuknąć „Użyj oryginału”."
+            },
+            {
+              "q": "Jak edytować stylizację na płótnie?",
+              "a": "Otwórz Stylizacje, stuknij wybraną stylizację i wybierz Edytuj płótno. Przeciągaj, by przesuwać, uszczypnij, by zmienić rozmiar lub obrócić, oraz użyj Przesuń do przodu / Przesuń do tyłu do układania warstw."
+            }
+          ]
+        },
+        {
+          "title": "Kopie zapasowe i zakupy",
+          "items": [
+            {
+              "q": "Jak odzyskać dane po przypadkowym usunięciu?",
+              "a": "Przejdź do Statystyki → ikona koła zębatego (Ustawienia) → Przywróć z automatycznej migawki, aby cofnąć się do poprzedniej lokalnej migawki, lub zaimportuj kopię JSON."
+            },
+            {
+              "q": "Jak przywrócić ClosetCraft Pro?",
+              "a": "Otwórz Ustawienia w aplikacji i stuknij „Przywróć zakupy”, korzystając z Apple ID, na którym zakupiono dożywotnią lub roczną wersję Pro."
+            }
+          ]
+        }
+      ]
+    },
+    "kanso": {
+      "intro": "Pomoc z przypomnieniami o okresach próbnych, skanowaniem paragonów, instrukcjami anulowania w 1 stuknięcie i przywracaniem Pro.",
+      "groups": [
+        {
+          "title": "Okresy próbne i instrukcje anulowania",
+          "items": [
+            {
+              "q": "Dlaczego Kanso przypomniało mi 24 godziny przed końcem okresu próbnego?",
+              "a": "Apple App Store oraz większość dostawców subskrypcji wymaga rezygnacji co najmniej 24 godziny przed godziną odnowienia, aby nie pobrano opłaty."
+            },
+            {
+              "q": "Jak anulowane subskrypcje wpływają na limit 5 pozycji w wersji Free?",
+              "a": "Do limitu 5 darmowych miejsc wliczają się tylko aktywne subskrypcje i aktywne okresy próbne. Gdy oznaczysz pozycję jako anulowaną, jej miejsce zwalnia się natychmiast."
+            }
+          ]
+        },
+        {
+          "title": "Skanowanie paragonów i zakupy",
+          "items": [
+            {
+              "q": "Jak zeskanować paragon lub zrzut ekranu Subskrypcji Apple?",
+              "a": "Stuknij „+”, a następnie „Skanuj paragon / zrzut ekranu” na górze Szybkiego dodawania. Wybierz zdjęcie z biblioteki lub zrób nowe i sprawdź odczytaną cenę, cykl oraz datę."
+            },
+            {
+              "q": "Jak przywrócić Kanso Pro?",
+              "a": "Otwórz Ustawienia → Przywróć zakupy, będąc zalogowanym na Apple ID użyte podczas zakupu."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

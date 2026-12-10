@@ -1,0 +1,328 @@
+{
+  "blood-pressure-chart": {
+    "seo": {
+      "title": "Yaşa Göre Tansiyon Tablosu ve Kategori Denetleyicisi | PulseLog",
+      "description": "Yetişkin aralıklarının net bir tablosu ve her yaşta ne anlama geldikleriyle ölçümünüzün hangi tansiyon kategorisine girdiğini kontrol edin. Ücretsiz, gizli, kayıt yok."
+    },
+    "breadcrumbLabel": "Tansiyon tablosu",
+    "title": "Yaşa Göre Tansiyon Tablosu ve Kategori Denetleyicisi",
+    "titleTail": "",
+    "intro": "Ölçümün hangi kategoriye girdiğini ve tabloda nerede yer aldığını görmek için cihazınızdaki iki sayıyı girin.",
+    "badges": ["Ücretsiz", "Kayıt yok", "Hiçbir şey kaydedilmez veya gönderilmez"],
+    "cta": {
+      "title": "Doktorunuzun okuyabileceği bir tansiyon günlüğü tutun",
+      "body": "PulseLog ölçümleri saniyeler içinde kaydeder, manşonlu cihazınızı tarar ve doktora hazır bir PDF oluşturur. Verileriniz iPhone'unuzda kalır.",
+      "points": ["Ücretsiz indirin", "Pro tek seferlik $12.99", "Reklam yok"]
+    },
+    "howTo": {
+      "title": "Tansiyon kategorinizi nasıl kontrol edersiniz",
+      "steps": [
+        {
+          "title": "Doğru şekilde ölçüm yapın",
+          "body": "Sırtınız destekli, ayaklarınız yere düz basar ve manşon çıplak üst kolunuzda kalp hizasında olacak şekilde beş dakika sessizce oturun."
+        },
+        {
+          "title": "Her iki sayıyı girin",
+          "body": "mmHg cinsinden sistolik (büyük) ve diyastolik (küçük) değerleri yazın. Yaş isteğe bağlıdır."
+        },
+        {
+          "title": "Kategoriyi okuyun",
+          "body": "Denetleyici, tablodaki eşleşen satırı vurgular. İki sayınız farklı kategorilere düşerse daha yüksek olan geçerlidir."
+        },
+        {
+          "title": "Tek sayıya değil, örüntüye bakın",
+          "body": "Birkaç gün boyunca tekrarlayın ve ortalamayı doktorunuzla paylaşın. Tek bir ölçüm tanı değildir."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Normal tansiyon yaşla birlikte değişir mi?",
+          "paragraphs": [
+            "Yetişkinler için bu tablodaki kategoriler her yaşta aynıdır. 128/76 ölçümü, 25 yaşında da 75 yaşında da “Yükselmiş” olarak değerlendirilir.",
+            "Ortalama kan basıncı yaşla birlikte yükselme eğilimindedir ve doktorunuz yaşınıza ve sağlık durumunuza göre kişisel bir hedef belirleyebilir. Çocuklar ve gençler ise yaş, cinsiyet ve boya dayalı persentil tablolarıyla farklı şekilde değerlendirilir."
+          ],
+          "list": []
+        },
+        {
+          "title": "Sayılar ne anlama gelir",
+          "paragraphs": [
+            "Üstteki sayı olan sistolik (büyük tansiyon), kalbiniz attığında atardamarlarınızdaki basınçtır. Alttaki sayı olan diyastolik (küçük tansiyon) ise atımlar arasındaki basınçtır. Her ikisi de milimetre cıva (mmHg) cinsinden ölçülür."
+          ],
+          "list": [
+            "Normal: 120'den düşük ve 80'den düşük",
+            "Yükselmiş: 120–129 ve 80'den düşük",
+            "Yüksek, Evre 1: 130–139 veya 80–89",
+            "Yüksek, Evre 2: 140 veya üzeri, ya da 90 veya üzeri",
+            "Şiddetli: 180'den yüksek ve/veya 120'den yüksek"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "iPhone'um tansiyon ölçebilir mi?",
+          "a": "Hayır. iPhone kendi başına tansiyon ölçemez ve bunu kamera aracılığıyla yaptığını iddia eden uygulamalar doğru değildir. Doğrulanmış bir üst kol manşonlu tansiyon cihazına ihtiyacınız vardır. Bazı akıllı saatler olası yüksek tansiyon örüntülerini işaretleyebilir ancak size ölçüm vermez."
+        },
+        {
+          "q": "Hangi sayı daha önemlidir, büyük tansiyon mu küçük tansiyon mu?",
+          "a": "İkisi de önemlidir. Kategori, hangi sayı daha yüksek aralıktaysa ona göre belirlenir."
+        },
+        {
+          "q": "Bu tablo ileri yaştaki yetişkinler için farklı mıdır?",
+          "a": "Yetişkin kategorileri her yaşta aynıdır. Doktorunuz sağlık durumunuza ve diğer rahatsızlıklarınıza göre farklı bir kişisel hedef önerebilir."
+        },
+        {
+          "q": "Ölçümlerimi saklıyor musunuz?",
+          "a": "Hayır. Bu sayfa girdiğiniz hiçbir şeyi kaydetmez veya göndermez. Sayfayı yenilemek verileri temizler."
+        },
+        {
+          "q": "Ölçümüm çok yüksekse ne yapmalıyım?",
+          "a": "180/120'nin üzerindeyse ve göğüs ağrısı, nefes darlığı, sırt ağrısı, uyuşma, güçsüzlük, görme değişiklikleri veya konuşma güçlüğü gibi belirtileriniz varsa acil servisi arayın. Belirti yoksa beş dakika bekleyip tekrar ölçün ve hala bu kadar yüksekse derhal doktorunuzla iletişime geçin."
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Tıbbi uyarı.",
+      "body": "Bu araç yalnızca genel bilgilendirme amaçlıdır ve tıbbi tavsiye değildir. Herhangi bir durumu teşhis etmez. Kategoriler 2017 ACC/AHA yetişkin kılavuzunu izler ve doktorunuzun sizin için belirlediği hedeflerden farklı olabilir. Ölçümleriniz hakkında her zaman yetkili bir sağlık uzmanıyla konuşun. Acil bir durumda yerel acil yardım numaranızı arayın."
+    }
+  },
+  "subscription-cost-calculator": {
+    "seo": {
+      "title": "Abonelik Maliyeti Hesaplayıcı: Gerçekten Ne Kadar Harcıyorsunuz? | Kanso",
+      "description": "Ücretsiz abonelik maliyeti hesaplayıcı. Gerçek aylık ve yıllık toplamınızı ve hangi ücretsiz denemelerin yakında biteceğini görmek için yayın, uygulama ve üyeliklerinizi ekleyin. Kayıt yok."
+    },
+    "breadcrumbLabel": "Abonelik maliyeti hesaplayıcı",
+    "title": "Abonelik Maliyeti Hesaplayıcı",
+    "titleTail": "gerçekten ne kadar harcıyorsunuz?",
+    "intro": "Her hizmeti, fiyatını ve ne sıklıkla faturalandırıldığını ekleyin. Siz yazdıkça aylık ve yıllık toplamlarınız güncellenir.",
+    "badges": ["Ücretsiz", "Kayıt yok", "Hiçbir şey kaydedilmez veya gönderilmez"],
+    "cta": {
+      "title": "iPhone'unuzda deneme uyarıları alın",
+      "body": "Kanso ücretsiz denemeler ücretliye dönmeden ve abonelikler yenilenmeden önce sizi uyarır; böylece yalnızca hala kullandıklarınıza ödeme yaparsınız.",
+      "points": ["5 aktif öğeye kadar ücretsiz", "Pro tek seferlik $14.99", "Banka girişi yok"]
+    },
+    "howTo": {
+      "title": "Abonelik maliyeti hesaplayıcı nasıl kullanılır",
+      "steps": [
+        {
+          "title": "Tekrarlayan her ödemeyi listeleyin",
+          "body": "App Store aboneliklerinizi, e-posta makbuzlarınızı ve son iki aylık banka veya kart ekstrelerinizi kontrol edin."
+        },
+        {
+          "title": "Fiyatı ve fatura döngüsünü girin",
+          "body": "Haftalık, aylık, 3 ayda bir veya yıllık seçeneğini belirleyin. Hesaplayıcı her şeyi aylık ve yıllık tutara dönüştürür."
+        },
+        {
+          "title": "Ücretsiz denemeleri işaretleyin",
+          "body": "Hangi denemelerin yakında ücretliye döneceğini ve maliyetinin ne olacağını görmek için “Deneme”yi açıp bitiş tarihini ekleyin."
+        },
+        {
+          "title": "Neleri tutacağınıza karar verin",
+          "body": "En büyük maliyetlerinize göre sıralayın ve bugün yeniden üye olmayacağınız her şeyi iptal edin."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Abonelik maliyetlerini hafife almak neden kolaydır",
+          "paragraphs": [
+            "Her ödeme tek başına küçük görünür ve farklı günlerde, farklı döngülerle gelir. Haftalık bir planı, yıllık bir yenilemeyi ve birkaç aylık uygulamayı akıldan toplamak zordur.",
+            "Ücretsiz denemeler sorunu büyütür. Bitiş tarihinden önce iptal etmediğiniz sürece çoğu otomatik olarak ücretli plana geçer ve bunu unutmak çok kolaydır."
+          ],
+          "list": []
+        },
+        {
+          "title": "Unuttuğunuz abonelikleri nasıl bulursunuz",
+          "paragraphs": ["Hızlı bir kontrol genellikle artık kullanmadığınız en az bir ödemeyi ortaya çıkarır."],
+          "list": [
+            "iPhone'da Ayarlar'ı açın, adınıza ve ardından Abonelikler'e dokunun.",
+            "E-postanızda “fatura”, “makbuz”, “yenileme” ve “deneme” (veya “receipt”, “renewal”, “trial”) aramaları yapın.",
+            "Tekrarlayan tutarlar için iki aylık kart ekstrelerinizi tarayın.",
+            "İki kez ödüyor olabileceğiniz aile veya ortak planları kontrol edin."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Bu hesaplayıcı ücretsiz mi?",
+          "a": "Evet. Ücretsizdir, kayıt gerektirmez ve tamamen tarayıcınızda çalışır."
+        },
+        {
+          "q": "Girdiklerimi kaydediyor musunuz?",
+          "a": "Hayır. Yazdığınız hiçbir şey kaydedilmez veya bir yere gönderilmez. Sayfayı yenilemek verileri temizler."
+        },
+        {
+          "q": "Haftalık veya yıllık planların aylık maliyetini nasıl hesaplıyorsunuz?",
+          "a": "Haftalık fiyatlar 52 ile çarpılıp 12'ye bölünür. 3 ayda bir faturalandırılan planlar 3'e, yıllık planlar ise 12'ye bölünür. Yıllık toplam, aylık toplamın 12 katıdır."
+        },
+        {
+          "q": "Hesaplayıcı vergileri içeriyor mu?",
+          "a": "Yalnızca fiyata eklerseniz içerir. En doğru toplam için sizden gerçekten tahsil edilen tutarı girin."
+        },
+        {
+          "q": "Bir ücretsiz deneme bitmeden önce nasıl hatırlatma alabilirim?",
+          "a": "Bitiş tarihinden birkaç gün öncesine bir takvim hatırlatıcısı ekleyin veya denemeler ücretliye dönmeden ve abonelikler yenilenmeden önce sizi uyaran Kanso gibi bir uygulama kullanın."
+        }
+      ]
+    }
+  },
+  "free-trial-end-date": {
+    "seo": {
+      "title": "Ücretsiz Deneme Bitiş Tarihi Hesaplayıcı: Ne Zaman İptal Etmelisiniz? | Kanso",
+      "description": "3 günlük, 7 günlük, 14 günlük veya 1 aylık ücretsiz denemenin ücretli plana geçeceği tam tarihi ve Apple App Store ya da Google Play'de güvenli son iptal tarihini bulun."
+    },
+    "breadcrumbLabel": "Ücretsiz deneme bitiş tarihi hesaplayıcı",
+    "title": "Ücretsiz Deneme Bitiş Tarihi Hesaplayıcı",
+    "titleTail": "iptal etmek için tam günü bulun",
+    "intro": "Bir denemeye ne zaman başladığınızı ve süresini girin. Ücretliye dönüşüm tarihini, güvenli son iptal tarihini görün ve bir takvim hatırlatıcısı indirin.",
+    "badges": ["Ücretsiz", "Kayıt yok", "Hiçbir şey kaydedilmez veya gönderilmez"],
+    "cta": {
+      "title": "Bir deneme ücret kesmeden 3 gün, 24s ve 2s önce hatırlatma alın",
+      "body": "Kanso iPhone'unuzdaki her ücretsiz denemeyi izler ve resmi iptal sayfasını tek dokunuşla açar. Banka girişi yok, hesap yok.",
+      "points": ["5 aktif öğeye kadar ücretsiz", "Pro tek seferlik $14.99", "%100 cihaz üzerinde"]
+    },
+    "howTo": {
+      "title": "Ücretsiz deneme bittiğinde faturalandırılmaktan nasıl kaçınılır",
+      "steps": [
+        {
+          "title": "Başlangıç tarihini ve süreyi seçin",
+          "body": "iPhone uygulamalarında yaygın olan 3 günlük ve 7 günlük denemeler dahil, Ücretsiz Denemeyi Başlat'a dokunduğunuz tam günü kullanın."
+        },
+        {
+          "title": "24 saatlik mağaza payını kontrol edin",
+          "body": "Apple App Store ve Google Play, yenileme saatinden en az 24 saat önce iptal edilmesini gerektirir."
+        },
+        {
+          "title": "Bir gün öncesine hatırlatıcı kurun",
+          "body": "Hemen yukarıdaki .ics takvim dosyasını indirin veya denemeleri Kanso içinde otomatik takip edin."
+        },
+        {
+          "title": "Doğrudan mağaza ayarlarından iptal edin",
+          "body": "iPhone'da Ayarlar'ı açın, adınıza ve ardından Abonelikler'e dokunun — uygulama simgesini silmek denemeyi iptal etmez."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Bir uygulamayı silmek neden ücretsiz denemesini iptal etmez",
+          "paragraphs": [
+            "Uygulama abonelikleri ve denemeleri Ana Ekranınızdaki uygulama dosyası tarafından değil, Apple ID'niz veya Google hesabınız tarafından yönetilir. Uygulamayı kaldırmak faturalandırmayı etkin bırakır.",
+            "Bir denemeyi iOS Abonelikleri üzerinden iptal ettiğinizde, çoğu uygulama kartınızdan ücret çekmeden orijinal bitiş tarihine kadar deneme özelliklerini kullanmaya devam etmenize izin verir."
+          ],
+          "list": []
+        },
+        {
+          "title": "24 saatlik yenileme kuralının açıklaması",
+          "paragraphs": ["Mağaza faturalandırma sistemleri, abone olduğunuz saatten 24 saat öncesine kadar yenileme ücretlerini sıraya alır."],
+          "list": [
+            "Pazartesi sabahı başlayan 7 günlük bir denemeyi en geç Pazar sabahına kadar iptal edin.",
+            "3 günlük bir denemede, saat dilimi farklarına yakalanmamak için 2. günde karar verin.",
+            "Ayın 31'inde başlayan 1 aylık denemelerde daha kısa aylar ayın 28'inde veya 30'unda sona erer."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Uygulamayı silmek ücretsiz denemeyi iptal eder mi?",
+          "a": "Hayır. İptal işlemini iPhone Ayarlar → adınız → Abonelikler, Google Play Abonelikleri veya hizmetin web sitesi içinden yapmalısınız."
+        },
+        {
+          "q": "Hesaplayıcı neden bir gün erken iptal etmemi söylüyor?",
+          "a": "Apple ve Google faturalandırma kuralları, ücretlendirilmeyeceğinizden emin olmak için deneme süresi bitmeden en az 24 saat önce iptal etmeniz gerektiğini belirtir."
+        },
+        {
+          "q": "Hemen iptal edersem erişimi anında kaybeder miyim?",
+          "a": "Apple App Store ve Google Play'de neredeyse her zaman deneme bitiş tarihine kadar erişimi korursunuz. Az sayıda doğrudan web sitesi erişimi anında sonlandırır; bu nedenle iptal onay ekranını kontrol edin."
+        },
+        {
+          "q": "Buraya girdiğim deneme tarihlerini kaydediyor musunuz?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır ve hiçbir sunucuya veri gönderilmez."
+        }
+      ]
+    }
+  },
+  "cost-per-wear-calculator": {
+    "seo": {
+      "title": "Giyme Başına Maliyet Hesaplayıcı: Buna Değer mi? | ClosetCraft",
+      "description": "Ücretsiz giyme başına maliyet hesaplayıcı. Her parçanın gerçek maliyetini görmek için ödediğiniz tutarı, ne sıklıkla giydiğinizi ve ne kadar süre kullanacağınızı girin. Parçaları yan yana karşılaştırın."
+    },
+    "breadcrumbLabel": "Giyme başına maliyet hesaplayıcı",
+    "title": "Giyme Başına Maliyet Hesaplayıcı",
+    "titleTail": "her parçanın gerçek maliyeti nedir?",
+    "intro": "Fiyatı, ne sıklıkla giydiğinizi ve ne kadar süre kullanmayı beklediğinizi girin. Karşılaştırmak için daha fazla parça ekleyin.",
+    "badges": ["Ücretsiz", "Kayıt yok", "Hiçbir şey kaydedilmez veya gönderilmez"],
+    "cta": {
+      "title": "Tüm dolabınız için giyme başına maliyeti görün",
+      "body": "ClosetCraft giydiklerinizi takip eder ve zaten sahip olduğunuz kıyafetlerden kombinler planlar; böylece her parçadan daha fazla verim alırsınız.",
+      "points": ["60 parçaya kadar ücretsiz", "Pro tek seferlik $19.99", "Reklam yok"]
+    },
+    "howTo": {
+      "title": "Giyme başına maliyet nasıl hesaplanır",
+      "steps": [
+        {
+          "title": "Ödediğiniz fiyatı girin",
+          "body": "Daha tam bir tablo için isterseniz tadilat dahil gerçek tutarı kullanın."
+        },
+        {
+          "title": "Ne sıklıkla giydiğinizi tahmin edin",
+          "body": "Tipik bir ayı düşünün. Mevsimlik bir kaban yıl geneline vurulduğunda ayda ortalama 4 ila 8 kez giyilebilir."
+        },
+        {
+          "title": "Kaç yıl kullanacağınızı seçin",
+          "body": "Gerçekçi olun. İyi dikilmiş temel parçalar genellikle yıllarca dayanır; trend parçalar dayanmayabilir."
+        },
+        {
+          "title": "Parçaları karşılaştırın",
+          "body": "Hangilerinin paranızın karşılığını en iyi verdiğini ve hangileri için daha fazla kombin gerektiğini görmek adına daha fazla parça ekleyin."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Giyme başına maliyet formülü",
+          "paragraphs": [
+            "Giyme başına maliyet, fiyatın bir şeyi giydiğiniz sayıya bölünmesidir. Bu hesaplayıcı toplam giymeyi aylık giyme × 12 × kullanım yılı olarak tahmin eder.",
+            "Örneğin 4 yıl boyunca ayda 8 kez giyilen $180 değerindeki bir kaban yaklaşık 384 kez giyilir; yani giyme başına kabaca $0.47 eder. Bir yıl boyunca ayda bir kez giyilen $40 değerindeki bir üst ise giyme başına yaklaşık $3.33 tutar."
+          ],
+          "list": []
+        },
+        {
+          "title": "Giyme başına maliyetinizi nasıl düşürürsünüz",
+          "paragraphs": ["En ucuz parça genellikle zaten sahip olduğunuz ve sık giydiğiniz parçadır."],
+          "list": [
+            "Nadiren giydiğiniz parçaların etrafında yeni kombinler oluşturun.",
+            "Daha uzun ömürlü olmaları için kıyafetlere özen gösterin: soğuk yıkayın, asarak kurutun, erken onarın.",
+            "Satın almadan önce gerçekçi olarak kaç kez giyeceğinizi sorun.",
+            "Elinizdekilerle uyum sağlayan çok yönlü renkler ve kesimler seçin."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "İyi bir giyme başına maliyet nedir?",
+          "a": "Bütçenize ve parçaya bağlıdır. Kendi dolabınızdaki parçaları karşılaştırmak sabit bir sayıdan daha yararlıdır."
+        },
+        {
+          "q": "Temizlik ve onarımları dahil etmeli miyim?",
+          "a": "Dahil edebilirsiniz. Daha eksiksiz bir rakam için bu masrafları fiyata ekleyin. Hesaplayıcı girdiğiniz fiyatı kullanır."
+        },
+        {
+          "q": "Daha pahalı bir parça her zaman daha iyi değer sunar mı?",
+          "a": "Hayır. Yalnızca yeterince giyerseniz daha iyi değer sunar. Bir parçanın başka bir parçaya yetişmek için kaç kez giyilmesi gerektiğini görmek için karşılaştırmayı kullanın."
+        },
+        {
+          "q": "Parçalarımı kaydediyor musunuz?",
+          "a": "Hayır. Hiçbir şey kaydedilmez veya gönderilmez. Sayfayı yenilemek listenizi temizler."
+        },
+        {
+          "q": "Giymeleri otomatik olarak nasıl takip edebilirim?",
+          "a": "ClosetCraft gibi uygulamalar giydikçe kombinleri kaydetmenize olanak tanır; böylece giyme başına maliyet zamanla güncellenir."
+        }
+      ]
+    }
+  }
+}

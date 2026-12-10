@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "defaultTitle": "HelpfulBench — Ruhige, private iOS-Apps mit Einmalkauf",
+    "titleTemplate": "%s | HelpfulBench",
+    "description": "HelpfulBench entwickelt ruhige, private iPhone-Apps: PulseLog, ClosetCraft und Kanso. Ohne Werbung, ohne Konto – deine Daten bleiben auf deinem Gerät und du zahlst nur einmal."
+  },
+  "nav": {
+    "apps": "Apps",
+    "freeTools": "Kostenlose Tools",
+    "blog": "Blog",
+    "compare": "Vergleich",
+    "getTheApps": "Apps laden",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "homeAria": "HelpfulBench Startseite",
+    "primaryAria": "Hauptnavigation",
+    "primaryMobileAria": "Mobile Hauptnavigation"
+  },
+  "lang": {
+    "switchLabel": "Sprache",
+    "searchPlaceholder": "Sprache suchen…",
+    "noResults": "Keine passende Sprache",
+    "countLabel": "{count} Sprachen"
+  },
+  "common": {
+    "home": "Start",
+    "apps": "Apps",
+    "freeTools": "Kostenlose Tools",
+    "blog": "Blog",
+    "compare": "Vergleich",
+    "about": "Über uns",
+    "privacy": "Datenschutz",
+    "pressKit": "Presse-Kit",
+    "contact": "Kontakt",
+    "components": "Komponenten",
+    "support": "Support",
+    "breadcrumbAria": "Brotkrümel-Navigation",
+    "learnMore": "Mehr erfahren",
+    "learnMoreAbout": "über {name}",
+    "allApps": "Alle Apps",
+    "allFreeTools": "Alle kostenlosen Tools",
+    "allPosts": "Alle Beiträge",
+    "allComparisons": "Alle Vergleiche",
+    "updated": "Aktualisiert am {date}",
+    "fromApp": "Von {name}",
+    "freeToolFrom": "Kostenloses Tool von {name}",
+    "appForIphone": "{name} für iPhone",
+    "appPrivacyPolicy": "{name} Datenschutzerklärung",
+    "appSupportFaq": "{name} Support & FAQ",
+    "appSupport": "{name} Support",
+    "backToApp": "Zurück zu {name}",
+    "visitAppSupport": "{name} Support besuchen",
+    "readAppPrivacy": "{name} Datenschutzerklärung lesen",
+    "faqBackupRestore": "FAQ, Backups & Wiederherstellung",
+    "onThisPage": "Auf dieser Seite",
+    "contents": "Inhalt",
+    "faqTitle": "Häufig gestellte Fragen",
+    "moreFromBlog": "Mehr aus dem Blog",
+    "moreFreeTools": "Weitere kostenlose Tools",
+    "byHelpfulBench": "Von HelpfulBench",
+    "published": "Veröffentlicht",
+    "lastUpdated": "Zuletzt aktualisiert: {date}",
+    "freeProOnce": "Kostenlos · Pro einmalig",
+    "payOnce": "Einmal zahlen",
+    "familySharing": "Family Sharing",
+    "downloadOnThe": "Laden im",
+    "appStore": "App Store",
+    "noAds": "Keine Werbung",
+    "noAccount": "Kein Konto",
+    "onDevice": "Lokal auf dem Gerät",
+    "dataStaysOnDevice": "Daten bleiben auf dem Gerät",
+    "principlesAria": "{name} Prinzipien",
+    "disclaimerAria": "Hinweis",
+    "resourcesAria": "{name} Ressourcen",
+    "getAppAria": "{name} laden",
+    "bestFor": "Ideal für:",
+    "pros": "Vorteile",
+    "cons": "Nachteile",
+    "trademarksTitle": "Markenzeichen.",
+    "shortVerdict": "Das Kurzfazit",
+    "tldr": "TL;DR",
+    "howWeCompared": "Wie wir verglichen haben",
+    "lastReviewed": "Zuletzt geprüft",
+    "method": "Methode",
+    "disclosure": "Offenlegung",
+    "sources": "Quellen",
+    "spottedOutOfDate": "Etwas Veraltetes entdeckt?",
+    "theProblem": "Das Problem",
+    "theFix": "Die Lösung",
+    "prevScreenshots": "Vorherige Screenshots",
+    "nextScreenshots": "Nächste Screenshots",
+    "screenshotPosition": "Screenshot-Position",
+    "goToScreenshot": "Zu Screenshot {index} wechseln: {title}",
+    "allCategories": "Alle",
+    "originalInEnglish": "Artikel auf Englisch",
+    "filterPostsAria": "Beiträge nach Kategorie filtern",
+    "ratingsCount": "{count} Bewertungen",
+    "ratedOutOfFive": "Mit {rating} von 5 bewertet",
+    "ratedOutOfFiveCount": "Mit {rating} von 5 aus {count} App Store-Bewertungen bewertet",
+    "whatThisMeans": "Was das bedeutet",
+    "vs": "vs.",
+    "iosMinVersion": "iPhone (iOS 17+)",
+    "freePlusLifetime": "Kostenlos + {price} Pro lebenslang",
+    "accentLabel": "Akzent {accent}",
+    "categoryLabels": {
+      "Health": "Gesundheit",
+      "Lifestyle": "Lifestyle",
+      "Finance": "Finanzen",
+      "Money": "Geld",
+      "Style": "Stil"
+    }
+  },
+  "footer": {
+    "tagline": "Ruhige, private iOS-Apps mit Einmalkauf. Keine Werbung, kein Konto – und deine Daten verlassen nie dein Gerät.",
+    "columns": {
+      "apps": "Apps",
+      "freeTools": "Kostenlose Tools",
+      "compare": "Vergleich",
+      "studio": "Studio"
+    },
+    "allTools": "Alle Tools",
+    "allComparisons": "Alle Vergleiche",
+    "compareLinks": {
+      "kanso": "Bobby & Rocket Money Alternative",
+      "pulselog": "PulseLog vs. Cloud-Gesundheits-Apps",
+      "closetcraft": "ClosetCraft vs. Abo-Kleiderschrank-Apps"
+    },
+    "copyright": "© 2026 HelpfulBench. Unabhängig und eigenfinanziert.",
+    "noTrackers": "Diese Website verwendet weder Tracker noch Drittanbieter-Cookies."
+  },
+  "brandValues": {
+    "ads": {
+      "title": "Niemals Werbung",
+      "body": "Nichts kämpft um deine Aufmerksamkeit. Die App selbst ist das ganze Produkt."
+    },
+    "account": {
+      "title": "Kein Konto",
+      "body": "App öffnen und direkt starten. Keine E-Mail, kein Passwort, keine Anmeldewand."
+    },
+    "device": {
+      "title": "Daten bleiben auf dem Gerät",
+      "body": "Deine Einträge leben auf deinem iPhone. Wir sehen, verkaufen oder synchronisieren sie niemals."
+    },
+    "price": {
+      "title": "Einmal zahlen",
+      "body": "Ein fairer Preis. Keine Abos, keine Testphasen, die sich heimlich verlängern."
+    }
+  },
+  "apps": {
+    "pulselog": {
+      "category": "Gesundheit",
+      "short": "Blutdruck-Tagebuch",
+      "tagline": "Erfasse Blutdruckwerte in Sekunden und erkenne Trends, die dein Arzt sofort versteht.",
+      "description": "Speichere Messwerte, ergänze Notizen und exportiere ein übersichtliches PDF für deinen Arzttermin. Alles bleibt auf deinem iPhone – niemals auf einem Server."
+    },
+    "closetcraft": {
+      "category": "Lifestyle",
+      "short": "Digitaler Kleiderschrank & Outfit-Planer",
+      "tagline": "Mach aus der Kleidung, die du bereits besitzt, Outfits, die du wirklich trägst.",
+      "description": "Katalogisiere deine Garderobe, stelle Looks zusammen und entdecke vergessene Stücke neu. Dein Kleiderschrank bleibt privat."
+    },
+    "kanso": {
+      "category": "Finanzen",
+      "short": "Abo- & Probeabo-Tracker",
+      "tagline": "Erwische jede Verlängerung und jedes Probeabo, bevor du dafür bezahlst.",
+      "description": "Füge Abos manuell hinzu, lass dich vor jeder Verlängerung erinnern und sieh, wie viel du durch Kündigungen sparst. Kein Bank-Login nötig.",
+      "highlightLabel": "Ersparnis im Blick"
+    }
+  },
+  "toolsMeta": {
+    "blood-pressure-chart": {
+      "title": "Blutdrucktabelle & Kategorien-Check",
+      "body": "Prüfe, in welchen Bereich ein Messwert fällt – mit verständlichen Grenzbereichen."
+    },
+    "subscription-cost-calculator": {
+      "title": "Abo-Kostenrechner",
+      "body": "Rechne zusammen, was dich deine Abos pro Jahr wirklich kosten."
+    },
+    "free-trial-end-date": {
+      "title": "Probeabo-Enddatum-Rechner",
+      "body": "Finde den genauen Tag heraus, an dem ein Probeabo kostenpflichtig wird – und bis wann du kündigen musst."
+    },
+    "cost-per-wear-calculator": {
+      "title": "Kosten-pro-Tragen-Rechner",
+      "body": "Berechne, welche Kleidungsstücke ihren Platz in deinem Schrank wirklich verdienen."
+    }
+  },
+  "home": {
+    "seo": {
+      "title": "HelpfulBench: Ruhige, private iOS-Apps mit Einmalkauf",
+      "description": "HelpfulBench entwickelt ruhige, private iPhone-Apps: PulseLog, ClosetCraft und Kanso. Ohne Werbung, ohne Konto – deine Daten bleiben auf deinem Gerät und du zahlst nur einmal."
+    },
+    "heroBadge": "Ein unabhängiges iOS-Studio",
+    "heroTitle": "Ruhige, private Apps, die dich respektieren",
+    "heroSubtitle": "Keine Werbung. Kein Konto. Einmal zahlen.",
+    "seeOurApps": "Unsere Apps entdecken",
+    "whyWeBuild": "Warum wir so entwickeln",
+    "appsSection": {
+      "eyebrow": "Unsere Apps",
+      "title": "Drei kleine Apps für den Alltag",
+      "intro": "Jede App erledigt eine Aufgabe richtig gut, funktioniert offline und kostet weniger als ein paar Monate der meisten Abos.",
+      "action": "Alle Apps"
+    },
+    "whySection": {
+      "eyebrow": "Warum unsere Apps",
+      "title": "Software, die dir nicht im Weg steht",
+      "intro": "Drei Versprechen hinter allem, was wir entwickeln.",
+      "pillars": [
+        {
+          "title": "Von Grund auf privat",
+          "body": "Deine Einträge bleiben auf deinem iPhone. Du musst kein Konto anlegen und kein Server von uns sieht jemals deine Daten.",
+          "points": ["Keine Anmeldung oder E-Mail", "Keine Analysen oder Tracker", "Optionale Face ID-Sperre"]
+        },
+        {
+          "title": "Einmal zahlen",
+          "body": "Ein fairer Preis im App Store. Jedes Update ist inklusive – mit kostenlosen Basisversionen und lebenslanger Pro-Option.",
+          "points": ["Inklusive Family Sharing", "Kostenlose Updates für immer", "Keine aufgezwungenen Abos"]
+        },
+        {
+          "title": "Für echte Probleme gemacht",
+          "body": "Jede App beginnt mit einem Alltagsärgernis, das wir in tausenden Nutzerbewertungen untersucht haben – und konzentriert sich genau darauf.",
+          "points": ["Einträge in Sekunden erfassen", "Vollständig offline nutzbar", "Daten jederzeit exportieren"]
+        }
+      ]
+    },
+    "toolsSection": {
+      "eyebrow": "Kostenlose Tools",
+      "title": "Praktische Tools direkt im Browser",
+      "intro": "Schnelle Rechner und Übersichten für Gesundheit, Geld und Garderobe. Ohne Anmeldung – und nichts wird gespeichert.",
+      "action": "Alle kostenlosen Tools"
+    },
+    "blogSection": {
+      "eyebrow": "Aus dem Blog",
+      "title": "Gedanken zu Gesundheit, Geld und weniger Besitz",
+      "action": "Alle Beiträge"
+    }
+  },
+  "appsPage": {
+    "seo": {
+      "title": "Unsere iPhone-Apps — PulseLog, ClosetCraft & Kanso",
+      "description": "Entdecke alle ruhigen, privaten iPhone-Apps von HelpfulBench: das Blutdruck-Tagebuch PulseLog, den digitalen Kleiderschrank ClosetCraft und den Abo- & Probeabo-Tracker Kanso."
+    },
+    "eyebrow": "iPhone-Apps",
+    "title": "Drei fokussierte Apps – ohne Werbung und ohne Konto",
+    "intro": "Jede App startet kostenlos, damit du sie in deinem echten Alltag testen kannst, speichert alles auf deinem iPhone und bietet ein faires einmaliges Pro-Upgrade auf Lebenszeit.",
+    "standardsEyebrow": "Jede App bietet",
+    "standardsTitle": "Dieselben ruhigen Standards in unserem gesamten Studio",
+    "ctaTitle": "Du weißt noch nicht, welches Tool du zuerst brauchst?",
+    "ctaBody": "Probiere einen unserer kostenlosen Browser-Rechner aus – ohne Anmeldung und ohne Datenspeicherung.",
+    "ctaSecondary": "Kostenlose Tools ansehen"
+  },
+  "toolsPage": {
+    "seo": {
+      "title": "Kostenlose Browser-Tools — Rechner für Gesundheit, Abos & Garderobe",
+      "description": "Kostenlose interaktive Rechner direkt im Browser: Blutdruck-Kategorien-Check, Abo-Kostenrechner, Probeabo-Enddatum-Rechner und Kosten-pro-Tragen-Rechner."
+    },
+    "eyebrow": "Kostenlose Tools",
+    "title": "Praktische Rechner direkt in deinem Browser",
+    "intro": "Keine Anmeldung, keine E-Mail-Abfrage – und nichts von dem, was du eingibst, wird gespeichert oder an einen Server gesendet.",
+    "badges": ["100 % kostenlos", "Keine Anmeldung", "Läuft offline im Browser"],
+    "ctaTitle": "Du möchtest diese Tools für unterwegs?",
+    "ctaBody": "Unsere iPhone-Apps bringen Erinnerungen, Offline-Protokolle und saubere Exporte – ganz ohne Werbung und ohne Konto.",
+    "ctaSecondary": "Alle Apps ansehen"
+  },
+  "comparePage": {
+    "seo": {
+      "title": "App-Vergleiche — Ehrliche Ratgeber ohne Affiliate-Verzerrung",
+      "description": "Direkte Vergleiche von PulseLog, ClosetCraft und Kanso mit Cloud-Gesundheits-Apps, Abo-Kleiderschränken und bankverknüpften Trackern."
+    },
+    "eyebrow": "Vergleich",
+    "title": "Ehrliche Vergleiche – auch wann du uns nicht wählen solltest",
+    "intro": "Jeder Ratgeber zeigt Preise, Datenschutz, Offline-Nutzung und wo Wettbewerber wirklich besser passen.",
+    "ctaTitle": "Lieber selbst ausprobieren?",
+    "ctaBody": "Alle drei HelpfulBench-Apps bieten großzügige Gratis-Versionen – teste sie auf deinem iPhone ganz ohne Konto.",
+    "ctaSecondary": "Apps ansehen"
+  },
+  "blogPage": {
+    "seo": {
+      "title": "Blog — Gedanken zu Gesundheit, Geld & weniger Besitz",
+      "description": "Praxisnahe, ruhige Ratgeber von HelpfulBench: Blutdruck richtig messen, vergessene Abos aufspüren und eine Capsule Wardrobe aufbauen."
+    },
+    "eyebrow": "Blog",
+    "title": "Ratgeber & ruhige Ideen",
+    "intro": "Praktische Checklisten zum Tracken der Gesundheit, Abbauen von Abo-Ballast und für mehr Nutzen aus deinem Kleiderschrank.",
+    "ctaTitle": "Rund um deinen echten Alltag gebaut",
+    "ctaBody": "Entdecke unsere drei privaten iPhone-Apps – ohne Werbung, ohne Konto, einmal zahlen.",
+    "ctaSecondary": "Apps ansehen"
+  },
+  "aboutPage": {
+    "seo": {
+      "title": "Über HelpfulBench — Wie wir Apps entwickeln",
+      "description": "HelpfulBench ist ein unabhängiges App-Studio für ruhige, lokale iPhone-Helfer ohne Werbung, ohne Kontozwang und mit fairem Einmalkauf-Pro."
+    },
+    "eyebrow": "Über uns",
+    "title": "Wir bauen kleine Software, die deine Aufmerksamkeit respektiert",
+    "intro": "Jede HelpfulBench-App beginnt damit, dass wir hunderte 1- und 2-Sterne-Bewertungen zu Alltagshelfern lesen – Blutdruck-Tagebücher, digitale Kleiderschränke und Abo-Tracker –, um genau die Dinge zu lösen, die Nutzer wirklich nerven.",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Echte Beschwerden studieren",
+        "body": "Kaum jemand beschwert sich über fehlende KI-Modewörter. Nutzer ärgern sich über Vollbildwerbung, Anmeldezwang und Bezahlschranken bei Grundfunktionen."
+      },
+      {
+        "step": "02",
+        "title": "Alles auf dem Gerät behalten",
+        "body": "Mit Apple Vision, SwiftData und HealthKit laufen Texterkennung, Hintergrundentfernung und Auswertungen direkt auf deinem iPhone – ganz ohne Server."
+      },
+      {
+        "step": "03",
+        "title": "Faires Eigentum bieten",
+        "body": "Großzügige Gratis-Versionen für den Test im Alltag, kombiniert mit einem einmaligen Kauf von Pro auf Lebenszeit inklusive Family Sharing."
+      }
+    ],
+    "promisesTitle": "Unsere vier Versprechen",
+    "appsTitle": "Apps aus unserem Studio",
+    "ctaTitle": "Fragen oder Feedback?",
+    "ctaBody": "Wir sind ein unabhängiges Studio und lesen jede Nachricht persönlich.",
+    "ctaSecondary": "Kontakt aufnehmen"
+  },
+  "contactPage": {
+    "seo": {
+      "title": "Kontakt & Support — HelpfulBench",
+      "description": "Kontaktiere HelpfulBench für App-Support, Fehlerberichte, Korrekturen zu Vergleichen oder Presseanfragen."
+    },
+    "eyebrow": "Kontakt",
+    "title": "Direkt mit dem Team sprechen",
+    "intro": "Wir lesen jede Support-E-Mail, jeden Funktionswunsch und jeden Korrekturhinweis persönlich und antworten innerhalb von 2 Werktagen.",
+    "supportCard": {
+      "title": "App-Support & Fehlerberichte",
+      "body": "Nenne uns den App-Namen, dein iPhone-Modell und deine iOS-Version, falls etwas nicht stimmt. Eine Konto-ID wird nicht benötigt.",
+      "cta": "E-Mail an support@helpfulbench.com"
+    },
+    "pressCard": {
+      "title": "Vergleichs-Korrekturen & Presse",
+      "body": "Einen veralteten Preis oder eine überholte Funktion in einem Vergleich entdeckt – oder planst du einen Testbericht?",
+      "cta": "E-Mail an press@helpfulbench.com"
+    },
+    "selfServiceTitle": "Schnelle Selbsthilfe nach App",
+    "needHelpTitle": "Persönliche Hilfe benötigt?",
+    "needHelpBody": "Schreib uns direkt per E-Mail und nenne dein iPhone-Modell sowie deine iOS-Version. Wir antworten innerhalb von 2 Werktagen.",
+    "emailSupportBtn": "E-Mail an {email}",
+    "lookingForPrivacy": "Suchst du Infos zum Datenschutz?"
+  },
+  "pressPage": {
+    "seo": {
+      "title": "Presse-Kit — HelpfulBench",
+      "description": "Studio-Kurzporträt, App-Datenblätter, Preisdetails und Marken-Tokens für Journalisten und Redaktionen rund um HelpfulBench."
+    },
+    "eyebrow": "Presse-Kit",
+    "title": "Presse- & Medienressourcen",
+    "introPrefix": "Alles, was Journalisten, Newsletter und Tester für Berichte über PulseLog, ClosetCraft und Kanso brauchen. Schreib an",
+    "introSuffix": "für App Store-Promo-Codes oder Screenshots.",
+    "boilerplateTitle": "Studio-Kurzporträt",
+    "boilerplateBody": "HelpfulBench ist ein unabhängiges, eigenfinanziertes iOS-App-Studio für ruhige Alltagshelfer ohne Werbung, ohne Kontozwang und mit 100 % lokaler Datenspeicherung. Zum Portfolio gehören PulseLog (Blutdruck-Tagebuch), ClosetCraft (privater digitaler Kleiderschrank & Outfit-Planer) und Kanso (Abo- & Probeabo-Tracker). Jede App bietet eine praxistaugliche Gratis-Version sowie ein einmaliges Pro-Upgrade auf Lebenszeit mit Family Sharing.",
+    "factsTitle": "App-Datenblatt",
+    "tableHeaders": {
+      "app": "App",
+      "category": "Kategorie",
+      "platform": "Plattform",
+      "pricing": "Preise",
+      "highlights": "Highlights"
+    },
+    "brandMarksTitle": "Markenzeichen & App-Icons",
+    "wordmarkTitle": "HelpfulBench Wortmarke",
+    "wordmarkTokens": "Textfarbe #0F172A · Hintergrund #F6F8FB",
+    "iconSuffix": "{name}-Icon"
+  },
+  "privacyPage": {
+    "seo": {
+      "title": "Datenschutzerklärung — HelpfulBench",
+      "description": "Das Datenschutzversprechen von HelpfulBench für Website und iOS-Apps: keine Tracker, keine Drittanbieter-Cookies und lokale Datenspeicherung."
+    },
+    "eyebrow": "Datenschutz",
+    "title": "HelpfulBench Datenschutzerklärung",
+    "intro": "Unser Geschäftsmodell ist einfach: Wir verkaufen klare iOS-Apps – keine persönlichen Daten und keine Werbeeinblendungen.",
+    "badges": ["Keine Werbe-SDKs", "Keine Tracking-Cookies auf dieser Website", "App-Einträge bleiben auf deinem iPhone"],
+    "sections": [
+      {
+        "title": "Diese Website & Browser-Tools",
+        "body": "helpfulbench.com verwendet keine Werbe-Tracker von Drittanbietern, keine Skripte zur Verhaltensanalyse und keine invasiven Cookies. Alles, was du in unsere kostenlosen Web-Rechner eingibst (Blutdruckwerte, Abos, Testdaten oder Kleidungskosten), läuft lokal in deinem Browser und wird beim Schließen oder Neuladen des Tabs verworfen."
+      },
+      {
+        "title": "E-Mail-Korrespondenz",
+        "body": "Wenn du uns für Support- oder Presseanfragen an support@helpfulbench.com schreibst, verwenden wir deine E-Mail-Adresse ausschließlich zur Beantwortung deiner Nachricht und geben sie niemals weiter oder verkaufen sie."
+      },
+      {
+        "title": "Eigene App-Datenschutzerklärungen",
+        "body": "Jede iOS-App hat eine eigene App Store-Datenschutzerklärung zu lokaler Speicherung, Apple Vision-Scans, HealthKit und StoreKit-Käufen:"
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Diese Seite konnte nicht gefunden werden",
+    "body": "Der Link wurde vielleicht verschoben oder falsch eingegeben. Unten kannst du unsere Apps oder kostenlosen Tools entdecken.",
+    "backHome": "Zur Startseite",
+    "browseApps": "Apps ansehen",
+    "freeTools": "Kostenlose Tools"
+  },
+  "toolWidgets": {
+    "bloodPressure": {
+      "cats": {
+        "normal": { "label": "Normal", "sys": "Unter 120", "join": "und", "dia": "Unter 80" },
+        "elevated": { "label": "Erhöht", "sys": "120–129", "join": "und", "dia": "Unter 80" },
+        "stage1": { "label": "Bluthochdruck: Stufe 1", "sys": "130–139", "join": "oder", "dia": "80–89" },
+        "stage2": { "label": "Bluthochdruck: Stufe 2", "sys": "140 oder höher", "join": "oder", "dia": "90 oder höher" },
+        "crisis": { "label": "Schwer (Krise)", "sys": "Über 180", "join": "und/oder", "dia": "Über 120" }
+      },
+      "chartAria": "Diagramm mit {sys}/{dia} mmHg im Vergleich zu den Blutdruck-Kategorien",
+      "chartAriaDefault": "Blutdruck-Kategorien-Diagramm",
+      "diastolicAxis": "Diastolisch (unterer Wert)",
+      "systolicCaption": "Systolisch (oberer Wert) auf der vertikalen Achse, in mmHg",
+      "sysLabel": "Systolisch (oben)",
+      "diaLabel": "Diastolisch (unten)",
+      "ageLabel": "Alter (optional)",
+      "mmHg": "mmHg",
+      "yearsUnit": "Jahre",
+      "tableCaption": "Blutdrucktabelle für Erwachsene (ab 18 Jahren)",
+      "colCategory": "Kategorie",
+      "colSystolic": "Systolisch",
+      "colCombinedWith": "Kombiniert mit",
+      "colDiastolic": "Diastolisch",
+      "sourceNote": "Quelle: Leitlinien-Kategorien der ACC/AHA (2017). Fallen die beiden Werte in unterschiedliche Kategorien, gilt die höhere.",
+      "yourReading": "Dein Messwert",
+      "invalidHint": "Gib beide Werte von deinem Messgerät ein. Der obere Wert muss höher sein als der untere.",
+      "headlineEmpty": "Gib oben einen Messwert ein, um die Kategorie zu sehen.",
+      "headlineCrisis": "{sys}/{dia} liegt im schweren Bereich. Prüfe jetzt auf Symptome.",
+      "headlineNormal": "{sys}/{dia} mmHg fällt für Erwachsene in den Bereich „{category}“.",
+      "insightCrisis": "Wenn du Brustschmerzen, Atemnot, Rückenschmerzen, Taubheitsgefühle, Schwäche, Sehstörungen oder Sprachprobleme hast, rufe sofort den Notruf. Andernfalls warte fünf Minuten und miss erneut; ist der Wert weiterhin so hoch, wende dich umgehend an deine Ärztin oder deinen Arzt.",
+      "insightSplit": "Dein oberer Wert liegt im Bereich „{sCat}“ und dein unterer Wert im Bereich „{dCat}“. Weichen sie voneinander ab, gilt die höhere Kategorie.",
+      "insightNotDiagnosis": "Ein einzelner Messwert ist keine Diagnose. Der Blutdruck schwankt im Tagesverlauf, daher betrachten Ärztinnen und Ärzte den Durchschnitt mehrerer Messungen an verschiedenen Tagen.",
+      "insightPosture": "Sitze fünf Minuten lang ruhig mit angelehntem Rücken und flach aufgestellten Füßen; die Manschette liegt auf dem unbekleideten Oberarm auf Herzhöhe.",
+      "insightChild": "Diese Kategorien gelten für Erwachsene. Kinder und Jugendliche werden anhand von Perzentilkurven nach Alter, Geschlecht und Größe beurteilt – frage hierzu in der Kinderarztpraxis nach.",
+      "insightAdultAge": "Dieselben Kategorien gelten für Erwachsene jeden Alters, auch mit {age} Jahren. Deine Ärztin oder dein Arzt legt je nach Gesundheitszustand eventuell einen individuellen Zielwert fest.",
+      "insightTalkDoctor": "Liegen deine Messwerte regelmäßig in diesem Bereich, besprich mit deiner Ärztin oder deinem Arzt, was das für dich bedeutet."
+    },
+    "subscriptionCalc": {
+      "cycles": {
+        "weekly": "Wöchentlich",
+        "monthly": "Monatlich",
+        "quarterly": "Alle 3 Monate",
+        "yearly": "Jährlich"
+      },
+      "quickAdd": ["Video-Streaming", "Musik", "Cloud-Speicher", "Nachrichten", "Fitness", "VPN", "Gaming", "Kochbox"],
+      "examples": ["Video-Streaming", "Musik", "Cloud-Speicher", "Nachrichten-App", "Fitness-App", "Foto-Editor"],
+      "colService": "Dienst",
+      "colPrice": "Preis",
+      "colBilled": "Abrechnung",
+      "colFreeTrial": "Probeabo",
+      "serviceNameAria": "Name von Dienst {index}",
+      "servicePlaceholder": "z. B. Video-Streaming",
+      "priceAria": "Preis für {name}",
+      "serviceFallback": "Dienst {index}",
+      "cycleAria": "Abrechnungszyklus für {name}",
+      "trialOn": "Probeabo",
+      "trialOff": "Kein Probeabo",
+      "removeAria": "{name} entfernen",
+      "trialEndsLabel": "Probeabo endet",
+      "convertsSingle": "Wird in {days} Tag kostenpflichtig",
+      "convertsPlural": "Wird in {days} Tagen kostenpflichtig",
+      "addButton": "Abo hinzufügen",
+      "clearAll": "Alles leeren",
+      "resetExample": "Beispiel zurücksetzen",
+      "quickAddLabel": "Schnell hinzufügen",
+      "youSpendAbout": "Du gibst etwa aus",
+      "perYearUnit": "/ Jahr",
+      "emptyHint": "Füge einen Dienst und seinen Preis hinzu, um deine Summe zu sehen.",
+      "monthlyDailyLine": "{monthly} pro Monat · {daily} am Tag",
+      "unnamed": "Unbenannt",
+      "trialTag": "Probeabo",
+      "perYrShort": "{amount}/Jahr",
+      "moreItems": "+ {count} weitere",
+      "saveTrialsSingle": "Kündige dein {count} Probeabo vor der Umwandlung und spare {amount} im Jahr.",
+      "saveTrialsPlural": "Kündige deine {count} Probeabos vor der Umwandlung und spare {amount} im Jahr.",
+      "mobileSummary": "{monthly}/Monat · {yearly}/Jahr",
+      "headlineEmpty": "Füge oben deine Abos hinzu, um zu sehen, wohin dein Geld fließt.",
+      "headlineFull": "Das sind {yearly} im Jahr",
+      "headlineFullWithTrialsSingle": "Das sind {yearly} im Jahr – und {count} Probeabo endet in den nächsten 30 Tagen.",
+      "headlineFullWithTrialsPlural": "Das sind {yearly} im Jahr – und {count} Probeabos enden in den nächsten 30 Tagen.",
+      "insightTrialsSingle": "{count} Probeabo endet in den nächsten 30 Tagen. Läuft es weiter, kommen {amount} pro Jahr dazu.",
+      "insightTrialsPlural": "{count} Probeabos enden in den nächsten 30 Tagen. Laufen sie weiter, kommen {amount} pro Jahr dazu.",
+      "insightBiggest": "Dein größter Kostenpunkt ist {name} mit {amount} im Jahr.",
+      "insightUnnamedService": "ein unbenannter Dienst",
+      "insightWeekly": "Wöchentliche Abbuchungen summieren sich: {weekPrice} pro Woche sind {monthPrice} im Monat.",
+      "insightYearly": "Jahresabos werden auf einmal als größerer Betrag abgebucht. Notiere die Termine, damit sie dich nicht überraschen.",
+      "insightCheckStatements": "Hier stehen nur deine eingegebenen Preise. Prüfe deine App Store-Abos und Kontoauszüge, ob noch etwas fehlt."
+    },
+    "freeTrial": {
+      "presets": {
+        "3d": "3 Tage",
+        "7d": "7 Tage",
+        "14d": "14 Tage",
+        "30d": "30 Tage",
+        "1m": "1 Monat",
+        "custom": "Eigene Tage"
+      },
+      "channels": {
+        "apple": {
+          "label": "Apple App Store",
+          "note": "Apple verlangt eine Kündigung mindestens 24 Stunden vor dem Verlängerungszeitpunkt."
+        },
+        "google": {
+          "label": "Google Play",
+          "note": "Kündige mindestens 24 Stunden vor Ende der Testphase, um eine automatische Abbuchung zu vermeiden."
+        },
+        "web": {
+          "label": "Direkt auf der Website",
+          "note": "Einen Tag früher zu kündigen schützt vor Zeitzonenwechseln (UTC)."
+        }
+      },
+      "serviceLabel": "Name des Dienstes (optional)",
+      "servicePlaceholder": "z. B. Streaming- oder KI-App",
+      "startDateLabel": "Startdatum des Probeabos",
+      "trialLengthLabel": "Dauer der Testphase",
+      "customDaysLabel": "Anzahl der Tage",
+      "channelLabel": "Wo abgeschlossen",
+      "priceLabel": "Preis nach der Testphase (optional)",
+      "priceHint": "Zur Schätzung der Verlängerungskosten",
+      "priceAria": "Preis nach der Testphase",
+      "safeCancelDate": "Sicheres Kündigungsdatum bis",
+      "safeCancelFallbackLabel": "Sicheres Kündigungsdatum",
+      "safeCancelFallbackHint": "Wähle ein Startdatum für das Probeabo.",
+      "daysFromTodaySingle": "In {days} Tag ab heute",
+      "daysFromTodayPlural": "In {days} Tagen ab heute",
+      "cancelToday": "Heute kündigen, um eine Verlängerung zu vermeiden",
+      "passedDaysAgoSingle": "Vor {days} Tag verstrichen",
+      "passedDaysAgoPlural": "Vor {days} Tagen verstrichen",
+      "convertsOn": "Umwandlung am",
+      "chargeIfForgotten": "Kosten bei Vergessen",
+      "downloadIcsBtn": "Kalendererinnerung herunterladen (.ics)",
+      "icsFallbackName": "Kostenloses Probeabo",
+      "icsSummary": "{name} rechtzeitig vor der Verlängerung kündigen",
+      "icsDescription": "Testphase endet am {date}. {note}",
+      "fallbackService": "dieses Probeabo",
+      "headlineUrgent": "Kündige {name} sofort – das Kündigungsfenster ist bereits erreicht.",
+      "headlineSafe": "Kündige {name} spätestens am {date}.",
+      "insightTimeline": "Deine Testphase beginnt am {startDate} und verlängert sich automatisch am {endDate}.",
+      "insightIphoneKeep": "Auf dem iPhone bleibt der Zugriff nach sofortiger Kündigung meist bis zum Enddatum bestehen – prüfe den Bestätigungsbildschirm.",
+      "insightAvoidCharge": "Wenn du vor dem {cancelBy} kündigst, vermeidest du eine automatische Abbuchung von {amount}.",
+      "insightEnterPrice": "Gib oben den Preis nach der Testphase ein, um zu sehen, was Vergessen kosten würde."
+    },
+    "costPerWear": {
+      "examples": ["Wollmantel", "Party-Top", "Alltags-Sneaker"],
+      "colItem": "Kleidungsstück",
+      "colPricePaid": "Kaufpreis",
+      "colWearsMonth": "Tragen / Monat",
+      "colYearsKept": "Nutzungsdauer (Jahre)",
+      "itemFallback": "Teil {index}",
+      "itemNameAria": "Name von Teil {index}",
+      "itemPlaceholder": "z. B. Jeansjacke",
+      "removeAria": "{name} entfernen",
+      "priceAria": "Kaufpreis für {name}",
+      "wearsAria": "Tragehäufigkeit pro Monat für {name}",
+      "yearsAria": "Nutzungsdauer in Jahren für {name}",
+      "mobileHint": "Preis · Tragen pro Monat · Nutzungsjahre",
+      "addButton": "Kleidungsstück hinzufügen",
+      "resetExample": "Beispiel zurücksetzen",
+      "tip": "Tipp: Füge mehrere Teile zum Vergleich hinzu. Wähle eine Zeile aus, um ihr Ergebnis zu sehen.",
+      "thisItem": "Dieses Teil",
+      "itemCosts": "Für {name} zahlst du",
+      "perWearUnit": "pro Tragen",
+      "wearsSummarySingle": "{wears}-mal getragen in {years} Jahr für {price}",
+      "wearsSummaryPlural": "{wears}-mal getragen in {years} Jahren für {price}",
+      "comparedLabel": "Im Vergleich, niedrigste Kosten pro Tragen zuerst",
+      "unnamed": "Unbenannt",
+      "emptyLabel": "Kosten pro Tragen",
+      "emptyHint": "Gib einen Preis ein und wie oft du das Teil trägst.",
+      "mobileSummary": "{name}: {cpw} pro Tragen",
+      "mobileItemFallback": "Teil",
+      "headlineEmpty": "Füge oben ein Kleidungsstück hinzu, um seine Kosten pro Tragen zu sehen.",
+      "headlineResult": "Für „{name}“ zahlst du {cpw} bei jedem Tragen.",
+      "headlineItemFallback": "dieses Kleidungsstück",
+      "insightDropBelow1Single": "Trage es noch {count} weiteres Mal, und die Kosten sinken unter $1 pro Tragen.",
+      "insightDropBelow1Plural": "Trage es noch {count} weitere Male, und die Kosten sinken unter $1 pro Tragen.",
+      "insightMatchBest": "Um gleichzuziehen mit {bestName} ({bestCpw} pro Tragen), müsstest du dieses Teil insgesamt {need}-mal tragen.",
+      "insightBestFallback": "deinem Preis-Leistungs-Sieger",
+      "insightDoubleYears": "Wenn du es {yearsDouble} Jahre statt {years} Jahre behältst, halbieren sich die Kosten auf {halfCpw} pro Tragen.",
+      "insightIgnoreCare": "Kosten pro Tragen berücksichtigen keine Reinigung oder Reparaturen. Rechne diese zum Preis dazu, um ein genaueres Bild zu erhalten."
+    }
+  }
+}

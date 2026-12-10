@@ -1,0 +1,585 @@
+{
+  "pulselog": {
+    "seo": {
+      "title": "Blood Pressure Tracker & Log for iPhone | PulseLog",
+      "description": "PulseLog is a private blood pressure tracker for iPhone. Log readings in seconds, scan your cuff monitor, and share a doctor-ready PDF. No ads, no account, pay once."
+    },
+    "hero": {
+      "title": "Blood Pressure Tracker & Log for iPhone",
+      "subtitle": "Log readings in seconds, scan your cuff monitor, share a doctor-ready PDF. No ads, no account.",
+      "trust": ["Free to download", "Pro is $12.99 once", "Data stays on your iPhone"]
+    },
+    "pain": {
+      "eyebrow": "Why PulseLog",
+      "title": "Tired of paper logs and ad-filled apps?",
+      "intro": "Keeping a blood pressure log should take seconds, not willpower.",
+      "fixLabel": "With PulseLog",
+      "items": [
+        {
+          "pain": "Paper logs get smudged, lost, or left at home on the day of your appointment.",
+          "fix": "Every reading is saved with the time, arm, and notes, and is ready to share as a PDF."
+        },
+        {
+          "pain": "Free tracker apps bury your numbers under banner ads and constant upgrade prompts.",
+          "fix": "No ads, ever. Core logging is free, and Pro is a one-off $12.99 purchase you keep for good."
+        },
+        {
+          "pain": "Many apps make you sign up and upload your health data to their servers.",
+          "fix": "No account at all. Readings stay on your iPhone unless you choose to share them."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "Everything you need for a clear blood pressure record",
+      "intro": "Five things PulseLog does well, and nothing that gets in the way.",
+      "items": [
+        {
+          "eyebrow": "Fast entry",
+          "tag": "Pro",
+          "title": "Scan your monitor",
+          "body": "Point your camera at your cuff monitor's display. PulseLog reads systolic, diastolic, and pulse in about a second, and you confirm before it saves.",
+          "points": [
+            "Works with most digital monitors",
+            "Processed on-device, photos never kept",
+            "Manual entry is always one tap away"
+          ]
+        },
+        {
+          "eyebrow": "Share",
+          "tag": "Pro",
+          "title": "Doctor PDF report",
+          "body": "Turn weeks of readings into a one-page summary your doctor can scan in a minute, with averages, a chart, and the full reading table.",
+          "points": [
+            "Pick any date range",
+            "Email, AirDrop, or print",
+            "Includes your notes and arm position"
+          ]
+        },
+        {
+          "eyebrow": "Insights",
+          "tag": "Pro",
+          "title": "Morning vs evening trends",
+          "body": "Blood pressure often changes through the day. See your morning and evening averages side by side, and how they shift month to month.",
+          "points": [
+            "Clear 7, 30, and 90-day views",
+            "Plain-language summaries",
+            "Colours follow standard ranges"
+          ]
+        },
+        {
+          "eyebrow": "Household",
+          "tag": "Pro",
+          "title": "Family profiles",
+          "body": "Track readings for a partner or parent on the same iPhone. Each profile keeps its own history, reminders, and reports.",
+          "points": [
+            "Unlimited profiles",
+            "Separate PDF reports",
+            "Quick switch from the Today screen"
+          ]
+        },
+        {
+          "eyebrow": "Integrations",
+          "tag": "",
+          "title": "Apple Health sync",
+          "body": "Optionally read and write blood pressure and heart rate with Apple Health, so readings from other apps and devices appear in one place.",
+          "points": [
+            "Off until you turn it on",
+            "Choose exactly what to share",
+            "Free for everyone"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Screenshots",
+      "title": "A closer look at PulseLog",
+      "intro": "Calm screens, large numbers, and nothing you have to dig for.",
+      "items": [
+        { "title": "Today", "caption": "Your latest reading and weekly range at a glance." },
+        { "title": "Scan", "caption": "Capture a reading straight from your monitor." },
+        { "title": "Trends", "caption": "Morning and evening averages, side by side." },
+        { "title": "Report", "caption": "A doctor-ready PDF for any date range." },
+        { "title": "Family", "caption": "Separate profiles on one iPhone." },
+        { "title": "Apple Health", "caption": "Optional two-way sync you control." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "Free to start. Pay once for Pro.",
+      "intro": "No subscription, no trial that quietly renews, no ads in either version.",
+      "note": "Pro is a one-off in-app purchase with Family Sharing. Every future update is included.",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "cadence": "forever",
+          "description": "Everything you need to keep a reliable daily log.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Download and start logging straight away.",
+          "features": [
+            "Unlimited manual readings",
+            "Today view and 30-day charts",
+            "Apple Health sync",
+            "Face ID lock",
+            "No ads, no account"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$12.99",
+          "cadence": "one-off, lifetime",
+          "description": "Faster logging and reports for appointments.",
+          "featuresLabel": "Everything in Free, plus:",
+          "tag": "Lifetime",
+          "ctaNote": "Unlock Pro inside the app after downloading.",
+          "features": [
+            "Scan your cuff monitor",
+            "Doctor-ready PDF reports",
+            "Morning vs evening trends",
+            "Family profiles",
+            "Full history and CSV export"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Compare",
+      "title": "PulseLog vs typical blood pressure apps",
+      "intro": "How PulseLog stacks up against the ad-supported and subscription trackers in the App Store.",
+      "caption": "PulseLog compared with typical blood pressure tracking apps",
+      "linkLabel": "Read the full comparison",
+      "columnNames": ["PulseLog", "Typical BP apps"],
+      "columnNotes": ["", "Ad-supported or subscription"],
+      "rows": [
+        { "label": "Ads", "cells": ["None, ever", "Common in free tiers"] },
+        { "label": "Account required", "cells": ["No account", "Usually required"] },
+        { "label": "Doctor PDF report", "cells": ["Included in Pro", "Often subscription-only"] },
+        { "label": "Price", "cells": ["Free, or $12.99 once", "$3–10 per month"] }
+      ]
+    },
+    "faq": {
+      "title": "PulseLog questions, answered",
+      "intro": "Honest answers about what PulseLog can and cannot do.",
+      "items": [
+        {
+          "q": "Can my iPhone measure blood pressure?",
+          "a": "No. An iPhone can't measure blood pressure on its own, and apps that claim to do it with the camera or a fingertip on the lens are not accurate. Some smartwatches can flag possible high blood pressure patterns, but they don't give you a reading. For real numbers you need a validated upper-arm cuff monitor. PulseLog helps you record, scan, and understand the readings from that monitor."
+        },
+        {
+          "q": "Is PulseLog free?",
+          "a": "Yes. Manual logging, charts, Apple Health sync, and Face ID lock are free with no ads. PulseLog Pro is a one-off $12.99 purchase that adds monitor scanning, doctor PDF reports, morning vs evening trends, and family profiles. It is not a subscription, and Family Sharing is supported."
+        },
+        {
+          "q": "Do I need an account, and where is my data stored?",
+          "a": "No account is needed. Your readings are stored on your iPhone. If you turn on iCloud backup, they are encrypted in your own iCloud account, which we cannot access. We do not run servers that collect your health data."
+        },
+        {
+          "q": "Which blood pressure monitors work with scanning?",
+          "a": "Scanning works with most digital monitors that show systolic, diastolic, and pulse on a standard display. PulseLog reads the numbers on your device and always asks you to confirm before saving. You can also enter a reading by hand in a couple of taps."
+        },
+        {
+          "q": "Can I share my readings with my doctor?",
+          "a": "Yes. PulseLog Pro creates a clean PDF with your averages, a morning vs evening breakdown, a chart, and a full table of readings for any date range. Send it by email, AirDrop, or print it before your appointment."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Start your blood pressure log today",
+      "body": "Free to download. Upgrade to Pro once for $12.99 and keep it for good.",
+      "secondaryLabel": "See pricing"
+    },
+    "disclaimer": {
+      "title": "Medical disclaimer.",
+      "body": "PulseLog is not a medical device and does not measure blood pressure. It is a logging tool for readings taken with a separate monitor, and is not intended to diagnose, treat, cure, or prevent any condition. Always talk to a qualified healthcare professional about your readings and before changing any medication or treatment. If you think you are having a medical emergency, call your local emergency number."
+    },
+    "schemaDescription": "Private blood pressure tracker and log for iPhone."
+  },
+  "closetcraft": {
+    "seo": {
+      "title": "Digital Wardrobe & Outfit Planner for iPhone — Private, No Ads | ClosetCraft",
+      "description": "Organise your wardrobe with free on-device background removal, smart outfit suggestions, a wear calendar, and trip packing lists. No social feed, no ads."
+    },
+    "hero": {
+      "title": "Digital Wardrobe & Outfit Planner — private, no ads",
+      "subtitle": "Snap your clothes, get clean cutouts for free on your iPhone, build outfits, and pack for trips. No social feed, no account.",
+      "trust": ["Free background removal", "No social feed", "Pro is $19.99 once"]
+    },
+    "pain": {
+      "eyebrow": "Why ClosetCraft",
+      "title": "Wardrobe apps shouldn't feel like social media",
+      "intro": "Your wardrobe is personal. Getting dressed should be calm, fast, and free of feeds or credit limits.",
+      "fixLabel": "With ClosetCraft",
+      "items": [
+        {
+          "pain": "Other wardrobe apps lock background removal behind credits or monthly subscriptions.",
+          "fix": "Unlimited on-device background removal is free forever on your iPhone."
+        },
+        {
+          "pain": "Many wardrobe apps push influencer feeds, shoppable links, and noisy notifications.",
+          "fix": "Zero social feed, zero ads, and zero accounts. Just the clothes you already own."
+        },
+        {
+          "pain": "It is easy to keep wearing the same 10 items while half your wardrobe gathers dust.",
+          "fix": "Cost-per-wear tracking and unworn alerts help you rotate and rediscover forgotten pieces."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "Everything you need to wear more of what you own",
+      "intro": "Five quiet tools built around your actual wardrobe.",
+      "items": [
+        {
+          "eyebrow": "On-device AI",
+          "tag": "",
+          "title": "Free background removal",
+          "body": "Photograph any garment on your bed or a hanger. ClosetCraft strips the background right on your iPhone and detects the dominant colour automatically.",
+          "points": [
+            "Unlimited cutouts in the free tier",
+            "Zero cloud uploads or AI credits",
+            "Works completely offline"
+          ]
+        },
+        {
+          "eyebrow": "Outfit ideas",
+          "tag": "",
+          "title": "Smart suggester with accessories",
+          "body": "Pick the season and occasion, pin one piece you want to wear, and shuffle combinations from your clean clothes — including bags, shoes, and jewellery.",
+          "points": [
+            "Pin any garment and shuffle around it",
+            "Skips items marked in laundry",
+            "Toggle accessories on or off"
+          ]
+        },
+        {
+          "eyebrow": "Lookbook",
+          "tag": "",
+          "title": "Free-form outfit canvas",
+          "body": "Arrange cutouts freely like a digital magazine layout. Drag, pinch to scale, rotate, and adjust layer order with zero snap-back.",
+          "points": [
+            "Smooth layering and rotation",
+            "Save looks by occasion and season",
+            "Reuse saved outfits on your calendar"
+          ]
+        },
+        {
+          "eyebrow": "Calendar & travel",
+          "tag": "Pro for Trips",
+          "title": "Wear calendar and trip packing",
+          "body": "Log morning, daytime, evening, or workout outfits on the calendar. For trips, pick your outfits and get a deduplicated packing checklist automatically.",
+          "points": [
+            "Multiple outfits per day",
+            "Auto-counted wears for every piece",
+            "Shows how many outfits each item covers"
+          ]
+        },
+        {
+          "eyebrow": "Wardrobe maths",
+          "tag": "Pro",
+          "title": "Cost per wear & unworn alerts",
+          "body": "See total wardrobe value, your best-value pieces, and items that have gone untouched for 90 days so you know what to wear next — or let go.",
+          "points": [
+            "Cost-per-wear leaderboard",
+            "Category and colour palette breakdown",
+            "Automatic local snapshots & JSON backup"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Screenshots",
+      "title": "Inside ClosetCraft",
+      "intro": "Warm, quiet screens designed to put your clothes in focus.",
+      "items": [
+        { "title": "Wardrobe", "caption": "Browse clean cutouts by category, season, or laundry status." },
+        { "title": "Cutout", "caption": "On-device background removal with zero uploads." },
+        { "title": "Suggest", "caption": "Pin a favourite piece and shuffle outfit ideas." },
+        { "title": "Canvas", "caption": "Layer, rotate, and scale outfits naturally." },
+        { "title": "Trip packing", "caption": "Deduplicated checklists built straight from your outfits." },
+        { "title": "Insights", "caption": "Track cost per wear and spot neglected pieces." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "Generous free tier. Pay once for Pro.",
+      "intro": "Start cataloguing your wardrobe for free. Upgrade once if you need unlimited items and trip packing.",
+      "note": "Pro Lifetime is a single in-app purchase with Family Sharing. All future updates are included.",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "cadence": "forever",
+          "description": "Everything needed to digitise a capsule or everyday wardrobe.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Download and photograph your first pieces straight away.",
+          "features": [
+            "Up to 60 clothing items & 25 outfits",
+            "Unlimited free background removal",
+            "Smart outfit suggester & canvas",
+            "Wear calendar & CSV export",
+            "No ads, no account"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$19.99",
+          "cadence": "one-off, lifetime",
+          "description": "Built for full wardrobes and frequent travellers.",
+          "featuresLabel": "Everything in Free, plus:",
+          "tag": "Lifetime",
+          "ctaNote": "Or $9.99/year if you prefer. Family Sharing included on Lifetime.",
+          "features": [
+            "Unlimited clothing items & outfits",
+            "Smart trip packing checklists",
+            "Full cost-per-wear & unworn insights",
+            "Home Screen widgets",
+            "Full JSON backup & restore"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Compare",
+      "title": "ClosetCraft vs subscription wardrobe apps",
+      "intro": "Why we left out social feeds, cloud lock-in, and credit walls.",
+      "caption": "ClosetCraft compared with typical subscription and social wardrobe apps",
+      "linkLabel": "Read the full comparison",
+      "columnNames": ["ClosetCraft", "Typical wardrobe apps"],
+      "columnNotes": ["", "Social or subscription"],
+      "rows": [
+        { "label": "Background removal", "cells": ["Free & unlimited on-device", "Credits or Pro tier"] },
+        { "label": "Social feed / ads", "cells": ["None, ever", "Feeds, shop links, or ads"] },
+        { "label": "Account required", "cells": ["No account", "Usually required"] },
+        { "label": "Price", "cells": ["Free, or $19.99 once", "$5–15 per month"] }
+      ]
+    },
+    "faq": {
+      "title": "ClosetCraft questions, answered",
+      "intro": "Straight answers about privacy, background removal, and pricing.",
+      "items": [
+        {
+          "q": "Are my clothing photos uploaded to a server?",
+          "a": "No. Background removal runs directly on your iPhone using Apple Vision. Your photos and outfit plans stay on your device and never touch our servers."
+        },
+        {
+          "q": "How good is the free background removal?",
+          "a": "It uses the built-in iOS subject-isolation engine, so jumpers, shirts, shoes, and bags cut out cleanly in about a second without cloud credits or watermarks. You can always keep the original photo if you prefer."
+        },
+        {
+          "q": "What is included in the free version vs Pro?",
+          "a": "The free version gives you up to 60 clothing items, 25 saved outfits, unlimited on-device background removal, wear calendar logging, and CSV export. ClosetCraft Pro ($19.99 once or $9.99/year) unlocks unlimited items and outfits, trip packing lists, full cost-per-wear insights, widgets, and JSON backup."
+        },
+        {
+          "q": "Can I add bags, shoes, and accessories?",
+          "a": "Yes. Accessories have 8 dedicated types (bags, jewellery, hats, belts, socks, eyewear, scarves, and other), and you can toggle whether to include accessories when generating outfits."
+        },
+        {
+          "q": "Is there a social feed or influencer marketplace?",
+          "a": "No. ClosetCraft has no public profiles, no followers, and no sponsored clothing links. It is built purely as a private tool for your own wardrobe."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Fall in love with your wardrobe again",
+      "body": "Free for up to 60 pieces with unlimited on-device background removal. Upgrade once for $19.99 at any time.",
+      "secondaryLabel": "See pricing"
+    },
+    "schemaDescription": "Private digital wardrobe and outfit planner with free on-device background removal for iPhone."
+  },
+  "kanso": {
+    "seo": {
+      "title": "Subscription & Free Trial Tracker, No Bank Login | Kanso",
+      "description": "Track every subscription and free trial on one calm screen. Alerts before trials charge you, receipt scanning on-device, and 1-tap cancel guides. No bank login, pay once."
+    },
+    "hero": {
+      "title": "Subscription & Free Trial Tracker — no bank login",
+      "subtitle": "Every subscription and free trial on one calm screen. Get alerted before trials convert, and cancel in one tap.",
+      "trust": ["No bank login", "Free up to 5 active", "Pro is $14.99 once"]
+    },
+    "pain": {
+      "eyebrow": "Why Kanso",
+      "title": "Free trials are designed to be forgotten",
+      "intro": "Catching just one forgotten annual trial pays for Kanso many times over.",
+      "fixLabel": "With Kanso",
+      "items": [
+        {
+          "pain": "You sign up for a 7-day trial, forget to cancel 24 hours early, and get billed for a full year.",
+          "fix": "Multi-stage alerts at 3 days, 24 hours, and 2 hours before the cancel deadline."
+        },
+        {
+          "pain": "Most subscription trackers want your bank username and password or charge a monthly fee themselves.",
+          "fix": "Zero bank connections and zero accounts. Everything stays offline on your iPhone."
+        },
+        {
+          "pain": "When you decide to cancel, finding the exact cancellation page takes ten minutes of digging.",
+          "fix": "Verified 1-tap cancel guides take you straight to Apple Subscriptions or the provider cancel page."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "Built to stop accidental renewals before they happen",
+      "intro": "Fast entry, honest cancel guides, and a clear view of what leaves your wallet every month.",
+      "items": [
+        {
+          "eyebrow": "Fast entry",
+          "tag": "",
+          "title": "55+ service templates & on-device scan",
+          "body": "Pick from popular global and regional services — or snap a receipt or App Store screenshot. Kanso extracts the price, cycle, and renewal date locally on your iPhone.",
+          "points": [
+            "Pre-filled cancel links and icons",
+            "Apple Vision OCR runs 100% offline",
+            "Works with USD, EUR, VND, JPY, KRW & more"
+          ]
+        },
+        {
+          "eyebrow": "Follow through",
+          "tag": "",
+          "title": "Honest 1-tap cancel guides",
+          "body": "When a trial alert fires, tap once to open Apple Subscriptions or the exact provider cancellation screen, follow the checklist, and log your savings.",
+          "points": [
+            "No fake auto-cancel promises",
+            "Direct deep link to Apple ID Subscriptions",
+            "Records annualised money saved"
+          ]
+        },
+        {
+          "eyebrow": "Forecast",
+          "tag": "",
+          "title": "Visual billing calendar",
+          "body": "See every upcoming renewal and trial end-date on a clean month grid, along with your total remaining spend for the rest of the month.",
+          "points": [
+            "Separates trials from regular renewals",
+            "Colour dots per service",
+            "Monthly and yearly totals at a glance"
+          ]
+        },
+        {
+          "eyebrow": "Insights",
+          "tag": "Pro",
+          "title": "Spend by category & money saved",
+          "body": "See how much goes to streaming, AI tools, music, and cloud storage — and watch your cumulative savings grow every time you cancel an unused trial.",
+          "points": [
+            "Tracks cumulative cancelled savings",
+            "Highlights monthly vs annual switch savings",
+            "CSV & JSON export at any time"
+          ]
+        },
+        {
+          "eyebrow": "Always visible",
+          "tag": "Pro",
+          "title": "Home & Lock Screen widgets",
+          "body": "Keep your next renewing subscription or expiring free trial right on your Home Screen or Lock Screen without opening the app.",
+          "points": [
+            "Small & Medium Home widgets",
+            "Lock Screen countdown gauge",
+            "20+ currencies supported"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Screenshots",
+      "title": "A closer look at Kanso",
+      "intro": "Calm numbers, clear trial warnings, and nothing cluttered.",
+      "items": [
+        { "title": "Radar", "caption": "Monthly spend, urgent trials, and upcoming charges." },
+        { "title": "Receipt scan", "caption": "Extract prices and dates straight from screenshots." },
+        { "title": "Cancel guide", "caption": "Step-by-step instructions with a direct link." },
+        { "title": "Calendar", "caption": "Spot heavy billing weeks before they hit." },
+        { "title": "Insights", "caption": "Category breakdown and cancelled trial savings." },
+        { "title": "Widgets", "caption": "Countdowns on your Home and Lock Screen." }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "A subscription tracker that is not another subscription",
+      "intro": "Start free with up to 5 active items. Upgrade once when you want unlimited tracking.",
+      "note": "Example: cancelling four unused $5/month trials saves $240/year — far more than the one-off $14.99 Pro unlock.",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "cadence": "forever",
+          "description": "Enough to catch your active free trials and core bills.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "No ads, no bank login, no account needed.",
+          "features": [
+            "Up to 5 active subscriptions or trials",
+            "Cancelled items do not count towards your 5 slots",
+            "Full 3-stage trial alerts (3d, 24h, 2h)",
+            "All verified 1-tap cancel guides",
+            "20+ currencies & CSV export"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price": "$14.99",
+          "cadence": "one-off, lifetime",
+          "description": "For tracking every service, receipt, and currency without limits.",
+          "featuresLabel": "Everything in Free, plus:",
+          "tag": "Lifetime",
+          "ctaNote": "Or $7.99/year if you prefer. Family Sharing included on Lifetime.",
+          "features": [
+            "Unlimited subscriptions & free trials",
+            "Unlimited on-device receipt & screenshot scans",
+            "Home & Lock Screen countdown widgets",
+            "Full category & savings insights",
+            "JSON backup & restore"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Compare",
+      "title": "Kanso vs bank-linked subscription trackers",
+      "intro": "How Kanso compares to Rocket Money and manual trackers like Bobby.",
+      "caption": "Kanso compared with bank-linked and manual subscription apps",
+      "linkLabel": "Read the full comparison",
+      "columnNames": ["Kanso", "Bank-linked apps"],
+      "columnNotes": ["", "e.g. Rocket Money"],
+      "rows": [
+        { "label": "Bank login required", "cells": ["Never asked", "Core to how it works"] },
+        { "label": "Free-trial alerts", "cells": ["3d, 24h & 2h before deadline", "Mostly post-charge alerts"] },
+        { "label": "Account required", "cells": ["No account", "Required"] },
+        { "label": "Price", "cells": ["Free, or $14.99 once", "Monthly subscription"] }
+      ]
+    },
+    "faq": {
+      "title": "Kanso questions, answered",
+      "intro": "Honest answers about privacy, trial alerts, and cancellation.",
+      "items": [
+        {
+          "q": "Does Kanso connect to my bank account?",
+          "a": "No. Kanso never asks for bank logins, card numbers, or Plaid credentials. You add subscriptions in seconds from the built-in catalogue or by scanning a receipt screenshot on your iPhone."
+        },
+        {
+          "q": "How do free-trial alerts work?",
+          "a": "Apple and most services require cancelling at least 24 hours before a trial ends. Kanso schedules local notifications 3 days, 24 hours, and 2 hours ahead of the deadline so you have plenty of time to decide."
+        },
+        {
+          "q": "Can Kanso cancel subscriptions automatically for me?",
+          "a": "No — and any private app that does not hold your Apple ID or bank password cannot legitimately cancel on your behalf. Instead, Kanso gives you a verified 1-tap cancel guide that opens Apple Subscriptions or the service cancel page directly."
+        },
+        {
+          "q": "What is included in Free vs Pro?",
+          "a": "The free version covers up to 5 active subscriptions or free trials (cancelled items do not count against the limit), full 3-stage trial alerts, all cancel guides, and CSV export. Pro ($14.99 once or $7.99/year) unlocks unlimited items, unlimited receipt scans, widgets, full insights, and JSON backup."
+        },
+        {
+          "q": "What currencies does Kanso support?",
+          "a": "Kanso supports 20+ currencies including USD, EUR, GBP, JPY, KRW, and VND, and converts totals into your chosen base currency automatically."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Never pay for a forgotten trial again",
+      "body": "Free for up to 5 active items with full trial alerts. Upgrade once for $14.99 — no bank login required.",
+      "secondaryLabel": "See pricing"
+    },
+    "schemaDescription": "Private subscription and free trial tracker for iPhone with no bank login and pay-once Pro."
+  }
+}

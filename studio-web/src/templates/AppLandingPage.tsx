@@ -15,6 +15,9 @@ import PricingBlock, { type PricingContent } from '../components/landing/Pricing
 import CompareStrip, { type CompareContent } from '../components/landing/CompareStrip'
 import { DeviceStage } from '../components/landing/DeviceFrame'
 import DeviceFrame from '../components/landing/DeviceFrame'
+import { DEFAULT_LOCALE, interpolate, localePath, type Locale } from '@/i18n/config'
+import type { UiMessages } from '@/i18n/I18nProvider'
+import enUi from '@/i18n/locales/en/ui.json'
 
 export type FeatureItem = {
   eyebrow?: string
@@ -44,7 +47,15 @@ export type LandingContent = {
   schema?: object
 }
 
-export default function AppLandingPage({ content: c }: { content: LandingContent }) {
+export default function AppLandingPage({
+  content: c,
+  locale = DEFAULT_LOCALE,
+  ui = enUi,
+}: {
+  content: LandingContent
+  locale?: Locale
+  ui?: UiMessages
+}) {
   const { app } = c
   const tone = { accent: app.accent, accentSoft: app.accentSoft }
   return (
@@ -54,9 +65,9 @@ export default function AppLandingPage({ content: c }: { content: LandingContent
       <Header current="Apps" />
 
       <main>
-        <LandingHero app={app} breadcrumb={c.breadcrumb} hero={c.hero} />
+        <LandingHero app={app} breadcrumb={c.breadcrumb} hero={c.hero} ui={ui} />
 
-        {c.pain && <PainSolution content={c.pain} {...tone} />}
+        {c.pain && <PainSolution content={c.pain} {...tone} ui={ui} />}
 
         {c.features && (
           <section aria-labelledby="features-title" className="pt-4 @3xl:pt-8">
@@ -92,30 +103,43 @@ export default function AppLandingPage({ content: c }: { content: LandingContent
           </div>
         )}
 
-        {c.pricing && <PricingBlock content={c.pricing} appName={app.name} appStoreUrl={app.appStoreUrl} {...tone} />}
+        {c.pricing && <PricingBlock content={c.pricing} appName={app.name} appStoreUrl={app.appStoreUrl} {...tone} ui={ui} />}
 
-        {c.compare && <CompareStrip content={c.compare} {...tone} />}
+        {c.compare && <CompareStrip content={c.compare} {...tone} ui={ui} />}
 
         {c.faq && <FaqAccordion items={c.faq.items} title={c.faq.title} intro={c.faq.intro} />}
 
         {c.cta && (
           <div className="pb-12 @3xl:pb-16">
-            <CtaBand variant="accent" title={c.cta.title} body={c.cta.body} secondary={c.cta.secondary} appName={app.name} appStoreUrl={app.appStoreUrl} {...tone} />
+            <CtaBand
+              variant="accent"
+              title={c.cta.title}
+              body={c.cta.body}
+              secondary={c.cta.secondary}
+              appName={app.name}
+              appStoreUrl={app.appStoreUrl}
+              {...tone}
+              locale={locale}
+              ui={ui}
+            />
           </div>
         )}
 
-        <nav aria-label={`${app.name} resources`} className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 pb-16 text-[14px] text-ink-muted @3xl:px-10 @3xl:pb-20">
-          <Link href={`/apps/${app.slug}/privacy`} className="underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">
-            {app.name} Privacy Policy
+        <nav
+          aria-label={interpolate(ui.common.resourcesAria, { name: app.name })}
+          className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 pb-16 text-[14px] text-ink-muted @3xl:px-10 @3xl:pb-20"
+        >
+          <Link href={localePath(`/apps/${app.slug}/privacy`, locale)} className="underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">
+            {interpolate(ui.common.appPrivacyPolicy, { name: app.name })}
           </Link>
           <span aria-hidden className="text-line-strong">&middot;</span>
-          <Link href={`/apps/${app.slug}/support`} className="underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">
-            {app.name} Support &amp; FAQ
+          <Link href={localePath(`/apps/${app.slug}/support`, locale)} className="underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">
+            {interpolate(ui.common.appSupportFaq, { name: app.name })}
           </Link>
         </nav>
       </main>
 
-      <Footer disclaimer={c.disclaimer} />
+      <Footer disclaimer={c.disclaimer} locale={locale} ui={ui} />
     </div>
   )
 }

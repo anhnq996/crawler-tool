@@ -4,6 +4,7 @@ import matter from 'gray-matter'
 import { Marked } from 'marked'
 import { APPS, type AppInfo, type PostInfo } from '@/components/data'
 import type { FaqItem } from '@/components/FaqAccordion'
+import { DEFAULT_LOCALE, localePath, type Locale } from '@/i18n/config'
 
 export type TocItem = {
   id: string
@@ -25,6 +26,7 @@ export type MarkdownBlogArticle = {
   toc: TocItem[]
   inlineCta?: InlineCta
   faq: FaqItem[]
+  isFallbackLocale: boolean
 }
 
 const SLUG_RE = /^[a-z0-9-]+$/
@@ -127,7 +129,7 @@ export function resolvePostImageUrl(rawHref: string, slug: string): string {
   return cleaned ? `/blog-images/${slug}/${cleaned}` : ''
 }
 
-function parseInlineCta(raw: unknown): InlineCta | undefined {
+function parseInlineCta(raw: unknown, locale: Locale): InlineCta | undefined {
   if (!raw || typeof raw !== 'object') return undefined
   const obj = raw as Record<string, unknown>
   const title = typeof obj.title === 'string' ? obj.title.trim() : ''
@@ -138,10 +140,10 @@ function parseInlineCta(raw: unknown): InlineCta | undefined {
   if (obj.toolLink && typeof obj.toolLink === 'object') {
     const tl = obj.toolLink as Record<string, unknown>
     if (typeof tl.label === 'string' && typeof tl.href === 'string' && tl.label.trim() && tl.href.trim()) {
-      toolLink = { label: tl.label.trim(), href: tl.href.trim() }
+      toolLink = { label: tl.label.trim(), href: localePath(tl.href.trim(), locale) }
     }
   } else if (typeof obj.toolLabel === 'string' && typeof obj.toolHref === 'string' && obj.toolLabel.trim() && obj.toolHref.trim()) {
-    toolLink = { label: obj.toolLabel.trim(), href: obj.toolHref.trim() }
+    toolLink = { label: obj.toolLabel.trim(), href: localePath(obj.toolHref.trim(), locale) }
   }
 
   return { title, body, toolLink }
@@ -213,10 +215,10 @@ type LoadedPostEntry = {
   mtime: Date
   data: Record<string, unknown>
   body: string
+  isFallbackLocale: boolean
 }
 
-function loadAllEntries(): LoadedPostEntry[] {
-  const dir = getPostsDir()
+function readEntriesFromDir(dir: string, locale: Locale, isFallbackLocale: boolean): LoadedPostEntry[] {
   if (!fs.existsSync(dir)) return []
 
   const files = fs.readdirSync(dir)
@@ -261,6 +263,7 @@ function loadAllEntries(): LoadedPostEntry[] {
       mtime: stat.mtime,
       data,
       body: parsed.content,
+      isFallbackLocale,
       post: {
         slug,
         title,
@@ -269,40 +272,63 @@ function loadAllEntries(): LoadedPostEntry[] {
         app: app.slug,
         date,
         readTime,
-        href: `/blog/${slug}`,
+        href: localePath(`/blog/${slug}`, locale),
         coverImage,
         coverAlt,
       },
     })
   }
 
-  entries.sort((a, b) => b.post.date.localeCompare(a.post.date) || a.post.slug.localeCompare(b.post.slug))
   return entries
 }
 
-export function getAllPosts(): PostInfo[] {
-  return loadAllEntries().map((e) => e.post)
+function loadAllEntries(locale: Locale = DEFAULT_LOCALE): LoadedPostEntry[] {
+  const dir = getPostsDir()
+  const baseEntries = readEntriesFromDir(dir, locale, locale !== DEFAULT_LOCALE)
+
+  if (locale === DEFAULT_LOCALE) {
+    baseEntries.sort((a, b) => b.post.date.localeCompare(a.post.date) || a.post.slug.localeCompare(b.post.slug))
+    return baseEntries
+  }
+
+  const localeDir = path.join(dir, locale)
+  const localizedEntries = readEntriesFromDir(localeDir, locale, false)
+  const bySlug = new Map<string, LoadedPostEntry>()
+  for (const e of baseEntries) {
+    bySlug.set(e.post.slug, e)
+  }
+  for (const e of localizedEntries) {
+    bySlug.set(e.post.slug, e)
+  }
+
+  const merged = Array.from(bySlug.values())
+  merged.sort((a, b) => b.post.date.localeCompare(a.post.date) || a.post.slug.localeCompare(b.post.slug))
+  return merged
+}
+
+export function getAllPosts(locale: Locale = DEFAULT_LOCALE): PostInfo[] {
+  return loadAllEntries(locale).map((e) => e.post)
 }
 
 export function getAllPostSlugs(): string[] {
-  return loadAllEntries().map((e) => e.post.slug)
+  return loadAllEntries(DEFAULT_LOCALE).map((e) => e.post.slug)
 }
 
-export function getPostBySlug(slug: string): MarkdownBlogArticle | null {
+export function getPostBySlug(slug: string, locale: Locale = DEFAULT_LOCALE): MarkdownBlogArticle | null {
   const safeSlug = sanitizeSlug(slug)
   if (!safeSlug || !SLUG_RE.test(safeSlug) || safeSlug !== slug) return null
 
-  const match = loadAllEntries().find((e) => e.post.slug === safeSlug)
+  const match = loadAllEntries(locale).find((e) => e.post.slug === safeSlug)
   if (!match) return null
 
-  const { post, data, body } = match
+  const { post, data, body, isFallbackLocale } = match
   const app = resolveApp(post.app)
   const seoTitle = typeof data.seoTitle === 'string' && data.seoTitle.trim() ? data.seoTitle.trim() : post.title
   const seoDescription =
     typeof data.seoDescription === 'string' && data.seoDescription.trim() ? data.seoDescription.trim() : post.excerpt
   const intro = typeof data.intro === 'string' && data.intro.trim() ? data.intro.trim() : post.excerpt
   const { contentHtml, toc } = renderMarkdown(body, post.slug)
-  const inlineCta = parseInlineCta(data.inlineCta)
+  const inlineCta = parseInlineCta(data.inlineCta, locale)
   const faq = parseFaq(data.faq)
 
   return {
@@ -314,5 +340,6 @@ export function getPostBySlug(slug: string): MarkdownBlogArticle | null {
     toc,
     inlineCta,
     faq,
+    isFallbackLocale,
   }
 }

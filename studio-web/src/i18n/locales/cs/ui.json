@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "defaultTitle": "HelpfulBench — Klidné, soukromé iOS aplikace na jedno zaplacení",
+    "titleTemplate": "%s | HelpfulBench",
+    "description": "HelpfulBench vytváří klidné, soukromé aplikace pro iPhone: PulseLog, ClosetCraft a Kanso. Žádné reklamy, žádné účty, data zůstávají v zařízení a platíte jen jednou."
+  },
+  "nav": {
+    "apps": "Aplikace",
+    "freeTools": "Nástroje zdarma",
+    "blog": "Blog",
+    "compare": "Porovnání",
+    "getTheApps": "Získat aplikace",
+    "openMenu": "Otevřít menu",
+    "closeMenu": "Zavřít menu",
+    "homeAria": "Domovská stránka HelpfulBench",
+    "primaryAria": "Hlavní navigace",
+    "primaryMobileAria": "Hlavní mobilní navigace"
+  },
+  "lang": {
+    "switchLabel": "Jazyk",
+    "searchPlaceholder": "Hledat jazyk…",
+    "noResults": "Žádný odpovídající jazyk",
+    "countLabel": "{count} jazyků"
+  },
+  "common": {
+    "home": "Domů",
+    "apps": "Aplikace",
+    "freeTools": "Nástroje zdarma",
+    "blog": "Blog",
+    "compare": "Porovnání",
+    "about": "O nás",
+    "privacy": "Soukromí",
+    "pressKit": "Pro média",
+    "contact": "Kontakt",
+    "components": "Komponenty",
+    "support": "Podpora",
+    "breadcrumbAria": "Drobečková navigace",
+    "learnMore": "Zjistit více",
+    "learnMoreAbout": "o aplikaci {name}",
+    "allApps": "Všechny aplikace",
+    "allFreeTools": "Všechny nástroje zdarma",
+    "allPosts": "Všechny články",
+    "allComparisons": "Všechna porovnání",
+    "updated": "Aktualizováno {date}",
+    "fromApp": "Z aplikace {name}",
+    "freeToolFrom": "Bezplatný nástroj od {name}",
+    "appForIphone": "{name} pro iPhone",
+    "appPrivacyPolicy": "Zásady ochrany soukromí – {name}",
+    "appSupportFaq": "Podpora a časté dotazy – {name}",
+    "appSupport": "Podpora aplikace {name}",
+    "backToApp": "Zpět na {name}",
+    "visitAppSupport": "Navštívit podporu {name}",
+    "readAppPrivacy": "Přečíst zásady ochrany soukromí {name}",
+    "faqBackupRestore": "Časté dotazy, zálohování a obnova",
+    "onThisPage": "Na této stránce",
+    "contents": "Obsah",
+    "faqTitle": "Často kladené otázky",
+    "moreFromBlog": "Další články z blogu",
+    "moreFreeTools": "Další nástroje zdarma",
+    "byHelpfulBench": "Od HelpfulBench",
+    "published": "Publikováno",
+    "lastUpdated": "Poslední aktualizace: {date}",
+    "freeProOnce": "Zdarma · Pro jednorázově",
+    "payOnce": "Jednorázová platba",
+    "familySharing": "Family Sharing",
+    "downloadOnThe": "Stáhnout v",
+    "appStore": "App Store",
+    "noAds": "Bez reklam",
+    "noAccount": "Bez účtu",
+    "onDevice": "V zařízení",
+    "dataStaysOnDevice": "Data zůstávají v zařízení",
+    "principlesAria": "Zásady aplikace {name}",
+    "disclaimerAria": "Upozornění",
+    "resourcesAria": "Zdroje pro {name}",
+    "getAppAria": "Získat {name}",
+    "bestFor": "Nejlepší pro:",
+    "pros": "Výhody",
+    "cons": "Nevýhody",
+    "trademarksTitle": "Ochranné známky.",
+    "shortVerdict": "Krátký verdikt",
+    "tldr": "TL;DR",
+    "howWeCompared": "Jak jsme porovnávali",
+    "lastReviewed": "Naposledy ověřeno",
+    "method": "Metodika",
+    "disclosure": "Transparentnost",
+    "sources": "Zdroje",
+    "spottedOutOfDate": "Narazili jste na neaktuální údaj?",
+    "theProblem": "Problém",
+    "theFix": "Řešení",
+    "prevScreenshots": "Předchozí snímky obrazovky",
+    "nextScreenshots": "Další snímky obrazovky",
+    "screenshotPosition": "Pozice snímku",
+    "goToScreenshot": "Přejít na snímek {index}: {title}",
+    "allCategories": "Vše",
+    "originalInEnglish": "Článek v angličtině",
+    "filterPostsAria": "Filtrovat články podle kategorie",
+    "ratingsCount": "{count} hodnocení",
+    "ratedOutOfFive": "Hodnocení {rating} z 5",
+    "ratedOutOfFiveCount": "Hodnocení {rating} z 5 na základě {count} hodnocení v App Store",
+    "whatThisMeans": "Co to znamená",
+    "vs": "vs.",
+    "iosMinVersion": "iPhone (iOS 17+)",
+    "freePlusLifetime": "Zdarma + doživotní Pro za {price}",
+    "accentLabel": "Akcent {accent}",
+    "categoryLabels": {
+      "Health": "Zdraví",
+      "Lifestyle": "Životní styl",
+      "Finance": "Finance",
+      "Money": "Peníze",
+      "Style": "Styl"
+    }
+  },
+  "footer": {
+    "tagline": "Klidné, soukromé iOS aplikace na jedno zaplacení. Žádné reklamy, žádné účty a vaše data nikdy neopustí vaše zařízení.",
+    "columns": {
+      "apps": "Aplikace",
+      "freeTools": "Nástroje zdarma",
+      "compare": "Porovnání",
+      "studio": "Studio"
+    },
+    "allTools": "Všechny nástroje",
+    "allComparisons": "Všechna porovnání",
+    "compareLinks": {
+      "kanso": "Alternativa k Bobby a Rocket Money",
+      "pulselog": "PulseLog vs. cloudové zdravotní aplikace",
+      "closetcraft": "ClosetCraft vs. šatníkové aplikace s předplatným"
+    },
+    "copyright": "© 2026 HelpfulBench. Nezávislé a samofinancované studio.",
+    "noTrackers": "Tento web nepoužívá žádné sledovací nástroje ani soubory cookie třetích stran."
+  },
+  "brandValues": {
+    "ads": {
+      "title": "Nikdy žádné reklamy",
+      "body": "Nic nesoupeří o vaši pozornost. Aplikace je kompletní produkt sama o sobě."
+    },
+    "account": {
+      "title": "Bez účtu",
+      "body": "Otevřete aplikaci a začněte. Žádný e-mail, žádné heslo, žádná povinná registrace."
+    },
+    "device": {
+      "title": "Data zůstávají v zařízení",
+      "body": "Vaše záznamy žijí ve vašem iPhonu. Nikdy je nevidíme, neprodáváme ani nesynchronizujeme."
+    },
+    "price": {
+      "title": "Zaplaťte jednou",
+      "body": "Jedna férová cena. Žádné předplatné ani zkušební verze, které se tiše obnoví."
+    }
+  },
+  "apps": {
+    "pulselog": {
+      "category": "Zdraví",
+      "short": "Deník krevního tlaku",
+      "tagline": "Zapište krevní tlak během vteřin a sledujte trendy, které váš lékař snadno přečte.",
+      "description": "Ukládejte měření, přidávejte poznámky a exportujte přehledné PDF na kontrolu k lékaři. Vše zůstává ve vašem iPhonu, nikdy na serveru."
+    },
+    "closetcraft": {
+      "category": "Životní styl",
+      "short": "Digitální šatník a plánovač outfitů",
+      "tagline": "Proměňte oblečení, které už máte, v outfity, které budete skutečně nosit.",
+      "description": "Katalogizujte svůj šatník, sestavujte kombinace a znovu objevte kousky, na které jste zapomněli. Váš šatník zůstává soukromý."
+    },
+    "kanso": {
+      "category": "Finance",
+      "short": "Sledování předplatných a zkušebních verzí",
+      "tagline": "Zachyťte každé obnovení a bezplatnou zkušební verzi dřív, než vám strhnou peníze.",
+      "description": "Přidejte si předplatná ručně, získejte připomínku před každým obnovením a sledujte, kolik zrušením ušetříte. Bez přihlášení do banky.",
+      "highlightLabel": "Sleduje úspory"
+    }
+  },
+  "toolsMeta": {
+    "blood-pressure-chart": {
+      "title": "Tabulka krevního tlaku a kontrola kategorií",
+      "body": "Zjistěte, do jakého rozmezí měření spadá, se srozumitelným popisem."
+    },
+    "subscription-cost-calculator": {
+      "title": "Kalkulačka nákladů na předplatná",
+      "body": "Spočítejte si, kolik vás vaše předplatná doopravdy stojí za rok."
+    },
+    "free-trial-end-date": {
+      "title": "Kalkulačka konce zkušební verze",
+      "body": "Zjistěte přesný den převodu zkušební verze na placenou a kdy ji zrušit."
+    },
+    "cost-per-wear-calculator": {
+      "title": "Kalkulačka ceny za nošení",
+      "body": "Spočítejte si, které oblečení si ve vašem šatníku skutečně zaslouží své místo."
+    }
+  },
+  "home": {
+    "seo": {
+      "title": "HelpfulBench: klidné, soukromé iOS aplikace na jedno zaplacení",
+      "description": "HelpfulBench vytváří klidné, soukromé aplikace pro iPhone: PulseLog, ClosetCraft a Kanso. Žádné reklamy, žádné účty, data zůstávají v zařízení a platíte jen jednou."
+    },
+    "heroBadge": "Nezávislé iOS studio",
+    "heroTitle": "Klidné, soukromé aplikace, které vás respektují",
+    "heroSubtitle": "Žádné reklamy. Žádné účty. Jednorázová platba.",
+    "seeOurApps": "Prohlédnout aplikace",
+    "whyWeBuild": "Proč je tvoříme takhle",
+    "appsSection": {
+      "eyebrow": "Naše aplikace",
+      "title": "Tři malé aplikace pro každodenní situace",
+      "intro": "Každá z nich dělá jednu věc pořádně, funguje offline a stojí méně než pár měsíců běžného předplatného.",
+      "action": "Všechny aplikace"
+    },
+    "whySection": {
+      "eyebrow": "Proč naše aplikace",
+      "title": "Software, který vám nestojí v cestě",
+      "intro": "Tři sliby, které stojí za vším, co vytváříme.",
+      "pillars": [
+        {
+          "title": "Soukromí od základu",
+          "body": "Vaše záznamy zůstávají ve vašem iPhonu. Žádný účet si zakládat nemusíte a žádný náš server vaše data nikdy neuvidí.",
+          "points": ["Bez registrace či e-mailu", "Bez analytiky a trackerů", "Volitelný zámek Face ID"]
+        },
+        {
+          "title": "Zaplaťte jednou",
+          "body": "Jedna férová cena v App Store. Všechny aktualizace jsou v ceně, s bezplatnou základní verzí a doživotní možností Pro.",
+          "points": ["Včetně Family Sharing", "Doživotní aktualizace zdarma", "Žádné vynucené předplatné"]
+        },
+        {
+          "title": "Navrženo pro skutečné problémy",
+          "body": "Každá aplikace vzniká na základě reálných potíží z tisíců uživatelských recenzí a soustředí se čistě na jejich vyřešení.",
+          "points": ["Záznam během vteřin", "Funguje kompletně offline", "Export dat kdykoli"]
+        }
+      ]
+    },
+    "toolsSection": {
+      "eyebrow": "Nástroje zdarma",
+      "title": "Šikovné nástroje přímo ve vašem prohlížeči",
+      "intro": "Rychlé kalkulačky a přehledy pro zdraví, finance a šatník. Bez registrace a nic se neukládá.",
+      "action": "Všechny nástroje zdarma"
+    },
+    "blogSection": {
+      "eyebrow": "Z blogu",
+      "title": "Poznámky o zdraví, penězích a minimalistickém vlastnictví",
+      "action": "Všechny články"
+    }
+  },
+  "appsPage": {
+    "seo": {
+      "title": "Naše aplikace pro iPhone — PulseLog, ClosetCraft a Kanso",
+      "description": "Prozkoumejte všechny klidné, soukromé aplikace pro iPhone od HelpfulBench: deník krevního tlaku PulseLog, digitální šatník ClosetCraft a správce předplatných Kanso."
+    },
+    "eyebrow": "Aplikace pro iPhone",
+    "title": "Tři zaměřené aplikace bez reklam a účtů",
+    "intro": "Každá aplikace začíná zdarma, abyste ji mohli vyzkoušet v běžném provozu, vše ukládá do vašeho iPhonu a nabízí férové jednorázové odemknutí doživotního Pro.",
+    "standardsEyebrow": "Každá aplikace obsahuje",
+    "standardsTitle": "Stejné klidné standardy napříč celým studiem",
+    "ctaTitle": "Nejste si jistí, který nástroj potřebujete jako první?",
+    "ctaBody": "Vyzkoušejte některou z našich bezplatných webových kalkulaček — žádná registrace, žádná uložená data.",
+    "ctaSecondary": "Procházet nástroje zdarma"
+  },
+  "toolsPage": {
+    "seo": {
+      "title": "Bezplatné webové nástroje — kalkulačky pro zdraví, předplatné a šatník",
+      "description": "Bezplatné interaktivní kalkulačky běžící kompletně ve vašem prohlížeči: kontrola kategorií krevního tlaku, kalkulačka nákladů na předplatná, kalkulačka konce zkušební verze a kalkulačka ceny za nošení."
+    },
+    "eyebrow": "Nástroje zdarma",
+    "title": "Praktické kalkulačky přímo ve vašem prohlížeči",
+    "intro": "Bez registrace, bez zadávání e-mailu a nic z toho, co zadáte, se neukládá ani neodesílá na žádný server.",
+    "badges": ["100% zdarma", "Bez registrace", "Běží offline v prohlížeči"],
+    "ctaTitle": "Chcete mít tyto nástroje v kapse?",
+    "ctaBody": "Naše aplikace pro iPhone přinášejí připomínky, offline záznamy a přehledné exporty bez jediné reklamy a bez účtu.",
+    "ctaSecondary": "Zobrazit všechny aplikace"
+  },
+  "comparePage": {
+    "seo": {
+      "title": "Porovnání aplikací — upřímné průvodce bez affiliate zaujatosti",
+      "description": "Přímá srovnání aplikací PulseLog, ClosetCraft a Kanso s cloudovými zdravotními aplikacemi, šatníky s předplatným a sledovači napojenými na banku."
+    },
+    "eyebrow": "Porovnání",
+    "title": "Upřímná srovnání, včetně toho, kdy si nás nevybrat",
+    "intro": "Každý přehled jasně popisuje ceny, soukromí, offline podporu i oblasti, kde konkurence dává větší smysl.",
+    "ctaTitle": "Raději si věci vyzkoušíte na vlastní kůži?",
+    "ctaBody": "Všechny tři aplikace HelpfulBench mají štědrou bezplatnou verzi — vyzkoušejte je na svém iPhonu bez jakéhokoli účtu.",
+    "ctaSecondary": "Prohlédnout aplikace"
+  },
+  "blogPage": {
+    "seo": {
+      "title": "Blog — poznámky o zdraví, penězích a životě s méně věcmi",
+      "description": "Praktické a klidné průvodce od HelpfulBench: jak správně měřit krevní tlak, jak zkontrolovat zapomenutá předplatná a jak si sestavit kapsulový šatník."
+    },
+    "eyebrow": "Blog",
+    "title": "Průvodce a klidné myšlenky",
+    "intro": "Praktické kontrolní seznamy pro sledování zdraví, zkrocení zbytečných předplatných a lepší využití vlastního šatníku.",
+    "ctaTitle": "Navrženo pro skutečné každodenní návyky",
+    "ctaBody": "Prozkoumejte naše tři soukromé aplikace pro iPhone — bez reklam, bez účtů, na jedno zaplacení.",
+    "ctaSecondary": "Prohlédnout aplikace"
+  },
+  "aboutPage": {
+    "seo": {
+      "title": "O studiu HelpfulBench — jak tvoříme aplikace",
+      "description": "HelpfulBench je nezávislé vývojářské studio tvořící klidné iPhone nástroje s lokálním ukládáním dat, nulovými reklamami, bez nucených účtů a s férovou jednorázovou cenou Pro."
+    },
+    "eyebrow": "O nás",
+    "title": "Tvoříme malý software, který respektuje vaši pozornost",
+    "intro": "Každá aplikace HelpfulBench začíná čtením stovek jednohvězdičkových a dvouhvězdičkových recenzí na běžné nástroje — deníky tlaku, digitální šatníky a správce předplatných — abychom opravili přesně to, co uživatele unavuje.",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Studujeme skutečné stížnosti",
+        "body": "Lidé si zřídka stěžují na chybějící AI hesla. Stěžují si na celoobrazovkové reklamy, vynucené registrace a placené brány u základních funkcí."
+      },
+      {
+        "step": "02",
+        "title": "Vše necháváme v zařízení",
+        "body": "Apple Vision, SwiftData a HealthKit nám umožňují spouštět OCR, odstraňování pozadí i vyhodnocování přímo ve vašem iPhonu bez jakýchkoli serverů."
+      },
+      {
+        "step": "03",
+        "title": "Nabízíme poctivé vlastnictví",
+        "body": "Štědré bezplatné verze pro vyzkoušení skutečného používání, doplněné o jedno doživotní odemknutí Pro s Family Sharing."
+      }
+    ],
+    "promisesTitle": "Naše čtyři sliby",
+    "appsTitle": "Aplikace z našeho studia",
+    "ctaTitle": "Dotazy nebo zpětná vazba?",
+    "ctaBody": "Jsme nezávislé studio a každou zprávu si čteme sami.",
+    "ctaSecondary": "Kontaktujte nás"
+  },
+  "contactPage": {
+    "seo": {
+      "title": "Kontakt a podpora — HelpfulBench",
+      "description": "Spojte se s HelpfulBench ohledně podpory aplikací, hlášení chyb, oprav v porovnáních nebo novinářských dotazů."
+    },
+    "eyebrow": "Kontakt",
+    "title": "Napište přímo našemu týmu",
+    "intro": "Každý e-mail podpory, návrh na vylepšení i upozornění na nepřesnost v porovnání čteme osobně a odpovídáme do 2 pracovních dnů.",
+    "supportCard": {
+      "title": "Podpora aplikací a hlášení chyb",
+      "body": "Pokud něco nevypadá v pořádku, uveďte název aplikace, model iPhonu a verzi iOS. Žádné ID účtu není potřeba.",
+      "cta": "Napsat na support@helpfulbench.com"
+    },
+    "pressCard": {
+      "title": "Opravy porovnání a média",
+      "body": "Všimli jste si zastaralé ceny nebo funkce konkurence v některém z našich průvodců, nebo píšete recenzi?",
+      "cta": "Napsat na press@helpfulbench.com"
+    },
+    "selfServiceTitle": "Rychlá samoobslužná podpora podle aplikace",
+    "needHelpTitle": "Potřebujete osobní pomoc?",
+    "needHelpBody": "Napište nám přímo e-mail a uveďte model iPhonu a verzi iOS. Odpovídáme do 2 pracovních dnů.",
+    "emailSupportBtn": "Napsat na {email}",
+    "lookingForPrivacy": "Hledáte podrobnosti o soukromí?"
+  },
+  "pressPage": {
+    "seo": {
+      "title": "Pro média — HelpfulBench",
+      "description": "Základní informace o studiu, přehledy aplikací, cenové údaje a vizuální identita pro novináře a recenzenty píšící o HelpfulBench."
+    },
+    "eyebrow": "Pro média",
+    "title": "Zdroje pro tisk a média",
+    "introPrefix": "Vše, co novináři, autoři newsletterů a recenzenti potřebují pro pokrytí aplikací PulseLog, ClosetCraft a Kanso. Napište na",
+    "introSuffix": "pro promo kódy do App Store nebo snímky obrazovky.",
+    "boilerplateTitle": "Popis studia",
+    "boilerplateBody": "HelpfulBench je nezávislé, samofinancované iOS studio tvořící klidné každodenní nástroje bez reklam, bez povinných účtů a se 100% lokálním ukládáním dat v zařízení. Do jeho portfolia patří PulseLog (deník krevního tlaku), ClosetCraft (soukromý digitální šatník a plánovač outfitů) a Kanso (sledovač předplatných a zkušebních verzí). Každá aplikace nabízí praktickou verzi zdarma spolu s jednorázovým upgradem na doživotní Pro s funkcí Family Sharing.",
+    "factsTitle": "Přehled faktů o aplikacích",
+    "tableHeaders": {
+      "app": "Aplikace",
+      "category": "Kategorie",
+      "platform": "Platforma",
+      "pricing": "Cena",
+      "highlights": "Hlavní přednosti"
+    },
+    "brandMarksTitle": "Loga a ikony aplikací",
+    "wordmarkTitle": "Logotyp HelpfulBench",
+    "wordmarkTokens": "Inkoust #0F172A · Plátno #F6F8FB",
+    "iconSuffix": "Ikona {name}"
+  },
+  "privacyPage": {
+    "seo": {
+      "title": "Zásady ochrany soukromí — HelpfulBench",
+      "description": "Závazek ochrany soukromí HelpfulBench pro náš web i iOS aplikace: žádné trackery, žádné cookies třetích stran a ukládání v zařízení."
+    },
+    "eyebrow": "Soukromí",
+    "title": "Zásady ochrany soukromí HelpfulBench",
+    "intro": "Náš obchodní model je jednoduchý: prodáváme přímočaré iOS aplikace, nikoli osobní data nebo zobrazení reklam.",
+    "badges": ["Žádné reklamní SDK", "Žádné sledovací cookies na webu", "Záznamy z aplikací zůstávají v iPhonu"],
+    "sections": [
+      {
+        "title": "Tento web a nástroje v prohlížeči",
+        "body": "Web helpfulbench.com nepoužívá žádné sledovací skripty třetích stran, behaviorální profilování ani invazivní soubory cookie. Vše, co zadáte do našich bezplatných webových kalkulaček (hodnoty krevního tlaku, předplatná, data zkušebních verzí nebo ceny oblečení), běží lokálně ve vašem prohlížeči a po zavření nebo obnovení karty se smaže."
+      },
+      {
+        "title": "E-mailová komunikace",
+        "body": "Pokud nám napíšete na podporu nebo s mediálním dotazem na support@helpfulbench.com, použijeme vaši e-mailovou adresu výhradně k odpovědi na vaši zprávu a nikdy ji nesdílíme ani neprodáváme."
+      },
+      {
+        "title": "Zásady ochrany soukromí jednotlivých aplikací",
+        "body": "Každá iOS aplikace má v App Store vlastní zásady ochrany soukromí pokrývající ukládání v zařízení, skenování přes Apple Vision, HealthKit a nákupy StoreKit:"
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Tato stránka nebyla nalezena",
+    "body": "Odkaz se mohl přesunout nebo obsahovat překlep. Níže si můžete prohlédnout naše aplikace nebo bezplatné nástroje.",
+    "backHome": "Zpět domů",
+    "browseApps": "Prohlédnout aplikace",
+    "freeTools": "Nástroje zdarma"
+  },
+  "toolWidgets": {
+    "bloodPressure": {
+      "cats": {
+        "normal": { "label": "Normální", "sys": "Méně než 120", "join": "a", "dia": "Méně než 80" },
+        "elevated": { "label": "Zvýšený", "sys": "120–129", "join": "a", "dia": "Méně než 80" },
+        "stage1": { "label": "Vysoký: 1. stupeň", "sys": "130–139", "join": "nebo", "dia": "80–89" },
+        "stage2": { "label": "Vysoký: 2. stupeň", "sys": "140 a více", "join": "nebo", "dia": "90 a více" },
+        "crisis": { "label": "Závažný (hypertenzní krize)", "sys": "Více než 180", "join": "a/nebo", "dia": "Více než 120" }
+      },
+      "chartAria": "Graf zobrazující hodnotu {sys}/{dia} mmHg v kategoriích krevního tlaku",
+      "chartAriaDefault": "Graf kategorií krevního tlaku",
+      "diastolicAxis": "Diastolický (spodní hodnota)",
+      "systolicCaption": "Systolický (horní hodnota) na svislé ose, v mmHg",
+      "sysLabel": "Systolický (horní)",
+      "diaLabel": "Diastolický (spodní)",
+      "ageLabel": "Věk (volitelné)",
+      "mmHg": "mmHg",
+      "yearsUnit": "Let",
+      "tableCaption": "Tabulka krevního tlaku pro dospělé (18+)",
+      "colCategory": "Kategorie",
+      "colSystolic": "Systolický",
+      "colCombinedWith": "V kombinaci s",
+      "colDiastolic": "Diastolický",
+      "sourceNote": "Zdroj: kategorie dle doporučení ACC/AHA z roku 2017. Pokud obě hodnoty spadají do různých kategorií, platí ta vyšší.",
+      "yourReading": "Vaše měření",
+      "invalidHint": "Zadejte obě čísla z tlakoměru. Horní hodnota by měla být vyšší než spodní.",
+      "headlineEmpty": "Zadejte výše své měření a zobrazí se příslušná kategorie.",
+      "headlineCrisis": "Hodnota {sys}/{dia} spadá do závažného rozmezí. Ihned sledujte případné příznaky.",
+      "headlineNormal": "Hodnota {sys}/{dia} mmHg spadá u dospělých do kategorie {category}.",
+      "insightCrisis": "Pokud máte bolest na hrudi, dušnost, bolest zad, necitlivost, slabost, poruchy zraku nebo potíže s řečí, ihned volejte záchrannou službu. Jinak počkejte pět minut a měření zopakujte; pokud je hodnota stále takto vysoká, okamžitě kontaktujte lékaře.",
+      "insightSplit": "Vaše horní hodnota je v rozmezí {sCat} a spodní hodnota v rozmezí {dCat}. Pokud se liší, platí vyšší kategorie.",
+      "insightNotDiagnosis": "Jedno měření není diagnóza. Krevní tlak během dne kolísá, proto lékaři sledují průměr z několika měření provedených v různých dnech.",
+      "insightPosture": "Seďte v klidu pět minut, opřete si záda, chodidla položte naplocho na zem a manžetu umístěte na holou paži ve výši srdce.",
+      "insightChild": "Tyto kategorie platí pro dospělé. Děti a dospívající se hodnotí pomocí percentilových grafů podle věku, pohlaví a výšky — poraďte se s pediatrem.",
+      "insightAdultAge": "Pro dospělé platí v každém věku stejné kategorie, včetně {age} let. Váš lékař vám může stanovit individuální cíl podle vašeho zdravotního stavu.",
+      "insightTalkDoctor": "Pokud se vaše hodnoty v tomto rozmezí pohybují pravidelně, poraďte se s lékařem, co to pro vás znamená."
+    },
+    "subscriptionCalc": {
+      "cycles": {
+        "weekly": "Týdně",
+        "monthly": "Měsíčně",
+        "quarterly": "Každé 3 měsíce",
+        "yearly": "Ročně"
+      },
+      "quickAdd": ["Streamování videa", "Hudba", "Cloudové úložiště", "Zprávy", "Fitness", "VPN", "Hry", "Krabičková strava"],
+      "examples": ["Streamování videa", "Hudba", "Cloudové úložiště", "Zpravodajská aplikace", "Fitness aplikace", "Editor fotek"],
+      "colService": "Služba",
+      "colPrice": "Cena",
+      "colBilled": "Účtováno",
+      "colFreeTrial": "Zkušební verze",
+      "serviceNameAria": "Název služby {index}",
+      "servicePlaceholder": "např. Streamování videa",
+      "priceAria": "Cena služby {name}",
+      "serviceFallback": "Služba {index}",
+      "cycleAria": "Fakturační cyklus pro {name}",
+      "trialOn": "Zkušební",
+      "trialOff": "Bez zkušební",
+      "removeAria": "Odstranit {name}",
+      "trialEndsLabel": "Konec zkušební verze",
+      "convertsSingle": "Přejde na placenou za {days} den",
+      "convertsPlural": "Přejde na placenou za {days} dní",
+      "addButton": "Přidat předplatné",
+      "clearAll": "Vymazat vše",
+      "resetExample": "Obnovit ukázku",
+      "quickAddLabel": "Rychlé přidání",
+      "youSpendAbout": "Utratíte přibližně",
+      "perYearUnit": "/ rok",
+      "emptyHint": "Přidejte službu a její cenu a uvidíte celkovou částku.",
+      "monthlyDailyLine": "{monthly} měsíčně · {daily} denně",
+      "unnamed": "Bez názvu",
+      "trialTag": "zkušební",
+      "perYrShort": "{amount}/rok",
+      "moreItems": "+ {count} další",
+      "saveTrialsSingle": "Zrušte svou {count} zkušební verzi před převodem a ušetřete {amount} ročně.",
+      "saveTrialsPlural": "Zrušte své zkušební verze ({count}) před převodem a ušetřete {amount} ročně.",
+      "mobileSummary": "{monthly}/měs. · {yearly}/rok",
+      "headlineEmpty": "Přidejte výše svá předplatná a zjistěte, kam odtékají vaše peníze.",
+      "headlineFull": "To je {yearly} ročně",
+      "headlineFullWithTrialsSingle": "To je {yearly} ročně — a {count} zkušební verze končí během příštích 30 dnů.",
+      "headlineFullWithTrialsPlural": "To je {yearly} ročně — a během příštích 30 dnů končí zkušební verze ({count}).",
+      "insightTrialsSingle": "Během příštích 30 dnů končí {count} bezplatná zkušební verze. Pokud přejde na placenou, přidá to {amount} ročně.",
+      "insightTrialsPlural": "Během příštích 30 dnů končí bezplatné zkušební verze ({count}). Pokud přejdou na placené, přidá to {amount} ročně.",
+      "insightBiggest": "Vaším největším výdajem je {name} za {amount} ročně.",
+      "insightUnnamedService": "jedna nepojmenovaná služba",
+      "insightWeekly": "Týdenní platby se nasčítají: {weekPrice} týdně znamená {monthPrice} měsíčně.",
+      "insightYearly": "Roční tarify se obnovují jednou vyšší platbou. Poznamenejte si jejich termíny, ať vás nepřekvapí.",
+      "insightCheckStatements": "Ceny vycházejí z toho, co jste zadali. Zkontrolujte si předplatná v App Store a bankovní výpisy, zda vám nic nechybí."
+    },
+    "freeTrial": {
+      "presets": {
+        "3d": "3 dny",
+        "7d": "7 dnů",
+        "14d": "14 dnů",
+        "30d": "30 dnů",
+        "1m": "1 měsíc",
+        "custom": "Vlastní počet dnů"
+      },
+      "channels": {
+        "apple": {
+          "label": "Apple App Store",
+          "note": "Apple vyžaduje zrušení nejméně 24 hodin před časem obnovení."
+        },
+        "google": {
+          "label": "Google Play",
+          "note": "Zrušte nejméně 24 hodin před koncem zkušební doby, abyste se vyhnuli automatické platbě."
+        },
+        "web": {
+          "label": "Přímo na webu",
+          "note": "Zrušení o den dříve vás ochrání před posuny časových pásem (UTC)."
+        }
+      },
+      "serviceLabel": "Název služby (volitelné)",
+      "servicePlaceholder": "např. Streaming nebo AI aplikace",
+      "startDateLabel": "Datum začátku zkušební verze",
+      "trialLengthLabel": "Délka zkušební verze",
+      "customDaysLabel": "Počet dnů",
+      "channelLabel": "Kde jste se zaregistrovali",
+      "priceLabel": "Cena po zkušební době (volitelné)",
+      "priceHint": "Slouží k odhadu ceny obnovení",
+      "priceAria": "Cena po zkušební době",
+      "safeCancelDate": "Bezpečné datum pro zrušení",
+      "safeCancelFallbackLabel": "Bezpečné datum zrušení",
+      "safeCancelFallbackHint": "Vyberte datum začátku zkušební verze.",
+      "daysFromTodaySingle": "Za {days} den",
+      "daysFromTodayPlural": "Za {days} dní",
+      "cancelToday": "Zrušte ještě dnes, ať se neobnoví",
+      "passedDaysAgoSingle": "Uplynulo před {days} dnem",
+      "passedDaysAgoPlural": "Uplynulo před {days} dny",
+      "convertsOn": "Zkušební verze se převede",
+      "chargeIfForgotten": "Platba, pokud zapomenete",
+      "downloadIcsBtn": "Stáhnout připomínku do kalendáře (.ics)",
+      "icsFallbackName": "Zkušební verze",
+      "icsSummary": "Zrušit zkušební verzi {name} před obnovením",
+      "icsDescription": "Zkušební verze končí {date}. {note}",
+      "fallbackService": "tuto zkušební verzi",
+      "headlineUrgent": "Zrušte {name} ihned — lhůta pro obnovení už nastala.",
+      "headlineSafe": "Zrušte {name} nejpozději {date}.",
+      "insightTimeline": "Vaše zkušební verze začíná {startDate} a automaticky přejde na placenou {endDate}.",
+      "insightIphoneKeep": "Na iPhonu při okamžitém zrušení zkušební verze většinou zůstane přístup aktivní až do konce zkušebního období — zkontrolujte potvrzovací obrazovku.",
+      "insightAvoidCharge": "Zrušením před {cancelBy} se vyhnete automatickému stržení částky {amount}.",
+      "insightEnterPrice": "Zadejte výše cenu po zkušební době, abyste viděli, kolik by vás stálo zapomenutí."
+    },
+    "costPerWear": {
+      "examples": ["Vlněný kabát", "Párty top", "Tenisky na každý den"],
+      "colItem": "Položka",
+      "colPricePaid": "Zaplacená cena",
+      "colWearsMonth": "Nošení / měsíc",
+      "colYearsKept": "Let ve skříni",
+      "itemFallback": "Položka {index}",
+      "itemNameAria": "Název položky {index}",
+      "itemPlaceholder": "např. Džínová bunda",
+      "removeAria": "Odstranit {name}",
+      "priceAria": "Zaplacená cena za {name}",
+      "wearsAria": "Počet nošení za měsíc pro {name}",
+      "yearsAria": "Počet let vlastnictví pro {name}",
+      "mobileHint": "Cena · nošení za měsíc · let ve skříni",
+      "addButton": "Přidat položku",
+      "resetExample": "Obnovit ukázku",
+      "tip": "Tip: přidejte více kousků pro porovnání. Výběrem řádku zobrazíte výsledek.",
+      "thisItem": "Tento kousek",
+      "itemCosts": "{name} vychází na",
+      "perWearUnit": "za nošení",
+      "wearsSummarySingle": "{wears} nošení za {years} rok při ceně {price}",
+      "wearsSummaryPlural": "{wears} nošení během {years} let za {price}",
+      "comparedLabel": "Porovnáno, nejnižší cena za nošení nahoře",
+      "unnamed": "Bez názvu",
+      "emptyLabel": "Cena za nošení",
+      "emptyHint": "Zadejte cenu a jak často kousek nosíte.",
+      "mobileSummary": "{name}: {cpw} za nošení",
+      "mobileItemFallback": "Položka",
+      "headlineEmpty": "Přidejte výše kus oblečení a uvidíte jeho cenu za jedno nošení.",
+      "headlineResult": "Položka {name} vás vychází na {cpw} při každém nošení.",
+      "headlineItemFallback": "položka",
+      "insightDropBelow1Single": "Oblečte si tento kousek ještě {count}× a cena klesne pod $1 za nošení.",
+      "insightDropBelow1Plural": "Oblečte si tento kousek ještě {count}× a cena klesne pod $1 za nošení.",
+      "insightMatchBest": "Aby tento kousek dorovnal položku {bestName} ({bestCpw} za nošení), museli byste ho obléknout celkem {need}×.",
+      "insightBestFallback": "váš nejvýhodnější kousek",
+      "insightDoubleYears": "Kdybyste si ho nechali po dobu {yearsDouble} let místo {years}, snížila by se cena na polovinu – na {halfCpw} za nošení.",
+      "insightIgnoreCare": "Cena za nošení nezahrnuje údržbu a opravy. Pro přesnější výsledek je přičtěte k pořizovací ceně."
+    }
+  }
+}

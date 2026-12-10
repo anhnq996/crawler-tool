@@ -1,16 +1,19 @@
 import { AppleLogo } from './Icons'
+import type { UiMessages } from '@/i18n/I18nProvider'
+import enUi from '@/i18n/locales/en/ui.json'
 
 type Props = {
   href?: string
-  /** Visually hidden app name, so the link reads "Download PulseLog on the App Store". */
+  /** Visually hidden app name, so screen readers hear the app name with the App Store link. */
   appName?: string
   tone?: 'dark' | 'light'
   size?: 'md' | 'lg'
   className?: string
+  ui?: UiMessages
 }
 
-/** Download-on-the-App-Store button in HTML (crawlable, no image). Swap for Apple's official badge SVG before launch. */
-export default function AppStoreBadge({ href = '#', appName, tone = 'dark', size = 'md', className = '' }: Props) {
+/** Download-on-the-App-Store button in HTML (crawlable, no image). */
+export default function AppStoreBadge({ href = '#', appName, tone = 'dark', size = 'md', className = '', ui = enUi }: Props) {
   const tones =
     tone === 'dark'
       ? 'bg-ink text-white hover:bg-[#1e293b] ring-1 ring-ink hover:shadow-[0_12px_24px_-12px_rgba(15,23,42,0.55)]'
@@ -25,10 +28,11 @@ export default function AppStoreBadge({ href = '#', appName, tone = 'dark', size
       <AppleLogo width={size === 'lg' ? 28 : 24} height={size === 'lg' ? 28 : 24} className="-mt-0.5" />
       <span className="flex flex-col text-left leading-none">
         <span className={`${size === 'lg' ? 'text-[11px]' : 'text-[10px]'} font-medium tracking-[0.01em] opacity-90`}>
-          Download {appName && <span className="sr-only">{appName} </span>}on the
+          {ui.common.downloadOnThe}
+          {appName && <span className="sr-only"> ({appName})</span>}
         </span>
         <span className={`${size === 'lg' ? 'text-[22px]' : 'text-[19px]'} mt-[3px] font-semibold tracking-[-0.025em]`}>
-          App Store
+          {ui.common.appStore}
         </span>
       </span>
     </a>

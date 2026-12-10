@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import { ChevronRightIcon } from './Icons'
+import { SITE_URL } from '@/i18n/config'
 
 export type Crumb = { label: string; href: string }
 
-type Props = { items: Crumb[]; siteUrl?: string; className?: string }
+type Props = { items: Crumb[]; siteUrl?: string; className?: string; ariaLabel?: string }
 
 /** Visible breadcrumb + BreadcrumbList JSON-LD. Last item is the current page. */
-export default function Breadcrumb({ items, siteUrl = 'https://helpfulbench.com', className = '' }: Props) {
+export default function Breadcrumb({ items, siteUrl = SITE_URL, className = '', ariaLabel = 'Breadcrumb' }: Props) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -18,7 +19,7 @@ export default function Breadcrumb({ items, siteUrl = 'https://helpfulbench.com'
     })),
   }
   return (
-    <nav aria-label="Breadcrumb" className={className}>
+    <nav aria-label={ariaLabel} className={className}>
       <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] text-ink-muted @3xl:text-[14px]">
         {items.map((c, i) => {
           const last = i === items.length - 1
