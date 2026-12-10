@@ -1,0 +1,1072 @@
+import AVFoundation
+import Foundation
+
+// MARK: - Zero-Allocation Fixed 6-Slot Container (Real-Time Audio Thread Safe)
+
+public struct FixedSixLayers<Element: Sendable>: Sendable {
+    public var s0: Element
+    public var s1: Element
+    public var s2: Element
+    public var s3: Element
+    public var s4: Element
+    public var s5: Element
+    public var count: Int
+
+    public init(repeating value: Element, count: Int = 0) {
+        self.s0 = value
+        self.s1 = value
+        self.s2 = value
+        self.s3 = value
+        self.s4 = value
+        self.s5 = value
+        self.count = min(AppConstants.proMaxActiveLayers, max(0, count))
+    }
+
+    public subscript(index: Int) -> Element {
+        get {
+            switch index {
+            case 0: return s0
+            case 1: return s1
+            case 2: return s2
+            case 3: return s3
+            case 4: return s4
+            default: return s5
+            }
+        }
+        set {
+            switch index {
+            case 0: s0 = newValue
+            case 1: s1 = newValue
+            case 2: s2 = newValue
+            case 3: s3 = newValue
+            case 4: s4 = newValue
+            default: s5 = newValue
+            }
+        }
+    }
+}
+
+// MARK: - Fast Lock-Free PRNG (Xorshift64*)
+
+public struct Xorshift64PRNG: Sendable {
+    private var state: UInt64
+
+    public init(seed: UInt64) {
+        self.state = seed == 0 ? 0x9E37_79B9_7F4A_7C15 : seed
+    }
+
+    @inline(__always)
+    public mutating func nextUInt64() -> UInt64 {
+        var x = state
+        x ^= x >> 12
+        x ^= x << 25
+        x ^= x >> 27
+        state = x
+        return x &* 0x2545_F491_4F6C_DD1D
+    }
+
+    /// Uniform sample in `[-1.0, 1.0]`.
+    @inline(__always)
+    public mutating func nextBipolarDouble() -> Double {
+        let bits = nextUInt64() >> 11
+        let unit = Double(bits) / Double(1 << 53)
+        return unit * 2.0 - 1.0
+    }
+
+    /// Uniform sample in `[0.0, 1.0)`.
+    @inline(__always)
+    public mutating func nextUnitDouble() -> Double {
+        let bits = nextUInt64() >> 11
+        return Double(bits) / Double(1 << 53)
+    }
+}
+
+// MARK: - RBJ Audio EQ Cookbook Biquad Filters (Direct Form II Transposed)
+
+public struct BiquadFilterCoefficients: Equatable, Sendable {
+    public let b0: Double
+    public let b1: Double
+    public let b2: Double
+    public let a1: Double
+    public let a2: Double
+
+    public static let identity = BiquadFilterCoefficients(b0: 1.0, b1: 0.0, b2: 0.0, a1: 0.0, a2: 0.0)
+
+    public init(b0: Double, b1: Double, b2: Double, a1: Double, a2: Double) {
+        self.b0 = b0
+        self.b1 = b1
+        self.b2 = b2
+        self.a1 = a1
+        self.a2 = a2
+    }
+
+    private static func clampedFrequency(_ freq: Double, sampleRate: Double) -> Double {
+        let sr = max(8_000.0, sampleRate)
+        return min(sr * 0.45, max(20.0, freq))
+    }
+
+    public static func lowPass(sampleRate: Double, frequency: Double, q: Double = 0.707) -> BiquadFilterCoefficients {
+        let sr = max(8_000.0, sampleRate)
+        let fc = clampedFrequency(frequency, sampleRate: sr)
+        let w0 = 2.0 * Double.pi * fc / sr
+        let cosW0 = cos(w0)
+        let sinW0 = sin(w0)
+        let alpha = sinW0 / (2.0 * max(0.1, q))
+
+        let a0 = 1.0 + alpha
+        let b0 = ((1.0 - cosW0) * 0.5) / a0
+        let b1 = (1.0 - cosW0) / a0
+        let b2 = ((1.0 - cosW0) * 0.5) / a0
+        let a1 = (-2.0 * cosW0) / a0
+        let a2 = (1.0 - alpha) / a0
+        return BiquadFilterCoefficients(b0: b0, b1: b1, b2: b2, a1: a1, a2: a2)
+    }
+
+    public static func highPass(sampleRate: Double, frequency: Double, q: Double = 0.707) -> BiquadFilterCoefficients {
+        let sr = max(8_000.0, sampleRate)
+        let fc = clampedFrequency(frequency, sampleRate: sr)
+        let w0 = 2.0 * Double.pi * fc / sr
+        let cosW0 = cos(w0)
+        let sinW0 = sin(w0)
+        let alpha = sinW0 / (2.0 * max(0.1, q))
+
+        let a0 = 1.0 + alpha
+        let b0 = ((1.0 + cosW0) * 0.5) / a0
+        let b1 = -(1.0 + cosW0) / a0
+        let b2 = ((1.0 + cosW0) * 0.5) / a0
+        let a1 = (-2.0 * cosW0) / a0
+        let a2 = (1.0 - alpha) / a0
+        return BiquadFilterCoefficients(b0: b0, b1: b1, b2: b2, a1: a1, a2: a2)
+    }
+
+    public static func bandPass(sampleRate: Double, frequency: Double, q: Double = 1.0) -> BiquadFilterCoefficients {
+        let sr = max(8_000.0, sampleRate)
+        let fc = clampedFrequency(frequency, sampleRate: sr)
+        let w0 = 2.0 * Double.pi * fc / sr
+        let cosW0 = cos(w0)
+        let sinW0 = sin(w0)
+        let alpha = sinW0 / (2.0 * max(0.1, q))
+
+        let a0 = 1.0 + alpha
+        let b0 = alpha / a0
+        let b1 = 0.0
+        let b2 = -alpha / a0
+        let a1 = (-2.0 * cosW0) / a0
+        let a2 = (1.0 - alpha) / a0
+        return BiquadFilterCoefficients(b0: b0, b1: b1, b2: b2, a1: a1, a2: a2)
+    }
+
+    public static func lowShelf(sampleRate: Double, frequency: Double, gainDB: Double, slope: Double = 0.707) -> BiquadFilterCoefficients {
+        guard abs(gainDB) >= 0.05 else { return .identity }
+        let sr = max(8_000.0, sampleRate)
+        let fc = clampedFrequency(frequency, sampleRate: sr)
+        let clampedGain = min(18.0, max(-18.0, gainDB))
+        let a = pow(10.0, clampedGain / 40.0)
+        let w0 = 2.0 * Double.pi * fc / sr
+        let cosW0 = cos(w0)
+        let sinW0 = sin(w0)
+        let alpha = (sinW0 / 2.0) * sqrt(max(0.01, (a + 1.0 / a) * (1.0 / max(0.2, slope) - 1.0) + 2.0))
+        let twoSqrtAAlpha = 2.0 * sqrt(a) * alpha
+
+        let a0 = (a + 1.0) + (a - 1.0) * cosW0 + twoSqrtAAlpha
+        let b0 = (a * ((a + 1.0) - (a - 1.0) * cosW0 + twoSqrtAAlpha)) / a0
+        let b1 = (2.0 * a * ((a - 1.0) - (a + 1.0) * cosW0)) / a0
+        let b2 = (a * ((a + 1.0) - (a - 1.0) * cosW0 - twoSqrtAAlpha)) / a0
+        let a1 = (-2.0 * ((a - 1.0) + (a + 1.0) * cosW0)) / a0
+        let a2 = ((a + 1.0) + (a - 1.0) * cosW0 - twoSqrtAAlpha) / a0
+        return BiquadFilterCoefficients(b0: b0, b1: b1, b2: b2, a1: a1, a2: a2)
+    }
+
+    public static func highShelf(sampleRate: Double, frequency: Double, gainDB: Double, slope: Double = 0.707) -> BiquadFilterCoefficients {
+        guard abs(gainDB) >= 0.05 else { return .identity }
+        let sr = max(8_000.0, sampleRate)
+        let fc = clampedFrequency(frequency, sampleRate: sr)
+        let clampedGain = min(18.0, max(-18.0, gainDB))
+        let a = pow(10.0, clampedGain / 40.0)
+        let w0 = 2.0 * Double.pi * fc / sr
+        let cosW0 = cos(w0)
+        let sinW0 = sin(w0)
+        let alpha = (sinW0 / 2.0) * sqrt(max(0.01, (a + 1.0 / a) * (1.0 / max(0.2, slope) - 1.0) + 2.0))
+        let twoSqrtAAlpha = 2.0 * sqrt(a) * alpha
+
+        let a0 = (a + 1.0) - (a - 1.0) * cosW0 + twoSqrtAAlpha
+        let b0 = (a * ((a + 1.0) + (a - 1.0) * cosW0 + twoSqrtAAlpha)) / a0
+        let b1 = (-2.0 * a * ((a - 1.0) + (a + 1.0) * cosW0)) / a0
+        let b2 = (a * ((a + 1.0) + (a - 1.0) * cosW0 - twoSqrtAAlpha)) / a0
+        let a1 = (2.0 * ((a - 1.0) - (a + 1.0) * cosW0)) / a0
+        let a2 = ((a + 1.0) - (a - 1.0) * cosW0 - twoSqrtAAlpha) / a0
+        return BiquadFilterCoefficients(b0: b0, b1: b1, b2: b2, a1: a1, a2: a2)
+    }
+
+    public static func peakingEQ(sampleRate: Double, frequency: Double, gainDB: Double, q: Double = 0.9) -> BiquadFilterCoefficients {
+        guard abs(gainDB) >= 0.05 else { return .identity }
+        let sr = max(8_000.0, sampleRate)
+        let fc = clampedFrequency(frequency, sampleRate: sr)
+        let clampedGain = min(18.0, max(-18.0, gainDB))
+        let a = pow(10.0, clampedGain / 40.0)
+        let w0 = 2.0 * Double.pi * fc / sr
+        let cosW0 = cos(w0)
+        let sinW0 = sin(w0)
+        let alpha = sinW0 / (2.0 * max(0.1, q))
+
+        let a0 = 1.0 + alpha / a
+        let b0 = (1.0 + alpha * a) / a0
+        let b1 = (-2.0 * cosW0) / a0
+        let b2 = (1.0 - alpha * a) / a0
+        let a1 = (-2.0 * cosW0) / a0
+        let a2 = (1.0 - alpha / a) / a0
+        return BiquadFilterCoefficients(b0: b0, b1: b1, b2: b2, a1: a1, a2: a2)
+    }
+}
+
+public struct BiquadState: Sendable {
+    public var z1: Double = 0.0
+    public var z2: Double = 0.0
+
+    public init() {}
+
+    @inline(__always)
+    public mutating func process(_ input: Double, coefficients c: BiquadFilterCoefficients) -> Double {
+        let output = c.b0 * input + z1
+        let nextZ1 = c.b1 * input - c.a1 * output + z2
+        let nextZ2 = c.b2 * input - c.a2 * output
+        z1 = abs(nextZ1) < 1e-18 ? 0.0 : nextZ1
+        z2 = abs(nextZ2) < 1e-18 ? 0.0 : nextZ2
+        return output
+    }
+
+    public mutating func reset() {
+        z1 = 0.0
+        z2 = 0.0
+    }
+}
+
+// MARK: - 16-Row Voss-McCartney Pink Noise Generator (-3 dB/octave)
+
+public struct VossMcCartneyPinkNoise: Sendable {
+    private var r0: Double = 0; private var r1: Double = 0; private var r2: Double = 0; private var r3: Double = 0
+    private var r4: Double = 0; private var r5: Double = 0; private var r6: Double = 0; private var r7: Double = 0
+    private var r8: Double = 0; private var r9: Double = 0; private var r10: Double = 0; private var r11: Double = 0
+    private var r12: Double = 0; private var r13: Double = 0; private var r14: Double = 0; private var r15: Double = 0
+    private var runningSum: Double = 0.0
+    private var counter: UInt32 = 0
+
+    public init() {}
+
+    public mutating func reset() {
+        r0 = 0; r1 = 0; r2 = 0; r3 = 0
+        r4 = 0; r5 = 0; r6 = 0; r7 = 0
+        r8 = 0; r9 = 0; r10 = 0; r11 = 0
+        r12 = 0; r13 = 0; r14 = 0; r15 = 0
+        runningSum = 0.0
+        counter = 0
+    }
+
+    @inline(__always)
+    public mutating func nextSample(using prng: inout Xorshift64PRNG) -> Double {
+        counter &+= 1
+        let row = counter.trailingZeroBitCount & 15
+        let newRand = prng.nextBipolarDouble()
+        let oldRand: Double
+        switch row {
+        case 0: oldRand = r0; r0 = newRand
+        case 1: oldRand = r1; r1 = newRand
+        case 2: oldRand = r2; r2 = newRand
+        case 3: oldRand = r3; r3 = newRand
+        case 4: oldRand = r4; r4 = newRand
+        case 5: oldRand = r5; r5 = newRand
+        case 6: oldRand = r6; r6 = newRand
+        case 7: oldRand = r7; r7 = newRand
+        case 8: oldRand = r8; r8 = newRand
+        case 9: oldRand = r9; r9 = newRand
+        case 10: oldRand = r10; r10 = newRand
+        case 11: oldRand = r11; r11 = newRand
+        case 12: oldRand = r12; r12 = newRand
+        case 13: oldRand = r13; r13 = newRand
+        case 14: oldRand = r14; r14 = newRand
+        default: oldRand = r15; r15 = newRand
+        }
+        runningSum += (newRand - oldRand)
+        let whiteLeak = prng.nextBipolarDouble() * 0.5
+        return (runningSum + whiteLeak) * 0.14
+    }
+}
+
+// MARK: - Procedural Stereo Sound Generator + 3-Band Tone EQ
+
+public struct ProceduralGeneratorState: Sendable {
+    public var soundType: ProceduralSoundType = .pinkNoise
+    public var prngLeft: Xorshift64PRNG
+    public var prngRight: Xorshift64PRNG
+    public var pinkLeft = VossMcCartneyPinkNoise()
+    public var pinkRight = VossMcCartneyPinkNoise()
+
+    private var brownLeft: Double = 0.0
+    private var brownRight: Double = 0.0
+    private var dcPrevInL: Double = 0.0
+    private var dcPrevOutL: Double = 0.0
+    private var dcPrevInR: Double = 0.0
+    private var dcPrevOutR: Double = 0.0
+
+    private var greenHPL = BiquadState()
+    private var greenLPL = BiquadState()
+    private var greenHPR = BiquadState()
+    private var greenTPR = BiquadState()
+
+    private var whiteLPL = BiquadState()
+    private var whiteLPR = BiquadState()
+
+    private var fanPhase: Double = 0.0
+    private var fanLfoPhase: Double = 0.0
+    private var fanLPL = BiquadState()
+    private var fanLPR = BiquadState()
+
+    private var dropletEnvL: Double = 0.0
+    private var dropletEnvR: Double = 0.0
+    private var dropletBandL = BiquadState()
+    private var dropletBandR = BiquadState()
+    private var rainBedLPL = BiquadState()
+    private var rainBedLPR = BiquadState()
+
+    private var surfPhaseA: Double = 0.0
+    private var surfPhaseB: Double = 0.7
+    private var surfToneL: Double = 0.0
+    private var surfToneR: Double = 0.0
+
+    private var cabinPhase1: Double = 0.0
+    private var cabinPhase2: Double = 0.0
+    private var cabinLPL = BiquadState()
+    private var cabinLPR = BiquadState()
+
+    private var heartBeatClock: Double = 0.0
+    private var heartPhase: Double = 0.0
+    private var wombLPL = BiquadState()
+    private var wombLPR = BiquadState()
+
+    // Cached voice coefficients for current sampleRate
+    private var cachedSampleRate: Double = 0.0
+    private var whiteLPCoeff = BiquadFilterCoefficients.identity
+    private var greenHPCoeff = BiquadFilterCoefficients.identity
+    private var greenLPCoeff = BiquadFilterCoefficients.identity
+    private var fanLPCoeff = BiquadFilterCoefficients.identity
+    private var dropletBandCoeff = BiquadFilterCoefficients.identity
+    private var rainBedLPCoeff = BiquadFilterCoefficients.identity
+    private var cabinLPCoeff = BiquadFilterCoefficients.identity
+    private var wombLPCoeff = BiquadFilterCoefficients.identity
+
+    // Per-channel 3-band Biquad Tone EQ
+    private var eqLowGainDB: Double = 0.0
+    private var eqMidGainDB: Double = 0.0
+    private var eqHighGainDB: Double = 0.0
+    private var eqLowCoeff = BiquadFilterCoefficients.identity
+    private var eqMidCoeff = BiquadFilterCoefficients.identity
+    private var eqHighCoeff = BiquadFilterCoefficients.identity
+    private var eqActive: Bool = false
+
+    private var eqLowStateL = BiquadState()
+    private var eqMidStateL = BiquadState()
+    private var eqHighStateL = BiquadState()
+    private var eqLowStateR = BiquadState()
+    private var eqMidStateR = BiquadState()
+    private var eqHighStateR = BiquadState()
+
+    // Click-free slot ramp
+    public var slotID: UUID = UUID()
+    private var antiClickRampSamplesRemaining: Int = 0
+    private var antiClickRampTotal: Int = 1
+
+    public init(slotIndex: Int) {
+        let baseSeed = UInt64(0x6A09_E667_F3BC_C909) &+ UInt64(slotIndex + 1) &* 0x9E37_79B9_7F4A_7C15
+        self.prngLeft = Xorshift64PRNG(seed: baseSeed)
+        self.prngRight = Xorshift64PRNG(seed: baseSeed ^ 0xBF58_476D_1CE4_E5B9)
+    }
+
+    public mutating func resetForLayer(id: UUID, soundType: ProceduralSoundType, sampleRate: Double) {
+        self.slotID = id
+        self.soundType = soundType
+        pinkLeft.reset()
+        pinkRight.reset()
+        brownLeft = 0.0
+        brownRight = 0.0
+        dcPrevInL = 0.0
+        dcPrevOutL = 0.0
+        dcPrevInR = 0.0
+        dcPrevOutR = 0.0
+        greenHPL.reset()
+        greenLPL.reset()
+        greenHPR.reset()
+        greenTPR.reset()
+        whiteLPL.reset()
+        whiteLPR.reset()
+        fanLPL.reset()
+        fanLPR.reset()
+        dropletEnvL = 0.0
+        dropletEnvR = 0.0
+        dropletBandL.reset()
+        dropletBandR.reset()
+        rainBedLPL.reset()
+        rainBedLPR.reset()
+        surfToneL = 0.0
+        surfToneR = 0.0
+        cabinLPL.reset()
+        cabinLPR.reset()
+        wombLPL.reset()
+        wombLPR.reset()
+        eqLowStateL.reset()
+        eqMidStateL.reset()
+        eqHighStateL.reset()
+        eqLowStateR.reset()
+        eqMidStateR.reset()
+        eqHighStateR.reset()
+
+        let ramp = max(64, Int((0.015 * max(8_000.0, sampleRate)).rounded()))
+        antiClickRampTotal = ramp
+        antiClickRampSamplesRemaining = ramp
+        ensureVoiceCoefficients(sampleRate: sampleRate)
+    }
+
+    public mutating func updateEQ(lowDB: Double, midDB: Double, highDB: Double, sampleRate: Double) {
+        let sr = max(8_000.0, sampleRate)
+        if abs(sr - cachedSampleRate) > 1.0 {
+            ensureVoiceCoefficients(sampleRate: sr)
+        }
+        let eqChanged = abs(lowDB - eqLowGainDB) >= 0.05
+            || abs(midDB - eqMidGainDB) >= 0.05
+            || abs(highDB - eqHighGainDB) >= 0.05
+        if eqChanged || abs(sr - cachedSampleRate) > 1.0 {
+            eqLowGainDB = lowDB
+            eqMidGainDB = midDB
+            eqHighGainDB = highDB
+            eqLowCoeff = BiquadFilterCoefficients.lowShelf(sampleRate: sr, frequency: AppConstants.lowEQFrequencyHz, gainDB: lowDB)
+            eqMidCoeff = BiquadFilterCoefficients.peakingEQ(sampleRate: sr, frequency: AppConstants.midEQFrequencyHz, gainDB: midDB, q: 0.9)
+            eqHighCoeff = BiquadFilterCoefficients.highShelf(sampleRate: sr, frequency: AppConstants.highEQFrequencyHz, gainDB: highDB)
+            eqActive = abs(lowDB) >= 0.05 || abs(midDB) >= 0.05 || abs(highDB) >= 0.05
+        }
+    }
+
+    private mutating func ensureVoiceCoefficients(sampleRate: Double) {
+        let sr = max(8_000.0, sampleRate)
+        guard abs(sr - cachedSampleRate) > 1.0 else { return }
+        cachedSampleRate = sr
+        whiteLPCoeff = BiquadFilterCoefficients.lowPass(sampleRate: sr, frequency: 13_500.0, q: 0.707)
+        greenHPCoeff = BiquadFilterCoefficients.highPass(sampleRate: sr, frequency: 160.0, q: 0.707)
+        greenLPCoeff = BiquadFilterCoefficients.lowPass(sampleRate: sr, frequency: 1_750.0, q: 0.707)
+        fanLPCoeff = BiquadFilterCoefficients.lowPass(sampleRate: sr, frequency: 920.0, q: 0.65)
+        dropletBandCoeff = BiquadFilterCoefficients.bandPass(sampleRate: sr, frequency: 2_350.0, q: 1.8)
+        rainBedLPCoeff = BiquadFilterCoefficients.lowPass(sampleRate: sr, frequency: 3_600.0, q: 0.65)
+        cabinLPCoeff = BiquadFilterCoefficients.lowPass(sampleRate: sr, frequency: 740.0, q: 0.70)
+        wombLPCoeff = BiquadFilterCoefficients.lowPass(sampleRate: sr, frequency: 280.0, q: 0.75)
+
+        eqLowCoeff = BiquadFilterCoefficients.lowShelf(sampleRate: sr, frequency: AppConstants.lowEQFrequencyHz, gainDB: eqLowGainDB)
+        eqMidCoeff = BiquadFilterCoefficients.peakingEQ(sampleRate: sr, frequency: AppConstants.midEQFrequencyHz, gainDB: eqMidGainDB, q: 0.9)
+        eqHighCoeff = BiquadFilterCoefficients.highShelf(sampleRate: sr, frequency: AppConstants.highEQFrequencyHz, gainDB: eqHighGainDB)
+    }
+
+    @inline(__always)
+    private mutating func nextBrownSample(isLeft: Bool) -> Double {
+        let white = isLeft ? prngLeft.nextBipolarDouble() : prngRight.nextBipolarDouble()
+        if isLeft {
+            brownLeft = (brownLeft * 0.994) + (white * 0.055)
+            brownLeft = min(1.5, max(-1.5, brownLeft))
+            let hp = brownLeft - dcPrevInL + 0.996 * dcPrevOutL
+            dcPrevInL = brownLeft
+            dcPrevOutL = hp
+            return hp * 0.85
+        } else {
+            brownRight = (brownRight * 0.994) + (white * 0.055)
+            brownRight = min(1.5, max(-1.5, brownRight))
+            let hp = brownRight - dcPrevInR + 0.996 * dcPrevOutR
+            dcPrevInR = brownRight
+            dcPrevOutR = hp
+            return hp * 0.85
+        }
+    }
+
+    @inline(__always)
+    public mutating func nextStereoSample(sampleRate: Double) -> (left: Double, right: Double) {
+        let sr = max(8_000.0, sampleRate)
+        ensureVoiceCoefficients(sampleRate: sr)
+
+        var left = 0.0
+        var right = 0.0
+
+        switch soundType {
+        case .whiteNoise:
+            let wL = prngLeft.nextBipolarDouble() * 0.38
+            let wR = prngRight.nextBipolarDouble() * 0.38
+            left = whiteLPL.process(wL, coefficients: whiteLPCoeff)
+            right = whiteLPR.process(wR, coefficients: whiteLPCoeff)
+
+        case .pinkNoise:
+            left = pinkLeft.nextSample(using: &prngLeft) * 0.82
+            right = pinkRight.nextSample(using: &prngRight) * 0.82
+
+        case .brownNoise:
+            left = nextBrownSample(isLeft: true) * 0.72
+            right = nextBrownSample(isLeft: false) * 0.72
+
+        case .greenNoise:
+            let pL = pinkLeft.nextSample(using: &prngLeft) * 1.15
+            let pR = pinkRight.nextSample(using: &prngRight) * 1.15
+            left = greenLPL.process(greenHPL.process(pL, coefficients: greenHPCoeff), coefficients: greenLPCoeff)
+            right = greenTPR.process(greenHPR.process(pR, coefficients: greenHPCoeff), coefficients: greenLPCoeff)
+
+        case .boxFan:
+            let dt = 1.0 / sr
+            fanPhase += 2.0 * Double.pi * 58.0 * dt
+            if fanPhase > 2.0 * Double.pi { fanPhase -= 2.0 * Double.pi }
+            fanLfoPhase += 2.0 * Double.pi * 0.85 * dt
+            if fanLfoPhase > 2.0 * Double.pi { fanLfoPhase -= 2.0 * Double.pi }
+
+            let hum = sin(fanPhase) * 0.065 + sin(fanPhase * 2.0) * 0.032 + sin(fanPhase * 3.0) * 0.015
+            let mod = 0.84 + 0.16 * sin(fanLfoPhase)
+            let airL = fanLPL.process(pinkLeft.nextSample(using: &prngLeft) * 0.90, coefficients: fanLPCoeff)
+            let airR = fanLPR.process(pinkRight.nextSample(using: &prngRight) * 0.90, coefficients: fanLPCoeff)
+            left = (airL * mod) + hum
+            right = (airR * (0.84 + 0.16 * cos(fanLfoPhase * 0.97))) + hum * 0.96
+
+        case .rain:
+            let bedL = rainBedLPL.process(pinkLeft.nextSample(using: &prngLeft) * 0.68, coefficients: rainBedLPCoeff)
+            let bedR = rainBedLPR.process(pinkRight.nextSample(using: &prngRight) * 0.68, coefficients: rainBedLPCoeff)
+
+            if prngLeft.nextUnitDouble() < (38.0 / sr) {
+                dropletEnvL = 0.25 + prngLeft.nextUnitDouble() * 0.35
+            }
+            if prngRight.nextUnitDouble() < (38.0 / sr) {
+                dropletEnvR = 0.25 + prngRight.nextUnitDouble() * 0.35
+            }
+            dropletEnvL *= 0.992
+            dropletEnvR *= 0.992
+
+            let dropL = dropletBandL.process(prngLeft.nextBipolarDouble() * dropletEnvL, coefficients: dropletBandCoeff)
+            let dropR = dropletBandR.process(prngRight.nextBipolarDouble() * dropletEnvR, coefficients: dropletBandCoeff)
+            left = bedL + dropL * 0.95
+            right = bedR + dropR * 0.95
+
+        case .oceanSurf:
+            let dt = 1.0 / sr
+            surfPhaseA += 2.0 * Double.pi * 0.085 * dt
+            if surfPhaseA > 2.0 * Double.pi { surfPhaseA -= 2.0 * Double.pi }
+            surfPhaseB += 2.0 * Double.pi * 0.052 * dt
+            if surfPhaseB > 2.0 * Double.pi { surfPhaseB -= 2.0 * Double.pi }
+
+            let swellL = 0.30 + 0.70 * pow(0.5 + 0.5 * sin(surfPhaseA), 1.6)
+            let swellR = 0.30 + 0.70 * pow(0.5 + 0.5 * sin(surfPhaseA + 0.35), 1.6)
+            let secondary = 0.75 + 0.25 * sin(surfPhaseB)
+
+            let rawL = pinkLeft.nextSample(using: &prngLeft) * 0.75 + nextBrownSample(isLeft: true) * 0.35
+            let rawR = pinkRight.nextSample(using: &prngRight) * 0.75 + nextBrownSample(isLeft: false) * 0.35
+
+            // Dynamic 1-pole cutoff sweep tracks wave crest brightness smoothly
+            let cutoffAlphaL = min(0.45, 0.02 + swellL * 0.22)
+            let cutoffAlphaR = min(0.45, 0.02 + swellR * 0.22)
+            surfToneL += cutoffAlphaL * (rawL - surfToneL)
+            surfToneR += cutoffAlphaR * (rawR - surfToneR)
+
+            left = surfToneL * swellL * secondary * 0.92
+            right = surfToneR * swellR * secondary * 0.92
+
+        case .cabinDrone:
+            let dt = 1.0 / sr
+            cabinPhase1 += 2.0 * Double.pi * 92.0 * dt
+            if cabinPhase1 > 2.0 * Double.pi { cabinPhase1 -= 2.0 * Double.pi }
+            cabinPhase2 += 2.0 * Double.pi * 138.0 * dt
+            if cabinPhase2 > 2.0 * Double.pi { cabinPhase2 -= 2.0 * Double.pi }
+
+            let turbine = sin(cabinPhase1) * 0.05 + sin(cabinPhase2) * 0.03
+            let rumbleL = cabinLPL.process(nextBrownSample(isLeft: true) * 0.70 + pinkLeft.nextSample(using: &prngLeft) * 0.35, coefficients: cabinLPCoeff)
+            let rumbleR = cabinLPR.process(nextBrownSample(isLeft: false) * 0.70 + pinkRight.nextSample(using: &prngRight) * 0.35, coefficients: cabinLPCoeff)
+            left = rumbleL + turbine
+            right = rumbleR + turbine * 0.96
+
+        case .wombHeartbeat:
+            let dt = 1.0 / sr
+            let cycleSeconds = 60.0 / 64.0 // 64 BPM soothing rhythm
+            heartBeatClock += dt
+            if heartBeatClock >= cycleSeconds {
+                heartBeatClock -= cycleSeconds
+            }
+            heartPhase += 2.0 * Double.pi * 56.0 * dt
+            if heartPhase > 2.0 * Double.pi { heartPhase -= 2.0 * Double.pi }
+
+            let lubEnv = exp(-pow((heartBeatClock - 0.09) / 0.042, 2.0))
+            let dubEnv = exp(-pow((heartBeatClock - 0.30) / 0.046, 2.0)) * 0.72
+            let pulse = sin(heartPhase) * (lubEnv + dubEnv) * 0.26
+
+            let flowL = wombLPL.process(nextBrownSample(isLeft: true) * 0.85, coefficients: wombLPCoeff)
+            let flowR = wombLPR.process(nextBrownSample(isLeft: false) * 0.85, coefficients: wombLPCoeff)
+            let flowMod = 0.82 + 0.22 * (lubEnv + dubEnv)
+            left = flowL * flowMod + pulse
+            right = flowR * flowMod + pulse
+        }
+
+        if eqActive {
+            left = eqHighStateL.process(
+                eqMidStateL.process(eqLowStateL.process(left, coefficients: eqLowCoeff), coefficients: eqMidCoeff),
+                coefficients: eqHighCoeff
+            )
+            right = eqHighStateR.process(
+                eqMidStateR.process(eqLowStateR.process(right, coefficients: eqLowCoeff), coefficients: eqMidCoeff),
+                coefficients: eqHighCoeff
+            )
+        }
+
+        if antiClickRampSamplesRemaining > 0 {
+            let done = antiClickRampTotal - antiClickRampSamplesRemaining + 1
+            let rampGain = Double(done) / Double(max(1, antiClickRampTotal))
+            antiClickRampSamplesRemaining -= 1
+            left *= rampGain
+            right *= rampGain
+        }
+
+        return (left, right)
+    }
+}
+
+// MARK: - Thread-Safe Audio Render Controller (Zero @MainActor Access on Audio Thread)
+
+public struct RenderLayerControl: Equatable, Sendable {
+    public var id: UUID
+    public var soundType: ProceduralSoundType
+    public var volume: Double
+    public var isMuted: Bool
+    public var lowGainDB: Double
+    public var midGainDB: Double
+    public var highGainDB: Double
+
+    public static let empty = RenderLayerControl(
+        id: UUID(uuidString: "00000000-0000-0000-0000-000000000000")!,
+        soundType: .pinkNoise,
+        volume: 0.0,
+        isMuted: true,
+        lowGainDB: 0.0,
+        midGainDB: 0.0,
+        highGainDB: 0.0
+    )
+
+    public init(
+        id: UUID,
+        soundType: ProceduralSoundType,
+        volume: Double,
+        isMuted: Bool,
+        lowGainDB: Double,
+        midGainDB: Double,
+        highGainDB: Double
+    ) {
+        self.id = id
+        self.soundType = soundType
+        self.volume = volume
+        self.isMuted = isMuted
+        self.lowGainDB = lowGainDB
+        self.midGainDB = midGainDB
+        self.highGainDB = highGainDB
+    }
+
+    public init(from layer: SoundLayerConfig) {
+        self.init(
+            id: layer.id,
+            soundType: layer.soundType,
+            volume: layer.volume,
+            isMuted: layer.isMuted,
+            lowGainDB: layer.lowGainDB,
+            midGainDB: layer.midGainDB,
+            highGainDB: layer.highGainDB
+        )
+    }
+}
+
+public struct FadeRampControl: Equatable, Sendable {
+    public var epoch: UInt64 = 0
+    public var startFromCurrent: Bool = true
+    public var startGain: Double = 0.0
+    public var endGain: Double = 1.0
+    public var durationSeconds: Double = 3.0
+    public var curve: SleepFadeCurve = .smoothCosine
+    public var stopPlaybackAtEnd: Bool = false
+}
+
+public struct RenderControlSnapshot: Sendable {
+    public var isPlaying: Bool = false
+    public var masterVolume: Double = 0.75
+    public var layers: FixedSixLayers<RenderLayerControl> = FixedSixLayers(repeating: .empty, count: 0)
+    public var fade: FadeRampControl = FadeRampControl()
+}
+
+public struct RenderTelemetry: Equatable, Sendable {
+    public var rmsLevel: Double = 0.0
+    public var currentEnvelopeGain: Double = 0.0
+    public var completedFadeStopEpoch: UInt64 = 0
+}
+
+private struct AudioThreadDSPBank: Sendable {
+    var channels = FixedSixLayers<ProceduralGeneratorState>(repeating: ProceduralGeneratorState(slotIndex: 0), count: 6)
+    var activeCount: Int = 0
+    var lastFadeEpoch: UInt64 = 0
+    var fadeActive: Bool = false
+    var fadeCursorSamples: Int = 0
+    var fadeTotalSamples: Int = 1
+    var fadeStartGain: Double = 0.0
+    var fadeEndGain: Double = 1.0
+    var fadeCurve: SleepFadeCurve = .smoothCosine
+    var stopAtEndOfFade: Bool = false
+    var currentEnvelopeGain: Double = 0.0
+
+    init() {
+        channels.s0 = ProceduralGeneratorState(slotIndex: 0)
+        channels.s1 = ProceduralGeneratorState(slotIndex: 1)
+        channels.s2 = ProceduralGeneratorState(slotIndex: 2)
+        channels.s3 = ProceduralGeneratorState(slotIndex: 3)
+        channels.s4 = ProceduralGeneratorState(slotIndex: 4)
+        channels.s5 = ProceduralGeneratorState(slotIndex: 5)
+    }
+}
+
+/// Thread-safe bridge between `@MainActor` `SleepAudioEngine` and the real-time `AVAudioSourceNode` render thread.
+/// Never dispatches to `@MainActor` or allocates Swift objects inside `renderFrames(...)`.
+public final class AudioRenderController: @unchecked Sendable {
+    private let controlLock = NSLock()
+    private let dspLock = NSLock()
+
+    private var controlSnapshot = RenderControlSnapshot()
+    private var telemetry = RenderTelemetry()
+    private var dspBank = AudioThreadDSPBank()
+
+    public init() {}
+
+    public func updateMixer(layers: [SoundLayerConfig], masterVolume: Double, isPlaying: Bool) {
+        var fixed = FixedSixLayers<RenderLayerControl>(repeating: .empty, count: min(AppConstants.proMaxActiveLayers, layers.count))
+        for (idx, layer) in layers.prefix(AppConstants.proMaxActiveLayers).enumerated() {
+            fixed[idx] = RenderLayerControl(from: layer)
+        }
+
+        controlLock.lock()
+        controlSnapshot.layers = fixed
+        controlSnapshot.masterVolume = min(1.0, max(0.0, masterVolume))
+        controlSnapshot.isPlaying = isPlaying
+        controlLock.unlock()
+    }
+
+    @discardableResult
+    public func scheduleFade(
+        from explicitStart: Double? = nil,
+        to endGain: Double,
+        durationSeconds: TimeInterval,
+        curve: SleepFadeCurve,
+        stopPlaybackAtEnd: Bool
+    ) -> UInt64 {
+        controlLock.lock()
+        let nextEpoch = controlSnapshot.fade.epoch &+ 1
+        controlSnapshot.fade = FadeRampControl(
+            epoch: nextEpoch,
+            startFromCurrent: explicitStart == nil,
+            startGain: min(1.0, max(0.0, explicitStart ?? 0.0)),
+            endGain: min(1.0, max(0.0, endGain)),
+            durationSeconds: max(0.0, durationSeconds),
+            curve: curve,
+            stopPlaybackAtEnd: stopPlaybackAtEnd
+        )
+        controlSnapshot.isPlaying = true
+        controlLock.unlock()
+        return nextEpoch
+    }
+
+    public func stopImmediate() {
+        controlLock.lock()
+        controlSnapshot.isPlaying = false
+        let nextEpoch = controlSnapshot.fade.epoch &+ 1
+        controlSnapshot.fade = FadeRampControl(
+            epoch: nextEpoch,
+            startFromCurrent: false,
+            startGain: 0.0,
+            endGain: 0.0,
+            durationSeconds: 0.0,
+            curve: .linear,
+            stopPlaybackAtEnd: true
+        )
+        telemetry.rmsLevel = 0.0
+        telemetry.currentEnvelopeGain = 0.0
+        controlLock.unlock()
+    }
+
+    public func readTelemetry() -> RenderTelemetry {
+        controlLock.lock()
+        let copy = telemetry
+        controlLock.unlock()
+        return copy
+    }
+
+    public func makeAudioSourceNode(format: AVAudioFormat) -> AVAudioSourceNode {
+        let sampleRate = max(8_000.0, format.sampleRate)
+        return AVAudioSourceNode(format: format) { [weak self] isSilence, _, frameCount, outputData -> OSStatus in
+            guard let self else {
+                isSilence.pointee = true
+                return noErr
+            }
+            let buffers = UnsafeMutableAudioBufferListPointer(outputData)
+            let frames = Int(frameCount)
+            guard frames > 0, !buffers.isEmpty else {
+                isSilence.pointee = true
+                return noErr
+            }
+
+            if buffers.count >= 2,
+               let leftPtr = buffers[0].mData?.assumingMemoryBound(to: Float.self),
+               let rightPtr = buffers[1].mData?.assumingMemoryBound(to: Float.self) {
+                let hadAudio = self.renderStereoBuffers(
+                    left: leftPtr,
+                    right: rightPtr,
+                    frameCount: frames,
+                    sampleRate: sampleRate
+                )
+                isSilence.pointee = ObjCBool(!hadAudio)
+                return noErr
+            }
+
+            if let ptr = buffers[0].mData?.assumingMemoryBound(to: Float.self) {
+                let channelCount = Int(buffers[0].mNumberChannels)
+                if channelCount >= 2 {
+                    let hadAudio = self.renderInterleavedStereoBuffer(
+                        interleaved: ptr,
+                        frameCount: frames,
+                        channelCount: channelCount,
+                        sampleRate: sampleRate
+                    )
+                    isSilence.pointee = ObjCBool(!hadAudio)
+                } else {
+                    let hadAudio = self.renderMonoBuffer(
+                        mono: ptr,
+                        frameCount: frames,
+                        sampleRate: sampleRate
+                    )
+                    isSilence.pointee = ObjCBool(!hadAudio)
+                }
+                return noErr
+            }
+
+            isSilence.pointee = true
+            return noErr
+        }
+    }
+
+    /// Deterministic offline render path for XCTest verification (returns interleaved stereo `[L, R, L, R, ...]`).
+    public func renderOfflineStereo(frameCount: Int, sampleRate: Double) -> [Float] {
+        guard frameCount > 0 else { return [] }
+        var left = [Float](repeating: 0, count: frameCount)
+        var right = [Float](repeating: 0, count: frameCount)
+        left.withUnsafeMutableBufferPointer { lBuf in
+            right.withUnsafeMutableBufferPointer { rBuf in
+                if let lBase = lBuf.baseAddress, let rBase = rBuf.baseAddress {
+                    _ = renderStereoBuffers(
+                        left: lBase,
+                        right: rBase,
+                        frameCount: frameCount,
+                        sampleRate: sampleRate
+                    )
+                }
+            }
+        }
+        var interleaved = [Float](repeating: 0, count: frameCount * 2)
+        for i in 0..<frameCount {
+            interleaved[i * 2] = left[i]
+            interleaved[i * 2 + 1] = right[i]
+        }
+        return interleaved
+    }
+
+    @inline(__always)
+    private func renderStereoBuffers(
+        left: UnsafeMutablePointer<Float>,
+        right: UnsafeMutablePointer<Float>,
+        frameCount: Int,
+        sampleRate: Double
+    ) -> Bool {
+        controlLock.lock()
+        let control = controlSnapshot
+        controlLock.unlock()
+
+        dspLock.lock()
+        defer { dspLock.unlock() }
+
+        let fadeCompletedEpoch = syncFadeAndLayers(control: control, sampleRate: sampleRate)
+
+        let activeCount = min(AppConstants.proMaxActiveLayers, control.layers.count)
+        let shouldPlay = control.isPlaying && activeCount > 0
+
+        if !shouldPlay {
+            for i in 0..<frameCount {
+                left[i] = 0.0
+                right[i] = 0.0
+            }
+            controlLock.lock()
+            telemetry.rmsLevel = 0.0
+            telemetry.currentEnvelopeGain = dspBank.currentEnvelopeGain
+            if fadeCompletedEpoch > telemetry.completedFadeStopEpoch {
+                telemetry.completedFadeStopEpoch = fadeCompletedEpoch
+            }
+            controlLock.unlock()
+            return false
+        }
+
+        var sumSq = 0.0
+        var latestCompletedFade = fadeCompletedEpoch
+
+        for i in 0..<frameCount {
+            let envGain = advanceEnvelopeSample()
+            if dspBank.stopAtEndOfFade && !dspBank.fadeActive && envGain <= 0.0001 {
+                latestCompletedFade = max(latestCompletedFade, dspBank.lastFadeEpoch)
+            }
+
+            let gain = control.masterVolume * envGain
+            var mixL = 0.0
+            var mixR = 0.0
+
+            if gain > 0.00001 {
+                for slot in 0..<activeCount {
+                    let layer = control.layers[slot]
+                    guard !layer.isMuted, layer.volume > 0.0001 else { continue }
+                    let sample = dspBank.channels[slot].nextStereoSample(sampleRate: sampleRate)
+                    mixL += sample.left * layer.volume
+                    mixR += sample.right * layer.volume
+                }
+                mixL = tanh(mixL * gain * 0.90) * 0.95
+                mixR = tanh(mixR * gain * 0.90) * 0.95
+            }
+
+            if !mixL.isFinite { mixL = 0.0 }
+            if !mixR.isFinite { mixR = 0.0 }
+
+            let outL = Float(mixL)
+            let outR = Float(mixR)
+            left[i] = outL
+            right[i] = outR
+            sumSq += Double(outL * outL + outR * outR) * 0.5
+        }
+
+        let rms = sqrt(sumSq / Double(max(1, frameCount)))
+
+        controlLock.lock()
+        telemetry.rmsLevel = rms
+        telemetry.currentEnvelopeGain = dspBank.currentEnvelopeGain
+        if latestCompletedFade > telemetry.completedFadeStopEpoch {
+            telemetry.completedFadeStopEpoch = latestCompletedFade
+        }
+        if latestCompletedFade > 0 && latestCompletedFade == controlSnapshot.fade.epoch && dspBank.stopAtEndOfFade {
+            controlSnapshot.isPlaying = false
+        }
+        controlLock.unlock()
+
+        return true
+    }
+
+    private func renderInterleavedStereoBuffer(
+        interleaved: UnsafeMutablePointer<Float>,
+        frameCount: Int,
+        channelCount: Int,
+        sampleRate: Double
+    ) -> Bool {
+        var tempL = [Float](repeating: 0, count: frameCount)
+        var tempR = [Float](repeating: 0, count: frameCount)
+        let hasAudio = tempL.withUnsafeMutableBufferPointer { lBuf in
+            tempR.withUnsafeMutableBufferPointer { rBuf in
+                guard let lPtr = lBuf.baseAddress, let rPtr = rBuf.baseAddress else { return false }
+                return renderStereoBuffers(left: lPtr, right: rPtr, frameCount: frameCount, sampleRate: sampleRate)
+            }
+        }
+        for i in 0..<frameCount {
+            let base = i * channelCount
+            interleaved[base] = tempL[i]
+            interleaved[base + 1] = tempR[i]
+            if channelCount > 2 {
+                for ch in 2..<channelCount {
+                    interleaved[base + ch] = 0.0
+                }
+            }
+        }
+        return hasAudio
+    }
+
+    private func renderMonoBuffer(
+        mono: UnsafeMutablePointer<Float>,
+        frameCount: Int,
+        sampleRate: Double
+    ) -> Bool {
+        var tempL = [Float](repeating: 0, count: frameCount)
+        var tempR = [Float](repeating: 0, count: frameCount)
+        let hasAudio = tempL.withUnsafeMutableBufferPointer { lBuf in
+            tempR.withUnsafeMutableBufferPointer { rBuf in
+                guard let lPtr = lBuf.baseAddress, let rPtr = rBuf.baseAddress else { return false }
+                return renderStereoBuffers(left: lPtr, right: rPtr, frameCount: frameCount, sampleRate: sampleRate)
+            }
+        }
+        for i in 0..<frameCount {
+            mono[i] = (tempL[i] + tempR[i]) * 0.5
+        }
+        return hasAudio
+    }
+
+    @inline(__always)
+    private func syncFadeAndLayers(control: RenderControlSnapshot, sampleRate: Double) -> UInt64 {
+        let count = min(AppConstants.proMaxActiveLayers, control.layers.count)
+        dspBank.activeCount = count
+
+        for slot in 0..<count {
+            let layer = control.layers[slot]
+            if dspBank.channels[slot].slotID != layer.id || dspBank.channels[slot].soundType != layer.soundType {
+                dspBank.channels[slot].resetForLayer(id: layer.id, soundType: layer.soundType, sampleRate: sampleRate)
+            }
+            dspBank.channels[slot].updateEQ(
+                lowDB: layer.lowGainDB,
+                midDB: layer.midGainDB,
+                highDB: layer.highGainDB,
+                sampleRate: sampleRate
+            )
+        }
+
+        var immediateFinishedEpoch: UInt64 = 0
+        if control.fade.epoch != dspBank.lastFadeEpoch {
+            dspBank.lastFadeEpoch = control.fade.epoch
+            dspBank.fadeStartGain = control.fade.startFromCurrent
+                ? dspBank.currentEnvelopeGain
+                : control.fade.startGain
+            dspBank.fadeEndGain = control.fade.endGain
+            dspBank.fadeCurve = control.fade.curve
+            dspBank.stopAtEndOfFade = control.fade.stopPlaybackAtEnd
+
+            let totalSamples = Int((control.fade.durationSeconds * max(8_000.0, sampleRate)).rounded())
+            if totalSamples <= 1 {
+                dspBank.fadeActive = false
+                dspBank.fadeCursorSamples = 0
+                dspBank.fadeTotalSamples = 1
+                dspBank.currentEnvelopeGain = dspBank.fadeEndGain
+                if dspBank.stopAtEndOfFade && dspBank.currentEnvelopeGain <= 0.0001 {
+                    immediateFinishedEpoch = dspBank.lastFadeEpoch
+                }
+            } else {
+                dspBank.fadeActive = true
+                dspBank.fadeCursorSamples = 0
+                dspBank.fadeTotalSamples = totalSamples
+                dspBank.currentEnvelopeGain = dspBank.fadeStartGain
+            }
+        }
+
+        return immediateFinishedEpoch
+    }
+
+    @inline(__always)
+    private func advanceEnvelopeSample() -> Double {
+        guard dspBank.fadeActive else {
+            return dspBank.currentEnvelopeGain
+        }
+        dspBank.fadeCursorSamples += 1
+        let progress = Double(dspBank.fadeCursorSamples) / Double(max(1, dspBank.fadeTotalSamples))
+        let curved = dspBank.fadeCurve.evaluate(progress: progress)
+        let gain = dspBank.fadeStartGain + (dspBank.fadeEndGain - dspBank.fadeStartGain) * curved
+        dspBank.currentEnvelopeGain = min(1.0, max(0.0, gain))
+
+        if dspBank.fadeCursorSamples >= dspBank.fadeTotalSamples {
+            dspBank.fadeActive = false
+            dspBank.currentEnvelopeGain = dspBank.fadeEndGain
+        }
+        return dspBank.currentEnvelopeGain
+    }
+}

@@ -1,0 +1,152 @@
+import SafariServices
+import SwiftData
+import SwiftUI
+import UIKit
+import WidgetKit
+
+@MainActor
+public enum HDSyncService {
+    private static var pendingSyncTask: Task<Void, Never>?
+
+    public static func syncAll(
+        engine: SleepAudioEngine,
+        isPro: Bool,
+        modelContext: ModelContext?
+    ) {
+        pendingSyncTask?.cancel()
+
+        let mixDescriptor = FetchDescriptor<SavedSoundMix>(
+            sortBy: [SortDescriptor(\.updatedAt, order: .reverse)]
+        )
+        let mixes = (try? modelContext?.fetch(mixDescriptor)) ?? []
+
+        let sessionDescriptor = FetchDescriptor<SleepTimerSession>(
+            sortBy: [SortDescriptor(\.startedAt, order: .reverse)]
+        )
+        let sessions = (try? modelContext?.fetch(sessionDescriptor)) ?? []
+
+        let weekCutoff = Date().addingTimeInterval(-7.0 * 86_400.0)
+        let weekMinutes = sessions
+            .filter { $0.startedAt >= weekCutoff }
+            .reduce(0.0) { partial, session in
+                partial + (session.actualDurationSeconds / 60.0)
+            }
+
+        let sortedPresets = mixes.sorted { lhs, rhs in
+            if lhs.isFavorite != rhs.isFavorite {
+                return lhs.isFavorite && !rhs.isFavorite
+            }
+            return lhs.createdAt > rhs.createdAt
+        }
+        let quickPresets = sortedPresets.prefix(3).map { $0.toWidgetSummary() }
+
+        let activeLayerSummaries = engine.layers
+            .filter { !$0.isMuted }
+            .map { WidgetSoundLayerSummary(soundType: $0.soundType, volume: $0.volume) }
+
+        let snapshot = WidgetSnapshot(
+            isPlaying: engine.isPlaying,
+            activeMixTitle: engine.activeMixTitle,
+            activeLayers: activeLayerSummaries,
+            timerRemainingSeconds: engine.timerRemainingSeconds,
+            timerTotalSeconds: engine.timerTotalSeconds,
+            timerEndDate: engine.timerEndDate,
+            quickPresets: quickPresets,
+            savedMixCount: mixes.count,
+            totalSleepMinutesThisWeek: weekMinutes,
+            isPro: isPro,
+            updatedAt: Date()
+        )
+
+        pendingSyncTask = Task { @MainActor in
+            guard !Task.isCancelled else { return }
+            WidgetSnapshotStore.save(snapshot)
+            WidgetCenter.shared.reloadAllTimelines()
+        }
+    }
+}
+
+public struct ShareSheet: UIViewControllerRepresentable {
+    public let items: [Any]
+
+    public init(items: [Any]) {
+        self.items = items
+    }
+
+    public func makeUIViewController(context: Context) -> UIActivityViewController {
+        let controller = UIActivityViewController(activityItems: items, applicationActivities: nil)
+        if let popover = controller.popoverPresentationController {
+            popover.permittedArrowDirections = []
+        }
+        return controller
+    }
+
+    public func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
+}
+
+public struct SafariView: UIViewControllerRepresentable {
+    public let url: URL
+
+    public init(url: URL) {
+        self.url = url
+    }
+
+    public static func safeWebURL(_ candidate: URL?) -> URL {
+        guard let candidate,
+              let scheme = candidate.scheme?.lowercased(),
+              (scheme == "http" || scheme == "https"),
+              let host = candidate.host,
+              !host.isEmpty else {
+            return AppConstants.privacyPolicyURL
+        }
+        return candidate
+    }
+
+    public func makeUIViewController(context: Context) -> SFSafariViewController {
+        let validURL = Self.safeWebURL(url)
+        let controller = SFSafariViewController(url: validURL)
+        controller.dismissButtonStyle = .done
+        return controller
+    }
+
+    public func updateUIViewController(_ uiViewController: SFSafariViewController, context: Context) {}
+}
+
+public enum SleepTimeFormatting {
+    public static func countdownString(seconds: TimeInterval?) -> String {
+        guard let seconds else {
+            return "∞"
+        }
+        let total = max(0, Int(seconds.rounded()))
+        let hours = total / 3600
+        let minutes = (total % 3600) / 60
+        let secs = total % 60
+        if hours > 0 {
+            return String(format: "%d:%02d:%02d", hours, minutes, secs)
+        }
+        return String(format: "%02d:%02d", minutes, secs)
+    }
+
+    public static func fadeDurationLabel(seconds: TimeInterval, locale: Locale) -> String {
+        let rounded = max(0, Int(seconds.rounded()))
+        if rounded == 0 {
+            return L10n.tr("Instant", locale: locale)
+        }
+        return L10n.tr("%lld s", locale: locale, arguments: [rounded])
+    }
+}
+
+public struct ProBadgePill: View {
+    @Environment(\.locale) private var locale
+
+    public init() {}
+
+    public var body: some View {
+        Text(L10n.tr("Pro", locale: locale))
+            .font(AppTypography.badge)
+            .foregroundStyle(.white)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .background(ThemeColors.brandPrimary, in: Capsule())
+    }
+}

@@ -1,0 +1,60 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Home screen display name for ShiftLedger",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        }
+      }
+    },
+    "NSLocationAlwaysAndWhenInUseUsageDescription" : {
+      "comment" : "Optional background geofence permission for automatic work-site arrival and departure clock reminders",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger uses optional work-site geofences strictly on your device to remind you to clock in or out when you arrive at or leave a job site. No GPS history is ever stored or uploaded."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger chỉ sử dụng vùng địa lý nơi làm việc ngay trên thiết bị để nhắc bạn chấm công vào hoặc ra khi đến hoặc rời chỗ làm. Lịch sử GPS không bao giờ được lưu trữ hay tải lên máy chủ."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "comment" : "Location permission to set work-site coordinates for optional clock reminders",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger uses your current location only to set work-site coordinates and trigger optional on-device clock-in and clock-out reminders."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger chỉ dùng vị trí hiện tại để đặt tọa độ nơi làm việc và kích hoạt nhắc nhở chấm công tùy chọn ngay trên thiết bị."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -1,0 +1,122 @@
+{
+  "identifier" : "C4E7F912-8A3B-4D1E-9B64-2F8D5A7E1401",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "14.99",
+      "familyShareable" : true,
+      "internalID" : "CLL00001",
+      "localizations" : [
+        {
+          "description" : "Unlock unlimited scripts, on-device Voice-Activated Scroll, 4K Ultra HD recording, Mirror X/Y glass prompter mode, Bluetooth remote shortcuts, and Widgets forever with one purchase.",
+          "displayName" : "CueLens Pro Lifetime",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "pro_lifetime_v1",
+      "referenceName" : "Pro Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "500000014",
+    "_developerTeamID" : "9S62582432",
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Load Products"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Purchase"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Verification"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Store Sync"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Subscription Status"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Transaction"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Manage Subscriptions Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Refund Request Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Offer Code Redeem Sheet"
+      }
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "CLLGRP01",
+      "localizations" : [
+        {
+          "customAppName" : "CueLens",
+          "description" : "Unlimited scripts, on-device Voice-Activated Scroll, 4K recording, Mirror X/Y mode, Bluetooth remote shortcuts, and Widgets.",
+          "displayName" : "Pro",
+          "locale" : "en_US"
+        }
+      ],
+      "name" : "Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "6.99",
+          "familyShareable" : true,
+          "groupNumber" : 1,
+          "internalID" : "CLL00002",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Full access to CueLens Pro billed annually.",
+              "displayName" : "CueLens Pro Annual",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "pro_annual_v1",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Pro Annual",
+          "subscriptionGroupID" : "CLLGRP01",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

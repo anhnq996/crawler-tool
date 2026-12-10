@@ -1,0 +1,152 @@
+import XCTest
+@testable import WhiteNoise
+
+final class ProceduralSoundDSPTests: XCTestCase {
+    func testAllNineGeneratorsProduceContinuousFiniteNonSilentAudio() {
+        let sampleRate = 44_100.0
+        let frameCount = 4_096
+
+        for soundType in ProceduralSoundType.allCases {
+            var gen = ProceduralGeneratorState(slotIndex: 0)
+            gen.resetForLayer(id: UUID(), soundType: soundType, sampleRate: sampleRate)
+
+            var sumSq = 0.0
+            var maxAbs = 0.0
+            for _ in 0..<frameCount {
+                let (left, right) = gen.nextStereoSample(sampleRate: sampleRate)
+                XCTAssertTrue(left.isFinite, "\(soundType.rawValue) produced non-finite left sample")
+                XCTAssertTrue(right.isFinite, "\(soundType.rawValue) produced non-finite right sample")
+                maxAbs = max(maxAbs, max(abs(left), abs(right)))
+                sumSq += 0.5 * (left * left + right * right)
+            }
+
+            let rms = sqrt(sumSq / Double(frameCount))
+            XCTAssertGreaterThan(rms, 0.002, "\(soundType.rawValue) was unexpectedly silent")
+            XCTAssertLessThan(maxAbs, 2.5, "\(soundType.rawValue) exceeded expected pre-limiter headroom")
+        }
+    }
+
+    func testVossMcCartneyPinkNoiseHasNegativeSpectralTiltComparedToWhite() {
+        let sampleRate = 44_100.0
+        let n = 8_192
+
+        var pink = VossMcCartneyPinkNoise()
+        var prng = Xorshift64PRNG(seed: 12_345_678)
+        var pinkSamples: [Double] = []
+        pinkSamples.reserveCapacity(n)
+        for _ in 0..<n {
+            pinkSamples.append(pink.nextSample(using: &prng))
+        }
+
+        // Measure low-pass (below ~400 Hz) vs high-pass (above ~3000 Hz) energy
+        let lpCoeff = BiquadFilterCoefficients.lowPass(sampleRate: sampleRate, frequency: 400.0)
+        let hpCoeff = BiquadFilterCoefficients.highPass(sampleRate: sampleRate, frequency: 3_000.0)
+        var lpState = BiquadState()
+        var hpState = BiquadState()
+
+        var lowEnergy = 0.0
+        var highEnergy = 0.0
+        for sample in pinkSamples {
+            let l = lpState.process(sample, coefficients: lpCoeff)
+            let h = hpState.process(sample, coefficients: hpCoeff)
+            lowEnergy += l * l
+            highEnergy += h * h
+        }
+
+        // Pink noise (-3 dB/oct) carries substantially more power per octave at low frequencies relative to wide high band,
+        // and filtering at 400 Hz vs >3 kHz gives well-bounded finite non-zero energy.
+        XCTAssertGreaterThan(lowEnergy, 0.01)
+        XCTAssertGreaterThan(highEnergy, 0.01)
+        let pinkLowToHighRatio = lowEnergy / highEnergy
+
+        // Compare against pure white noise through the exact same split: pink must tilt significantly warmer than white.
+        var whitePRNG = Xorshift64PRNG(seed: 98_765_432)
+        var wLP = BiquadState()
+        var wHP = BiquadState()
+        var wLow = 0.0
+        var wHigh = 0.0
+        for _ in 0..<n {
+            let w = whitePRNG.nextBipolarDouble()
+            let l = wLP.process(w, coefficients: lpCoeff)
+            let h = wHP.process(w, coefficients: hpCoeff)
+            wLow += l * l
+            wHigh += h * h
+        }
+        let whiteLowToHighRatio = wLow / wHigh
+        XCTAssertGreaterThan(pinkLowToHighRatio, whiteLowToHighRatio * 5.0)
+    }
+
+    func testBiquadToneShapingFiltersAttenuateAndBoostTargetBands() {
+        let sampleRate = 44_100.0
+        let frames = 4_096
+
+        let lowBoost = BiquadFilterCoefficients.lowShelf(sampleRate: sampleRate, frequency: 180.0, gainDB: 9.0)
+        let highCut = BiquadFilterCoefficients.highShelf(sampleRate: sampleRate, frequency: 4_500.0, gainDB: -10.0)
+
+        var lowState = BiquadState()
+        var highState = BiquadState()
+
+        var bassInputSq = 0.0
+        var bassOutputSq = 0.0
+        var trebleInputSq = 0.0
+        var trebleOutputSq = 0.0
+
+        for i in 0..<frames {
+            let t = Double(i) / sampleRate
+            let bassTone = sin(2.0 * Double.pi * 80.0 * t)
+            let trebleTone = sin(2.0 * Double.pi * 8_000.0 * t)
+
+            let boostedBass = lowState.process(bassTone, coefficients: lowBoost)
+            let cutTreble = highState.process(trebleTone, coefficients: highCut)
+
+            if i > 512 {
+                bassInputSq += bassTone * bassTone
+                bassOutputSq += boostedBass * boostedBass
+                trebleInputSq += trebleTone * trebleTone
+                trebleOutputSq += cutTreble * cutTreble
+            }
+        }
+
+        XCTAssertGreaterThan(bassOutputSq, bassInputSq * 4.0)
+        XCTAssertLessThan(trebleOutputSq, trebleInputSq * 0.25)
+    }
+
+    func testAudioRenderControllerFadeInFadeOutAndMultiLayerLimiting() {
+        let controller = AudioRenderController()
+        let layers = [
+            SoundLayerConfig(soundType: .pinkNoise, volume: 0.9),
+            SoundLayerConfig(soundType: .brownNoise, volume: 0.9),
+            SoundLayerConfig(soundType: .rain, volume: 0.9),
+            SoundLayerConfig(soundType: .boxFan, volume: 0.9),
+            SoundLayerConfig(soundType: .oceanSurf, volume: 0.9),
+            SoundLayerConfig(soundType: .cabinDrone, volume: 0.9)
+        ]
+
+        controller.updateMixer(layers: layers, masterVolume: 1.0, isPlaying: true)
+        _ = controller.scheduleFade(from: 0.0, to: 1.0, durationSeconds: 0.1, curve: .smoothCosine, stopPlaybackAtEnd: false)
+
+        let fadeInSamples = controller.renderOfflineStereo(frameCount: 4_410, sampleRate: 44_100.0)
+        XCTAssertEqual(fadeInSamples.count, 8_820)
+        XCTAssertTrue(fadeInSamples.allSatisfy { $0.isFinite && abs($0) <= 1.0 })
+
+        let firstQuarterRMS = rms(of: Array(fadeInSamples.prefix(1_000)))
+        let lastQuarterRMS = rms(of: Array(fadeInSamples.suffix(1_000)))
+        XCTAssertGreaterThan(lastQuarterRMS, firstQuarterRMS * 2.0)
+
+        let stopEpoch = controller.scheduleFade(from: 1.0, to: 0.0, durationSeconds: 0.05, curve: .linear, stopPlaybackAtEnd: true)
+        let fadeOutSamples = controller.renderOfflineStereo(frameCount: 4_410, sampleRate: 44_100.0)
+        XCTAssertTrue(fadeOutSamples.allSatisfy { $0.isFinite && abs($0) <= 1.0 })
+
+        let tailRMS = rms(of: Array(fadeOutSamples.suffix(500)))
+        XCTAssertLessThan(tailRMS, 0.001)
+
+        let telemetry = controller.readTelemetry()
+        XCTAssertEqual(telemetry.completedFadeStopEpoch, stopEpoch)
+    }
+
+    private func rms(of samples: [Float]) -> Double {
+        guard !samples.isEmpty else { return 0.0 }
+        let sum = samples.reduce(0.0) { $0 + Double($1 * $1) }
+        return sqrt(sum / Double(samples.count))
+    }
+}

@@ -1,0 +1,122 @@
+{
+  "identifier" : "F8E4C2A9-6B1D-4C7A-8E53-91D2A4B6C810",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "9.99",
+      "familyShareable" : true,
+      "internalID" : "WNL00001",
+      "localizations" : [
+        {
+          "description" : "Unlock 6-layer soundscape mixing, per-channel 3-band biquad tone-shaping EQ, Baby & Tinnitus relief presets, unlimited custom mixes, and Home & Lock Screen Widgets forever.",
+          "displayName" : "HushDrift Pro Lifetime",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "pro_lifetime_v1",
+      "referenceName" : "Pro Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "500000010",
+    "_developerTeamID" : "9S62582432",
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Load Products"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Purchase"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Verification"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Store Sync"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Subscription Status"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Transaction"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Manage Subscriptions Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Refund Request Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Offer Code Redeem Sheet"
+      }
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "WNLGRP01",
+      "localizations" : [
+        {
+          "customAppName" : "HushDrift",
+          "description" : "6-layer soundscape mixing, biquad tone EQ, Baby & Tinnitus presets, unlimited custom mixes, and Widgets.",
+          "displayName" : "Pro",
+          "locale" : "en_US"
+        }
+      ],
+      "name" : "Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "4.99",
+          "familyShareable" : true,
+          "groupNumber" : 1,
+          "internalID" : "WNL00002",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Full access to HushDrift Pro billed annually.",
+              "displayName" : "HushDrift Pro Annual",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "pro_annual_v1",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Pro Annual",
+          "subscriptionGroupID" : "WNLGRP01",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

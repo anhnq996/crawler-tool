@@ -35,21 +35,26 @@ Never use `com.paktool.*`, `com.parktool.*`, or `com.example.*` in any code, con
 - **Localization (`en` + `vi`):** Route UI text through `Shared/L10n.swift` (`L10n.tr(...)`) backed by `App/Resources/Localizable.xcstrings` and `App/Resources/InfoPlist.xcstrings`. Do not use `String(localized:)` outside `Shared/L10n.swift`, and avoid `Dictionary(uniqueKeysWithValues:)`.
 - **Widget Target Isolation:** `WidgetExtension/Sources/` may import only Apple frameworks and `Shared/` symbols (zero references to `Core/` or `SwiftData`). Add `Localizable.xcstrings` to both the App and Widget resource build phases, and render `Color.clear` inside `.containerBackground(for: .widget)` for `.accessoryCircular` and `.accessoryRectangular` Lock Screen widgets.
 
-## 3. Existing Portfolio Registry (9 Apps)
+## 3. Existing Portfolio Registry (14 Apps)
 
-Check this table before naming App #10+ so Bundle IDs, App Groups, and URL schemes never collide:
+Check this table before naming App #15+ so Bundle IDs, App Groups, and URL schemes never collide:
 
 | Folder | App Name | Main Bundle ID | App Group | URL Scheme |
 |---|---|---|---|---|
+| `baby-tracker-ios` | CribNote | `com.helpfulbench.babytracker` | `group.com.helpfulbench.babytracker` | `cribnote://` |
 | `blood-pressure-tracker-ios` | PulseLog | `com.helpfulbench.bptracker` | `group.com.helpfulbench.bptracker` | `pulselog://` |
 | `bluetooth-finder-ios` | SignalPing | `com.helpfulbench.bluetoothfinder` | `group.com.helpfulbench.bluetoothfinder` | `signalping://` |
 | `decibel-meter-ios` | DecibelLab | `com.helpfulbench.decibelmeter` | `group.com.helpfulbench.decibelmeter` | `decibellab://` |
 | `outfit-planner-ios` | ClosetCraft | `com.helpfulbench.outfitplanner` | `group.com.helpfulbench.outfitplanner` | `closetcraft://` |
 | `pdf-scanner-ios` | VaultScan | `com.helpfulbench.pdfscanner` | `group.com.helpfulbench.pdfscanner` | `vaultscan://` |
 | `photo-cleaner-ios` | CleanRoll | `com.helpfulbench.photocleaner` | `group.com.helpfulbench.photocleaner` | `cleanroll://` |
+| `photo-vault-ios` | AegisVault | `com.helpfulbench.photovault` | `group.com.helpfulbench.photovault` | `aegisvault://` |
 | `subscription-tracker-ios` | Kanso | `com.helpfulbench.subtracker` | `group.com.helpfulbench.subtracker` | `kanso://` |
+| `teleprompter-ios` | CueLens | `com.helpfulbench.teleprompter` | `group.com.helpfulbench.teleprompter` | `cuelens://` |
 | `tv-remote-ios` | BeamRemote | `com.helpfulbench.tvremote` | `group.com.helpfulbench.tvremote` | `beamremote://` |
 | `video-compressor-ios` | ClipSlim | `com.helpfulbench.videocompressor` | `group.com.helpfulbench.videocompressor` | `clipslim://` |
+| `white-noise-ios` | HushDrift | `com.helpfulbench.whitenoise` | `group.com.helpfulbench.whitenoise` | `hushdrift://` |
+| `work-hours-tracker-ios` | ShiftLedger | `com.helpfulbench.workhours` | `group.com.helpfulbench.workhours` | `shiftledger://` |
 
 *(iCloud-enabled schemas: `iCloud.com.helpfulbench.bptracker`, `iCloud.com.helpfulbench.outfitplanner`, `iCloud.com.helpfulbench.subtracker`.)*
 

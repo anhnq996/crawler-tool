@@ -1,0 +1,96 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Home screen display name for CueLens",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CueLens"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CueLens"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription" : {
+      "comment" : "Camera permission for teleprompter video recording",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CueLens uses your camera to preview and record 1080p or 4K video behind your floating teleprompter script directly on your device."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CueLens sử dụng camera để xem trước và quay video 1080p hoặc 4K phía sau kịch bản nhắc chữ ngay trên thiết bị của bạn."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "comment" : "Microphone permission for video audio and voice-synced scrolling",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CueLens uses your microphone to record clear audio with your video takes and drive on-device voice-synced script scrolling."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CueLens sử dụng micro để thu âm rõ nét cùng các bản quay video và điều khiển cuộn chữ đồng bộ giọng nói ngay trên thiết bị."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription" : {
+      "comment" : "Add-only Photos permission for saving recorded video takes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CueLens requests save-only Photos access so you can export your locally recorded video takes to your Photo Library."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CueLens chỉ yêu cầu quyền lưu vào Ảnh để bạn xuất các bản quay video đã lưu cục bộ sang Thư viện Ảnh."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription" : {
+      "comment" : "On-device Speech Recognition permission for Voice Sync scrolling",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CueLens uses on-device Speech Recognition to match your spoken words in real time and scroll your teleprompter automatically."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CueLens sử dụng Nhận diện Giọng nói trên thiết bị để khớp lời nói theo thời gian thực và tự động cuộn kịch bản nhắc chữ."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

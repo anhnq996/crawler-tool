@@ -1,0 +1,60 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Home screen display name for AegisVault",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AegisVault"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AegisVault"
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription" : {
+      "comment" : "Face ID / Touch ID permission for unlocking encrypted vault",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AegisVault uses Face ID or Touch ID to unlock your AES-256 encrypted local media vault."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AegisVault sử dụng Face ID hoặc Touch ID để mở khóa kho ảnh và tài liệu mã hóa AES-256 cục bộ trên thiết bị."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription" : {
+      "comment" : "Photo Library permission for importing photos/videos into encrypted vault and optional removal of originals",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AegisVault imports selected photos and videos into your encrypted local vault and optionally removes the originals from your Photo Library."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AegisVault nhập ảnh và video bạn chọn vào kho mã hóa cục bộ và tùy chọn xóa bản gốc khỏi Thư viện Ảnh."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
