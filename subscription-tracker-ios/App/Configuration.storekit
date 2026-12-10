@@ -1,0 +1,122 @@
+{
+  "identifier" : "A4E8F1C2-9B3D-4D62-A7C1-5F2B8E9D0A11",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "14.99",
+      "familyShareable" : true,
+      "internalID" : "KNS00001",
+      "localizations" : [
+        {
+          "description" : "Unlock unlimited subscriptions, unlimited Smart Scans, Home & Lock Screen Widgets, Insights, and JSON Backup forever with one purchase.",
+          "displayName" : "Kanso Pro Lifetime",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "pro_lifetime_v1",
+      "referenceName" : "Pro Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "100000001",
+    "_developerTeamID" : "9S62582432",
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Load Products"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Purchase"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Verification"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Store Sync"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Subscription Status"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Transaction"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Manage Subscriptions Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Refund Request Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Offer Code Redeem Sheet"
+      }
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "KNSGRP01",
+      "localizations" : [
+        {
+          "customAppName" : "Kanso",
+          "description" : "Unlimited subscriptions, Smart Scan OCR, Widgets, Insights, and Backup.",
+          "displayName" : "Pro",
+          "locale" : "en_US"
+        }
+      ],
+      "name" : "Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "10.00",
+          "familyShareable" : true,
+          "groupNumber" : 1,
+          "internalID" : "KNS00002",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Full access to Kanso Pro billed annually.",
+              "displayName" : "Kanso Pro Annual",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "pro_annual_v1",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Pro Annual",
+          "subscriptionGroupID" : "KNSGRP01",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}
