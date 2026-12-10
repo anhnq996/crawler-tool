@@ -186,6 +186,19 @@ final class EncryptedBackupTests: XCTestCase {
         }
 
         XCTAssertThrowsError(
+            try EncryptedBackupService.createEncryptedArchiveData(
+                albums: [],
+                items: [],
+                vaultKey: key,
+                backupPassword: "        ",
+                iterations: 5_000,
+                cryptoService: sourceCrypto
+            )
+        ) { error in
+            XCTAssertEqual(error as? EncryptedBackupError, .weakPassword)
+        }
+
+        XCTAssertThrowsError(
             try EncryptedBackupService.decryptArchiveData(
                 Data("NOT_AN_AEGISVAULT_ARCHIVE_AT_ALL_0123456789_PAYLOAD".utf8),
                 backupPassword: "StrongBackupPassword99"
@@ -193,5 +206,29 @@ final class EncryptedBackupTests: XCTestCase {
         ) { error in
             XCTAssertEqual(error as? EncryptedBackupError, .invalidArchiveHeader)
         }
+    }
+
+    func testUnalignedArchiveSliceParsesSafely() throws {
+        let key = try PinKeyDerivation.generateMasterVaultKey()
+        let archive = try EncryptedBackupService.createEncryptedArchiveData(
+            albums: [],
+            items: [],
+            vaultKey: key,
+            backupPassword: "StrongBackupPassword99",
+            iterations: 5_000,
+            cryptoService: sourceCrypto
+        )
+
+        // Prepend 3 bytes and slice so subData.startIndex == 3 (non-4-byte aligned)
+        var padded = Data([0x01, 0x02, 0x03])
+        padded.append(archive)
+        let unalignedSlice = padded.dropFirst(3)
+
+        let payload = try EncryptedBackupService.decryptArchiveData(
+            unalignedSlice,
+            backupPassword: "StrongBackupPassword99"
+        )
+        XCTAssertEqual(payload.schemaVersion, 1)
+        XCTAssertTrue(payload.items.isEmpty)
     }
 }

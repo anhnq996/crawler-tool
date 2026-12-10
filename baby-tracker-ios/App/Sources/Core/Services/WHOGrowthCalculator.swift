@@ -150,7 +150,16 @@ public enum WHOGrowthCalculator {
         for session in sleeps {
             let overlapStart = max(session.startedAt, dayStart)
             let overlapEnd = min(session.endedAt, dayEnd)
-            let overlapSeconds = max(0, Int(overlapEnd.timeIntervalSince(overlapStart)))
+            let overlapWall = max(0.0, overlapEnd.timeIntervalSince(overlapStart))
+            guard overlapWall > 0 else { continue }
+            let totalWall = session.endedAt.timeIntervalSince(session.startedAt)
+            let overlapSeconds: Int
+            if totalWall > 0 {
+                let ratio = min(1.0, overlapWall / totalWall)
+                overlapSeconds = Int((Double(session.effectiveDurationSeconds) * ratio).rounded())
+            } else {
+                overlapSeconds = session.effectiveDurationSeconds
+            }
             guard overlapSeconds > 0 else { continue }
             switch session.sleepType {
             case .nap:

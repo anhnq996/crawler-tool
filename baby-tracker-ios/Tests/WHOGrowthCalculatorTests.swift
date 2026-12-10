@@ -66,4 +66,22 @@ final class WHOGrowthCalculatorTests: XCTestCase {
         XCTAssertEqual(summaryJune15.nightSleepSeconds, 2 * 3600)
         XCTAssertEqual(summaryJune16.nightSleepSeconds, 8 * 3600)
     }
+
+    func testDailySummaryUsesEffectiveDurationWhenSleepWasPaused() {
+        let calendar = Calendar(identifier: .gregorian)
+        var comps = DateComponents()
+        comps.year = 2026
+        comps.month = 6
+        comps.day = 15
+        comps.hour = 13
+        comps.minute = 0
+        let sleepStart = calendar.date(from: comps)!
+        // 80m wall-clock window with 20m paused gap -> 60m (3600s) actual sleep
+        let sleepEnd = sleepStart.addingTimeInterval(80 * 60)
+        let session = SleepSession(startedAt: sleepStart, endedAt: sleepEnd, sleepType: .nap, durationSeconds: 3_600)
+
+        let summary = WHOGrowthCalculator.dailySummary(feedings: [], sleeps: [session], diapers: [], pumpings: [], on: sleepStart, calendar: calendar)
+        XCTAssertEqual(summary.napSeconds, 3_600)
+        XCTAssertEqual(summary.totalSleepSeconds, 3_600)
+    }
 }

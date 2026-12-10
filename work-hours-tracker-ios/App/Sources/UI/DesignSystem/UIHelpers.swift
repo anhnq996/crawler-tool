@@ -36,15 +36,28 @@ public enum SLSyncService {
         if let active = activeShift {
             let jobForActive = active.job ?? selectedJob
             let rate = active.hourlyRateOverride ?? jobForActive?.hourlyRate ?? AppConstants.defaultHourlyRate
-            let completedUnpaid = active.breaks
-                .filter { !$0.isPaid && $0.endedAt != nil }
-                .reduce(0.0) { $0 + $1.durationSeconds(at: now) }
+            let completedOnlyBreaks = active.sortedBreaks
+                .filter { $0.endedAt != nil }
+                .map(PayrollBreakInput.init(from:))
+            let activeJobConfig = jobForActive.map(PayrollJobConfig.init(from:)) ?? PayrollJobConfig()
+            let completedShiftInput = PayrollShiftInput(
+                id: active.id,
+                jobID: active.job?.id ?? active.jobID,
+                clockInAt: active.clockInAt,
+                clockOutAt: now,
+                manualUnpaidBreakMinutes: active.manualUnpaidBreakMinutes,
+                breaks: completedOnlyBreaks
+            )
+            let completedUnpaid = PayrollCalculator
+                .breakBreakdown(for: completedShiftInput, job: activeJobConfig, referenceDate: now)
+                .loggedUnpaidBreakSeconds
             activeShiftInfo = WidgetActiveShiftInfo(
                 shiftID: active.id,
                 jobTitle: jobForActive?.name ?? L10n.tr("Primary Job", locale: preferences.effectiveLocale),
                 jobColorHex: jobForActive?.colorHex ?? JobColorPalette.ledgerTeal.rawValue,
                 clockInAt: active.clockInAt,
                 isOnBreak: active.isOnBreak,
+                activeBreakIsPaid: active.activeBreak?.isPaid ?? false,
                 breakStartedAt: active.activeBreak?.startedAt,
                 completedUnpaidBreakSeconds: completedUnpaid,
                 hourlyRate: rate,

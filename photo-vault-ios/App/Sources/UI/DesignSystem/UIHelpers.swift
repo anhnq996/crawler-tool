@@ -51,8 +51,10 @@ public struct PrivacyCurtainView: View {
                         .fill(ThemeColors.brandPrimary.opacity(0.18))
                         .frame(width: 96, height: 96)
                     Image(systemName: "lock.shield.fill")
-                        .font(.system(size: 46, weight: .semibold))
+                        .font(.largeTitle.weight(.semibold))
+                        .imageScale(.large)
                         .foregroundStyle(ThemeColors.brandAccent)
+                        .accessibilityHidden(true)
                 }
 
                 Text(AppConstants.appName)
@@ -96,20 +98,21 @@ public final class PrivacyCurtainWindowController {
 
         let window = UIWindow(windowScene: windowScene)
         window.windowLevel = UIWindow.Level(rawValue: UIWindow.Level.alert.rawValue + 10)
-        window.backgroundColor = UIColor(red: 0.039, green: 0.055, blue: 0.078, alpha: 1.0)
+        window.backgroundColor = ThemeColors.curtainUIColor
         let host = UIHostingController(
             rootView: PrivacyCurtainView()
                 .environment(\.locale, locale)
         )
-        host.view.backgroundColor = UIColor(red: 0.039, green: 0.055, blue: 0.078, alpha: 1.0)
+        host.view.backgroundColor = ThemeColors.curtainUIColor
         window.rootViewController = host
-        window.makeKeyAndVisible()
+        window.isHidden = false
         curtainWindow = window
     }
 
     public func hide() {
         guard let curtainWindow else { return }
         curtainWindow.isHidden = true
+        curtainWindow.rootViewController = nil
         self.curtainWindow = nil
     }
 }

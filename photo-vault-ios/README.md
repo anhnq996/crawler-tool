@@ -14,7 +14,7 @@ Built directly from PakTool niche & pain-point research (`data/exports/run_41_ph
 
 ## Project Structure
 
-- `Shared/` — `AppConstants`, `L10n` (`en`/`vi`), `VaultEnums`, and discreet `WidgetSnapshot` compiled into both App and Widget targets.
+- `Shared/` — `AppConstants`, `L10n` (System Default + 23 locales), `VaultEnums`, and discreet `WidgetSnapshot` compiled into both App and Widget targets.
 - `App/Sources/Core/` — SwiftData models (`VaultAlbum`, `VaultItem`, `FailedAccessAttempt`), `AppPreferences`, `PinKeyDerivation` (RFC 8018 PBKDF2-HMAC-SHA256), `KeychainStore`, `VaultCryptoService` (`AES.GCM` + temp video playback cleanup), `VaultAuthService`, `MediaImportService`, `EncryptedBackupService` (`.aegisvault`), `PVStoreManager`, and `DemoVaultSeeder`.
 - `App/Sources/UI/` — Design System, reusable `PinPadView`, Onboarding, Custom PIN Lock Screen, Encrypted Vault Grid/List & `MediaDetailView` (`UIImage`, `PDFKit`, `AVKit` video player), Albums, Security & Backup, Paywall, and Settings.
 - `WidgetExtension/` — Discreet Home & Lock Screen Shield widgets (`aegisvault://`) displaying ONLY lock status & last backup check (never thumbnails, counts, or album names).
@@ -25,7 +25,7 @@ Built directly from PakTool niche & pain-point research (`data/exports/run_41_ph
 
 ## Export Compliance Note
 
-AegisVault sets `ITSAppUsesNonExemptEncryption = false` (`NO`) in `App/Info.plist` because all encryption relies solely on standard Apple OS-provided cryptography (`CryptoKit` AES-GCM, `HMAC<SHA256>`, and iOS `FileProtectionType.complete`) strictly for local user data protection and authentication on-device.
+AegisVault sets `ITSAppUsesNonExemptEncryption = true` (`YES`) in `App/Info.plist` because the app uses standard Apple OS-provided cryptography (`CryptoKit` AES-256-GCM, `PBKDF2-HMAC-SHA256`, and iOS `FileProtectionType.complete`) to encrypt user photos, videos, and PDFs at rest and export portable password-protected `.aegisvault` backup archives outside the device. Because only Apple OS standard cryptographic algorithms are used, no CCATS or French ANSSI filing is required for App Store Connect submission (`export.md` / `PLATFORM-MECHANICS-2026.md` §1.4).
 
 ---
 

@@ -1,0 +1,997 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		05667DE122687AA81DD3B132 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1D51C0AA03C57C5CB2F94B9 /* MainTabView.swift */; };
+		06A35695F574135BD49BA4A6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 3D15DCFA57AA951E3C17C66C /* PrivacyInfo.xcprivacy */; };
+		07347E01CCC0B0FB6512E325 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = C84C7FE805193B5ADA91FB2F /* AppConstants.swift */; };
+		075D49BF513C8DD69185233E /* GeofenceReminderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F6DCF2C1BB8904EECFBAD8E /* GeofenceReminderService.swift */; };
+		0A96C98BD59966CA49A10961 /* SLStoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2C231698C318253EB9961C1 /* SLStoreManager.swift */; };
+		0CD93E18A392321C289918D9 /* PayrollEnums.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E0AC4675DEA9B486DE251CA /* PayrollEnums.swift */; };
+		1792FBF9219E7DE34986B794 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9C085B24E3A152426EAFF757 /* Localizable.xcstrings */; };
+		1D3B686C55CACFA121AF27D7 /* TimesheetsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F749EEFC79D3BC58293525 /* TimesheetsView.swift */; };
+		20BBD2C460DB3A66BBA0CD24 /* TimeClockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C53D0455B370A2576BCA0ED /* TimeClockView.swift */; };
+		2C445A144F7EF51238CE8E9F /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB9A4765D32E60ECC5E39FE /* Typography.swift */; };
+		2D7F8F93BDBB45CA4E3A185D /* ClockOutSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24C0A815D6DA57D905BABDDB /* ClockOutSheetView.swift */; };
+		327B87A195A90C0E05DE455E /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3E38BC18B99B90106AF9AD77 /* Foundation.framework */; };
+		3B19EF4A1A5105E4C8B43C05 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90F21E7108E75B87B7812B8 /* L10n.swift */; };
+		3DF2B4F9589E5777E959945C /* PayrollCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43EC02C50CCEE5B011117EC6 /* PayrollCalculatorTests.swift */; };
+		4B8EFB3A735A693E2D54635D /* L10nTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67D2BC4FE67F75C33375BA68 /* L10nTests.swift */; };
+		4C310CA7DCDD43197D1C94EC /* PayrollInsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A154CE4A662E17D08C2BD2 /* PayrollInsightsView.swift */; };
+		4EB9670951648CA52A93E444 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9C085B24E3A152426EAFF757 /* Localizable.xcstrings */; };
+		5E8AE89891879177BBD6D352 /* BreakInterval.swift in Sources */ = {isa = PBXBuildFile; fileRef = B782714657D97101BD137BB4 /* BreakInterval.swift */; };
+		5FB309DAB4DB07D74C1D77AF /* OnboardingFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01339128A81AC69EEE72273F /* OnboardingFlowView.swift */; };
+		65059F500A649C54B563F084 /* ShiftDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4CF5F3FC004CBA32AE65F4E /* ShiftDetailView.swift */; };
+		67D2F7C2A5DC13A49CCEF408 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3E38BC18B99B90106AF9AD77 /* Foundation.framework */; };
+		6A99AE301ED48F26C04D03D2 /* HapticEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31FF3A647CC1948ABD0F4734 /* HapticEngine.swift */; };
+		6E9FED4CA7261D948587F651 /* ShiftLedgerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA99C3BE28E1AD56B812551B /* ShiftLedgerApp.swift */; };
+		6ED3E5968FF04D617B6D01AD /* JobEditorSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3FE653C349D08FC1F0B935D /* JobEditorSheetView.swift */; };
+		770AF38A9597AA3E57506604 /* ShiftLedgerWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAE2A4D459B4F57F655C6CEE /* ShiftLedgerWidgetBundle.swift */; };
+		7C278E4FF579A3A9CEBCC85A /* TimeClockPersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 681713AB4CA76FA819D711CC /* TimeClockPersistenceTests.swift */; };
+		7CB2399DBF9EA9A7C3EF4AFD /* AppPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78E1F1E6CFBC193DFB526DE3 /* AppPreferences.swift */; };
+		7ECEAD5B6FD57CE29FF4806F /* WorkShift.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE36257D26D6DDD6F450C8E2 /* WorkShift.swift */; };
+		84E26448654ABF42BBF5E906 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90F21E7108E75B87B7812B8 /* L10n.swift */; };
+		93A212B347E1E0CBCD140B15 /* ShiftSummaryWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2975EEF86EF89D282B209C4C /* ShiftSummaryWidget.swift */; };
+		9AE9F4CF0ADB8AED2411A9A9 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9ED8A9DA02E1CD2CA0FA150C /* PrivacyInfo.xcprivacy */; };
+		9CFC35B970BB826E1245A908 /* DemoDataSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB82F8136F9FC2DA7C6C49BB /* DemoDataSeeder.swift */; };
+		A1EF289FFDFFE0FFA75C075E /* PayrollExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AB5BE356FDFA3CA0AD66438 /* PayrollExportService.swift */; };
+		A2C785A50C14E0D13F0B6F8D /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3E38BC18B99B90106AF9AD77 /* Foundation.framework */; };
+		A3E7295EBDB09C5B808B4B71 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B212BDCBBA201F74198E34C3 /* WidgetSnapshot.swift */; };
+		A5E05EFEFB1BDB1D615CE156 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2019A064D4077C39C87A1604 /* Assets.xcassets */; };
+		AECBC2306217BFCB5A834DEA /* WorkHoursTrackerWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E9EBC89F842AF26BDA657676 /* WorkHoursTrackerWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B135D1D54D126FB93D766D0A /* ThemeColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7AFDF667D5B703F32207ADF /* ThemeColors.swift */; };
+		B2B84F60441CFA3F7A6EA42A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F31EF7B07B0D0F1AA6E9763D /* SettingsView.swift */; };
+		BB8CA4DC02FBDD49461EDBD7 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = C84C7FE805193B5ADA91FB2F /* AppConstants.swift */; };
+		CF2C0A05B284B9B2DB76958B /* CardSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 045042B91D82CD2A2CB47306 /* CardSurface.swift */; };
+		D35FE81A0DCF2424A7BF1C0D /* JobProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44598329B3F5580FA747A6FE /* JobProfile.swift */; };
+		D450C82B161E5EB003B31B45 /* TimeClockManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31C60F4A3440B599A970AAC3 /* TimeClockManager.swift */; };
+		D51FB127EEEA277A08DA0D7B /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B212BDCBBA201F74198E34C3 /* WidgetSnapshot.swift */; };
+		D727CD1B82A180B597369B49 /* ShiftEditorSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0DA0F403B96861ABF9CFB1 /* ShiftEditorSheetView.swift */; };
+		DF813D7BB1963A22B0075D50 /* PayrollEnums.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E0AC4675DEA9B486DE251CA /* PayrollEnums.swift */; };
+		EB13D81EECC965A12D813E30 /* LanguagePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4A50AB0D462E957B151772 /* LanguagePickerView.swift */; };
+		F3B6FEBEC332190A83425B1A /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E224716EC03E90FFDD800B4D /* PaywallView.swift */; };
+		F54BE7F05AF19FD97399DFD7 /* PayrollCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5150C4503E4E2CF9E70AA911 /* PayrollCalculator.swift */; };
+		F56651697AEEB66CF91A8B7D /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F43E10FEA894AF022D01F847 /* InfoPlist.xcstrings */; };
+		F70CF2B1A55ECC9E4F6769E2 /* PayrollExportServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A3D500DB68BAFBEF9EE4D62 /* PayrollExportServiceTests.swift */; };
+		FCB345E03AE73B1E9A91346B /* UIHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B8626F326C4050A9103413D /* UIHelpers.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E2305421DCE726D1E213A5AB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5594078B58597036A6B2CC1A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8169CE0019CC34ADE4116DAD;
+			remoteInfo = WorkHoursTrackerWidget;
+		};
+		AC281A3605CA0987A95E81BF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5594078B58597036A6B2CC1A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8976F46173785A14EE67C541;
+			remoteInfo = WorkHoursTracker;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CDD823CDD28C2B1AE717225F /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AECBC2306217BFCB5A834DEA /* WorkHoursTrackerWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		01339128A81AC69EEE72273F /* OnboardingFlowView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OnboardingFlowView.swift; sourceTree = "<group>"; };
+		030793097ADC953FEC44073D /* Configuration.storekit */ = {isa = PBXFileReference; includeInIndex = 1; path = Configuration.storekit; sourceTree = "<group>"; };
+		03F749EEFC79D3BC58293525 /* TimesheetsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TimesheetsView.swift; sourceTree = "<group>"; };
+		045042B91D82CD2A2CB47306 /* CardSurface.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CardSurface.swift; sourceTree = "<group>"; };
+		0CB9A4765D32E60ECC5E39FE /* Typography.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
+		2019A064D4077C39C87A1604 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		22A154CE4A662E17D08C2BD2 /* PayrollInsightsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PayrollInsightsView.swift; sourceTree = "<group>"; };
+		24C0A815D6DA57D905BABDDB /* ClockOutSheetView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClockOutSheetView.swift; sourceTree = "<group>"; };
+		2975EEF86EF89D282B209C4C /* ShiftSummaryWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShiftSummaryWidget.swift; sourceTree = "<group>"; };
+		2E0AC4675DEA9B486DE251CA /* PayrollEnums.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PayrollEnums.swift; sourceTree = "<group>"; };
+		31C60F4A3440B599A970AAC3 /* TimeClockManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TimeClockManager.swift; sourceTree = "<group>"; };
+		31FF3A647CC1948ABD0F4734 /* HapticEngine.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HapticEngine.swift; sourceTree = "<group>"; };
+		3D15DCFA57AA951E3C17C66C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		3DC51D66456E138075027436 /* WidgetExtension.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = WidgetExtension.entitlements; sourceTree = "<group>"; };
+		3E38BC18B99B90106AF9AD77 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		43EC02C50CCEE5B011117EC6 /* PayrollCalculatorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PayrollCalculatorTests.swift; sourceTree = "<group>"; };
+		44598329B3F5580FA747A6FE /* JobProfile.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JobProfile.swift; sourceTree = "<group>"; };
+		4A53C32B253D59864CBF1159 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		4E3880D13BBAC7F0AF1E18F0 /* WorkHoursTracker.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = WorkHoursTracker.entitlements; sourceTree = "<group>"; };
+		5150C4503E4E2CF9E70AA911 /* PayrollCalculator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PayrollCalculator.swift; sourceTree = "<group>"; };
+		56E86AB7A80E45890DD3F569 /* WorkHoursTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WorkHoursTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5B8626F326C4050A9103413D /* UIHelpers.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UIHelpers.swift; sourceTree = "<group>"; };
+		67D2BC4FE67F75C33375BA68 /* L10nTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = L10nTests.swift; sourceTree = "<group>"; };
+		681713AB4CA76FA819D711CC /* TimeClockPersistenceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TimeClockPersistenceTests.swift; sourceTree = "<group>"; };
+		6A3D500DB68BAFBEF9EE4D62 /* PayrollExportServiceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PayrollExportServiceTests.swift; sourceTree = "<group>"; };
+		78E1F1E6CFBC193DFB526DE3 /* AppPreferences.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppPreferences.swift; sourceTree = "<group>"; };
+		7F6DCF2C1BB8904EECFBAD8E /* GeofenceReminderService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GeofenceReminderService.swift; sourceTree = "<group>"; };
+		8F4A50AB0D462E957B151772 /* LanguagePickerView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LanguagePickerView.swift; sourceTree = "<group>"; };
+		9AB5BE356FDFA3CA0AD66438 /* PayrollExportService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PayrollExportService.swift; sourceTree = "<group>"; };
+		9C085B24E3A152426EAFF757 /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		9C53D0455B370A2576BCA0ED /* TimeClockView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TimeClockView.swift; sourceTree = "<group>"; };
+		9ED8A9DA02E1CD2CA0FA150C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A2C231698C318253EB9961C1 /* SLStoreManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SLStoreManager.swift; sourceTree = "<group>"; };
+		A90F21E7108E75B87B7812B8 /* L10n.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		B212BDCBBA201F74198E34C3 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
+		B782714657D97101BD137BB4 /* BreakInterval.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BreakInterval.swift; sourceTree = "<group>"; };
+		BE36257D26D6DDD6F450C8E2 /* WorkShift.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WorkShift.swift; sourceTree = "<group>"; };
+		C7F0256031E4BA17378B1AAF /* WorkHoursTrackerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WorkHoursTrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C84C7FE805193B5ADA91FB2F /* AppConstants.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppConstants.swift; sourceTree = "<group>"; };
+		CA0DA0F403B96861ABF9CFB1 /* ShiftEditorSheetView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShiftEditorSheetView.swift; sourceTree = "<group>"; };
+		CAE2A4D459B4F57F655C6CEE /* ShiftLedgerWidgetBundle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShiftLedgerWidgetBundle.swift; sourceTree = "<group>"; };
+		CB82F8136F9FC2DA7C6C49BB /* DemoDataSeeder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DemoDataSeeder.swift; sourceTree = "<group>"; };
+		D0F98F4159EFDA9A0679BAF3 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		E1D51C0AA03C57C5CB2F94B9 /* MainTabView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		E224716EC03E90FFDD800B4D /* PaywallView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		E4CF5F3FC004CBA32AE65F4E /* ShiftDetailView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShiftDetailView.swift; sourceTree = "<group>"; };
+		E9EBC89F842AF26BDA657676 /* WorkHoursTrackerWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WorkHoursTrackerWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F31EF7B07B0D0F1AA6E9763D /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F3FE653C349D08FC1F0B935D /* JobEditorSheetView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JobEditorSheetView.swift; sourceTree = "<group>"; };
+		F43E10FEA894AF022D01F847 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		F7AFDF667D5B703F32207ADF /* ThemeColors.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ThemeColors.swift; sourceTree = "<group>"; };
+		FA99C3BE28E1AD56B812551B /* ShiftLedgerApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShiftLedgerApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C0701A4344E96A56F93A15F6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				67D2F7C2A5DC13A49CCEF408 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E9E45032FAE2F65BAD562157 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				327B87A195A90C0E05DE455E /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AECD9A1A192A17699F636FE4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A2C785A50C14E0D13F0B6F8D /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		156052F04525D0F710673CF0 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				67D2BC4FE67F75C33375BA68 /* L10nTests.swift */,
+				43EC02C50CCEE5B011117EC6 /* PayrollCalculatorTests.swift */,
+				6A3D500DB68BAFBEF9EE4D62 /* PayrollExportServiceTests.swift */,
+				681713AB4CA76FA819D711CC /* TimeClockPersistenceTests.swift */,
+			);
+			name = Tests;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		1C48CE29E4E135EE62951B22 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				FE31DB4E5822F4E7F19BF0E8 /* Resources */,
+				AD2A42E246E420ADC8D14B86 /* Sources */,
+				030793097ADC953FEC44073D /* Configuration.storekit */,
+				D0F98F4159EFDA9A0679BAF3 /* Info.plist */,
+				4E3880D13BBAC7F0AF1E18F0 /* WorkHoursTracker.entitlements */,
+			);
+			name = App;
+			path = App;
+			sourceTree = "<group>";
+		};
+		2D17C89EB2C5B87E8B0EC3B6 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				3E38BC18B99B90106AF9AD77 /* Foundation.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		2ED8017464E1815044640737 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				CAE2A4D459B4F57F655C6CEE /* ShiftLedgerWidgetBundle.swift */,
+				2975EEF86EF89D282B209C4C /* ShiftSummaryWidget.swift */,
+			);
+			name = Sources;
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		317F9F00C8EA45983C6C0AAE /* Clock */ = {
+			isa = PBXGroup;
+			children = (
+				24C0A815D6DA57D905BABDDB /* ClockOutSheetView.swift */,
+				9C53D0455B370A2576BCA0ED /* TimeClockView.swift */,
+			);
+			name = Clock;
+			path = Clock;
+			sourceTree = "<group>";
+		};
+		44C7E229889FE9D1BB841A79 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				C84C7FE805193B5ADA91FB2F /* AppConstants.swift */,
+				A90F21E7108E75B87B7812B8 /* L10n.swift */,
+				2E0AC4675DEA9B486DE251CA /* PayrollEnums.swift */,
+				B212BDCBBA201F74198E34C3 /* WidgetSnapshot.swift */,
+			);
+			name = Shared;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		4785FB71B683443BF2BA2206 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				CB82F8136F9FC2DA7C6C49BB /* DemoDataSeeder.swift */,
+				7F6DCF2C1BB8904EECFBAD8E /* GeofenceReminderService.swift */,
+				5150C4503E4E2CF9E70AA911 /* PayrollCalculator.swift */,
+				9AB5BE356FDFA3CA0AD66438 /* PayrollExportService.swift */,
+				A2C231698C318253EB9961C1 /* SLStoreManager.swift */,
+				31C60F4A3440B599A970AAC3 /* TimeClockManager.swift */,
+			);
+			name = Services;
+			path = Services;
+			sourceTree = "<group>";
+		};
+		4CCC018DACC8A4AA314DF74C /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				8F4A50AB0D462E957B151772 /* LanguagePickerView.swift */,
+				F31EF7B07B0D0F1AA6E9763D /* SettingsView.swift */,
+			);
+			name = Settings;
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		5151B46607EBC8890D8DFCC2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				56E86AB7A80E45890DD3F569 /* WorkHoursTracker.app */,
+				E9EBC89F842AF26BDA657676 /* WorkHoursTrackerWidget.appex */,
+				C7F0256031E4BA17378B1AAF /* WorkHoursTrackerTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		564A0EBD33D8D4B92AD461E1 = {
+			isa = PBXGroup;
+			children = (
+				5151B46607EBC8890D8DFCC2 /* Products */,
+				2D17C89EB2C5B87E8B0EC3B6 /* Frameworks */,
+				1C48CE29E4E135EE62951B22 /* App */,
+				44C7E229889FE9D1BB841A79 /* Shared */,
+				156052F04525D0F710673CF0 /* Tests */,
+				83A41197FFBC447481CAD5C0 /* WidgetExtension */,
+			);
+			sourceTree = "<group>";
+		};
+		581EA0C2629206DEB85CB5CF /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				045042B91D82CD2A2CB47306 /* CardSurface.swift */,
+				31FF3A647CC1948ABD0F4734 /* HapticEngine.swift */,
+				F7AFDF667D5B703F32207ADF /* ThemeColors.swift */,
+				0CB9A4765D32E60ECC5E39FE /* Typography.swift */,
+				5B8626F326C4050A9103413D /* UIHelpers.swift */,
+			);
+			name = DesignSystem;
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		7A595915CC2E90BA1A0C240A /* Payroll */ = {
+			isa = PBXGroup;
+			children = (
+				F3FE653C349D08FC1F0B935D /* JobEditorSheetView.swift */,
+				22A154CE4A662E17D08C2BD2 /* PayrollInsightsView.swift */,
+			);
+			name = Payroll;
+			path = Payroll;
+			sourceTree = "<group>";
+		};
+		83A41197FFBC447481CAD5C0 /* WidgetExtension */ = {
+			isa = PBXGroup;
+			children = (
+				2ED8017464E1815044640737 /* Sources */,
+				4A53C32B253D59864CBF1159 /* Info.plist */,
+				9ED8A9DA02E1CD2CA0FA150C /* PrivacyInfo.xcprivacy */,
+				3DC51D66456E138075027436 /* WidgetExtension.entitlements */,
+			);
+			name = WidgetExtension;
+			path = WidgetExtension;
+			sourceTree = "<group>";
+		};
+		AD2A42E246E420ADC8D14B86 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				F60CC516A22C7AC70656143E /* Core */,
+				F5C83CAB9BECF166CE254A28 /* UI */,
+			);
+			name = Sources;
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		BA410CA4A93F565401895416 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				01339128A81AC69EEE72273F /* OnboardingFlowView.swift */,
+			);
+			name = Onboarding;
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		BDCA16E25835C2ECDE640D47 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B782714657D97101BD137BB4 /* BreakInterval.swift */,
+				44598329B3F5580FA747A6FE /* JobProfile.swift */,
+				BE36257D26D6DDD6F450C8E2 /* WorkShift.swift */,
+			);
+			name = Models;
+			path = Models;
+			sourceTree = "<group>";
+		};
+		CD527BB9884C93B811BDC2A8 /* State */ = {
+			isa = PBXGroup;
+			children = (
+				78E1F1E6CFBC193DFB526DE3 /* AppPreferences.swift */,
+			);
+			name = State;
+			path = State;
+			sourceTree = "<group>";
+		};
+		D85843E35B8E9CD3CED7AB1E /* Paywall */ = {
+			isa = PBXGroup;
+			children = (
+				E224716EC03E90FFDD800B4D /* PaywallView.swift */,
+			);
+			name = Paywall;
+			path = Paywall;
+			sourceTree = "<group>";
+		};
+		D8985ED291665F956F9B06C5 /* Timesheets */ = {
+			isa = PBXGroup;
+			children = (
+				E4CF5F3FC004CBA32AE65F4E /* ShiftDetailView.swift */,
+				CA0DA0F403B96861ABF9CFB1 /* ShiftEditorSheetView.swift */,
+				03F749EEFC79D3BC58293525 /* TimesheetsView.swift */,
+			);
+			name = Timesheets;
+			path = Timesheets;
+			sourceTree = "<group>";
+		};
+		E307D40BE0FA2D3B9CD62A74 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				317F9F00C8EA45983C6C0AAE /* Clock */,
+				BA410CA4A93F565401895416 /* Onboarding */,
+				7A595915CC2E90BA1A0C240A /* Payroll */,
+				D85843E35B8E9CD3CED7AB1E /* Paywall */,
+				4CCC018DACC8A4AA314DF74C /* Settings */,
+				D8985ED291665F956F9B06C5 /* Timesheets */,
+				E1D51C0AA03C57C5CB2F94B9 /* MainTabView.swift */,
+			);
+			name = Screens;
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		F5C83CAB9BECF166CE254A28 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				581EA0C2629206DEB85CB5CF /* DesignSystem */,
+				E307D40BE0FA2D3B9CD62A74 /* Screens */,
+				FA99C3BE28E1AD56B812551B /* ShiftLedgerApp.swift */,
+			);
+			name = UI;
+			path = UI;
+			sourceTree = "<group>";
+		};
+		F60CC516A22C7AC70656143E /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				BDCA16E25835C2ECDE640D47 /* Models */,
+				4785FB71B683443BF2BA2206 /* Services */,
+				CD527BB9884C93B811BDC2A8 /* State */,
+			);
+			name = Core;
+			path = Core;
+			sourceTree = "<group>";
+		};
+		FE31DB4E5822F4E7F19BF0E8 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				2019A064D4077C39C87A1604 /* Assets.xcassets */,
+				F43E10FEA894AF022D01F847 /* InfoPlist.xcstrings */,
+				9C085B24E3A152426EAFF757 /* Localizable.xcstrings */,
+				3D15DCFA57AA951E3C17C66C /* PrivacyInfo.xcprivacy */,
+			);
+			name = Resources;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8169CE0019CC34ADE4116DAD /* WorkHoursTrackerWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DE9ECEAB89368BA7A53D787C /* Build configuration list for PBXNativeTarget "WorkHoursTrackerWidget" */;
+			buildPhases = (
+				266F815B01C4E5557AC2ABC1 /* Sources */,
+				E9E45032FAE2F65BAD562157 /* Frameworks */,
+				3107D4C4F8F086AC3A33149C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WorkHoursTrackerWidget;
+			productName = WorkHoursTrackerWidget;
+			productReference = E9EBC89F842AF26BDA657676 /* WorkHoursTrackerWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		84C4DD22FD9AF548FAD80360 /* WorkHoursTrackerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 083C55F22D491CEE220FF23B /* Build configuration list for PBXNativeTarget "WorkHoursTrackerTests" */;
+			buildPhases = (
+				0AE73308BB8A0CCC4ECE59AA /* Sources */,
+				AECD9A1A192A17699F636FE4 /* Frameworks */,
+				96BEE2FCB7D7D0C465480D38 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5CE7C42BBEE2DA4E31428D1B /* PBXTargetDependency */,
+			);
+			name = WorkHoursTrackerTests;
+			productName = WorkHoursTrackerTests;
+			productReference = C7F0256031E4BA17378B1AAF /* WorkHoursTrackerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		8976F46173785A14EE67C541 /* WorkHoursTracker */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 946B8C5F377F607F3216152A /* Build configuration list for PBXNativeTarget "WorkHoursTracker" */;
+			buildPhases = (
+				C8D68821C5990EEB4EDC41E0 /* Sources */,
+				C0701A4344E96A56F93A15F6 /* Frameworks */,
+				69250F1FE0FA012095BB1129 /* Resources */,
+				CDD823CDD28C2B1AE717225F /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				19C805153837BAD092CBB990 /* PBXTargetDependency */,
+			);
+			name = WorkHoursTracker;
+			productName = WorkHoursTracker;
+			productReference = 56E86AB7A80E45890DD3F569 /* WorkHoursTracker.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5594078B58597036A6B2CC1A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					8169CE0019CC34ADE4116DAD = {
+						DevelopmentTeam = 9S62582432;
+						ProvisioningStyle = Automatic;
+						SystemCapabilities = {
+							"com.apple.ApplicationGroups.iOS" = {
+								enabled = 1;
+							};
+						};
+					};
+					84C4DD22FD9AF548FAD80360 = {
+						DevelopmentTeam = 9S62582432;
+						ProvisioningStyle = Automatic;
+						TestTargetID = 8976F46173785A14EE67C541;
+					};
+					8976F46173785A14EE67C541 = {
+						DevelopmentTeam = 9S62582432;
+						ProvisioningStyle = Automatic;
+						SystemCapabilities = {
+							"com.apple.ApplicationGroups.iOS" = {
+								enabled = 1;
+							};
+						};
+					};
+				};
+			};
+			buildConfigurationList = 3D9126472EB99A9F5312E13E /* Build configuration list for PBXProject "WorkHoursTracker" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				"en-GB",
+				vi,
+				ja,
+				ko,
+				de,
+				fr,
+				es,
+				it,
+				"pt-BR",
+				"pt-PT",
+				nl,
+				pl,
+				sv,
+				da,
+				nb,
+				fi,
+				cs,
+				tr,
+				"zh-Hans",
+				"zh-Hant",
+				th,
+				id,
+			);
+			mainGroup = 564A0EBD33D8D4B92AD461E1;
+			productRefGroup = 5151B46607EBC8890D8DFCC2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8976F46173785A14EE67C541 /* WorkHoursTracker */,
+				8169CE0019CC34ADE4116DAD /* WorkHoursTrackerWidget */,
+				84C4DD22FD9AF548FAD80360 /* WorkHoursTrackerTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3107D4C4F8F086AC3A33149C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4EB9670951648CA52A93E444 /* Localizable.xcstrings in Resources */,
+				9AE9F4CF0ADB8AED2411A9A9 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		69250F1FE0FA012095BB1129 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A5E05EFEFB1BDB1D615CE156 /* Assets.xcassets in Resources */,
+				1792FBF9219E7DE34986B794 /* Localizable.xcstrings in Resources */,
+				F56651697AEEB66CF91A8B7D /* InfoPlist.xcstrings in Resources */,
+				06A35695F574135BD49BA4A6 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		96BEE2FCB7D7D0C465480D38 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0AE73308BB8A0CCC4ECE59AA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4B8EFB3A735A693E2D54635D /* L10nTests.swift in Sources */,
+				3DF2B4F9589E5777E959945C /* PayrollCalculatorTests.swift in Sources */,
+				F70CF2B1A55ECC9E4F6769E2 /* PayrollExportServiceTests.swift in Sources */,
+				7C278E4FF579A3A9CEBCC85A /* TimeClockPersistenceTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		266F815B01C4E5557AC2ABC1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB8CA4DC02FBDD49461EDBD7 /* AppConstants.swift in Sources */,
+				3B19EF4A1A5105E4C8B43C05 /* L10n.swift in Sources */,
+				DF813D7BB1963A22B0075D50 /* PayrollEnums.swift in Sources */,
+				D51FB127EEEA277A08DA0D7B /* WidgetSnapshot.swift in Sources */,
+				770AF38A9597AA3E57506604 /* ShiftLedgerWidgetBundle.swift in Sources */,
+				93A212B347E1E0CBCD140B15 /* ShiftSummaryWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C8D68821C5990EEB4EDC41E0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				07347E01CCC0B0FB6512E325 /* AppConstants.swift in Sources */,
+				84E26448654ABF42BBF5E906 /* L10n.swift in Sources */,
+				0CD93E18A392321C289918D9 /* PayrollEnums.swift in Sources */,
+				A3E7295EBDB09C5B808B4B71 /* WidgetSnapshot.swift in Sources */,
+				5E8AE89891879177BBD6D352 /* BreakInterval.swift in Sources */,
+				D35FE81A0DCF2424A7BF1C0D /* JobProfile.swift in Sources */,
+				7ECEAD5B6FD57CE29FF4806F /* WorkShift.swift in Sources */,
+				9CFC35B970BB826E1245A908 /* DemoDataSeeder.swift in Sources */,
+				075D49BF513C8DD69185233E /* GeofenceReminderService.swift in Sources */,
+				F54BE7F05AF19FD97399DFD7 /* PayrollCalculator.swift in Sources */,
+				A1EF289FFDFFE0FFA75C075E /* PayrollExportService.swift in Sources */,
+				0A96C98BD59966CA49A10961 /* SLStoreManager.swift in Sources */,
+				D450C82B161E5EB003B31B45 /* TimeClockManager.swift in Sources */,
+				7CB2399DBF9EA9A7C3EF4AFD /* AppPreferences.swift in Sources */,
+				CF2C0A05B284B9B2DB76958B /* CardSurface.swift in Sources */,
+				6A99AE301ED48F26C04D03D2 /* HapticEngine.swift in Sources */,
+				B135D1D54D126FB93D766D0A /* ThemeColors.swift in Sources */,
+				2C445A144F7EF51238CE8E9F /* Typography.swift in Sources */,
+				FCB345E03AE73B1E9A91346B /* UIHelpers.swift in Sources */,
+				2D7F8F93BDBB45CA4E3A185D /* ClockOutSheetView.swift in Sources */,
+				20BBD2C460DB3A66BBA0CD24 /* TimeClockView.swift in Sources */,
+				05667DE122687AA81DD3B132 /* MainTabView.swift in Sources */,
+				5FB309DAB4DB07D74C1D77AF /* OnboardingFlowView.swift in Sources */,
+				6ED3E5968FF04D617B6D01AD /* JobEditorSheetView.swift in Sources */,
+				4C310CA7DCDD43197D1C94EC /* PayrollInsightsView.swift in Sources */,
+				F3B6FEBEC332190A83425B1A /* PaywallView.swift in Sources */,
+				EB13D81EECC965A12D813E30 /* LanguagePickerView.swift in Sources */,
+				B2B84F60441CFA3F7A6EA42A /* SettingsView.swift in Sources */,
+				65059F500A649C54B563F084 /* ShiftDetailView.swift in Sources */,
+				D727CD1B82A180B597369B49 /* ShiftEditorSheetView.swift in Sources */,
+				1D3B686C55CACFA121AF27D7 /* TimesheetsView.swift in Sources */,
+				6E9FED4CA7261D948587F651 /* ShiftLedgerApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		19C805153837BAD092CBB990 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = WorkHoursTrackerWidget;
+			target = 8169CE0019CC34ADE4116DAD /* WorkHoursTrackerWidget */;
+			targetProxy = E2305421DCE726D1E213A5AB /* PBXContainerItemProxy */;
+		};
+		5CE7C42BBEE2DA4E31428D1B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = WorkHoursTracker;
+			target = 8976F46173785A14EE67C541 /* WorkHoursTracker */;
+			targetProxy = AC281A3605CA0987A95E81BF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1DB70E120F5B9BF8D00795DC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		3092D7059CDF8F2CC5F60477 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		379AFE31E4E1A0252989AD6C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9S62582432;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helpfulbench.workhours.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WorkHoursTracker.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WorkHoursTracker";
+			};
+			name = Debug;
+		};
+		534E12D1CE8B2298895217A9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = "App/WorkHoursTracker.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9S62582432;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "App/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helpfulbench.workhours;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		935F9EE1DB29AE5440D7E941 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = "WidgetExtension/WidgetExtension.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9S62582432;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "WidgetExtension/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helpfulbench.workhours.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		940BD5C9B330258333CBAFE9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9S62582432;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helpfulbench.workhours.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WorkHoursTracker.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WorkHoursTracker";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		C9E81D3736065A1D612B189C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = "App/WorkHoursTracker.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9S62582432;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "App/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helpfulbench.workhours;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		EB7B3E9224945AC60E5041A0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = "WidgetExtension/WidgetExtension.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9S62582432;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "WidgetExtension/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helpfulbench.workhours.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		083C55F22D491CEE220FF23B /* Build configuration list for PBXNativeTarget "WorkHoursTrackerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				940BD5C9B330258333CBAFE9 /* Release */,
+				379AFE31E4E1A0252989AD6C /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3D9126472EB99A9F5312E13E /* Build configuration list for PBXProject "WorkHoursTracker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1DB70E120F5B9BF8D00795DC /* Release */,
+				3092D7059CDF8F2CC5F60477 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		946B8C5F377F607F3216152A /* Build configuration list for PBXNativeTarget "WorkHoursTracker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C9E81D3736065A1D612B189C /* Release */,
+				534E12D1CE8B2298895217A9 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DE9ECEAB89368BA7A53D787C /* Build configuration list for PBXNativeTarget "WorkHoursTrackerWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EB7B3E9224945AC60E5041A0 /* Release */,
+				935F9EE1DB29AE5440D7E941 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5594078B58597036A6B2CC1A /* Project object */;
+}

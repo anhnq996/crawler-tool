@@ -12,6 +12,7 @@ private struct PrompterContentHeightKey: PreferenceKey {
 }
 
 public struct PrompterStudioView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
@@ -51,6 +52,7 @@ public struct PrompterStudioView: View {
     @State private var countdownTask: Task<Void, Never>? = nil
     @State private var scrollLoopTask: Task<Void, Never>? = nil
     @State private var loadedScriptID: UUID? = nil
+    @State private var cachedWordCount: Int = 1
 
     @State private var lastSavedTake: RecordingTake? = nil
     @State private var savedTakeBannerMessage: String? = nil
@@ -66,12 +68,8 @@ public struct PrompterStudioView: View {
         return scripts.first
     }
 
-    private var scriptTokens: [ScriptWordToken] {
-        VoiceSyncMatcher.tokenize(activeScript?.bodyText ?? "")
-    }
-
     private var maxScrollOffset: CGFloat {
-        max(120, measuredTextHeight)
+        max(40, measuredTextHeight - CGFloat(activeFontSize))
     }
 
     private var isRemoteListeningEnabled: Bool {
@@ -138,12 +136,7 @@ public struct PrompterStudioView: View {
             cameraEngine.updateVideoRotationAngle(angle)
 
             Task { @MainActor in
-                cameraEngine.attachAudioSampleConsumer(voiceEngine)
-                await cameraEngine.startPreviewSession(
-                    position: selectedLens,
-                    resolution: selectedResolution,
-                    preferDemoIfUnavailable: true
-                )
+                await restartStudioCameraPreviewIfNeeded()
             }
         }
         .onDisappear {
@@ -174,19 +167,42 @@ public struct PrompterStudioView: View {
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase != .active {
                 stopAllPlaybackAndCountdown()
+            } else {
+                Task { @MainActor in
+                    await restartStudioCameraPreviewIfNeeded()
+                }
             }
+        }
+        .onChange(of: cameraEngine.isSessionRunning) { _, isRunning in
+            if isRunning && !cameraEngine.isDemoCameraMode && isPlaying && activeScrollMode == .voiceSync && !voiceEngine.isUsingExternalCameraAudio {
+                restartActiveScrollLoop()
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIDevice.orientationDidChangeNotification)) { _ in
+            let angle = OrientationLockHelper.currentVideoRotationAngle(for: orientationLock)
+            cameraEngine.updateVideoRotationAngle(angle)
         }
         .onChange(of: activeScript?.id) { _, newID in
             if newID != loadedScriptID {
                 syncStateFromActiveScript(force: true)
             }
         }
+        .onChange(of: activeScript?.bodyText) { _, newBody in
+            let text = newBody ?? ""
+            cachedWordCount = max(1, VoiceSyncMatcher.tokenize(text).count)
+            voiceEngine.configureScript(text, resetIndex: false)
+        }
         .onChange(of: voiceEngine.currentWordIndex) { _, newWordIndex in
             guard isPlaying, activeScrollMode == .voiceSync else { return }
-            let fraction = VoiceSyncMatcher.progressFraction(wordIndex: newWordIndex, totalWords: max(1, scriptTokens.count))
+            let fraction = VoiceSyncMatcher.progressFraction(wordIndex: newWordIndex, totalWords: cachedWordCount)
             let target = CGFloat(fraction) * maxScrollOffset
-            withAnimation(.easeOut(duration: 0.25)) {
-                scrollOffset = min(maxScrollOffset, max(0, target))
+            let clamped = min(maxScrollOffset, max(0, target))
+            if reduceMotion {
+                scrollOffset = clamped
+            } else {
+                withAnimation(.easeOut(duration: 0.25)) {
+                    scrollOffset = clamped
+                }
             }
         }
     }
@@ -300,6 +316,7 @@ public struct PrompterStudioView: View {
                     .background(Color.black.opacity(0.55), in: Circle())
             }
             .disabled(cameraEngine.isRecording)
+            .accessibilityLabel(L10n.tr("Switch Camera Lens", locale: locale))
 
             // Orientation lock toggle
             Button {
@@ -311,6 +328,7 @@ public struct PrompterStudioView: View {
                     .padding(7)
                     .background(Color.black.opacity(0.55), in: Circle())
             }
+            .accessibilityLabel(orientationLock.localizedTitle(locale: locale))
         }
     }
 
@@ -328,52 +346,61 @@ public struct PrompterStudioView: View {
                             .strokeBorder(Color.white.opacity(0.14), lineWidth: 1)
                     )
 
-                // Scrolling script text container
-                VStack(alignment: .leading, spacing: 0) {
-                    Spacer()
-                        .frame(height: max(20, guideY - 12))
+                // Scrolling script text container inside fixed-size viewport overlay so long scripts
+                // expand to full natural height without truncating, and Mirror X/Y transforms pivot
+                // accurately around the viewport center.
+                Color.clear
+                    .frame(width: geo.size.width, height: geo.size.height)
+                    .overlay(alignment: .top) {
+                        VStack(alignment: .leading, spacing: 0) {
+                            Spacer()
+                                .frame(height: max(20, guideY - 12))
 
-                    Group {
-                        if let script = activeScript {
-                            Text(renderedScriptAttributedString(for: script.bodyText))
-                                .font(.system(size: activeFontSize, weight: .semibold, design: .rounded))
-                                .lineSpacing(activeFontSize * 0.28)
-                                .multilineTextAlignment(.leading)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                        } else {
-                            Text(L10n.tr("Create or select a script in the Scripts tab to begin prompting.", locale: locale))
-                                .font(.system(size: 24, weight: .medium, design: .rounded))
-                                .foregroundStyle(.white.opacity(0.85))
-                                .frame(maxWidth: .infinity, alignment: .center)
+                            Group {
+                                if let script = activeScript {
+                                    Text(renderedScriptAttributedString(for: script.bodyText))
+                                        .font(.system(size: activeFontSize, weight: .semibold, design: .rounded))
+                                        .lineSpacing(activeFontSize * 0.28)
+                                        .multilineTextAlignment(.leading)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                } else {
+                                    Text(L10n.tr("Create or select a script in the Scripts tab to begin prompting.", locale: locale))
+                                        .font(.title2.weight(.medium))
+                                        .foregroundStyle(.white.opacity(0.85))
+                                        .fixedSize(horizontal: false, vertical: true)
+                                        .frame(maxWidth: .infinity, alignment: .center)
+                                }
+                            }
+                            .background(
+                                GeometryReader { textGeo in
+                                    Color.clear.preference(key: PrompterContentHeightKey.self, value: textGeo.size.height)
+                                }
+                            )
+
+                            Spacer()
+                                .frame(height: max(120, height * 0.72))
                         }
+                        .frame(width: geo.size.width, alignment: .topLeading)
+                        .padding(.horizontal, activeHorizontalMargin)
+                        .offset(y: -scrollOffset)
                     }
-                    .background(
-                        GeometryReader { textGeo in
-                            Color.clear.preference(key: PrompterContentHeightKey.self, value: textGeo.size.height)
-                        }
+                    .scaleEffect(
+                        x: mirrorHorizontal ? -1 : 1,
+                        y: mirrorVertical ? -1 : 1
                     )
-
-                    Spacer()
-                        .frame(height: max(120, height * 0.72))
-                }
-                .padding(.horizontal, activeHorizontalMargin)
-                .offset(y: -scrollOffset)
-                .scaleEffect(
-                    x: mirrorHorizontal ? -1 : 1,
-                    y: mirrorVertical ? -1 : 1
-                )
 
                 // Focal Guide Line positioned high near the front lens
                 if showFocalGuide {
                     HStack(spacing: 4) {
                         Image(systemName: "arrowtriangle.right.fill")
-                            .font(.system(size: 10, weight: .bold))
+                            .font(.caption2.weight(.bold))
                             .foregroundStyle(ThemeColors.brandAccent)
                         Rectangle()
                             .fill(ThemeColors.brandAccent.opacity(0.55))
                             .frame(height: 1.5)
                         Image(systemName: "arrowtriangle.left.fill")
-                            .font(.system(size: 10, weight: .bold))
+                            .font(.caption2.weight(.bold))
                             .foregroundStyle(ThemeColors.brandAccent)
                     }
                     .padding(.horizontal, 6)
@@ -402,11 +429,12 @@ public struct PrompterStudioView: View {
                             dragStartOffset = scrollOffset
                         }
                         let base = dragStartOffset ?? scrollOffset
-                        let nextOffset = min(maxScrollOffset, max(0, base - value.translation.height))
+                        let verticalDelta = mirrorVertical ? -value.translation.height : value.translation.height
+                        let nextOffset = min(maxScrollOffset, max(0, base - verticalDelta))
                         scrollOffset = nextOffset
-                        if activeScrollMode == .voiceSync && !scriptTokens.isEmpty {
+                        if activeScrollMode == .voiceSync && cachedWordCount > 0 {
                             let fraction = Double(nextOffset / maxScrollOffset)
-                            let targetWord = Int((fraction * Double(scriptTokens.count - 1)).rounded())
+                            let targetWord = Int((fraction * Double(max(0, cachedWordCount - 1))).rounded())
                             voiceEngine.seekToWordIndex(targetWord)
                         }
                     }
@@ -464,6 +492,7 @@ public struct PrompterStudioView: View {
                         .padding(8)
                         .background(Color.white.opacity(0.14), in: Circle())
                 }
+                .accessibilityLabel(dockMode.localizedTitle(locale: locale))
             }
 
             // Ultra-fine 1 WPM speed slider & +/- buttons
@@ -479,6 +508,7 @@ public struct PrompterStudioView: View {
                         Image(systemName: "minus.circle.fill")
                             .foregroundStyle(.white.opacity(0.9))
                     }
+                    .accessibilityLabel(L10n.tr("Decrease Scroll Pace", locale: locale))
                     Text(String(format: "%.1f WPM", activeWPM))
                         .font(AppTypography.monoDigit)
                         .foregroundStyle(ThemeColors.brandAccent)
@@ -489,6 +519,7 @@ public struct PrompterStudioView: View {
                         Image(systemName: "plus.circle.fill")
                             .foregroundStyle(.white.opacity(0.9))
                     }
+                    .accessibilityLabel(L10n.tr("Increase Scroll Pace", locale: locale))
                 }
                 Slider(
                     value: $activeWPM,
@@ -661,6 +692,7 @@ public struct PrompterStudioView: View {
                     .background(.ultraThinMaterial, in: Circle())
                     .environment(\.colorScheme, .dark)
             }
+            .accessibilityLabel(L10n.tr("Restart Script", locale: locale))
 
             Button {
                 HapticEngine.impact(.medium)
@@ -709,8 +741,12 @@ public struct PrompterStudioView: View {
             // Live Settings Toggle WITHOUT leaving prompter
             Button {
                 HapticEngine.selection()
-                withAnimation(.spring(duration: 0.25)) {
+                if reduceMotion {
                     showLiveControls.toggle()
+                } else {
+                    withAnimation(.spring(duration: 0.25)) {
+                        showLiveControls.toggle()
+                    }
                 }
             } label: {
                 Image(systemName: showLiveControls ? "xmark" : "slider.horizontal.3")
@@ -752,7 +788,7 @@ public struct PrompterStudioView: View {
                     .strokeBorder(ThemeColors.brandAccent, lineWidth: 4)
                     .frame(width: 112, height: 112)
                 Text("\(number)")
-                    .font(.system(size: 56, weight: .bold, design: .rounded).monospacedDigit())
+                    .font(.largeTitle.weight(.bold).monospacedDigit())
                     .foregroundStyle(.white)
             }
             Spacer()
@@ -769,10 +805,14 @@ public struct PrompterStudioView: View {
 
             Spacer(minLength: 0)
 
-            if let take = lastSavedTake, take.hasLocalVideoFile, !take.savedToPhotos {
+            if let take = lastSavedTake,
+               !take.isDeleted,
+               let exportURL = take.localFileURL,
+               take.hasLocalVideoFile,
+               !take.savedToPhotos {
                 Button(L10n.tr("Save to Photos", locale: locale)) {
                     Task { @MainActor in
-                        let saved = await cameraEngine.exportVideoToPhotos(fileURL: take.localFileURL!)
+                        let saved = await cameraEngine.exportVideoToPhotos(fileURL: exportURL)
                         if saved {
                             take.savedToPhotos = true
                             try? modelContext.save()
@@ -793,6 +833,7 @@ public struct PrompterStudioView: View {
                 Image(systemName: "xmark.circle.fill")
                     .foregroundStyle(.white.opacity(0.7))
             }
+            .accessibilityLabel(L10n.tr("Dismiss", locale: locale))
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
@@ -807,7 +848,7 @@ public struct PrompterStudioView: View {
         var attributed = AttributedString(bodyText)
         attributed.foregroundColor = baseColor
 
-        guard activeScrollMode == .voiceSync, !scriptTokens.isEmpty else {
+        guard activeScrollMode == .voiceSync, cachedWordCount > 0 else {
             return attributed
         }
 
@@ -835,6 +876,8 @@ public struct PrompterStudioView: View {
         guard let script = activeScript else {
             if force {
                 loadedScriptID = nil
+                cachedWordCount = 1
+                scrollOffset = 0
                 activeWPM = preferences.defaultWPM
                 activeFontSize = preferences.defaultFontSize
                 activeTextOpacity = preferences.defaultTextOpacity
@@ -845,12 +888,14 @@ public struct PrompterStudioView: View {
                 mirrorHorizontal = false
                 mirrorVertical = false
                 activeScrollMode = .constantWPM
+                voiceEngine.configureScript("", resetIndex: true)
             }
             return
         }
 
         loadedScriptID = script.id
         preferences.activeScriptID = script.id
+        cachedWordCount = max(1, VoiceSyncMatcher.tokenize(script.bodyText).count)
         activeWPM = script.targetWPM
         activeFontSize = script.fontSize
         activeTextOpacity = script.textOpacity
@@ -865,6 +910,17 @@ public struct PrompterStudioView: View {
 
         scrollOffset = 0
         voiceEngine.configureScript(script.bodyText, resetIndex: true)
+    }
+
+    @MainActor
+    private func restartStudioCameraPreviewIfNeeded() async {
+        guard !cameraEngine.isRecording else { return }
+        cameraEngine.attachAudioSampleConsumer(voiceEngine)
+        await cameraEngine.startPreviewSession(
+            position: selectedLens,
+            resolution: selectedResolution,
+            preferDemoIfUnavailable: true
+        )
     }
 
     private func selectScript(_ script: TeleprompterScript) {
@@ -1032,12 +1088,11 @@ public struct PrompterStudioView: View {
     }
 
     private func beginRecordingAndScrolling() {
-        HapticEngine.success()
         savedTakeBannerMessage = nil
         studioErrorMessage = nil
         let script = activeScript
         let title = script?.title ?? L10n.tr("Studio Take", locale: locale)
-        cameraEngine.startRecording(
+        let started = cameraEngine.startRecording(
             scriptID: script?.id ?? UUID(),
             scriptTitle: title,
             resolution: selectedResolution,
@@ -1045,6 +1100,11 @@ public struct PrompterStudioView: View {
             scrollMode: activeScrollMode,
             wpmUsed: activeWPM
         )
+        guard started else {
+            studioErrorMessage = cameraEngine.lastErrorMessage
+            return
+        }
+        HapticEngine.success()
         if !isPlaying {
             startScrolling()
         }
@@ -1144,7 +1204,7 @@ public struct PrompterStudioView: View {
                 let dt = min(0.1, max(0.001, now.timeIntervalSince(lastTick)))
                 lastTick = now
 
-                let words = Double(max(1, scriptTokens.count))
+                let words = Double(max(1, cachedWordCount))
                 let totalSeconds = (words / max(AppConstants.minWPM, activeWPM)) * 60.0
                 let ptsPerSecond = maxScrollOffset / CGFloat(max(1.0, totalSeconds))
 

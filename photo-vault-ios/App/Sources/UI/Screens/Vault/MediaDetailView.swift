@@ -5,6 +5,7 @@ import SwiftData
 import SwiftUI
 
 public struct MediaDetailView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
@@ -21,10 +22,12 @@ public struct MediaDetailView: View {
     @State private var showVideoPlayer = false
     @State private var isLoadingMedia = true
     @State private var loadError: String? = nil
+    @State private var exportErrorMessage: String? = nil
     @State private var shareURL: URL? = nil
     @State private var showDeleteConfirm = false
     @State private var showMetadataEditor = false
-    @State private var zoomScale: CGFloat = 1.0
+    @State private var committedZoomScale: CGFloat = 1.0
+    @GestureState private var activePinchScale: CGFloat = 1.0
 
     public init(item: VaultItem) {
         self.item = item
@@ -59,6 +62,7 @@ public struct MediaDetailView: View {
                     Image(systemName: item.isFavorite ? "heart.fill" : "heart")
                         .foregroundStyle(item.isFavorite ? ThemeColors.crimsonAlert : ThemeColors.textPrimary)
                 }
+                .accessibilityLabel(L10n.tr("Favorite", locale: locale))
 
                 Menu {
                     Button {
@@ -121,6 +125,14 @@ public struct MediaDetailView: View {
         } message: {
             Text(L10n.tr("This permanently deletes the encrypted blob and thumbnail from your sandbox.", locale: locale))
         }
+        .alert(AppConstants.appName, isPresented: Binding(
+            get: { exportErrorMessage != nil },
+            set: { if !$0 { exportErrorMessage = nil } }
+        )) {
+            Button(L10n.tr("OK", locale: locale), role: .cancel) {}
+        } message: {
+            Text(exportErrorMessage ?? "")
+        }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase != .active {
                 showVideoPlayer = false
@@ -148,22 +160,32 @@ public struct MediaDetailView: View {
             switch item.mediaKind {
             case .photo:
                 if let decryptedImage {
+                    let effectiveZoom = min(4.0, max(1.0, committedZoomScale * activePinchScale))
                     ScrollView([.horizontal, .vertical]) {
                         Image(uiImage: decryptedImage)
                             .resizable()
                             .scaledToFit()
-                            .scaleEffect(zoomScale)
+                            .scaleEffect(effectiveZoom)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .accessibilityLabel(item.title)
                             .onTapGesture(count: 2) {
-                                withAnimation(.spring(duration: 0.25)) {
-                                    zoomScale = zoomScale > 1.0 ? 1.0 : 2.2
+                                let target: CGFloat = committedZoomScale > 1.0 ? 1.0 : 2.2
+                                if reduceMotion {
+                                    committedZoomScale = target
+                                } else {
+                                    withAnimation(.spring(duration: 0.25)) {
+                                        committedZoomScale = target
+                                    }
                                 }
                             }
                     }
                     .gesture(
                         MagnificationGesture()
-                            .onChanged { value in
-                                zoomScale = min(4.0, max(1.0, value))
+                            .updating($activePinchScale) { value, state, _ in
+                                state = value
+                            }
+                            .onEnded { value in
+                                committedZoomScale = min(4.0, max(1.0, committedZoomScale * value))
                             }
                     )
                 }
@@ -184,10 +206,12 @@ public struct MediaDetailView: View {
                             showVideoPlayer = true
                         } label: {
                             Image(systemName: "play.circle.fill")
-                                .font(.system(size: 62))
+                                .font(.largeTitle)
+                                .imageScale(.large)
                                 .foregroundStyle(.white)
                                 .shadow(radius: 8)
                         }
+                        .accessibilityLabel(L10n.tr("Play Encrypted Video", locale: locale))
                     )
 
                     Button {
@@ -258,6 +282,7 @@ public struct MediaDetailView: View {
                     key: key
                 )
             }.value
+            guard !Task.isCancelled else { return }
             if item.mediaKind == .photo {
                 if let img = UIImage(data: data) {
                     decryptedImage = img
@@ -268,19 +293,26 @@ public struct MediaDetailView: View {
                 decryptedPDFData = data
             }
         } catch {
-            loadError = error.localizedDescription
+            if !Task.isCancelled {
+                loadError = error.localizedDescription
+            }
         }
     }
 
     @MainActor
     private func exportSingleItem() {
-        guard let key = authService.activeEncryptionKey else { return }
-        if let tempURL = try? VaultCryptoService.shared.createTemporaryExportFile(
-            for: item,
-            key: key,
-            includeShortIDSuffix: false
-        ) {
-            shareURL = tempURL
+        guard let key = authService.activeEncryptionKey else {
+            exportErrorMessage = VaultCryptoError.missingEncryptionKey.localizedDescription
+            return
+        }
+        do {
+            shareURL = try VaultCryptoService.shared.createTemporaryExportFile(
+                for: item,
+                key: key,
+                includeShortIDSuffix: false
+            )
+        } catch {
+            exportErrorMessage = error.localizedDescription
         }
     }
 }
@@ -395,18 +427,28 @@ private struct EncryptedVideoPlayerSheet: View {
 private struct PDFKitRepresentableView: UIViewRepresentable {
     let data: Data
 
+    final class Coordinator {
+        var loadedData: Data?
+    }
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator()
+    }
+
     func makeUIView(context: Context) -> PDFView {
         let view = PDFView()
         view.autoScales = true
         view.displayMode = .singlePageContinuous
         view.displayDirection = .vertical
         view.document = PDFDocument(data: data)
+        context.coordinator.loadedData = data
         return view
     }
 
     func updateUIView(_ uiView: PDFView, context: Context) {
-        if uiView.document == nil {
+        if uiView.document == nil || context.coordinator.loadedData != data {
             uiView.document = PDFDocument(data: data)
+            context.coordinator.loadedData = data
         }
     }
 }

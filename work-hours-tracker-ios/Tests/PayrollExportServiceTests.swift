@@ -24,13 +24,18 @@ final class PayrollExportServiceTests: XCTestCase {
         XCTAssertTrue(csv.contains("\"'-Note"))
         XCTAssertTrue(csv.contains("\"' @NightShift\""))
 
-        // Direct escaping check across all 6 dangerous prefixes raw & whitespace-trimmed
+        // Direct escaping check across all 6 dangerous prefixes raw & whitespace-trimmed (including leading newlines)
         for prefix in ["=", "+", "-", "@", "\t", "\r"] {
             let rawEscaped = PayrollExportService.csvEscape("\(prefix)1+1", guardFormula: true)
             XCTAssertTrue(rawEscaped.hasPrefix("\"'\(prefix)"), "Failed raw escape for \(prefix)")
             let paddedEscaped = PayrollExportService.csvEscape("  \(prefix)1+1", guardFormula: true)
             XCTAssertTrue(paddedEscaped.hasPrefix("\"'  \(prefix)"), "Failed trimmed escape for \(prefix)")
+            let newlinePaddedEscaped = PayrollExportService.csvEscape("\n\(prefix)1+1", guardFormula: true)
+            XCTAssertTrue(newlinePaddedEscaped.hasPrefix("\"'\n\(prefix)"), "Failed newline-padded escape for \(prefix)")
         }
+
+        let multiNewlineFormula = PayrollExportService.csvEscape("\r\n-SUM(A1:A2)", guardFormula: true)
+        XCTAssertTrue(multiNewlineFormula.hasPrefix("\"'\r\n-SUM"))
     }
 
     @MainActor

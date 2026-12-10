@@ -261,7 +261,16 @@ public enum OrientationLockHelper {
         case .portrait:
             return 90
         case .landscape:
-            return 0
+            guard let windowScene = UIApplication.shared.connectedScenes
+                .compactMap({ $0 as? UIWindowScene })
+                .first else {
+                return 0
+            }
+            switch windowScene.interfaceOrientation {
+            case .landscapeLeft: return 180
+            case .landscapeRight: return 0
+            default: return 0
+            }
         case .unlocked:
             guard let windowScene = UIApplication.shared.connectedScenes
                 .compactMap({ $0 as? UIWindowScene })

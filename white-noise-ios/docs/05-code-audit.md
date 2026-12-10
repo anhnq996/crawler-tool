@@ -1,65 +1,68 @@
-# Static Code Audit Report — HushDrift (`white-noise-ios`)
+# Code Audit Report — HushDrift (`white-noise-ios`)
 
-- **Scope:** Full static audit across all 32 Swift source/test files (`4` `Shared/`, `8` `App/Sources/Core/`, `14` `App/Sources/UI/`, `2` `WidgetExtension/Sources/`, `4` `Tests/`), `App/Info.plist`, `App/WhiteNoise.entitlements`, `WidgetExtension/Info.plist`, `WidgetExtension/WidgetExtension.entitlements`, `App/Configuration.storekit`, `App/Resources/Localizable.xcstrings`, `App/Resources/InfoPlist.xcstrings`, `Assets.xcassets`, and `scripts/generate_project.rb`.
-- **Host Environment Note:** Authored and statically verified on Ubuntu Linux without Xcode/`swiftc`/`ruby`; runtime compilation, simulator tests, and physical device `AVAudioEngine` / StoreKit 2 checks run on macOS (`ruby scripts/generate_project.rb` then `xcodebuild test`).
+- **Scope:** Full code-level audit across all 33 Swift source/test files (`4` `Shared/`, `8` `App/Sources/Core/`, `15` `App/Sources/UI/`, `2` `WidgetExtension/Sources/`, `4` `Tests/`), `App/Info.plist`, `App/WhiteNoise.entitlements`, `WidgetExtension/Info.plist`, `WidgetExtension/WidgetExtension.entitlements`, `App/Configuration.storekit`, `App/Resources/Localizable.xcstrings` (`246` keys × `23` locales), `App/Resources/InfoPlist.xcstrings` (`1` key × `23` locales), `App/Resources/PrivacyInfo.xcprivacy`, `WidgetExtension/PrivacyInfo.xcprivacy`, `Assets.xcassets`, `scripts/generate_project.rb`, and `WhiteNoise.xcodeproj/project.pbxproj`.
+- **Host Environment Note:** Audited and verified at code level on Ubuntu Linux without macOS Xcode / `xcodebuild` / `xcodeproj` Ruby gem; no runtime compilation, simulator test execution, or device `AVAudioEngine` / StoreKit 2 runtime checks were run on Linux. On macOS, run `ruby scripts/generate_project.rb` (or open `WhiteNoise.xcodeproj` directly) and execute `xcodebuild test`.
 
 ---
 
-## Summary of P0 / P1 Issues Found & Resolved
+## Summary of Issues Found & Resolved (Baseline + Upgrade Audit)
 
 ### P0 — Compile / API Issues Resolved
 
 1. **Undefined `AppConstants.minMasterVolume` & `AppConstants.maxMasterVolume` (`Shared/AppConstants.swift`, `App/Sources/UI/Screens/Mixer/MixerView.swift`)**
-   - **Finding:** `MixerView` bound the Master Output `Slider` to `AppConstants.minMasterVolume...AppConstants.maxMasterVolume`, which were not yet declared in `Shared/AppConstants.swift`.
-   - **Fix (`Shared/AppConstants.swift`):** Added `public static let minMasterVolume: Double = 0.0` and `public static let maxMasterVolume: Double = 1.0`.
+   - **Finding:** `MixerView` bound the Master Output `Slider` to `AppConstants.minMasterVolume...AppConstants.maxMasterVolume`, which were missing from `Shared/AppConstants.swift`.
+   - **Fix (`Shared/AppConstants.swift`):** Defined `public static let minMasterVolume: Double = 0.0` and `public static let maxMasterVolume: Double = 1.0`.
 
 2. **Unlabeled `Slider` `onEditingChanged:` Closure (`App/Sources/UI/Screens/Timer/SleepTimerView.swift`)**
-   - **Finding:** Custom duration `Slider(value:in:step:)` used an unlabeled trailing closure `{ editing in ... }`, which SwiftUI binds to `label:` (`() -> Label`) rather than `onEditingChanged: ((Bool) -> Void)`.
-   - **Fix (`SleepTimerView.swift`):** Switched to explicit `onEditingChanged: { editing in ... }` parameter label.
+   - **Finding:** Custom duration `Slider(value:in:step:)` used an unlabeled trailing closure `{ editing in ... }`, which binds to `label:` rather than `onEditingChanged:`.
+   - **Fix (`SleepTimerView.swift`):** Switched to explicit `onEditingChanged: { editing in ... }`.
 
 ---
 
-### P1 — High-Priority Concurrency, Audio Lifecycle & State Fixes
+### P1 — Audio Engine, Concurrency, StoreKit 2, Localization & Lifecycle Fixes
 
-1. **`AVAudioEngine` Node Detach Cleanup & Audio Interruption State (`App/Sources/Core/Services/SleepAudioEngine.swift`)**
-   - **Finding:** In `startAudioEngineIfNeeded()`, `self.sourceNode` remained pointing at the old node if `engine.start()` threw, and a newly attached/connected `AVAudioSourceNode` was not detached on startup failure. In `handleAudioInterruption`, `wasPlayingBeforeInterruption` was only cleared if `.shouldResume` was present.
-   - **Fix (`SleepAudioEngine.swift`):** Cleared `self.sourceNode = nil` immediately after detaching `existingNode`, wrapped `engine.prepare()` + `try engine.start()` in `do/catch` calling `engine.detach(node)` on error, cleared `wasPlayingBeforeInterruption = false` unconditionally inside `.ended` and in `play()`.
+1. **`AVAudioEngine` Node Detach Cleanup, Fade-In Envelope Start & Fallback Stop Deadline (`App/Sources/Core/Services/SleepAudioEngine.swift`)**
+   - **Finding:**
+     - In `startAudioEngineIfNeeded()`, `self.sourceNode` needed immediate clearing after detaching `existingNode` and `do/catch` detach cleanup if `engine.start()` failed.
+     - In `handleAudioInterruption`, `wasPlayingBeforeInterruption` needed unconditional clearing in `.ended` and `play()`.
+     - When starting from idle (`!isPlaying && !isFadingOut`) immediately after `stopImmediate()`, `scheduleFade(from: nil, ...)` could read a stale `dspBank.currentEnvelopeGain` if no render callback had run yet.
+     - If CoreAudio failed to start or stalled during `pauseWithFade` / timer fade-out, `advanceTimerTick` waited exclusively on `telemetry.completedFadeStopEpoch`, leaving `isFadingOut` stuck `true`.
+   - **Fix (`SleepAudioEngine.swift`):**
+     - Cleared `self.sourceNode = nil` immediately after detaching `existingNode`, wrapped `engine.prepare()` + `try engine.start()` in `do/catch` to detach `node` on error, and cleared `wasPlayingBeforeInterruption = false` unconditionally in `.ended` and `play()`.
+     - Passed `from: wasIdle ? 0.0 : nil` in `play()` so idle starts fade in cleanly from `0.0` while mid-fade resumes ramp smoothly from the current envelope.
+     - Added `fadeStopDeadline` in `pauseWithFade` and timer auto-fade so `advanceTimerTick(now:)` completes stop cleanly after `rampDuration + 0.5s` if render telemetry stalls, while preserving `fadeStopIsNaturalCompletion` if a route change interrupts an active natural timer fade-out.
 
-2. **Active Mix Reference Cleanup on Custom Mix Deletion (`App/Sources/UI/Screens/Presets/PresetsView.swift`, `App/Sources/UI/Screens/Settings/SettingsView.swift`)**
-   - **Finding:** Deleting a custom mix left `audioEngine.activeMixID` pointing to the deleted `SavedSoundMix` UUID if it had been active.
-   - **Fix (`PresetsView.swift`, `SettingsView.swift`):** Added `if audioEngine.activeMixID == mix.id { audioEngine.activeMixID = nil }` before deleting custom mixes.
+2. **StoreKit 2 Reload Gate & Error State Cleanup (`App/Sources/Core/Services/HDStoreManager.swift`, `App/Sources/UI/Screens/Paywall/PaywallView.swift`)**
+   - **Finding:** `PaywallView.task` checked `if storeManager.packages.isEmpty`, which was always `false` because `HDStoreManager.init()` seeds `deterministicFallbackPackages()`. Thus, if launch `loadProducts()` failed while offline, opening Paywall later would not retry `Product.products(for:)`. Also, `restorePurchases()` could leave stale `errorMessage` if entitlement verification succeeded.
+   - **Fix (`HDStoreManager.swift`, `PaywallView.swift`):** Added `hasLoadedStoreProducts` flag, updated `PaywallView.task` to check `if !storeManager.hasLoadedStoreProducts`, cleared `errorMessage` when `restorePurchases()` restores `isPro`, and cleared `statusBanner = nil` before purchase/restore attempts.
 
-3. **Invalid SF Symbol Name `"checkmark.moon.fill"` & iOS 17 Symbol Safety (`App/Sources/UI/Screens/Timer/SleepTimerView.swift`, `Shared/SoundEnums.swift`)**
-   - **Finding:** `"checkmark.moon.fill"` is not a valid Apple SF Symbol.
-   - **Fix:** Replaced with `"checkmark.circle.fill"`, and normalized `PresetCategory` symbols to universal `"moon.zzz.fill"` and `"waveform.path.ecg"`.
+3. **Active Mix Reference Cleanup & Built-In Preset Live Re-Localization (`PresetsView.swift`, `SettingsView.swift`, `PresetCatalogSeeder.swift`, `SleepAudioEngine.swift`, `WhiteNoiseApp.swift`)**
+   - **Finding:** Deleting an active custom mix left `audioEngine.activeMixID` pointing to a deleted UUID; additionally, switching app language live did not update `SleepAudioEngine.activeMixTitle` or built-in preset titles/subtitles stored in SwiftData.
+   - **Fix:** Cleared `activeMixID` on custom mix deletion, added `PresetCatalogSeeder.refreshBuiltInPresetLocalizations(into:locale:)` (sharing `builtInSpecs(locale:)` with `seedBuiltInPresetsIfNeeded` without modifying user custom mixes) and `SleepAudioEngine.refreshLocalizedActiveMixTitleIfNeeded(locale:modelContext:)`, wired into both `LanguagePickerView` and `WhiteNoiseApp.onChange(of: preferences.selectedLanguageCode)`.
 
-4. **SwiftData `#Predicate` Negation & View Helper `@MainActor` Isolation (`SaveMixSheetView.swift`, `SettingsView.swift`, `MixerView.swift`, `PresetsView.swift`, `SleepTimerView.swift`, `UIHelpers.swift`)**
-   - **Finding:** Under `SWIFT_VERSION = 5.0` / iOS 17 SDK, `View` isolates `body` rather than helper methods to `@MainActor`.
-   - **Fix:** Annotated `@MainActor` explicitly on view helper methods (`saveMix()`, `runExport()`, `cleanupTempShareFile()`, `handleJSONImport()`, `deleteUserData()`, `isPresetSelected()`, `categoryFilterPill()`, `filterChip()`, `presetCard()`), set `Task { @MainActor in ... }` in `HDSyncService.syncAll`, and normalized `#Predicate<SavedSoundMix> { $0.isBuiltInPreset == false }`.
+4. **23-Language Live Localization & Unlocalized Formatting Fixes (`Shared/L10n.swift`, `LanguagePickerView.swift`, `SleepTimerSession.swift`, `SleepTimerView.swift`, `MixerView.swift`, `QuickSoundscapeWidget.swift`)**
+   - **Finding:** Expanded from 2 locales (`en`, `vi`) to Kanso's full 24-entry selector (`system` + 23 locales) with `storageKey = "hushdrift.selectedLanguageCode"`, default `"system"`, and `"no" -> "nb"` fallback. Audit also found unlocalized `SleepTimerSession.formatDuration` (`%dh %02dm`, `%dm %02ds`, `s`), `SleepTimerView` `startedAt.formatted(date:time:)` ignoring `@Environment(\.locale)`, `MixerView` `eqBandSlider` `String(format:)` ignoring `locale`, and `QuickSoundscapeWidget` line 290 hardcoded `Text("min")`.
+   - **Fix:** Added searchable `LanguagePickerView.swift` routing all UI text through `L10n.tr(..., locale: locale)` and wired it into `SettingsView.swift`. Localized `SleepTimerSession.formatDuration(_:locale:)`, passed `locale` to `Date.FormatStyle` in `SleepTimerView.swift` and `String(format:locale:)` in `MixerView.swift`, and routed `QuickSoundscapeWidget`'s `"min"` unit through `L10n.tr("min", locale: activeLocale)`.
 
-5. **Natural vs. Manual Timer Fade Completion Flag (`App/Sources/Core/Services/SleepAudioEngine.swift`)**
-   - **Finding:** Distinguishing natural sleep-timer completion from manual `pauseWithFade(...)` solely by `timerRemainingSeconds <= 0.5` could misclassify near-end manual pauses or minor audio/wall-clock skew.
-   - **Fix:** Added explicit `fadeStopIsNaturalCompletion` flag set cleanly at fade trigger time and cleared on timer reset/extension or immediate stop.
+5. **Temp Export Cleanup, Accessibility & Swift 5.0 `@MainActor` Hardening (`SettingsView.swift`, `UIHelpers.swift`, `MixerView.swift`, `PresetsView.swift`, `OnboardingFlowView.swift`, `ThemeColors.swift`, `Typography.swift`)**
+   - **Fix:** Added pre-export `cleanupTempShareFile()` in `SettingsView.runExport`, extracted shared `LocalAudioPrivacySheetView` into `UIHelpers.swift`, annotated `@MainActor` explicitly on view helpers, added VoiceOver `.accessibilityLabel` to all icon-only buttons, respected `@Environment(\.accessibilityReduceMotion)` in `MixerView` and `OnboardingFlowView`, adopted Dynamic Type relative fonts, and supported high-contrast traits in `ThemeColors`.
 
 ---
 
-## Architecture & Thread-Safety Checks Verified
+## Architecture & Concurrency Verification
 
 - **Real-Time `AVAudioEngine` + `AVAudioSourceNode` Safety (`ProceduralSoundDSP.swift`, `SleepAudioEngine.swift`):**
-  - `AudioRenderController` (`@unchecked Sendable`) uses `FixedSixLayers<RenderLayerControl>` stack-only value storage (zero heap allocations and zero ARC retains/releases on the CoreAudio render thread) and never touches `@MainActor` state inside the `AVAudioSourceNode` render callback.
-  - Synthesizes all 9 procedural channels (White Noise, 16-row Voss-McCartney Pink Noise, Brown Noise, Green Noise, Box Fan, Steady Rain, Ocean Surf, Cabin Drone, Womb & Heartbeat), per-channel stereo 3-band RBJ Biquad EQ, sample-accurate S-curve/linear fade envelopes, and `tanh` soft-limiting.
-  - `AVAudioSession` configured with `.playback` (`UIBackgroundModes: ["audio"]` in `App/Info.plist`) plus `interruptionNotification`, `routeChangeNotification`, `AVAudioEngineConfigurationChange`, `MPNowPlayingInfoCenter`, and `MPRemoteCommandCenter` bridged via `Task { @MainActor [weak self] in ... }`.
-- **SwiftData, StoreKit 2, Backup & WidgetKit:**
-  - `SavedSoundMix` and `SleepTimerSession` provide defaults on all stored attributes; `SoundBackupService` uses per-call `ISO8601DateFormatter` instances, UUID deduplication across containers, and RFC-4180 CSV formula-injection escaping (`=,+,-,@,\t,\r` raw and whitespace-trimmed).
-  - `HDStoreManager` checks `Transaction.currentEntitlements` (`revocationDate == nil` + expiration check), listens to `Transaction.updates`, and runs `AppStore.sync()` on restore (`pro_lifetime_v1` `$9.99` / `pro_annual_v1` `$4.99`).
-  - `OnboardingFlowView` mutates `preferences.hasCompletedOnboarding = true` strictly after async setup awaits complete.
+  - `AudioRenderController` (`@unchecked Sendable`) uses `FixedSixLayers<RenderLayerControl>` stack-only value storage (zero heap allocations or ARC traffic on the stereo CoreAudio render thread) and never accesses `@MainActor` state inside the `AVAudioSourceNode` render callback.
+  - `AVAudioSession` configured with `.playback` (`UIBackgroundModes: ["audio"]`), handling `interruptionNotification`, `routeChangeNotification` (gentle pause on headphone disconnect), `AVAudioEngineConfigurationChange`, `MPNowPlayingInfoCenter`, and `MPRemoteCommandCenter` bridged via `Task { @MainActor [weak self] in ... }`.
+- **WidgetKit Isolation (`WidgetExtension/Sources/`):**
+  - `QuickSoundscapeWidget.swift` and `WhiteNoiseWidgetBundle.swift` import only `SwiftUI` and `WidgetKit` (plus `Shared/` symbols; zero `Core/` or `SwiftData` references) and render `Color.clear` inside `.containerBackground(for: .widget)` for `.accessoryCircular` and `.accessoryRectangular`.
+- **SwiftData & Backup Safety (`SavedSoundMix.swift`, `SleepTimerSession.swift`, `SoundBackupService.swift`):**
+  - All `@Model` attributes have default values; `SoundBackupService` uses per-call `ISO8601DateFormatter` instances, UUID deduplication across containers, `isFinite` guards on numeric fields, and RFC-4180 CSV formula-injection escaping (`=`, `+`, `-`, `@`, `\t`, `\r` raw and whitespace/newline-trimmed).
 
 ---
 
-## Static Verification Checklist (Post-Final-Edit)
+## Static Verification Summary (Post-Final-Edit, Linux)
 
-Verified via `python3` on Ubuntu Linux after all edits (**0 errors**):
-- **JSON & Assets (`6` JSON, `3` PNG):** `Localizable.xcstrings`, `InfoPlist.xcstrings`, `Configuration.storekit`, `Assets.xcassets/Contents.json`, `AccentColor.colorset/Contents.json`, `AppIcon.appiconset/Contents.json`, and 3 `1024x1024` PNG icons (`AppIcon-Light-1024.png`, `AppIcon-Dark-1024.png`, `AppIcon-Tinted-1024.png`).
-- **XML & Project Config (`4` XML/plist + `<Scheme>` heredoc):** `App/Info.plist`, `App/WhiteNoise.entitlements`, `WidgetExtension/Info.plist`, `WidgetExtension/WidgetExtension.entitlements`, and `WhiteNoise.xcscheme` heredoc in `scripts/generate_project.rb`.
-- **Swift Delimiters & Static Cross-References (`32` `.swift` files):** Comment/string/interpolation-aware `{}`/`()`/`[]` balance across `4` `Shared/`, `8` `Core/`, `14` `UI/`, `2` `WidgetExtension/`, and `4` `Tests/` files; all `AppConstants.*`, `ThemeColors.*`, `AppTypography.*`, `SleepTimeFormatting.*` static member references verified defined; `0` `Dictionary(uniqueKeysWithValues:)`, `0` `String(localized:)` outside `Shared/L10n.swift`, `0` `TODO`/`FIXME`, `0` 1-arg `.onChange` calls, strict Widget isolation (`Shared/` only, `Color.clear` for `.accessoryCircular`/`.accessoryRectangular`), consistent HelpfulBench IDs (`com.helpfulbench.whitenoise`, `com.helpfulbench.whitenoise.widgets`, `com.helpfulbench.whitenoise.tests`, `group.com.helpfulbench.whitenoise`, `hushdrift`, `9S62582432`, `pro_lifetime_v1`, `pro_annual_v1`, `WhiteNoise.xcodeproj`).
-- **Localization (`226` keys / `264` calls):** 100% EN+VI coverage, non-empty UTF-8 strings, `0` unused/missing keys, and 100% matching format specifiers & argument counts.
+- **Swift Delimiters & Code Rules (`33` `.swift` files):** 100% balanced `{}`/`()`/`[]` outside comments/strings; `0` `Dictionary(uniqueKeysWithValues:)`, `0` `String(localized:)` outside `Shared/L10n.swift`, `0` 1-arg `.onChange`, `0` `TODO`/`FIXME`, `0` legacy non-HelpfulBench / `com.example` bundle ID references.
+- **Localization (`App/Resources/Localizable.xcstrings` & `App/Resources/InfoPlist.xcstrings`):** `246` `L10n.tr` keys in `Localizable.xcstrings` + `CFBundleDisplayName` in `InfoPlist.xcstrings` verified 100% translated across all `23` locales (`0` missing, `0` unused, `100%` format specifier parity).
+- **Project & Compliance Checks:** `WhiteNoise.xcodeproj/project.pbxproj` (`148` objects, `24` `knownRegions`, `SWIFT_VERSION = 5.0`, `IPHONEOS_DEPLOYMENT_TARGET = 17.0`, `DEVELOPMENT_TEAM = 9S62582432`, `LanguagePickerView.swift` + App/Widget `PrivacyInfo.xcprivacy` in respective build phases) and `scripts/generate_project.rb` match; `validate-privacy-manifest.py` exits `0`; `accessibility-audit.py` reports `critical=0 high=0 medium=0 low=9`; `app-store-compliance-guard.sh` reports **`CLEAR.`** (`critical=0 high=1 medium=2`).

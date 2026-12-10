@@ -16,16 +16,17 @@ public final class TimeClockManager {
     public init() {}
 
     public var clockState: ShiftClockState {
-        guard let activeShift, !activeShift.isCompleted else { return .idle }
+        guard let activeShift, !activeShift.isDeleted, !activeShift.isCompleted else { return .idle }
         return activeShift.isOnBreak ? .onBreak : .clockedIn
     }
 
     public var activeBreak: BreakInterval? {
-        activeShift?.activeBreak
+        guard let activeShift, !activeShift.isDeleted else { return nil }
+        return activeShift.activeBreak
     }
 
     public func currentWorkedSeconds(for job: JobProfile? = nil) -> TimeInterval {
-        guard let shift = activeShift else { return 0 }
+        guard let shift = activeShift, !shift.isDeleted else { return 0 }
         let resolvedJob = job ?? shift.job
         let jobConfig = resolvedJob.map(PayrollJobConfig.init(from:)) ?? PayrollJobConfig()
         let input = PayrollShiftInput(from: shift)
@@ -33,7 +34,7 @@ public final class TimeClockManager {
     }
 
     public func currentBreakSeconds() -> TimeInterval {
-        guard let shift = activeShift else { return 0 }
+        guard let shift = activeShift, !shift.isDeleted else { return 0 }
         if let active = shift.activeBreak {
             return active.durationSeconds(at: now)
         }
@@ -41,7 +42,7 @@ public final class TimeClockManager {
     }
 
     public func totalUnpaidBreakSecondsSoFar(for job: JobProfile? = nil) -> TimeInterval {
-        guard let shift = activeShift else { return 0 }
+        guard let shift = activeShift, !shift.isDeleted else { return 0 }
         let resolvedJob = job ?? shift.job
         let jobConfig = resolvedJob.map(PayrollJobConfig.init(from:)) ?? PayrollJobConfig()
         let input = PayrollShiftInput(from: shift)
@@ -49,7 +50,7 @@ public final class TimeClockManager {
     }
 
     public func currentEstimatedPay(for job: JobProfile? = nil) -> Double {
-        guard let shift = activeShift else { return 0 }
+        guard let shift = activeShift, !shift.isDeleted else { return 0 }
         let resolvedJob = job ?? shift.job
         let jobConfig = resolvedJob.map(PayrollJobConfig.init(from:)) ?? PayrollJobConfig()
         let rate = shift.hourlyRateOverride ?? jobConfig.hourlyRate
@@ -62,7 +63,7 @@ public final class TimeClockManager {
             predicate: #Predicate<WorkShift> { !$0.isCompleted },
             sortBy: [SortDescriptor(\.clockInAt, order: .reverse)]
         )
-        let activeShifts = (try? context.fetch(descriptor)) ?? []
+        let activeShifts = ((try? context.fetch(descriptor)) ?? []).filter { !$0.isDeleted }
         activeShift = activeShifts.first
         now = Date()
         if activeShift != nil {
@@ -79,7 +80,7 @@ public final class TimeClockManager {
         at timestamp: Date = Date(),
         preferences: AppPreferences = .shared
     ) -> WorkShift {
-        if let existing = activeShift, !existing.isCompleted {
+        if let existing = activeShift, !existing.isDeleted, !existing.isCompleted {
             return existing
         }
 
@@ -103,7 +104,8 @@ public final class TimeClockManager {
         GeofenceReminderService.shared.scheduleLongShiftReminder(
             jobName: job.name,
             afterHours: preferences.longShiftReminderHours,
-            enabled: preferences.clockRemindersEnabled
+            enabled: preferences.clockRemindersEnabled,
+            locale: preferences.effectiveLocale
         )
         return shift
     }
@@ -113,9 +115,10 @@ public final class TimeClockManager {
         isPaid: Bool = false,
         label: String = "",
         in context: ModelContext,
-        at timestamp: Date = Date()
+        at timestamp: Date = Date(),
+        locale: Locale = L10n.activeLocale
     ) -> BreakInterval? {
-        guard let shift = activeShift, !shift.isCompleted else { return nil }
+        guard let shift = activeShift, !shift.isDeleted, !shift.isCompleted else { return nil }
         if let existingBreak = shift.activeBreak {
             return existingBreak
         }
@@ -126,7 +129,7 @@ public final class TimeClockManager {
             startedAt: max(shift.clockInAt, timestamp),
             endedAt: nil,
             isPaid: isPaid,
-            label: cleanLabel.isEmpty ? L10n.tr("Meal / Rest Break") : cleanLabel,
+            label: cleanLabel.isEmpty ? L10n.tr("Meal / Rest Break", locale: locale) : cleanLabel,
             shift: shift
         )
         context.insert(interval)
@@ -140,7 +143,7 @@ public final class TimeClockManager {
         in context: ModelContext,
         at timestamp: Date = Date()
     ) {
-        guard let shift = activeShift, let openBreak = shift.activeBreak else { return }
+        guard let shift = activeShift, !shift.isDeleted, let openBreak = shift.activeBreak else { return }
         openBreak.endedAt = max(openBreak.startedAt, timestamp)
         try? context.save()
         now = timestamp
@@ -156,7 +159,11 @@ public final class TimeClockManager {
         in context: ModelContext,
         at timestamp: Date = Date()
     ) -> WorkShift? {
-        guard let shift = activeShift else { return nil }
+        guard let shift = activeShift, !shift.isDeleted else {
+            activeShift = nil
+            stopTicker()
+            return nil
+        }
         let safeEnd = max(shift.clockInAt, timestamp)
 
         if let openBreak = shift.activeBreak {
@@ -165,8 +172,8 @@ public final class TimeClockManager {
 
         shift.clockOutAt = safeEnd
         shift.isCompleted = true
-        shift.tipsAmount = max(0.0, tipsAmount)
-        shift.bonusAmount = max(0.0, bonusAmount)
+        shift.tipsAmount = max(0.0, tipsAmount.isFinite ? tipsAmount : 0.0)
+        shift.bonusAmount = max(0.0, bonusAmount.isFinite ? bonusAmount : 0.0)
         shift.manualUnpaidBreakMinutes = max(0, manualUnpaidBreakMinutes)
         shift.notes = notes.trimmingCharacters(in: .whitespacesAndNewlines)
         shift.tagsCSV = tagsCSV.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -181,8 +188,10 @@ public final class TimeClockManager {
 
     public func discardActiveShift(in context: ModelContext) {
         guard let shift = activeShift else { return }
-        context.delete(shift)
-        try? context.save()
+        if !shift.isDeleted {
+            context.delete(shift)
+            try? context.save()
+        }
         activeShift = nil
         stopTicker()
         GeofenceReminderService.shared.cancelLongShiftReminder()
@@ -191,9 +200,10 @@ public final class TimeClockManager {
     private func startTickerIfNeeded() {
         guard tickerTask == nil else { return }
         tickerTask = Task { @MainActor [weak self] in
+            defer { self?.tickerTask = nil }
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(1))
-                guard !Task.isCancelled, let self, self.activeShift != nil else { break }
+                guard !Task.isCancelled, let self, let shift = self.activeShift, !shift.isDeleted, !shift.isCompleted else { break }
                 self.now = Date()
             }
         }

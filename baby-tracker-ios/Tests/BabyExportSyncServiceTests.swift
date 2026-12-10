@@ -179,7 +179,9 @@ final class BabyExportSyncServiceTests: XCTestCase {
 
         let document = try XCTUnwrap(PDFDocument(data: pdfData))
         XCTAssertGreaterThanOrEqual(document.pageCount, 1)
-        XCTAssertTrue((document.string ?? "").contains("CribNote"))
-        XCTAssertTrue((document.string ?? "").contains("Maya"))
+        let text = document.string ?? ""
+        XCTAssertTrue(text.contains("CribNote"))
+        XCTAssertTrue(text.contains("Maya"))
+        XCTAssertTrue(text.contains("not medical advice"))
     }
 }

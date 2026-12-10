@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 public struct OnboardingFlowView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
@@ -46,8 +47,12 @@ public struct OnboardingFlowView: View {
                     if currentPage < 2 {
                         Button {
                             HapticEngine.impact(.light)
-                            withAnimation {
+                            if reduceMotion {
                                 currentPage += 1
+                            } else {
+                                withAnimation {
+                                    currentPage += 1
+                                }
                             }
                         } label: {
                             Text(L10n.tr("Continue", locale: locale))
@@ -108,7 +113,8 @@ public struct OnboardingFlowView: View {
                     .fill(ThemeColors.brandPrimary.opacity(0.18))
                     .frame(width: 120, height: 120)
                 Image(systemName: "moon.stars.fill")
-                    .font(.system(size: 56, weight: .semibold))
+                    .font(.largeTitle.weight(.semibold))
+                    .imageScale(.large)
                     .foregroundStyle(ThemeColors.brandPrimary)
             }
 
@@ -152,7 +158,11 @@ public struct OnboardingFlowView: View {
                 icon: "checkmark.seal.fill",
                 color: ThemeColors.statusWarning,
                 title: L10n.tr("Pay Once. Never Lose Your Unlock.", locale: locale),
-                detail: L10n.tr("Optional $9.99 Lifetime unlock (or $4.99/yr) verified natively via StoreKit 2 with zero server license checks.", locale: locale)
+                detail: L10n.tr(
+                    "Optional %@ Lifetime unlock (or %@/yr) verified natively via StoreKit 2 with zero server license checks.",
+                    locale: locale,
+                    arguments: [storeManager.lifetimePriceDisplay, storeManager.annualPriceDisplay]
+                )
             )
             Spacer()
         }
@@ -167,7 +177,8 @@ public struct OnboardingFlowView: View {
                     .fill(ThemeColors.statusActive.opacity(0.16))
                     .frame(width: 112, height: 112)
                 Image(systemName: "airplane.circle.fill")
-                    .font(.system(size: 52, weight: .semibold))
+                    .font(.largeTitle.weight(.semibold))
+                    .imageScale(.large)
                     .foregroundStyle(ThemeColors.statusActive)
             }
 

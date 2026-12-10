@@ -297,10 +297,11 @@ public final class VaultAuthService {
     public func authenticateWithBiometrics(reason: String? = nil) async -> Bool {
         guard !isAuthenticatingBiometrics else { return false }
         guard remainingCooldownSeconds == 0 else { return false }
-        guard let bioKeyData = try? keychain.getData(forAccount: KeychainAccounts.primaryBiometricKey),
+        guard var bioKeyData = try? keychain.getData(forAccount: KeychainAccounts.primaryBiometricKey),
               bioKeyData.count == AppConstants.masterKeyByteCount else {
             return false
         }
+        defer { bioKeyData.resetBytes(in: bioKeyData.startIndex..<bioKeyData.endIndex) }
 
         isAuthenticatingBiometrics = true
         biometricErrorMessage = nil
@@ -428,7 +429,8 @@ public final class VaultAuthService {
     }
 
     private func storeBiometricMasterKey(_ masterKey: SymmetricKey) throws {
-        let rawData = masterKey.withUnsafeBytes { Data($0) }
+        var rawData = masterKey.withUnsafeBytes { Data($0) }
+        defer { rawData.resetBytes(in: rawData.startIndex..<rawData.endIndex) }
         try keychain.setData(rawData, forAccount: KeychainAccounts.primaryBiometricKey)
     }
 }

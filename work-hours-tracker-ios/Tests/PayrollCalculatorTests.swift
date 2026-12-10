@@ -179,4 +179,67 @@ final class PayrollCalculatorTests: XCTestCase {
         XCTAssertEqual(summary.estimatedTax, 266.0, accuracy: 1e-4)
         XCTAssertEqual(summary.estimatedNetPay, 1184.0, accuracy: 1e-4)
     }
+
+    func testSemiMonthlyMidWeekWeeklyOvertimeBoundary() {
+        let job = PayrollJobConfig(
+            hourlyRate: 20.0,
+            overtimeMode: .weeklyOnly,
+            weeklyOvertimeThresholdHours: 40.0,
+            overtimeMultiplier: 1.5,
+            payPeriodFrequency: .semiMonthly,
+            payPeriodStartWeekday: .monday,
+            federalTaxPercent: 0.0,
+            stateTaxPercent: 0.0,
+            payrollTaxPercent: 0.0
+        )
+
+        // Workweek Mon Dec 14 .. Fri Dec 18, 2026 straddles the Dec 15 / Dec 16 semi-monthly cutoff:
+        // Mon 14 (10h) + Tue 15 (10h) fall in Dec 1-15 -> 20h weekly regular consumed.
+        // Wed 16 (10h) + Thu 17 (10h) + Fri 18 (8h) fall in Dec 16-31 -> Wed+Thu complete 40h regular,
+        // so all 8h on Fri Dec 18 must accrue as 1.5x weekly overtime inside the Dec 16-31 window.
+        let shifts = [
+            PayrollShiftInput(clockInAt: makeUTCDate(year: 2026, month: 12, day: 14, hour: 8), clockOutAt: makeUTCDate(year: 2026, month: 12, day: 14, hour: 18)),
+            PayrollShiftInput(clockInAt: makeUTCDate(year: 2026, month: 12, day: 15, hour: 8), clockOutAt: makeUTCDate(year: 2026, month: 12, day: 15, hour: 18)),
+            PayrollShiftInput(clockInAt: makeUTCDate(year: 2026, month: 12, day: 16, hour: 8), clockOutAt: makeUTCDate(year: 2026, month: 12, day: 16, hour: 18)),
+            PayrollShiftInput(clockInAt: makeUTCDate(year: 2026, month: 12, day: 17, hour: 8), clockOutAt: makeUTCDate(year: 2026, month: 12, day: 17, hour: 18)),
+            PayrollShiftInput(clockInAt: makeUTCDate(year: 2026, month: 12, day: 18, hour: 8), clockOutAt: makeUTCDate(year: 2026, month: 12, day: 18, hour: 16))
+        ]
+
+        let firstHalfWindow = PayrollCalculator.payPeriodRange(
+            for: makeUTCDate(year: 2026, month: 12, day: 15),
+            frequency: .semiMonthly,
+            startWeekday: .monday,
+            calendar: utcCalendar
+        )
+        let firstHalfSummary = PayrollCalculator.calculatePayroll(
+            shifts: shifts,
+            job: job,
+            window: firstHalfWindow,
+            splitOvernightAtMidnight: true,
+            calendar: utcCalendar
+        )
+        XCTAssertEqual(firstHalfSummary.totalWorkedHours, 20.0, accuracy: 1e-4)
+        XCTAssertEqual(firstHalfSummary.regularHours, 20.0, accuracy: 1e-4)
+        XCTAssertEqual(firstHalfSummary.overtime15Hours, 0.0, accuracy: 1e-4)
+        XCTAssertEqual(firstHalfSummary.grossPay, 400.0, accuracy: 1e-4)
+
+        let secondHalfWindow = PayrollCalculator.payPeriodRange(
+            for: makeUTCDate(year: 2026, month: 12, day: 16),
+            frequency: .semiMonthly,
+            startWeekday: .monday,
+            calendar: utcCalendar
+        )
+        let secondHalfSummary = PayrollCalculator.calculatePayroll(
+            shifts: shifts,
+            job: job,
+            window: secondHalfWindow,
+            splitOvernightAtMidnight: true,
+            calendar: utcCalendar
+        )
+        XCTAssertEqual(secondHalfSummary.totalWorkedHours, 28.0, accuracy: 1e-4)
+        XCTAssertEqual(secondHalfSummary.regularHours, 20.0, accuracy: 1e-4)
+        XCTAssertEqual(secondHalfSummary.overtime15Hours, 8.0, accuracy: 1e-4)
+        XCTAssertEqual(secondHalfSummary.doubleTime20Hours, 0.0, accuracy: 1e-4)
+        XCTAssertEqual(secondHalfSummary.grossPay, 640.0, accuracy: 1e-4)
+    }
 }

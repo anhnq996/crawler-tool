@@ -11,6 +11,7 @@ public struct PaywallView: View {
 
     @State private var selectedProductID: String = AppConstants.lifetimeProductID
     @State private var activeSafariURL: URL? = nil
+    @State private var showPrivacySheet: Bool = false
     @State private var statusBanner: String? = nil
 
     public init() {}
@@ -48,10 +49,13 @@ public struct PaywallView: View {
                 }
             }
             .task {
-                if storeManager.packages.isEmpty {
+                if !storeManager.hasLoadedProducts {
                     await storeManager.loadProducts()
                 }
-                storeManager.refreshLocalizedCopy()
+                storeManager.refreshLocalizedCopy(locale: preferences.effectiveLocale)
+            }
+            .sheet(isPresented: $showPrivacySheet) {
+                LocalPrivacySheetView()
             }
             .sheet(isPresented: Binding(
                 get: { activeSafariURL != nil },
@@ -71,7 +75,7 @@ public struct PaywallView: View {
                     .fill(ThemeColors.brandPrimary.opacity(0.16))
                     .frame(width: 72, height: 72)
                 Image(systemName: "briefcase.fill")
-                    .font(.system(size: 30, weight: .bold))
+                    .font(.title.weight(.bold))
                     .foregroundStyle(ThemeColors.brandPrimary)
             }
 
@@ -161,7 +165,7 @@ public struct PaywallView: View {
                                     .foregroundStyle(ThemeColors.textPrimary)
                                 if let badge = pkg.badgeText {
                                     Text(badge)
-                                        .font(.system(size: 11, weight: .bold, design: .rounded))
+                                        .font(.caption2.weight(.bold))
                                         .padding(.horizontal, 8)
                                         .padding(.vertical, 3)
                                         .background(ThemeColors.brandPrimary.opacity(0.18), in: Capsule())
@@ -175,9 +179,14 @@ public struct PaywallView: View {
 
                         Spacer()
 
-                        Text(pkg.localizedPriceString)
-                            .font(.system(.title3, design: .rounded).weight(.bold))
-                            .foregroundStyle(ThemeColors.textPrimary)
+                        VStack(alignment: .trailing, spacing: 2) {
+                            Text(pkg.localizedPriceString)
+                                .font(.system(.title3, design: .rounded).weight(.bold))
+                                .foregroundStyle(ThemeColors.textPrimary)
+                            Text(pkg.isLifetime ? L10n.tr("One-time", locale: locale) : L10n.tr("Per year", locale: locale))
+                                .font(.caption2.weight(.medium))
+                                .foregroundStyle(ThemeColors.textSecondary)
+                        }
                     }
                     .padding(16)
                     .background(
@@ -208,6 +217,7 @@ public struct PaywallView: View {
 
             Button {
                 guard let pkg = selectedPackage else { return }
+                statusBanner = nil
                 HapticEngine.impact(.medium)
                 Task { @MainActor in
                     let success = await storeManager.purchase(pkg)
@@ -241,6 +251,7 @@ public struct PaywallView: View {
             .disabled(storeManager.isLoading)
 
             Button {
+                statusBanner = nil
                 HapticEngine.impact(.light)
                 Task { @MainActor in
                     let restored = await storeManager.restorePurchases()
@@ -269,16 +280,41 @@ public struct PaywallView: View {
         }
     }
 
+    private var annualPackage: SLPaywallPackage? {
+        storeManager.packages.first(where: { !$0.isLifetime })
+    }
+
     private var legalSection: some View {
         VStack(spacing: 8) {
-            Text(L10n.tr("Payment is charged to your Apple ID at confirmation. Lifetime Pro ($12.99) is a one-time non-consumable purchase verified via StoreKit 2 and eligible for Family Sharing. Annual Pro ($5.99/yr) renews unless canceled 24 hours before renewal.", locale: locale))
+            if let pkg = selectedPackage, pkg.isLifetime {
+                Text(
+                    L10n.tr(
+                        "%@ (%@) is a one-time non-consumable purchase charged to your Apple Account at confirmation, verified via StoreKit 2, and eligible for Family Sharing with no recurring subscription charges.",
+                        locale: locale,
+                        arguments: [pkg.localizedTitle, pkg.localizedPriceString]
+                    )
+                )
                 .font(.caption2)
                 .foregroundStyle(ThemeColors.textSecondary)
                 .multilineTextAlignment(.center)
+            }
+
+            if let annualPkg = annualPackage {
+                Text(
+                    L10n.tr(
+                        "%@ (%@ / 1 year) is charged to your Apple Account at confirmation and automatically renews unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in Apple Account Settings.",
+                        locale: locale,
+                        arguments: [annualPkg.localizedTitle, annualPkg.localizedPriceString]
+                    )
+                )
+                .font(.caption2)
+                .foregroundStyle(ThemeColors.textSecondary)
+                .multilineTextAlignment(.center)
+            }
 
             HStack(spacing: 16) {
                 Button(L10n.tr("Privacy Policy", locale: locale)) {
-                    activeSafariURL = AppConstants.privacyPolicyURL
+                    showPrivacySheet = true
                 }
                 Button(L10n.tr("Terms (EULA)", locale: locale)) {
                     activeSafariURL = AppConstants.appleStandardEULAURL

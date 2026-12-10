@@ -13,26 +13,20 @@ public enum PresetCatalogSeeder {
         UUID(uuidString: "10000000-0000-4000-8000-000000000008")!
     ]
 
-    @MainActor
-    @discardableResult
-    public static func seedBuiltInPresetsIfNeeded(
-        into context: ModelContext,
-        locale: Locale = L10n.activeLocale
-    ) -> Int {
-        let existing = (try? context.fetch(FetchDescriptor<SavedSoundMix>())) ?? []
-        let existingIDs = Set(existing.map(\.id))
+    private typealias BuiltInPresetSpec = (
+        id: UUID,
+        title: String,
+        subtitle: String,
+        category: PresetCategory,
+        masterVolume: Double,
+        timerMinutes: Int,
+        fadeOutSeconds: Double,
+        isProOnly: Bool,
+        layers: [SoundLayerConfig]
+    )
 
-        let specs: [(
-            id: UUID,
-            title: String,
-            subtitle: String,
-            category: PresetCategory,
-            masterVolume: Double,
-            timerMinutes: Int,
-            fadeOutSeconds: Double,
-            isProOnly: Bool,
-            layers: [SoundLayerConfig]
-        )] = [
+    private static func builtInSpecs(locale: Locale) -> [BuiltInPresetSpec] {
+        [
             (
                 builtInPresetIDs[0],
                 L10n.tr("Pure Pink Drift", locale: locale),
@@ -141,6 +135,17 @@ public enum PresetCatalogSeeder {
                 ]
             )
         ]
+    }
+
+    @MainActor
+    @discardableResult
+    public static func seedBuiltInPresetsIfNeeded(
+        into context: ModelContext,
+        locale: Locale = L10n.activeLocale
+    ) -> Int {
+        let existing = (try? context.fetch(FetchDescriptor<SavedSoundMix>())) ?? []
+        let existingIDs = Set(existing.map(\.id))
+        let specs = builtInSpecs(locale: locale)
 
         var inserted = 0
         for (index, spec) in specs.enumerated() where !existingIDs.contains(spec.id) {
@@ -167,6 +172,33 @@ public enum PresetCatalogSeeder {
             try? context.save()
         }
         return inserted
+    }
+
+    @MainActor
+    public static func refreshBuiltInPresetLocalizations(
+        into context: ModelContext,
+        locale: Locale = L10n.activeLocale
+    ) {
+        let existing = (try? context.fetch(FetchDescriptor<SavedSoundMix>())) ?? []
+        guard !existing.isEmpty else { return }
+
+        var specsByID: [UUID: BuiltInPresetSpec] = [:]
+        for spec in builtInSpecs(locale: locale) {
+            specsByID[spec.id] = spec
+        }
+
+        var modified = false
+        for mix in existing where mix.isBuiltInPreset {
+            guard let spec = specsByID[mix.id] else { continue }
+            if mix.title != spec.title || mix.subtitle != spec.subtitle {
+                mix.title = spec.title
+                mix.subtitle = spec.subtitle
+                modified = true
+            }
+        }
+        if modified {
+            try? context.save()
+        }
     }
 
     @MainActor

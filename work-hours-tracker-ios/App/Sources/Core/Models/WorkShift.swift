@@ -48,9 +48,9 @@ public final class WorkShift {
             self.clockOutAt = nil
         }
         self.isCompleted = isCompleted
-        self.tipsAmount = max(0.0, tipsAmount)
-        self.bonusAmount = max(0.0, bonusAmount)
-        self.hourlyRateOverride = hourlyRateOverride.map { max(0.0, $0) }
+        self.tipsAmount = max(0.0, tipsAmount.isFinite ? tipsAmount : 0.0)
+        self.bonusAmount = max(0.0, bonusAmount.isFinite ? bonusAmount : 0.0)
+        self.hourlyRateOverride = hourlyRateOverride.flatMap { $0.isFinite ? max(0.0, $0) : nil }
         self.manualUnpaidBreakMinutes = max(0, manualUnpaidBreakMinutes)
         self.notes = notes.trimmingCharacters(in: .whitespacesAndNewlines)
         self.tagsCSV = tagsCSV.trimmingCharacters(in: .whitespacesAndNewlines)

@@ -191,7 +191,20 @@ public enum PayrollFormatting {
         return String(format: "%02d:%02d:%02d", hours, minutes, secs)
     }
 
-    public static func decimalHours(_ hours: Double) -> String {
-        String(format: "%.2fh", max(0, hours.isFinite ? hours : 0))
+    public static func decimalHours(_ hours: Double, locale: Locale = L10n.activeLocale) -> String {
+        String(format: "%.2fh", locale: locale, max(0, hours.isFinite ? hours : 0))
+    }
+
+    public static func formattedDate(
+        _ date: Date,
+        dateStyle: DateFormatter.Style = .medium,
+        timeStyle: DateFormatter.Style = .none,
+        locale: Locale = L10n.activeLocale
+    ) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = locale
+        formatter.dateStyle = dateStyle
+        formatter.timeStyle = timeStyle
+        return formatter.string(from: date)
     }
 }

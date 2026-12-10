@@ -139,14 +139,14 @@ private struct ShiftSummaryWidgetEntryView: View {
                         Spacer()
                     }
                     Spacer(minLength: 0)
-                    if active.isOnBreak {
+                    if active.isOnBreak && !active.activeBreakIsPaid {
                         Text(PayrollFormatting.durationHM(seconds: active.workedSeconds(at: entry.date)))
-                            .font(.system(size: 24, weight: .bold, design: .rounded))
+                            .font(.system(.title2, design: .rounded).weight(.bold))
                             .monospacedDigit()
                             .foregroundStyle(.white)
                     } else {
                         Text(active.effectiveTimerAnchorDate, style: .timer)
-                            .font(.system(size: 24, weight: .bold, design: .rounded))
+                            .font(.system(.title2, design: .rounded).weight(.bold))
                             .monospacedDigit()
                             .foregroundStyle(.white)
                     }
@@ -166,13 +166,13 @@ private struct ShiftSummaryWidgetEntryView: View {
                             .font(.subheadline.weight(.bold))
                             .foregroundStyle(Color(red: 0.176, green: 0.831, blue: 0.749))
                         Spacer()
-                        Text(PayrollFormatting.decimalHours(snapshot.periodWorkedHours))
+                        Text(PayrollFormatting.decimalHours(snapshot.periodWorkedHours, locale: activeLocale))
                             .font(.caption2.weight(.bold))
                             .foregroundStyle(.white.opacity(0.8))
                     }
                     Spacer(minLength: 0)
                     Text(PayrollFormatting.currency(snapshot.periodGrossPay, currencyCode: snapshot.currencyCode, locale: activeLocale))
-                        .font(.system(size: 23, weight: .bold, design: .rounded))
+                        .font(.system(.title2, design: .rounded).weight(.bold))
                         .monospacedDigit()
                         .foregroundStyle(.white)
                         .lineLimit(1)
@@ -241,7 +241,7 @@ private struct ShiftSummaryWidgetEntryView: View {
                                     }
                                 }
                             } else {
-                                Text("\(PayrollFormatting.currency(snapshot.periodGrossPay, currencyCode: snapshot.currencyCode, locale: activeLocale)) · \(PayrollFormatting.decimalHours(snapshot.periodWorkedHours))")
+                                Text("\(PayrollFormatting.currency(snapshot.periodGrossPay, currencyCode: snapshot.currencyCode, locale: activeLocale)) · \(PayrollFormatting.decimalHours(snapshot.periodWorkedHours, locale: activeLocale))")
                                     .font(.system(.headline, design: .rounded).weight(.bold))
                                     .monospacedDigit()
                                     .foregroundStyle(.white)
@@ -304,13 +304,14 @@ private struct ShiftSummaryWidgetEntryView: View {
             AccessoryWidgetBackground()
             if snapshot.isPro {
                 VStack(spacing: 0) {
-                    Text(String(format: "%.1f", snapshot.periodWorkedHours))
-                        .font(.system(size: 16, weight: .bold, design: .rounded))
+                    Text(String(format: "%.1f", locale: activeLocale, snapshot.periodWorkedHours))
+                        .font(.system(.callout, design: .rounded).weight(.bold))
                         .monospacedDigit()
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
-                    Text("HRS")
-                        .font(.system(size: 9, weight: .bold))
+                    Text(L10n.tr("HRS", locale: activeLocale))
+                        .font(.caption2.weight(.bold))
+                        .minimumScaleFactor(0.7)
                         .opacity(0.8)
                 }
             } else {
@@ -355,7 +356,7 @@ private struct ShiftSummaryWidgetEntryView: View {
                     Label(snapshot.activeJobName ?? AppConstants.appName, systemImage: "banknote")
                         .font(.caption.weight(.bold))
                         .lineLimit(1)
-                    Text("\(PayrollFormatting.decimalHours(snapshot.periodWorkedHours)) · \(PayrollFormatting.currency(snapshot.periodGrossPay, currencyCode: snapshot.currencyCode, locale: activeLocale))")
+                    Text("\(PayrollFormatting.decimalHours(snapshot.periodWorkedHours, locale: activeLocale)) · \(PayrollFormatting.currency(snapshot.periodGrossPay, currencyCode: snapshot.currencyCode, locale: activeLocale))")
                         .font(.caption2.monospacedDigit())
                         .foregroundStyle(.secondary)
                         .lineLimit(1)

@@ -127,6 +127,7 @@ public struct AlbumsView: View {
                     } label: {
                         Image(systemName: "folder.badge.plus")
                     }
+                    .accessibilityLabel(L10n.tr("New Album", locale: locale))
                 }
             }
             .sheet(isPresented: $showCreateAlbumSheet) {
@@ -212,7 +213,7 @@ private struct CreateAlbumSheetView: View {
 
                 Section(L10n.tr("Icon", locale: locale)) {
                     HStack(spacing: 14) {
-                        ForEach(iconOptions, id: \.self) { icon in
+                        ForEach(Array(iconOptions.enumerated()), id: \.element) { index, icon in
                             Button {
                                 selectedIcon = icon
                             } label: {
@@ -232,6 +233,7 @@ private struct CreateAlbumSheetView: View {
                                     )
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel(L10n.tr("Album Icon %lld", locale: locale, arguments: [index + 1]))
                         }
                     }
                 }

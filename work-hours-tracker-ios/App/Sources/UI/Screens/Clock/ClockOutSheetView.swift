@@ -67,7 +67,7 @@ public struct ClockOutSheetView: View {
                                 .fontWeight(.semibold)
                         }
                         LabeledContent(L10n.tr("Clocked In", locale: locale)) {
-                            Text(shift.clockInAt.formatted(date: .abbreviated, time: .shortened))
+                            Text(PayrollFormatting.formattedDate(shift.clockInAt, dateStyle: .medium, timeStyle: .short, locale: locale))
                         }
                         DatePicker(
                             L10n.tr("Clock Out Time", locale: locale),
@@ -170,7 +170,11 @@ public struct ClockOutSheetView: View {
             .onAppear {
                 guard !didInitialize else { return }
                 didInitialize = true
-                clockOutDate = Date()
+                if let shift = activeShift {
+                    clockOutDate = max(shift.clockInAt, Date())
+                } else {
+                    clockOutDate = Date()
+                }
             }
         }
     }

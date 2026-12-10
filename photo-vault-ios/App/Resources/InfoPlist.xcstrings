@@ -5,54 +5,87 @@
       "comment" : "Home screen display name for AegisVault",
       "extractionState" : "manual",
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AegisVault"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AegisVault"
-          }
-        }
+        "cs" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "da" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "en-GB" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "fi" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "it" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "ko" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "nb" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "nl" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "pl" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "pt-PT" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "sv" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "th" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "vi" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault" } }
       }
     },
     "NSFaceIDUsageDescription" : {
       "comment" : "Face ID / Touch ID permission for unlocking encrypted vault",
       "extractionState" : "manual",
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AegisVault uses Face ID or Touch ID to unlock your AES-256 encrypted local media vault."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AegisVault sử dụng Face ID hoặc Touch ID để mở khóa kho ảnh và tài liệu mã hóa AES-256 cục bộ trên thiết bị."
-          }
-        }
+        "cs" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault používá Face ID nebo Touch ID k odemčení vašeho místního trezoru médií šifrovaného pomocí AES-256." } },
+        "da" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault bruger Face ID eller Touch ID til at låse din lokale AES-256-krypterede medieboks op." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault verwendet Face ID oder Touch ID, um deinen lokal mit AES-256 verschlüsselten Medientresor zu entsperren." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault uses Face ID or Touch ID to unlock your AES-256 encrypted local media vault." } },
+        "en-GB" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault uses Face ID or Touch ID to unlock your AES-256 encrypted local media vault." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault usa Face ID o Touch ID para desbloquear tu bóveda multimedia local cifrada con AES-256." } },
+        "fi" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault käyttää Face ID:tä tai Touch ID:tä AES-256-salatun paikallisen mediaholvisi avaamiseen." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault utilise Face ID ou Touch ID pour déverrouiller votre coffre multimédia local chiffré en AES-256." } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault menggunakan Face ID atau Touch ID untuk membuka brankas media lokal terenkripsi AES-256 Anda." } },
+        "it" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault utilizza Face ID o Touch ID per sbloccare il tuo archivio multimediale locale cifrato con AES-256." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AegisVaultはAES-256で暗号化された端末内メディア保管庫を解除するためにFace IDまたはTouch IDを使用します。" } },
+        "ko" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault는 AES-256으로 암호화된 로컬 미디어 보관함을 잠금 해제하기 위해 Face ID 또는 Touch ID를 사용합니다." } },
+        "nb" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault bruker Face ID eller Touch ID til å låse opp ditt lokale AES-256-krypterte mediehvelv." } },
+        "nl" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault gebruikt Face ID of Touch ID om je lokaal met AES-256 versleutelde mediakluis te ontgrendelen." } },
+        "pl" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault używa Face ID lub Touch ID do odblokowania lokalnego sejfu multimedialnego szyfrowanego za pomocą AES-256." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O AegisVault usa o Face ID ou o Touch ID para desbloquear seu cofre de mídia local criptografado com AES-256." } },
+        "pt-PT" : { "stringUnit" : { "state" : "translated", "value" : "O AegisVault utiliza o Face ID ou o Touch ID para desbloquear o seu cofre multimédia local encriptado com AES-256." } },
+        "sv" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault använder Face ID eller Touch ID för att låsa upp ditt lokala AES-256-krypterade mediavalv." } },
+        "th" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault ใช้ Face ID หรือ Touch ID เพื่อปลดล็อกคลังสื่อภายในเครื่องที่เข้ารหัส AES-256 ของคุณ" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault, AES-256 ile şifrelenmiş yerel medya kasanızın kilidini açmak için Face ID veya Touch ID kullanır." } },
+        "vi" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault sử dụng Face ID hoặc Touch ID để mở khóa kho ảnh và tài liệu mã hóa AES-256 cục bộ trên thiết bị." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault 使用面容 ID 或触控 ID 来解锁您在本地以 AES-256 加密的媒体保险库。" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault 使用 Face ID 或 Touch ID 來解鎖您本機以 AES-256 加密的媒體保險庫。" } }
       }
     },
     "NSPhotoLibraryUsageDescription" : {
       "comment" : "Photo Library permission for importing photos/videos into encrypted vault and optional removal of originals",
       "extractionState" : "manual",
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AegisVault imports selected photos and videos into your encrypted local vault and optionally removes the originals from your Photo Library."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AegisVault nhập ảnh và video bạn chọn vào kho mã hóa cục bộ và tùy chọn xóa bản gốc khỏi Thư viện Ảnh."
-          }
-        }
+        "cs" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault importuje vybrané fotografie a videa do vašeho místního šifrovaného trezoru a volitelně odstraní originály z knihovny fotografií." } },
+        "da" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault importerer valgte fotos og videoer til din lokale krypterede boks og fjerner valgfrit originalerne fra dit fotobibliotek." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault importiert ausgewählte Fotos und Videos in deinen verschlüsselten lokalen Tresor und entfernt auf Wunsch die Originale aus deiner Fotomediathek." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault imports selected photos and videos into your encrypted local vault and optionally removes the originals from your Photo Library." } },
+        "en-GB" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault imports selected photos and videos into your encrypted local vault and optionally removes the originals from your Photo Library." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault importa las fotos y los videos seleccionados a tu bóveda local cifrada y, de forma opcional, elimina los originales de tu fototeca." } },
+        "fi" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault tuo valitut valokuvat ja videot salattuun paikalliseen holviisi ja poistaa halutessasi alkuperäiset Kuvakirjastostasi." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault importe les photos et vidéos sélectionnées dans votre coffre local chiffré et supprime en option les originaux de votre photothèque." } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault mengimpor foto dan video yang dipilih ke brankas lokal terenkripsi Anda serta secara opsional menghapus file aslinya dari Perpustakaan Foto." } },
+        "it" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault importa le foto e i video selezionati nel tuo archivio locale cifrato e, se lo desideri, rimuove gli originali dalla libreria foto." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AegisVaultは選択した写真やビデオを暗号化された端末内保管庫に読み込み、必要に応じて写真ライブラリから元のファイルを削除します。" } },
+        "ko" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault는 선택한 사진과 동영상을 암호화된 로컬 보관함으로 가져오며, 원하는 경우 사진 보관함에서 원본을 삭제합니다." } },
+        "nb" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault importerer valgte bilder og videoer til det krypterte lokale hvelvet ditt, og fjerner eventuelt originalene fra bildebiblioteket." } },
+        "nl" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault importeert geselecteerde foto's en video's naar je versleutelde lokale kluis en verwijdert optioneel de originelen uit je fotobibliotheek." } },
+        "pl" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault importuje wybrane zdjęcia i filmy do lokalnego zaszyfrowanego sejfu i opcjonalnie usuwa oryginały z Biblioteki zdjęć." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O AegisVault importa as fotos e os vídeos selecionados para o seu cofre local criptografado e, opcionalmente, remove os originais da sua Fototeca." } },
+        "pt-PT" : { "stringUnit" : { "state" : "translated", "value" : "O AegisVault importa as fotografias e os vídeos selecionados para o seu cofre local encriptado e remove opcionalmente os originais da sua Fototeca." } },
+        "sv" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault importerar valda foton och videor till ditt krypterade lokala valv och tar valfritt bort originalen från ditt bildbibliotek." } },
+        "th" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault นำเข้ารูปภาพและวิดีโอที่เลือกไปยังคลังเข้ารหัสภายในเครื่อง และสามารถลบไฟล์ต้นฉบับออกจากคลังรูปภาพได้ตามต้องการ" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault, seçilen fotoğraf ve videoları şifrelenmiş yerel kasanıza aktarır ve isteğe bağlı olarak orijinalleri Fotoğraf Arşivinizden kaldırır." } },
+        "vi" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault nhập ảnh và video bạn chọn vào kho mã hóa cục bộ và tùy chọn xóa bản gốc khỏi Thư viện Ảnh." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault 会将所选照片和视频导入本地加密保险库，并可选择从照片图库中移除原始文件。" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "AegisVault 會將所選照片與影片匯入本機加密保險庫，並可選擇從「照片」圖庫移除原始檔案。" } }
       }
     }
   },

@@ -99,23 +99,35 @@ public struct PayrollJobConfig: Equatable, Hashable, Sendable {
         self.name = name
         self.employerName = employerName
         self.currencyCode = currencyCode
-        self.hourlyRate = max(0, hourlyRate)
+        let safeRate = hourlyRate.isFinite ? hourlyRate : AppConstants.defaultHourlyRate
+        let safeDailyOT = dailyOvertimeThresholdHours.isFinite ? dailyOvertimeThresholdHours : AppConstants.defaultDailyOTThresholdHours
+        let safeDoubleOT = doubleTimeThresholdHours.isFinite ? doubleTimeThresholdHours : AppConstants.defaultDoubleTimeThresholdHours
+        let safeWeeklyOT = weeklyOvertimeThresholdHours.isFinite ? weeklyOvertimeThresholdHours : AppConstants.defaultWeeklyOTThresholdHours
+        let safeOTMult = overtimeMultiplier.isFinite ? overtimeMultiplier : AppConstants.defaultOTMultiplier
+        let safeDTMult = doubleTimeMultiplier.isFinite ? doubleTimeMultiplier : AppConstants.defaultDoubleTimeMultiplier
+        let safeTrigger = autoBreakTriggerHours.isFinite ? autoBreakTriggerHours : AppConstants.defaultAutoBreakTriggerHours
+        let safeStipend = dailyExpenseStipend.isFinite ? dailyExpenseStipend : 0.0
+        let safeFed = federalTaxPercent.isFinite ? federalTaxPercent : AppConstants.defaultFederalTaxPercent
+        let safeState = stateTaxPercent.isFinite ? stateTaxPercent : AppConstants.defaultStateTaxPercent
+        let safePayroll = payrollTaxPercent.isFinite ? payrollTaxPercent : AppConstants.defaultPayrollTaxPercent
+
+        self.hourlyRate = max(0, safeRate)
         self.overtimeMode = overtimeMode
-        self.dailyOvertimeThresholdHours = max(1.0, dailyOvertimeThresholdHours)
-        self.doubleTimeThresholdHours = max(self.dailyOvertimeThresholdHours, doubleTimeThresholdHours)
-        self.weeklyOvertimeThresholdHours = max(1.0, weeklyOvertimeThresholdHours)
-        self.overtimeMultiplier = max(1.0, overtimeMultiplier)
-        self.doubleTimeMultiplier = max(self.overtimeMultiplier, doubleTimeMultiplier)
+        self.dailyOvertimeThresholdHours = max(1.0, safeDailyOT)
+        self.doubleTimeThresholdHours = max(self.dailyOvertimeThresholdHours, safeDoubleOT)
+        self.weeklyOvertimeThresholdHours = max(1.0, safeWeeklyOT)
+        self.overtimeMultiplier = max(1.0, safeOTMult)
+        self.doubleTimeMultiplier = max(self.overtimeMultiplier, safeDTMult)
         self.autoBreakEnabled = autoBreakEnabled
-        self.autoBreakTriggerHours = max(1.0, autoBreakTriggerHours)
+        self.autoBreakTriggerHours = max(1.0, safeTrigger)
         self.autoBreakMinutes = max(0, autoBreakMinutes)
-        self.dailyExpenseStipend = max(0.0, dailyExpenseStipend)
+        self.dailyExpenseStipend = max(0.0, safeStipend)
         self.payPeriodFrequency = payPeriodFrequency
         self.payPeriodStartWeekday = payPeriodStartWeekday
         self.payPeriodAnchorDate = payPeriodAnchorDate
-        self.federalTaxPercent = max(0.0, federalTaxPercent)
-        self.stateTaxPercent = max(0.0, stateTaxPercent)
-        self.payrollTaxPercent = max(0.0, payrollTaxPercent)
+        self.federalTaxPercent = max(0.0, safeFed)
+        self.stateTaxPercent = max(0.0, safeState)
+        self.payrollTaxPercent = max(0.0, safePayroll)
     }
 
     public init(from job: JobProfile) {
@@ -532,7 +544,7 @@ public enum PayrollCalculator {
     ) -> PeriodPayrollSummary {
         let sortedShifts = shifts.sorted { $0.clockInAt < $1.clockInAt }
         var shiftBreaks: [UUID: ShiftBreakBreakdown] = [:]
-        var allSlices: [DaySlice] = []
+        var allSlices: [(slice: DaySlice, inWindow: Bool)] = []
 
         for shift in sortedShifts {
             let fullBreak = breakBreakdown(for: shift, job: job, referenceDate: referenceDate)
@@ -545,21 +557,17 @@ public enum PayrollCalculator {
                 calendar: calendar
             )
             for slice in slices {
-                if let window {
-                    if window.contains(slice.dayStart) || window.contains(slice.sliceStart) {
-                        allSlices.append(slice)
-                    }
-                } else {
-                    allSlices.append(slice)
-                }
+                let inWindow = window.map { $0.contains(slice.dayStart) || $0.contains(slice.sliceStart) } ?? true
+                allSlices.append((slice, inWindow))
             }
         }
 
-        // Accumulate worked hours chronologically by workweek & calendar day so OT never double-counts.
-        var slicesByWeek: [Date: [DaySlice]] = [:]
-        for slice in allSlices {
-            let weekStart = startOfWorkWeek(for: slice.dayStart, startWeekday: job.payPeriodStartWeekday, calendar: calendar)
-            slicesByWeek[weekStart, default: []].append(slice)
+        // Accumulate worked hours chronologically across full workweeks so mid-week pay period boundaries
+        // (e.g. Semi-Monthly or Monthly) preserve accurate weekly >40h overtime without double-counting.
+        var slicesByWeek: [Date: [(slice: DaySlice, inWindow: Bool)]] = [:]
+        for item in allSlices {
+            let weekStart = startOfWorkWeek(for: item.slice.dayStart, startWeekday: job.payPeriodStartWeekday, calendar: calendar)
+            slicesByWeek[weekStart, default: []].append(item)
         }
 
         var shiftHoursAcc: [UUID: (reg: Double, ot15: Double, dt20: Double, workedSec: TimeInterval)] = [:]
@@ -568,17 +576,18 @@ public enum PayrollCalculator {
 
         for weekStart in slicesByWeek.keys.sorted() {
             let weekSlices = slicesByWeek[weekStart] ?? []
-            var slicesByDay: [Date: [DaySlice]] = [:]
-            for s in weekSlices {
-                slicesByDay[s.dayStart, default: []].append(s)
+            var slicesByDay: [Date: [(slice: DaySlice, inWindow: Bool)]] = [:]
+            for item in weekSlices {
+                slicesByDay[item.slice.dayStart, default: []].append(item)
             }
 
             var weeklyRegularConsumed = 0.0
 
             for dayStart in slicesByDay.keys.sorted() {
-                let daySlices = (slicesByDay[dayStart] ?? []).sorted { $0.sliceStart < $1.sliceStart }
-                let dayHours = daySlices.reduce(0.0) { $0 + $1.netWorkedHours }
-                if dayHours > 0.0001 {
+                let dayItems = (slicesByDay[dayStart] ?? []).sorted { $0.slice.sliceStart < $1.slice.sliceStart }
+                let dayHours = dayItems.reduce(0.0) { $0 + $1.slice.netWorkedHours }
+                let dayHasWindowSlice = dayItems.contains(where: \.inWindow)
+                if dayHasWindowSlice && dayHours > 0.0001 {
                     distinctWorkedDays.insert(dayStart)
                 }
 
@@ -617,14 +626,16 @@ public enum PayrollCalculator {
                     weeklyRegularConsumed += dayReg
                 }
 
-                dailyHoursAcc[dayStart] = (dayReg, dayOT15, dayDT20)
-
                 // Allocate day's (reg, ot15, dt20) chronologically across slices on that day.
                 var remReg = dayReg
                 var remOT = dayOT15
                 var remDT = dayDT20
+                var windowDayReg = 0.0
+                var windowDayOT15 = 0.0
+                var windowDayDT20 = 0.0
 
-                for slice in daySlices {
+                for item in dayItems {
+                    let slice = item.slice
                     var remSlice = slice.netWorkedHours
                     let takeReg = min(remSlice, remReg)
                     remReg -= takeReg
@@ -637,6 +648,12 @@ public enum PayrollCalculator {
                     let takeDT = min(remSlice, remDT)
                     remDT -= takeDT
 
+                    guard item.inWindow else { continue }
+
+                    windowDayReg += takeReg
+                    windowDayOT15 += takeOT
+                    windowDayDT20 += takeDT
+
                     var existing = shiftHoursAcc[slice.shiftID] ?? (0, 0, 0, 0)
                     existing.reg += takeReg
                     existing.ot15 += takeOT
@@ -644,14 +661,19 @@ public enum PayrollCalculator {
                     existing.workedSec += slice.netWorkedSeconds
                     shiftHoursAcc[slice.shiftID] = existing
                 }
+
+                if dayHasWindowSlice {
+                    dailyHoursAcc[dayStart] = (windowDayReg, windowDayOT15, windowDayDT20)
+                }
             }
         }
 
-        // Build per-shift breakdowns
-        let includedShiftIDs = Set(allSlices.map(\.shiftID))
+        // Build per-shift breakdowns for shifts with slices in the requested window
+        let windowSlices = allSlices.filter(\.inWindow).map(\.slice)
+        let includedShiftIDs = Set(windowSlices.map(\.shiftID))
         var shiftBreakdownsByID: [UUID: ShiftPayBreakdown] = [:]
         var shiftFirstDay: [UUID: Date] = [:]
-        for slice in allSlices {
+        for slice in windowSlices {
             if let existing = shiftFirstDay[slice.shiftID] {
                 shiftFirstDay[slice.shiftID] = min(existing, slice.dayStart)
             } else {
@@ -663,7 +685,7 @@ public enum PayrollCalculator {
         var stipendByShiftID: [UUID: Double] = [:]
         if job.dailyExpenseStipend > 0 {
             for dayStart in distinctWorkedDays.sorted() {
-                if let firstSlice = allSlices
+                if let firstSlice = windowSlices
                     .filter({ $0.dayStart == dayStart && $0.netWorkedSeconds > 0 })
                     .sorted(by: { $0.sliceStart < $1.sliceStart })
                     .first {

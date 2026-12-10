@@ -165,6 +165,7 @@ public struct TimesheetsView: View {
                     } label: {
                         Image(systemName: "square.and.arrow.up")
                     }
+                    .accessibilityLabel(L10n.tr("Export Timesheet", locale: locale))
                     .disabled(activeFilterJob == nil || jobShiftsInPeriod.isEmpty)
 
                     Button {
@@ -172,6 +173,7 @@ public struct TimesheetsView: View {
                     } label: {
                         Image(systemName: "plus.circle.fill")
                     }
+                    .accessibilityLabel(L10n.tr("Add Manual Shift", locale: locale))
                 }
             }
             .sheet(item: $selectedShift) { shift in
@@ -274,6 +276,7 @@ public struct TimesheetsView: View {
                             .font(.title3)
                             .foregroundStyle(ThemeColors.brandPrimary)
                     }
+                    .accessibilityLabel(L10n.tr("Previous Pay Period", locale: locale))
 
                     Spacer()
 
@@ -300,6 +303,7 @@ public struct TimesheetsView: View {
                             .font(.title3)
                             .foregroundStyle(ThemeColors.brandPrimary)
                     }
+                    .accessibilityLabel(L10n.tr("Next Pay Period", locale: locale))
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
@@ -364,7 +368,7 @@ public struct TimesheetsView: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
-                    Text(shift.clockInAt.formatted(date: .abbreviated, time: .omitted))
+                    Text(PayrollFormatting.formattedDate(shift.clockInAt, dateStyle: .medium, timeStyle: .none, locale: locale))
                         .font(AppTypography.cardTitle)
                         .foregroundStyle(ThemeColors.textPrimary)
 
@@ -387,7 +391,9 @@ public struct TimesheetsView: View {
                     }
                 }
 
-                let timeRange = "\(shift.clockInAt.formatted(date: .omitted, time: .shortened)) – \(shift.clockOutAt?.formatted(date: .omitted, time: .shortened) ?? "")"
+                let timeIn = PayrollFormatting.formattedDate(shift.clockInAt, dateStyle: .none, timeStyle: .short, locale: locale)
+                let timeOut = shift.clockOutAt.map { PayrollFormatting.formattedDate($0, dateStyle: .none, timeStyle: .short, locale: locale) } ?? ""
+                let timeRange = "\(timeIn) – \(timeOut)"
                 Text("\(timeRange) · \(L10n.tr("Break %lldm", locale: locale, arguments: [bd.breakBreakdown.totalUnpaidBreakMinutes]))")
                     .font(AppTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
@@ -399,7 +405,7 @@ public struct TimesheetsView: View {
                 Text(PayrollFormatting.currency(bd.grossPay, currencyCode: job.currencyCode, locale: locale))
                     .font(AppTypography.cardTitle)
                     .foregroundStyle(ThemeColors.textPrimary)
-                Text(PayrollFormatting.decimalHours(bd.totalWorkedHours))
+                Text(PayrollFormatting.decimalHours(bd.totalWorkedHours, locale: locale))
                     .font(AppTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
             }

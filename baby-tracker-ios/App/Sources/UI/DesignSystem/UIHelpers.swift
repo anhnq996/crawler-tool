@@ -195,8 +195,44 @@ public struct BabyAvatarBadge: View {
                 .fill(color.opacity(0.18))
                 .frame(width: size, height: size)
             Text(baby.initials)
-                .font(.system(size: size * 0.40, weight: .bold, design: .rounded))
+                .font(.system(size >= 40 ? .subheadline : .caption, design: .rounded).weight(.bold))
+                .minimumScaleFactor(0.7)
                 .foregroundStyle(color)
+        }
+    }
+}
+
+public struct CribNotePrivacySheetView: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
+
+    public init() {}
+
+    public var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(L10n.tr("On-Device Baby Privacy", locale: locale))
+                        .font(AppTypography.screenTitle)
+                    Text(L10n.tr("CribNote stores all baby profiles, feedings, sleep sessions, diapers, pumping logs, and growth curves strictly in your device's local SwiftData database and App Group container. Zero data is transmitted to external servers, analytics SDKs, or ad networks.", locale: locale))
+                        .font(AppTypography.body)
+                        .foregroundStyle(ThemeColors.textSecondary)
+                    Text(L10n.tr("When you share a .cribnote Partner Sync Pack or Pediatrician Visit PDF, files are exported only through Apple's system share sheet to the recipient you choose.", locale: locale))
+                        .font(AppTypography.body)
+                        .foregroundStyle(ThemeColors.textSecondary)
+                    Text(L10n.tr("WHO growth percentiles and wake-window guidance are provided solely for informational tracking and are never used for advertising, profiling, or clinical diagnosis.", locale: locale))
+                        .font(AppTypography.body)
+                        .foregroundStyle(ThemeColors.textSecondary)
+                }
+                .padding(20)
+            }
+            .navigationTitle(L10n.tr("Privacy Policy", locale: locale))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(L10n.tr("Done", locale: locale)) { dismiss() }
+                }
+            }
         }
     }
 }

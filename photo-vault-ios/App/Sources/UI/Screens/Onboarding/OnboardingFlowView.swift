@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 public struct OnboardingFlowView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
@@ -50,8 +51,12 @@ public struct OnboardingFlowView: View {
                     VStack(spacing: 12) {
                         Button {
                             HapticEngine.impact(.light)
-                            withAnimation {
+                            if reduceMotion {
                                 currentPage += 1
+                            } else {
+                                withAnimation {
+                                    currentPage += 1
+                                }
                             }
                         } label: {
                             Text(L10n.tr("Continue", locale: locale))
@@ -82,8 +87,10 @@ public struct OnboardingFlowView: View {
                     .fill(ThemeColors.brandPrimary.opacity(0.16))
                     .frame(width: 120, height: 120)
                 Image(systemName: "lock.shield.fill")
-                    .font(.system(size: 56, weight: .semibold))
+                    .font(.largeTitle.weight(.semibold))
+                    .imageScale(.large)
                     .foregroundStyle(ThemeColors.brandAccent)
+                    .accessibilityHidden(true)
             }
 
             VStack(spacing: 12) {
@@ -126,7 +133,7 @@ public struct OnboardingFlowView: View {
                 icon: "theatermasks.fill",
                 color: ThemeColors.amberWarning,
                 title: L10n.tr("Dual-Vault Decoy PIN & Pay-Once Pro", locale: locale),
-                detail: L10n.tr("50 encrypted items stay free forever with 0 ads. Upgrade once ($11.99) for Decoy PIN, Video Vault, unlimited items, and backups.", locale: locale)
+                detail: L10n.tr("50 encrypted items stay free forever with 0 ads. Upgrade once for Decoy PIN, Video Vault, unlimited items, and backups.", locale: locale)
             )
             Spacer()
         }

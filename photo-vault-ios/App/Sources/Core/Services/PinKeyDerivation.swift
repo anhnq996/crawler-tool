@@ -59,6 +59,7 @@ public enum PinKeyDerivation {
     public static func generateRandomBytes(count: Int) throws -> Data {
         guard count > 0 else { throw PinKeyDerivationError.invalidKeyLength }
         var bytes = [UInt8](repeating: 0, count: count)
+        defer { bytes.resetBytes(in: bytes.startIndex..<bytes.endIndex) }
         let status = SecRandomCopyBytes(kSecRandomDefault, count, &bytes)
         guard status == errSecSuccess else {
             throw PinKeyDerivationError.randomGenerationFailed
@@ -128,21 +129,23 @@ public enum PinKeyDerivation {
         iterations: Int = AppConstants.pinDerivationIterations,
         keyByteCount: Int = 32
     ) throws -> SymmetricKey {
-        guard let secretData = secret.data(using: .utf8), !secretData.isEmpty else {
+        guard var secretData = secret.data(using: .utf8), !secretData.isEmpty else {
             throw PinKeyDerivationError.emptySecret
         }
+        defer { secretData.resetBytes(in: secretData.startIndex..<secretData.endIndex) }
         guard salt.count >= 16 else {
             throw PinKeyDerivationError.invalidSaltLength
         }
         guard iterations >= 1_000 else {
             throw PinKeyDerivationError.invalidIterationCount
         }
-        let rawKey = try pbkdf2HMACSHA256(
+        var rawKey = try pbkdf2HMACSHA256(
             passwordData: secretData,
             salt: salt,
             iterations: iterations,
             keyByteCount: keyByteCount
         )
+        defer { rawKey.resetBytes(in: rawKey.startIndex..<rawKey.endIndex) }
         return SymmetricKey(data: rawKey)
     }
 
@@ -172,7 +175,8 @@ public enum PinKeyDerivation {
     ) throws -> PinKeyBundle {
         let salt = try generateRandomBytes(count: AppConstants.saltByteCount)
         let kek = try deriveKey(secret: pin, salt: salt, iterations: iterations)
-        let masterData = masterKey.withUnsafeBytes { Data($0) }
+        var masterData = masterKey.withUnsafeBytes { Data($0) }
+        defer { masterData.resetBytes(in: masterData.startIndex..<masterData.endIndex) }
         let sealed = try AES.GCM.seal(masterData, using: kek)
         guard let wrapped = sealed.combined else {
             throw PinKeyDerivationError.invalidKeyBundle
@@ -205,7 +209,8 @@ public enum PinKeyDerivation {
         }
         do {
             let box = try AES.GCM.SealedBox(combined: bundle.wrappedMasterKey)
-            let unwrapped = try AES.GCM.open(box, using: kek)
+            var unwrapped = try AES.GCM.open(box, using: kek)
+            defer { unwrapped.resetBytes(in: unwrapped.startIndex..<unwrapped.endIndex) }
             guard unwrapped.count == AppConstants.masterKeyByteCount else {
                 throw PinKeyDerivationError.invalidKeyBundle
             }

@@ -94,7 +94,17 @@ public final class FeedingLog {
             let leftMin = Int((Double(leftDurationSeconds) / 60.0).rounded())
             let rightMin = Int((Double(rightDurationSeconds) / 60.0).rounded())
             if leftDurationSeconds > 0 && rightDurationSeconds > 0 {
-                return "\(totalStr) (L \(leftMin)m · R \(rightMin)m)"
+                return L10n.tr(
+                    "%@ (%@ %lldm · %@ %lldm)",
+                    locale: locale,
+                    arguments: [
+                        totalStr,
+                        BreastSide.left.shortBadge(locale: locale),
+                        leftMin,
+                        BreastSide.right.shortBadge(locale: locale),
+                        rightMin
+                    ]
+                )
             }
             return "\(lastSide.localizedTitle(locale: locale)) · \(totalStr)"
         case .bottle:

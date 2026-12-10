@@ -200,7 +200,14 @@ private struct RootContainerView: View {
             }
         }
         .onChange(of: preferences.selectedLanguageCode) { _, _ in
-            storeManager.refreshLocalizedCopy()
+            storeManager.refreshLocalizedCopy(locale: preferences.effectiveLocale)
+            SLSyncService.syncAll(
+                preferences: preferences,
+                isPro: storeManager.isPro,
+                modelContext: modelContext
+            )
+        }
+        .onChange(of: geofenceService.authorizationStatus) { _, _ in
             SLSyncService.syncAll(
                 preferences: preferences,
                 isPro: storeManager.isPro,

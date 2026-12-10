@@ -44,8 +44,8 @@ public struct QuickPromptWidget: Widget {
             QuickPromptWidgetEntryView(entry: entry)
                 .environment(\.locale, L10n.activeLocale)
         }
-        .configurationDisplayName(L10n.tr("CueLens Quick Prompt"))
-        .description(L10n.tr("Jump straight into your active teleprompter script and view recorded take counts."))
+        .configurationDisplayName(L10n.tr("CueLens Quick Prompt", locale: L10n.activeLocale))
+        .description(L10n.tr("Jump straight into your active teleprompter script and view recorded take counts.", locale: L10n.activeLocale))
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular])
     }
 }
@@ -270,12 +270,13 @@ private struct QuickPromptWidgetEntryView: View {
             if snapshot.isPro {
                 VStack(spacing: 0) {
                     Text("\(snapshot.totalTakesCount)")
-                        .font(.system(size: 17, weight: .bold, design: .rounded))
+                        .font(.headline.weight(.bold))
                         .monospacedDigit()
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                     Text(L10n.tr("takes", locale: activeLocale))
-                        .font(.system(size: 9, weight: .bold))
+                        .font(.caption2.weight(.bold))
+                        .minimumScaleFactor(0.7)
                         .opacity(0.8)
                 }
             } else {

@@ -284,11 +284,26 @@ public struct TrendsGrowthView: View {
                     }
                 }
                 .chartXAxisLabel(L10n.tr("Age (Months)", locale: locale))
+                .chartYAxisLabel(growthYAxisLabel(for: selectedGrowthMetric))
                 .frame(height: 195)
 
                 Text(L10n.tr("Dashed curves indicate WHO P3, P50 (median), and P97 standards for %@.", locale: locale, arguments: [baby.sex.localizedTitle(locale: locale)]))
                     .font(.caption2)
                     .foregroundStyle(ThemeColors.textSecondary)
+
+                HStack(alignment: .top, spacing: 8) {
+                    Image(systemName: "info.circle")
+                        .font(.caption)
+                        .foregroundStyle(ThemeColors.brandPrimary)
+                        .accessibilityHidden(true)
+                    Text(L10n.tr("Informational reference only — WHO growth percentiles and wake windows are not medical advice or a clinical diagnosis. Consult your pediatrician for medical guidance.", locale: locale))
+                        .font(.caption2)
+                        .foregroundStyle(ThemeColors.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(10)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(ThemeColors.elevatedSurface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
 
                 let sorted = baby.growthMeasurements.sorted { $0.measuredAt > $1.measuredAt }
                 if !sorted.isEmpty {
@@ -310,6 +325,7 @@ public struct TrendsGrowthView: View {
                                     .foregroundStyle(ThemeColors.alertCoral)
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel(L10n.tr("Delete", locale: locale))
                         }
                     }
                 }
@@ -439,6 +455,16 @@ public struct TrendsGrowthView: View {
         }
     }
 
+    private func growthYAxisLabel(for metric: WHOGrowthMetric) -> String {
+        let isImperial = preferences.preferredGrowthUnitSystem == .imperial
+        switch metric {
+        case .weightKg:
+            return isImperial ? L10n.tr("lb", locale: locale) : L10n.tr("kg", locale: locale)
+        case .lengthCm, .headCircumferenceCm:
+            return isImperial ? L10n.tr("in", locale: locale) : L10n.tr("cm", locale: locale)
+        }
+    }
+
     private func measurementRowText(_ item: GrowthMeasurement) -> String {
         var parts: [String] = []
         let unit = preferences.preferredGrowthUnitSystem
@@ -449,7 +475,7 @@ public struct TrendsGrowthView: View {
             parts.append(unit.formatLength(cm: l, locale: locale))
         }
         if let h = item.headCircumferenceCm {
-            parts.append("HC \(unit.formatLength(cm: h, locale: locale))")
+            parts.append(L10n.tr("HC %@", locale: locale, arguments: [unit.formatLength(cm: h, locale: locale)]))
         }
         return parts.joined(separator: " · ")
     }

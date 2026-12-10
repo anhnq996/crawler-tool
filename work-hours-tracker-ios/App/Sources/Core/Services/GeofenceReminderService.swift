@@ -11,10 +11,21 @@ public final class GeofenceReminderService {
     public var authorizationStatus: CLAuthorizationStatus = .notDetermined
     public var notificationAuthorizationStatus: UNAuthorizationStatus = .notDetermined
     public var lastKnownCoordinate: CLLocationCoordinate2D? = nil
+    public var coordinateRevision: Int = 0
+    public var locationErrorMessage: String? = nil
     public var lastEventMessage: String? = nil
 
     private let locationManager: CLLocationManager
     private let delegateProxy: LocationDelegateProxy
+    private var pendingLocationRequest = false
+
+    public var canMonitorBackgroundGeofences: Bool {
+        authorizationStatus == .authorizedAlways
+    }
+
+    public var isLocationDenied: Bool {
+        authorizationStatus == .denied || authorizationStatus == .restricted
+    }
 
     public init() {
         let manager = CLLocationManager()
@@ -26,12 +37,39 @@ public final class GeofenceReminderService {
 
         proxy.onAuthorizationChange = { [weak self] status in
             Task { @MainActor [weak self] in
-                self?.authorizationStatus = status
+                guard let self else { return }
+                self.authorizationStatus = status
+                if status == .authorizedWhenInUse || status == .authorizedAlways {
+                    self.locationErrorMessage = nil
+                    if self.pendingLocationRequest {
+                        self.pendingLocationRequest = false
+                        self.locationManager.requestLocation()
+                    }
+                } else if status == .denied || status == .restricted {
+                    self.pendingLocationRequest = false
+                    self.locationErrorMessage = L10n.tr("Location access is disabled. Enable it in Settings to pin your workplace.")
+                }
             }
         }
         proxy.onLocationUpdate = { [weak self] coord in
             Task { @MainActor [weak self] in
-                self?.lastKnownCoordinate = coord
+                guard let self else { return }
+                self.pendingLocationRequest = false
+                self.locationErrorMessage = nil
+                self.lastKnownCoordinate = coord
+                self.coordinateRevision += 1
+            }
+        }
+        proxy.onLocationError = { [weak self] error in
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                self.pendingLocationRequest = false
+                self.locationErrorMessage = error.localizedDescription
+            }
+        }
+        proxy.onMonitoringFailed = { [weak self] error in
+            Task { @MainActor [weak self] in
+                self?.lastEventMessage = L10n.tr("Could not monitor work-site geofence: %@", error.localizedDescription)
             }
         }
         proxy.onRegionEnter = { [weak self] regionID in
@@ -57,22 +95,41 @@ public final class GeofenceReminderService {
     }
 
     public func requestWhenInUsePermission() {
-        locationManager.requestWhenInUseAuthorization()
+        if authorizationStatus == .notDetermined {
+            locationManager.requestWhenInUseAuthorization()
+        }
     }
 
+    /// CoreLocation requires requesting When-In-Use before escalating to Always so iOS displays
+    /// the proper two-step system prompt rather than ignoring the Always request.
     public func requestAlwaysPermission() {
-        locationManager.requestAlwaysAuthorization()
+        switch authorizationStatus {
+        case .notDetermined:
+            locationManager.requestWhenInUseAuthorization()
+        case .authorizedWhenInUse:
+            locationManager.requestAlwaysAuthorization()
+        case .authorizedAlways, .denied, .restricted:
+            break
+        @unknown default:
+            break
+        }
     }
 
     public func requestCurrentLocation() {
-        if authorizationStatus == .notDetermined {
+        locationErrorMessage = nil
+        switch authorizationStatus {
+        case .notDetermined:
+            pendingLocationRequest = true
             locationManager.requestWhenInUseAuthorization()
-            return
+        case .authorizedWhenInUse, .authorizedAlways:
+            pendingLocationRequest = false
+            locationManager.requestLocation()
+        case .denied, .restricted:
+            pendingLocationRequest = false
+            locationErrorMessage = L10n.tr("Location access is disabled. Enable it in Settings to pin your workplace.")
+        @unknown default:
+            break
         }
-        guard authorizationStatus == .authorizedWhenInUse || authorizationStatus == .authorizedAlways else {
-            return
-        }
-        locationManager.requestLocation()
     }
 
     public func requestNotificationPermission() async -> Bool {
@@ -125,7 +182,12 @@ public final class GeofenceReminderService {
         }
     }
 
-    public func scheduleLongShiftReminder(jobName: String, afterHours: Double, enabled: Bool) {
+    public func scheduleLongShiftReminder(
+        jobName: String,
+        afterHours: Double,
+        enabled: Bool,
+        locale: Locale = L10n.activeLocale
+    ) {
         let center = UNUserNotificationCenter.current()
         let reminderID = "shiftledger.longshift.reminder"
         center.removePendingNotificationRequests(withIdentifiers: [reminderID])
@@ -133,8 +195,8 @@ public final class GeofenceReminderService {
         guard enabled, afterHours >= 1.0 else { return }
 
         let content = UNMutableNotificationContent()
-        content.title = L10n.tr("Still clocked in at %@?", jobName)
-        content.body = L10n.tr("Your shift has passed %.0f hours. Open ShiftLedger to clock out or log a break.", afterHours)
+        content.title = L10n.tr("Still clocked in at %@?", locale: locale, arguments: [jobName])
+        content.body = L10n.tr("Your shift has passed %.0f hours. Open ShiftLedger to clock out or log a break.", locale: locale, arguments: [afterHours])
         content.sound = .default
         content.userInfo = ["deepLink": AppConstants.deepLinkClockURL.absoluteString]
 
@@ -179,16 +241,17 @@ public final class GeofenceReminderService {
 
     private func handleRegionTransition(regionID: String, didEnter: Bool) {
         guard regionID.hasPrefix("shiftledger.job.") else { return }
+        let locale = L10n.activeLocale
         let parts = regionID.split(separator: "|", maxSplits: 1)
-        let jobName = parts.count > 1 ? String(parts[1]) : L10n.tr("Work Site")
+        let jobName = parts.count > 1 ? String(parts[1]) : L10n.tr("Work Site", locale: locale)
 
         let content = UNMutableNotificationContent()
         if didEnter {
-            content.title = L10n.tr("Arrived at %@", jobName)
-            content.body = L10n.tr("Tap to clock in and start tracking your shift.")
+            content.title = L10n.tr("Arrived at %@", locale: locale, arguments: [jobName])
+            content.body = L10n.tr("Tap to clock in and start tracking your shift.", locale: locale)
         } else {
-            content.title = L10n.tr("Left %@", jobName)
-            content.body = L10n.tr("Remember to clock out if your shift has ended.")
+            content.title = L10n.tr("Left %@", locale: locale, arguments: [jobName])
+            content.body = L10n.tr("Remember to clock out if your shift has ended.", locale: locale)
         }
         content.sound = .default
         content.userInfo = ["deepLink": AppConstants.deepLinkClockURL.absoluteString]
@@ -206,6 +269,8 @@ public final class GeofenceReminderService {
 private final class LocationDelegateProxy: NSObject, CLLocationManagerDelegate {
     var onAuthorizationChange: ((CLAuthorizationStatus) -> Void)?
     var onLocationUpdate: ((CLLocationCoordinate2D) -> Void)?
+    var onLocationError: ((Error) -> Void)?
+    var onMonitoringFailed: ((Error) -> Void)?
     var onRegionEnter: ((String) -> Void)?
     var onRegionExit: ((String) -> Void)?
 
@@ -220,7 +285,11 @@ private final class LocationDelegateProxy: NSObject, CLLocationManagerDelegate {
     }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
-        // Non-fatal single-shot location lookup failure; geofence monitoring remains unaffected.
+        onLocationError?(error)
+    }
+
+    func locationManager(_ manager: CLLocationManager, monitoringDidFailFor region: CLRegion?, withError error: Error) {
+        onMonitoringFailed?(error)
     }
 
     func locationManager(_ manager: CLLocationManager, didEnterRegion region: CLRegion) {

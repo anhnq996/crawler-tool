@@ -11,5 +11,5 @@ public enum AppTypography {
     public static let captionBold = Font.system(.caption, design: .rounded).weight(.semibold)
     public static let badge = Font.system(.caption2, design: .rounded).weight(.bold)
     public static let monoDigit = Font.system(.subheadline, design: .monospaced).weight(.semibold)
-    public static let keypadDigit = Font.system(size: 28, weight: .semibold, design: .rounded).monospacedDigit()
+    public static let keypadDigit = Font.system(.title, design: .rounded).weight(.semibold).monospacedDigit()
 }

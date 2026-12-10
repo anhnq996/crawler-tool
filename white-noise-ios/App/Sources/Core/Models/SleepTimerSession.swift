@@ -57,27 +57,31 @@ public final class SleepTimerSession {
     }
 
     public var formattedActualDuration: String {
-        Self.formatDuration(actualDurationSeconds)
+        formattedActualDuration(locale: L10n.activeLocale)
+    }
+
+    public func formattedActualDuration(locale: Locale) -> String {
+        Self.formatDuration(actualDurationSeconds, locale: locale)
     }
 
     public var formattedPlannedDuration: String {
         if plannedDurationSeconds <= 0 {
             return L10n.tr("All Night")
         }
-        return Self.formatDuration(plannedDurationSeconds)
+        return Self.formatDuration(plannedDurationSeconds, locale: L10n.activeLocale)
     }
 
-    public static func formatDuration(_ seconds: TimeInterval) -> String {
+    public static func formatDuration(_ seconds: TimeInterval, locale: Locale = L10n.activeLocale) -> String {
         let total = max(0, Int(seconds.rounded()))
         let hours = total / 3600
         let minutes = (total % 3600) / 60
         let secs = total % 60
         if hours > 0 {
-            return String(format: "%dh %02dm", hours, minutes)
+            return L10n.tr("%lldh %02lldm", locale: locale, arguments: [Int64(hours), Int64(minutes)])
         }
         if minutes > 0 {
-            return String(format: "%dm %02ds", minutes, secs)
+            return L10n.tr("%lldm %02llds", locale: locale, arguments: [Int64(minutes), Int64(secs)])
         }
-        return "\(secs)s"
+        return L10n.tr("%llds", locale: locale, arguments: [Int64(secs)])
     }
 }

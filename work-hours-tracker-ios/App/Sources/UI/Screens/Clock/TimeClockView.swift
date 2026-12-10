@@ -124,12 +124,12 @@ public struct TimeClockView: View {
             ) {
                 Button(L10n.tr("Unpaid Meal / Rest Break", locale: locale)) {
                     HapticEngine.impact(.medium)
-                    _ = clockManager.startBreak(isPaid: false, label: L10n.tr("Unpaid Break", locale: locale), in: modelContext)
+                    _ = clockManager.startBreak(isPaid: false, label: L10n.tr("Unpaid Break", locale: locale), in: modelContext, locale: locale)
                     SLSyncService.syncAll(preferences: preferences, isPro: storeManager.isPro, modelContext: modelContext)
                 }
                 Button(L10n.tr("Paid Short Break", locale: locale)) {
                     HapticEngine.impact(.medium)
-                    _ = clockManager.startBreak(isPaid: true, label: L10n.tr("Paid Break", locale: locale), in: modelContext)
+                    _ = clockManager.startBreak(isPaid: true, label: L10n.tr("Paid Break", locale: locale), in: modelContext, locale: locale)
                     SLSyncService.syncAll(preferences: preferences, isPro: storeManager.isPro, modelContext: modelContext)
                 }
                 Button(L10n.tr("Cancel", locale: locale), role: .cancel) {}
@@ -420,7 +420,7 @@ public struct TimeClockView: View {
                             kpiTile(
                                 title: L10n.tr("Est. Net", locale: locale),
                                 value: PayrollFormatting.currency(summary?.estimatedNetPay ?? 0, currencyCode: job.currencyCode, locale: locale),
-                                subtitle: String(format: "-%.1f%%", job.totalTaxPercent),
+                                subtitle: String(format: "-%.1f%%", locale: locale, job.totalTaxPercent),
                                 accent: ThemeColors.statusBreak
                             )
                         } else {
@@ -440,28 +440,36 @@ public struct TimeClockView: View {
                 }
 
                 if let buckets = summary?.dailyBuckets, !buckets.isEmpty {
+                    let dayLabel = L10n.tr("Day", locale: locale)
+                    let baseLabel = L10n.tr("Base", locale: locale)
+                    let regularLabel = L10n.tr("Regular", locale: locale)
+                    let otStartLabel = L10n.tr("OT Start", locale: locale)
+                    let otEndLabel = L10n.tr("OT End", locale: locale)
+                    let dtStartLabel = L10n.tr("DT Start", locale: locale)
+                    let dtEndLabel = L10n.tr("DT End", locale: locale)
+
                     Chart(buckets) { day in
                         BarMark(
-                            x: .value("Day", day.dayStart, unit: .day),
-                            yStart: .value("Base", 0),
-                            yEnd: .value("Regular", day.regularHours)
+                            x: .value(dayLabel, day.dayStart, unit: .day),
+                            yStart: .value(baseLabel, 0),
+                            yEnd: .value(regularLabel, day.regularHours)
                         )
                         .foregroundStyle(ThemeColors.brandPrimary)
 
                         if day.overtime15Hours > 0 {
                             BarMark(
-                                x: .value("Day", day.dayStart, unit: .day),
-                                yStart: .value("OT Start", day.regularHours),
-                                yEnd: .value("OT End", day.regularHours + day.overtime15Hours)
+                                x: .value(dayLabel, day.dayStart, unit: .day),
+                                yStart: .value(otStartLabel, day.regularHours),
+                                yEnd: .value(otEndLabel, day.regularHours + day.overtime15Hours)
                             )
                             .foregroundStyle(ThemeColors.statusBreak)
                         }
 
                         if day.doubleTime20Hours > 0 {
                             BarMark(
-                                x: .value("Day", day.dayStart, unit: .day),
-                                yStart: .value("DT Start", day.regularHours + day.overtime15Hours),
-                                yEnd: .value("DT End", day.totalHours)
+                                x: .value(dayLabel, day.dayStart, unit: .day),
+                                yStart: .value(dtStartLabel, day.regularHours + day.overtime15Hours),
+                                yEnd: .value(dtEndLabel, day.totalHours)
                             )
                             .foregroundStyle(ThemeColors.statusDanger)
                         }
@@ -543,7 +551,8 @@ public struct TimeClockView: View {
         CardSurface(padding: 24) {
             VStack(spacing: 14) {
                 Image(systemName: "briefcase.fill")
-                    .font(.system(size: 40))
+                    .font(.largeTitle)
+                    .imageScale(.large)
                     .foregroundStyle(ThemeColors.brandPrimary)
                 Text(L10n.tr("Create Your First Job Profile", locale: locale))
                     .font(AppTypography.sectionHeader)

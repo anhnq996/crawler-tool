@@ -30,6 +30,7 @@ private final class CaptureSessionBridge: NSObject, AVCaptureFileOutputRecording
     private var activeVideoInput: AVCaptureDeviceInput?
     private var activeAudioInput: AVCaptureDeviceInput?
     private var recordingCompletion: (@Sendable (Result<URL, Error>) -> Void)?
+    private var unexpectedFinishHandler: (@Sendable (Result<URL, Error>) -> Void)?
     private var lastFinishedResult: Result<URL, Error>?
     private var isConfigured = false
 
@@ -43,6 +44,7 @@ private final class CaptureSessionBridge: NSObject, AVCaptureFileOutputRecording
         position: CameraLensPosition,
         resolution: VideoResolutionPreset,
         rotationAngle: CGFloat,
+        includeAudio: Bool,
         completion: @escaping @Sendable (Result<Void, Error>) -> Void
     ) {
         sessionQueue.async { [weak self] in
@@ -51,7 +53,12 @@ private final class CaptureSessionBridge: NSObject, AVCaptureFileOutputRecording
                 return
             }
             do {
-                try self.configureSessionSync(position: position, resolution: resolution, rotationAngle: rotationAngle)
+                try self.configureSessionSync(
+                    position: position,
+                    resolution: resolution,
+                    rotationAngle: rotationAngle,
+                    includeAudio: includeAudio
+                )
                 if !self.session.isRunning {
                     self.session.startRunning()
                 }
@@ -66,12 +73,14 @@ private final class CaptureSessionBridge: NSObject, AVCaptureFileOutputRecording
         position: CameraLensPosition,
         resolution: VideoResolutionPreset,
         rotationAngle: CGFloat,
+        includeAudio: Bool,
         completion: @escaping @Sendable (Result<Void, Error>) -> Void
     ) {
         configureAndStart(
             position: position,
             resolution: resolution,
             rotationAngle: rotationAngle,
+            includeAudio: includeAudio,
             completion: completion
         )
     }
@@ -94,7 +103,8 @@ private final class CaptureSessionBridge: NSObject, AVCaptureFileOutputRecording
     func startMovieRecording(
         to outputURL: URL,
         rotationAngle: CGFloat,
-        isFrontCamera: Bool
+        isFrontCamera: Bool,
+        onUnexpectedFinish: @escaping @Sendable (Result<URL, Error>) -> Void
     ) {
         sessionQueue.async { [weak self] in
             guard let self else { return }
@@ -112,6 +122,7 @@ private final class CaptureSessionBridge: NSObject, AVCaptureFileOutputRecording
 
             self.lock.lock()
             self.recordingCompletion = nil
+            self.unexpectedFinishHandler = onUnexpectedFinish
             self.lastFinishedResult = nil
             self.lock.unlock()
 
@@ -127,6 +138,7 @@ private final class CaptureSessionBridge: NSObject, AVCaptureFileOutputRecording
             }
 
             self.lock.lock()
+            self.unexpectedFinishHandler = nil
             if let alreadyFinished = self.lastFinishedResult {
                 self.lastFinishedResult = nil
                 self.lock.unlock()
@@ -152,6 +164,9 @@ private final class CaptureSessionBridge: NSObject, AVCaptureFileOutputRecording
     func stopSession() {
         sessionQueue.async { [weak self] in
             guard let self else { return }
+            self.lock.lock()
+            self.unexpectedFinishHandler = nil
+            self.lock.unlock()
             if self.movieOutput.isRecording {
                 self.movieOutput.stopRecording()
             }
@@ -164,19 +179,13 @@ private final class CaptureSessionBridge: NSObject, AVCaptureFileOutputRecording
     private func configureSessionSync(
         position: CameraLensPosition,
         resolution: VideoResolutionPreset,
-        rotationAngle: CGFloat
+        rotationAngle: CGFloat,
+        includeAudio: Bool
     ) throws {
         session.beginConfiguration()
         defer { session.commitConfiguration() }
 
-        let targetPreset: AVCaptureSession.Preset = resolution == .uhd4k ? .hd4K3840x2160 : .hd1920x1080
-        if session.canSetSessionPreset(targetPreset) {
-            session.sessionPreset = targetPreset
-        } else if session.canSetSessionPreset(.hd1920x1080) {
-            session.sessionPreset = .hd1920x1080
-        } else {
-            session.sessionPreset = .high
-        }
+        session.automaticallyConfiguresApplicationAudioSession = false
 
         let desiredPosition: AVCaptureDevice.Position = position == .front ? .front : .back
         let discovery = AVCaptureDevice.DiscoverySession(
@@ -192,9 +201,14 @@ private final class CaptureSessionBridge: NSObject, AVCaptureFileOutputRecording
             )
         }
 
+        // Reset preset safely before swapping front/back camera inputs so a prior 4K back-camera
+        // preset never blocks attaching a 1080p-only front camera input.
         if let currentVideo = activeVideoInput {
             session.removeInput(currentVideo)
             activeVideoInput = nil
+        }
+        if session.canSetSessionPreset(.high) {
+            session.sessionPreset = .high
         }
 
         let newVideoInput = try AVCaptureDeviceInput(device: videoDevice)
@@ -203,12 +217,27 @@ private final class CaptureSessionBridge: NSObject, AVCaptureFileOutputRecording
             activeVideoInput = newVideoInput
         }
 
-        if activeAudioInput == nil, let audioDevice = AVCaptureDevice.default(for: .audio) {
-            if let audioInput = try? AVCaptureDeviceInput(device: audioDevice),
-               session.canAddInput(audioInput) {
-                session.addInput(audioInput)
-                activeAudioInput = audioInput
+        // Negotiate target preset AFTER the desired camera input is attached.
+        let targetPreset: AVCaptureSession.Preset = resolution == .uhd4k ? .hd4K3840x2160 : .hd1920x1080
+        if session.canSetSessionPreset(targetPreset) {
+            session.sessionPreset = targetPreset
+        } else if session.canSetSessionPreset(.hd1920x1080) {
+            session.sessionPreset = .hd1920x1080
+        } else if session.canSetSessionPreset(.high) {
+            session.sessionPreset = .high
+        }
+
+        if includeAudio {
+            if activeAudioInput == nil, let audioDevice = AVCaptureDevice.default(for: .audio) {
+                if let audioInput = try? AVCaptureDeviceInput(device: audioDevice),
+                   session.canAddInput(audioInput) {
+                    session.addInput(audioInput)
+                    activeAudioInput = audioInput
+                }
             }
+        } else if let currentAudio = activeAudioInput {
+            session.removeInput(currentAudio)
+            activeAudioInput = nil
         }
 
         if !isConfigured {
@@ -251,13 +280,19 @@ private final class CaptureSessionBridge: NSObject, AVCaptureFileOutputRecording
 
         lock.lock()
         let completion = recordingCompletion
+        let unexpected = unexpectedFinishHandler
         recordingCompletion = nil
+        unexpectedFinishHandler = nil
         if completion == nil {
             lastFinishedResult = resolvedResult
         }
         lock.unlock()
 
-        completion?(resolvedResult)
+        if let completion {
+            completion(resolvedResult)
+        } else {
+            unexpected?(resolvedResult)
+        }
     }
 
     func captureOutput(
@@ -394,6 +429,20 @@ private enum SimulatorTakeVideoGenerator {
     }
 }
 
+private final class SessionObserverBag: @unchecked Sendable {
+    private var tokens: [NSObjectProtocol] = []
+
+    func add(_ token: NSObjectProtocol) {
+        tokens.append(token)
+    }
+
+    deinit {
+        for token in tokens {
+            NotificationCenter.default.removeObserver(token)
+        }
+    }
+}
+
 @MainActor
 @Observable
 public final class CameraRecorderEngine {
@@ -422,6 +471,7 @@ public final class CameraRecorderEngine {
     }
 
     private let bridge = CaptureSessionBridge()
+    private let observerBag = SessionObserverBag()
     private var previewGeneration: UInt64 = 0
     private var isFinalizingRecording: Bool = false
     private var shouldStopSessionAfterFinalize: Bool = false
@@ -437,9 +487,46 @@ public final class CameraRecorderEngine {
 
     public init() {
         refreshAuthorizationStatuses()
+        registerSessionObservers()
         #if targetEnvironment(simulator)
         isDemoCameraMode = true
         #endif
+    }
+
+    private func registerSessionObservers() {
+        let center = NotificationCenter.default
+        let session = bridge.session
+
+        observerBag.add(
+            center.addObserver(forName: AVCaptureSession.wasInterruptedNotification, object: session, queue: nil) { [weak self] _ in
+                Task { @MainActor [weak self] in
+                    guard let self, !self.isDemoCameraMode else { return }
+                    self.isSessionRunning = false
+                }
+            }
+        )
+
+        observerBag.add(
+            center.addObserver(forName: AVCaptureSession.interruptionEndedNotification, object: session, queue: nil) { [weak self] _ in
+                Task { @MainActor [weak self] in
+                    guard let self, !self.isDemoCameraMode else { return }
+                    self.isSessionRunning = self.bridge.session.isRunning
+                }
+            }
+        )
+
+        observerBag.add(
+            center.addObserver(forName: AVCaptureSession.runtimeErrorNotification, object: session, queue: nil) { [weak self] notification in
+                let message = (notification.userInfo?[AVCaptureSessionErrorKey] as? NSError)?.localizedDescription
+                Task { @MainActor [weak self] in
+                    guard let self, !self.isDemoCameraMode else { return }
+                    self.isSessionRunning = self.bridge.session.isRunning
+                    if let message, !message.isEmpty {
+                        self.lastErrorMessage = message
+                    }
+                }
+            }
+        )
     }
 
     public func refreshAuthorizationStatuses() {
@@ -515,13 +602,21 @@ public final class CameraRecorderEngine {
             return
         }
 
-        let audioSession = AVAudioSession.sharedInstance()
-        try? audioSession.setCategory(.playAndRecord, mode: .videoRecording, options: [.defaultToSpeaker, .allowBluetooth])
-        try? audioSession.setActive(true)
+        let includeAudio = (microphoneAuthStatus == .authorized)
+        if includeAudio {
+            let audioSession = AVAudioSession.sharedInstance()
+            try? audioSession.setCategory(.playAndRecord, mode: .videoRecording, options: [.defaultToSpeaker, .allowBluetooth])
+            try? audioSession.setActive(true)
+        }
 
         let angle = currentRotationAngle
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-            bridge.configureAndStart(position: position, resolution: resolution, rotationAngle: angle) { [weak self] result in
+            bridge.configureAndStart(
+                position: position,
+                resolution: resolution,
+                rotationAngle: angle,
+                includeAudio: includeAudio
+            ) { [weak self] result in
                 Task { @MainActor [weak self] in
                     guard let self else {
                         continuation.resume()
@@ -602,6 +697,7 @@ public final class CameraRecorderEngine {
         bridge.updateRotationAngle(angle, isFrontCamera: currentCameraPosition == .front)
     }
 
+    @discardableResult
     public func startRecording(
         scriptID: UUID = UUID(),
         scriptTitle: String,
@@ -609,8 +705,12 @@ public final class CameraRecorderEngine {
         cameraPosition: CameraLensPosition? = nil,
         scrollMode: PrompterScrollMode = .constantWPM,
         wpmUsed: Double = AppConstants.defaultWPM
-    ) {
-        guard !isRecording else { return }
+    ) -> Bool {
+        guard !isRecording else { return false }
+        guard isDemoCameraMode || isSessionRunning else {
+            lastErrorMessage = L10n.tr("Camera access is disabled. Grant Camera permission in Settings or enable Studio Demo Camera.")
+            return false
+        }
         lastErrorMessage = nil
         recordingScriptTitle = scriptTitle
         activeMetadata = ActiveRecordingMetadata(
@@ -635,8 +735,18 @@ public final class CameraRecorderEngine {
         if !isDemoCameraMode {
             let angle = currentRotationAngle
             let isFront = currentCameraPosition == .front
-            bridge.startMovieRecording(to: fileURL, rotationAngle: angle, isFrontCamera: isFront)
+            bridge.startMovieRecording(to: fileURL, rotationAngle: angle, isFrontCamera: isFront) { [weak self] result in
+                Task { @MainActor [weak self] in
+                    guard let self, self.isRecording else { return }
+                    self.stopRecordingTimerOnly()
+                    self.isRecording = false
+                    if case .failure(let error) = result {
+                        self.lastErrorMessage = error.localizedDescription
+                    }
+                }
+            }
         }
+        return true
     }
 
     public func finalizeAndSaveTake(
@@ -809,7 +919,7 @@ public final class CameraRecorderEngine {
     }
 
     private func fileSize(at url: URL) -> Int64 {
-        let attrs = try? FileManager.default.attributesOfItem(atPath: url.path)
-        return (attrs?[.size] as? NSNumber)?.int64Value ?? 0
+        let values = try? url.resourceValues(forKeys: [.fileSizeKey])
+        return Int64(values?.fileSize ?? 0)
     }
 }

@@ -4,6 +4,18 @@ import SwiftUI
 import UIKit
 
 @MainActor
+private final class BackgroundTaskBox {
+    var id: UIBackgroundTaskIdentifier = .invalid
+
+    func endIfNeeded() {
+        guard id != .invalid else { return }
+        let taskID = id
+        id = .invalid
+        UIApplication.shared.endBackgroundTask(taskID)
+    }
+}
+
+@MainActor
 @Observable
 public final class AppRouter {
     public enum Tab: String, Hashable, CaseIterable {
@@ -208,19 +220,17 @@ private struct RootContainerView: View {
                     let isPro = storeManager.isPro
                     let engine = cameraEngine
                     let fallbackTitle = L10n.tr("Studio Take", locale: prefs.effectiveLocale)
-                    var bgTaskID: UIBackgroundTaskIdentifier = .invalid
-                    bgTaskID = UIApplication.shared.beginBackgroundTask(withName: "CueLensSaveTake") {
-                        UIApplication.shared.endBackgroundTask(bgTaskID)
-                        bgTaskID = .invalid
+                    let bgBox = BackgroundTaskBox()
+                    bgBox.id = UIApplication.shared.beginBackgroundTask(withName: "CueLensSaveTake") {
+                        MainActor.assumeIsolated {
+                            bgBox.endIfNeeded()
+                        }
                     }
                     Task { @MainActor in
                         _ = await engine.finalizeAndSaveTake(into: context, fallbackTitle: fallbackTitle)
                         engine.stopPreviewSession()
                         CLSyncService.syncAll(preferences: prefs, isPro: isPro, modelContext: context)
-                        if bgTaskID != .invalid {
-                            UIApplication.shared.endBackgroundTask(bgTaskID)
-                            bgTaskID = .invalid
-                        }
+                        bgBox.endIfNeeded()
                     }
                 } else {
                     cameraEngine.stopPreviewSession()
@@ -231,7 +241,7 @@ private struct RootContainerView: View {
             syncIdleTimer()
         }
         .onChange(of: preferences.selectedLanguageCode) { _, _ in
-            storeManager.refreshLocalizedCopy()
+            storeManager.refreshLocalizedCopy(locale: preferences.effectiveLocale)
             CLSyncService.syncAll(
                 preferences: preferences,
                 isPro: storeManager.isPro,

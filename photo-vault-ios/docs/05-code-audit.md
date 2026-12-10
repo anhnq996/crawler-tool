@@ -1,68 +1,78 @@
-# Static Code Audit Report — AegisVault (`photo-vault-ios`)
+# 05 — Code & Localization Static Audit Report (`photo-vault-ios`)
 
-- **Scope:** Full static audit across all `38` Swift source/test files (`4` `Shared/`, `12` `App/Sources/Core/`, `16` `App/Sources/UI/`, `2` `WidgetExtension/Sources/`, `4` `Tests/`), `App/Info.plist`, `App/PhotoVault.entitlements`, `WidgetExtension/Info.plist`, `WidgetExtension/WidgetExtension.entitlements`, `App/Configuration.storekit`, `App/Resources/Localizable.xcstrings`, `App/Resources/InfoPlist.xcstrings`, `Assets.xcassets`, and `scripts/generate_project.rb`.
-- **Host Environment Note:** Authored and statically audited on Ubuntu Linux without Xcode/`swiftc`/`ruby`; runtime compilation, simulator UI tests, and physical iPhone Face ID / StoreKit / PhotosPicker tests must run on macOS (`ruby scripts/generate_project.rb` then `xcodebuild test`).
-
----
-
-## Summary of P0 / P1 Issues Found & Resolved During Self-Audit
-
-### P0 — Blocking / Correctness Issues Fixed
-
-1. **Missing `import CryptoKit` in `VaultHomeView.swift`**
-   - **Finding:** `EncryptedThumbnailView` referenced `SymmetricKey?` without importing `CryptoKit`, which would fail compilation on macOS.
-   - **Fix (`App/Sources/UI/Screens/Vault/VaultHomeView.swift` line 1):** Added `import CryptoKit` and expanded `.task(id:)` to include `item.id`, `item.vaultScopeRaw`, and key presence.
+> **Environment Note (Important):** This audit was conducted as a **static source-level code audit on Ubuntu Linux** (`xcodebuild` and iOS Simulator runtime execution were not performed on this host). All cryptographic, concurrency, UI, localization, and project configuration findings below reflect direct inspection of all Swift files, `.xcstrings` catalogs, plists, entitlements, StoreKit config, and `PhotoVault.xcodeproj/project.pbxproj`, plus automated Python/shell static validators.
 
 ---
 
-### P1 — Concurrency, Sheet Lifecycle, & Security Isolation Fixes
+## 1. Scope & File Inventory
 
-1. **SwiftData `@Model` Crossing `Task.detached` & Mid-Flight Temp Video Cleanup (`App/Sources/UI/Screens/Vault/MediaDetailView.swift`)**
-   - **Finding:** `EncryptedVideoPlayerSheet.preparePlayback()` previously captured `@Model` `VaultItem` directly inside `Task.detached` and did not check cancellation if the sheet dismissed while decrypting.
-   - **Fix (`MediaDetailView.swift` lines 353–375):** Extracted `Sendable` primitives (`fileName`, `scope`, `ext`) on `@MainActor` before `Task.detached`, verified `isSheetActive && !Task.isCancelled` upon completion (deleting the temp file immediately if dismissed mid-flight), and cleared `player?.replaceCurrentItem(with: nil)` + `deleteAllTemporaryPlaybackFiles()` on `.onDisappear` and `scenePhase != .active`.
-
-2. **SwiftUI Sheet Dismissal Collision on `.aegisvault` Export (`App/Sources/UI/Screens/Security/SecurityView.swift`)**
-   - **Finding:** `SecurityView` previously toggled `showBackupExportSheet = false` and assigned `exportedBackupURL = url` in the same synchronous turn, risking a presentation collision before the password prompt dismissed.
-   - **Fix (`SecurityView.swift` lines 228–244):** Added `@State private var pendingExportShareURL: URL?` and promoted `exportedBackupURL` inside `.sheet(isPresented: $showBackupExportSheet, onDismiss:)`.
-
-3. **Decoy PIN Setup Transient Scope Switch Eliminated (`App/Sources/Core/Services/VaultAuthService.swift` & `SecurityView.swift`)**
-   - **Finding:** Seeding optional decoy sample photos after `setupDecoyPIN` temporarily switched `authService.activeScope` to `.decoy` and back.
-   - **Fix (`VaultAuthService.swift` line 214, `SecurityView.swift` lines 492–506):** Returned `@discardableResult SymmetricKey` directly from `setupDecoyPIN(_:verifyingPrimaryPIN:)` so `DemoVaultSeeder.seedDecoySamplesIfEmpty` encrypts into `.decoy` storage without flipping `activeScope`.
-
-4. **Transient `.inactive` -> `.active` Transitions No Longer Trigger Premature Auto-Lock (`App/Sources/Core/Services/VaultAuthService.swift`)**
-   - **Finding:** `applyAutoLockIfNeeded(timeout:)` previously locked whenever `backgroundedAt == nil` or `timeout == .immediate`, which would lock the vault during transient `.inactive` system prompts (Face ID confirmation, StoreKit purchase sheets, Photos permission alerts, or Control Center) that never entered `.background`.
-   - **Fix (`VaultAuthService.swift` lines 384–399):** Guarded `guard let backgroundedAt else { return }` strictly *before* checking `timeout == .immediate` and cleared `backgroundedAt` cleanly when `!isUnlocked`, ensuring only genuine `.background` transitions trigger auto-lock (covered by `PinKeyDerivationTests`).
-
-5. **Cancelled Cooldown Task CPU Spin Eliminated (`App/Sources/UI/Screens/Lock/VaultLockScreenView.swift`)**
-   - **Finding:** `runCooldownCountdown()` previously ignored `CancellationError` inside `while authService.remainingCooldownSeconds > 0`, which could spin without delay if `.task(id:)` cancelled while cooldown remained active.
-   - **Fix (`VaultLockScreenView.swift` lines 137–149):** Added `!Task.isCancelled` loop/exit guards and explicitly returned on `try await Task.sleep(for: .seconds(1))` cancellation.
-
-6. **Protected & Tracked ShareSheet Temporary Export Hardening (`VaultCryptoService.swift`, `VaultHomeView.swift`, `MediaDetailView.swift`, `AegisVaultApp.swift`, `SettingsView.swift`)**
-   - **Finding:** Decrypted `ShareSheet` temporary files in `VaultHomeView` and `MediaDetailView` previously wrote with `[.atomic]` only and were not tracked for purge on `lockVault()` or app relaunch.
-   - **Fix (`VaultCryptoService.swift` lines 325–394, `VaultAuthService.swift` lines 371–377, `AegisVaultApp.swift` lines 60–62):** Centralized temporary export creation inside `VaultCryptoService.createTemporaryExportFile(...)` with `[.atomic, .completeFileProtection]` inside a `FileProtectionType.complete`-protected `AegisExports` directory, purging on ShareSheet `onDismiss`, `lockVault()`, Settings cache purge, and app launch (without deleting mid-`.inactive` ShareSheet handoff; covered by `VaultCryptoTests`).
+- **Targets:** `PhotoVault` (`com.helpfulbench.photovault`), `PhotoVaultWidget` (`com.helpfulbench.photovault.widgets`), `PhotoVaultTests` (`com.helpfulbench.photovault.tests`)
+- **Total Swift Source Files Verified:** **40** (`Shared/`: 4, `App/`: 29, `WidgetExtension/`: 2, `Tests/`: 5)
+- **Project Configuration:** `SWIFT_VERSION = 5.0`, `IPHONEOS_DEPLOYMENT_TARGET = 17.0`, `DEVELOPMENT_TEAM = 9S62582432`, App Group `group.com.helpfulbench.photovault`, zero SPM dependencies.
 
 ---
 
-## Architecture & Security Checks Verified
+## 2. Localization Expansion (System Default + 23 Languages)
 
-- **Cryptography & Keychain (`PinKeyDerivation`, `KeychainStore`, `VaultCryptoService`, `VaultAuthService`):**
-  - Per-file `AES.GCM` 256-bit sealing for both full media blobs and thumbnails under `FileProtectionType.complete`, strict path-traversal validation (`sanitizedFileName`), and cascade deletion (`VaultDeletionHelper`).
-  - Standard RFC 8018 PBKDF2-HMAC-SHA256 (`100,000` rounds for PIN KEK wrapping, `150,000` rounds for `.aegisvault` backups) with 32-byte random salts, constant-time verifier tag comparison, and Keychain items pinned to `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`.
-  - Strict Dual-Vault Decoy PIN isolation: separate Decoy MVK, separate `VaultBlobs/decoy/` directory, scoped queries, matching PIN length requirement, and Primary-only concealment of break-in logs / Decoy settings / Primary backups when in Decoy mode.
-- **Privacy Curtain & Ephemeral Playback (`AegisVaultApp`, `UIHelpers`, `MediaDetailView`):**
-  - On `scenePhase != .active`, `PrivacyCurtainWindowController` presents an opaque `UIWindow` over the entire `UIWindowScene` (covering all sheets/modals) alongside root `ZStack` `PrivacyCurtainView`, while `deleteAllTemporaryPlaybackFiles()` immediately purges decrypted video files.
-- **Encrypted `.aegisvault` Backups (`EncryptedBackupService`):**
-  - Binary header `"AEGISVLT01"` + big-endian iteration count + 32-byte salt authenticated as AES-GCM AAD; excludes `.decoy` scope; deduplicates UUIDs and re-encrypts under the replacement device's Primary MVK.
-- **Discreet `WidgetExtension` & StoreKit 2 (`VaultStatusWidget`, `PVStoreManager`):**
-  - `WidgetSnapshot` contains ONLY lock status & last backup check date (zero thumbnails, zero media counts, zero album names); imports only Apple frameworks + `Shared/`; renders `Color.clear` for Lock Screen widgets.
-  - `PVStoreManager` verifies `Transaction.currentEntitlements` (`revocationDate == nil` + expiration check) and runs `AppStore.sync()` on restore; `ITSAppUsesNonExemptEncryption = false` documented accurately for standard Apple OS `CryptoKit` / Data Protection usage.
+| Component | Status | Details |
+|---|---|---|
+| `Shared/L10n.swift` | Remediated | Expanded `AppLanguages.all` to **24 entries** matching Kanso (`"system"` System Default + 23 locales: `en`, `en-GB`, `vi`, `ja`, `ko`, `de`, `fr`, `es`, `it`, `pt-BR`, `pt-PT`, `nl`, `pl`, `sv`, `da`, `nb`, `fi`, `cs`, `tr`, `zh-Hans`, `zh-Hant`, `th`, `id`). Preserved `storageKey = "aegisvault.selectedLanguageCode"` and `"system"` default. Added Norwegian macro-code `"no" -> "nb"` fallback in `localizationBundle(for:)`. |
+| `App/Sources/UI/Screens/Settings/LanguagePickerView.swift` | Added | Searchable language picker matching Kanso UX, with **every UI label, search placeholder, empty-state label, and section header/footer** routed explicitly through `L10n.tr(..., locale: locale)` so in-app switching renders immediately across all screens. |
+| `App/Sources/UI/Screens/Settings/SettingsView.swift` | Updated | Replaced the inline `Picker` with `NavigationLink` to `LanguagePickerView()`, passed `.environment(\.locale, locale)` onto sheets, and exposed `Terms (EULA)` in `Privacy & Support`. |
+| `App/Resources/Localizable.xcstrings` | Complete (100%) | Translated **328 unique runtime `L10n.tr` keys × 23 locales = 7,544 string units** using idiomatic native copy and verified format specifier parity (`%@`, `%lld`). |
+| `App/Resources/InfoPlist.xcstrings` | Complete (100%) | Translated all **3 keys** (`CFBundleDisplayName`, `NSFaceIDUsageDescription`, `NSPhotoLibraryUsageDescription`) across all **23 locales** (69 string units). |
+| `Tests/L10nTests.swift` | Added | Verifies `AppLanguages.all.count == 24`, `"system"` default, `"aegisvault.selectedLanguageCode"` storage key, `"no" -> "nb"` bundle mapping, `AppPreferences` live switching, `PVStoreManager.refreshLocalizedCopy()`, 100% 23-locale coverage across both `.xcstrings` files, and specifier parity. |
+| `PhotoVault.xcodeproj/project.pbxproj` & `scripts/generate_project.rb` | Updated | Updated `KNOWN_REGIONS` to `Base` + all 23 locales (`24` entries), added `LanguagePickerView.swift` and `L10nTests.swift`, and attached `PrivacyInfo.xcprivacy` to both App and Widget targets. |
 
 ---
 
-## Static Verification Checklist (Post-Final-Edit)
+## 3. Deep Feature Code Audit & Remediations
 
-All checks passed via `python3` static verification on Ubuntu Linux after the final edits (**0 errors**):
-- **JSON & Assets (`6` JSON, `3` PNG):** Validated `App/Resources/Localizable.xcstrings`, `App/Resources/InfoPlist.xcstrings`, `App/Configuration.storekit` (`pro_lifetime_v1` `$11.99`, `pro_annual_v1` `$5.99`, `_developerTeamID: "9S62582432"`, `3.0`), `Assets.xcassets/Contents.json`, `AccentColor.colorset/Contents.json`, `AppIcon.appiconset/Contents.json`, and verified 3 `1024x1024` PNG icons (`AppIcon-Light-1024.png`, `AppIcon-Dark-1024.png`, `AppIcon-Tinted-1024.png`).
-- **XML & Project Config (`4` XML/plist + `<Scheme>` heredoc):** Validated `App/Info.plist` (`NSFaceIDUsageDescription`, `NSPhotoLibraryUsageDescription`, `ITSAppUsesNonExemptEncryption = false`, `aegisvault://`), `App/PhotoVault.entitlements` (App Group only), `WidgetExtension/Info.plist`, `WidgetExtension/WidgetExtension.entitlements` (App Group only), and the dedented `<Scheme>` heredoc in `scripts/generate_project.rb`.
-- **Swift Delimiters & Rules (`38` `.swift` files):** Verified comment- and string-aware `{}`/`()`/`[]` balance across `4` `Shared/`, `12` `Core/`, `16` `UI/`, `2` `WidgetExtension/`, and `4` `Tests/` files; confirmed `0` `Dictionary(uniqueKeysWithValues:)`, `0` `String(localized:)` outside `Shared/L10n.swift`, `0` deferred task markers, `0` 1-arg `.onChange` usages, clean Widget isolation, and unique `aegisvault.selectedLanguageCode` storage key.
-- **Localization (`318` keys / `367` `L10n.tr(...)` calls):** Verified 100% EN+VI coverage across `Localizable.xcstrings` and `InfoPlist.xcstrings`, non-empty UTF-8 values, `0` unused/missing keys, and 100% matching format specifiers & argument counts.
+### 3.1 Cryptography, Key Derivation & Memory Hygiene (`App/Sources/Core/Services/`)
+- **`PinKeyDerivation.swift` (Fixed):** Added `defer` `resetBytes(in:)` memory zeroing for transient key/secret `Data` buffers in `generateRandomBytes(count:)`, `deriveKey(secret:salt:iterations:keyByteCount:)`, `createKeyBundle(pin:masterKey:)`, and `verifyAndUnwrapMasterKey(pin:bundle:)`, preventing lingering raw PIN UTF-8 bytes and intermediate unwrapped master keys in heap memory.
+- **`VaultAuthService.swift` (Fixed):** Zeroed raw `SymmetricKey` byte buffers (`bioKeyData`, `rawData`) immediately after deriving/storing the biometric-wrapped key bundle in `authenticateWithBiometrics()` and `storeBiometricMasterKey(_:)`.
+- **`EncryptedBackupService.swift` & `VaultCryptoService.swift` (Fixed):**
+  - Replaced `buf.load(as: UInt32.self)` and zero-based `subdata(in:)` offsets with unaligned-safe big-endian byte shifting indexed from `archiveData.startIndex` so `Data` subslices with non-zero or non-4-byte-aligned `startIndex` cannot trap or misread header fields. Added regression test `testUnalignedArchiveSliceParsesSafely()` in `Tests/EncryptedBackupTests.swift`.
+  - Rejected whitespace-only backup passwords (`backupPassword.trimmingCharacters(in: .whitespacesAndNewlines).count >= 8`). Added regression check in `Tests/EncryptedBackupTests.swift`.
+  - Wrapped `JSONDecoder().decode` failures in `.invalidPasswordOrCorruptedArchive` rather than leaking raw decoding errors.
+  - Added atomic rollback in `restoreArchive(...)`: if any item encryption or insertion throws mid-restore, newly written blob/thumbnail files and inserted SwiftData models are cleaned up before rethrowing.
+  - Added `VaultCryptoService.writeProtectedTemporaryArchive(_:fileName:)` inside `exportDirectory` (`FileProtectionType.complete` + URL resource `isExcludedFromBackup = true`), ensuring `.aegisvault` exports share lifecycle cleanup with `deleteAllTemporaryExportFiles()` on lock, purge, and relaunch.
+
+### 3.2 Vault Isolation, Decoy Vault Hygiene & Deletion Flows
+- **`SettingsView.swift` (Fixed):** Fixed `resetCurrentScope()` when triggered in `.primary` scope so that wiping the primary vault (which wipes Keychain and resets PINs) also purges orphaned `.decoy` vault items/blobs and calls `deleteAllTemporaryExportFiles()`. Previously, resetting Primary orphaned unrecoverable Decoy files on disk.
+- **`SecurityView.swift` (Fixed):**
+  - Hid the `Biometric Quick Unlock` toggle whenever `activeScope != .primary` and guarded against mutating `preferences.biometricUnlockEnabled` from Decoy mode (biometric unlock always targets `.primary` only — never leaking `.primary` state inside `.decoy` settings).
+  - Ignored/cleared stale `router.pendingBackupSheet` deep-link routes while unlocked in Decoy mode (`unlock(scope: .decoy)`), blocking `.aegisvault` backup/restore UI when not in `.primary`.
+  - Shredded exported `.aegisvault` and decrypted temporary files cleanly after `ShareSheet` dismissal via `VaultCryptoService.shared.deleteTemporaryExportFile(at:)`.
+
+### 3.3 UI, Concurrency, Media Viewer & Privacy Curtain
+- **`UIHelpers.swift` (Fixed):** Updated `PrivacyCurtainWindowController` so the solid opaque shield window (`UIWindow(windowScene:)`) uses `.isHidden = false` at `UIWindow.Level.alert.rawValue + 10` **without** calling `makeKeyAndVisible()` (avoiding key-window hijacking on return from background), and cleared `rootViewController = nil` in `hide()`.
+- **`MediaDetailView.swift` (Fixed):**
+  - Fixed pinch-to-zoom state snapback by separating `committedZoomScale` and `@GestureState private var activePinchScale: CGFloat = 1.0`.
+  - Added `Task.isCancelled` / `!Task.isCancelled` guards before applying async decrypted media results.
+  - Surfaced explicit `exportErrorMessage` alerts when `exportSingleItem()` fails instead of silently discarding errors.
+  - Added a `Coordinator` to `PDFKitRepresentableView` tracking `loadedData` so switching or updating encrypted PDFs reliably reloads the `PDFDocument`.
+  - Respects `@Environment(\.accessibilityReduceMotion)` around zoom animations and adds VoiceOver `.accessibilityLabel`s on action buttons.
+- **`VaultHomeView.swift` (Fixed):** Added bounds checking in `onDelete`, passed explicit active `locale` into `MediaImportService`, reported partial free-tier limit skips in `handleFileImport`, handled empty export failures with alert feedback + selection clearing in `exportSelectedItems()`, and added `!Task.isCancelled` in `EncryptedThumbnailView`.
+- **`MediaImportService.swift` (Fixed):** Added explicit `locale: Locale = L10n.activeLocale` parameter passed to `L10n.tr(...)` for generated item titles.
+- **`OnboardingFlowView.swift` (Fixed):** Guarded `withAnimation` with `@Environment(\.accessibilityReduceMotion)` and removed hardcoded currency figure `($11.99)` from static copy.
+- **`AlbumsView.swift` (Fixed):** Added localized VoiceOver `.accessibilityLabel` on the add button and icon picker buttons (`"Album Icon %lld"`).
+
+### 3.4 StoreKit 2, WidgetKit & Code Hygiene Checks
+- **`PVStoreManager.swift` & `PaywallView.swift`:** Added `hasLoadedStoreProducts` (`PVStoreManager`) and switched `PaywallView` `.task` guard from `packages.isEmpty` to `!storeManager.hasLoadedStoreProducts` so offline cold starts retry `loadProducts()` when the paywall opens. Updated Annual Pro subtitle and `legalSection` copy for App Store Guideline `3.1.2` with dynamic localized prices from StoreKit 2 (`annualPrice` / `lifetimePrice`), full duration (`1 year`), auto-renewal notice (`24 hours`), Apple Account cancellation path, and live Privacy Policy sheet, EULA Safari view, and **Manage Subscriptions** (`openURL(AppConstants.appleSubscriptionsManageURL)`). Verified StoreKit 2 `VerificationResult` handling and `Transaction.updates` singleton listener task (`transactionListenerTask`).
+- **`WidgetExtension/Sources/VaultStatusWidget.swift`:** Verified complete vault isolation — imports only SwiftUI/WidgetKit/`Shared/`, reads ONLY discreet status metadata (`isPro`, `isVaultLocked`, `isPinConfigured`, `privacyCurtainEnabled`, `lastBackupDate`, `updatedAt`) via App Group `WidgetSnapshot`, and NEVER exposes vault media items, counts, titles, or thumbnails. Uses `Color.clear` for Lock Screen accessory widgets.
+- **Banned Pattern Audit (Passed):** Verified zero occurrences of `Dictionary(uniqueKeysWithValues:)`, 1-argument `.onChange(of:)`, `String(localized:)` outside `Shared/L10n.swift`, or `TODO`/`FIXME` placeholders across all 40 Swift files.
+
+---
+
+## 4. Static Verification Summary (Post-Final Edit)
+
+| Check | Command | Outcome |
+|---|---|---|
+| Swift Syntax & Delimiter Balance | Python brace/paren/bracket balance check across 40 `.swift` files | Passed (`0` imbalances) |
+| Banned Pattern & Widget Isolation Scan | Python static scan across `Shared/`, `App/`, `WidgetExtension/`, `Tests/` | Passed (`0` violations) |
+| Localization Parity (`Localizable.xcstrings` + `InfoPlist.xcstrings`) | Python validation (`328` keys + `3` plist keys × `23` locales) | `100%` coverage (`0` missing/empty, exact specifier parity) |
+| HelpfulBench PhotoVault & Portfolio Collision Audit | Static verification of team `9S62582432`, `SWIFT_VERSION = 5.0`, `IPHONEOS_DEPLOYMENT_TARGET = 17.0`, `com.helpfulbench.photovault*` IDs, `group.com.helpfulbench.photovault`, `aegisvault://` against all `*-ios/` sibling apps | `OK: PhotoVault HelpfulBench invariants & zero portfolio collisions verified.` |
+| App Store Compliance Guard | `bash tools/app-store-compliance/agent-os/hooks/app-store-compliance-guard.sh photo-vault-ios` | `CLEAR. 0 critical risks` (`critical=0`, `high=1` accepted custom scheme `BOTH-UNSAFE-DEEPLINK`, `medium=1` manual `APPLE-2.3-AGE-RATING-2026`) |
+| Privacy Manifest Validator | `python3 tools/app-store-compliance/scripts/validate-privacy-manifest.py` on App & Widget manifests | Passed (`exit 0`) |
+| Accessibility Compliance Audit | `python3 tools/app-store-compliance/scripts/accessibility-audit.py photo-vault-ios` | `critical=0 high=0 medium=13 low=9` (all 13 `medium` are offscreen bitmap/PDF renderers in `DemoVaultSeeder.swift` & `MediaImportService.swift`; `0` UI view issues) |

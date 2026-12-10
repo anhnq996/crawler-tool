@@ -42,6 +42,7 @@ public final class PVStoreManager {
     public var isLoading: Bool = false
     public var errorMessage: String? = nil
     public var packages: [PVPaywallPackage] = []
+    public private(set) var hasLoadedStoreProducts: Bool = false
 
     private let defaults: UserDefaults
     private var productsByID: [String: Product] = [:]
@@ -126,7 +127,7 @@ public final class PVStoreManager {
                             localizedPriceString: product.displayPrice,
                             localizedSubtitle: isLifetime
                                 ? L10n.tr("One-time purchase · Keep forever · Family Sharing")
-                                : L10n.tr("Billed yearly · Cancel anytime"),
+                                : L10n.tr("1 Year · Auto-renewable · Cancel anytime"),
                             badgeText: isLifetime ? L10n.tr("Best Value · Pay Once") : nil
                         )
                     )
@@ -134,6 +135,7 @@ public final class PVStoreManager {
 
                 mapped.sort { $0.isLifetime && !$1.isLifetime }
                 packages = mapped
+                hasLoadedStoreProducts = true
             } else if packages.isEmpty {
                 packages = Self.deterministicFallbackPackages()
             }
@@ -258,7 +260,7 @@ public final class PVStoreManager {
                 localizedPriceString: pkg.localizedPriceString,
                 localizedSubtitle: pkg.isLifetime
                     ? L10n.tr("One-time purchase · Keep forever · Family Sharing")
-                    : L10n.tr("Billed yearly · Cancel anytime"),
+                    : L10n.tr("1 Year · Auto-renewable · Cancel anytime"),
                 badgeText: pkg.isLifetime ? L10n.tr("Best Value · Pay Once") : nil
             )
         }
@@ -281,7 +283,7 @@ public final class PVStoreManager {
                 isLifetime: false,
                 localizedTitle: L10n.tr("Annual Pro"),
                 localizedPriceString: "$5.99",
-                localizedSubtitle: L10n.tr("Billed yearly · Cancel anytime"),
+                localizedSubtitle: L10n.tr("1 Year · Auto-renewable · Cancel anytime"),
                 badgeText: nil
             )
         ]

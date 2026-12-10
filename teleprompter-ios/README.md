@@ -13,12 +13,12 @@ Built directly from PakTool niche & pain-point research (`data/exports/run_52_te
 
 ## Project Structure
 
-- `Shared/` — Constants, `L10n` (`en`/`vi`), `TeleprompterEnums`, and `WidgetSnapshot` compiled into both App and Widget targets.
+- `Shared/` — Constants, `L10n` (System Default + 23 languages), `TeleprompterEnums`, and `WidgetSnapshot` compiled into both App and Widget targets.
 - `App/Sources/Core/` — SwiftData models (`TeleprompterScript`, `RecordingTake`), `AppPreferences`, `VoiceSyncMatcher`, `VoiceTrackingEngine`, `CameraRecorderEngine` (hardware `AVCaptureSession` + Simulator Studio Demo Camera & `AVAssetWriter` take generator), `ScriptImportParser`, `ScriptBackupService`, `DemoScriptSeeder`, and `CLStoreManager`.
-- `App/Sources/UI/` — Creator Studio Optics design system, Onboarding, Scripts Library & Editor, Studio Prompter + Live Controls Drawer, Takes Library & `AVPlayer` Review, Paywall, and Settings.
-- `WidgetExtension/` — Home Screen (Small & Medium) and Lock Screen quick-prompt & takes widgets (`cuelens://`).
-- `Tests/` — XCTest unit tests (`VoiceSyncMatcherTests`, `ScriptImportParserTests`, `ScriptBackupServiceTests`).
-- `scripts/generate_project.rb` — Reproducible `xcodeproj` generator targeting iOS 17.0, Swift 5.0, Automatic Signing (Team `9S62582432`).
+- `App/Sources/UI/` — Creator Studio Optics design system, Onboarding, Scripts Library & Editor, Studio Prompter + Live Controls Drawer, Takes Library & `AVPlayer` Review, Paywall, Settings, Searchable `LanguagePickerView`, and `PrivacyPolicySheetView`.
+- `WidgetExtension/` — Home Screen (Small & Medium) and Lock Screen quick-prompt & takes widgets (`cuelens://`) with dedicated `PrivacyInfo.xcprivacy`.
+- `Tests/` — XCTest unit tests (`L10nTests`, `VoiceSyncMatcherTests`, `ScriptImportParserTests`, `ScriptBackupServiceTests`).
+- `Teleprompter.xcodeproj` & `scripts/generate_project.rb` — Generated Xcode project and reproducible generator targeting iOS 17.0, Swift 5.0, Automatic Signing (Team `9S62582432`), 24 `KNOWN_REGIONS`.
 
 ---
 

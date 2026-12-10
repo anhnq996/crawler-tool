@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 public struct OnboardingFlowView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
@@ -51,8 +52,12 @@ public struct OnboardingFlowView: View {
                     if currentPage < 2 {
                         Button {
                             HapticEngine.impact(.light)
-                            withAnimation {
+                            if reduceMotion {
                                 currentPage += 1
+                            } else {
+                                withAnimation {
+                                    currentPage += 1
+                                }
                             }
                         } label: {
                             Text(L10n.tr("Continue", locale: locale))
@@ -102,7 +107,8 @@ public struct OnboardingFlowView: View {
                     .fill(ThemeColors.brandPrimary.opacity(0.16))
                     .frame(width: 118, height: 118)
                 Image(systemName: "clock.badge.checkmark.fill")
-                    .font(.system(size: 54, weight: .semibold))
+                    .font(.largeTitle.weight(.semibold))
+                    .imageScale(.large)
                     .foregroundStyle(ThemeColors.brandPrimary)
             }
 
@@ -146,7 +152,7 @@ public struct OnboardingFlowView: View {
                 icon: "lock.shield.fill",
                 color: ThemeColors.statusActive,
                 title: L10n.tr("Pay Once. Keep Forever.", locale: locale),
-                detail: L10n.tr("1 job profile + full time clock & overtime stay free forever. Upgrade once ($12.99) for unlimited jobs, geofences, tax net pay & PDF/CSV exports.", locale: locale)
+                detail: L10n.tr("1 job profile + full time clock & overtime stay free forever. Upgrade once for unlimited jobs, geofences, tax net pay & PDF/CSV exports.", locale: locale)
             )
             Spacer()
         }

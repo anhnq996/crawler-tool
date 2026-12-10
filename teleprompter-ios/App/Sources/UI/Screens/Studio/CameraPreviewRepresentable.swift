@@ -104,7 +104,8 @@ public struct StudioDemoCameraBackdrop: View {
                 VStack(spacing: 12) {
                     Spacer()
                     Image(systemName: cameraPosition == .front ? "person.crop.circle" : "camera.viewfinder")
-                        .font(.system(size: 64, weight: .ultraLight))
+                        .font(.largeTitle.weight(.ultraLight))
+                        .imageScale(.large)
                         .foregroundStyle(Color.white.opacity(0.18))
 
                     Text(

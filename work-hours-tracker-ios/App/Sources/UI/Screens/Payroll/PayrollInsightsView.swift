@@ -117,6 +117,7 @@ public struct PayrollInsightsView: View {
                     } label: {
                         Image(systemName: "plus.circle.fill")
                     }
+                    .accessibilityLabel(L10n.tr("Add Job Profile", locale: locale))
                 }
             }
             .sheet(isPresented: $showNewJobSheet) {
@@ -212,6 +213,7 @@ public struct PayrollInsightsView: View {
                             .font(.title3)
                             .foregroundStyle(ThemeColors.brandPrimary)
                     }
+                    .accessibilityLabel(L10n.tr("Previous Pay Period", locale: locale))
 
                     Spacer()
 
@@ -233,6 +235,7 @@ public struct PayrollInsightsView: View {
                             .font(.title3)
                             .foregroundStyle(ThemeColors.brandPrimary)
                     }
+                    .accessibilityLabel(L10n.tr("Next Pay Period", locale: locale))
                 }
             }
         }
@@ -256,14 +259,14 @@ public struct PayrollInsightsView: View {
                 Divider()
 
                 breakdownRow(
-                    label: L10n.tr("Regular (%@)", locale: locale, arguments: [PayrollFormatting.decimalHours(summary.regularHours)]),
+                    label: L10n.tr("Regular (%@)", locale: locale, arguments: [PayrollFormatting.decimalHours(summary.regularHours, locale: locale)]),
                     value: PayrollFormatting.currency(summary.regularPay, currencyCode: job.currencyCode, locale: locale),
                     color: ThemeColors.textPrimary
                 )
 
                 if summary.overtime15Hours > 0 {
                     breakdownRow(
-                        label: L10n.tr("Overtime 1.5x (%@)", locale: locale, arguments: [PayrollFormatting.decimalHours(summary.overtime15Hours)]),
+                        label: L10n.tr("Overtime 1.5x (%@)", locale: locale, arguments: [PayrollFormatting.decimalHours(summary.overtime15Hours, locale: locale)]),
                         value: PayrollFormatting.currency(summary.overtimePay, currencyCode: job.currencyCode, locale: locale),
                         color: ThemeColors.statusBreak
                     )
@@ -271,7 +274,7 @@ public struct PayrollInsightsView: View {
 
                 if summary.doubleTime20Hours > 0 {
                     breakdownRow(
-                        label: L10n.tr("Double Time 2.0x (%@)", locale: locale, arguments: [PayrollFormatting.decimalHours(summary.doubleTime20Hours)]),
+                        label: L10n.tr("Double Time 2.0x (%@)", locale: locale, arguments: [PayrollFormatting.decimalHours(summary.doubleTime20Hours, locale: locale)]),
                         value: PayrollFormatting.currency(summary.doubleTimePay, currencyCode: job.currencyCode, locale: locale),
                         color: ThemeColors.statusDanger
                     )
@@ -340,14 +343,17 @@ public struct PayrollInsightsView: View {
     }
 
     private func dailyPayChartCard(job: JobProfile, buckets: [DailyHoursBucket]) -> some View {
-        CardSurface {
+        let dateLabel = L10n.tr("Date", locale: locale)
+        let grossLabel = L10n.tr("Gross", locale: locale)
+
+        return CardSurface {
             VStack(alignment: .leading, spacing: 10) {
                 Text(L10n.tr("Daily Earnings", locale: locale))
                     .font(AppTypography.sectionHeader)
                 Chart(buckets) { bucket in
                     BarMark(
-                        x: .value("Date", bucket.dayStart, unit: .day),
-                        y: .value("Gross", bucket.grossPay)
+                        x: .value(dateLabel, bucket.dayStart, unit: .day),
+                        y: .value(grossLabel, bucket.grossPay)
                     )
                     .foregroundStyle(ThemeColors.fromHex(job.colorHex).gradient)
                     .cornerRadius(4)
@@ -459,6 +465,7 @@ public struct PayrollInsightsView: View {
                                 .padding(8)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel(L10n.tr("Edit Job Profile", locale: locale))
 
                         if activeJobs.count > 1 {
                             Button(role: .destructive) {
@@ -469,6 +476,7 @@ public struct PayrollInsightsView: View {
                                     .padding(8)
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel(L10n.tr("Delete Job Profile", locale: locale))
                         }
                     }
                     .padding(.vertical, 4)

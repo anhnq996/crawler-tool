@@ -32,7 +32,7 @@ public struct BottleLogSheet: View {
                     VStack(alignment: .leading, spacing: 12) {
                         HStack {
                             Text(unit.format(milliliters: amountML, locale: locale))
-                                .font(.system(size: 32, weight: .bold, design: .rounded))
+                                .font(.system(.largeTitle, design: .rounded).weight(.bold))
                                 .monospacedDigit()
                                 .foregroundStyle(ThemeColors.feedingAmber)
                             Spacer()
@@ -551,7 +551,7 @@ public struct GrowthMeasurementSheet: View {
 
                 let ageMonths = baby.ageInMonthsWHO(at: measuredAt)
 
-                Section(L10n.tr("Measurements", locale: locale)) {
+                Section {
                     Toggle(isOn: $includeWeight) {
                         HStack {
                             Text(L10n.tr("Weight", locale: locale))
@@ -602,6 +602,10 @@ public struct GrowthMeasurementSheet: View {
                         Slider(value: $headCm, in: 25.0...55.0, step: 0.2)
                             .tint(ThemeColors.sleepIndigo)
                     }
+                } header: {
+                    Text(L10n.tr("Measurements", locale: locale))
+                } footer: {
+                    Text(L10n.tr("WHO percentiles are shown for informational tracking only and do not replace professional pediatric evaluation.", locale: locale))
                 }
 
                 Section(L10n.tr("Notes", locale: locale)) {

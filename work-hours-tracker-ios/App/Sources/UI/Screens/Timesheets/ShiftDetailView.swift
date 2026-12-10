@@ -9,6 +9,9 @@ public struct ShiftDetailView: View {
     @Environment(AppRouter.self) private var router
     @Environment(SLStoreManager.self) private var storeManager
 
+    @Query(sort: [SortDescriptor(\JobProfile.createdAt, order: .forward)])
+    private var allJobs: [JobProfile]
+
     public let shift: WorkShift
 
     @State private var showEditSheet = false
@@ -20,12 +23,16 @@ public struct ShiftDetailView: View {
         self.shift = shift
     }
 
+    private var resolvedJob: JobProfile? {
+        shift.job ?? allJobs.first(where: { $0.id == shift.jobID })
+    }
+
     private var jobConfig: PayrollJobConfig {
-        shift.job.map(PayrollJobConfig.init(from:)) ?? PayrollJobConfig()
+        resolvedJob.map(PayrollJobConfig.init(from:)) ?? PayrollJobConfig()
     }
 
     private var currencyCode: String {
-        shift.job?.currencyCode ?? preferences.defaultCurrencyCode
+        resolvedJob?.currencyCode ?? preferences.defaultCurrencyCode
     }
 
     private var breakdown: ShiftPayBreakdown {
@@ -112,14 +119,14 @@ public struct ShiftDetailView: View {
     private var shiftDetailsSections: some View {
         Section(L10n.tr("Shift Overview", locale: locale)) {
             LabeledContent(L10n.tr("Job", locale: locale)) {
-                Text(shift.job?.name ?? L10n.tr("Primary Job", locale: locale))
+                Text(resolvedJob?.name ?? L10n.tr("Primary Job", locale: locale))
                     .fontWeight(.semibold)
             }
             LabeledContent(L10n.tr("Clock In", locale: locale)) {
-                Text(shift.clockInAt.formatted(date: .abbreviated, time: .shortened))
+                Text(PayrollFormatting.formattedDate(shift.clockInAt, dateStyle: .medium, timeStyle: .short, locale: locale))
             }
             LabeledContent(L10n.tr("Clock Out", locale: locale)) {
-                Text(shift.clockOutAt?.formatted(date: .abbreviated, time: .shortened) ?? L10n.tr("Active", locale: locale))
+                Text(shift.clockOutAt.map { PayrollFormatting.formattedDate($0, dateStyle: .medium, timeStyle: .short, locale: locale) } ?? L10n.tr("Active", locale: locale))
             }
             LabeledContent(L10n.tr("Net Worked Time", locale: locale)) {
                 Text(PayrollFormatting.durationHM(seconds: breakdown.breakBreakdown.netWorkedSeconds))
@@ -133,7 +140,7 @@ public struct ShiftDetailView: View {
         if daySlices.count > 1 {
             Section(L10n.tr("Overnight Midnight Split", locale: locale)) {
                 ForEach(daySlices, id: \.dayStart) { slice in
-                    LabeledContent(slice.dayStart.formatted(date: .abbreviated, time: .omitted)) {
+                    LabeledContent(PayrollFormatting.formattedDate(slice.dayStart, dateStyle: .medium, timeStyle: .none, locale: locale)) {
                         Text(PayrollFormatting.durationHM(seconds: slice.netWorkedSeconds))
                     }
                 }
@@ -155,7 +162,9 @@ public struct ShiftDetailView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(br.label.isEmpty ? L10n.tr("Break", locale: locale) : br.label)
                             .font(AppTypography.cardTitle)
-                        Text("\(br.startedAt.formatted(date: .omitted, time: .shortened)) – \(br.endedAt?.formatted(date: .omitted, time: .shortened) ?? L10n.tr("Active", locale: locale))")
+                        let brStart = PayrollFormatting.formattedDate(br.startedAt, dateStyle: .none, timeStyle: .short, locale: locale)
+                        let brEnd = br.endedAt.map { PayrollFormatting.formattedDate($0, dateStyle: .none, timeStyle: .short, locale: locale) } ?? L10n.tr("Active", locale: locale)
+                        Text("\(brStart) – \(brEnd)")
                             .font(AppTypography.caption)
                             .foregroundStyle(ThemeColors.textSecondary)
                     }
@@ -168,17 +177,17 @@ public struct ShiftDetailView: View {
         }
 
         Section(L10n.tr("Earnings Breakdown", locale: locale)) {
-            LabeledContent(L10n.tr("Regular (%@)", locale: locale, arguments: [PayrollFormatting.decimalHours(breakdown.regularHours)])) {
+            LabeledContent(L10n.tr("Regular (%@)", locale: locale, arguments: [PayrollFormatting.decimalHours(breakdown.regularHours, locale: locale)])) {
                 Text(PayrollFormatting.currency(breakdown.regularPay, currencyCode: currencyCode, locale: locale))
             }
             if breakdown.overtime15Hours > 0 {
-                LabeledContent(L10n.tr("Overtime (%@)", locale: locale, arguments: [PayrollFormatting.decimalHours(breakdown.overtime15Hours)])) {
+                LabeledContent(L10n.tr("Overtime (%@)", locale: locale, arguments: [PayrollFormatting.decimalHours(breakdown.overtime15Hours, locale: locale)])) {
                     Text(PayrollFormatting.currency(breakdown.overtimePay, currencyCode: currencyCode, locale: locale))
                         .foregroundStyle(ThemeColors.statusBreak)
                 }
             }
             if breakdown.doubleTime20Hours > 0 {
-                LabeledContent(L10n.tr("Double Time (%@)", locale: locale, arguments: [PayrollFormatting.decimalHours(breakdown.doubleTime20Hours)])) {
+                LabeledContent(L10n.tr("Double Time (%@)", locale: locale, arguments: [PayrollFormatting.decimalHours(breakdown.doubleTime20Hours, locale: locale)])) {
                     Text(PayrollFormatting.currency(breakdown.doubleTimePay, currencyCode: currencyCode, locale: locale))
                         .foregroundStyle(ThemeColors.statusDanger)
                 }
@@ -250,7 +259,7 @@ public struct ShiftDetailView: View {
             }
             return
         }
-        guard let job = shift.job else { return }
+        guard let job = resolvedJob else { return }
         cleanupTempShareFile()
         let summary = PayrollCalculator.calculatePayroll(
             shifts: [PayrollShiftInput(from: shift)],
@@ -262,7 +271,7 @@ public struct ShiftDetailView: View {
                 job: job,
                 shifts: [shift],
                 summary: summary,
-                periodTitle: shift.clockInAt.formatted(date: .abbreviated, time: .omitted),
+                periodTitle: PayrollFormatting.formattedDate(shift.clockInAt, dateStyle: .medium, timeStyle: .none, locale: locale),
                 locale: locale
             )
         } catch {

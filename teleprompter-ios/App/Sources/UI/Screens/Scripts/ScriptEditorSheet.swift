@@ -118,6 +118,7 @@ public struct ScriptEditorSheet: View {
                                 Image(systemName: "minus.circle")
                             }
                             .buttonStyle(.borderless)
+                            .accessibilityLabel(L10n.tr("Decrease Target Pace", locale: locale))
 
                             Text(String(format: "%.1f WPM", targetWPM))
                                 .font(AppTypography.monoDigit)
@@ -130,6 +131,7 @@ public struct ScriptEditorSheet: View {
                                 Image(systemName: "plus.circle")
                             }
                             .buttonStyle(.borderless)
+                            .accessibilityLabel(L10n.tr("Increase Target Pace", locale: locale))
                         }
 
                         Slider(

@@ -56,6 +56,7 @@ public enum MediaImportService {
         isPro: Bool,
         existingPrimaryNonDemoCount: Int,
         modelContext: ModelContext,
+        locale: Locale = L10n.activeLocale,
         cryptoService: VaultCryptoService = .shared
     ) async -> BatchImportSummary {
         var importedCount = 0
@@ -96,7 +97,7 @@ public enum MediaImportService {
                             key: key
                         )
 
-                        let title = L10n.tr("Encrypted Video %lld", importedCount + 1)
+                        let title = L10n.tr("Encrypted Video %lld", locale: locale, arguments: [importedCount + 1])
                         let item = VaultItem(
                             id: itemID,
                             title: title,
@@ -145,7 +146,7 @@ public enum MediaImportService {
 
                     let item = VaultItem(
                         id: itemID,
-                        title: L10n.tr("Encrypted Photo %lld", importedCount + 1),
+                        title: L10n.tr("Encrypted Photo %lld", locale: locale, arguments: [importedCount + 1]),
                         mediaKind: .photo,
                         vaultScope: scope,
                         encryptedBlobFileName: files.blobFileName,
@@ -190,6 +191,7 @@ public enum MediaImportService {
         isPro: Bool,
         existingPrimaryNonDemoCount: Int,
         modelContext: ModelContext,
+        locale: Locale = L10n.activeLocale,
         cryptoService: VaultCryptoService = .shared
     ) async -> BatchImportSummary {
         var importedCount = 0
@@ -229,7 +231,7 @@ public enum MediaImportService {
                     )
                     let item = VaultItem(
                         id: itemID,
-                        title: baseName.isEmpty ? L10n.tr("Encrypted Document") : baseName,
+                        title: baseName.isEmpty ? L10n.tr("Encrypted Document", locale: locale) : baseName,
                         mediaKind: .pdf,
                         vaultScope: scope,
                         encryptedBlobFileName: files.blobFileName,
@@ -260,7 +262,7 @@ public enum MediaImportService {
                     )
                     let item = VaultItem(
                         id: itemID,
-                        title: baseName.isEmpty ? L10n.tr("Encrypted Video") : baseName,
+                        title: baseName.isEmpty ? L10n.tr("Encrypted Video", locale: locale) : baseName,
                         mediaKind: .video,
                         vaultScope: scope,
                         encryptedBlobFileName: files.blobFileName,
@@ -290,7 +292,7 @@ public enum MediaImportService {
                     )
                     let item = VaultItem(
                         id: itemID,
-                        title: baseName.isEmpty ? L10n.tr("Encrypted Photo") : baseName,
+                        title: baseName.isEmpty ? L10n.tr("Encrypted Photo", locale: locale) : baseName,
                         mediaKind: .photo,
                         vaultScope: scope,
                         encryptedBlobFileName: files.blobFileName,

@@ -62,18 +62,20 @@ public struct SecurityView: View {
                 }
 
                 Section(L10n.tr("Authentication & App Switcher", locale: locale)) {
-                    Toggle(isOn: Binding(
-                        get: { preferences.biometricUnlockEnabled },
-                        set: { desired in
-                            Task { @MainActor in
-                                await handleBiometricToggle(desired)
+                    if authService.activeScope == .primary {
+                        Toggle(isOn: Binding(
+                            get: { preferences.biometricUnlockEnabled },
+                            set: { desired in
+                                Task { @MainActor in
+                                    await handleBiometricToggle(desired)
+                                }
                             }
+                        )) {
+                            Label(
+                                L10n.tr("%@ Quick Unlock", locale: locale, arguments: [authService.biometryDisplayName]),
+                                systemImage: authService.biometrySymbolName
+                            )
                         }
-                    )) {
-                        Label(
-                            L10n.tr("%@ Quick Unlock", locale: locale, arguments: [authService.biometryDisplayName]),
-                            systemImage: authService.biometrySymbolName
-                        )
                     }
 
                     Toggle(isOn: $bindablePrefs.privacyCurtainEnabled) {
@@ -207,12 +209,14 @@ public struct SecurityView: View {
             }
             .navigationTitle(L10n.tr("Security", locale: locale))
             .onAppear {
-                if router.pendingBackupSheet && authService.activeScope == .primary {
+                if router.pendingBackupSheet {
                     router.pendingBackupSheet = false
-                    if storeManager.canUseEncryptedBackup() {
-                        showBackupExportSheet = true
-                    } else {
-                        router.showPaywall = true
+                    if authService.activeScope == .primary {
+                        if storeManager.canUseEncryptedBackup() {
+                            showBackupExportSheet = true
+                        } else {
+                            router.showPaywall = true
+                        }
                     }
                 }
             }
@@ -251,7 +255,7 @@ public struct SecurityView: View {
                 set: {
                     if !$0 {
                         if let stale = exportedBackupURL {
-                            try? FileManager.default.removeItem(at: stale)
+                            VaultCryptoService.shared.deleteTemporaryExportFile(at: stale)
                         }
                         exportedBackupURL = nil
                     }
@@ -305,7 +309,7 @@ public struct SecurityView: View {
 
     private var proBadge: some View {
         Text(L10n.tr("PRO", locale: locale))
-            .font(.system(size: 10, weight: .bold, design: .rounded))
+            .font(AppTypography.badge)
             .padding(.horizontal, 7)
             .padding(.vertical, 3)
             .background(ThemeColors.brandPrimary.opacity(0.18), in: Capsule())
@@ -314,11 +318,8 @@ public struct SecurityView: View {
 
     @MainActor
     private func handleBiometricToggle(_ desired: Bool) async {
-        // In Decoy scope, never leak or mutate Primary biometric Keychain state.
-        guard authService.activeScope == .primary else {
-            preferences.biometricUnlockEnabled = desired
-            return
-        }
+        // Strictly ignore in Decoy scope so Primary biometric Keychain/preference state never leaks or mutates.
+        guard authService.activeScope == .primary else { return }
 
         if !desired {
             try? authService.setBiometricQuickUnlock(enabled: false)

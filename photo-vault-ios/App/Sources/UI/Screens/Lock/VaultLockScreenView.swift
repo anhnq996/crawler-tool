@@ -28,8 +28,10 @@ public struct VaultLockScreenView: View {
                         .fill(ThemeColors.brandPrimary.opacity(0.16))
                         .frame(width: 84, height: 84)
                     Image(systemName: "lock.shield.fill")
-                        .font(.system(size: 38, weight: .semibold))
+                        .font(.largeTitle.weight(.semibold))
+                        .imageScale(.large)
                         .foregroundStyle(ThemeColors.brandAccent)
+                        .accessibilityHidden(true)
                 }
 
                 PinPadView(

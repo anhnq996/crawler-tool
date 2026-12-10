@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 public struct OnboardingFlowView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
@@ -45,8 +46,12 @@ public struct OnboardingFlowView: View {
                     if currentPage < 2 {
                         Button {
                             HapticEngine.impact(.light)
-                            withAnimation {
+                            if reduceMotion {
                                 currentPage += 1
+                            } else {
+                                withAnimation {
+                                    currentPage += 1
+                                }
                             }
                         } label: {
                             Text(L10n.tr("Continue", locale: locale))
@@ -105,7 +110,8 @@ public struct OnboardingFlowView: View {
                     .fill(ThemeColors.brandPrimary.opacity(0.16))
                     .frame(width: 120, height: 120)
                 Image(systemName: "text.viewfinder")
-                    .font(.system(size: 56, weight: .semibold))
+                    .font(.largeTitle.weight(.semibold))
+                    .imageScale(.large)
                     .foregroundStyle(ThemeColors.brandPrimary)
             }
 
@@ -164,7 +170,8 @@ public struct OnboardingFlowView: View {
                     .fill(ThemeColors.voiceEmerald.opacity(0.16))
                     .frame(width: 112, height: 112)
                 Image(systemName: "lock.shield.fill")
-                    .font(.system(size: 48, weight: .semibold))
+                    .font(.largeTitle.weight(.semibold))
+                    .imageScale(.large)
                     .foregroundStyle(ThemeColors.voiceEmerald)
             }
 

@@ -166,9 +166,9 @@ public enum VolumeUnit: String, Codable, CaseIterable, Hashable, Identifiable, S
         let value = fromMilliliters(milliliters)
         switch self {
         case .oz:
-            return String(format: "%.1f %@", value, shortLabel(locale: locale))
+            return String(format: "%.1f %@", locale: locale, value, shortLabel(locale: locale))
         case .ml:
-            return String(format: "%.0f %@", value.rounded(), shortLabel(locale: locale))
+            return String(format: "%.0f %@", locale: locale, value.rounded(), shortLabel(locale: locale))
         }
     }
 }
@@ -254,6 +254,17 @@ public enum BabyAvatarTheme: String, Codable, CaseIterable, Hashable, Identifiab
         case .rose: return "#EC4899"
         case .sky: return "#0284C7"
         case .plum: return "#8B5CF6"
+        }
+    }
+
+    public func localizedTitle(locale: Locale = L10n.activeLocale) -> String {
+        switch self {
+        case .sage: return L10n.tr("Sage", locale: locale)
+        case .amber: return L10n.tr("Amber", locale: locale)
+        case .indigo: return L10n.tr("Indigo", locale: locale)
+        case .rose: return L10n.tr("Rose", locale: locale)
+        case .sky: return L10n.tr("Sky", locale: locale)
+        case .plum: return L10n.tr("Plum", locale: locale)
         }
     }
 }

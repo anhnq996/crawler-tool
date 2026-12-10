@@ -2,11 +2,13 @@ import CoreLocation
 import MapKit
 import SwiftData
 import SwiftUI
+import UIKit
 
 public struct JobEditorSheetView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.openURL) private var openURL
     @Environment(AppPreferences.self) private var preferences
     @Environment(AppRouter.self) private var router
     @Environment(SLStoreManager.self) private var storeManager
@@ -264,16 +266,58 @@ public struct JobEditorSheetView: View {
 
                             Button {
                                 preferences.hasRequestedLocationPermission = true
-                                geofenceService.requestWhenInUsePermission()
-                                geofenceService.requestAlwaysPermission()
                                 geofenceService.requestCurrentLocation()
                             } label: {
                                 Label(L10n.tr("Use Current Location Pin", locale: locale), systemImage: "location.fill")
                             }
-                            .onChange(of: geofenceService.lastKnownCoordinate?.latitude) { _, _ in
+                            .onChange(of: geofenceService.coordinateRevision) { _, _ in
                                 if let coord = geofenceService.lastKnownCoordinate {
                                     applyCoordinate(coord, label: L10n.tr("Current Location", locale: locale))
                                 }
+                            }
+
+                            switch geofenceService.authorizationStatus {
+                            case .authorizedAlways:
+                                Label(
+                                    L10n.tr("Background arrival & departure alerts are enabled.", locale: locale),
+                                    systemImage: "checkmark.shield.fill"
+                                )
+                                .font(AppTypography.caption)
+                                .foregroundStyle(ThemeColors.statusActive)
+                            case .authorizedWhenInUse:
+                                Button {
+                                    preferences.hasRequestedLocationPermission = true
+                                    geofenceService.requestAlwaysPermission()
+                                } label: {
+                                    Label(
+                                        L10n.tr("Enable Background Geofence Alerts", locale: locale),
+                                        systemImage: "location.circle"
+                                    )
+                                }
+                            case .notDetermined:
+                                Button {
+                                    preferences.hasRequestedLocationPermission = true
+                                    geofenceService.requestWhenInUsePermission()
+                                } label: {
+                                    Label(
+                                        L10n.tr("Enable Location for Geofence Alerts", locale: locale),
+                                        systemImage: "location.circle"
+                                    )
+                                }
+                            case .denied, .restricted:
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text(L10n.tr("Location permission is disabled. Open Settings to enable work-site geofence alerts.", locale: locale))
+                                        .font(AppTypography.caption)
+                                        .foregroundStyle(ThemeColors.statusBreak)
+                                    Button(L10n.tr("Open iOS Settings", locale: locale)) {
+                                        if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
+                                            openURL(settingsURL)
+                                        }
+                                    }
+                                    .font(AppTypography.captionBold)
+                                }
+                            @unknown default:
+                                EmptyView()
                             }
 
                             if let lat = geofenceLatitude, let lon = geofenceLongitude {
@@ -302,7 +346,7 @@ public struct JobEditorSheetView: View {
                                     .foregroundStyle(ThemeColors.textSecondary)
                             }
 
-                            if let msg = geofenceStatusMessage {
+                            if let msg = geofenceStatusMessage ?? geofenceService.locationErrorMessage {
                                 Text(msg)
                                     .font(AppTypography.caption)
                                     .foregroundStyle(ThemeColors.statusBreak)
@@ -426,34 +470,47 @@ public struct JobEditorSheetView: View {
     @MainActor
     private func saveJob() {
         let cleanName = JobProfile.sanitizeName(name, locale: locale)
+        let safeRate = hourlyRate.isFinite ? max(AppConstants.minHourlyRate, min(AppConstants.maxHourlyRate, hourlyRate)) : AppConstants.defaultHourlyRate
+        let safeStipend = dailyExpenseStipend.isFinite ? max(0, dailyExpenseStipend) : 0
+        let safeDailyOT = dailyOTThreshold.isFinite ? max(1, min(24, dailyOTThreshold)) : AppConstants.defaultDailyOTThresholdHours
+        let safeDoubleOT = doubleTimeThreshold.isFinite ? max(safeDailyOT, min(24, doubleTimeThreshold)) : max(safeDailyOT, AppConstants.defaultDoubleTimeThresholdHours)
+        let safeWeeklyOT = weeklyOTThreshold.isFinite ? max(1, min(168, weeklyOTThreshold)) : AppConstants.defaultWeeklyOTThresholdHours
+        let safeOTMult = otMultiplier.isFinite ? max(1, min(4, otMultiplier)) : AppConstants.defaultOTMultiplier
+        let safeDTMult = dtMultiplier.isFinite ? max(safeOTMult, min(5, dtMultiplier)) : max(safeOTMult, AppConstants.defaultDoubleTimeMultiplier)
+        let safeAutoTrigger = autoBreakTriggerHours.isFinite ? max(1, min(24, autoBreakTriggerHours)) : AppConstants.defaultAutoBreakTriggerHours
+        let safeFedTax = federalTaxPercent.isFinite ? max(0, min(60, federalTaxPercent)) : AppConstants.defaultFederalTaxPercent
+        let safeStateTax = stateTaxPercent.isFinite ? max(0, min(30, stateTaxPercent)) : AppConstants.defaultStateTaxPercent
+        let safePayrollTax = payrollTaxPercent.isFinite ? max(0, min(30, payrollTaxPercent)) : AppConstants.defaultPayrollTaxPercent
+        let safeRadius = geofenceRadiusMeters.isFinite ? max(AppConstants.minGeofenceRadiusMeters, min(AppConstants.maxGeofenceRadiusMeters, geofenceRadiusMeters)) : AppConstants.defaultGeofenceRadiusMeters
+
         if let job = existingJob {
             job.name = cleanName
             job.employerName = employerName.trimmingCharacters(in: .whitespacesAndNewlines)
             job.colorHex = colorHex
             job.currencyCode = currencyCode
-            job.hourlyRate = max(0, hourlyRate)
-            job.dailyExpenseStipend = max(0, dailyExpenseStipend)
+            job.hourlyRate = safeRate
+            job.dailyExpenseStipend = safeStipend
             job.payPeriodFrequency = payPeriodFrequency
             job.payPeriodStartWeekday = payPeriodStartWeekday
             job.payPeriodAnchorDate = payPeriodAnchorDate
             job.overtimeMode = overtimeMode
-            job.dailyOvertimeThresholdHours = max(1, dailyOTThreshold)
-            job.doubleTimeThresholdHours = max(job.dailyOvertimeThresholdHours, doubleTimeThreshold)
-            job.weeklyOvertimeThresholdHours = max(1, weeklyOTThreshold)
-            job.overtimeMultiplier = max(1, otMultiplier)
-            job.doubleTimeMultiplier = max(job.overtimeMultiplier, dtMultiplier)
+            job.dailyOvertimeThresholdHours = safeDailyOT
+            job.doubleTimeThresholdHours = safeDoubleOT
+            job.weeklyOvertimeThresholdHours = safeWeeklyOT
+            job.overtimeMultiplier = safeOTMult
+            job.doubleTimeMultiplier = safeDTMult
             job.autoBreakEnabled = autoBreakEnabled
-            job.autoBreakTriggerHours = max(1, autoBreakTriggerHours)
-            job.autoBreakMinutes = max(0, autoBreakMinutes)
+            job.autoBreakTriggerHours = safeAutoTrigger
+            job.autoBreakMinutes = max(0, min(240, autoBreakMinutes))
             job.taxPreset = taxPreset
-            job.federalTaxPercent = max(0, min(60, federalTaxPercent))
-            job.stateTaxPercent = max(0, min(30, stateTaxPercent))
-            job.payrollTaxPercent = max(0, min(30, payrollTaxPercent))
+            job.federalTaxPercent = safeFedTax
+            job.stateTaxPercent = safeStateTax
+            job.payrollTaxPercent = safePayrollTax
             job.geofenceEnabled = geofenceEnabled
             job.geofenceLocationName = geofenceLocationName
             job.geofenceLatitude = geofenceLatitude
             job.geofenceLongitude = geofenceLongitude
-            job.geofenceRadiusMeters = geofenceRadiusMeters
+            job.geofenceRadiusMeters = safeRadius
             preferences.selectedJobID = job.id
         } else {
             let job = JobProfile(
@@ -461,29 +518,29 @@ public struct JobEditorSheetView: View {
                 employerName: employerName,
                 colorHex: colorHex,
                 currencyCode: currencyCode,
-                hourlyRate: hourlyRate,
+                hourlyRate: safeRate,
                 overtimeMode: overtimeMode,
-                dailyOvertimeThresholdHours: dailyOTThreshold,
-                doubleTimeThresholdHours: doubleTimeThreshold,
-                weeklyOvertimeThresholdHours: weeklyOTThreshold,
-                overtimeMultiplier: otMultiplier,
-                doubleTimeMultiplier: dtMultiplier,
+                dailyOvertimeThresholdHours: safeDailyOT,
+                doubleTimeThresholdHours: safeDoubleOT,
+                weeklyOvertimeThresholdHours: safeWeeklyOT,
+                overtimeMultiplier: safeOTMult,
+                doubleTimeMultiplier: safeDTMult,
                 autoBreakEnabled: autoBreakEnabled,
-                autoBreakTriggerHours: autoBreakTriggerHours,
+                autoBreakTriggerHours: safeAutoTrigger,
                 autoBreakMinutes: autoBreakMinutes,
-                dailyExpenseStipend: dailyExpenseStipend,
+                dailyExpenseStipend: safeStipend,
                 payPeriodFrequency: payPeriodFrequency,
                 payPeriodStartWeekday: payPeriodStartWeekday,
                 payPeriodAnchorDate: payPeriodAnchorDate,
                 taxPreset: taxPreset,
-                federalTaxPercent: federalTaxPercent,
-                stateTaxPercent: stateTaxPercent,
-                payrollTaxPercent: payrollTaxPercent,
+                federalTaxPercent: safeFedTax,
+                stateTaxPercent: safeStateTax,
+                payrollTaxPercent: safePayrollTax,
                 geofenceEnabled: geofenceEnabled,
                 geofenceLocationName: geofenceLocationName,
                 geofenceLatitude: geofenceLatitude,
                 geofenceLongitude: geofenceLongitude,
-                geofenceRadiusMeters: geofenceRadiusMeters,
+                geofenceRadiusMeters: safeRadius,
                 isDemo: false
             )
             modelContext.insert(job)

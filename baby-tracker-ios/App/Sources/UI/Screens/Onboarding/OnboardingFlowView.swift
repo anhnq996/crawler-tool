@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 public struct OnboardingFlowView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
@@ -49,8 +50,12 @@ public struct OnboardingFlowView: View {
                     if currentPage < 2 {
                         Button {
                             HapticEngine.impact(.light)
-                            withAnimation {
+                            if reduceMotion {
                                 currentPage += 1
+                            } else {
+                                withAnimation {
+                                    currentPage += 1
+                                }
                             }
                         } label: {
                             Text(L10n.tr("Continue", locale: locale))
@@ -111,8 +116,10 @@ public struct OnboardingFlowView: View {
                     .fill(ThemeColors.brandPrimary.opacity(0.16))
                     .frame(width: 120, height: 120)
                 Image(systemName: "moon.stars.fill")
-                    .font(.system(size: 54, weight: .semibold))
+                    .font(.largeTitle.weight(.semibold))
+                    .imageScale(.large)
                     .foregroundStyle(ThemeColors.brandPrimary)
+                    .accessibilityHidden(true)
             }
 
             VStack(spacing: 12) {
@@ -155,7 +162,11 @@ public struct OnboardingFlowView: View {
                 icon: "arrow.triangle.2.circlepath.doc.on.clipboard",
                 color: ThemeColors.brandPrimary,
                 title: L10n.tr("Private Partner Sync & Doctor PDFs", locale: locale),
-                detail: L10n.tr("1 baby stays 100% free forever. Optional $12.99 Lifetime Pro unlocks multi-baby profiles, AirDrop .cribnote caregiver merge, and Pediatrician PDF reports.", locale: locale)
+                detail: L10n.tr(
+                    "1 baby stays completely free forever. Optional Lifetime Pro (%@) unlocks multi-baby profiles, AirDrop .cribnote caregiver merge, and Pediatrician PDF reports.",
+                    locale: locale,
+                    arguments: [storeManager.packages.first(where: \.isLifetime)?.localizedPriceString ?? "$12.99"]
+                )
             )
             Spacer()
         }

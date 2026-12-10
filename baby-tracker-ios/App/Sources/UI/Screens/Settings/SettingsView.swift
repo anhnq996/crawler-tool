@@ -16,12 +16,14 @@ public struct SettingsView: View {
         case editBaby(BabyProfile)
         case shareFile(ShareableFileItem)
         case privacy
+        case webURL(URL)
 
         var id: String {
             switch self {
             case .editBaby(let baby): return "edit-\(baby.id.uuidString)"
             case .shareFile(let item): return "share-\(item.id.uuidString)"
             case .privacy: return "privacy"
+            case .webURL(let url): return "web-\(url.absoluteString)"
             }
         }
     }
@@ -56,7 +58,11 @@ public struct SettingsView: View {
                                 .font(AppTypography.cardTitle)
                             Text(storeManager.isPro
                                  ? L10n.tr("Multi-baby, Partner Sync Packs, Pediatrician PDFs, reminders & Widgets unlocked.", locale: locale)
-                                 : L10n.tr("Upgrade once ($12.99 Lifetime) for twins/siblings, .cribnote Partner Sync, PDFs & Widgets.", locale: locale))
+                                 : L10n.tr(
+                                    "Upgrade once (%@ Lifetime) for twins/siblings, .cribnote Partner Sync, PDFs & Widgets.",
+                                    locale: locale,
+                                    arguments: [storeManager.packages.first(where: \.isLifetime)?.localizedPriceString ?? "$12.99"]
+                                 ))
                                 .font(AppTypography.caption)
                                 .foregroundStyle(ThemeColors.textSecondary)
                         }
@@ -263,9 +269,25 @@ public struct SettingsView: View {
                     Toggle(L10n.tr("Keep Screen Awake During Timers", locale: locale), isOn: $bindablePrefs.keepScreenAwakeDuringTimer)
                     Toggle(L10n.tr("Haptic Feedback", locale: locale), isOn: $bindablePrefs.hapticsEnabled)
 
-                    Picker(L10n.tr("Language", locale: locale), selection: $bindablePrefs.selectedLanguageCode) {
-                        ForEach(AppLanguages.all) { lang in
-                            Text("\(lang.flag) \(lang.nativeName)").tag(lang.code)
+                    NavigationLink {
+                        LanguagePickerView()
+                    } label: {
+                        HStack {
+                            Label(L10n.tr("App Language", locale: locale), systemImage: "globe")
+                                .foregroundStyle(ThemeColors.textPrimary)
+                            Spacer(minLength: 8)
+                            let currentLang = preferences.currentLanguageOption
+                            HStack(spacing: 5) {
+                                Text(currentLang.flag)
+                                Text(
+                                    currentLang.isSystemDefault
+                                        ? L10n.tr("System Default", locale: locale)
+                                        : currentLang.nativeName
+                                )
+                                .font(.subheadline)
+                                .foregroundStyle(ThemeColors.textSecondary)
+                                .lineLimit(1)
+                            }
                         }
                     }
                 }
@@ -282,6 +304,14 @@ public struct SettingsView: View {
 
                     Button(L10n.tr("On-Device Privacy Guarantee", locale: locale)) {
                         activeModal = .privacy
+                    }
+
+                    Button(L10n.tr("Privacy Policy", locale: locale)) {
+                        activeModal = .privacy
+                    }
+
+                    Button(L10n.tr("Terms (EULA)", locale: locale)) {
+                        activeModal = .webURL(AppConstants.appleStandardEULAURL)
                     }
 
                     Button(L10n.tr("Replay Onboarding", locale: locale)) {
@@ -302,7 +332,9 @@ public struct SettingsView: View {
                 case .shareFile(let item):
                     ShareSheet(items: [item.url])
                 case .privacy:
-                    LocalPrivacySheetView()
+                    CribNotePrivacySheetView()
+                case .webURL(let url):
+                    SafariView(url: url)
                 }
             }
             .fileImporter(
@@ -479,35 +511,5 @@ public struct SettingsView: View {
         preferences.activeBabyID = starter.id
         CNSyncService.syncAll(preferences: preferences, isPro: storeManager.isPro, modelContext: modelContext, timerEngine: timerEngine)
         statusAlertMessage = L10n.tr("All saved baby logs have been reset.", locale: locale)
-    }
-}
-
-private struct LocalPrivacySheetView: View {
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.locale) private var locale
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    Text(L10n.tr("On-Device Baby Privacy", locale: locale))
-                        .font(AppTypography.screenTitle)
-                    Text(L10n.tr("CribNote stores all baby profiles, feedings, sleep sessions, diapers, pumping logs, and growth curves strictly in your device's local SwiftData database and App Group container. Zero data is transmitted to external servers, analytics SDKs, or ad networks.", locale: locale))
-                        .font(AppTypography.body)
-                        .foregroundStyle(ThemeColors.textSecondary)
-                    Text(L10n.tr("When you share a .cribnote Partner Sync Pack or Pediatrician Visit PDF, files are exported only through Apple's system share sheet to the recipient you choose.", locale: locale))
-                        .font(AppTypography.body)
-                        .foregroundStyle(ThemeColors.textSecondary)
-                }
-                .padding(20)
-            }
-            .navigationTitle(L10n.tr("Privacy", locale: locale))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button(L10n.tr("Done", locale: locale)) { dismiss() }
-                }
-            }
-        }
     }
 }

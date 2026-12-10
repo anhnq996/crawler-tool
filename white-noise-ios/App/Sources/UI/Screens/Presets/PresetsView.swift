@@ -169,6 +169,11 @@ public struct PresetsView: View {
                             .foregroundStyle(mix.isFavorite ? ThemeColors.statusWarning : ThemeColors.textSecondary)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(
+                        mix.isFavorite
+                            ? L10n.tr("Remove from favorites", locale: locale)
+                            : L10n.tr("Add to favorites", locale: locale)
+                    )
                 }
 
                 if !mix.subtitle.isEmpty {
@@ -215,6 +220,7 @@ public struct PresetsView: View {
                                 .background(ThemeColors.statusDanger.opacity(0.12), in: Circle())
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel(L10n.tr("Delete %@", locale: locale, arguments: [mix.title]))
                     }
 
                     Button {

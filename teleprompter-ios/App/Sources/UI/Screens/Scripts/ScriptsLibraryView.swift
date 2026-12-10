@@ -16,6 +16,8 @@ public struct ScriptsLibraryView: View {
     @State private var editingScript: TeleprompterScript? = nil
     @State private var isCreatingNewScript: Bool = false
     @State private var importedDraft: ImportedScriptDraft? = nil
+    @State private var pendingImportedDraft: ImportedScriptDraft? = nil
+    @State private var pendingImportError: String? = nil
     @State private var showDocumentPicker: Bool = false
     @State private var shareFileItem: URL? = nil
     @State private var alertMessage: String? = nil
@@ -103,7 +105,16 @@ public struct ScriptsLibraryView: View {
                     }
                 )
             }
-            .sheet(isPresented: $showDocumentPicker) {
+            .sheet(isPresented: $showDocumentPicker, onDismiss: {
+                if let draft = pendingImportedDraft {
+                    pendingImportedDraft = nil
+                    importedDraft = draft
+                    isCreatingNewScript = true
+                } else if let errorMsg = pendingImportError {
+                    pendingImportError = nil
+                    alertMessage = errorMsg
+                }
+            }) {
                 DocumentPickerRepresentable(
                     onPickURL: { url in
                         showDocumentPicker = false
@@ -227,7 +238,7 @@ public struct ScriptsLibraryView: View {
                 CardSurface(padding: 24, cornerRadius: 20) {
                     VStack(spacing: 14) {
                         Image(systemName: "doc.text.magnifyingglass")
-                            .font(.system(size: 36))
+                            .font(.largeTitle)
                             .foregroundStyle(ThemeColors.brandPrimary)
                         Text(L10n.tr("No Scripts Found", locale: locale))
                             .font(AppTypography.sectionHeader)
@@ -411,10 +422,9 @@ public struct ScriptsLibraryView: View {
     private func handlePickedDocument(_ url: URL) {
         do {
             let draft = try ScriptImportParser.importScript(from: url)
-            importedDraft = draft
-            isCreatingNewScript = true
+            pendingImportedDraft = draft
         } catch {
-            alertMessage = error.localizedDescription
+            pendingImportError = error.localizedDescription
         }
     }
 
@@ -447,6 +457,7 @@ public struct ScriptsLibraryView: View {
     }
 
     private func exportScriptMarkdown(_ script: TeleprompterScript) {
+        cleanupShareFile()
         do {
             shareFileItem = try ScriptBackupService.writeMarkdownFile(script: script)
         } catch {
@@ -469,6 +480,7 @@ public struct ScriptsLibraryView: View {
         CLSyncService.syncAll(preferences: preferences, isPro: storeManager.isPro, modelContext: modelContext)
     }
 
+    @MainActor
     private func cleanupShareFile() {
         if let stale = shareFileItem {
             try? FileManager.default.removeItem(at: stale)

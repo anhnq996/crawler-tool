@@ -2,6 +2,7 @@ import AVFoundation
 import Foundation
 import MediaPlayer
 import Observation
+import SwiftData
 
 @MainActor
 @Observable
@@ -40,6 +41,7 @@ public final class SleepAudioEngine {
     private var tickTask: Task<Void, Never>?
     private var pendingFadeStopEpoch: UInt64 = 0
     private var fadeStopIsNaturalCompletion = false
+    private var fadeStopFallbackDeadline: Date? = nil
     private var activeSessionStartDate: Date? = nil
     private var observersInstalled = false
     private var interruptionObserver: NSObjectProtocol?
@@ -248,6 +250,7 @@ public final class SleepAudioEngine {
     }
 
     public func play() {
+        let wasIdle = !isPlaying && !isFadingOut
         lastErrorMessage = nil
         wasPlayingBeforeInterruption = false
         installLifecycleObserversIfNeeded()
@@ -261,6 +264,7 @@ public final class SleepAudioEngine {
         isFadingOut = false
         pendingFadeStopEpoch = 0
         fadeStopIsNaturalCompletion = false
+        fadeStopFallbackDeadline = nil
         syncRenderConfiguration()
 
         do {
@@ -278,7 +282,7 @@ public final class SleepAudioEngine {
         }
 
         _ = renderController.scheduleFade(
-            from: nil,
+            from: wasIdle ? 0.0 : nil,
             to: 1.0,
             durationSeconds: fadeInSeconds,
             curve: fadeCurve,
@@ -292,8 +296,12 @@ public final class SleepAudioEngine {
     public func pauseWithFade(duration: TimeInterval? = nil, recordSession: Bool = false) {
         guard isPlaying || isFadingOut else { return }
         let fadeDuration = max(0.05, duration ?? min(2.0, fadeOutSeconds))
+        let preserveNaturalFlag = isFadingOut && fadeStopIsNaturalCompletion && !recordSession
         isFadingOut = true
-        fadeStopIsNaturalCompletion = false
+        if !preserveNaturalFlag {
+            fadeStopIsNaturalCompletion = false
+        }
+        fadeStopFallbackDeadline = Date().addingTimeInterval(fadeDuration + 0.5)
         pendingFadeStopEpoch = renderController.scheduleFade(
             from: nil,
             to: 0.0,
@@ -320,6 +328,7 @@ public final class SleepAudioEngine {
         isFadingOut = false
         pendingFadeStopEpoch = 0
         fadeStopIsNaturalCompletion = false
+        fadeStopFallbackDeadline = nil
         liveLevelNormalized = 0.0
         currentEnvelopeGain = 0.0
         timerEndDate = nil
@@ -350,6 +359,7 @@ public final class SleepAudioEngine {
         isFadingOut = false
         pendingFadeStopEpoch = 0
         fadeStopIsNaturalCompletion = false
+        fadeStopFallbackDeadline = nil
         if wasFadingOut && isPlaying {
             _ = renderController.scheduleFade(
                 from: nil,
@@ -376,6 +386,7 @@ public final class SleepAudioEngine {
             isFadingOut = false
             pendingFadeStopEpoch = 0
             fadeStopIsNaturalCompletion = false
+            fadeStopFallbackDeadline = nil
             _ = renderController.scheduleFade(
                 from: nil,
                 to: 1.0,
@@ -393,10 +404,17 @@ public final class SleepAudioEngine {
         liveLevelNormalized = min(1.0, max(0.0, telemetry.rmsLevel * 2.4))
         currentEnvelopeGain = telemetry.currentEnvelopeGain
 
-        if pendingFadeStopEpoch > 0 && telemetry.completedFadeStopEpoch >= pendingFadeStopEpoch {
-            let endedNaturally = fadeStopIsNaturalCompletion
-            completeFadeStop(completedNaturally: endedNaturally)
-            return
+        if pendingFadeStopEpoch > 0 {
+            if telemetry.completedFadeStopEpoch >= pendingFadeStopEpoch {
+                let endedNaturally = fadeStopIsNaturalCompletion
+                completeFadeStop(completedNaturally: endedNaturally)
+                return
+            }
+            if let deadline = fadeStopFallbackDeadline, now >= deadline {
+                let endedNaturally = fadeStopIsNaturalCompletion
+                completeFadeStop(completedNaturally: endedNaturally)
+                return
+            }
         }
 
         guard isPlaying else { return }
@@ -409,6 +427,7 @@ public final class SleepAudioEngine {
                 isFadingOut = true
                 fadeStopIsNaturalCompletion = true
                 let rampDuration = max(0.25, min(fadeOutSeconds, remaining))
+                fadeStopFallbackDeadline = now.addingTimeInterval(rampDuration + 0.5)
                 pendingFadeStopEpoch = renderController.scheduleFade(
                     from: nil,
                     to: 0.0,
@@ -437,6 +456,7 @@ public final class SleepAudioEngine {
         isFadingOut = false
         pendingFadeStopEpoch = 0
         fadeStopIsNaturalCompletion = false
+        fadeStopFallbackDeadline = nil
         liveLevelNormalized = 0.0
         currentEnvelopeGain = 0.0
         timerEndDate = nil
@@ -489,17 +509,32 @@ public final class SleepAudioEngine {
         )
     }
 
-    private func buildMixTitle() -> String {
+    private func buildMixTitle(locale: Locale = L10n.activeLocale) -> String {
         let active = layers.filter { !$0.isMuted }
         let source = active.isEmpty ? layers : active
         if source.count == 1, let first = source.first {
-            return first.soundType.localizedTitle()
+            return first.soundType.localizedTitle(locale: locale)
         }
-        let names = source.prefix(2).map { $0.soundType.localizedTitle() }
+        let names = source.prefix(2).map { $0.soundType.localizedTitle(locale: locale) }
         if source.count > 2 {
             return "\(names.joined(separator: " + ")) +\(source.count - 2)"
         }
         return names.joined(separator: " + ")
+    }
+
+    public func refreshLocalizedActiveMixTitleIfNeeded(
+        locale: Locale = L10n.activeLocale,
+        modelContext: ModelContext? = nil
+    ) {
+        if let activeMixID, let modelContext {
+            let mixes = (try? modelContext.fetch(FetchDescriptor<SavedSoundMix>())) ?? []
+            if let match = mixes.first(where: { $0.id == activeMixID && $0.isBuiltInPreset }) {
+                activeMixTitle = match.title
+            }
+        } else if activeMixID == nil {
+            activeMixTitle = buildMixTitle(locale: locale)
+        }
+        updateNowPlayingInfo()
     }
 
     public func reapplyAudioSessionIfNeeded() {

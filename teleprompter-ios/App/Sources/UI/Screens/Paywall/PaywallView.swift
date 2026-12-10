@@ -10,7 +10,8 @@ public struct PaywallView: View {
     @Environment(AppPreferences.self) private var preferences
 
     @State private var selectedProductID: String = AppConstants.lifetimeProductID
-    @State private var activeSafariURL: URL? = nil
+    @State private var showPrivacySheet: Bool = false
+    @State private var showEULASafari: Bool = false
     @State private var statusBanner: String? = nil
 
     public init() {}
@@ -48,18 +49,19 @@ public struct PaywallView: View {
                 }
             }
             .task {
-                if storeManager.packages.isEmpty {
+                statusBanner = nil
+                if !storeManager.hasLoadedStoreProducts {
                     await storeManager.loadProducts()
                 }
-                storeManager.refreshLocalizedCopy()
+                storeManager.refreshLocalizedCopy(locale: locale)
             }
-            .sheet(isPresented: Binding(
-                get: { activeSafariURL != nil },
-                set: { if !$0 { activeSafariURL = nil } }
-            )) {
-                if let url = activeSafariURL {
-                    SafariView(url: url)
-                }
+            .sheet(isPresented: $showPrivacySheet) {
+                PrivacyPolicySheetView()
+                    .environment(\.locale, locale)
+            }
+            .sheet(isPresented: $showEULASafari) {
+                SafariView(url: AppConstants.appleStandardEULAURL)
+                    .ignoresSafeArea()
             }
         }
     }
@@ -71,7 +73,7 @@ public struct PaywallView: View {
                     .fill(ThemeColors.brandPrimary.opacity(0.16))
                     .frame(width: 72, height: 72)
                 Image(systemName: "text.viewfinder")
-                    .font(.system(size: 32, weight: .bold))
+                    .font(.largeTitle.weight(.bold))
                     .foregroundStyle(ThemeColors.brandPrimary)
             }
 
@@ -163,7 +165,7 @@ public struct PaywallView: View {
                                     .foregroundStyle(ThemeColors.textPrimary)
                                 if let badge = pkg.badgeText {
                                     Text(badge)
-                                        .font(.system(size: 11, weight: .bold, design: .rounded))
+                                        .font(.caption2.weight(.bold))
                                         .padding(.horizontal, 8)
                                         .padding(.vertical, 3)
                                         .background(ThemeColors.brandPrimary.opacity(0.18), in: Capsule())
@@ -177,9 +179,14 @@ public struct PaywallView: View {
 
                         Spacer()
 
-                        Text(pkg.localizedPriceString)
-                            .font(.system(.title3, design: .rounded).weight(.bold))
-                            .foregroundStyle(ThemeColors.textPrimary)
+                        VStack(alignment: .trailing, spacing: 2) {
+                            Text(pkg.localizedPriceString)
+                                .font(.system(.title3, design: .rounded).weight(.bold))
+                                .foregroundStyle(ThemeColors.textPrimary)
+                            Text(pkg.isLifetime ? L10n.tr("One-time", locale: locale) : L10n.tr("1 Year", locale: locale))
+                                .font(AppTypography.badge)
+                                .foregroundStyle(ThemeColors.textSecondary)
+                        }
                     }
                     .padding(16)
                     .background(
@@ -273,17 +280,43 @@ public struct PaywallView: View {
 
     private var legalSection: some View {
         VStack(spacing: 8) {
-            Text(L10n.tr("Payment is charged to your Apple ID at confirmation. Lifetime Pro ($14.99) is a one-time non-consumable purchase verified via StoreKit 2 and eligible for Family Sharing. Annual Pro ($6.99/yr) renews unless canceled 24 hours before renewal.", locale: locale))
+            if let annualPkg = storeManager.packages.first(where: { !$0.isLifetime }) {
+                Text(
+                    L10n.tr(
+                        "%@ (%@ / 1 Year) automatically renews unless canceled at least 24 hours before the end of the current period. Payment is charged to your Apple ID account at confirmation and can be managed or canceled anytime in Apple Account Settings.",
+                        locale: locale,
+                        arguments: [annualPkg.localizedTitle, annualPkg.localizedPriceString]
+                    )
+                )
                 .font(.caption2)
                 .foregroundStyle(ThemeColors.textSecondary)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            }
+
+            if selectedPackage?.isLifetime != false {
+                let lifetimePrice = storeManager.packages.first(where: { $0.isLifetime })?.localizedPriceString
+                    ?? selectedPackage?.localizedPriceString
+                    ?? "$14.99"
+                Text(
+                    L10n.tr(
+                        "Payment is charged to your Apple ID at confirmation. Lifetime Pro (%@) is a one-time non-consumable purchase verified via StoreKit 2 and eligible for Family Sharing with no recurring charges.",
+                        locale: locale,
+                        arguments: [lifetimePrice]
+                    )
+                )
+                .font(.caption2)
+                .foregroundStyle(ThemeColors.textSecondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            }
 
             HStack(spacing: 16) {
                 Button(L10n.tr("Privacy Policy", locale: locale)) {
-                    activeSafariURL = AppConstants.privacyPolicyURL
+                    showPrivacySheet = true
                 }
                 Button(L10n.tr("Terms (EULA)", locale: locale)) {
-                    activeSafariURL = AppConstants.appleStandardEULAURL
+                    showEULASafari = true
                 }
                 Button(L10n.tr("Manage Subscriptions", locale: locale)) {
                     openURL(AppConstants.appleSubscriptionsManageURL)

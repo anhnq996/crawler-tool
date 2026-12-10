@@ -10,6 +10,7 @@ public struct PaywallView: View {
 
     @State private var selectedProductID: String = AppConstants.lifetimeProductID
     @State private var activeSafariURL: URL? = nil
+    @State private var showPrivacySheet = false
     @State private var statusBanner: String? = nil
 
     public init() {}
@@ -47,7 +48,7 @@ public struct PaywallView: View {
                 }
             }
             .task {
-                if storeManager.packages.isEmpty {
+                if !storeManager.hasLoadedStoreProducts {
                     await storeManager.loadProducts()
                 }
                 storeManager.refreshLocalizedCopy()
@@ -60,6 +61,10 @@ public struct PaywallView: View {
                     SafariView(url: url)
                 }
             }
+            .sheet(isPresented: $showPrivacySheet) {
+                PrivacyAndComplianceSheetView()
+                    .environment(\.locale, locale)
+            }
         }
     }
 
@@ -70,8 +75,10 @@ public struct PaywallView: View {
                     .fill(ThemeColors.brandPrimary.opacity(0.16))
                     .frame(width: 72, height: 72)
                 Image(systemName: "lock.shield.fill")
-                    .font(.system(size: 32, weight: .bold))
+                    .font(.largeTitle.weight(.bold))
+                    .imageScale(.large)
                     .foregroundStyle(ThemeColors.brandAccent)
+                    .accessibilityHidden(true)
             }
 
             Text(L10n.tr("Pay Once. Own Your Privacy Forever.", locale: locale))
@@ -162,7 +169,7 @@ public struct PaywallView: View {
                                     .foregroundStyle(ThemeColors.textPrimary)
                                 if let badge = pkg.badgeText {
                                     Text(badge)
-                                        .font(.system(size: 11, weight: .bold, design: .rounded))
+                                        .font(AppTypography.badge)
                                         .padding(.horizontal, 8)
                                         .padding(.vertical, 3)
                                         .background(ThemeColors.brandPrimary.opacity(0.18), in: Capsule())
@@ -279,15 +286,39 @@ public struct PaywallView: View {
     }
 
     private var legalSection: some View {
-        VStack(spacing: 8) {
-            Text(L10n.tr("Payment is charged to your Apple ID at confirmation. Lifetime Pro ($11.99) is a one-time non-consumable purchase verified via StoreKit 2 and eligible for Family Sharing. Annual Pro ($5.99/yr) renews unless canceled 24 hours before renewal.", locale: locale))
+        let lifetimePrice = storeManager.packages.first(where: { $0.isLifetime })?.localizedPriceString ?? "$11.99"
+        let annualPrice = storeManager.packages.first(where: { !$0.isLifetime })?.localizedPriceString ?? "$5.99"
+
+        return VStack(spacing: 8) {
+            if let pkg = selectedPackage, !pkg.isLifetime {
+                Text(
+                    L10n.tr(
+                        "Payment is charged to your Apple Account at confirmation. Annual Pro (%@ for 1 year) automatically renews unless auto-renew is turned off at least 24 hours before the end of the current period. Manage or cancel anytime in Apple Account Settings.",
+                        locale: locale,
+                        arguments: [annualPrice]
+                    )
+                )
                 .font(.caption2)
                 .foregroundStyle(ThemeColors.textSecondary)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text(
+                    L10n.tr(
+                        "Payment is charged to your Apple Account at confirmation. Lifetime Pro (%@) is a one-time non-consumable purchase verified via StoreKit 2 and eligible for Family Sharing, with no recurring charges. Optional Annual Pro (%@ for 1 year) renews automatically unless canceled 24 hours before renewal.",
+                        locale: locale,
+                        arguments: [lifetimePrice, annualPrice]
+                    )
+                )
+                .font(.caption2)
+                .foregroundStyle(ThemeColors.textSecondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            }
 
             HStack(spacing: 16) {
                 Button(L10n.tr("Privacy Policy", locale: locale)) {
-                    activeSafariURL = AppConstants.privacyPolicyURL
+                    showPrivacySheet = true
                 }
                 Button(L10n.tr("Terms (EULA)", locale: locale)) {
                     activeSafariURL = AppConstants.appleStandardEULAURL

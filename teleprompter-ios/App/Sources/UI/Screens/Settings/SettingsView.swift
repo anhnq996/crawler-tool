@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import UIKit
 import UniformTypeIdentifiers
 
 public struct SettingsView: View {
@@ -20,8 +21,10 @@ public struct SettingsView: View {
     @State private var shareFileURL: URL? = nil
     @State private var showBackupImporter = false
     @State private var showPrivacySheet = false
+    @State private var showEULASheet = false
     @State private var showResetConfirm = false
     @State private var statusAlertMessage: String? = nil
+    @State private var pendingImportAlertMessage: String? = nil
 
     public init() {}
 
@@ -83,6 +86,7 @@ public struct SettingsView: View {
                                 Image(systemName: "minus.circle")
                             }
                             .buttonStyle(.borderless)
+                            .accessibilityLabel(L10n.tr("Decrease Scroll Pace", locale: locale))
 
                             Text(String(format: "%.1f WPM", preferences.defaultWPM))
                                 .font(AppTypography.monoDigit)
@@ -95,6 +99,7 @@ public struct SettingsView: View {
                                 Image(systemName: "plus.circle")
                             }
                             .buttonStyle(.borderless)
+                            .accessibilityLabel(L10n.tr("Increase Scroll Pace", locale: locale))
                         }
                         Slider(
                             value: $bindablePrefs.defaultWPM,
@@ -191,9 +196,25 @@ public struct SettingsView: View {
                 }
 
                 Section(L10n.tr("Language", locale: locale)) {
-                    Picker(L10n.tr("App Language", locale: locale), selection: $bindablePrefs.selectedLanguageCode) {
-                        ForEach(AppLanguages.all) { option in
-                            Text("\(option.flag) \(option.nativeName)").tag(option.code)
+                    NavigationLink {
+                        LanguagePickerView()
+                    } label: {
+                        HStack {
+                            Label(L10n.tr("App Language", locale: locale), systemImage: "globe")
+                                .foregroundStyle(ThemeColors.textPrimary)
+                            Spacer(minLength: 8)
+                            let currentLang = preferences.currentLanguageOption
+                            HStack(spacing: 5) {
+                                Text(currentLang.flag)
+                                Text(
+                                    currentLang.isSystemDefault
+                                        ? L10n.tr("System Default", locale: locale)
+                                        : currentLang.nativeName
+                                )
+                                .font(.subheadline)
+                                .foregroundStyle(ThemeColors.textSecondary)
+                                .lineLimit(1)
+                            }
                         }
                     }
                 }
@@ -208,6 +229,7 @@ public struct SettingsView: View {
                     }
 
                     Button(L10n.tr("Export Scripts JSON Backup", locale: locale)) {
+                        cleanupTempShareFile()
                         do {
                             shareFileURL = try ScriptBackupService.writeJSONFile(scripts: scripts)
                         } catch {
@@ -229,6 +251,14 @@ public struct SettingsView: View {
                         showPrivacySheet = true
                     }
 
+                    Button(L10n.tr("Terms (EULA)", locale: locale)) {
+                        showEULASheet = true
+                    }
+
+                    Button(L10n.tr("Contact Support", locale: locale)) {
+                        contactSupport()
+                    }
+
                     Button(L10n.tr("Replay Onboarding", locale: locale)) {
                         preferences.hasCompletedOnboarding = false
                     }
@@ -248,9 +278,19 @@ public struct SettingsView: View {
                 }
             }
             .sheet(isPresented: $showPrivacySheet) {
-                LocalPrivacySheetView()
+                PrivacyPolicySheetView()
+                    .environment(\.locale, preferences.effectiveLocale)
             }
-            .sheet(isPresented: $showBackupImporter) {
+            .sheet(isPresented: $showEULASheet) {
+                SafariView(url: AppConstants.appleStandardEULAURL)
+                    .ignoresSafeArea()
+            }
+            .sheet(isPresented: $showBackupImporter, onDismiss: {
+                if let pending = pendingImportAlertMessage {
+                    pendingImportAlertMessage = nil
+                    statusAlertMessage = pending
+                }
+            }) {
                 DocumentPickerRepresentable(
                     contentTypes: [.json],
                     onPickURL: { url in
@@ -293,11 +333,26 @@ public struct SettingsView: View {
         }
     }
 
+    @MainActor
     private func cleanupTempShareFile() {
         if let staleURL = shareFileURL {
             try? FileManager.default.removeItem(at: staleURL)
         }
         shareFileURL = nil
+    }
+
+    private func contactSupport() {
+        if let url = URL(string: "mailto:\(AppConstants.supportEmail)?subject=CueLens%20Support") {
+            openURL(url) { accepted in
+                if !accepted {
+                    UIPasteboard.general.string = AppConstants.supportEmail
+                    statusAlertMessage = L10n.tr("Support email (%@) has been copied to your clipboard.", locale: locale, arguments: [AppConstants.supportEmail])
+                }
+            }
+        } else {
+            UIPasteboard.general.string = AppConstants.supportEmail
+            statusAlertMessage = L10n.tr("Support email (%@) has been copied to your clipboard.", locale: locale, arguments: [AppConstants.supportEmail])
+        }
     }
 
     private func handleJSONImport(_ url: URL) {
@@ -310,13 +365,13 @@ public struct SettingsView: View {
             let decoded = try ScriptBackupService.decodeJSONBackup(data)
             let result = ScriptBackupService.restore(decoded, into: modelContext)
             CLSyncService.syncAll(preferences: preferences, isPro: storeManager.isPro, modelContext: modelContext)
-            statusAlertMessage = L10n.tr(
+            pendingImportAlertMessage = L10n.tr(
                 "Imported %lld script(s) (%lld duplicate IDs skipped).",
                 locale: locale,
                 arguments: [result.scriptsInserted, result.scriptsSkipped]
             )
         } catch {
-            statusAlertMessage = error.localizedDescription
+            pendingImportAlertMessage = error.localizedDescription
         }
     }
 
@@ -333,46 +388,5 @@ public struct SettingsView: View {
         router.selectedScriptID = nil
         try? modelContext.save()
         CLSyncService.syncAll(preferences: preferences, isPro: storeManager.isPro, modelContext: modelContext)
-    }
-}
-
-private struct LocalPrivacySheetView: View {
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.locale) private var locale
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    Text(L10n.tr("100% On-Device Video, Speech & Scripts", locale: locale))
-                        .font(AppTypography.sectionHeader)
-                    Text(L10n.tr("CueLens stores your scripts and recorded video takes strictly in your local app container on your iPhone. Nothing is ever uploaded to third-party servers.", locale: locale))
-                        .font(AppTypography.body)
-                        .foregroundStyle(ThemeColors.textSecondary)
-
-                    Text(L10n.tr("Why Camera, Mic & Speech Permissions Are Requested", locale: locale))
-                        .font(AppTypography.sectionHeader)
-                    Text(L10n.tr("Camera & Microphone record your 1080p or 4K video takes locally. Speech Recognition runs on-device via Apple's Speech framework to scroll your script when you speak. Save-only Photos permission is requested only when you tap Save to Photos.", locale: locale))
-                        .font(AppTypography.body)
-                        .foregroundStyle(ThemeColors.textSecondary)
-
-                    Text(L10n.tr("Zero Ads & Zero Trackers", locale: locale))
-                        .font(AppTypography.sectionHeader)
-                    Text(L10n.tr("CueLens contains zero advertising SDKs, zero analytics trackers, and zero third-party cloud login dependencies.", locale: locale))
-                        .font(AppTypography.body)
-                        .foregroundStyle(ThemeColors.textSecondary)
-                }
-                .padding(20)
-            }
-            .navigationTitle(L10n.tr("Privacy Policy", locale: locale))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button(L10n.tr("Done", locale: locale)) {
-                        dismiss()
-                    }
-                }
-            }
-        }
     }
 }

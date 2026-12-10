@@ -89,4 +89,46 @@ final class BabyTimerEngineTests: XCTestCase {
         XCTAssertEqual(sleepPayload?.sleepType, .night)
         XCTAssertFalse(engine2.isSleepActive(for: babyID))
     }
+
+    func testNursingAndSleepPauseResumeAndDiscard() {
+        let babyID = UUID()
+        let t0 = Date(timeIntervalSince1970: 1_796_920_000)
+        let engine = BabyTimerEngine(defaults: defaults)
+
+        // Nursing: 60s left, pause 180s (should not count), resume for 45s left
+        engine.startOrToggleNursing(side: .left, babyID: babyID, at: t0)
+        engine.pauseNursing(for: babyID, at: t0.addingTimeInterval(60))
+        XCTAssertTrue(engine.nursing.isPaused)
+        XCTAssertEqual(engine.leftSeconds(for: babyID, at: t0.addingTimeInterval(240)), 60, accuracy: 0.1)
+
+        engine.resumeNursing(for: babyID, at: t0.addingTimeInterval(240))
+        XCTAssertFalse(engine.nursing.isPaused)
+        let payload = engine.finishNursing(for: babyID, at: t0.addingTimeInterval(285))
+        XCTAssertEqual(payload?.leftSeconds, 105)
+        XCTAssertEqual(payload?.rightSeconds, 0)
+        XCTAssertEqual(payload?.lastSide, .left)
+
+        // Discard nursing clears active state
+        engine.startOrToggleNursing(side: .right, babyID: babyID, at: t0)
+        XCTAssertTrue(engine.isNursingActive(for: babyID))
+        engine.discardNursing(for: babyID)
+        XCTAssertFalse(engine.isNursingActive(for: babyID))
+
+        // Sleep: 120s nap, pause 300s (should not count), resume 60s -> 180s effective
+        engine.startSleep(type: .nap, babyID: babyID, at: t0)
+        engine.toggleSleepPause(for: babyID, at: t0.addingTimeInterval(120))
+        XCTAssertTrue(engine.sleep.isPaused)
+        XCTAssertEqual(engine.sleepSeconds(for: babyID, at: t0.addingTimeInterval(420)), 120, accuracy: 0.1)
+
+        engine.toggleSleepPause(for: babyID, at: t0.addingTimeInterval(420))
+        let sleepPayload = engine.finishSleep(for: babyID, at: t0.addingTimeInterval(480))
+        XCTAssertEqual(sleepPayload?.durationSeconds, 180)
+        XCTAssertEqual(sleepPayload?.sleepType, .nap)
+
+        // Discard sleep clears active state
+        engine.startSleep(type: .night, babyID: babyID, at: t0)
+        XCTAssertTrue(engine.isSleepActive(for: babyID))
+        engine.discardSleep(for: babyID)
+        XCTAssertFalse(engine.isSleepActive(for: babyID))
+    }
 }

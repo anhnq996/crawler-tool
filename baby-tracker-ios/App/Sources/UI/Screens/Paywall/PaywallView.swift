@@ -12,6 +12,7 @@ public struct PaywallView: View {
 
     @State private var selectedProductID: String = AppConstants.lifetimeProductID
     @State private var activeSafariURL: URL? = nil
+    @State private var showPrivacySheet: Bool = false
     @State private var statusBanner: String? = nil
 
     public init() {}
@@ -19,6 +20,14 @@ public struct PaywallView: View {
     private var selectedPackage: CNPaywallPackage? {
         storeManager.packages.first(where: { $0.productID == selectedProductID })
             ?? storeManager.packages.first
+    }
+
+    private var lifetimePriceText: String {
+        storeManager.packages.first(where: \.isLifetime)?.localizedPriceString ?? "$12.99"
+    }
+
+    private var annualPriceText: String {
+        storeManager.packages.first(where: { !$0.isLifetime })?.localizedPriceString ?? "$5.99"
     }
 
     public var body: some View {
@@ -49,10 +58,10 @@ public struct PaywallView: View {
                 }
             }
             .task {
-                if storeManager.packages.isEmpty {
+                if !storeManager.hasLoadedProducts {
                     await storeManager.loadProducts()
                 }
-                storeManager.refreshLocalizedCopy()
+                storeManager.refreshLocalizedCopy(locale: locale)
             }
             .sheet(isPresented: Binding(
                 get: { activeSafariURL != nil },
@@ -61,6 +70,9 @@ public struct PaywallView: View {
                 if let url = activeSafariURL {
                     SafariView(url: url)
                 }
+            }
+            .sheet(isPresented: $showPrivacySheet) {
+                CribNotePrivacySheetView()
             }
         }
     }
@@ -72,8 +84,10 @@ public struct PaywallView: View {
                     .fill(ThemeColors.brandPrimary.opacity(0.16))
                     .frame(width: 72, height: 72)
                 Image(systemName: "heart.text.square.fill")
-                    .font(.system(size: 34, weight: .bold))
+                    .font(.largeTitle.weight(.bold))
+                    .imageScale(.large)
                     .foregroundStyle(ThemeColors.brandPrimary)
+                    .accessibilityHidden(true)
             }
 
             Text(L10n.tr("1 Baby Free Forever. Upgrade Once for Family & Sync.", locale: locale))
@@ -162,7 +176,7 @@ public struct PaywallView: View {
                                     .foregroundStyle(ThemeColors.textPrimary)
                                 if let badge = pkg.badgeText {
                                     Text(badge)
-                                        .font(.system(size: 11, weight: .bold, design: .rounded))
+                                        .font(AppTypography.badge)
                                         .padding(.horizontal, 8)
                                         .padding(.vertical, 3)
                                         .background(ThemeColors.brandPrimary.opacity(0.18), in: Capsule())
@@ -176,7 +190,9 @@ public struct PaywallView: View {
 
                         Spacer()
 
-                        Text(pkg.localizedPriceString)
+                        Text(pkg.isLifetime
+                             ? pkg.localizedPriceString
+                             : L10n.tr("%@/yr", locale: locale, arguments: [pkg.localizedPriceString]))
                             .font(.system(.title3, design: .rounded).weight(.bold))
                             .foregroundStyle(ThemeColors.textPrimary)
                     }
@@ -282,14 +298,18 @@ public struct PaywallView: View {
 
     private var legalSection: some View {
         VStack(spacing: 8) {
-            Text(L10n.tr("Payment is charged to your Apple ID at confirmation. Lifetime Pro ($12.99) is a one-time non-consumable purchase verified via StoreKit 2 and eligible for Family Sharing. Annual Pro ($5.99/yr) renews unless canceled 24 hours before renewal.", locale: locale))
+            Text(L10n.tr(
+                "Payment is charged to your Apple ID account at confirmation of purchase. Lifetime Pro (%@) is a one-time non-consumable purchase eligible for Family Sharing. Annual Pro (%@ per year) is an auto-renewable subscription that renews automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in Apple ID Account Settings.",
+                locale: locale,
+                arguments: [lifetimePriceText, annualPriceText]
+            ))
                 .font(.caption2)
                 .foregroundStyle(ThemeColors.textSecondary)
                 .multilineTextAlignment(.center)
 
             HStack(spacing: 16) {
                 Button(L10n.tr("Privacy Policy", locale: locale)) {
-                    activeSafariURL = AppConstants.privacyPolicyURL
+                    showPrivacySheet = true
                 }
                 Button(L10n.tr("Terms (EULA)", locale: locale)) {
                     activeSafariURL = AppConstants.appleStandardEULAURL

@@ -273,7 +273,7 @@ public struct SleepTimerView: View {
                                     .foregroundStyle(ThemeColors.textSecondary)
                                     .lineLimit(1)
 
-                                Text(session.startedAt.formatted(date: .abbreviated, time: .shortened))
+                                Text(session.startedAt.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(locale)))
                                     .font(AppTypography.badge)
                                     .foregroundStyle(ThemeColors.textSecondary)
                             }
@@ -281,7 +281,7 @@ public struct SleepTimerView: View {
                             Spacer()
 
                             VStack(alignment: .trailing, spacing: 4) {
-                                Text(session.formattedActualDuration)
+                                Text(session.formattedActualDuration(locale: locale))
                                     .font(AppTypography.monoDigit)
                                     .foregroundStyle(ThemeColors.brandPrimary)
 
@@ -295,6 +295,7 @@ public struct SleepTimerView: View {
                                         .foregroundStyle(ThemeColors.textSecondary)
                                 }
                                 .buttonStyle(.plain)
+                                .accessibilityLabel(L10n.tr("Delete sleep session", locale: locale))
                             }
                         }
                     }

@@ -198,6 +198,7 @@ public struct VaultHomeView: View {
                     Image(systemName: "plus.circle.fill")
                         .font(.title3)
                 }
+                .accessibilityLabel(L10n.tr("Vault Actions", locale: locale))
             }
         }
         .photosPicker(
@@ -454,14 +455,14 @@ public struct VaultHomeView: View {
                 HStack {
                     if item.mediaKind == .video {
                         Label(VaultFormatting.formattedDuration(item.durationSeconds), systemImage: "video.fill")
-                            .font(.system(size: 10, weight: .bold, design: .rounded))
+                            .font(AppTypography.badge)
                             .foregroundStyle(.white)
                             .padding(.horizontal, 6)
                             .padding(.vertical, 3)
                             .background(Color.black.opacity(0.65), in: Capsule())
                     } else if item.mediaKind == .pdf {
                         Label(L10n.tr("PDF", locale: locale), systemImage: "doc.text.fill")
-                            .font(.system(size: 10, weight: .bold, design: .rounded))
+                            .font(AppTypography.badge)
                             .foregroundStyle(.white)
                             .padding(.horizontal, 6)
                             .padding(.vertical, 3)
@@ -493,7 +494,7 @@ public struct VaultHomeView: View {
                 }
             }
             .onDelete { offsets in
-                let targets = offsets.map { filteredItems[$0] }
+                let targets = offsets.compactMap { $0 < filteredItems.count ? filteredItems[$0] : nil }
                 VaultDeletionHelper.deleteItems(targets, in: modelContext)
             }
         }
@@ -611,8 +612,10 @@ public struct VaultHomeView: View {
                     .fill(ThemeColors.brandPrimary.opacity(0.14))
                     .frame(width: 90, height: 90)
                 Image(systemName: "photo.badge.plus")
-                    .font(.system(size: 38, weight: .semibold))
+                    .font(.largeTitle.weight(.semibold))
+                    .imageScale(.large)
                     .foregroundStyle(ThemeColors.brandAccent)
+                    .accessibilityHidden(true)
             }
 
             Text(L10n.tr("Your Encrypted Vault Is Empty", locale: locale))
@@ -679,7 +682,8 @@ public struct VaultHomeView: View {
             key: key,
             isPro: storeManager.isPro,
             existingPrimaryNonDemoCount: primaryNonDemoCount,
-            modelContext: modelContext
+            modelContext: modelContext,
+            locale: locale
         )
 
         if summary.importedCount > 0 {
@@ -725,7 +729,8 @@ public struct VaultHomeView: View {
                 key: key,
                 isPro: storeManager.isPro,
                 existingPrimaryNonDemoCount: primaryNonDemoCount,
-                modelContext: modelContext
+                modelContext: modelContext,
+                locale: locale
             )
 
             if summary.importedCount > 0 {
@@ -734,7 +739,15 @@ public struct VaultHomeView: View {
             if summary.skippedForProVideo > 0 && summary.importedCount == 0 {
                 router.showPaywall = true
             } else if summary.skippedForFreeLimit > 0 {
-                router.showPaywall = true
+                if summary.importedCount > 0 {
+                    statusMessage = L10n.tr(
+                        "Imported %lld item(s). Free tier supports up to %lld encrypted items; upgrade to Pro for unlimited vault storage.",
+                        locale: locale,
+                        arguments: [summary.importedCount, AppConstants.freeItemLimit]
+                    )
+                } else {
+                    router.showPaywall = true
+                }
             }
         case .failure(let error):
             statusMessage = error.localizedDescription
@@ -756,6 +769,10 @@ public struct VaultHomeView: View {
         }
         if !urls.isEmpty {
             batchShareURLs = urls
+            selectedItemIDs.removeAll()
+            isSelecting = false
+        } else {
+            statusMessage = L10n.tr("Could not decrypt selected items for export.", locale: locale)
         }
     }
 }
@@ -778,10 +795,12 @@ public struct EncryptedThumbnailView: View {
                 Image(uiImage: thumbnailImage)
                     .resizable()
                     .scaledToFill()
+                    .accessibilityHidden(true)
             } else {
                 Image(systemName: item.mediaKind.sfSymbol)
                     .font(.title2)
                     .foregroundStyle(ThemeColors.textSecondary)
+                    .accessibilityHidden(true)
             }
         }
         .task(id: "\(item.id.uuidString)-\(item.vaultScopeRaw)-\(encryptionKey != nil)") {
@@ -798,6 +817,7 @@ public struct EncryptedThumbnailView: View {
                     key: key
                 )
             }.value
+            guard !Task.isCancelled else { return }
             thumbnailImage = loaded
         }
     }

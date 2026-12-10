@@ -101,7 +101,7 @@ public struct TakesLibraryView: View {
         CardSurface(padding: 24, cornerRadius: 20) {
             VStack(spacing: 14) {
                 Image(systemName: "video.circle")
-                    .font(.system(size: 42))
+                    .font(.largeTitle)
                     .foregroundStyle(ThemeColors.brandPrimary)
 
                 Text(L10n.tr("No Recorded Takes Yet", locale: locale))
@@ -212,6 +212,7 @@ public struct TakesLibraryView: View {
                                 .background(ThemeColors.elevatedSurface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel(L10n.tr("Share Video File", locale: locale))
                     }
 
                     Button(role: .destructive) {
@@ -224,6 +225,7 @@ public struct TakesLibraryView: View {
                             .background(ThemeColors.recordCrimson.opacity(0.12), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(L10n.tr("Delete Take", locale: locale))
                 }
             }
         }

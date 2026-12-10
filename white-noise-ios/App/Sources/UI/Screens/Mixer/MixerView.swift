@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 public struct MixerView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
@@ -101,7 +102,7 @@ public struct MixerView: View {
                         isPlaying: audioEngine.isPlaying,
                         isFadingOut: audioEngine.isFadingOut,
                         level: audioEngine.liveLevelNormalized,
-                        dimmed: preferences.dimBedsideVisualizer
+                        dimmed: preferences.dimBedsideVisualizer || reduceMotion
                     )
                     .frame(width: 72, height: 72)
 
@@ -280,8 +281,13 @@ public struct MixerView: View {
                     onToggleEQ: {
                         HapticEngine.impact(.light)
                         if storeManager.canUseToneEQ() {
-                            withAnimation(.easeInOut(duration: 0.2)) {
-                                expandedEQChannelID = (expandedEQChannelID == layer.id) ? nil : layer.id
+                            let targetID: UUID? = (expandedEQChannelID == layer.id) ? nil : layer.id
+                            if reduceMotion {
+                                expandedEQChannelID = targetID
+                            } else {
+                                withAnimation(.easeInOut(duration: 0.2)) {
+                                    expandedEQChannelID = targetID
+                                }
                             }
                         } else {
                             router.presentPaywallSafely()
@@ -537,6 +543,11 @@ private struct ActiveLayerCard: View {
                             .background(ThemeColors.elevatedSurface, in: Circle())
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(
+                        layer.isMuted
+                            ? L10n.tr("Unmute %@", locale: locale, arguments: [layer.soundType.localizedTitle(locale: locale)])
+                            : L10n.tr("Mute %@", locale: locale, arguments: [layer.soundType.localizedTitle(locale: locale)])
+                    )
 
                     if canRemove {
                         Button(action: onRemove) {
@@ -547,6 +558,9 @@ private struct ActiveLayerCard: View {
                                 .background(ThemeColors.elevatedSurface, in: Circle())
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel(
+                            L10n.tr("Remove %@", locale: locale, arguments: [layer.soundType.localizedTitle(locale: locale)])
+                        )
                     }
                 }
 
@@ -622,7 +636,7 @@ private struct ActiveLayerCard: View {
                     .font(AppTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
                 Spacer()
-                Text(String(format: "%+.1f dB", value))
+                Text(String(format: "%+.1f dB", locale: locale, value))
                     .font(AppTypography.monoDigit)
                     .foregroundStyle(ThemeColors.brandPrimary)
             }

@@ -150,3 +150,46 @@ public struct ProBadgePill: View {
             .background(ThemeColors.brandPrimary, in: Capsule())
     }
 }
+
+public struct LocalAudioPrivacySheetView: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
+
+    public init() {}
+
+    public var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(L10n.tr("100% Procedural Offline Synthesis", locale: locale))
+                        .font(AppTypography.sectionHeader)
+                    Text(L10n.tr("HushDrift generates every noise color, fan, rain, ocean, cabin, and heartbeat sound mathematically on your device via AVAudioSourceNode. Zero audio tracks are downloaded or streamed, and zero network requests are ever made for playback or license verification.", locale: locale))
+                        .font(AppTypography.body)
+                        .foregroundStyle(ThemeColors.textSecondary)
+
+                    Text(L10n.tr("Zero Ads & Zero Trackers", locale: locale))
+                        .font(AppTypography.sectionHeader)
+                    Text(L10n.tr("HushDrift contains zero advertising SDKs, zero analytics trackers, and zero pop-up ads that could wake you up at night.", locale: locale))
+                        .font(AppTypography.body)
+                        .foregroundStyle(ThemeColors.textSecondary)
+
+                    Text(L10n.tr("Local Data Control", locale: locale))
+                        .font(AppTypography.sectionHeader)
+                    Text(L10n.tr("Your custom mixes and sleep timer sessions live strictly in local SwiftData storage and can be exported or restored anytime as portable JSON.", locale: locale))
+                        .font(AppTypography.body)
+                        .foregroundStyle(ThemeColors.textSecondary)
+                }
+                .padding(20)
+            }
+            .navigationTitle(L10n.tr("Privacy Policy", locale: locale))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(L10n.tr("Done", locale: locale)) {
+                        dismiss()
+                    }
+                }
+            }
+        }
+    }
+}

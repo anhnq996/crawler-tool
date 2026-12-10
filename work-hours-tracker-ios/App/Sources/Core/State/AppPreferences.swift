@@ -100,9 +100,14 @@ public final class AppPreferences {
         let store = defaults ?? UserDefaults(suiteName: AppConstants.appGroupID) ?? .standard
         self.defaults = store
 
-        let storedLanguage = store.string(forKey: Keys.selectedLanguageCode)
-            ?? UserDefaults.standard.string(forKey: Keys.selectedLanguageCode)
-            ?? AppLanguages.systemCode
+        let storedLanguage: String
+        if defaults != nil {
+            storedLanguage = store.string(forKey: Keys.selectedLanguageCode) ?? AppLanguages.systemCode
+        } else {
+            storedLanguage = store.string(forKey: Keys.selectedLanguageCode)
+                ?? UserDefaults.standard.string(forKey: Keys.selectedLanguageCode)
+                ?? AppLanguages.systemCode
+        }
         self.selectedLanguageCode = AppLanguages.isValidCode(storedLanguage) ? storedLanguage : AppLanguages.systemCode
 
         self.hasCompletedOnboarding = store.bool(forKey: Keys.hasCompletedOnboarding)

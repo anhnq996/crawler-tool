@@ -73,9 +73,25 @@ public struct SettingsView: View {
                 }
 
                 Section(L10n.tr("General & Display", locale: locale)) {
-                    Picker(L10n.tr("App Language", locale: locale), selection: $bindablePrefs.selectedLanguageCode) {
-                        ForEach(AppLanguages.all) { option in
-                            Text("\(option.flag) \(option.nativeName)").tag(option.code)
+                    NavigationLink {
+                        LanguagePickerView()
+                    } label: {
+                        HStack {
+                            Label(L10n.tr("App Language", locale: locale), systemImage: "globe")
+                                .foregroundStyle(ThemeColors.textPrimary)
+                            Spacer(minLength: 8)
+                            let currentLang = preferences.currentLanguageOption
+                            HStack(spacing: 5) {
+                                Text(currentLang.flag)
+                                Text(
+                                    currentLang.isSystemDefault
+                                        ? L10n.tr("System Default", locale: locale)
+                                        : currentLang.nativeName
+                                )
+                                .font(AppTypography.caption)
+                                .foregroundStyle(ThemeColors.textSecondary)
+                                .lineLimit(1)
+                            }
                         }
                     }
 
@@ -131,6 +147,10 @@ public struct SettingsView: View {
                         showPrivacySheet = true
                     }
 
+                    Button(L10n.tr("Terms (EULA)", locale: locale)) {
+                        openURL(AppConstants.appleStandardEULAURL)
+                    }
+
                     HStack {
                         Text(L10n.tr("Support", locale: locale))
                         Spacer()
@@ -149,6 +169,7 @@ public struct SettingsView: View {
             .navigationTitle(L10n.tr("Settings", locale: locale))
             .sheet(isPresented: $showPrivacySheet) {
                 PrivacyAndComplianceSheetView()
+                    .environment(\.locale, locale)
             }
             .alert(L10n.tr("Reset Current Vault Data?", locale: locale), isPresented: $showResetConfirm) {
                 Button(L10n.tr("Delete All", locale: locale), role: .destructive) {
@@ -174,7 +195,11 @@ public struct SettingsView: View {
         let scope = authService.activeScope
         VaultDeletionHelper.deleteAllInScope(scope, in: modelContext)
         VaultCryptoService.shared.deleteAllTemporaryPlaybackFiles()
+        VaultCryptoService.shared.deleteAllTemporaryExportFiles()
         if scope == .primary {
+            // Clearing Primary credentials wipes the Keychain (including Decoy bundles),
+            // so purge any Decoy records & blobs too to avoid unrecoverable orphaned files.
+            VaultDeletionHelper.deleteAllInScope(.decoy, in: modelContext)
             try? authService.wipePrimaryCredentials()
             preferences.hasCompletedOnboarding = false
             preferences.biometricUnlockEnabled = false
@@ -188,11 +213,13 @@ public struct SettingsView: View {
     }
 }
 
-private struct PrivacyAndComplianceSheetView: View {
+public struct PrivacyAndComplianceSheetView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
-    var body: some View {
+    public init() {}
+
+    public var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
@@ -210,7 +237,7 @@ private struct PrivacyAndComplianceSheetView: View {
 
                     Text(L10n.tr("Apple Export Compliance Disclosure", locale: locale))
                         .font(AppTypography.sectionHeader)
-                    Text(L10n.tr("AegisVault uses standard Apple OS-provided cryptography (CryptoKit AES-GCM, HMAC-SHA256, and iOS Data Protection) exclusively for local user data protection and authentication (ITSAppUsesNonExemptEncryption = NO).", locale: locale))
+                    Text(L10n.tr("AegisVault uses Apple OS-provided cryptography (CryptoKit AES-256-GCM, HMAC-SHA256, and iOS Data Protection) to encrypt local vault media and portable .aegisvault backups (ITSAppUsesNonExemptEncryption = YES). Because only Apple OS cryptography is used, no CCATS or French ANSSI filing is required in App Store Connect.", locale: locale))
                         .font(AppTypography.body)
                         .foregroundStyle(ThemeColors.textSecondary)
                 }

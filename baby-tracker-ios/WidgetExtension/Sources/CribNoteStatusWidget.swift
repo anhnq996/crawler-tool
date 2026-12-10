@@ -106,6 +106,7 @@ private struct CribNoteStatusWidgetEntryView: View {
                         Image(systemName: "moon.stars.fill")
                             .font(.headline)
                             .foregroundStyle(Color(red: 0.176, green: 0.831, blue: 0.749))
+                            .accessibilityHidden(true)
                         Spacer()
                         Text(L10n.tr("Pro", locale: activeLocale))
                             .font(.caption2.weight(.bold))
@@ -152,7 +153,7 @@ private struct CribNoteStatusWidgetEntryView: View {
 
                     VStack(alignment: .leading, spacing: 2) {
                         Text(L10n.tr("Last Feed", locale: activeLocale))
-                            .font(.system(size: 10, weight: .semibold))
+                            .font(.caption2.weight(.semibold))
                             .foregroundStyle(.white.opacity(0.65))
                         Text(feedDisplayText)
                             .font(.system(.subheadline, design: .rounded).weight(.bold))
@@ -165,6 +166,7 @@ private struct CribNoteStatusWidgetEntryView: View {
                         Image(systemName: "moon.zzz.fill")
                             .font(.caption2)
                             .foregroundStyle(Color(red: 0.506, green: 0.549, blue: 0.973))
+                            .accessibilityHidden(true)
                         Text(wakeStatusShortText)
                             .font(.caption2.weight(.semibold))
                             .foregroundStyle(.white.opacity(0.88))
@@ -259,8 +261,9 @@ private struct CribNoteStatusWidgetEntryView: View {
                     Image(systemName: symbol)
                         .font(.caption2)
                         .foregroundStyle(tint)
+                        .accessibilityHidden(true)
                     Text(title)
-                        .font(.system(size: 10, weight: .semibold))
+                        .font(.caption2.weight(.semibold))
                         .foregroundStyle(.white.opacity(0.7))
                         .lineLimit(1)
                 }
@@ -282,20 +285,21 @@ private struct CribNoteStatusWidgetEntryView: View {
             if !snapshot.isPro {
                 Image(systemName: "moon.stars.fill")
                     .font(.title3)
+                    .accessibilityLabel(AppConstants.appName)
             } else if snapshot.isNursingTimerRunning, let side = snapshot.activeNursingSide {
                 VStack(spacing: 0) {
                     Text(side.shortBadge(locale: activeLocale))
-                        .font(.system(size: 16, weight: .bold, design: .rounded))
+                        .font(.system(.callout, design: .rounded).weight(.bold))
                     Text(L10n.tr("LIVE", locale: activeLocale))
-                        .font(.system(size: 8, weight: .bold))
+                        .font(.caption2.weight(.bold))
                 }
             } else {
                 VStack(spacing: 0) {
                     Text("\(snapshot.todayDiaperTotal)")
-                        .font(.system(size: 16, weight: .bold, design: .rounded))
+                        .font(.system(.callout, design: .rounded).weight(.bold))
                         .monospacedDigit()
                     Text(snapshot.lastBreastSide?.shortBadge(locale: activeLocale) ?? "CN")
-                        .font(.system(size: 9, weight: .bold))
+                        .font(.caption2.weight(.bold))
                         .opacity(0.82)
                 }
             }

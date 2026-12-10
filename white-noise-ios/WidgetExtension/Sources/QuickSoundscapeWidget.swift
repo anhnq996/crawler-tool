@@ -284,11 +284,12 @@ private struct QuickSoundscapeWidgetEntryView: View {
                 if snapshot.isPlaying, let remaining = snapshot.timerRemainingSeconds {
                     VStack(spacing: 0) {
                         Text("\(max(1, Int((remaining / 60.0).rounded())))")
-                            .font(.system(size: 16, weight: .bold, design: .rounded))
+                            .font(.callout.weight(.bold))
+                            .fontDesign(.rounded)
                             .monospacedDigit()
                             .lineLimit(1)
-                        Text("min")
-                            .font(.system(size: 9, weight: .bold))
+                        Text(L10n.tr("min", locale: activeLocale))
+                            .font(.caption2.weight(.bold))
                             .opacity(0.8)
                     }
                 } else {

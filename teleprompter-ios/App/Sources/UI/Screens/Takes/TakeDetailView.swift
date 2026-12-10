@@ -1,3 +1,4 @@
+import AVFoundation
 import AVKit
 import SwiftData
 import SwiftUI
@@ -37,6 +38,10 @@ public struct TakeDetailView: View {
         .navigationTitle(take.scriptTitleSnapshot.isEmpty ? L10n.tr("Studio Take", locale: locale) : take.scriptTitleSnapshot)
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
+            guard !take.isDeleted else { return }
+            let audioSession = AVAudioSession.sharedInstance()
+            try? audioSession.setCategory(.playback, mode: .moviePlayback, options: [])
+            try? audioSession.setActive(true)
             if let url = take.localFileURL, take.hasLocalVideoFile {
                 player = AVPlayer(url: url)
             }

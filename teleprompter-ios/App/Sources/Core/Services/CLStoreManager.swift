@@ -40,6 +40,7 @@ public final class CLStoreManager {
 
     public var isPro: Bool = false
     public var isLoading: Bool = false
+    public var hasLoadedStoreProducts: Bool = false
     public var errorMessage: String? = nil
     public var packages: [CLPaywallPackage] = []
 
@@ -102,6 +103,7 @@ public final class CLStoreManager {
         errorMessage = nil
         defer { isLoading = false }
 
+        let activeLocale = L10n.activeLocale
         do {
             let storeProducts = try await Product.products(for: AppConstants.allProductIDs)
             if !storeProducts.isEmpty {
@@ -117,26 +119,27 @@ public final class CLStoreManager {
                             productID: product.id,
                             isLifetime: isLifetime,
                             localizedTitle: isLifetime
-                                ? L10n.tr("Lifetime Pro")
-                                : L10n.tr("Annual Pro"),
+                                ? L10n.tr("Lifetime Pro", locale: activeLocale)
+                                : L10n.tr("Annual Pro", locale: activeLocale),
                             localizedPriceString: product.displayPrice,
                             localizedSubtitle: isLifetime
-                                ? L10n.tr("One-time purchase · Keep forever · Family Sharing")
-                                : L10n.tr("Billed yearly · Cancel anytime"),
-                            badgeText: isLifetime ? L10n.tr("Best Value · Pay Once") : nil
+                                ? L10n.tr("One-time purchase · Keep forever · Family Sharing", locale: activeLocale)
+                                : L10n.tr("1 Year · Auto-renewable · Cancel anytime", locale: activeLocale),
+                            badgeText: isLifetime ? L10n.tr("Best Value · Pay Once", locale: activeLocale) : nil
                         )
                     )
                 }
 
                 mapped.sort { $0.isLifetime && !$1.isLifetime }
                 packages = mapped
+                hasLoadedStoreProducts = true
             } else if packages.isEmpty {
-                packages = Self.deterministicFallbackPackages()
+                packages = Self.deterministicFallbackPackages(locale: activeLocale)
             }
         } catch {
             errorMessage = error.localizedDescription
             if packages.isEmpty {
-                packages = Self.deterministicFallbackPackages()
+                packages = Self.deterministicFallbackPackages(locale: activeLocale)
             }
         }
 
@@ -238,9 +241,9 @@ public final class CLStoreManager {
         setProStatus(enabled)
     }
 
-    public func refreshLocalizedCopy() {
+    public func refreshLocalizedCopy(locale: Locale = L10n.activeLocale) {
         if packages.isEmpty {
-            packages = Self.deterministicFallbackPackages()
+            packages = Self.deterministicFallbackPackages(locale: locale)
             return
         }
         packages = packages.map { pkg in
@@ -249,35 +252,35 @@ public final class CLStoreManager {
                 productID: pkg.productID,
                 isLifetime: pkg.isLifetime,
                 localizedTitle: pkg.isLifetime
-                    ? L10n.tr("Lifetime Pro")
-                    : L10n.tr("Annual Pro"),
+                    ? L10n.tr("Lifetime Pro", locale: locale)
+                    : L10n.tr("Annual Pro", locale: locale),
                 localizedPriceString: pkg.localizedPriceString,
                 localizedSubtitle: pkg.isLifetime
-                    ? L10n.tr("One-time purchase · Keep forever · Family Sharing")
-                    : L10n.tr("Billed yearly · Cancel anytime"),
-                badgeText: pkg.isLifetime ? L10n.tr("Best Value · Pay Once") : nil
+                    ? L10n.tr("One-time purchase · Keep forever · Family Sharing", locale: locale)
+                    : L10n.tr("1 Year · Auto-renewable · Cancel anytime", locale: locale),
+                badgeText: pkg.isLifetime ? L10n.tr("Best Value · Pay Once", locale: locale) : nil
             )
         }
     }
 
-    public static func deterministicFallbackPackages() -> [CLPaywallPackage] {
+    public static func deterministicFallbackPackages(locale: Locale = L10n.activeLocale) -> [CLPaywallPackage] {
         [
             CLPaywallPackage(
                 id: AppConstants.lifetimeProductID,
                 productID: AppConstants.lifetimeProductID,
                 isLifetime: true,
-                localizedTitle: L10n.tr("Lifetime Pro"),
+                localizedTitle: L10n.tr("Lifetime Pro", locale: locale),
                 localizedPriceString: "$14.99",
-                localizedSubtitle: L10n.tr("One-time purchase · Keep forever · Family Sharing"),
-                badgeText: L10n.tr("Best Value · Pay Once")
+                localizedSubtitle: L10n.tr("One-time purchase · Keep forever · Family Sharing", locale: locale),
+                badgeText: L10n.tr("Best Value · Pay Once", locale: locale)
             ),
             CLPaywallPackage(
                 id: AppConstants.annualProductID,
                 productID: AppConstants.annualProductID,
                 isLifetime: false,
-                localizedTitle: L10n.tr("Annual Pro"),
+                localizedTitle: L10n.tr("Annual Pro", locale: locale),
                 localizedPriceString: "$6.99",
-                localizedSubtitle: L10n.tr("Billed yearly · Cancel anytime"),
+                localizedSubtitle: L10n.tr("1 Year · Auto-renewable · Cancel anytime", locale: locale),
                 badgeText: nil
             )
         ]

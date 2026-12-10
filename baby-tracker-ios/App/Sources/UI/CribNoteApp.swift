@@ -309,7 +309,7 @@ private struct RootContainerView: View {
             )
         }
         .onChange(of: preferences.selectedLanguageCode) { _, _ in
-            storeManager.refreshLocalizedCopy()
+            storeManager.refreshLocalizedCopy(locale: preferences.effectiveLocale)
             CNSyncService.syncAll(
                 preferences: preferences,
                 isPro: storeManager.isPro,

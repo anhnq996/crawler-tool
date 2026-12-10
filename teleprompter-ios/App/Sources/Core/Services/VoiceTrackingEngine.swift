@@ -188,10 +188,108 @@ public final class VoiceTrackingEngine: CameraAudioSampleConsumer {
     private var autoPauseEnabled: Bool = true
     private var activeLocale: Locale = .current
     private var usingExternalCameraAudio: Bool = false
+    private var consecutiveSpeechRestarts: Int = 0
+    private var lastRestartAt: Date?
     private var onFallbackToConstantWPM: (() -> Void)?
+
+    public var isUsingExternalCameraAudio: Bool {
+        usingExternalCameraAudio
+    }
 
     public init() {
         refreshAuthorizationStatus()
+    }
+
+    public static func speechLocaleCandidates(for locale: Locale) -> [String] {
+        let raw = locale.identifier.replacingOccurrences(of: "_", with: "-")
+        let effective = (raw.isEmpty || raw == AppLanguages.systemCode)
+            ? Locale.current.identifier.replacingOccurrences(of: "_", with: "-")
+            : raw
+
+        var candidates: [String] = []
+        if !effective.isEmpty {
+            candidates.append(effective)
+        }
+
+        let resolvedLocale = Locale(identifier: effective)
+        let lang = resolvedLocale.language.languageCode?.identifier ?? ""
+        let script = resolvedLocale.language.script?.identifier ?? ""
+        let region = resolvedLocale.region?.identifier ?? ""
+
+        let canonicalKey = !script.isEmpty ? "\(lang)-\(script)" : (!region.isEmpty ? "\(lang)-\(region)" : lang)
+        let speechMap: [String: [String]] = [
+            "en": ["en-US", "en-GB"],
+            "en-US": ["en-US", "en-GB"],
+            "en-GB": ["en-GB", "en-US"],
+            "vi": ["vi-VN"],
+            "ja": ["ja-JP"],
+            "ko": ["ko-KR"],
+            "de": ["de-DE"],
+            "fr": ["fr-FR"],
+            "es": ["es-ES", "es-MX"],
+            "it": ["it-IT"],
+            "pt-BR": ["pt-BR", "pt-PT"],
+            "pt-PT": ["pt-PT", "pt-BR"],
+            "nl": ["nl-NL"],
+            "pl": ["pl-PL"],
+            "sv": ["sv-SE"],
+            "da": ["da-DK"],
+            "nb": ["nb-NO"],
+            "no": ["nb-NO"],
+            "fi": ["fi-FI"],
+            "cs": ["cs-CZ"],
+            "tr": ["tr-TR"],
+            "zh-Hans": ["zh-CN", "zh-Hans-CN", "zh-Hans"],
+            "zh-CN": ["zh-CN", "zh-Hans-CN"],
+            "zh-Hant": ["zh-TW", "zh-HK", "zh-Hant-TW", "zh-Hant"],
+            "zh-TW": ["zh-TW", "zh-Hant-TW"],
+            "zh-HK": ["zh-HK", "zh-TW"],
+            "th": ["th-TH"],
+            "id": ["id-ID"]
+        ]
+
+        if let mapped = speechMap[canonicalKey] {
+            candidates.append(contentsOf: mapped)
+        }
+        if let mappedLang = speechMap[lang] {
+            candidates.append(contentsOf: mappedLang)
+        }
+        if !lang.isEmpty {
+            candidates.append(lang)
+        }
+
+        var deduplicated: [String] = []
+        var seen = Set<String>()
+        for candidate in candidates where !candidate.isEmpty && seen.insert(candidate).inserted {
+            deduplicated.append(candidate)
+        }
+        return deduplicated
+    }
+
+    public static func resolveSpeechRecognizer(for locale: Locale) -> SFSpeechRecognizer? {
+        let supported = SFSpeechRecognizer.supportedLocales()
+        let candidates = speechLocaleCandidates(for: locale)
+
+        for candidate in candidates {
+            let loc = Locale(identifier: candidate)
+            if supported.contains(loc), let recognizer = SFSpeechRecognizer(locale: loc) {
+                return recognizer
+            }
+            if let direct = supported.first(where: {
+                $0.identifier.replacingOccurrences(of: "_", with: "-").caseInsensitiveCompare(candidate) == .orderedSame
+            }), let recognizer = SFSpeechRecognizer(locale: direct) {
+                return recognizer
+            }
+        }
+
+        let resolvedLang = Locale(identifier: candidates.first ?? "en-US").language.languageCode?.identifier
+        if let resolvedLang,
+           let langMatch = supported.first(where: { $0.language.languageCode?.identifier == resolvedLang }),
+           let recognizer = SFSpeechRecognizer(locale: langMatch) {
+            return recognizer
+        }
+
+        return SFSpeechRecognizer() ?? SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
     }
 
     public func refreshAuthorizationStatus() {
@@ -257,6 +355,8 @@ public final class VoiceTrackingEngine: CameraAudioSampleConsumer {
         self.statusBannerMessage = nil
         self.isPausedForSilence = false
         self.lastSpeechTimestamp = nil
+        self.consecutiveSpeechRestarts = 0
+        self.lastRestartAt = nil
 
         guard !scriptTokens.isEmpty else {
             statusBannerMessage = L10n.tr("Add script text before enabling Voice Sync.")
@@ -278,8 +378,7 @@ public final class VoiceTrackingEngine: CameraAudioSampleConsumer {
             return false
         }
 
-        let recognizer = SFSpeechRecognizer(locale: locale)
-            ?? SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
+        let recognizer = Self.resolveSpeechRecognizer(for: locale)
 
         guard let recognizer, recognizer.isAvailable else {
             statusBannerMessage = L10n.tr("On-device Speech Recognizer is temporarily unavailable — using Constant WPM scrolling.")
@@ -320,6 +419,7 @@ public final class VoiceTrackingEngine: CameraAudioSampleConsumer {
     }
 
     public func stop() {
+        let shouldDeactivateMicSession = isListening && !usingExternalCameraAudio && !isSimulatedVoiceMode
         sessionGeneration += 1
         silenceWatchdogTask?.cancel()
         silenceWatchdogTask = nil
@@ -329,6 +429,11 @@ public final class VoiceTrackingEngine: CameraAudioSampleConsumer {
         isListening = false
         isPausedForSilence = false
         isSimulatedVoiceMode = false
+        consecutiveSpeechRestarts = 0
+        lastRestartAt = nil
+        if shouldDeactivateMicSession {
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        }
     }
 
     public var currentProgressFraction: Double {
@@ -344,6 +449,7 @@ public final class VoiceTrackingEngine: CameraAudioSampleConsumer {
         let trimmed = transcript.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
 
+        consecutiveSpeechRestarts = 0
         lastSpeechTimestamp = Date()
         isPausedForSilence = false
 
@@ -362,6 +468,7 @@ public final class VoiceTrackingEngine: CameraAudioSampleConsumer {
 
         if isFinal && !result.isAtEnd {
             Task { @MainActor [weak self] in
+                try? await Task.sleep(for: .milliseconds(120))
                 await self?.restartRecognitionWindow(generation: generation)
             }
         }
@@ -372,10 +479,21 @@ public final class VoiceTrackingEngine: CameraAudioSampleConsumer {
         let nsError = error as NSError
         // Code 216 / 203 / 1110 are normal silence or end-of-utterance restarts from Apple Speech framework
         if nsError.domain == "kAFAssistantErrorDomain" || nsError.code == 1110 {
-            Task { @MainActor [weak self] in
-                await self?.restartRecognitionWindow(generation: generation)
+            let now = Date()
+            if let last = lastRestartAt, now.timeIntervalSince(last) < 10.0 {
+                consecutiveSpeechRestarts += 1
+            } else {
+                consecutiveSpeechRestarts = 1
             }
-            return
+            lastRestartAt = now
+
+            if consecutiveSpeechRestarts < 5 {
+                Task { @MainActor [weak self] in
+                    try? await Task.sleep(for: .milliseconds(150))
+                    await self?.restartRecognitionWindow(generation: generation)
+                }
+                return
+            }
         }
         stop()
         statusBannerMessage = L10n.tr("Voice Sync switched to Constant WPM scrolling.")
@@ -384,8 +502,11 @@ public final class VoiceTrackingEngine: CameraAudioSampleConsumer {
 
     private func restartRecognitionWindow(generation: Int) async {
         guard isListening, generation == sessionGeneration, !isSimulatedVoiceMode else { return }
-        guard let recognizer = SFSpeechRecognizer(locale: activeLocale) ?? SFSpeechRecognizer(locale: Locale(identifier: "en-US")),
+        guard let recognizer = Self.resolveSpeechRecognizer(for: activeLocale),
               recognizer.isAvailable else {
+            stop()
+            statusBannerMessage = L10n.tr("On-device Speech Recognizer is temporarily unavailable — using Constant WPM scrolling.")
+            onFallbackToConstantWPM?()
             return
         }
         do {
@@ -405,6 +526,7 @@ public final class VoiceTrackingEngine: CameraAudioSampleConsumer {
             )
         } catch {
             stop()
+            statusBannerMessage = L10n.tr("Voice Sync switched to Constant WPM scrolling.")
             onFallbackToConstantWPM?()
         }
     }

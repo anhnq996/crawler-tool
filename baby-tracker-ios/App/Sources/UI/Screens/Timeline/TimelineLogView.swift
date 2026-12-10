@@ -303,7 +303,7 @@ public struct TimelineLogView: View {
                 parts.append(unit.formatLength(cm: l, locale: locale))
             }
             if let h = g.headCircumferenceCm {
-                parts.append("HC \(unit.formatLength(cm: h, locale: locale))")
+                parts.append(L10n.tr("HC %@", locale: locale, arguments: [unit.formatLength(cm: h, locale: locale)]))
             }
             return (
                 L10n.tr("Growth Check", locale: locale),

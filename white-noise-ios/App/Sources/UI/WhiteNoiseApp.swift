@@ -209,8 +209,10 @@ private struct RootContainerView: View {
             syncIdleTimer()
         }
         .onChange(of: preferences.selectedLanguageCode) { _, _ in
-            storeManager.refreshLocalizedCopy()
-            audioEngine.updateNowPlayingInfo()
+            let updatedLocale = preferences.effectiveLocale
+            storeManager.refreshLocalizedCopy(locale: updatedLocale)
+            PresetCatalogSeeder.refreshBuiltInPresetLocalizations(into: modelContext, locale: updatedLocale)
+            audioEngine.refreshLocalizedActiveMixTitleIfNeeded(locale: updatedLocale, modelContext: modelContext)
             HDSyncService.syncAll(
                 engine: audioEngine,
                 isPro: storeManager.isPro,

@@ -140,6 +140,8 @@ public struct AddEditBabySheet: View {
                                 }
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel(theme.localizedTitle(locale: locale))
+                            .accessibilityAddTraits(avatarTheme == theme ? .isSelected : [])
                         }
                     }
                     .padding(.vertical, 4)

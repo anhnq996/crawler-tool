@@ -553,7 +553,11 @@ public enum BabyExportSyncService {
                 if let existing = feedingsByID[f.id] {
                     if f.updatedAt > existing.updatedAt {
                         existing.timestamp = f.timestamp
-                        existing.endedAt = f.endedAt
+                        if let endedAt = f.endedAt {
+                            existing.endedAt = endedAt >= f.timestamp ? endedAt : f.timestamp
+                        } else {
+                            existing.endedAt = nil
+                        }
                         existing.feedingTypeRaw = fType.rawValue
                         existing.bottleContentRaw = bContent.rawValue
                         existing.leftDurationSeconds = max(0, f.leftDurationSeconds)
@@ -690,12 +694,15 @@ public enum BabyExportSyncService {
 
             // Merge Growth Measurements
             for g in dto.growths {
+                let safeWeight = g.weightKg.map { min(40.0, max(0.3, $0)) }
+                let safeLength = g.lengthCm.map { min(130.0, max(20.0, $0)) }
+                let safeHead = g.headCircumferenceCm.map { min(65.0, max(18.0, $0)) }
                 if let existing = growthsByID[g.id] {
                     if g.updatedAt > existing.updatedAt {
                         existing.measuredAt = g.measuredAt
-                        existing.weightKg = g.weightKg
-                        existing.lengthCm = g.lengthCm
-                        existing.headCircumferenceCm = g.headCircumferenceCm
+                        existing.weightKg = safeWeight
+                        existing.lengthCm = safeLength
+                        existing.headCircumferenceCm = safeHead
                         existing.notes = g.notes.trimmingCharacters(in: .whitespacesAndNewlines)
                         existing.updatedAt = g.updatedAt
                         logsUpdated += 1
@@ -707,9 +714,9 @@ public enum BabyExportSyncService {
                         id: g.id,
                         babyID: targetBaby.id,
                         measuredAt: g.measuredAt,
-                        weightKg: g.weightKg,
-                        lengthCm: g.lengthCm,
-                        headCircumferenceCm: g.headCircumferenceCm,
+                        weightKg: safeWeight,
+                        lengthCm: safeLength,
+                        headCircumferenceCm: safeHead,
                         notes: g.notes,
                         updatedAt: g.updatedAt,
                         baby: targetBaby
@@ -1146,22 +1153,22 @@ public enum BabyExportSyncService {
             drawKPICard(
                 rect: CGRect(x: margin, y: cursorY, width: kpiWidth, height: kpiHeight),
                 title: L10n.tr("Feeds / Day", locale: locale),
-                value: String(format: "%.1f", avgFeedsPerDay),
-                subtitle: String(format: "%.0fm + %@", nursingMinsAvg, volumeUnit.format(milliliters: bottleMLAvg, locale: locale)),
+                value: String(format: "%.1f", locale: locale, avgFeedsPerDay),
+                subtitle: L10n.tr("%.0fm + %@", locale: locale, arguments: [nursingMinsAvg, volumeUnit.format(milliliters: bottleMLAvg, locale: locale)]),
                 fillColor: softTeal,
                 valueColor: warmAmber
             )
             drawKPICard(
                 rect: CGRect(x: margin + (kpiWidth + cardGap), y: cursorY, width: kpiWidth, height: kpiHeight),
                 title: L10n.tr("Sleep / 24h", locale: locale),
-                value: String(format: "%.1fh", avgSleepHoursPerDay),
+                value: L10n.tr("%.1fh", locale: locale, arguments: [avgSleepHoursPerDay]),
                 subtitle: L10n.tr("%lld sessions", locale: locale, arguments: [recentSleeps.count]),
                 valueColor: sleepIndigo
             )
             drawKPICard(
                 rect: CGRect(x: margin + (kpiWidth + cardGap) * 2, y: cursorY, width: kpiWidth, height: kpiHeight),
                 title: L10n.tr("Diapers / Day", locale: locale),
-                value: String(format: "%.1f W · %.1f D", avgWetPerDay, avgDirtyPerDay),
+                value: L10n.tr("%.1f W · %.1f D", locale: locale, arguments: [avgWetPerDay, avgDirtyPerDay]),
                 subtitle: L10n.tr("%lld total", locale: locale, arguments: [recentDiapers.count])
             )
             drawKPICard(
@@ -1193,6 +1200,7 @@ public enum BabyExportSyncService {
                 daysCount: min(14, clampedDays),
                 todayStart: todayStart,
                 calendar: calendar,
+                locale: locale,
                 barColor: sleepIndigo,
                 borderGray: borderGray,
                 labelColor: slateTertiary
@@ -1201,12 +1209,22 @@ public enum BabyExportSyncService {
 
             // 4. Growth Measurements Table
             if !sortedGrowth.isEmpty {
-                ensureSpace(70)
+                ensureSpace(84)
                 L10n.tr("WHO Growth Measurements", locale: locale).draw(
                     in: CGRect(x: margin, y: cursorY, width: contentWidth, height: 16),
                     withAttributes: sectionTitleAttrs
                 )
-                cursorY += 20
+                cursorY += 16
+                let growthDisclaimerAttrs: [NSAttributedString.Key: Any] = [
+                    .font: UIFont.systemFont(ofSize: 7.8, weight: .regular),
+                    .foregroundColor: slateTertiary,
+                    .paragraphStyle: leftStyle
+                ]
+                L10n.tr("Informational WHO 0–24 month reference percentiles only; not medical advice or diagnosis.", locale: locale).draw(
+                    in: CGRect(x: margin, y: cursorY, width: contentWidth, height: 13),
+                    withAttributes: growthDisclaimerAttrs
+                )
+                cursorY += 15
 
                 let gHeaderRect = CGRect(x: margin, y: cursorY, width: contentWidth, height: 22)
                 let gHeaderPath = UIBezierPath(roundedRect: gHeaderRect, cornerRadius: 5)
@@ -1429,6 +1447,7 @@ public enum BabyExportSyncService {
         daysCount: Int,
         todayStart: Date,
         calendar: Calendar,
+        locale: Locale,
         barColor: UIColor,
         borderGray: UIColor,
         labelColor: UIColor
@@ -1460,7 +1479,7 @@ public enum BabyExportSyncService {
             cgContext.strokePath()
             cgContext.restoreGState()
 
-            String(format: "%.0fh", h).draw(
+            L10n.tr("%.0fh", locale: locale, arguments: [h]).draw(
                 in: CGRect(x: rect.minX + 6, y: y - 5, width: 24, height: 11),
                 withAttributes: labelAttrs
             )
@@ -1470,7 +1489,7 @@ public enum BabyExportSyncService {
         let barWidth = max(6, min(22, slotWidth * 0.56))
 
         let dayFmt = DateFormatter()
-        dayFmt.locale = Locale(identifier: "en_US_POSIX")
+        dayFmt.locale = locale
         dayFmt.dateFormat = "d"
 
         for i in 0..<days {
@@ -1482,8 +1501,14 @@ public enum BabyExportSyncService {
             for s in sleeps {
                 let start = max(s.startedAt, dayStart)
                 let end = min(s.endedAt, dayEnd)
-                if end > start {
-                    daySeconds += Int(end.timeIntervalSince(start))
+                let overlapWall = max(0.0, end.timeIntervalSince(start))
+                guard overlapWall > 0 else { continue }
+                let totalWall = s.endedAt.timeIntervalSince(s.startedAt)
+                if totalWall > 0 {
+                    let ratio = min(1.0, overlapWall / totalWall)
+                    daySeconds += Int((Double(s.effectiveDurationSeconds) * ratio).rounded())
+                } else {
+                    daySeconds += s.effectiveDurationSeconds
                 }
             }
             let hours = min(maxHours, Double(daySeconds) / 3600.0)

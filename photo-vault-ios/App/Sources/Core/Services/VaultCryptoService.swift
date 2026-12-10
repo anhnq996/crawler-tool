@@ -361,6 +361,22 @@ public final class VaultCryptoService: @unchecked Sendable {
         return exportURL
     }
 
+    public func writeProtectedTemporaryArchive(
+        _ data: Data,
+        fileName: String
+    ) throws -> URL {
+        ensureDirectoryExists(exportDirectory)
+        let safeName = try sanitizedFileName(fileName)
+        let archiveURL = exportDirectory.appendingPathComponent(safeName, isDirectory: false)
+        try data.write(to: archiveURL, options: [.atomic, .completeFileProtection])
+
+        tempFileLock.lock()
+        activeExportURLs.insert(archiveURL)
+        tempFileLock.unlock()
+
+        return archiveURL
+    }
+
     public func deleteTemporaryExportFile(at url: URL) {
         tempFileLock.lock()
         activeExportURLs.remove(url)

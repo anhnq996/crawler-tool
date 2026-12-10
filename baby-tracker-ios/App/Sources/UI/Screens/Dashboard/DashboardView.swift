@@ -265,6 +265,7 @@ public struct DashboardView: View {
                         .font(.caption.weight(.bold))
                         .foregroundStyle(ThemeColors.textSecondary)
                 }
+                .accessibilityLabel(L10n.tr("Dismiss", locale: locale))
             }
         }
     }
@@ -385,6 +386,7 @@ public struct DashboardView: View {
                                 .background(ThemeColors.alertCoral.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel(L10n.tr("Discard Timer", locale: locale))
                     }
                 }
             }
@@ -407,7 +409,7 @@ public struct DashboardView: View {
             VStack(spacing: 6) {
                 HStack {
                     Text(side.shortBadge(locale: locale))
-                        .font(.system(size: 16, weight: .bold, design: .rounded))
+                        .font(.system(.callout, design: .rounded).weight(.bold))
                         .foregroundStyle(isRunningOnThisSide ? .white : ThemeColors.feedingAmber)
                         .frame(width: 28, height: 28)
                         .background(
@@ -535,6 +537,7 @@ public struct DashboardView: View {
                                 .background(ThemeColors.alertCoral.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel(L10n.tr("Discard Timer", locale: locale))
                     }
                 } else {
                     HStack(spacing: 12) {
@@ -748,7 +751,7 @@ public struct DashboardView: View {
                 )
                 summaryTile(
                     title: L10n.tr("Sleep Today", locale: locale),
-                    value: String(format: "%.1fh", sleepHours),
+                    value: L10n.tr("%.1fh", locale: locale, arguments: [sleepHours]),
                     subtitle: L10n.tr("Nap %@ · Night %@", locale: locale, arguments: [
                         BabyDurationFormatting.compactMinutes(daily.napSeconds, locale: locale),
                         BabyDurationFormatting.compactMinutes(daily.nightSleepSeconds, locale: locale)

@@ -889,7 +889,7 @@ public enum PayrollExportService {
             drawKPICard(
                 rect: CGRect(x: margin, y: cursorY, width: kpiWidth, height: kpiHeight),
                 title: L10n.tr("Total Hours", locale: locale),
-                value: PayrollFormatting.decimalHours(summary.totalWorkedHours),
+                value: PayrollFormatting.decimalHours(summary.totalWorkedHours, locale: locale),
                 subtitle: L10n.tr("Reg %.1fh · OT %.1fh", locale: locale, arguments: [summary.regularHours, summary.totalOvertimeHours]),
                 fillColor: softTeal,
                 valueColor: accentTeal
@@ -904,7 +904,7 @@ public enum PayrollExportService {
                 rect: CGRect(x: margin + (kpiWidth + cardGap) * 2, y: cursorY, width: kpiWidth, height: kpiHeight),
                 title: L10n.tr("Est. Withholding", locale: locale),
                 value: PayrollFormatting.currency(summary.estimatedTax, currencyCode: job.currencyCode, locale: locale),
-                subtitle: String(format: "%.1f%% %@", job.totalTaxPercent, L10n.tr("eff. rate", locale: locale)),
+                subtitle: String(format: "%.1f%% %@", locale: locale, job.totalTaxPercent, L10n.tr("eff. rate", locale: locale)),
                 valueColor: amberAccent
             )
             drawKPICard(
@@ -1018,8 +1018,8 @@ public enum PayrollExportService {
                     let dateStr = formatDateOnly(shift.clockInAt, locale: locale)
                     let inOutStr = "\(formatTimeOnly(shift.clockInAt, locale: locale)) – \(shift.clockOutAt.map { formatTimeOnly($0, locale: locale) } ?? L10n.tr("Active", locale: locale))"
                     let breakStr = "\(bd.breakBreakdown.totalUnpaidBreakMinutes)m"
-                    let hoursStr = String(format: "%.2f", bd.totalWorkedHours)
-                    let otStr = bd.totalOvertimeHours > 0 ? String(format: "%.2f", bd.totalOvertimeHours) : "—"
+                    let hoursStr = String(format: "%.2f", locale: locale, bd.totalWorkedHours)
+                    let otStr = bd.totalOvertimeHours > 0 ? String(format: "%.2f", locale: locale, bd.totalOvertimeHours) : "—"
                     let extraAmount = bd.tipsAmount + bd.bonusAmount + bd.stipendAmount
                     let extraStr = extraAmount > 0 ? PayrollFormatting.currency(extraAmount, currencyCode: job.currencyCode, locale: locale) : "—"
                     let grossStr = PayrollFormatting.currency(bd.grossPay, currencyCode: job.currencyCode, locale: locale)

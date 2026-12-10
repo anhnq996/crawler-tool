@@ -6,6 +6,7 @@ public struct WidgetActiveShiftInfo: Codable, Hashable, Sendable {
     public let jobColorHex: String
     public let clockInAt: Date
     public let isOnBreak: Bool
+    public let activeBreakIsPaid: Bool
     public let breakStartedAt: Date?
     public let completedUnpaidBreakSeconds: TimeInterval
     public let hourlyRate: Double
@@ -17,6 +18,7 @@ public struct WidgetActiveShiftInfo: Codable, Hashable, Sendable {
         jobColorHex: String,
         clockInAt: Date,
         isOnBreak: Bool,
+        activeBreakIsPaid: Bool = false,
         breakStartedAt: Date?,
         completedUnpaidBreakSeconds: TimeInterval,
         hourlyRate: Double,
@@ -27,14 +29,31 @@ public struct WidgetActiveShiftInfo: Codable, Hashable, Sendable {
         self.jobColorHex = jobColorHex
         self.clockInAt = clockInAt
         self.isOnBreak = isOnBreak
+        self.activeBreakIsPaid = activeBreakIsPaid
         self.breakStartedAt = breakStartedAt
-        self.completedUnpaidBreakSeconds = max(0, completedUnpaidBreakSeconds)
-        self.hourlyRate = max(0, hourlyRate)
+        self.completedUnpaidBreakSeconds = max(0, completedUnpaidBreakSeconds.isFinite ? completedUnpaidBreakSeconds : 0)
+        self.hourlyRate = max(0, hourlyRate.isFinite ? hourlyRate : 0)
         self.currencyCode = currencyCode
     }
 
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.shiftID = try container.decode(UUID.self, forKey: .shiftID)
+        self.jobTitle = try container.decode(String.self, forKey: .jobTitle)
+        self.jobColorHex = try container.decode(String.self, forKey: .jobColorHex)
+        self.clockInAt = try container.decode(Date.self, forKey: .clockInAt)
+        self.isOnBreak = try container.decode(Bool.self, forKey: .isOnBreak)
+        self.activeBreakIsPaid = try container.decodeIfPresent(Bool.self, forKey: .activeBreakIsPaid) ?? false
+        self.breakStartedAt = try container.decodeIfPresent(Date.self, forKey: .breakStartedAt)
+        let rawBreak = try container.decode(TimeInterval.self, forKey: .completedUnpaidBreakSeconds)
+        self.completedUnpaidBreakSeconds = max(0, rawBreak.isFinite ? rawBreak : 0)
+        let rawRate = try container.decode(Double.self, forKey: .hourlyRate)
+        self.hourlyRate = max(0, rawRate.isFinite ? rawRate : 0)
+        self.currencyCode = try container.decode(String.self, forKey: .currencyCode)
+    }
+
     public func workedSeconds(at referenceDate: Date = Date()) -> TimeInterval {
-        let effectiveEnd = isOnBreak ? (breakStartedAt ?? referenceDate) : referenceDate
+        let effectiveEnd = (isOnBreak && !activeBreakIsPaid) ? (breakStartedAt ?? referenceDate) : referenceDate
         let span = max(0, effectiveEnd.timeIntervalSince(clockInAt))
         return max(0, span - completedUnpaidBreakSeconds)
     }

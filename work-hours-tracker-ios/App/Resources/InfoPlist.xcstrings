@@ -5,13 +5,139 @@
       "comment" : "Home screen display name for ShiftLedger",
       "extractionState" : "manual",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ShiftLedger"
           }
         },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
         "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ShiftLedger"
@@ -23,16 +149,142 @@
       "comment" : "Optional background geofence permission for automatic work-site arrival and departure clock reminders",
       "extractionState" : "manual",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger používá volitelné geografické zóny pracoviště výhradně v zařízení k připomenutí příchodu a odchodu ze směny. Historie GPS se nikdy neukládá ani neodesílá."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger bruger valgfrie geofences for arbejdsstedet udelukkende på din enhed til at minde dig om at stemple ind eller ud ved ankomst og afgang. GPS-historik gemmes eller uploades aldrig."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger verwendet optionale Arbeitsort-Geofences ausschließlich lokal auf Ihrem Gerät, um Sie beim Ankommen oder Verlassen ans Ein- und Ausstempeln zu erinnern. GPS-Verläufe werden niemals gespeichert oder hochgeladen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ShiftLedger uses optional work-site geofences strictly on your device to remind you to clock in or out when you arrive at or leave a job site. No GPS history is ever stored or uploaded."
           }
         },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger uses optional work-site geofences strictly on your device to remind you to clock in or out when you arrive at or leave a job site. No GPS history is ever stored or uploaded."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger usa geocercas opcionales de lugar de trabajo exclusivamente en tu dispositivo para recordarte fichar al llegar o salir. Nunca se guarda ni se sube historial GPS."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger käyttää valinnaisia työpaikan geoaitoja vain laitteellasi muistuttaakseen leimaamisesta saapuessasi tai poistuessasi työpaikalta. GPS-historiaa ei koskaan tallenneta tai lähetetä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger utilise des zones géographiques facultatives uniquement sur votre appareil pour vous rappeler de pointer à l'arrivée ou au départ du travail. Aucun historique GPS n'est jamais stocké ou envoyé."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger menggunakan geofence lokasi kerja opsional hanya di perangkat Anda untuk mengingatkan absen masuk atau keluar saat tiba atau meninggalkan lokasi kerja. Riwayat GPS tidak pernah disimpan atau diunggah."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger utilizza geofence opzionali del luogo di lavoro solo sul tuo dispositivo per ricordarti di timbrare all'arrivo o all'uscita. Nessuna cronologia GPS viene mai salvata o caricata."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedgerは、職場の出退勤リマインダーのために端末内のみでジオフェンスを使用します。GPS履歴が保存・送信されることはありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger는 출근 및 퇴근 알림을 제공하기 위해 기기 내에서만 선택적 근무지 지오펜스를 사용합니다. GPS 기록은 저장되거나 업로드되지 않습니다."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger bruker valgfrie geofences for arbeidsstedet kun på enheten din for å minne deg på å stemple inn eller ut når du kommer til eller drar fra jobb. Ingen GPS-historikk lagres eller lastes opp."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger gebruikt optionele werklocatie-geofences uitsluitend op je apparaat om je te herinneren in of uit te klokken bij aankomst of vertrek. GPS-geschiedenis wordt nooit opgeslagen of geüpload."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger używa opcjonalnych stref geofencing wyłącznie na urządzeniu, aby przypominać o rozpoczęciu lub zakończeniu zmiany po przybyciu do pracy. Historia GPS nigdy nie jest zapisywana ani wysyłana."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ShiftLedger usa cercas geográficas opcionais do local de trabalho apenas no seu dispositivo para lembrar você de bater o ponto ao chegar ou sair. Nenhum histórico de GPS é armazenado ou enviado."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ShiftLedger utiliza cercas geográficas opcionais do local de trabalho apenas no dispositivo para o lembrar de picar o ponto ao chegar ou sair. Nenhum histórico de GPS é guardado ou enviado."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger använder valfria arbetsplats-geostängsel enbart på din enhet för att påminna dig om att stämpla in eller ut när du anländer till eller lämnar jobbet. Ingen GPS-historik sparas eller laddas upp."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger ใช้ขอบเขตพื้นที่ทำงานเสริมบนอุปกรณ์ของคุณเท่านั้นเพื่อเตือนให้ลงเวลาเข้าหรือออกเมื่อมาถึงหรือออกจากที่ทำงาน โดยไม่มีการบันทึกหรืออัปโหลดประวัติ GPS แต่อย่างใด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger, bir iş yerine geldiğinizde veya ayrıldığınızda giriş ya da çıkış yapmanızı hatırlatmak için isteğe bağlı iş yeri coğrafi sınırlarını yalnızca cihazınızda kullanır. GPS geçmişi asla saklanmaz veya yüklenmez."
+          }
+        },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ShiftLedger chỉ sử dụng vùng địa lý nơi làm việc ngay trên thiết bị để nhắc bạn chấm công vào hoặc ra khi đến hoặc rời chỗ làm. Lịch sử GPS không bao giờ được lưu trữ hay tải lên máy chủ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger 仅在设备本地使用可选的工作地点地理围栏，在您到达或离开工作地点时提醒打卡。绝不会保存或上传任何 GPS 历史记录。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger 僅在裝置本機使用選用的工作地點地理圍欄，在您抵達或離開工作地點時提醒打卡。絕不會儲存或上傳任何 GPS 歷史記錄。"
           }
         }
       }
@@ -41,16 +293,142 @@
       "comment" : "Location permission to set work-site coordinates for optional clock reminders",
       "extractionState" : "manual",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger používá vaši aktuální polohu pouze k nastavení souřadnic pracoviště a spuštění volitelných připomenutí docházky v zařízení."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger bruger kun din aktuelle placering til at indstille arbejdsstedets koordinater og udløse valgfrie lokale påmindelser om ind- og udstempling."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger nutzt Ihren aktuellen Standort ausschließlich, um Arbeitsort-Koordinaten festzulegen und optionale lokale Stempelerinnerungen auszulösen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ShiftLedger uses your current location only to set work-site coordinates and trigger optional on-device clock-in and clock-out reminders."
           }
         },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger uses your current location only to set work-site coordinates and trigger optional on-device clock-in and clock-out reminders."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger usa tu ubicación actual solo para fijar las coordenadas del lugar de trabajo y activar recordatorios locales de fichaje."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger käyttää nykyistä sijaintiasi vain työpaikan koordinaattien asettamiseen ja valinnaisten laitekohtaisten työaikamuistutusten käynnistämiseen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger utilise votre position actuelle uniquement pour définir les coordonnées du lieu de travail et déclencher les rappels locaux de pointage."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger menggunakan lokasi Anda saat ini hanya untuk menetapkan koordinat lokasi kerja dan memicu pengingat absen masuk dan keluar opsional di perangkat."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger utilizza la tua posizione attuale solo per impostare le coordinate del luogo di lavoro e attivare promemoria di timbratura sul dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedgerは、職場の座標を設定し、端末内での任意打刻リマインダーを有効にするためだけに現在地を使用します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger는 근무지 좌표를 설정하고 선택적 기기 내 출퇴근 알림을 실행하기 위해서만 현재 위치를 사용합니다."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger bruker din nåværende posisjon kun til å angi koordinater for arbeidsstedet og utløse valgfrie lokale påminnelser for inn- og utstempling."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger gebruikt je huidige locatie alleen om werklocatie-coördinaten in te stellen en optionele lokale inklokherinneringen te activeren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger używa bieżącej lokalizacji wyłącznie do ustawienia współrzędnych miejsca pracy i uruchamiania opcjonalnych przypomnień o zmianach na urządzeniu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ShiftLedger usa sua localização atual apenas para definir as coordenadas do local de trabalho e ativar lembretes opcionais de ponto no dispositivo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ShiftLedger utiliza a sua localização atual apenas para definir as coordenadas do local de trabalho e ativar lembretes opcionais de ponto no dispositivo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger använder din nuvarande plats endast för att ange arbetsplatsens koordinater och utlösa valfria lokala stämplingspåminnelser."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger ใช้ตำแหน่งปัจจุบันของคุณเพื่อกำหนดพิกัดสถานที่ทำงานและเปิดใช้งานการเตือนลงเวลาเข้า-ออกบนอุปกรณ์เท่านั้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger, mevcut konumunuzu yalnızca iş yeri koordinatlarını ayarlamak ve isteğe bağlı cihaz içi giriş/çıkış hatırlatıcılarını tetiklemek için kullanır."
+          }
+        },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ShiftLedger chỉ dùng vị trí hiện tại để đặt tọa độ nơi làm việc và kích hoạt nhắc nhở chấm công tùy chọn ngay trên thiết bị."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger 仅使用您的当前位置来设置工作地点坐标，并触发可选的设备本地上下班打卡提醒。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShiftLedger 僅使用您目前的位置來設定工作地點座標，並觸發選用的裝置本機上下班打卡提醒。"
           }
         }
       }

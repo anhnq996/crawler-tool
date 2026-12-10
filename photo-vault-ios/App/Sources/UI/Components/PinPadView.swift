@@ -106,7 +106,7 @@ public struct PinPadView: View {
                                 .font(.title2.weight(.semibold))
                             if !biometricTitle.isEmpty {
                                 Text(biometricTitle)
-                                    .font(.system(size: 10, weight: .semibold, design: .rounded))
+                                    .font(.caption2.weight(.semibold))
                                     .lineLimit(1)
                             }
                         }

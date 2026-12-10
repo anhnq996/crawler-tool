@@ -162,7 +162,7 @@ private struct VaultStatusWidgetEntryView: View {
                             .foregroundStyle(lockTint)
                         Spacer()
                         Text("AES-256")
-                            .font(.system(size: 10, weight: .bold, design: .monospaced))
+                            .font(.caption2.monospaced().weight(.bold))
                             .foregroundStyle(.white.opacity(0.65))
                     }
 

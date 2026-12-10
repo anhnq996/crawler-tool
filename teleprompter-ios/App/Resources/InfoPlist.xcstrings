@@ -1,96 +1,716 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "CFBundleDisplayName" : {
-      "comment" : "Home screen display name for CueLens",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CueLens"
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "CFBundleDisplayName": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CueLens"
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens"
           }
         }
       }
     },
-    "NSCameraUsageDescription" : {
-      "comment" : "Camera permission for teleprompter video recording",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CueLens uses your camera to preview and record 1080p or 4K video behind your floating teleprompter script directly on your device."
+    "NSCameraUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens uses your camera to preview and record 1080p or 4K video behind your floating teleprompter script directly on your device."
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CueLens sử dụng camera để xem trước và quay video 1080p hoặc 4K phía sau kịch bản nhắc chữ ngay trên thiết bị của bạn."
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens uses your camera to preview and record 1080p or 4K video behind your floating teleprompter script directly on your device."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens sử dụng camera để xem trước và quay video 1080p hoặc 4K phía sau kịch bản nhắc chữ ngay trên thiết bị của bạn."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLensはカメラを使用して、デバイス上でフローティングプロンプター台本の背後に1080pまたは4K動画をプレビューおよび録画します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens는 기기에서 프롬프터 대본 뒤에 1080p 또는 4K 동영상을 미리 보고 녹화하기 위해 카메라를 사용합니다."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens verwendet deine Kamera, um 1080p- oder 4K-Videos direkt auf deinem Gerät hinter dem schwebenden Teleprompter-Skript aufzunehmen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens utilise votre caméra pour prévisualiser et enregistrer des vidéos 1080p ou 4K derrière votre script directement sur votre appareil."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens usa tu cámara para previsualizar y grabar videos en 1080p o 4K detrás del guion flotante directamente en tu dispositivo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens utilizza la fotocamera per visualizzare l’anteprima e registrare video 1080p o 4K dietro il copione direttamente sul tuo dispositivo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O CueLens usa sua câmera para visualizar e gravar vídeos em 1080p ou 4K atrás do roteiro flutuante diretamente no dispositivo."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O CueLens utiliza a câmara para pré-visualizar e gravar vídeo 1080p ou 4K atrás do guião diretamente no seu dispositivo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens gebruikt je camera om 1080p- of 4K-video's op je apparaat op te nemen achter je zwevende autocue-script."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens używa aparatu do podglądu i nagrywania wideo 1080p lub 4K za pływającym tekstem promptera bezpośrednio na urządzeniu."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens använder din kamera för att förhandsgranska och spela in video i 1080p eller 4K bakom ditt manus direkt på enheten."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens bruger dit kamera til at forhåndsvise og optage 1080p- eller 4K-video bag dit teleprompter-manuskript direkte på din enhed."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens bruker kameraet ditt til å forhåndsvise og ta opp video i 1080p eller 4K bak manuset direkte på enheten."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens käyttää kameraasi esikatseluun ja 1080p- tai 4K-videon tallentamiseen teleprompteritekstin takana suoraan laitteellasi."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens používá fotoaparát k náhledu a nahrávání videa v rozlišení 1080p nebo 4K za plovoucím textem čtecího zařízení přímo ve vašem zařízení."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens, kameranızı doğrudan aygıtınızda kayan prompter metninin arkasında 1080p veya 4K video önizlemek ve kaydetmek için kullanır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens 使用您的相机直接在设备上于悬浮提词器文稿后方预览并录制 1080p 或 4K 视频。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens 使用您的相機直接在裝置上於懸浮讀稿機文稿後方預覽並錄製 1080p 或 4K 影片。"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens ใช้กล้องของคุณเพื่อแสดงตัวอย่างและบันทึกวิดีโอ 1080p หรือ 4K ด้านหลังบทพูดบนอุปกรณ์ของคุณโดยตรง"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens menggunakan kamera Anda untuk pratinjau dan merekam video 1080p atau 4K di balik naskah teleprompter langsung di perangkat Anda."
           }
         }
       }
     },
-    "NSMicrophoneUsageDescription" : {
-      "comment" : "Microphone permission for video audio and voice-synced scrolling",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CueLens uses your microphone to record clear audio with your video takes and drive on-device voice-synced script scrolling."
+    "NSMicrophoneUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens uses your microphone to record clear audio with your video takes and drive on-device voice-synced script scrolling."
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CueLens sử dụng micro để thu âm rõ nét cùng các bản quay video và điều khiển cuộn chữ đồng bộ giọng nói ngay trên thiết bị."
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens uses your microphone to record clear audio with your video takes and drive on-device voice-synced script scrolling."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens sử dụng micro để thu âm rõ nét cùng các bản quay video và điều khiển cuộn chữ đồng bộ giọng nói ngay trên thiết bị."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLensはマイクを使用して動画テイクのクリアな音声を録音し、デバイス上の音声同期スクリプトスクロールを実行します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens는 동영상 테이크와 함께 선명한 오디오를 녹음하고 기기 내 음성 동기화 스크롤을 구동하기 위해 마이크를 사용합니다."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens verwendet dein Mikrofon, um klaren Ton mit deinen Video-Takes aufzunehmen und das sprachgesteuerte Scrollen lokal zu steuern."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens utilise votre microphone pour enregistrer un son clair avec vos prises vidéo et activer le défilement synchronisé à la voix sur l’appareil."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens usa tu micrófono para grabar audio nítido en tus tomas de video y controlar el desplazamiento por voz en el dispositivo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens utilizza il microfono per registrare audio nitido con le tue riprese video e gestire lo scorrimento sincronizzato con la voce sul dispositivo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O CueLens usa seu microfone para gravar áudio nítido nos seus takes de vídeo e controlar a rolagem sincronizada por voz no dispositivo."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O CueLens utiliza o microfone para gravar áudio nítido com os seus takes de vídeo e acionar a deslocação sincronizada por voz no dispositivo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens gebruikt je microfoon om helder geluid bij je video-opnames op te nemen en spraakgestuurd scrollen op het apparaat aan te sturen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens używa mikrofonu do nagrywania czystego dźwięku z ujęciami wideo oraz lokalnego przewijania tekstu zsynchronizowanego z głosem."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens använder din mikrofon för att spela in klart ljud med dina videoinspelningar och driva röstsynkroniserad skrollning på enheten."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens bruger din mikrofon til at optage klar lyd til dine videooptagelser og drive stemmesynkroniseret rulning lokalt på enheden."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens bruker mikrofonen din til å ta opp klar lyd til videoopptak og styre lokal stemmesynkronisert rulling av manus."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens käyttää mikrofoniasi selkeän äänen tallentamiseen videoihisi ja laitteessa tapahtuvaan äänisynkronoituun vieritykseen."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens používá mikrofon k nahrávání čistého zvuku k vašim videím a k ovládání posouvání textu podle hlasu přímo v zařízení."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens, video çekimlerinizle net ses kaydetmek ve aygıt içi sesle senkronize metin kaydırmayı çalıştırmak için mikrofonunuzu kullanır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens 使用您的麦克风为视频拍摄录制清晰音频，并在设备端驱动语音同步自动滚屏。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens 使用您的麥克風為影片拍攝錄製清晰音訊，並在裝置端驅動語音同步自動捲動。"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens ใช้ไมโครโฟนของคุณเพื่อบันทึกเสียงที่คมชัดพร้อมวิดีโอและขับเคลื่อนการเลื่อนบทตามเสียงบนอุปกรณ์"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens menggunakan mikrofon Anda untuk merekam audio jernih pada rekaman video dan menjalankan pengguliran naskah sinkronisasi suara di perangkat."
           }
         }
       }
     },
-    "NSPhotoLibraryAddUsageDescription" : {
-      "comment" : "Add-only Photos permission for saving recorded video takes",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CueLens requests save-only Photos access so you can export your locally recorded video takes to your Photo Library."
+    "NSPhotoLibraryAddUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens requests save-only Photos access so you can export your locally recorded video takes to your Photo Library."
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CueLens chỉ yêu cầu quyền lưu vào Ảnh để bạn xuất các bản quay video đã lưu cục bộ sang Thư viện Ảnh."
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens requests save-only Photos access so you can export your locally recorded video takes to your Photo Library."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens chỉ yêu cầu quyền lưu vào Ảnh để bạn xuất các bản quay video đã lưu cục bộ sang Thư viện Ảnh."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLensは、ローカルに録画した動画テイクを写真ライブラリへ書き出すために保存専用の写真アクセスをリクエストします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens는 로컬에 녹화된 동영상 테이크를 사진 보관함으로 내보내기 위해 저장 전용 사진 접근 권한을 요청합니다."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens fordert Nur-Speichern-Zugriff auf Fotos an, damit du lokal aufgenommene Video-Takes in deine Fotomediathek exportieren kannst."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens demande un accès en ajout uniquement à Photos afin d’exporter vos prises vidéo enregistrées localement vers votre photothèque."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens solicita acceso de solo guardado a Fotos para que puedas exportar tus tomas de video locales a tu fototeca."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens richiede l’accesso in sola aggiunta a Foto per esportare i video registrati localmente nella tua libreria foto."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O CueLens solicita acesso somente de salvamento ao Fotos para exportar seus takes gravados localmente para a Biblioteca de Fotos."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O CueLens solicita acesso apenas de gravação às Fotografias para poder exportar os seus takes locais para a Fototeca."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens vraagt alleen-opslaan toegang tot Foto's zodat je lokaal opgenomen video-takes naar je fotobibliotheek kunt exporteren."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens prosi o dostęp tylko do zapisu w Zdjęciach, aby eksportować lokalnie nagrane ujęcia wideo do Biblioteki zdjęć."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens begär åtkomst för att enbart spara till Bilder så att du kan exportera lokalt inspelade videor till ditt bildbibliotek."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens beder om skriveadgang til Fotos, så du kan eksportere dine lokalt optagede videoer til dit fotobibliotek."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens ber om tilgang til kun å lagre til Bilder slik at du kan eksportere lokalt innspilte videoopptak til bildebiblioteket."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens pyytää vain tallennusoikeutta Kuviin, jotta voit viedä paikallisesti tallennetut otoksesi Kuvakirjastoon."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens žádá o přístup k Fotkám pouze pro ukládání, abyste mohli exportovat místně nahraná videa do knihovny fotografií."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens, yerel olarak kaydedilen video çekimlerinizi Fotoğraflar Arşivinize aktarabilmeniz için yalnızca kaydetme izni ister."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens 仅请求“添加到照片”权限，以便您将本地录制的视频片段导出到您的照片图库。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens 僅請求「僅加入照片」權限，以便您將本機錄製的影片片段輸出至您的照片圖庫。"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens ขอสิทธิ์เข้าถึงรูปภาพแบบบันทึกเท่านั้น เพื่อให้คุณส่งออกวิดีโอที่บันทึกไว้ในเครื่องไปยังคลังรูปภาพได้"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens meminta akses Foto hanya-simpan agar Anda dapat mengekspor rekaman video lokal ke Perpustakaan Foto Anda."
           }
         }
       }
     },
-    "NSSpeechRecognitionUsageDescription" : {
-      "comment" : "On-device Speech Recognition permission for Voice Sync scrolling",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CueLens uses on-device Speech Recognition to match your spoken words in real time and scroll your teleprompter automatically."
+    "NSSpeechRecognitionUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens uses on-device Speech Recognition to match your spoken words in real time and scroll your teleprompter automatically."
           }
         },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CueLens sử dụng Nhận diện Giọng nói trên thiết bị để khớp lời nói theo thời gian thực và tự động cuộn kịch bản nhắc chữ."
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens uses on-device Speech Recognition to match your spoken words in real time and scroll your teleprompter automatically."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens sử dụng Nhận diện Giọng nói trên thiết bị để khớp lời nói theo thời gian thực và tự động cuộn kịch bản nhắc chữ."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLensはデバイス上の音声認識を使用して発話をリアルタイムで照合し、プロンプターを自動的にスクロールします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens는 기기 내 음성 인식을 사용하여 말한 단어를 실시간으로 매칭하고 프롬프터를 자동으로 스크롤합니다."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens nutzt geräteinterne Spracherkennung, um deine gesprochenen Wörter in Echtzeit abzugleichen und den Teleprompter automatisch zu scrollen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens utilise la reconnaissance vocale sur l’appareil pour suivre vos paroles en temps réel et faire défiler le prompteur automatiquement."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens usa el reconocimiento de voz en el dispositivo para seguir tus palabras en tiempo real y desplazar el teleprompter automáticamente."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens utilizza il riconoscimento vocale sul dispositivo per seguire le tue parole in tempo reale e scorrere il gobbo automaticamente."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O CueLens usa o Reconhecimento de Fala no dispositivo para acompanhar suas palavras em tempo real e rolar o teleprompter automaticamente."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O CueLens utiliza o Reconhecimento de Voz no dispositivo para acompanhar as suas palavras em tempo real e deslocar o teleponto automaticamente."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens gebruikt spraakherkenning op het apparaat om je gesproken woorden in realtime te herkennen en de autocue automatisch te laten scrollen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens wykorzystuje rozpoznawanie mowy na urządzeniu, aby dopasowywać wypowiadane słowa w czasie rzeczywistym i automatycznie przewijać tekst."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens använder taligenkänning på enheten för att matcha dina ord i realtid och automatiskt skrolla din teleprompter."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens bruger talegenkendelse på enheden til at matche dine talte ord i realtid og rulle teleprompteren automatisk."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens bruker lokal talegjenkjenning til å følge ordene dine i sanntid og rulle teleprompteren automatisk."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens käyttää laitteen puheentunnistusta sanojesi seuraamiseen reaaliajassa ja teleprompterin automaattiseen vieritykseen."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens používá rozpoznávání řeči v zařízení k porovnávání mluveného slova v reálném čase a automatickému posouvání textu."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens, söylediğiniz kelimeleri gerçek zamanlı eşleştirmek ve prompteri otomatik kaydırmak için aygıt içi Konuşma Tanıma özelliğini kullanır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens 使用设备端语音识别实时匹配您说出的词语并自动滚动提词器。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens 使用裝置端語音辨識即時比對您說出的詞語並自動捲動讀稿機。"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens ใช้การรู้จำเสียงพูดบนอุปกรณ์เพื่อจับคู่คำพูดของคุณแบบเรียลไทม์และเลื่อนบทพูดโดยอัตโนมัติ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CueLens menggunakan Pengenalan Ucapan di perangkat untuk mencocokkan kata yang Anda ucapkan secara real time dan menggulir teleprompter secara otomatis."
           }
         }
       }
     }
-  },
-  "version" : "1.0"
+  }
 }

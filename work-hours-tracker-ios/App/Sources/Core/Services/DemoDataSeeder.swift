@@ -11,11 +11,11 @@ public enum DemoDataSeeder {
     ) -> Int {
         if forceReset {
             let existingJobs = (try? context.fetch(FetchDescriptor<JobProfile>())) ?? []
-            for job in existingJobs where job.isDemo {
+            for job in existingJobs where job.isDemo && !job.isDeleted {
                 context.delete(job)
             }
             let existingShifts = (try? context.fetch(FetchDescriptor<WorkShift>())) ?? []
-            for shift in existingShifts where shift.isDemo {
+            for shift in existingShifts where shift.isDemo && !shift.isDeleted {
                 context.delete(shift)
             }
             try? context.save()

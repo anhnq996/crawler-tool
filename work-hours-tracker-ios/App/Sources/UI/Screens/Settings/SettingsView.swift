@@ -88,9 +88,25 @@ public struct SettingsView: View {
                 }
 
                 Section(L10n.tr("Language", locale: locale)) {
-                    Picker(L10n.tr("App Language", locale: locale), selection: $bindablePrefs.selectedLanguageCode) {
-                        ForEach(AppLanguages.all) { option in
-                            Text("\(option.flag) \(option.nativeName)").tag(option.code)
+                    NavigationLink {
+                        LanguagePickerView()
+                    } label: {
+                        HStack {
+                            Label(L10n.tr("App Language", locale: locale), systemImage: "globe")
+                                .foregroundStyle(ThemeColors.textPrimary)
+                            Spacer(minLength: 8)
+                            let currentLang = preferences.currentLanguageOption
+                            HStack(spacing: 5) {
+                                Text(currentLang.flag)
+                                Text(
+                                    currentLang.isSystemDefault
+                                        ? L10n.tr("System Default", locale: locale)
+                                        : currentLang.nativeName
+                                )
+                                .font(.subheadline)
+                                .foregroundStyle(ThemeColors.textSecondary)
+                                .lineLimit(1)
+                            }
                         }
                     }
                 }
@@ -98,6 +114,9 @@ public struct SettingsView: View {
                 Section(L10n.tr("Data, Backups & Exports", locale: locale)) {
                     Button {
                         HapticEngine.impact(.light)
+                        if clockManager.activeShift?.isDemo == true {
+                            clockManager.discardActiveShift(in: modelContext)
+                        }
                         let inserted = DemoDataSeeder.seedIfNeeded(
                             into: modelContext,
                             locale: preferences.effectiveLocale,
@@ -267,10 +286,10 @@ public struct SettingsView: View {
     @MainActor
     private func deleteAllSavedData() {
         clockManager.discardActiveShift(in: modelContext)
-        for shift in allShifts {
+        for shift in allShifts where !shift.isDeleted {
             modelContext.delete(shift)
         }
-        for job in allJobs {
+        for job in allJobs where !job.isDeleted {
             modelContext.delete(job)
         }
         try? modelContext.save()
@@ -280,7 +299,7 @@ public struct SettingsView: View {
     }
 }
 
-private struct LocalPrivacySheetView: View {
+struct LocalPrivacySheetView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
