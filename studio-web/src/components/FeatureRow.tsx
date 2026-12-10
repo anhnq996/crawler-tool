@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode, SVGProps } from 'react'
 import { CheckIcon, VALUE_ICONS } from './Icons'
 import { BRAND_VALUES } from './data'
+import { Reveal, StaggerGroup, StaggerItem } from './MotionPrimitives'
 
 type RowProps = {
   eyebrow?: string
@@ -34,7 +35,7 @@ export default function FeatureRow({
   return (
     <section style={vars} className="mx-auto max-w-[1200px] px-5 py-14 @3xl:px-10 @3xl:py-24">
       <div className="grid items-center gap-10 @3xl:grid-cols-2 @3xl:gap-20">
-        <div className={reverse ? '@3xl:order-2' : ''}>
+        <Reveal y={20} className={reverse ? '@3xl:order-2' : ''}>
           {(eyebrow || tag) && (
             <p className="flex items-center gap-2.5 text-[13px] font-semibold tracking-[0.08em] text-(--accent) uppercase">
               {eyebrow}
@@ -57,8 +58,10 @@ export default function FeatureRow({
               ))}
             </ul>
           )}
-        </div>
-        <div className={reverse ? '@3xl:order-1' : ''}>{visual ?? <PhoneMock accent={accent} accentSoft={accentSoft} />}</div>
+        </Reveal>
+        <Reveal delay={0.1} y={24} scale={0.985} className={reverse ? '@3xl:order-1' : ''}>
+          {visual ?? <PhoneMock accent={accent} accentSoft={accentSoft} />}
+        </Reveal>
       </div>
     </section>
   )
@@ -144,8 +147,14 @@ export function PhoneScreen({
 /** Phone on a soft accent panel, for feature rows. Replace with an optimized AVIF screenshot per app. */
 export function PhoneMock({ accent, accentSoft, kind = 'chart', secondary }: { accent: string; accentSoft: string; kind?: ScreenKind; secondary?: string }) {
   return (
-    <div aria-hidden className="relative mx-auto flex aspect-[5/4] w-full max-w-[520px] items-end justify-center overflow-hidden rounded-[28px] pt-10" style={{ background: accentSoft }}>
-      <PhoneScreen accent={accent} accentSoft={accentSoft} kind={kind} secondary={secondary} className="w-[44%] min-w-[150px] translate-y-[18%]" />
+    <div aria-hidden className="group relative mx-auto flex aspect-[5/4] w-full max-w-[520px] items-end justify-center overflow-hidden rounded-[28px] pt-10" style={{ background: accentSoft }}>
+      <PhoneScreen
+        accent={accent}
+        accentSoft={accentSoft}
+        kind={kind}
+        secondary={secondary}
+        className="w-[44%] min-w-[150px] translate-y-[18%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-[12%]"
+      />
     </div>
   )
 }
@@ -158,19 +167,19 @@ export function FeatureGrid({ headingLevel = 'h3', items }: { headingLevel?: 'h2
   const list: GridItem[] = items ?? BRAND_VALUES.map((v) => ({ ...v, icon: VALUE_ICONS[v.key] }))
   const cols = list.length === 3 ? '@3xl:grid-cols-3' : '@xl:grid-cols-2 @5xl:grid-cols-4'
   return (
-    <ul className={`mx-auto grid max-w-[1200px] gap-px overflow-hidden rounded-[24px] bg-line shadow-[0_0_0_1px_var(--color-line)] ${cols}`}>
+    <StaggerGroup className={`mx-auto grid max-w-[1200px] gap-px overflow-hidden rounded-[24px] bg-line shadow-[0_0_0_1px_var(--color-line)] ${cols}`}>
       {list.map((v) => {
         const Icon = v.icon
         return (
-          <li key={v.key} className="bg-white p-6 @3xl:p-8">
-            <span className="grid size-11 place-items-center rounded-xl bg-canvas text-ink">
+          <StaggerItem key={v.key} y={16} className="group bg-white p-6 transition-colors duration-200 hover:bg-[#fafcff] @3xl:p-8">
+            <span className="grid size-11 place-items-center rounded-xl bg-canvas text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:-rotate-3">
               <Icon width={22} height={22} />
             </span>
             <H className="mt-5 text-[17px] font-semibold tracking-[-0.01em] text-ink">{v.title}</H>
             <p className="mt-1.5 text-[15px] leading-relaxed text-ink-muted">{v.body}</p>
-          </li>
+          </StaggerItem>
         )
       })}
-    </ul>
+    </StaggerGroup>
   )
 }

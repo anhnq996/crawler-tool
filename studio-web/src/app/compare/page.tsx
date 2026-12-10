@@ -75,7 +75,7 @@ export default function CompareIndexPage() {
         <div className="pb-20 @3xl:pb-28">
           <CtaBand
             title="Prefer testing things firsthand?"
-            body="All three Kanso Studio apps have generous free tiers — try them on your iPhone with zero account required."
+            body="All three HelpfulBench apps have generous free tiers — try them on your iPhone with zero account required."
             secondary={{ label: 'Browse apps', href: '/apps' }}
           />
         </div>

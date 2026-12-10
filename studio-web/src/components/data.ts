@@ -150,6 +150,8 @@ export type PostInfo = {
   date: string
   readTime: string
   href: string
+  coverImage?: string
+  coverAlt?: string
 }
 
 export const POSTS: PostInfo[] = [

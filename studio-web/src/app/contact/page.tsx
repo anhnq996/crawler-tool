@@ -7,9 +7,9 @@ import AppIcon from '@/components/AppIcon'
 import { APPS } from '@/components/data'
 
 export const metadata: Metadata = {
-  title: 'Contact & Support — Kanso Studio',
+  title: 'Contact & Support — HelpfulBench',
   description:
-    'Get in touch with Kanso Studio for app support, bug reports, comparison corrections, or press inquiries.',
+    'Get in touch with HelpfulBench for app support, bug reports, comparison corrections, or press inquiries.',
   alternates: { canonical: '/contact' },
 }
 
@@ -43,10 +43,10 @@ export default function ContactPage() {
               Include your app name, iPhone model, and iOS version if something looks off. No account ID is needed.
             </p>
             <a
-              href="mailto:support@kanso.studio"
+              href="mailto:support@helpfulbench.com"
               className="mt-6 inline-flex h-11 items-center rounded-xl bg-ink px-5 text-[14px] font-medium text-white transition-colors hover:bg-[#1e293b]"
             >
-              Email support@kanso.studio
+              Email support@helpfulbench.com
             </a>
           </section>
 
@@ -56,10 +56,10 @@ export default function ContactPage() {
               Spotted an outdated competitor price or feature in one of our comparison guides, or writing a review?
             </p>
             <a
-              href="mailto:press@kanso.studio"
+              href="mailto:press@helpfulbench.com"
               className="mt-6 inline-flex h-11 items-center rounded-xl bg-canvas px-5 text-[14px] font-medium text-ink ring-1 ring-line transition-colors hover:bg-white hover:ring-line-strong"
             >
-              Email press@kanso.studio
+              Email press@helpfulbench.com
             </a>
           </section>
         </div>

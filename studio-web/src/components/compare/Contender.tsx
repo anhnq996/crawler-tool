@@ -22,7 +22,7 @@ export function ContenderName({ app, competitor, size = 40 }: { app?: AppInfo; c
       {app ? <AppIcon app={app} size={size} /> : competitor && <CompetitorTile c={competitor} size={size} />}
       <span className="flex flex-col leading-tight">
         <span className="text-[17px] font-semibold tracking-[-0.01em] text-ink">{app?.name ?? competitor?.name}</span>
-        <span className="text-[13px] text-ink-muted">{app ? `by Kanso Studio` : competitor?.maker}</span>
+        <span className="text-[13px] text-ink-muted">{app ? `by HelpfulBench` : competitor?.maker}</span>
       </span>
     </span>
   )

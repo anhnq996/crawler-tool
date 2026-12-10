@@ -65,8 +65,8 @@ export default function ComparisonPage({ content: c }: { content: ComparisonCont
       headline: c.hero.title,
       description: c.seo.description,
       dateModified: c.hero.updated.iso,
-      author: { '@type': 'Organization', name: 'Kanso Studio' },
-      publisher: { '@type': 'Organization', name: 'Kanso Studio' },
+      author: { '@type': 'Organization', name: 'HelpfulBench' },
+      publisher: { '@type': 'Organization', name: 'HelpfulBench' },
       mainEntityOfPage: c.seo.canonical,
     },
     c.migration && {

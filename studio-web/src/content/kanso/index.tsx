@@ -40,7 +40,7 @@ export const kansoContent: LandingContent = {
     title: 'Subscription & Free Trial Tracker, No Bank Login | Kanso',
     description:
       'Track every subscription and free trial on one calm screen. Alerts before trials charge you, receipt scanning on-device, and 1-tap cancel guides. No bank login, pay once.',
-    canonical: 'https://kanso.studio/apps/kanso',
+    canonical: 'https://helpfulbench.com/apps/kanso',
   },
   breadcrumb: [
     { label: 'Home', href: '/' },

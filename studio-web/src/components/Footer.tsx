@@ -39,7 +39,7 @@ export default function Footer({ disclaimer }: { disclaimer?: { title: string; b
       <div className="mx-auto max-w-[1200px] px-5 pt-14 pb-10 @3xl:px-10 @3xl:pt-20">
         <div className="grid gap-12 @5xl:grid-cols-[1.1fr_2fr] @5xl:gap-20">
           <div>
-            <Link href="/" aria-label="Kanso Studio home" className="inline-block rounded-md">
+            <Link href="/" aria-label="HelpfulBench home" className="inline-block rounded-md">
               <Logo />
             </Link>
             <p className="mt-4 max-w-[320px] text-[15px] leading-relaxed text-ink-muted">
@@ -97,7 +97,7 @@ export default function Footer({ disclaimer }: { disclaimer?: { title: string; b
           </aside>
         )}
         <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 text-[13px] text-ink-muted @3xl:flex-row @3xl:items-center @3xl:justify-between">
-          <p>&copy; 2026 Kanso Studio. Independent and self-funded.</p>
+          <p>&copy; 2026 HelpfulBench. Independent and self-funded.</p>
           <p>This site uses no trackers or third-party cookies.</p>
         </div>
       </div>

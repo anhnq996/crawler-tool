@@ -11,7 +11,7 @@ export const bloodPressureChart: ToolContent = {
     title: 'Blood Pressure Chart by Age & Category Checker | PulseLog',
     description:
       'Check which blood pressure category your reading falls into, with a clear chart of adult ranges and what they mean at every age. Free, private, no sign-up.',
-    canonical: `https://kanso.studio/tools/${SLUG}`,
+    canonical: `https://helpfulbench.com/tools/${SLUG}`,
   },
   breadcrumb: [
     { label: 'Home', href: '/' },

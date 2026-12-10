@@ -8,9 +8,9 @@ import { CheckIcon } from '@/components/Icons'
 import { APPS } from '@/components/data'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — Kanso Studio',
+  title: 'Privacy Policy — HelpfulBench',
   description:
-    'Kanso Studio privacy pledge for our website and iOS apps: zero trackers, zero third-party cookies, and on-device storage.',
+    'HelpfulBench privacy pledge for our website and iOS apps: zero trackers, zero third-party cookies, and on-device storage.',
   alternates: { canonical: '/privacy' },
 }
 
@@ -30,7 +30,7 @@ export default function StudioPrivacyPage() {
         <div className="mt-10 max-w-[760px] @3xl:mt-14">
           <p className="text-[13px] font-semibold tracking-[0.08em] text-ink-muted uppercase">Privacy</p>
           <h1 className="mt-3 text-[40px] leading-[1.06] font-semibold tracking-[-0.04em] text-ink @3xl:text-[56px]">
-            Kanso Studio Privacy Policy
+            HelpfulBench Privacy Policy
           </h1>
           <p className="mt-4 text-[18px] leading-relaxed text-ink-soft">
             Our business model is simple: we sell straightforward iOS apps rather than personal data or ad impressions.
@@ -52,14 +52,14 @@ export default function StudioPrivacyPage() {
           <section>
             <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-ink">This website &amp; browser tools</h2>
             <p className="mt-3 text-[17px] leading-[1.7] text-ink-soft">
-              kanso.studio uses no third-party advertising trackers, behavioral profiling scripts, or invasive cookies. Everything you type into our free web calculators (blood pressure readings, subscriptions, trial dates, or clothing costs) runs locally inside your browser and is cleared when you close or refresh the tab.
+              helpfulbench.com uses no third-party advertising trackers, behavioral profiling scripts, or invasive cookies. Everything you type into our free web calculators (blood pressure readings, subscriptions, trial dates, or clothing costs) runs locally inside your browser and is cleared when you close or refresh the tab.
             </p>
           </section>
 
           <section>
             <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-ink">Email correspondence</h2>
             <p className="mt-3 text-[17px] leading-[1.7] text-ink-soft">
-              If you email us for support or press inquiries at support@kanso.studio, we use your email address solely to reply to your message and never share or sell it.
+              If you email us for support or press inquiries at support@helpfulbench.com, we use your email address solely to reply to your message and never share or sell it.
             </p>
           </section>
 

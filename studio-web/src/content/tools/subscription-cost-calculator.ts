@@ -11,7 +11,7 @@ export const subscriptionCostCalculator: ToolContent = {
     title: 'Subscription Cost Calculator: How Much Do You Really Spend? | Kanso',
     description:
       'Free subscription cost calculator. Add your streaming, apps, and memberships to see your real monthly and yearly total, and which free trials end soon. No sign-up.',
-    canonical: `https://kanso.studio/tools/${SLUG}`,
+    canonical: `https://helpfulbench.com/tools/${SLUG}`,
   },
   breadcrumb: [
     { label: 'Home', href: '/' },

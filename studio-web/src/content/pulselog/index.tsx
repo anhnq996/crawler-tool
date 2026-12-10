@@ -33,7 +33,7 @@ export const pulselogContent: LandingContent = {
     title: 'Blood Pressure Tracker & Log for iPhone | PulseLog',
     description:
       'PulseLog is a private blood pressure tracker for iPhone. Log readings in seconds, scan your cuff monitor, and share a doctor-ready PDF. No ads, no account, pay once.',
-    canonical: 'https://kanso.studio/apps/pulselog',
+    canonical: 'https://helpfulbench.com/apps/pulselog',
   },
   breadcrumb: [
     { label: 'Home', href: '/' },

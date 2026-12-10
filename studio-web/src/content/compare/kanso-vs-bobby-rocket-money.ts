@@ -18,7 +18,7 @@ export const kansoVsBobbyRocketMoney: ComparisonContent = {
     title: 'Best Bobby & Rocket Money Alternative (2026): No Ads, Pay Once | Kanso',
     description:
       'An honest comparison of Kanso, Bobby, and Rocket Money for tracking subscriptions and free trials: price, bank login, ads, offline use, and who each app suits best.',
-    canonical: `https://kanso.studio/compare/${SLUG}`,
+    canonical: `https://helpfulbench.com/compare/${SLUG}`,
   },
   breadcrumb: [
     { label: 'Home', href: '/' },
@@ -30,7 +30,7 @@ export const kansoVsBobbyRocketMoney: ComparisonContent = {
     title: comparisonTitle(['Bobby', 'Rocket Money'], 2026),
     intro:
       'Kanso, Bobby, and Rocket Money all help you keep track of recurring charges, but they work very differently. Here is a plain comparison, including where the other apps are the better choice.',
-    byline: 'By the Kanso Studio team. We make Kanso.',
+    byline: 'By the HelpfulBench team. We make Kanso.',
     updated: { iso: '2026-01-15', label: 'January 15, 2026' },
   },
   verdict: {
@@ -46,7 +46,7 @@ export const kansoVsBobbyRocketMoney: ComparisonContent = {
     title: 'Kanso vs Bobby vs Rocket Money at a glance',
     caption: 'Feature, privacy, and price comparison of Kanso, Bobby, and Rocket Money',
     columns: [
-      { name: 'Kanso', note: 'Kanso Studio', highlight: true },
+      { name: 'Kanso', note: 'HelpfulBench', highlight: true },
       { name: 'Bobby', note: 'Manual tracker' },
       { name: 'Rocket Money', note: 'Bank-linked' },
     ],
@@ -142,7 +142,7 @@ export const kansoVsBobbyRocketMoney: ComparisonContent = {
     reviewed: 'January 15, 2026',
     method:
       'We compared each app’s current App Store listing, official website, and published pricing, focusing on price, privacy, and core subscription-tracking features. We did not test bill negotiation.',
-    disclosure: 'Kanso Studio makes Kanso. We have tried to be fair and to say clearly where other apps do more.',
+    disclosure: 'HelpfulBench makes Kanso. We have tried to be fair and to say clearly where other apps do more.',
     sources: [
       { label: 'Bobby on the App Store', href: '#' },
       { label: 'Rocket Money on the App Store', href: '#' },
@@ -181,5 +181,5 @@ export const kansoVsBobbyRocketMoney: ComparisonContent = {
     secondary: { label: 'Learn about Kanso', href: '/apps/kanso' },
   },
   trademarkNote:
-    'Bobby and Rocket Money are trademarks of their respective owners. Kanso Studio is not affiliated with or endorsed by them. Information is provided for comparison and may change; check each provider for current details.',
+    'Bobby and Rocket Money are trademarks of their respective owners. HelpfulBench is not affiliated with or endorsed by them. Information is provided for comparison and may change; check each provider for current details.',
 }

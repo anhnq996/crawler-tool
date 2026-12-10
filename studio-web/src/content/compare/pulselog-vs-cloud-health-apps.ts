@@ -14,7 +14,7 @@ export const pulselogVsCloudHealthApps: ComparisonContent = {
     title: 'PulseLog vs Cloud & Ad-Supported Blood Pressure Apps (2026)',
     description:
       'Compare PulseLog with cloud-account and ad-supported blood pressure apps: privacy, ads, monitor camera scanning, doctor PDF reports, family profiles, and pay-once pricing.',
-    canonical: `https://kanso.studio/compare/${SLUG}`,
+    canonical: `https://helpfulbench.com/compare/${SLUG}`,
   },
   breadcrumb: [
     { label: 'Home', href: '/' },
@@ -26,7 +26,7 @@ export const pulselogVsCloudHealthApps: ComparisonContent = {
     title: comparisonTitle(['Cloud & Ad-Filled BP Apps'], 2026),
     intro:
       'Most blood pressure apps on the App Store fit one of two molds: free trackers packed with intrusive ads, or cloud health platforms that require an account and monthly fee. Here is how PulseLog differs.',
-    byline: 'By the Kanso Studio team. We make PulseLog.',
+    byline: 'By the HelpfulBench team. We make PulseLog.',
     updated: { iso: '2026-12-01', label: 'December 1, 2026' },
   },
   verdict: {
@@ -42,7 +42,7 @@ export const pulselogVsCloudHealthApps: ComparisonContent = {
     title: 'PulseLog vs cloud and ad-supported BP apps',
     caption: 'Feature, privacy, and pricing comparison for blood pressure logging apps',
     columns: [
-      { name: 'PulseLog', note: 'Kanso Studio', highlight: true },
+      { name: 'PulseLog', note: 'HelpfulBench', highlight: true },
       { name: 'Ad-Supported Logs', note: 'Banner & interstitial ads' },
       { name: 'Cloud Health Apps', note: 'Account + subscription' },
     ],
@@ -113,7 +113,7 @@ export const pulselogVsCloudHealthApps: ComparisonContent = {
     reviewed: 'December 1, 2026',
     method:
       'We evaluated top-ranked App Store blood pressure log apps based on privacy nutrition labels, ad presence, PDF export capabilities, multi-profile support, and pricing structure.',
-    disclosure: 'Kanso Studio builds PulseLog. We note clearly where manufacturer Bluetooth apps remain a better choice.',
+    disclosure: 'HelpfulBench builds PulseLog. We note clearly where manufacturer Bluetooth apps remain a better choice.',
     sources: [
       { label: '2017 ACC/AHA Blood Pressure Guidelines', href: 'https://www.heart.org' },
       { label: 'PulseLog Privacy Policy', href: '/apps/pulselog/privacy' },

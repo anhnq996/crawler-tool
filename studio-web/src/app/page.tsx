@@ -7,14 +7,17 @@ import AppIcon from '@/components/AppIcon'
 import SectionHeader from '@/components/SectionHeader'
 import ToolCard from '@/components/ToolCard'
 import PostCard from '@/components/PostCard'
-import { PhoneScreen } from '@/components/FeatureRow'
+import { HomeHeroPhones, Reveal, StaggerGroup, StaggerItem } from '@/components/MotionPrimitives'
 import { ArrowRightIcon, CheckIcon, ShieldIcon, TagIcon, TargetIcon } from '@/components/Icons'
-import { APPS, POSTS, TOOLS, appBySlug } from '@/components/data'
+import { APPS, TOOLS, appBySlug } from '@/components/data'
+import { getAllPosts } from '@/lib/posts'
+
+export const revalidate = 300
 
 export const metadata: Metadata = {
-  title: 'Kanso Studio: calm, private iOS apps you pay for once',
+  title: 'HelpfulBench: calm, private iOS apps you pay for once',
   description:
-    'Kanso Studio makes calm, private iPhone apps: PulseLog, ClosetCraft, and Kanso. No ads, no accounts, data stays on your device, and you pay once.',
+    'HelpfulBench makes calm, private iPhone apps: PulseLog, ClosetCraft, and Kanso. No ads, no accounts, data stays on your device, and you pay once.',
   alternates: { canonical: '/' },
 }
 
@@ -41,44 +44,79 @@ const PILLARS = [
 
 const ORG_SCHEMA = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'Kanso Studio',
-  url: 'https://kanso.studio',
-  description: 'Indie studio making calm, private, pay-once iOS apps.',
-}
-
-function HeroVisual() {
-  const pulse = appBySlug('pulselog')
-  const closet = appBySlug('closetcraft')
-  const kanso = appBySlug('kanso')
-  return (
-    <div
-      aria-hidden
-      className="relative h-[300px] overflow-hidden rounded-[28px] bg-gradient-to-b from-white to-[#ECF0F6] ring-1 ring-line @3xl:h-[500px] @3xl:rounded-[36px]"
-    >
-      <div className="absolute top-[30%] left-[18%] size-[45%] rounded-full blur-3xl" style={{ background: closet.accent, opacity: 0.09 }} />
-      <div className="absolute top-[20%] left-[30%] size-[40%] rounded-full blur-3xl" style={{ background: kanso.accent, opacity: 0.1 }} />
-      <div className="absolute top-[35%] right-[16%] size-[40%] rounded-full blur-3xl" style={{ background: '#15803D', opacity: 0.07 }} />
-      <div className="absolute inset-x-0 bottom-0 flex translate-y-[24%] items-end justify-center">
-        <PhoneScreen
-          accent={closet.accent}
-          accentSoft={closet.accentSoft}
-          kind="grid"
-          className="-mr-5 w-[112px] translate-y-[8%] -rotate-[8deg] @3xl:-mr-10 @3xl:w-[224px]"
-        />
-        <PhoneScreen accent={kanso.accent} accentSoft={kanso.accentSoft} kind="list" className="relative z-10 w-[136px] @3xl:w-[264px]" />
-        <PhoneScreen
-          accent={pulse.accent}
-          accentSoft={pulse.accentSoft}
-          kind="chart"
-          className="-ml-5 w-[112px] translate-y-[8%] rotate-[8deg] @3xl:-ml-10 @3xl:w-[224px]"
-        />
-      </div>
-    </div>
-  )
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://helpfulbench.com/#organization',
+      name: 'HelpfulBench',
+      url: 'https://helpfulbench.com',
+      email: 'support@helpfulbench.com',
+      description: 'Independent iOS app studio making calm, private, local-first utility apps with zero ads, zero mandatory accounts, and pay-once Lifetime Pro options.',
+      knowsAbout: [
+        'Blood pressure tracking',
+        'Digital wardrobe & outfit planning',
+        'Subscription & free trial tracking',
+        'Local-first iOS apps',
+        'Privacy-focused utility software',
+      ],
+      contactPoint: [
+        {
+          '@type': 'ContactPoint',
+          contactType: 'customer support',
+          email: 'support@helpfulbench.com',
+          availableLanguage: ['English', 'Vietnamese'],
+        },
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://helpfulbench.com/#website',
+      url: 'https://helpfulbench.com',
+      name: 'HelpfulBench',
+      publisher: { '@id': 'https://helpfulbench.com/#organization' },
+      inLanguage: 'en-US',
+    },
+    {
+      '@type': 'ItemList',
+      '@id': 'https://helpfulbench.com/#apps-list',
+      name: 'HelpfulBench iOS Apps & Free Browser Tools',
+      itemListElement: [
+        ...APPS.map((a, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': 'SoftwareApplication',
+            name: a.name,
+            operatingSystem: 'iOS 17+',
+            applicationCategory: `${a.category}Application`,
+            url: `https://helpfulbench.com${a.href}`,
+            description: a.description,
+          },
+        })),
+        ...TOOLS.map((t, idx) => ({
+          '@type': 'ListItem',
+          position: APPS.length + idx + 1,
+          item: {
+            '@type': 'WebApplication',
+            name: t.title,
+            operatingSystem: 'Any (web browser)',
+            applicationCategory: 'UtilitiesApplication',
+            isAccessibleForFree: true,
+            url: `https://helpfulbench.com${t.href}`,
+            description: t.body,
+          },
+        })),
+      ],
+    },
+  ],
 }
 
 export default function HomePage() {
+  const pulse = appBySlug('pulselog')
+  const closet = appBySlug('closetcraft')
+  const kanso = appBySlug('kanso')
+  const posts = getAllPosts().slice(0, 3)
+
   return (
     <div className="@container flex min-h-screen flex-col bg-canvas">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_SCHEMA) }} />
@@ -89,39 +127,54 @@ export default function HomePage() {
         {/* Hero */}
         <section aria-labelledby="hero-title" className="mx-auto max-w-[1200px] px-5 pt-14 @3xl:px-10 @3xl:pt-24">
           <div className="mx-auto flex max-w-[920px] flex-col items-center text-center">
-            <p className="inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pr-4 pl-1.5 text-[13px] font-medium text-ink-soft ring-1 ring-line">
-              <span className="flex -space-x-1.5">
-                {APPS.map((a) => (
-                  <AppIcon key={a.slug} app={a} size={22} className="ring-2 ring-white" />
-                ))}
-              </span>
-              An independent iOS studio
-            </p>
-            <h1
-              id="hero-title"
-              className="mt-7 text-[44px] leading-[1.03] font-semibold tracking-[-0.045em] text-balance text-ink @3xl:mt-8 @3xl:text-[80px] @3xl:leading-[0.98]"
-            >
-              Calm, private apps that respect you
-            </h1>
-            <p className="mt-5 text-[19px] leading-relaxed text-ink-soft @3xl:mt-7 @3xl:text-[22px]">No ads. No accounts. Pay once.</p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4 @3xl:mt-10">
-              <a
-                href="#apps"
-                className="group inline-flex h-14 items-center gap-2 rounded-full bg-ink px-7 text-[16px] font-medium text-white transition-colors hover:bg-[#1e293b]"
+            <Reveal immediate y={14} duration={0.52}>
+              <p className="inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pr-4 pl-1.5 text-[13px] font-medium text-ink-soft shadow-[0_2px_12px_-6px_rgba(15,23,42,0.12)] ring-1 ring-line">
+                <span className="flex -space-x-1.5">
+                  {APPS.map((a) => (
+                    <AppIcon key={a.slug} app={a} size={22} className="ring-2 ring-white" />
+                  ))}
+                </span>
+                An independent iOS studio
+              </p>
+            </Reveal>
+
+            <Reveal immediate delay={0.07} y={20} duration={0.64}>
+              <h1
+                id="hero-title"
+                className="mt-7 text-[44px] leading-[1.03] font-semibold tracking-[-0.045em] text-balance text-ink @3xl:mt-8 @3xl:text-[80px] @3xl:leading-[0.98]"
               >
-                See our apps
-                <ArrowRightIcon width={18} height={18} className="transition-transform group-hover:translate-x-0.5" />
-              </a>
-              <Link
-                href="/about"
-                className="inline-flex h-14 items-center rounded-full bg-white px-6 text-[15px] font-medium text-ink ring-1 ring-line transition-colors hover:ring-line-strong"
-              >
-                Why we build this way
-              </Link>
-            </div>
+                Calm, private apps that respect you
+              </h1>
+            </Reveal>
+
+            <Reveal immediate delay={0.14} y={16} duration={0.58}>
+              <p className="mt-5 text-[19px] leading-relaxed text-ink-soft @3xl:mt-7 @3xl:text-[22px]">No ads. No accounts. Pay once.</p>
+            </Reveal>
+
+            <Reveal immediate delay={0.2} y={16} duration={0.58}>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-4 @3xl:mt-10">
+                <a
+                  href="#apps"
+                  className="hb-btn-sheen group inline-flex h-14 items-center gap-2 rounded-full bg-ink px-7 text-[16px] font-medium text-white hover:bg-[#1e293b] hover:shadow-[0_14px_28px_-14px_rgba(15,23,42,0.5)]"
+                >
+                  See our apps
+                  <ArrowRightIcon width={18} height={18} className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
+                </a>
+                <Link
+                  href="/about"
+                  className="hb-btn-sheen inline-flex h-14 items-center rounded-full bg-white px-6 text-[15px] font-medium text-ink ring-1 ring-line hover:ring-line-strong"
+                >
+                  Why we build this way
+                </Link>
+              </div>
+            </Reveal>
           </div>
           <div className="mt-12 @3xl:mt-20">
-            <HeroVisual />
+            <HomeHeroPhones
+              closet={{ accent: closet.accent, accentSoft: closet.accentSoft }}
+              kanso={{ accent: kanso.accent, accentSoft: kanso.accentSoft }}
+              pulse={{ accent: pulse.accent, accentSoft: pulse.accentSoft }}
+            />
           </div>
         </section>
 
@@ -134,13 +187,13 @@ export default function HomePage() {
             intro="Each one does a single job well, works offline, and costs less than a couple months of most subscriptions."
             action={{ label: 'All apps', href: '/apps' }}
           />
-          <ul className="grid gap-5 @3xl:grid-cols-2 @5xl:grid-cols-3">
+          <StaggerGroup className="grid gap-5 @3xl:grid-cols-2 @5xl:grid-cols-3">
             {APPS.map((a) => (
-              <li key={a.slug}>
+              <StaggerItem key={a.slug} className="h-full">
                 <AppCard app={a} />
-              </li>
+              </StaggerItem>
             ))}
-          </ul>
+          </StaggerGroup>
         </section>
 
         {/* Why our apps */}
@@ -153,11 +206,11 @@ export default function HomePage() {
               title="Software that stays out of your way"
               intro="Three promises behind everything we make."
             />
-            <ul className="grid gap-12 @3xl:grid-cols-3 @3xl:gap-0 @3xl:divide-x @3xl:divide-line">
+            <StaggerGroup className="grid gap-12 @3xl:grid-cols-3 @3xl:gap-0 @3xl:divide-x @3xl:divide-line">
               {PILLARS.map(({ title, body, points, Icon }, i) => (
-                <li key={title} className="@3xl:px-10 @3xl:first:pl-0 @3xl:last:pr-0">
+                <StaggerItem key={title} className="group @3xl:px-10 @3xl:first:pl-0 @3xl:last:pr-0">
                   <div className="flex items-center justify-between">
-                    <span className="grid size-12 place-items-center rounded-2xl bg-ink text-white">
+                    <span className="grid size-12 place-items-center rounded-2xl bg-ink text-white transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-108 group-hover:-rotate-3">
                       <Icon width={22} height={22} />
                     </span>
                     <span aria-hidden className="font-mono text-[13px] text-line-strong">
@@ -174,9 +227,9 @@ export default function HomePage() {
                       </li>
                     ))}
                   </ul>
-                </li>
+                </StaggerItem>
               ))}
-            </ul>
+            </StaggerGroup>
           </div>
         </section>
 
@@ -189,13 +242,13 @@ export default function HomePage() {
             intro="Quick calculators and charts for health, money, and wardrobe questions. No sign-up, and nothing is saved."
             action={{ label: 'All free tools', href: '/tools' }}
           />
-          <ul className="grid gap-4 @xl:grid-cols-2 @5xl:grid-cols-4">
+          <StaggerGroup stagger={0.07} className="grid gap-4 @xl:grid-cols-2 @5xl:grid-cols-4">
             {TOOLS.map((t) => (
-              <li key={t.slug}>
+              <StaggerItem key={t.slug} className="h-full">
                 <ToolCard tool={t} />
-              </li>
+              </StaggerItem>
             ))}
-          </ul>
+          </StaggerGroup>
         </section>
 
         {/* Blog */}
@@ -206,13 +259,13 @@ export default function HomePage() {
             title="Notes on health, money, and owning less"
             action={{ label: 'All posts', href: '/blog' }}
           />
-          <ul className="grid gap-10 @3xl:grid-cols-3 @3xl:gap-8">
-            {POSTS.map((p) => (
-              <li key={p.slug}>
+          <StaggerGroup className="grid gap-10 @3xl:grid-cols-3 @3xl:gap-8">
+            {posts.map((p) => (
+              <StaggerItem key={p.slug} className="h-full">
                 <PostCard post={p} />
-              </li>
+              </StaggerItem>
             ))}
-          </ul>
+          </StaggerGroup>
         </section>
       </main>
 

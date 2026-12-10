@@ -4,16 +4,20 @@ import Footer from '@/components/Footer'
 import Breadcrumb from '@/components/Breadcrumb'
 import BlogListClient from '@/components/BlogListClient'
 import CtaBand from '@/components/CtaBand'
-import { POSTS } from '@/components/data'
+import { getAllPosts } from '@/lib/posts'
+
+export const revalidate = 300
 
 export const metadata: Metadata = {
   title: 'Blog — Notes on Health, Money & Owning Less',
   description:
-    'Practical, calm guides from Kanso Studio: taking accurate blood pressure readings, auditing forgotten subscriptions, and building a capsule wardrobe.',
+    'Practical, calm guides from HelpfulBench: taking accurate blood pressure readings, auditing forgotten subscriptions, and building a capsule wardrobe.',
   alternates: { canonical: '/blog' },
 }
 
 export default function BlogIndexPage() {
+  const posts = getAllPosts()
+
   return (
     <div className="@container flex min-h-screen flex-col bg-canvas">
       <Header current="Blog" />
@@ -38,7 +42,7 @@ export default function BlogIndexPage() {
           </div>
 
           <div className="mt-10">
-            <BlogListClient posts={POSTS} />
+            <BlogListClient posts={posts} />
           </div>
         </section>
 

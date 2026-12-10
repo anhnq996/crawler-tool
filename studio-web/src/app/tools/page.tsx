@@ -5,6 +5,7 @@ import Breadcrumb from '@/components/Breadcrumb'
 import ToolCard from '@/components/ToolCard'
 import CtaBand from '@/components/CtaBand'
 import { CheckIcon } from '@/components/Icons'
+import { Reveal, StaggerGroup, StaggerItem } from '@/components/MotionPrimitives'
 import { TOOLS } from '@/components/data'
 
 export const metadata: Metadata = {
@@ -28,7 +29,7 @@ export default function ToolsIndexPage() {
             ]}
           />
 
-          <div className="mt-10 max-w-[760px] @3xl:mt-14">
+          <Reveal immediate y={18} className="mt-10 max-w-[760px] @3xl:mt-14">
             <p className="text-[13px] font-semibold tracking-[0.08em] text-ink-muted uppercase">Free Tools</p>
             <h1 className="mt-3 text-[40px] leading-[1.05] font-semibold tracking-[-0.04em] text-balance text-ink @3xl:text-[60px]">
               Handy calculators that run right in your browser
@@ -44,15 +45,15 @@ export default function ToolsIndexPage() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
-          <ul className="mt-12 grid gap-5 @xl:grid-cols-2">
+          <StaggerGroup className="mt-12 grid gap-5 @xl:grid-cols-2">
             {TOOLS.map((t) => (
-              <li key={t.slug}>
+              <StaggerItem key={t.slug} className="h-full">
                 <ToolCard tool={t} headingLevel="h2" />
-              </li>
+              </StaggerItem>
             ))}
-          </ul>
+          </StaggerGroup>
         </section>
 
         <div className="pb-20 @3xl:pb-28">

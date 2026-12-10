@@ -6,6 +6,7 @@ import StarRating from '../StarRating'
 import DeviceFrame from './DeviceFrame'
 import { CheckIcon } from '../Icons'
 import type { AppInfo } from '../data'
+import { ParallaxStage, Reveal } from '../MotionPrimitives'
 
 export type HeroContent = {
   title: string
@@ -26,43 +27,57 @@ export default function LandingHero({ app, breadcrumb, hero }: Props) {
       </div>
       <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-5 pt-10 @3xl:px-10 @5xl:grid-cols-[1.05fr_0.95fr] @5xl:gap-10 @5xl:pt-14">
         <div className="max-w-[620px]">
-          <p className="flex items-center gap-3">
-            <AppIcon app={app} size={44} />
-            <span className="flex flex-col leading-tight">
-              <span className="text-[16px] font-semibold tracking-[-0.01em] text-ink">{app.name}</span>
-              <span className="text-[13px] text-ink-muted">{app.short}</span>
-            </span>
-          </p>
-          <h1
-            id="hero-title"
-            className="mt-7 text-[40px] leading-[1.04] font-semibold tracking-[-0.04em] text-balance text-ink @3xl:text-[64px] @3xl:leading-[1.0]"
-          >
-            {hero.title}
-          </h1>
-          <p className="mt-5 max-w-[540px] text-[18px] leading-relaxed text-ink-soft @3xl:mt-6 @3xl:text-[20px]">{hero.subtitle}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <AppStoreBadge href={app.appStoreUrl} appName={app.name} size="lg" />
-            <StarRating rating={app.rating} count={`${app.ratingCount} ratings`} />
-          </div>
+          <Reveal immediate y={14} duration={0.5}>
+            <p className="flex items-center gap-3">
+              <AppIcon app={app} size={44} />
+              <span className="flex flex-col leading-tight">
+                <span className="text-[16px] font-semibold tracking-[-0.01em] text-ink">{app.name}</span>
+                <span className="text-[13px] text-ink-muted">{app.short}</span>
+              </span>
+            </p>
+          </Reveal>
+          <Reveal immediate delay={0.07} y={18} duration={0.62}>
+            <h1
+              id="hero-title"
+              className="mt-7 text-[40px] leading-[1.04] font-semibold tracking-[-0.04em] text-balance text-ink @3xl:text-[64px] @3xl:leading-[1.0]"
+            >
+              {hero.title}
+            </h1>
+          </Reveal>
+          <Reveal immediate delay={0.14} y={16} duration={0.58}>
+            <p className="mt-5 max-w-[540px] text-[18px] leading-relaxed text-ink-soft @3xl:mt-6 @3xl:text-[20px]">{hero.subtitle}</p>
+          </Reveal>
+          <Reveal immediate delay={0.2} y={16} duration={0.58}>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <AppStoreBadge href={app.appStoreUrl} appName={app.name} size="lg" />
+              <StarRating rating={app.rating} count={`${app.ratingCount} ratings`} />
+            </div>
+          </Reveal>
           {hero.trust && (
-            <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2.5 border-t border-line pt-6">
-              {hero.trust.map((t) => (
-                <li key={t} className="flex items-center gap-1.5 text-[14px] font-medium text-ink-soft">
-                  <CheckIcon width={16} height={16} strokeWidth={2.5} className="text-(--accent)" />
-                  {t}
-                </li>
-              ))}
-            </ul>
+            <Reveal immediate delay={0.26} y={14} duration={0.56}>
+              <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2.5 border-t border-line pt-6">
+                {hero.trust.map((t) => (
+                  <li key={t} className="flex items-center gap-1.5 text-[14px] font-medium text-ink-soft">
+                    <CheckIcon width={16} height={16} strokeWidth={2.5} className="text-(--accent)" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           )}
         </div>
 
-        <div aria-hidden className="relative mx-auto h-[440px] w-full max-w-[520px] overflow-hidden @3xl:h-[600px]">
-          <div className="absolute inset-x-0 top-[12%] bottom-0 rounded-t-[32px] bg-(--accent-soft)" />
-          <div className="absolute top-[18%] left-1/2 size-[70%] -translate-x-1/2 rounded-full blur-3xl" style={{ background: app.accent, opacity: 0.14 }} />
-          <div className="absolute top-0 left-1/2 -translate-x-1/2">
-            <DeviceFrame className="w-[230px] @3xl:w-[300px]">{hero.screen}</DeviceFrame>
+        <Reveal immediate delay={0.18} y={30} scale={0.97} duration={0.78}>
+          <div aria-hidden className="relative mx-auto h-[440px] w-full max-w-[520px] overflow-hidden @3xl:h-[600px]">
+            <div className="absolute inset-x-0 top-[12%] bottom-0 rounded-t-[32px] bg-(--accent-soft)" />
+            <div className="hb-glow-orb absolute top-[18%] left-1/2 size-[70%] -translate-x-1/2 rounded-full blur-3xl" style={{ background: app.accent, opacity: 0.16 }} />
+            <ParallaxStage distance={18} className="absolute top-0 left-1/2 -translate-x-1/2">
+              <DeviceFrame className="w-[230px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 @3xl:w-[300px]">
+                {hero.screen}
+              </DeviceFrame>
+            </ParallaxStage>
           </div>
-        </div>
+        </Reveal>
       </div>
       <div className="h-px bg-line" />
     </section>

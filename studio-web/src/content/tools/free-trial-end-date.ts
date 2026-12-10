@@ -11,7 +11,7 @@ export const freeTrialEndDate: ToolContent = {
     title: 'Free Trial End-Date Calculator: When Should You Cancel? | Kanso',
     description:
       'Find the exact date a 3-day, 7-day, 14-day, or 1-month free trial converts to a paid plan, plus the safe deadline to cancel on Apple App Store or Google Play.',
-    canonical: `https://kanso.studio/tools/${SLUG}`,
+    canonical: `https://helpfulbench.com/tools/${SLUG}`,
   },
   breadcrumb: [
     { label: 'Home', href: '/' },

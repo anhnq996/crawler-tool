@@ -62,7 +62,7 @@ export const PRIVACY_DOCS: Record<string, PrivacyDoc> = {
       {
         id: 'contact',
         title: '6. Contact',
-        body: ['Questions about privacy? Email support@kanso.studio and we will respond within 2 business days.'],
+        body: ['Questions about privacy? Email support@helpfulbench.com and we will respond within 2 business days.'],
       },
     ],
   },
@@ -103,7 +103,7 @@ export const PRIVACY_DOCS: Record<string, PrivacyDoc> = {
       {
         id: 'contact',
         title: '5. Contact',
-        body: ['Need help with your data or backups? Email support@kanso.studio.'],
+        body: ['Need help with your data or backups? Email support@helpfulbench.com.'],
       },
     ],
   },
@@ -143,7 +143,7 @@ export const PRIVACY_DOCS: Record<string, PrivacyDoc> = {
       {
         id: 'contact',
         title: '5. Contact',
-        body: ['Questions or privacy requests? Email support@kanso.studio.'],
+        body: ['Questions or privacy requests? Email support@helpfulbench.com.'],
       },
     ],
   },
@@ -153,7 +153,7 @@ export const SUPPORT_DOCS: Record<string, SupportDoc> = {
   pulselog: {
     app: appBySlug('pulselog'),
     intro: 'Help with monitor scanning, Doctor PDF reports, Apple Health sync, and restoring Pro purchases.',
-    email: 'support@kanso.studio',
+    email: 'support@helpfulbench.com',
     groups: [
       {
         title: 'Getting started & scanning',
@@ -194,7 +194,7 @@ export const SUPPORT_DOCS: Record<string, SupportDoc> = {
   closetcraft: {
     app: appBySlug('closetcraft'),
     intro: 'Help with free background removal, outfit canvas, trip packing, and closet backups.',
-    email: 'support@kanso.studio',
+    email: 'support@helpfulbench.com',
     groups: [
       {
         title: 'Background removal & Closet',
@@ -227,7 +227,7 @@ export const SUPPORT_DOCS: Record<string, SupportDoc> = {
   kanso: {
     app: appBySlug('kanso'),
     intro: 'Help with trial reminders, receipt scanning, 1-tap cancel guides, and restoring Pro.',
-    email: 'support@kanso.studio',
+    email: 'support@helpfulbench.com',
     groups: [
       {
         title: 'Trials & Cancel guides',

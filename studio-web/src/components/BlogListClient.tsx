@@ -1,20 +1,23 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import PostCard from './PostCard'
 import type { PostInfo } from './data'
 
-const CATEGORIES = ['All', 'Health', 'Money', 'Style'] as const
-
 export default function BlogListClient({ posts }: { posts: PostInfo[] }) {
-  const [cat, setCat] = useState<(typeof CATEGORIES)[number]>('All')
-  const visible = cat === 'All' ? posts : posts.filter((p) => p.category === cat)
+  const categories = useMemo(
+    () => ['All', ...Array.from(new Set(posts.map((p) => p.category)))],
+    [posts],
+  )
+  const [cat, setCat] = useState<string>('All')
+  const activeCat = categories.includes(cat) ? cat : 'All'
+  const visible = activeCat === 'All' ? posts : posts.filter((p) => p.category === activeCat)
 
   return (
     <div>
       <div role="tablist" aria-label="Filter posts by category" className="flex flex-wrap gap-2">
-        {CATEGORIES.map((c) => {
-          const active = cat === c
+        {categories.map((c) => {
+          const active = activeCat === c
           return (
             <button
               key={c}

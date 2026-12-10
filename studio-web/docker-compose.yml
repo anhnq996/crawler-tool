@@ -1,0 +1,11 @@
+services:
+  helpfulbench-web:
+    build: .
+    container_name: helpfulbench-web
+    restart: unless-stopped
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

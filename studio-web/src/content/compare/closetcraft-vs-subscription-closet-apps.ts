@@ -14,7 +14,7 @@ export const closetcraftVsSubscriptionClosetApps: ComparisonContent = {
     title: 'ClosetCraft vs Subscription & Social Closet Apps (2026)',
     description:
       'Compare ClosetCraft with popular digital closet apps: free on-device background removal, no social feed, trip packing, cost-per-wear, and pay-once pricing.',
-    canonical: `https://kanso.studio/compare/${SLUG}`,
+    canonical: `https://helpfulbench.com/compare/${SLUG}`,
   },
   breadcrumb: [
     { label: 'Home', href: '/' },
@@ -26,7 +26,7 @@ export const closetcraftVsSubscriptionClosetApps: ComparisonContent = {
     title: comparisonTitle(['Subscription & Social Closet Apps'], 2026),
     intro:
       'Digital wardrobe apps often charge AI credits for background removal or turn your closet into another social feed. Here is how ClosetCraft compares.',
-    byline: 'By the Kanso Studio team. We make ClosetCraft.',
+    byline: 'By the HelpfulBench team. We make ClosetCraft.',
     updated: { iso: '2026-12-01', label: 'December 1, 2026' },
   },
   verdict: {
@@ -42,7 +42,7 @@ export const closetcraftVsSubscriptionClosetApps: ComparisonContent = {
     title: 'ClosetCraft vs social and subscription closet apps',
     caption: 'Feature, privacy, and pricing comparison of digital closet apps',
     columns: [
-      { name: 'ClosetCraft', note: 'Kanso Studio', highlight: true },
+      { name: 'ClosetCraft', note: 'HelpfulBench', highlight: true },
       { name: 'Social Wardrobe Apps', note: 'Indyx, Whering style' },
       { name: 'Credit-Based AI Closets', note: 'Monthly subscriptions' },
     ],
@@ -111,7 +111,7 @@ export const closetcraftVsSubscriptionClosetApps: ComparisonContent = {
     reviewed: 'December 1, 2026',
     method:
       'We compared public App Store listings, background-removal limits, privacy policies, and subscription tiers across leading wardrobe organizer apps.',
-    disclosure: 'Kanso Studio builds ClosetCraft. We credit social and stylist platforms honestly where their features differ.',
+    disclosure: 'HelpfulBench builds ClosetCraft. We credit social and stylist platforms honestly where their features differ.',
     sources: [
       { label: 'ClosetCraft Privacy Policy', href: '/apps/closetcraft/privacy' },
       { label: 'Cost Per Wear Calculator', href: '/tools/cost-per-wear-calculator' },

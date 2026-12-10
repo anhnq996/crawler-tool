@@ -23,7 +23,7 @@ const [pulse, closet, kanso] = APPS
 const FAQ = [
   {
     q: 'Do I need to create an account?',
-    a: 'No. Every Kanso Studio app works the moment you open it. There is no sign-up, email, or password.',
+    a: 'No. Every HelpfulBench app works the moment you open it. There is no sign-up, email, or password.',
   },
   {
     q: 'Where is my data stored?',
@@ -129,12 +129,12 @@ export default function ComponentLibraryView() {
 
       <main className="mx-auto max-w-[1560px] px-6 pb-24">
         <header className="py-16">
-          <p className="font-mono text-[12px] tracking-wide text-ink-muted uppercase">Kanso Studio &middot; Design system v0.1</p>
+          <p className="font-mono text-[12px] tracking-wide text-ink-muted uppercase">HelpfulBench &middot; Design system v0.1</p>
           <h1 className="mt-3 max-w-[820px] text-[44px] leading-[1.05] font-semibold tracking-[-0.035em] text-balance md:text-[56px]">
             Shared components for a calm, private app studio
           </h1>
           <p className="mt-5 max-w-[640px] text-[18px] leading-relaxed text-ink-soft">
-            The building blocks for every Kanso Studio page. Each component uses container queries, so it adapts to the width it sits in. Pages
+            The building blocks for every HelpfulBench page. Each component uses container queries, so it adapts to the width it sits in. Pages
             wrap their content in <code className="rounded bg-white px-1.5 py-0.5 text-[15px]">@container</code>.
           </p>
         </header>
@@ -361,7 +361,7 @@ export default function ComponentLibraryView() {
                 caption="Kanso compared with typical bank-linked subscription trackers"
                 accent={kanso.accent}
                 accentSoft={kanso.accentSoft}
-                columns={[{ name: 'Kanso', note: 'Kanso Studio', highlight: true }, { name: 'Typical tracker', note: 'Bank-linked, subscription' }]}
+                columns={[{ name: 'Kanso', note: 'HelpfulBench', highlight: true }, { name: 'Typical tracker', note: 'Bank-linked, subscription' }]}
                 rows={[
                   { label: 'Price', cells: ['Free, or $14.99 once', '$4–10 / month'] },
                   { label: 'Ads', cells: [{ mark: 'yes', text: 'None' }, { mark: 'partial', text: 'Some tiers' }] },

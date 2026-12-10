@@ -40,7 +40,7 @@ export const closetcraftContent: LandingContent = {
     title: 'Digital Closet & Outfit Planner for iPhone — Private, No Ads | ClosetCraft',
     description:
       'Organize your wardrobe with free on-device background removal, smart outfit suggestions, a wear calendar, and trip packing lists. No social feed, no ads.',
-    canonical: 'https://kanso.studio/apps/closetcraft',
+    canonical: 'https://helpfulbench.com/apps/closetcraft',
   },
   breadcrumb: [
     { label: 'Home', href: '/' },

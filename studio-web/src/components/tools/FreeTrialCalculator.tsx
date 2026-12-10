@@ -111,9 +111,9 @@ export default function FreeTrialCalculator() {
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Kanso Studio//Free Trial Calculator//EN',
+      'PRODID:-//HelpfulBench//Free Trial Calculator//EN',
       'BEGIN:VEVENT',
-      `UID:kanso-trial-${dtStart}@kanso.studio`,
+      `UID:kanso-trial-${dtStart}@helpfulbench.com`,
       `DTSTART;VALUE=DATE:${dtStart}`,
       `DTEND;VALUE=DATE:${dtEnd}`,
       `SUMMARY:Cancel ${name} free trial before it renews`,

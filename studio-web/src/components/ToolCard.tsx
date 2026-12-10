@@ -11,8 +11,11 @@ export default function ToolCard({ tool, headingLevel = 'h3' }: { tool: ToolInfo
   const Icon = ICONS[tool.icon]
   const H = headingLevel
   return (
-    <article className="group relative flex h-full flex-col rounded-[20px] bg-canvas p-6 ring-1 ring-line transition-colors hover:bg-white hover:ring-line-strong">
-      <span className="grid size-11 place-items-center rounded-xl" style={{ background: app.accentSoft, color: app.accent }}>
+    <article className="hb-card-lift group relative flex h-full flex-col rounded-[20px] bg-canvas p-6 shadow-[0_0_0_1px_var(--color-line)] hover:bg-white hover:shadow-[0_0_0_1px_var(--color-line-strong),0_18px_36px_-22px_rgba(15,23,42,0.18)]">
+      <span
+        className="grid size-11 place-items-center rounded-xl transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:-rotate-3"
+        style={{ background: app.accentSoft, color: app.accent }}
+      >
         <Icon width={22} height={22} />
       </span>
       <H className="mt-6 text-[17px] leading-snug font-semibold tracking-[-0.01em] text-ink">
@@ -26,7 +29,11 @@ export default function ToolCard({ tool, headingLevel = 'h3' }: { tool: ToolInfo
           <AppIcon app={app} size={20} />
           From {app.name}
         </span>
-        <ArrowRightIcon width={18} height={18} className="text-ink transition-transform group-hover:translate-x-0.5" />
+        <ArrowRightIcon
+          width={18}
+          height={18}
+          className="text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
+        />
       </div>
     </article>
   )

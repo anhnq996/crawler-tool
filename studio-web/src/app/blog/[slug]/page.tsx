@@ -8,18 +8,21 @@ import AppIcon from '@/components/AppIcon'
 import AppStoreBadge from '@/components/AppStoreBadge'
 import FaqAccordion from '@/components/FaqAccordion'
 import PostCard from '@/components/PostCard'
-import { ArrowRightIcon, CheckIcon } from '@/components/Icons'
-import { POSTS } from '@/components/data'
-import { BLOG_ARTICLES } from '@/content'
+import { ArrowRightIcon } from '@/components/Icons'
+import { getAllPosts, getAllPostSlugs, getPostBySlug } from '@/lib/posts'
+
+export const dynamicParams = true
+export const revalidate = 300
 
 export function generateStaticParams() {
-  return Object.keys(BLOG_ARTICLES).map((slug) => ({ slug }))
+  return getAllPostSlugs().map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const article = BLOG_ARTICLES[slug]
+  const article = getPostBySlug(slug)
   if (!article) return {}
+  const cover = article.post.coverImage
   return {
     title: article.seo.title,
     description: article.seo.description,
@@ -28,7 +31,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: article.seo.title,
       description: article.seo.description,
       type: 'article',
+      ...(cover ? { images: [{ url: cover, alt: article.post.coverAlt ?? article.post.title }] } : {}),
     },
+    ...(cover
+      ? {
+          twitter: {
+            card: 'summary_large_image',
+            images: [cover],
+          },
+        }
+      : {}),
   }
 }
 
@@ -37,11 +49,25 @@ const fmtDate = (d: string) =>
 
 export default async function BlogArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const article = BLOG_ARTICLES[slug]
+  const article = getPostBySlug(slug)
   if (!article) notFound()
 
   const { post, app } = article
-  const related = POSTS.filter((p) => p.slug !== slug)
+  const related = getAllPosts()
+    .filter((p) => p.slug !== slug)
+    .slice(0, 2)
+
+  const fullCoverUrl = post.coverImage
+    ? post.coverImage.startsWith('http')
+      ? post.coverImage
+      : `https://helpfulbench.com${post.coverImage}`
+    : undefined
+
+  const plainWordCount = article.contentHtml
+    .replace(/<[^>]+>/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length
 
   const schema = {
     '@context': 'https://schema.org',
@@ -49,8 +75,18 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     headline: post.title,
     description: article.seo.description,
     datePublished: post.date,
-    author: { '@type': 'Organization', name: 'Kanso Studio' },
-    publisher: { '@type': 'Organization', name: 'Kanso Studio' },
+    dateModified: post.date,
+    articleSection: post.category,
+    wordCount: plainWordCount,
+    mainEntityOfPage: `https://helpfulbench.com${post.href}`,
+    about: {
+      '@type': 'SoftwareApplication',
+      name: app.name,
+      url: `https://helpfulbench.com${app.href}`,
+    },
+    author: { '@type': 'Organization', name: 'HelpfulBench', url: 'https://helpfulbench.com' },
+    publisher: { '@type': 'Organization', name: 'HelpfulBench', url: 'https://helpfulbench.com' },
+    ...(fullCoverUrl ? { image: fullCoverUrl } : {}),
   }
 
   return (
@@ -82,122 +118,106 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
             </h1>
             <p className="mt-5 text-[19px] leading-relaxed text-ink-soft">{article.intro}</p>
             <p className="mt-5 text-[14px] text-ink-muted">
-              By Kanso Studio &middot; Published <time dateTime={post.date}>{fmtDate(post.date)}</time>
+              By HelpfulBench &middot; Published <time dateTime={post.date}>{fmtDate(post.date)}</time>
             </p>
+            {post.coverImage && (
+              <figure className="mt-8">
+                <img
+                  src={post.coverImage}
+                  alt={post.coverAlt ?? post.title}
+                  decoding="async"
+                  className="w-full rounded-[24px] border border-line bg-white object-cover"
+                />
+              </figure>
+            )}
           </header>
 
           <div className="mt-12 grid gap-12 border-t border-line pt-12 @5xl:grid-cols-[230px_minmax(0,720px)] @5xl:gap-16">
             <aside className="@5xl:sticky @5xl:top-28 @5xl:self-start">
-              <p className="mb-3 text-[12px] font-semibold tracking-[0.08em] text-ink uppercase">Contents</p>
-              <ol className="space-y-1">
-                {article.sections.map((s) => (
-                  <li key={s.id}>
-                    <a
-                      href={`#${s.id}`}
-                      className="block rounded-lg px-2.5 py-1.5 text-[14px] text-ink-muted transition-colors hover:bg-white hover:text-ink"
-                    >
-                      {s.title}
-                    </a>
-                  </li>
-                ))}
-                <li>
-                  <a
-                    href="#faq"
-                    className="block rounded-lg px-2.5 py-1.5 text-[14px] text-ink-muted transition-colors hover:bg-white hover:text-ink"
-                  >
-                    Frequently asked questions
-                  </a>
-                </li>
-              </ol>
+              {(article.toc.length > 0 || article.faq.length > 0) && (
+                <>
+                  <p className="mb-3 text-[12px] font-semibold tracking-[0.08em] text-ink uppercase">Contents</p>
+                  <ol className="space-y-1">
+                    {article.toc.map((s) => (
+                      <li key={s.id}>
+                        <a
+                          href={`#${s.id}`}
+                          className="block rounded-lg px-2.5 py-1.5 text-[14px] text-ink-muted transition-colors hover:bg-white hover:text-ink"
+                        >
+                          {s.title}
+                        </a>
+                      </li>
+                    ))}
+                    {article.faq.length > 0 && (
+                      <li>
+                        <a
+                          href="#faq"
+                          className="block rounded-lg px-2.5 py-1.5 text-[14px] text-ink-muted transition-colors hover:bg-white hover:text-ink"
+                        >
+                          Frequently asked questions
+                        </a>
+                      </li>
+                    )}
+                  </ol>
+                </>
+              )}
             </aside>
 
             <div className="space-y-12">
-              {article.sections.map((s, idx) => (
-                <div key={s.id} className="space-y-12">
-                  <section id={s.id} className="scroll-mt-28">
-                    <h2 className="text-[26px] leading-[1.18] font-semibold tracking-[-0.025em] text-ink @3xl:text-[32px]">
-                      {s.title}
-                    </h2>
-                    {s.paragraphs.map((p) => (
-                      <p key={p} className="mt-4 text-[17px] leading-[1.75] text-ink-soft">
-                        {p}
+              <div className="hb-prose" dangerouslySetInnerHTML={{ __html: article.contentHtml }} />
+
+              {article.inlineCta && (
+                <aside className="rounded-[24px] p-6 @3xl:p-8" style={{ background: app.accentSoft }}>
+                  <div className="flex flex-col gap-5 @xl:flex-row @xl:items-center">
+                    <AppIcon app={app} size={56} />
+                    <div className="flex-1">
+                      <p className="text-[12px] font-semibold tracking-[0.08em] uppercase" style={{ color: app.accent }}>
+                        {app.name} for iPhone
                       </p>
-                    ))}
-                    {s.list && (
-                      <ul className="mt-5 space-y-2.5">
-                        {s.list.map((item) => (
-                          <li key={item} className="flex items-start gap-3 text-[16px] leading-relaxed text-ink">
-                            <span
-                              className="mt-1 grid size-5 shrink-0 place-items-center rounded-full"
-                              style={{ background: app.accentSoft, color: app.accent }}
-                            >
-                              <CheckIcon width={12} height={12} strokeWidth={3} />
-                            </span>
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    {s.tip && (
-                      <aside className="mt-6 rounded-[20px] bg-white p-5 ring-1 ring-line @3xl:p-6">
-                        <p className="text-[12px] font-semibold tracking-[0.08em] uppercase" style={{ color: app.accent }}>
-                          Practical tip
-                        </p>
-                        <p className="mt-2 text-[16px] leading-relaxed text-ink">{s.tip}</p>
-                      </aside>
-                    )}
-                  </section>
-
-                  {idx === 1 && (
-                    <aside className="rounded-[24px] p-6 @3xl:p-8" style={{ background: app.accentSoft }}>
-                      <div className="flex flex-col gap-5 @xl:flex-row @xl:items-center">
-                        <AppIcon app={app} size={56} />
-                        <div className="flex-1">
-                          <p className="text-[12px] font-semibold tracking-[0.08em] uppercase" style={{ color: app.accent }}>
-                            {app.name} for iPhone
-                          </p>
-                          <h3 className="mt-1 text-[20px] font-semibold text-ink">{article.inlineCta.title}</h3>
-                          <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">{article.inlineCta.body}</p>
-                        </div>
-                        <AppStoreBadge href={app.appStoreUrl} appName={app.name} />
-                      </div>
-                      {article.inlineCta.toolLink && (
-                        <div className="mt-5 border-t border-black/10 pt-4">
-                          <Link
-                            href={article.inlineCta.toolLink.href}
-                            className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink hover:underline"
-                          >
-                            {article.inlineCta.toolLink.label}
-                            <ArrowRightIcon width={15} height={15} />
-                          </Link>
-                        </div>
-                      )}
-                    </aside>
+                      <h2 className="mt-1 text-[20px] font-semibold text-ink">{article.inlineCta.title}</h2>
+                      <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">{article.inlineCta.body}</p>
+                    </div>
+                    <AppStoreBadge href={app.appStoreUrl} appName={app.name} />
+                  </div>
+                  {article.inlineCta.toolLink && (
+                    <div className="mt-5 border-t border-black/10 pt-4">
+                      <Link
+                        href={article.inlineCta.toolLink.href}
+                        className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink hover:underline"
+                      >
+                        {article.inlineCta.toolLink.label}
+                        <ArrowRightIcon width={15} height={15} />
+                      </Link>
+                    </div>
                   )}
-                </div>
-              ))}
+                </aside>
+              )}
 
-              <div className="border-t border-line pt-10">
-                <FaqAccordion id="faq" flush items={article.faq} />
-              </div>
+              {article.faq.length > 0 && (
+                <div className="border-t border-line pt-10">
+                  <FaqAccordion id="faq" flush items={article.faq} />
+                </div>
+              )}
             </div>
           </div>
         </article>
 
-        <section aria-labelledby="more-posts" className="border-t border-line bg-white py-16 @3xl:py-24">
-          <div className="mx-auto max-w-[1200px] px-5 @3xl:px-10">
-            <h2 id="more-posts" className="text-[24px] font-semibold tracking-[-0.02em] text-ink @3xl:text-[30px]">
-              More from the blog
-            </h2>
-            <ul className="mt-8 grid gap-10 @3xl:grid-cols-2 @3xl:gap-8">
-              {related.map((p) => (
-                <li key={p.slug}>
-                  <PostCard post={p} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        {related.length > 0 && (
+          <section aria-labelledby="more-posts" className="border-t border-line bg-white py-16 @3xl:py-24">
+            <div className="mx-auto max-w-[1200px] px-5 @3xl:px-10">
+              <h2 id="more-posts" className="text-[24px] font-semibold tracking-[-0.02em] text-ink @3xl:text-[30px]">
+                More from the blog
+              </h2>
+              <ul className="mt-8 grid gap-10 @3xl:grid-cols-2 @3xl:gap-8">
+                {related.map((p) => (
+                  <li key={p.slug}>
+                    <PostCard post={p} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
       </main>
 
       <Footer />

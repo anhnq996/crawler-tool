@@ -20,9 +20,11 @@ export default function AppCard({ app, headingLevel = 'h3', showBadge = true, sh
   const vars = { '--accent': app.accent, '--accent-soft': app.accentSoft } as CSSProperties
   return (
     <article style={vars} className="@container group h-full">
-      <div className="flex h-full flex-col gap-6 rounded-[24px] bg-white p-6 shadow-[0_0_0_1px_var(--color-line)] transition-shadow duration-200 hover:shadow-[0_0_0_1px_var(--color-line-strong),0_18px_40px_-24px_rgba(15,23,42,0.22)] @xl:flex-row @xl:items-center @xl:gap-10 @xl:p-10">
+      <div className="hb-card-lift relative flex h-full flex-col gap-6 overflow-hidden rounded-[24px] bg-white p-6 shadow-[0_0_0_1px_var(--color-line)] hover:shadow-[0_0_0_1px_var(--color-line-strong),0_24px_48px_-24px_rgba(15,23,42,0.22)] @xl:flex-row @xl:items-center @xl:gap-10 @xl:p-10">
         <div className="flex items-start justify-between @xl:order-2 @xl:w-[40%] @xl:shrink-0 @xl:justify-center @xl:self-stretch @xl:rounded-[20px] @xl:bg-(--accent-soft) @xl:py-14">
-          <AppIcon app={app} size={64} className="@xl:scale-[1.6]" />
+          <div className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 group-hover:scale-[1.06] group-hover:-rotate-[2deg]">
+            <AppIcon app={app} size={64} className="@xl:scale-[1.6]" />
+          </div>
           <span className="rounded-full bg-(--accent-soft) px-3 py-1 text-[12px] font-medium text-(--accent) @xl:hidden">
             {app.category}
           </span>
@@ -31,7 +33,7 @@ export default function AppCard({ app, headingLevel = 'h3', showBadge = true, sh
         <div className="flex flex-1 flex-col @xl:order-1">
           <p className="mb-2 hidden text-[13px] font-medium tracking-wide text-(--accent) uppercase @xl:block">{app.category}</p>
           <H className="text-[22px] leading-tight font-semibold tracking-[-0.02em] text-ink @xl:text-[32px]">
-            <Link href={app.href} className="hover:underline hover:decoration-line-strong hover:underline-offset-4">
+            <Link href={app.href} className="transition-colors duration-200 hover:text-(--accent)">
               {app.name}
             </Link>
             <span className="mt-1 block text-[14px] font-medium tracking-normal text-ink-muted @xl:text-[15px]">{app.short}</span>
@@ -41,7 +43,10 @@ export default function AppCard({ app, headingLevel = 'h3', showBadge = true, sh
 
           <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${app.name} principles`}>
             {['No ads', 'No account', 'On-device'].map((t) => (
-              <li key={t} className="rounded-full border border-line px-2.5 py-1 text-[12px] font-medium text-ink-soft">
+              <li
+                key={t}
+                className="rounded-full border border-line px-2.5 py-1 text-[12px] font-medium text-ink-soft transition-colors duration-200 group-hover:border-line-strong"
+              >
                 {t}
               </li>
             ))}
@@ -61,7 +66,7 @@ export default function AppCard({ app, headingLevel = 'h3', showBadge = true, sh
               {showBadge && <AppStoreBadge href={app.appStoreUrl} appName={app.name} />}
               <Link href={app.href} className="inline-flex items-center gap-1.5 text-[15px] font-medium text-(--accent)">
                 Learn more<span className="sr-only"> about {app.name}</span>
-                <ArrowRightIcon width={16} height={16} className="transition-transform group-hover:translate-x-0.5" />
+                <ArrowRightIcon width={16} height={16} className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
               </Link>
             </div>
           </div>

@@ -11,7 +11,7 @@ export const costPerWearCalculator: ToolContent = {
     title: 'Cost Per Wear Calculator: Is It Worth It? | ClosetCraft',
     description:
       'Free cost per wear calculator. Enter what you paid, how often you wear it, and how long you will keep it to see the real cost of each piece. Compare items side by side.',
-    canonical: `https://kanso.studio/tools/${SLUG}`,
+    canonical: `https://helpfulbench.com/tools/${SLUG}`,
   },
   breadcrumb: [
     { label: 'Home', href: '/' },

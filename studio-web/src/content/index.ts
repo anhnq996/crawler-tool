@@ -34,5 +34,4 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
   'free-trial-end-date': freeTrialEndDate,
 }
 
-export { BLOG_ARTICLES } from './blog'
 export { PRIVACY_DOCS, SUPPORT_DOCS } from './legal'

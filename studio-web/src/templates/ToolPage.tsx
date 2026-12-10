@@ -46,7 +46,7 @@ export default function ToolPage({ content: c }: { content: ToolContent }) {
       operatingSystem: 'Any (web browser)',
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      publisher: { '@type': 'Organization', name: 'Kanso Studio' },
+      publisher: { '@type': 'Organization', name: 'HelpfulBench' },
     },
     {
       '@context': 'https://schema.org',

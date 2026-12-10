@@ -5,11 +5,12 @@ export default function Logo({ className = '', tone = 'ink' }: Props) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${color} ${className}`}>
       <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden>
-        <path d="M25.5 9.2A12 12 0 1028 18" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
-        <circle cx="26.2" cy="12.6" r="2.4" fill="#1D4ED8" />
+        <rect x="4" y="9" width="24" height="5" rx="2.5" stroke="currentColor" strokeWidth="2.4" />
+        <path d="M9 14v10M23 14v10M6 24h6M20 24h6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+        <circle cx="25.5" cy="6.5" r="2.5" fill="#1D4ED8" />
       </svg>
       <span className="text-[17px] font-semibold tracking-[-0.02em]">
-        Kanso <span className="font-normal opacity-60">Studio</span>
+        Helpful<span className="font-normal opacity-65">Bench</span>
       </span>
     </span>
   )

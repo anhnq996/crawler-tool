@@ -6,7 +6,7 @@ export type Crumb = { label: string; href: string }
 type Props = { items: Crumb[]; siteUrl?: string; className?: string }
 
 /** Visible breadcrumb + BreadcrumbList JSON-LD. Last item is the current page. */
-export default function Breadcrumb({ items, siteUrl = 'https://kanso.studio', className = '' }: Props) {
+export default function Breadcrumb({ items, siteUrl = 'https://helpfulbench.com', className = '' }: Props) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

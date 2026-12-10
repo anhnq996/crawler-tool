@@ -8,9 +8,9 @@ import Logo from '@/components/Logo'
 import { APPS } from '@/components/data'
 
 export const metadata: Metadata = {
-  title: 'Press Kit — Kanso Studio',
+  title: 'Press Kit — HelpfulBench',
   description:
-    'Studio boilerplate, app fact sheets, pricing details, and visual identity tokens for journalists and reviewers covering Kanso Studio.',
+    'Studio boilerplate, app fact sheets, pricing details, and visual identity tokens for journalists and reviewers covering HelpfulBench.',
   alternates: { canonical: '/press' },
 }
 
@@ -34,8 +34,8 @@ export default function PressPage() {
           </h1>
           <p className="mt-5 text-[18px] leading-relaxed text-ink-soft">
             Everything journalists, newsletters, and reviewers need to cover PulseLog, ClosetCraft, and Kanso. Email{' '}
-            <a href="mailto:press@kanso.studio" className="font-medium text-ink underline decoration-line-strong underline-offset-4">
-              press@kanso.studio
+            <a href="mailto:press@helpfulbench.com" className="font-medium text-ink underline decoration-line-strong underline-offset-4">
+              press@helpfulbench.com
             </a>{' '}
             for App Store promo codes or screenshots.
           </p>
@@ -46,7 +46,7 @@ export default function PressPage() {
             Studio boilerplate
           </h2>
           <p className="mt-3 max-w-[780px] text-[16px] leading-relaxed text-ink-soft">
-            Kanso Studio is an independent, self-funded iOS app studio building calm everyday utilities with zero ads, zero required accounts, and 100% on-device data storage. Its lineup includes PulseLog (blood pressure diary), ClosetCraft (private digital closet &amp; outfit planner), and Kanso (subscription &amp; free-trial tracker). Every app offers a practical free tier alongside a pay-once Lifetime Pro upgrade with Family Sharing.
+            HelpfulBench is an independent, self-funded iOS app studio building calm everyday utilities with zero ads, zero required accounts, and 100% on-device data storage. Its lineup includes PulseLog (blood pressure diary), ClosetCraft (private digital closet &amp; outfit planner), and Kanso (subscription &amp; free-trial tracker). Every app offers a practical free tier alongside a pay-once Lifetime Pro upgrade with Family Sharing.
           </p>
         </section>
 
@@ -93,7 +93,7 @@ export default function PressPage() {
             <div className="flex flex-col justify-between rounded-[24px] bg-white p-6 ring-1 ring-line">
               <Logo />
               <div className="mt-6">
-                <p className="text-[14px] font-semibold text-ink">Kanso Studio Wordmark</p>
+                <p className="text-[14px] font-semibold text-ink">HelpfulBench Wordmark</p>
                 <p className="font-mono text-[12px] text-ink-muted">Ink #0F172A · Canvas #F6F8FB</p>
               </div>
             </div>
