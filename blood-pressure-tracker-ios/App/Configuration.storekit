@@ -1,0 +1,122 @@
+{
+  "identifier" : "B8C4E9A1-7F20-4B18-9A55-2E8C7D1F4B22",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "12.99",
+      "familyShareable" : true,
+      "internalID" : "PLS00001",
+      "localizations" : [
+        {
+          "description" : "Unlock printable Doctor PDF Reports, unlimited full history & JSON backup, Monitor Camera OCR, Apple Health sync, Multi-Profile tracking, and Widgets forever with one purchase.",
+          "displayName" : "PulseLog Pro Lifetime",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "pro_lifetime_v1",
+      "referenceName" : "Pro Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "200000001",
+    "_developerTeamID" : "9S62582432",
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Load Products"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Purchase"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Verification"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Store Sync"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Subscription Status"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Transaction"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Manage Subscriptions Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Refund Request Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Offer Code Redeem Sheet"
+      }
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "PLSGRP01",
+      "localizations" : [
+        {
+          "customAppName" : "PulseLog",
+          "description" : "Doctor PDF Reports, unlimited history, Monitor Camera OCR, Apple Health sync, Multi-Profile, and Widgets.",
+          "displayName" : "Pro",
+          "locale" : "en_US"
+        }
+      ],
+      "name" : "Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "6.99",
+          "familyShareable" : true,
+          "groupNumber" : 1,
+          "internalID" : "PLS00002",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Full access to PulseLog Pro billed annually.",
+              "displayName" : "PulseLog Pro Annual",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "pro_annual_v1",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Pro Annual",
+          "subscriptionGroupID" : "PLSGRP01",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

@@ -1,0 +1,61 @@
+import Foundation
+
+public enum AppConstants {
+    public static let appDisplayName = "PulseLog"
+    public static let bundleID = "com.paktool.bptracker"
+    public static let widgetBundleID = "com.paktool.bptracker.widgets"
+    public static let testBundleID = "com.paktool.bptracker.tests"
+    public static let appGroupID = "group.com.paktool.bptracker"
+    public static let iCloudContainerID = "iCloud.com.paktool.bptracker"
+    public static let urlScheme = "pulselog"
+
+    // MARK: - StoreKit 2 Product Identifiers
+    public static let lifetimeProductID = "pro_lifetime_v1"
+    public static let annualProductID = "pro_annual_v1"
+    public static let allProductIDs: [String] = [lifetimeProductID, annualProductID]
+
+    // MARK: - Free Tier Limits
+    public static let freeHistoryDays = 30
+    public static let freeProfileLimit = 1
+    public static let freeOCRScanLimit = 1
+
+    // MARK: - Physiological Bounds (mmHg & bpm)
+    public static let minSystolic = 50
+    public static let maxSystolic = 300
+    public static let minDiastolic = 30
+    public static let maxDiastolic = 200
+    public static let minPulse = 30
+    public static let maxPulse = 250
+
+    // MARK: - External & Legal URLs
+    public static let appleSubscriptionsManageURL = URL(string: "https://apps.apple.com/account/subscriptions")!
+    public static let appleStandardEULAURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
+    public static let privacyPolicyURL = URL(string: "https://pulselog.app/privacy")!
+    public static let ahaGuidelinesURL = URL(string: "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings")!
+    public static let supportEmail = "support@pulselog.app"
+
+    // MARK: - Deep Links
+    public static var deepLinkLogURL: URL {
+        URL(string: "\(urlScheme)://log")!
+    }
+
+    public static var deepLinkScanURL: URL {
+        URL(string: "\(urlScheme)://scan")!
+    }
+
+    public static var deepLinkTrendsURL: URL {
+        URL(string: "\(urlScheme)://trends")!
+    }
+
+    public static var deepLinkHistoryURL: URL {
+        URL(string: "\(urlScheme)://history")!
+    }
+
+    public static var deepLinkPaywallURL: URL {
+        URL(string: "\(urlScheme)://paywall")!
+    }
+
+    public static func deepLinkReadingURL(for readingID: UUID) -> URL {
+        URL(string: "\(urlScheme)://reading/\(readingID.uuidString)")!
+    }
+}

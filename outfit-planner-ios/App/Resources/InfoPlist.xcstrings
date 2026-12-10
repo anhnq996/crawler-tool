@@ -1,0 +1,60 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Home screen display name for ClosetCraft",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription" : {
+      "comment" : "Camera permission prompt for photographing garments and on-device cutout",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft uses your camera to photograph garments and remove backgrounds privately on your device. Photos are never uploaded."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft chỉ dùng camera để chụp trang phục và tách nền trực tiếp trên thiết bị. Ảnh không bao giờ được tải lên máy chủ."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription" : {
+      "comment" : "Photo library permission prompt for importing garment photos",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft accesses your selected photos to add garments to your local digital closet. Your library is never scanned or uploaded."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ClosetCraft chỉ truy cập ảnh bạn chọn để thêm trang phục vào tủ đồ trên thiết bị. Thư viện ảnh của bạn không bao giờ bị quét hay tải lên."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

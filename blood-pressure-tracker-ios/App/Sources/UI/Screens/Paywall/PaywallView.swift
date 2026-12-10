@@ -1,0 +1,395 @@
+import SwiftUI
+
+/// Honest, App Store Guideline 3.1.1 / 3.1.2 compliant native StoreKit 2 paywall.
+/// Highlights Pay-Once Lifetime ($12.99) alongside optional Annual ($6.99/yr) with zero dark patterns,
+/// full Free vs Pro table, Apple ID trust note, Restore Purchases, EULA, and Privacy Policy.
+struct PaywallView: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
+    @Environment(BPStoreManager.self) private var storeManager
+
+    @State private var selectedPackageID: String = ""
+    @State private var isPurchasing = false
+    @State private var isRestoring = false
+    @State private var statusBanner: String? = nil
+    @State private var showPrivacySheet = false
+    @State private var showEULASafari = false
+
+    private var selectedPackage: BPPaywallPackage? {
+        storeManager.packages.first { $0.id == selectedPackageID }
+            ?? storeManager.packages.first(where: \.isLifetime)
+            ?? storeManager.packages.first
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 0) {
+                ScrollView {
+                    VStack(spacing: 20) {
+                        headerSection
+                        packageCardsSection
+                        noAccountTrustNote
+                        comparisonSection
+                        legalLinksSection
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.top, 8)
+                    .padding(.bottom, 24)
+                }
+                .scrollIndicators(.hidden)
+
+                stickyPurchaseFooter
+            }
+            .background(ThemeColors.bgPrimary.ignoresSafeArea())
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button {
+                        dismiss()
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .font(.title3)
+                            .foregroundStyle(ThemeColors.textTertiary)
+                    }
+                    .accessibilityLabel(L10n.tr("Close", locale: locale))
+                }
+
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(L10n.tr("Restore Purchases", locale: locale)) {
+                        Task { await handleRestore() }
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .disabled(isPurchasing || isRestoring)
+                }
+            }
+            .task {
+                await storeManager.loadProducts()
+                if selectedPackageID.isEmpty {
+                    selectedPackageID = storeManager.packages.first(where: \.isLifetime)?.id
+                        ?? storeManager.packages.first?.id
+                        ?? ""
+                }
+            }
+            .sheet(isPresented: $showPrivacySheet) {
+                PrivacyMedicalNoticeSheet()
+                    .environment(\.locale, locale)
+            }
+            .sheet(isPresented: $showEULASafari) {
+                SafariView(url: AppConstants.appleStandardEULAURL)
+                    .ignoresSafeArea()
+            }
+        }
+    }
+
+    // MARK: - Header
+
+    private var headerSection: some View {
+        VStack(spacing: 12) {
+            ZStack {
+                Circle()
+                    .fill(
+                        LinearGradient(
+                            colors: [ThemeColors.brandPrimary.opacity(0.18), ThemeColors.proGold.opacity(0.18)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .frame(width: 72, height: 72)
+                Image(systemName: "crown.fill")
+                    .font(.system(size: 32, weight: .bold))
+                    .foregroundStyle(ThemeColors.proGold)
+            }
+
+            Text(L10n.tr("Pay Once. Own It Forever.", locale: locale))
+                .font(.system(size: 26, weight: .bold, design: .rounded))
+                .multilineTextAlignment(.center)
+                .foregroundStyle(ThemeColors.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Text(L10n.tr("Zero ads. Zero accounts. Honest pricing for lifelong heart health.", locale: locale))
+                .font(.subheadline)
+                .multilineTextAlignment(.center)
+                .foregroundStyle(ThemeColors.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    // MARK: - Packages
+
+    private var packageCardsSection: some View {
+        VStack(spacing: 12) {
+            if storeManager.isPro {
+                HStack(spacing: 12) {
+                    Image(systemName: "checkmark.seal.fill")
+                        .font(.title2)
+                        .foregroundStyle(ThemeColors.bpNormal)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L10n.tr("Pro Active", locale: locale))
+                            .font(.headline)
+                            .foregroundStyle(ThemeColors.bpNormal)
+                        Text(L10n.tr("Thank you for supporting private, ad-free health software.", locale: locale))
+                            .font(.caption)
+                            .foregroundStyle(ThemeColors.textSecondary)
+                    }
+                    Spacer()
+                }
+                .pulseCard(
+                    padding: 16,
+                    cornerRadius: 16,
+                    fill: ThemeColors.bpNormalBg,
+                    border: ThemeColors.bpNormal.opacity(0.32),
+                    showsShadow: false
+                )
+            } else {
+                ForEach(storeManager.packages) { pkg in
+                    packageRow(pkg)
+                }
+            }
+
+            if let errorMsg = statusBanner ?? storeManager.errorMessage {
+                Text(errorMsg)
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(ThemeColors.bpStage1)
+                    .multilineTextAlignment(.center)
+            }
+        }
+    }
+
+    private func packageRow(_ pkg: BPPaywallPackage) -> some View {
+        let isSelected = selectedPackage?.id == pkg.id
+        return Button {
+            HapticEngine.selection()
+            selectedPackageID = pkg.id
+        } label: {
+            VStack(alignment: .leading, spacing: 8) {
+                if pkg.isLifetime {
+                    Text(pkg.badgeText ?? L10n.tr("Best Value · Pay Once", locale: locale))
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(ThemeColors.proGold)
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 3.5)
+                        .background(Capsule().fill(ThemeColors.proGoldBg))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.85)
+                }
+
+                HStack(alignment: .center, spacing: 10) {
+                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                        .font(.title3)
+                        .foregroundStyle(isSelected ? ThemeColors.brandPrimary : ThemeColors.textTertiary)
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(pkg.localizedTitle)
+                            .font(.headline)
+                            .foregroundStyle(ThemeColors.textPrimary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.85)
+
+                        Text(pkg.localizedSubtitle)
+                            .font(.caption)
+                            .foregroundStyle(ThemeColors.textSecondary)
+                            .lineLimit(2)
+                    }
+
+                    Spacer(minLength: 8)
+
+                    Text(pkg.localizedPriceString)
+                        .font(.system(.title3, design: .rounded).weight(.bold))
+                        .monospacedDigit()
+                        .foregroundStyle(ThemeColors.textPrimary)
+                        .layoutPriority(1)
+                }
+            }
+            .padding(16)
+            .background(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(isSelected ? ThemeColors.brandTint : ThemeColors.bgElevated)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 18, style: .continuous)
+                            .strokeBorder(
+                                isSelected ? ThemeColors.brandPrimary : ThemeColors.hairlineBorder,
+                                lineWidth: isSelected ? 2 : 1
+                            )
+                    )
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PulseCardPressStyle())
+    }
+
+    // MARK: - Apple ID Trust Note
+
+    private var noAccountTrustNote: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "person.crop.circle.badge.checkmark")
+                .font(.headline)
+                .foregroundStyle(ThemeColors.bpNormal)
+                .padding(.top, 1)
+
+            Text(L10n.tr("No account required. Pro is securely linked to your Apple ID — tap Restore Purchases anytime on any device.", locale: locale))
+                .font(.caption.weight(.medium))
+                .foregroundStyle(ThemeColors.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Spacer(minLength: 0)
+        }
+        .padding(13)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(ThemeColors.bpNormalBg)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .strokeBorder(ThemeColors.bpNormal.opacity(0.24), lineWidth: 1)
+                )
+        )
+    }
+
+    // MARK: - Transparent Free vs Pro Comparison Table
+
+    private var comparisonSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text(L10n.tr("PulseLog Pro", locale: locale))
+                    .font(PulseTypography.cardTitle)
+                    .foregroundStyle(ThemeColors.textPrimary)
+                Spacer()
+                Text(L10n.tr("Free", locale: locale))
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(ThemeColors.textTertiary)
+                    .frame(width: 58, alignment: .center)
+                Text(L10n.tr("Pro", locale: locale))
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(ThemeColors.brandPrimary)
+                    .frame(width: 58, alignment: .center)
+            }
+
+            Divider().overlay(ThemeColors.hairlineBorder)
+
+            comparisonRow(feature: L10n.tr("Unlimited manual logging", locale: locale), free: "✓", pro: "✓")
+            comparisonRow(feature: L10n.tr("AHA / ACC classification & 30-day trends", locale: locale), free: "✓", pro: "✓")
+            comparisonRow(feature: L10n.tr("Home & Lock Screen Widgets", locale: locale), free: "✓", pro: "✓")
+            comparisonRow(feature: L10n.tr("Printable Doctor PDF Report", locale: locale), free: "—", pro: "✓")
+            comparisonRow(feature: L10n.tr("Unlimited BP Monitor Camera OCR", locale: locale), free: "1", pro: "✓")
+            comparisonRow(feature: L10n.tr("Apple Health two-way sync", locale: locale), free: "—", pro: "✓")
+            comparisonRow(feature: L10n.tr("Multi-Profile (Self, Mom, Dad)", locale: locale), free: "1", pro: "✓")
+            comparisonRow(feature: L10n.tr("Full history & JSON Backup / Restore", locale: locale), free: L10n.tr("30D", locale: locale), pro: "✓")
+        }
+        .pulseCard(padding: 16, cornerRadius: 18)
+    }
+
+    private func comparisonRow(feature: String, free: String, pro: String) -> some View {
+        HStack(spacing: 8) {
+            Text(feature)
+                .font(.caption.weight(.medium))
+                .foregroundStyle(ThemeColors.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 4)
+            Text(free)
+                .font(.caption.weight(.medium))
+                .foregroundStyle(ThemeColors.textSecondary)
+                .frame(width: 58, alignment: .center)
+                .minimumScaleFactor(0.8)
+            Text(pro)
+                .font(.caption.weight(.bold))
+                .foregroundStyle(ThemeColors.brandPrimary)
+                .frame(width: 58, alignment: .center)
+                .minimumScaleFactor(0.8)
+        }
+    }
+
+    // MARK: - Legal & Restore Links
+
+    private var legalLinksSection: some View {
+        VStack(spacing: 10) {
+            if let pkg = selectedPackage, !pkg.isLifetime {
+                Text(L10n.tr("Annual plan renews automatically unless canceled at least 24 hours before the end of the current period in Apple Account Settings.", locale: locale))
+                    .font(.caption2)
+                    .foregroundStyle(ThemeColors.textTertiary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text(L10n.tr("One-time purchase · Family Sharing included", locale: locale))
+                    .font(.caption2)
+                    .foregroundStyle(ThemeColors.textTertiary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            HStack(spacing: 14) {
+                Button(L10n.tr("Restore Purchases", locale: locale)) {
+                    Task { await handleRestore() }
+                }
+                Text("·").foregroundStyle(ThemeColors.textTertiary)
+                Button(L10n.tr("Terms of Use", locale: locale)) {
+                    showEULASafari = true
+                }
+                Text("·").foregroundStyle(ThemeColors.textTertiary)
+                Button(L10n.tr("Privacy Policy", locale: locale)) {
+                    showPrivacySheet = true
+                }
+            }
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(ThemeColors.textSecondary)
+        }
+    }
+
+    // MARK: - Sticky Purchase Footer
+
+    private var stickyPurchaseFooter: some View {
+        GlassChromeBar {
+            if storeManager.isPro {
+                Button(L10n.tr("Done", locale: locale)) {
+                    dismiss()
+                }
+                .buttonStyle(PulsePrimaryButtonStyle(backgroundColor: ThemeColors.bpNormal))
+            } else if let pkg = selectedPackage {
+                Button {
+                    Task { await handlePurchase(pkg) }
+                } label: {
+                    if isPurchasing {
+                        ProgressView().tint(.white)
+                    } else {
+                        Text("\(pkg.localizedTitle) · \(pkg.localizedPriceString)")
+                    }
+                }
+                .buttonStyle(PulsePrimaryButtonStyle())
+                .disabled(isPurchasing || isRestoring)
+            } else {
+                Button(L10n.tr("Continue", locale: locale)) {
+                    Task { await storeManager.loadProducts() }
+                }
+                .buttonStyle(PulsePrimaryButtonStyle())
+            }
+        }
+    }
+
+    private func handlePurchase(_ package: BPPaywallPackage) async {
+        statusBanner = nil
+        isPurchasing = true
+        defer { isPurchasing = false }
+
+        let succeeded = await storeManager.purchase(package)
+        if succeeded {
+            HapticEngine.success()
+            dismiss()
+        } else if let err = storeManager.errorMessage {
+            statusBanner = err
+        }
+    }
+
+    private func handleRestore() async {
+        statusBanner = nil
+        isRestoring = true
+        defer { isRestoring = false }
+
+        let restored = await storeManager.restorePurchases()
+        if restored {
+            HapticEngine.success()
+            dismiss()
+        } else {
+            statusBanner = storeManager.errorMessage
+                ?? L10n.tr("No previous Pro purchases were found for this Apple Account.", locale: locale)
+        }
+    }
+}

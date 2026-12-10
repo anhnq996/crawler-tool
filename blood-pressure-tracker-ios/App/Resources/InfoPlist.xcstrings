@@ -1,0 +1,78 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Home screen display name for PulseLog",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PulseLog"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PulseLog"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription" : {
+      "comment" : "Camera permission for on-device BP monitor screen OCR",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PulseLog uses your camera on-device to scan numbers from your blood pressure monitor screen. PulseLog does not measure blood pressure with the camera, and images never leave your device."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PulseLog chỉ dùng camera trên thiết bị để quét chỉ số từ màn hình máy đo huyết áp. Ứng dụng không đo huyết áp bằng camera và hình ảnh không bao giờ rời khỏi máy của bạn."
+          }
+        }
+      }
+    },
+    "NSHealthShareUsageDescription" : {
+      "comment" : "HealthKit read permission for blood pressure and heart rate history",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PulseLog reads your blood pressure and heart rate readings from Apple Health so your history stays organized in one private place on your device."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PulseLog đọc các chỉ số huyết áp và nhịp tim từ Apple Health để tổng hợp lịch sử riêng tư ngay trên thiết bị của bạn."
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription" : {
+      "comment" : "HealthKit write permission for saving logged readings",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PulseLog saves the blood pressure and pulse readings you log into Apple Health when Health sync is enabled."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PulseLog lưu các lần đo huyết áp và nhịp tim bạn nhập vào Apple Health khi bật đồng bộ Sức khỏe."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
