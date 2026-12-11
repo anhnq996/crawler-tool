@@ -2,9 +2,9 @@ import SwiftData
 import SwiftUI
 import UserNotifications
 
-/// Handles foreground notification presentation (so "Send Test Notification" and local alerts
-/// appear as banners while Kanso is open) and routes tapped notifications via AppRouter.
-private final class KansoNotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
+/// Handles foreground notification presentation (so local renewal and trial alerts
+/// appear as banners while SubWard is open) and routes tapped notifications via AppRouter.
+private final class SubWardNotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
     weak var router: AppRouter?
 
     func userNotificationCenter(
@@ -35,7 +35,7 @@ struct SubscriptionTrackerApp: App {
     @State private var preferences = AppPreferences.shared
     @State private var router: AppRouter
     @State private var revenueCat = RevenueCatManager.shared
-    private let notificationDelegate: KansoNotificationDelegate
+    private let notificationDelegate: SubWardNotificationDelegate
 
     let modelContainer: ModelContainer
 
@@ -44,6 +44,7 @@ struct SubscriptionTrackerApp: App {
     private let shouldSkipOnboarding: Bool
 
     init() {
+        #if DEBUG
         let args = ProcessInfo.processInfo.arguments
         let skipOnboarding = args.contains("-uitest-skip-onboarding")
         let seedDemoData = args.contains("-uitest-demo-data")
@@ -56,6 +57,11 @@ struct SubscriptionTrackerApp: App {
         } else {
             parsedScreen = nil
         }
+        #else
+        let skipOnboarding = false
+        let seedDemoData = false
+        let parsedScreen: String? = nil
+        #endif
 
         self.shouldSkipOnboarding = skipOnboarding
         self.shouldSeedDemoData = seedDemoData
@@ -63,20 +69,25 @@ struct SubscriptionTrackerApp: App {
 
         // Set initial Tab synchronously before MainTabView mounts (required on iOS 26 TabView)
         let initialTab: AppRouter.Tab
+        #if DEBUG
         switch parsedScreen {
         case "calendar": initialTab = .calendar
         case "insights": initialTab = .insights
         case "settings": initialTab = .settings
         default: initialTab = .radar
         }
+        #else
+        initialTab = .radar
+        #endif
         let initialRouter = AppRouter(initialTab: initialTab)
         _router = State(initialValue: initialRouter)
 
-        let delegate = KansoNotificationDelegate()
+        let delegate = SubWardNotificationDelegate()
         delegate.router = initialRouter
         self.notificationDelegate = delegate
         UNUserNotificationCenter.current().delegate = delegate
 
+        #if DEBUG
         if skipOnboarding {
             AppPreferences.shared.hasCompletedOnboarding = true
         }
@@ -85,14 +96,17 @@ struct SubscriptionTrackerApp: App {
            CurrencyConverter.currencyInfo(for: localeCurrency) != nil {
             AppPreferences.shared.baseCurrencyCode = localeCurrency
         }
+        #endif
 
         // Configure RevenueCat safely (strict placeholder guard lives inside RevenueCatManager)
         RevenueCatManager.shared.configureIfNeeded()
+        #if DEBUG
         if enablePro {
             RevenueCatManager.shared.applyUITestProOverride(true)
         } else if forceFree || parsedScreen == "paywall" {
             RevenueCatManager.shared.applyUITestProOverride(false)
         }
+        #endif
 
         do {
             let schema = Schema([SubscriptionItem.self])
@@ -154,7 +168,7 @@ private struct RootContainerView: View {
             await applyLaunchConfigurationIfNeeded()
             await revenueCat.loadOfferings()
             let currentItems = (try? modelContext.fetch(FetchDescriptor<SubscriptionItem>())) ?? items
-            KansoSyncService.syncAll(
+            SubWardSyncService.syncAll(
                 items: currentItems,
                 preferences: preferences,
                 isPro: revenueCat.isPro,
@@ -163,7 +177,7 @@ private struct RootContainerView: View {
         }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active {
-                KansoSyncService.syncAll(
+                SubWardSyncService.syncAll(
                     items: items,
                     preferences: preferences,
                     isPro: revenueCat.isPro,
@@ -173,7 +187,7 @@ private struct RootContainerView: View {
         }
         .onChange(of: preferences.selectedLanguageCode) { _, _ in
             revenueCat.refreshLocalizedCopy()
-            KansoSyncService.syncAll(
+            SubWardSyncService.syncAll(
                 items: items,
                 preferences: preferences,
                 isPro: revenueCat.isPro,
@@ -183,6 +197,7 @@ private struct RootContainerView: View {
     }
 
     private func applyLaunchConfigurationIfNeeded() async {
+        #if DEBUG
         guard !didApplyLaunchSetup else { return }
         didApplyLaunchSetup = true
 
@@ -218,5 +233,6 @@ private struct RootContainerView: View {
         default:
             break
         }
+        #endif
     }
 }

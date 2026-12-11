@@ -21,6 +21,7 @@ final class ExportServiceTests: XCTestCase {
         XCTAssertTrue(csv.contains("\"'+Shared with family\nLine 2\""))
 
         let url = try ExportService.writeCSVFile(items: [item], baseCurrency: "USD")
+        XCTAssertTrue(url.lastPathComponent.hasPrefix("SubWard-Subscriptions-"))
         let readBack = try String(contentsOf: url, encoding: .utf8)
         XCTAssertEqual(readBack, csv)
     }
@@ -68,6 +69,7 @@ final class ExportServiceTests: XCTestCase {
         XCTAssertEqual(sanitized[0].id, original.id)
 
         let fileURL = try ExportService.writeJSONFile(items: [original], baseCurrency: "USD")
+        XCTAssertTrue(fileURL.lastPathComponent.hasPrefix("SubWard-Backup-"))
         let fileData = try Data(contentsOf: fileURL)
         let fromDisk = try ExportService.decodeJSONBackup(fileData)
         XCTAssertEqual(fromDisk.count, 1)
@@ -135,12 +137,13 @@ final class ExportServiceTests: XCTestCase {
         let doc = try XCTUnwrap(PDFDocument(data: pdfData))
         XCTAssertGreaterThanOrEqual(doc.pageCount, 2)
         let fullText = doc.string ?? ""
-        XCTAssertTrue(fullText.contains("Kanso"))
+        XCTAssertTrue(fullText.contains("SubWard"))
         XCTAssertTrue(fullText.contains("Service 1"))
         XCTAssertTrue(fullText.contains("Canceled Audible"))
 
         // Verify disk write
         let url = try ExportService.writePDFFile(items: Array(items.prefix(3)), baseCurrency: "USD")
+        XCTAssertTrue(url.lastPathComponent.hasPrefix("SubWard-Report-"))
         XCTAssertEqual(url.pathExtension, "pdf")
         let diskData = try Data(contentsOf: url)
         let diskDoc = try XCTUnwrap(PDFDocument(data: diskData))
@@ -224,6 +227,7 @@ final class ExportServiceTests: XCTestCase {
 
         // Verify disk write
         let url = try ExportService.writeXLSXFile(items: [active, trial], baseCurrency: "USD")
+        XCTAssertTrue(url.lastPathComponent.hasPrefix("SubWard-Subscriptions-"))
         XCTAssertEqual(url.pathExtension, "xlsx")
         let diskData = try Data(contentsOf: url)
         XCTAssertEqual(Array(diskData.prefix(2)), [0x50, 0x4B])

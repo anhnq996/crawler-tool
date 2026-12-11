@@ -160,7 +160,7 @@ struct QuickAddSheetView: View {
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("Allow camera access for Kanso in iOS Settings to scan receipts directly, or choose a screenshot from Photos.")
+                Text("Allow camera access for SubWard in iOS Settings to scan receipts directly, or choose a screenshot from Photos.")
             }
             .onChange(of: selectedPhotoItem) { _, newItem in
                 guard let newItem else { return }
@@ -278,9 +278,9 @@ struct QuickAddSheetView: View {
                             .font(.caption.weight(.bold))
                             .foregroundStyle(ThemeColors.textTertiary)
                     }
-                    .kansoCard(padding: 12, cornerRadius: 14)
+                    .subWardCard(padding: 12, cornerRadius: 14)
                 }
-                .buttonStyle(KansoCardPressStyle())
+                .buttonStyle(SubWardCardPressStyle())
 
                 // Service List
                 LazyVStack(spacing: 8) {
@@ -323,9 +323,9 @@ struct QuickAddSheetView: View {
                                     .font(.caption.weight(.semibold))
                                     .foregroundStyle(ThemeColors.textTertiary)
                             }
-                            .kansoCard(padding: 12, cornerRadius: 14, showsShadow: false)
+                            .subWardCard(padding: 12, cornerRadius: 14, showsShadow: false)
                         }
-                        .buttonStyle(KansoCardPressStyle())
+                        .buttonStyle(SubWardCardPressStyle())
                     }
                 }
             }
@@ -382,7 +382,7 @@ struct QuickAddSheetView: View {
                         .foregroundStyle(ThemeColors.textPrimary)
                         .multilineTextAlignment(.center)
 
-                    Text("Pick a receipt photo or a screenshot of iOS Settings → Apple Account → Subscriptions. Kanso extracts names, prices, and renewal dates automatically.")
+                    Text("Pick a receipt photo or a screenshot of iOS Settings → Apple Account → Subscriptions. SubWard extracts names, prices, and renewal dates automatically.")
                         .font(.subheadline)
                         .foregroundStyle(ThemeColors.textSecondary)
                         .multilineTextAlignment(.center)
@@ -401,7 +401,7 @@ struct QuickAddSheetView: View {
                     .background(Capsule().fill(ThemeColors.urgencySafeBg))
                 }
                 .frame(maxWidth: .infinity)
-                .kansoCard(padding: 20, cornerRadius: 20)
+                .subWardCard(padding: 20, cornerRadius: 20)
 
                 // Quota status for Free users
                 if !revenueCat.isPro {
@@ -437,7 +437,7 @@ struct QuickAddSheetView: View {
                             .background(Capsule().fill(ThemeColors.brandPrimary))
                         }
                     }
-                    .kansoCard(padding: 14, cornerRadius: 16)
+                    .subWardCard(padding: 14, cornerRadius: 16)
                 }
 
                 // Error alert inline
@@ -451,7 +451,7 @@ struct QuickAddSheetView: View {
                             .fixedSize(horizontal: false, vertical: true)
                         Spacer()
                     }
-                    .kansoCard(
+                    .subWardCard(
                         padding: 14,
                         cornerRadius: 14,
                         fill: ThemeColors.urgencyWarningBg,
@@ -486,7 +486,7 @@ struct QuickAddSheetView: View {
                             } label: {
                                 Label("Scan with Camera", systemImage: "camera.fill")
                             }
-                            .buttonStyle(KansoSecondaryButtonStyle())
+                            .buttonStyle(SubWardSecondaryButtonStyle())
                             .disabled(isScanning)
                         }
                     } else {
@@ -496,7 +496,7 @@ struct QuickAddSheetView: View {
                         } label: {
                             Label("Unlock Unlimited Smart Scans", systemImage: "sparkles")
                         }
-                        .buttonStyle(KansoPrimaryButtonStyle())
+                        .buttonStyle(SubWardPrimaryButtonStyle())
                     }
                 }
 
@@ -527,23 +527,9 @@ struct QuickAddSheetView: View {
                             .font(.caption)
                             .foregroundStyle(ThemeColors.textSecondary)
                     }
-
-                    // Try interactive demo parser preview (great for testing & first-time discovery)
-                    Button {
-                        runSampleBulkScanPreview()
-                    } label: {
-                        HStack(spacing: 6) {
-                            Image(systemName: "wand.and.stars")
-                            Text("Preview Sample Apple Subscriptions Import")
-                        }
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(ThemeColors.brandPrimary)
-                        .padding(.top, 4)
-                    }
-                    .buttonStyle(.plain)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .kansoCard(padding: 16, cornerRadius: 16)
+                .subWardCard(padding: 16, cornerRadius: 16)
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 28)
@@ -651,40 +637,15 @@ struct QuickAddSheetView: View {
         }
     }
 
-    private func runSampleBulkScanPreview() {
-        HapticEngine.impact(.light)
-        let now = Date()
-        let cal = Calendar.current
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = "MMM d, yyyy"
-
-        let date1 = formatter.string(from: cal.date(byAdding: .day, value: 7, to: now) ?? now)
-        let date2 = formatter.string(from: cal.date(byAdding: .day, value: 13, to: now) ?? now)
-        let date3 = formatter.string(from: cal.date(byAdding: .day, value: 21, to: now) ?? now)
-
-        let sampleLines = [
-            "Subscriptions",
-            "ACTIVE",
-            "ChatGPT Plus",
-            "$20.00/month · Renews \(date1)",
-            "Spotify Premium",
-            "$11.99/month · Renews \(date2)",
-            "iCloud+ 200GB",
-            "$2.99/month · Renews \(date3)"
-        ]
-        let candidates = ReceiptParser.parse(
-            lines: sampleLines,
-            defaultCurrency: preferences.baseCurrencyCode,
-            referenceDate: now
-        )
-        handleParsedCandidates(candidates, recordUsage: false)
-    }
-
     private func handleParsedCandidates(_ candidates: [ParsedSubscriptionCandidate], recordUsage: Bool) {
         guard !candidates.isEmpty else {
             HapticEngine.warning()
             scanErrorMessage = L10n.tr("We couldn't detect a subscription amount or service name. Try cropping closer or use Custom entry.", locale: locale)
+            return
+        }
+
+        if !canAddMore && recordUsage {
+            showPaywall = true
             return
         }
 
@@ -731,6 +692,12 @@ struct QuickAddSheetView: View {
             item.iconSymbol = template?.iconSymbol ?? item.category.sfSymbol
             item.brandColorHex = template?.brandColorHex ?? item.category.accentHex
             item.cancelURLString = template?.manageURLString
+            if let paymentHint = candidate.paymentMethodHint, !paymentHint.isEmpty {
+                item.paymentMethodLabel = paymentHint
+            }
+            if let notesHint = candidate.notesHint, !notesHint.isEmpty {
+                item.notes = notesHint
+            }
             item.createdAt = now
             item.updatedAt = now
             modelContext.insert(item)
@@ -835,7 +802,7 @@ private struct BulkImportConfirmationSheet: View {
                                     VStack(alignment: .trailing, spacing: 2) {
                                         if let amount = candidate.amount {
                                             Text(CurrencyFormatting.format(amount, currencyCode: candidate.currencyCode, locale: locale))
-                                                .kansoRowPriceStyle()
+                                                .subWardRowPriceStyle()
                                                 .foregroundStyle(ThemeColors.textPrimary)
                                         }
                                         Text(candidate.billingCycle.shortSuffix)
@@ -860,12 +827,12 @@ private struct BulkImportConfirmationSheet: View {
                             Button("Unlock Unlimited Imports") {
                                 onUpgrade()
                             }
-                            .buttonStyle(KansoPrimaryButtonStyle(backgroundColor: ThemeColors.proGold))
+                            .buttonStyle(SubWardPrimaryButtonStyle(backgroundColor: ThemeColors.proGold))
                         } else {
                             Button("Import \(selectedCandidates.count) Subscriptions") {
                                 onImport(selectedCandidates)
                             }
-                            .buttonStyle(KansoPrimaryButtonStyle())
+                            .buttonStyle(SubWardPrimaryButtonStyle())
                             .disabled(selectedCandidates.isEmpty)
                         }
                     }

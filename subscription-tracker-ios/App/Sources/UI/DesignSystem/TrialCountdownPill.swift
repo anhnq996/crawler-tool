@@ -53,7 +53,7 @@ struct TrialCountdownPill: View {
             }
 
             Text(labelText)
-                .font(KansoTypography.microBadge)
+                .font(SubWardTypography.microBadge)
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)

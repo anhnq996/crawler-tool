@@ -27,7 +27,7 @@ public struct AppLanguageOption: Identifiable, Hashable, Sendable {
 
 public enum AppLanguages {
     public static let systemCode = "system"
-    public static let storageKey = "kanso.selectedLanguageCode"
+    public static let storageKey = "subward.selectedLanguageCode"
 
     public static let all: [AppLanguageOption] = [
         AppLanguageOption(code: systemCode, nativeName: "System Default", englishName: "System Default", flag: "🌐"),

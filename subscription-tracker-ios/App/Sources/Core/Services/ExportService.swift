@@ -89,7 +89,7 @@ public struct SubscriptionBackupDTO: Codable, Hashable, Sendable {
     }
 }
 
-public struct KansoBackupEnvelope: Codable, Sendable {
+public struct SubWardBackupEnvelope: Codable, Sendable {
     public let schemaVersion: Int
     public let exportedAt: Date
     public let baseCurrency: String
@@ -116,7 +116,7 @@ public enum ExportServiceError: Error, LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .invalidBackupFormat:
-            return L10n.tr("The selected file is not a valid Kanso JSON backup.")
+            return L10n.tr("The selected file is not a valid SubWard JSON backup.")
         }
     }
 }
@@ -192,7 +192,7 @@ public enum ExportService {
         overrides: [String: Decimal] = [:]
     ) throws -> URL {
         let csv = makeCSVString(items: items, baseCurrency: baseCurrency, overrides: overrides)
-        let filename = "Kanso-Subscriptions-\(fileDateStamp()).csv"
+        let filename = "SubWard-Subscriptions-\(fileDateStamp()).csv"
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(filename)
         try csv.write(to: url, atomically: true, encoding: .utf8)
         return url
@@ -205,7 +205,7 @@ public enum ExportService {
         baseCurrency: String
     ) throws -> Data {
         let dtos = items.map(SubscriptionBackupDTO.init(from:))
-        let envelope = KansoBackupEnvelope(
+        let envelope = SubWardBackupEnvelope(
             schemaVersion: 1,
             exportedAt: Date(),
             baseCurrency: baseCurrency.uppercased(),
@@ -222,7 +222,7 @@ public enum ExportService {
         baseCurrency: String
     ) throws -> URL {
         let data = try makeJSONData(items: items, baseCurrency: baseCurrency)
-        let filename = "Kanso-Backup-\(fileDateStamp()).json"
+        let filename = "SubWard-Backup-\(fileDateStamp()).json"
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(filename)
         try data.write(to: url, options: .atomic)
         return url
@@ -233,7 +233,7 @@ public enum ExportService {
         decoder.dateDecodingStrategy = .iso8601
 
         let rawItems: [SubscriptionBackupDTO]
-        if let envelope = try? decoder.decode(KansoBackupEnvelope.self, from: data) {
+        if let envelope = try? decoder.decode(SubWardBackupEnvelope.self, from: data) {
             rawItems = envelope.items
         } else if let bareArray = try? decoder.decode([SubscriptionBackupDTO].self, from: data) {
             rawItems = bareArray
@@ -341,7 +341,7 @@ public enum ExportService {
         let format = UIGraphicsPDFRendererFormat()
         format.documentInfo = [
             kCGPDFContextCreator as String: AppConstants.appDisplayName,
-            kCGPDFContextTitle as String: L10n.tr("Kanso Subscription Report", locale: locale)
+            kCGPDFContextTitle as String: L10n.tr("SubWard Subscription Report", locale: locale)
         ]
 
         let renderer = UIGraphicsPDFRenderer(bounds: pageRect, format: format)
@@ -359,7 +359,7 @@ public enum ExportService {
                 cgContext.strokePath()
                 cgContext.restoreGState()
 
-                let privacyText = L10n.tr("Generated on-device by Kanso · 100% private, no cloud upload.", locale: locale)
+                let privacyText = L10n.tr("Generated on-device by SubWard · 100% private, no cloud upload.", locale: locale)
                 let footerAttrs: [NSAttributedString.Key: Any] = [
                     .font: UIFont.systemFont(ofSize: 8.5, weight: .regular),
                     .foregroundColor: slateTertiary,
@@ -882,7 +882,7 @@ public enum ExportService {
         locale: Locale = L10n.activeLocale
     ) throws -> URL {
         let data = makePDFData(items: items, baseCurrency: baseCurrency, overrides: overrides, locale: locale)
-        let filename = "Kanso-Report-\(fileDateStamp()).pdf"
+        let filename = "SubWard-Report-\(fileDateStamp()).pdf"
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(filename)
         try data.write(to: url, options: .atomic)
         return url
@@ -1153,7 +1153,7 @@ public enum ExportService {
         locale: Locale = L10n.activeLocale
     ) throws -> URL {
         let data = makeXLSXData(items: items, baseCurrency: baseCurrency, overrides: overrides, locale: locale)
-        let filename = "Kanso-Subscriptions-\(fileDateStamp()).xlsx"
+        let filename = "SubWard-Subscriptions-\(fileDateStamp()).xlsx"
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(filename)
         try data.write(to: url, options: .atomic)
         return url

@@ -223,6 +223,7 @@ struct RadarDashboardView: View {
                         .padding(.horizontal, 16)
                         .padding(.top, 8)
                         .padding(.bottom, 32)
+                        .adaptiveReadableWidth()
                     }
                     .scrollIndicators(.hidden)
                     .scrollDismissesKeyboard(.interactively)
@@ -326,7 +327,7 @@ struct RadarDashboardView: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(ThemeColors.urgencyCritical)
                 Text("Trial Radar")
-                    .font(KansoTypography.sectionTitle)
+                    .font(SubWardTypography.sectionTitle)
                     .foregroundStyle(ThemeColors.textPrimary)
                 Spacer()
                 Text("\(urgentTrials.count)")
@@ -355,7 +356,7 @@ struct RadarDashboardView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text("Coming up next")
-                    .font(KansoTypography.sectionTitle)
+                    .font(SubWardTypography.sectionTitle)
                     .foregroundStyle(ThemeColors.textPrimary)
                 Spacer()
                 Button {
@@ -381,7 +382,7 @@ struct RadarDashboardView: View {
                         } label: {
                             UpcomingMiniCard(item: item)
                         }
-                        .buttonStyle(KansoCardPressStyle())
+                        .buttonStyle(SubWardCardPressStyle())
                     }
                 }
                 .padding(.vertical, 2)
@@ -396,7 +397,7 @@ struct RadarDashboardView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("Active & Trials")
-                    .font(KansoTypography.sectionTitle)
+                    .font(SubWardTypography.sectionTitle)
                     .foregroundStyle(ThemeColors.textPrimary)
 
                 Spacer()
@@ -464,7 +465,7 @@ struct RadarDashboardView: View {
                     .foregroundStyle(ThemeColors.brandPrimary)
                 }
                 .frame(maxWidth: .infinity)
-                .kansoCard(padding: 24)
+                .subWardCard(padding: 24)
             } else {
                 VStack(spacing: 10) {
                     ForEach(filteredItems) { item in
@@ -477,7 +478,7 @@ struct RadarDashboardView: View {
                                 fxOverrides: preferences.manualFXOverrides
                             )
                         }
-                        .buttonStyle(KansoCardPressStyle())
+                        .buttonStyle(SubWardCardPressStyle())
                         .contextMenu {
                             Button {
                                 cancelGuideItem = item
@@ -577,9 +578,9 @@ struct RadarDashboardView: View {
                         .font(.caption.weight(.bold))
                         .foregroundStyle(ThemeColors.textTertiary)
                 }
-                .kansoCard(padding: 14, cornerRadius: 16)
+                .subWardCard(padding: 14, cornerRadius: 16)
             }
-            .buttonStyle(KansoCardPressStyle())
+            .buttonStyle(SubWardCardPressStyle())
 
             if showCanceledSection {
                 VStack(spacing: 10) {
@@ -594,7 +595,7 @@ struct RadarDashboardView: View {
                             )
                             .opacity(0.85)
                         }
-                        .buttonStyle(KansoCardPressStyle())
+                        .buttonStyle(SubWardCardPressStyle())
                     }
                 }
             }
@@ -639,7 +640,7 @@ struct RadarDashboardView: View {
                     } label: {
                         Label("Add First Subscription", systemImage: "plus")
                     }
-                    .buttonStyle(KansoPrimaryButtonStyle())
+                    .buttonStyle(SubWardPrimaryButtonStyle())
 
                     Button {
                         HapticEngine.impact(.light)
@@ -648,22 +649,7 @@ struct RadarDashboardView: View {
                     } label: {
                         Label("Smart Scan Receipt", systemImage: "doc.viewfinder")
                     }
-                    .buttonStyle(KansoSecondaryButtonStyle())
-
-                    Button("Load Sample Data") {
-                        HapticEngine.impact(.light)
-                        _ = DemoDataSeeder.seedIfNeeded(into: modelContext, locale: preferences.effectiveLocale, forceReset: false)
-                        try? modelContext.save()
-                        KansoSyncService.syncAll(
-                            items: allItems,
-                            preferences: preferences,
-                            isPro: revenueCat.isPro,
-                            modelContext: modelContext
-                        )
-                    }
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(ThemeColors.textSecondary)
-                    .padding(.top, 4)
+                    .buttonStyle(SubWardSecondaryButtonStyle())
                 }
                 .padding(.horizontal, 28)
 
@@ -676,7 +662,7 @@ struct RadarDashboardView: View {
         HapticEngine.warning()
         modelContext.delete(item)
         try? modelContext.save()
-        KansoSyncService.syncAll(
+        SubWardSyncService.syncAll(
             items: allItems,
             preferences: preferences,
             isPro: revenueCat.isPro,
@@ -709,7 +695,7 @@ private struct UrgentTrialBannerCard: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(alignment: .center, spacing: 6) {
                         Text(item.name)
-                            .font(KansoTypography.cardTitle)
+                            .font(SubWardTypography.cardTitle)
                             .foregroundStyle(ThemeColors.textPrimary)
                             .lineLimit(1)
                             .minimumScaleFactor(0.8)
@@ -748,7 +734,7 @@ private struct UrgentTrialBannerCard: View {
                         Text("Cancel Guide")
                     }
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ThemeColors.onUrgencyForeground(for: urgency))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
                     .background(
@@ -756,7 +742,7 @@ private struct UrgentTrialBannerCard: View {
                             .fill(foreground)
                     )
                 }
-                .buttonStyle(KansoCardPressStyle())
+                .buttonStyle(SubWardCardPressStyle())
 
                 NavigationLink {
                     SubscriptionDetailView(item: item)
@@ -775,10 +761,10 @@ private struct UrgentTrialBannerCard: View {
                                 )
                         )
                 }
-                .buttonStyle(KansoCardPressStyle())
+                .buttonStyle(SubWardCardPressStyle())
             }
         }
-        .kansoCard(
+        .subWardCard(
             padding: 15,
             cornerRadius: 18,
             fill: background,
@@ -833,7 +819,7 @@ private struct UpcomingMiniCard: View {
             }
         }
         .frame(width: 152, alignment: .leading)
-        .kansoCard(padding: 13, cornerRadius: 16)
+        .subWardCard(padding: 13, cornerRadius: 16)
     }
 }
 
@@ -872,7 +858,7 @@ struct SubscriptionRowCard: View {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
                     Text(item.name)
-                        .font(KansoTypography.cardTitle)
+                        .font(SubWardTypography.cardTitle)
                         .foregroundStyle(ThemeColors.textPrimary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.85)
@@ -920,7 +906,7 @@ struct SubscriptionRowCard: View {
             VStack(alignment: .trailing, spacing: 4) {
                 HStack(alignment: .firstTextBaseline, spacing: 2) {
                     Text(CurrencyFormatting.format(item.amount, currencyCode: item.currencyCode, locale: locale))
-                        .kansoRowPriceStyle()
+                        .subWardRowPriceStyle()
                         .foregroundStyle(ThemeColors.textPrimary)
 
                     Text(item.billingCycle.shortSuffix)
@@ -947,6 +933,6 @@ struct SubscriptionRowCard: View {
                 }
             }
         }
-        .kansoCard(padding: 14, cornerRadius: 16)
+        .subWardCard(padding: 14, cornerRadius: 16)
     }
 }

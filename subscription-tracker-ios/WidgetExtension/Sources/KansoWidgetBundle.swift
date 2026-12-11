@@ -2,7 +2,7 @@ import SwiftUI
 import WidgetKit
 
 @main
-struct KansoWidgetBundle: WidgetBundle {
+struct SubWardWidgetBundle: WidgetBundle {
     var body: some Widget {
         UpcomingRenewalsWidget()
     }

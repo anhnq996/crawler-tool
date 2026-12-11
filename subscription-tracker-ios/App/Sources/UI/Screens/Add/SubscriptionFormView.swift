@@ -198,7 +198,7 @@ struct SubscriptionFormView: View {
                             Image(systemName: "info.circle.fill")
                                 .foregroundStyle(ThemeColors.urgencyWarning)
                                 .padding(.top, 2)
-                            Text("Because \(billingPlatform.displayName) can charge up to 24 hours early, Kanso sets your safe cancel deadline 24 hours before trial end.")
+                            Text("Because \(billingPlatform.displayName) can charge up to 24 hours early, SubWard sets your safe cancel deadline 24 hours before trial end.")
                                 .font(.caption)
                                 .foregroundStyle(ThemeColors.textSecondary)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -301,7 +301,7 @@ struct SubscriptionFormView: View {
                     } label: {
                         Text(isEditing ? "Save Changes" : "Save Subscription")
                     }
-                    .buttonStyle(KansoPrimaryButtonStyle())
+                    .buttonStyle(SubWardPrimaryButtonStyle())
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
                 }
@@ -390,6 +390,12 @@ struct SubscriptionFormView: View {
             iconSymbol = template?.iconSymbol ?? category.sfSymbol
             brandColorHex = template?.brandColorHex ?? category.accentHex
             cancelURLString = template?.manageURLString ?? ""
+            if let paymentHint = candidate.paymentMethodHint, !paymentHint.isEmpty {
+                paymentMethodLabel = paymentHint
+            }
+            if let notesHint = candidate.notesHint, !notesHint.isEmpty {
+                notes = notesHint
+            }
         case .edit(let item):
             name = item.name
             templateID = item.templateID

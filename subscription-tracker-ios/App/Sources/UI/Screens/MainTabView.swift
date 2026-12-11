@@ -91,7 +91,7 @@ struct MainTabView: View {
                     let scheduler = NotificationScheduler()
                     _ = await scheduler.requestAuthorization()
                     preferences.hasRequestedNotifications = true
-                    KansoSyncService.syncAll(
+                    SubWardSyncService.syncAll(
                         items: items,
                         preferences: preferences,
                         isPro: revenueCat.isPro,
@@ -103,10 +103,10 @@ struct MainTabView: View {
                 preferences.hasRequestedNotifications = true
             }
         } message: {
-            Text("Kanso sends private on-device alerts before free trials convert and before subscriptions renew.")
+            Text("SubWard sends private on-device alerts before free trials convert and before subscriptions renew.")
         }
         .onChange(of: items.count) { _, _ in
-            KansoSyncService.syncAll(
+            SubWardSyncService.syncAll(
                 items: items,
                 preferences: preferences,
                 isPro: revenueCat.isPro,
@@ -114,7 +114,7 @@ struct MainTabView: View {
             )
         }
         .onChange(of: preferences.baseCurrencyCode) { _, _ in
-            KansoSyncService.syncAll(
+            SubWardSyncService.syncAll(
                 items: items,
                 preferences: preferences,
                 isPro: revenueCat.isPro,
@@ -122,7 +122,7 @@ struct MainTabView: View {
             )
         }
         .onChange(of: revenueCat.isPro) { _, _ in
-            KansoSyncService.syncAll(
+            SubWardSyncService.syncAll(
                 items: items,
                 preferences: preferences,
                 isPro: revenueCat.isPro,
@@ -147,7 +147,7 @@ struct MainTabView: View {
                 Button("Done") {
                     router.activeSheet = nil
                 }
-                .buttonStyle(KansoPrimaryButtonStyle())
+                .buttonStyle(SubWardPrimaryButtonStyle())
                 .padding(.top, 8)
             }
             .padding(28)
@@ -162,7 +162,7 @@ struct MainTabView: View {
     }
 
     private func handleItemSaved() {
-        KansoSyncService.syncAll(
+        SubWardSyncService.syncAll(
             items: items,
             preferences: preferences,
             isPro: revenueCat.isPro,

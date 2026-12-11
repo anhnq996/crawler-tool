@@ -1,13 +1,13 @@
 import Foundation
 
 public enum AppConstants {
-    public static let appDisplayName = "Kanso"
+    public static let appDisplayName = "SubWard"
     public static let bundleID = "com.helpfulbench.subtracker"
     public static let widgetBundleID = "com.helpfulbench.subtracker.widgets"
     public static let testBundleID = "com.helpfulbench.subtracker.tests"
     public static let appGroupID = "group.com.helpfulbench.subtracker"
     public static let iCloudContainerID = "iCloud.com.helpfulbench.subtracker"
-    public static let urlScheme = "kanso"
+    public static let urlScheme = "subward"
 
     public static let revenueCatPlaceholderKey = "appl_REPLACE_WITH_REVENUECAT_PUBLIC_KEY"
 
@@ -40,8 +40,8 @@ public enum AppConstants {
     public static let appleSubscriptionsManageURL = URL(string: "https://apps.apple.com/account/subscriptions")!
     public static let googlePlaySubscriptionsManageURL = URL(string: "https://play.google.com/store/account/subscriptions")!
     public static let appleStandardEULAURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
-    public static let privacyPolicyURL = URL(string: "https://helpfulbench.com/apps/kanso/privacy")!
-    public static let supportURL = URL(string: "https://helpfulbench.com/apps/kanso/support")!
+    public static let privacyPolicyURL = URL(string: "https://helpfulbench.com/apps/subward/privacy")!
+    public static let supportURL = URL(string: "https://helpfulbench.com/apps/subward/support")!
     public static let supportEmail = "support@helpfulbench.com"
 
     public static func deepLinkURL(forItemID id: UUID) -> URL {

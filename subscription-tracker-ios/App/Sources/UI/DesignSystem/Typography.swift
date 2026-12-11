@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Accessible Dynamic Type and monospaced numeric typography system for Kanso.
-enum KansoTypography {
+/// Accessible Dynamic Type and monospaced numeric typography system for SubWard.
+enum SubWardTypography {
     static let heroAmount = Font.system(.largeTitle, design: .rounded).weight(.bold)
     static let heroAmountCompact = Font.system(.title, design: .rounded).weight(.bold)
     static let sectionTitle = Font.title3.weight(.semibold)
@@ -16,14 +16,14 @@ enum KansoTypography {
 
 extension View {
     /// Tabular numeric alignment for currency figures, countdowns, and metrics.
-    func kansoNumericDisplay() -> some View {
+    func subWardNumericDisplay() -> some View {
         self.monospacedDigit()
     }
 
     /// Hero currency amount styling with long-number resilience (e.g. VND/JPY/KRW).
-    func kansoHeroAmountStyle() -> some View {
+    func subWardHeroAmountStyle() -> some View {
         self
-            .font(KansoTypography.heroAmount)
+            .font(SubWardTypography.heroAmount)
             .monospacedDigit()
             .lineLimit(1)
             .minimumScaleFactor(0.60)
@@ -31,9 +31,9 @@ extension View {
     }
 
     /// Price label styling in list rows that resists truncation under +35% locale expansion.
-    func kansoRowPriceStyle() -> some View {
+    func subWardRowPriceStyle() -> some View {
         self
-            .font(KansoTypography.rowAmount)
+            .font(SubWardTypography.rowAmount)
             .monospacedDigit()
             .lineLimit(1)
             .minimumScaleFactor(0.75)

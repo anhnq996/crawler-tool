@@ -9,14 +9,14 @@ public final class AppPreferences {
     private let defaults: UserDefaults
 
     private enum Keys {
-        static let baseCurrencyCode = "kanso.pref.baseCurrencyCode"
-        static let hasCompletedOnboarding = "kanso.pref.hasCompletedOnboarding"
-        static let hasRequestedNotifications = "kanso.pref.hasRequestedNotifications"
-        static let defaultTrialReminderMinutes = "kanso.pref.defaultTrialReminderMinutes"
-        static let defaultSubReminderMinutes = "kanso.pref.defaultSubReminderMinutes"
-        static let reminderHour = "kanso.pref.reminderHour"
-        static let reminderMinute = "kanso.pref.reminderMinute"
-        static let manualFXOverrides = "kanso.pref.manualFXOverrides"
+        static let baseCurrencyCode = "subward.pref.baseCurrencyCode"
+        static let hasCompletedOnboarding = "subward.pref.hasCompletedOnboarding"
+        static let hasRequestedNotifications = "subward.pref.hasRequestedNotifications"
+        static let defaultTrialReminderMinutes = "subward.pref.defaultTrialReminderMinutes"
+        static let defaultSubReminderMinutes = "subward.pref.defaultSubReminderMinutes"
+        static let reminderHour = "subward.pref.reminderHour"
+        static let reminderMinute = "subward.pref.reminderMinute"
+        static let manualFXOverrides = "subward.pref.manualFXOverrides"
         static let selectedLanguageCode = L10n.languageStorageKey
     }
 

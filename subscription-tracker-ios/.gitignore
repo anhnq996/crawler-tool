@@ -17,3 +17,9 @@ xcuserdata/
 # macOS
 .DS_Store
 ._*
+
+# Local secrets & environment configuration (never commit live keys)
+.env
+.env.local
+Config/Secrets.xcconfig
+

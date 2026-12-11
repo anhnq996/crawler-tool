@@ -20,7 +20,83 @@ public enum ReceiptOCRError: Error, LocalizedError {
 public final class ReceiptOCRService: Sendable {
     public static let shared = ReceiptOCRService()
 
+    public struct RecognizedToken: Sendable {
+        public let midY: CGFloat
+        public let height: CGFloat
+        public let minX: CGFloat
+        public let text: String
+
+        public init(midY: CGFloat, height: CGFloat, minX: CGFloat, text: String) {
+            self.midY = midY
+            self.height = height
+            self.minX = minX
+            self.text = text
+        }
+    }
+
     public init() {}
+
+    /// Clusters Vision text observations that share the same visual horizontal row
+    /// (sorted top-to-bottom in Vision normalized coordinates, then left-to-right within each row).
+    public static func clusterIntoVisualRows(_ tokens: [RecognizedToken]) -> [String] {
+        guard !tokens.isEmpty else { return [] }
+
+        let sortedTokens = tokens.sorted { lhs, rhs in
+            if lhs.midY != rhs.midY {
+                return lhs.midY > rhs.midY
+            }
+            return lhs.minX < rhs.minX
+        }
+
+        struct VisualRow {
+            var sumMidY: CGFloat
+            var minHeight: CGFloat
+            var tokens: [RecognizedToken]
+
+            var midY: CGFloat {
+                sumMidY / CGFloat(tokens.count)
+            }
+        }
+
+        var rows: [VisualRow] = []
+
+        for token in sortedTokens {
+            var bestRowIndex: Int?
+            var bestDelta: CGFloat = .greatestFiniteMagnitude
+
+            for (index, row) in rows.enumerated() {
+                let tolerance = max(0.012, min(token.height, row.minHeight) * 0.65)
+                let delta = abs(token.midY - row.midY)
+                if delta <= tolerance && delta < bestDelta {
+                    bestDelta = delta
+                    bestRowIndex = index
+                }
+            }
+
+            if let matchIndex = bestRowIndex {
+                rows[matchIndex].tokens.append(token)
+                rows[matchIndex].sumMidY += token.midY
+                rows[matchIndex].minHeight = min(rows[matchIndex].minHeight, token.height)
+            } else {
+                rows.append(VisualRow(
+                    sumMidY: token.midY,
+                    minHeight: token.height,
+                    tokens: [token]
+                ))
+            }
+        }
+
+        return rows
+            .sorted { $0.midY > $1.midY }
+            .compactMap { row in
+                let merged = row.tokens
+                    .sorted { $0.minX < $1.minX }
+                    .map(\.text)
+                    .joined(separator: " ")
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
+                return merged.isEmpty ? nil : merged
+            }
+    }
 
     public func recognizeLines(
         from image: CGImage,
@@ -28,7 +104,7 @@ public final class ReceiptOCRService: Sendable {
         preferredLanguages: [String] = []
     ) async throws -> [String] {
         try await Task.detached(priority: .userInitiated) {
-            var recognizedObservations: [(y: CGFloat, x: CGFloat, text: String)] = []
+            var recognizedTokens: [RecognizedToken] = []
             var recognitionError: Error?
 
             let request = VNRecognizeTextRequest { request, error in
@@ -43,9 +119,10 @@ public final class ReceiptOCRService: Sendable {
                     guard let topCandidate = observation.topCandidates(1).first else { continue }
                     let cleaned = topCandidate.string.trimmingCharacters(in: .whitespacesAndNewlines)
                     guard !cleaned.isEmpty else { continue }
-                    recognizedObservations.append((
-                        y: observation.boundingBox.midY,
-                        x: observation.boundingBox.minX,
+                    recognizedTokens.append(RecognizedToken(
+                        midY: observation.boundingBox.midY,
+                        height: observation.boundingBox.height,
+                        minX: observation.boundingBox.minX,
                         text: cleaned
                     ))
                 }
@@ -65,15 +142,7 @@ public final class ReceiptOCRService: Sendable {
                 throw ReceiptOCRError.recognitionFailed(recognitionError.localizedDescription)
             }
 
-            // Sort top-to-bottom (Vision origin is bottom-left), then left-to-right on similar rows.
-            let sorted = recognizedObservations.sorted { lhs, rhs in
-                if abs(lhs.y - rhs.y) > 0.015 {
-                    return lhs.y > rhs.y
-                }
-                return lhs.x < rhs.x
-            }
-
-            let lines = sorted.map(\.text)
+            let lines = Self.clusterIntoVisualRows(recognizedTokens)
             if lines.isEmpty {
                 throw ReceiptOCRError.noTextDetected
             }

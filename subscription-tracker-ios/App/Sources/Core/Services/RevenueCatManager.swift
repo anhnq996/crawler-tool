@@ -37,6 +37,7 @@ public final class RevenueCatManager {
     public static let shared = RevenueCatManager()
 
     public var isPro: Bool = false
+    public private(set) var activeProductID: String? = nil
     public var isPlaceholderMode: Bool = true
     public var isLoading: Bool = false
     public private(set) var hasLoadedStoreProducts: Bool = false
@@ -50,11 +51,33 @@ public final class RevenueCatManager {
     private var storeKitProductsByID: [String: Product] = [:]
     private var customerInfoTask: Task<Void, Never>?
     private var transactionListenerTask: Task<Void, Never>?
+    #if DEBUG
     private var uiTestOverrideEnabled: Bool? = nil
+    #endif
 
     private enum Keys {
-        static let localProUnlocked = "kanso.iap.localProUnlocked"
-        static let freeSmartScansUsed = "kanso.iap.freeSmartScansUsed"
+        static let localProUnlocked = "subward.iap.localProUnlocked"
+        static let localProProductID = "subward.iap.localProProductID"
+        static let freeSmartScansUsed = "subward.iap.freeSmartScansUsed"
+    }
+
+    public var isLifetimePro: Bool {
+        isPro && activeProductID == AppConstants.lifetimeProductID
+    }
+
+    public var isAnnualPro: Bool {
+        isPro && activeProductID == AppConstants.annualProductID
+    }
+
+    public var activePlanType: String? {
+        guard isPro else { return nil }
+        if activeProductID == AppConstants.lifetimeProductID {
+            return L10n.tr("Lifetime Pro")
+        }
+        if activeProductID == AppConstants.annualProductID {
+            return L10n.tr("Annual Pro")
+        }
+        return nil
     }
 
     public var canUseSmartScan: Bool {
@@ -66,6 +89,7 @@ public final class RevenueCatManager {
         self.defaults = store
         self.freeSmartScansUsed = store.integer(forKey: Keys.freeSmartScansUsed)
         self.isPro = store.bool(forKey: Keys.localProUnlocked)
+        self.activeProductID = self.isPro ? store.string(forKey: Keys.localProProductID) : nil
         self.packages = Self.deterministicFallbackPackages()
     }
 
@@ -208,7 +232,7 @@ public final class RevenueCatManager {
                             return false
                         }
                         await transaction.finish()
-                        setLocalPro(true)
+                        setLocalPro(true, productID: transaction.productID)
                         return true
                     case .unverified:
                         errorMessage = L10n.tr("Purchase could not be verified.")
@@ -276,12 +300,14 @@ public final class RevenueCatManager {
     }
 
     public func refreshLocalStoreKitEntitlements() async {
+        #if DEBUG
         if let uiTestOverrideEnabled {
-            setLocalPro(uiTestOverrideEnabled)
+            setLocalPro(uiTestOverrideEnabled, productID: uiTestOverrideEnabled ? activeProductID : nil)
             return
         }
+        #endif
 
-        var foundEntitlement = false
+        var foundProductID: String?
         for await result in Transaction.currentEntitlements {
             if case .verified(let transaction) = result,
                transaction.revocationDate == nil,
@@ -289,11 +315,15 @@ public final class RevenueCatManager {
                 if let expirationDate = transaction.expirationDate, expirationDate < Date() {
                     continue
                 }
-                foundEntitlement = true
-                break
+                if transaction.productID == AppConstants.lifetimeProductID {
+                    foundProductID = AppConstants.lifetimeProductID
+                    break
+                } else {
+                    foundProductID = AppConstants.annualProductID
+                }
             }
         }
-        setLocalPro(foundEntitlement)
+        setLocalPro(foundProductID != nil, productID: foundProductID)
     }
 
     public func canAddActiveSubscription(currentActiveCount: Int) -> Bool {
@@ -306,11 +336,12 @@ public final class RevenueCatManager {
         defaults.set(freeSmartScansUsed, forKey: Keys.freeSmartScansUsed)
     }
 
-    public func applyUITestProOverride(_ enabled: Bool) {
+    #if DEBUG
+    public func applyUITestProOverride(_ enabled: Bool, productID: String? = AppConstants.lifetimeProductID) {
         uiTestOverrideEnabled = enabled
-        isPro = enabled
-        defaults.set(enabled, forKey: Keys.localProUnlocked)
+        setLocalPro(enabled, productID: enabled ? productID : nil)
     }
+    #endif
 
     public func refreshLocalizedCopy(locale: Locale = L10n.activeLocale) {
         if packages.isEmpty {
@@ -403,17 +434,40 @@ public final class RevenueCatManager {
     }
 
     private func applyCustomerInfo(_ info: CustomerInfo) {
+        #if DEBUG
         if let uiTestOverrideEnabled {
-            setLocalPro(uiTestOverrideEnabled)
+            setLocalPro(uiTestOverrideEnabled, productID: uiTestOverrideEnabled ? activeProductID : nil)
             return
         }
-        let active = info.entitlements[AppConstants.proEntitlementID]?.isActive == true
-        isPro = active
-        defaults.set(active, forKey: Keys.localProUnlocked)
+        #endif
+        let entitlement = info.entitlements[AppConstants.proEntitlementID]
+        let active = entitlement?.isActive == true
+        let productID: String?
+        if active {
+            if info.nonSubscriptions.contains(where: { $0.productIdentifier == AppConstants.lifetimeProductID })
+                || entitlement?.productIdentifier == AppConstants.lifetimeProductID {
+                productID = AppConstants.lifetimeProductID
+            } else if let entitlementProductID = entitlement?.productIdentifier, !entitlementProductID.isEmpty {
+                productID = entitlementProductID
+            } else if info.activeSubscriptions.contains(AppConstants.annualProductID) {
+                productID = AppConstants.annualProductID
+            } else {
+                productID = nil
+            }
+        } else {
+            productID = nil
+        }
+        setLocalPro(active, productID: productID)
     }
 
-    private func setLocalPro(_ enabled: Bool) {
+    private func setLocalPro(_ enabled: Bool, productID: String? = nil) {
         isPro = enabled
+        activeProductID = enabled ? productID : nil
         defaults.set(enabled, forKey: Keys.localProUnlocked)
+        if let activeProductID {
+            defaults.set(activeProductID, forKey: Keys.localProProductID)
+        } else {
+            defaults.removeObject(forKey: Keys.localProProductID)
+        }
     }
 }

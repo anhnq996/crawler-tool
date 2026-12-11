@@ -87,7 +87,7 @@ public struct WidgetSnapshot: Codable, Hashable, Sendable {
 }
 
 public enum WidgetSnapshotStore {
-    private static let storageKey = "kanso.widget.snapshot.v1"
+    private static let storageKey = "subward.widget.snapshot.v1"
 
     private static var sharedDefaults: UserDefaults {
         UserDefaults(suiteName: AppConstants.appGroupID) ?? .standard

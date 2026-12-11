@@ -80,7 +80,7 @@ final class L10nTests: XCTestCase {
 
     @MainActor
     func testAppPreferencesLanguageSwitchingUpdatesLocaleAndCoreStrings() {
-        let suiteName = "kanso.tests.l10n.\(UUID().uuidString)"
+        let suiteName = "subward.tests.l10n.\(UUID().uuidString)"
         let isolatedDefaults = UserDefaults(suiteName: suiteName)!
         defer { isolatedDefaults.removePersistentDomain(forName: suiteName) }
 
@@ -145,19 +145,44 @@ final class L10nTests: XCTestCase {
 
     @MainActor
     func testHelpfulBenchURLsAndStoreReloadGuardDefaults() {
-        XCTAssertEqual(AppConstants.privacyPolicyURL.absoluteString, "https://helpfulbench.com/apps/kanso/privacy")
-        XCTAssertEqual(AppConstants.supportURL.absoluteString, "https://helpfulbench.com/apps/kanso/support")
+        XCTAssertEqual(AppConstants.appDisplayName, "SubWard")
+        XCTAssertEqual(AppConstants.urlScheme, "subward")
+        XCTAssertEqual(AppConstants.privacyPolicyURL.absoluteString, "https://helpfulbench.com/apps/subward/privacy")
+        XCTAssertEqual(AppConstants.supportURL.absoluteString, "https://helpfulbench.com/apps/subward/support")
         XCTAssertEqual(AppConstants.appleStandardEULAURL.absoluteString, "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")
         XCTAssertEqual(AppConstants.supportEmail, "support@helpfulbench.com")
 
-        let suiteName = "kanso.tests.store.\(UUID().uuidString)"
+        let suiteName = "subward.tests.store.\(UUID().uuidString)"
         let isolatedDefaults = UserDefaults(suiteName: suiteName)!
         defer { isolatedDefaults.removePersistentDomain(forName: suiteName) }
 
         let rc = RevenueCatManager(defaults: isolatedDefaults)
         XCTAssertFalse(rc.hasLoadedStoreProducts)
+        XCTAssertFalse(rc.isLifetimePro)
+        XCTAssertFalse(rc.isAnnualPro)
+        XCTAssertNil(rc.activePlanType)
         rc.refreshLocalizedCopy(locale: Locale(identifier: "vi"))
         XCTAssertEqual(rc.packages.count, 2)
         XCTAssertNotEqual(rc.packages[0].localizedTitle, "Lifetime Pro")
+
+        #if DEBUG
+        rc.applyUITestProOverride(true, productID: AppConstants.lifetimeProductID)
+        XCTAssertTrue(rc.isPro)
+        XCTAssertTrue(rc.isLifetimePro)
+        XCTAssertFalse(rc.isAnnualPro)
+        XCTAssertNotNil(rc.activePlanType)
+
+        rc.applyUITestProOverride(true, productID: AppConstants.annualProductID)
+        XCTAssertTrue(rc.isPro)
+        XCTAssertFalse(rc.isLifetimePro)
+        XCTAssertTrue(rc.isAnnualPro)
+        XCTAssertNotNil(rc.activePlanType)
+
+        rc.applyUITestProOverride(false)
+        XCTAssertFalse(rc.isPro)
+        XCTAssertFalse(rc.isLifetimePro)
+        XCTAssertFalse(rc.isAnnualPro)
+        XCTAssertNil(rc.activePlanType)
+        #endif
     }
 }

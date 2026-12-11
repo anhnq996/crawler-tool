@@ -18,7 +18,7 @@ struct CancelGuideSheetView: View {
 
     let item: SubscriptionItem
 
-    @State private var selectedPlatform: BillingPlatform
+    @State private var previewPlatform: BillingPlatform
     @State private var completedSteps: Set<Int> = []
     @State private var safariURL: URL?
     @State private var didMarkCanceled = false
@@ -26,7 +26,7 @@ struct CancelGuideSheetView: View {
 
     init(item: SubscriptionItem) {
         self.item = item
-        self._selectedPlatform = State(initialValue: item.billingPlatform)
+        self._previewPlatform = State(initialValue: item.billingPlatform)
     }
 
     private var matchedTemplate: ServiceTemplate? {
@@ -54,19 +54,19 @@ struct CancelGuideSheetView: View {
     }
 
     private var steps: [String] {
-        switch selectedPlatform {
+        switch previewPlatform {
         case .directWeb:
             if let template = matchedTemplate, !template.cancelStepKeys.isEmpty {
                 return template.localizedCancelSteps
             }
             return ServiceCatalog.localizedSteps(for: .directWeb)
         default:
-            return ServiceCatalog.localizedSteps(for: selectedPlatform)
+            return ServiceCatalog.localizedSteps(for: previewPlatform)
         }
     }
 
     private var primaryActionTitle: String {
-        switch selectedPlatform {
+        switch previewPlatform {
         case .appleAppStore:
             return L10n.tr("Open Apple Subscriptions", locale: locale)
         case .googlePlay:
@@ -109,7 +109,7 @@ struct CancelGuideSheetView: View {
 
                         Spacer()
                     }
-                    .kansoCard(padding: 16, cornerRadius: 18)
+                    .subWardCard(padding: 16, cornerRadius: 18)
 
                     // Honesty banner
                     HStack(alignment: .top, spacing: 10) {
@@ -132,7 +132,7 @@ struct CancelGuideSheetView: View {
                     // Billed-via routing picker
                     VStack(alignment: .leading, spacing: 10) {
                         Text("Where are you billed?")
-                            .font(KansoTypography.cardTitle)
+                            .font(SubWardTypography.cardTitle)
                             .foregroundStyle(ThemeColors.textPrimary)
 
                         ScrollView(.horizontal) {
@@ -140,16 +140,7 @@ struct CancelGuideSheetView: View {
                                 ForEach(BillingPlatform.allCases) { platform in
                                     Button {
                                         HapticEngine.selection()
-                                        selectedPlatform = platform
-                                        item.billingPlatform = platform
-                                        item.updatedAt = Date()
-                                        try? modelContext.save()
-                                        KansoSyncService.syncAll(
-                                            items: allItems,
-                                            preferences: preferences,
-                                            isPro: revenueCat.isPro,
-                                            modelContext: modelContext
-                                        )
+                                        previewPlatform = platform
                                     } label: {
                                         HStack(spacing: 5) {
                                             Image(systemName: platform.sfSymbol)
@@ -159,14 +150,14 @@ struct CancelGuideSheetView: View {
                                                 .lineLimit(1)
                                         }
                                         .foregroundStyle(
-                                            selectedPlatform == platform ? .white : ThemeColors.textSecondary
+                                            previewPlatform == platform ? .white : ThemeColors.textSecondary
                                         )
                                         .padding(.horizontal, 12)
                                         .padding(.vertical, 8)
                                         .background(
                                             Capsule(style: .continuous)
                                                 .fill(
-                                                    selectedPlatform == platform
+                                                    previewPlatform == platform
                                                         ? ThemeColors.brandPrimary
                                                         : ThemeColors.bgSubtle
                                                 )
@@ -175,11 +166,36 @@ struct CancelGuideSheetView: View {
                                     .buttonStyle(.plain)
                                 }
                             }
+                            .padding(.trailing, 28)
                         }
                         .scrollIndicators(.hidden)
+                        .overlay(alignment: .trailing) {
+                            LinearGradient(
+                                colors: [ThemeColors.bgPrimary.opacity(0), ThemeColors.bgPrimary],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                            .frame(width: 28)
+                            .allowsHitTesting(false)
+                        }
 
-                        if selectedPlatform.requires24HourEarlyCancel && item.status == .trial {
-                            Text("Tip: \(selectedPlatform.displayName) can auto-renew up to 24 hours before a trial ends.")
+                        if previewPlatform != item.billingPlatform {
+                            Button {
+                                HapticEngine.selection()
+                                persistPreviewPlatform()
+                            } label: {
+                                Label(
+                                    L10n.tr("Save %@ as billing platform", locale: locale, arguments: [previewPlatform.displayName]),
+                                    systemImage: "checkmark.circle"
+                                )
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(ThemeColors.brandPrimary)
+                            }
+                            .buttonStyle(.plain)
+                        }
+
+                        if previewPlatform.requires24HourEarlyCancel && item.status == .trial {
+                            Text("Tip: \(previewPlatform.displayName) can auto-renew up to 24 hours before a trial ends.")
                                 .font(.caption)
                                 .foregroundStyle(ThemeColors.urgencyWarning)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -196,12 +212,12 @@ struct CancelGuideSheetView: View {
                             Text(primaryActionTitle)
                         }
                     }
-                    .buttonStyle(KansoPrimaryButtonStyle())
+                    .buttonStyle(SubWardPrimaryButtonStyle())
 
                     // 2-Step Interactive Checklist
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Quick Checklist")
-                            .font(KansoTypography.cardTitle)
+                            .font(SubWardTypography.cardTitle)
                             .foregroundStyle(ThemeColors.textPrimary)
 
                         ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
@@ -267,7 +283,7 @@ struct CancelGuideSheetView: View {
                             }
                             Spacer()
                         }
-                        .kansoCard(
+                        .subWardCard(
                             padding: 16,
                             cornerRadius: 16,
                             fill: ThemeColors.urgencySafeBg,
@@ -285,7 +301,7 @@ struct CancelGuideSheetView: View {
                             }
                         }
                         .buttonStyle(
-                            KansoPrimaryButtonStyle(
+                            SubWardPrimaryButtonStyle(
                                 backgroundColor: ThemeColors.urgencySafe
                             )
                         )
@@ -335,8 +351,20 @@ struct CancelGuideSheetView: View {
         }
     }
 
+    private func persistPreviewPlatform() {
+        item.billingPlatform = previewPlatform
+        item.updatedAt = Date()
+        try? modelContext.save()
+        SubWardSyncService.syncAll(
+            items: allItems,
+            preferences: preferences,
+            isPro: revenueCat.isPro,
+            modelContext: modelContext
+        )
+    }
+
     private func openCancelDestination() {
-        switch selectedPlatform {
+        switch previewPlatform {
         case .appleAppStore:
             openURL(AppConstants.appleSubscriptionsManageURL)
         case .googlePlay:
@@ -356,6 +384,7 @@ struct CancelGuideSheetView: View {
 
     private func markItemCanceled() {
         HapticEngine.success()
+        item.billingPlatform = previewPlatform
         if reduceMotion {
             item.markAsCanceled(at: Date())
             didMarkCanceled = true
@@ -366,7 +395,7 @@ struct CancelGuideSheetView: View {
             }
         }
         try? modelContext.save()
-        KansoSyncService.syncAll(
+        SubWardSyncService.syncAll(
             items: allItems,
             preferences: preferences,
             isPro: revenueCat.isPro,
@@ -377,7 +406,7 @@ struct CancelGuideSheetView: View {
     private func reportBrokenLink() {
         let subject = "Broken Cancel Link: \(item.name)"
         let urlInfo = resolvedDirectURL?.absoluteString ?? "None"
-        let body = "Service: \(item.name)\nPlatform: \(selectedPlatform.displayName)\nURL: \(urlInfo)\n"
+        let body = "Service: \(item.name)\nPlatform: \(previewPlatform.displayName)\nURL: \(urlInfo)\n"
         var components = URLComponents()
         components.scheme = "mailto"
         components.path = AppConstants.supportEmail

@@ -134,7 +134,7 @@ struct SubscriptionDetailView: View {
                         .foregroundStyle(ThemeColors.textSecondary)
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
                         Text(CurrencyFormatting.format(item.amount, currencyCode: item.currencyCode, locale: locale))
-                            .font(KansoTypography.heroAmountCompact)
+                            .font(SubWardTypography.heroAmountCompact)
                             .monospacedDigit()
                             .foregroundStyle(ThemeColors.textPrimary)
                             .minimumScaleFactor(0.65)
@@ -164,7 +164,7 @@ struct SubscriptionDetailView: View {
                 }
             }
         }
-        .kansoCard(padding: 18, cornerRadius: 20)
+        .subWardCard(padding: 18, cornerRadius: 20)
     }
 
     private var statusBadge: some View {
@@ -251,7 +251,7 @@ struct SubscriptionDetailView: View {
             }
             Spacer(minLength: 0)
         }
-        .kansoCard(padding: 16, cornerRadius: 18)
+        .subWardCard(padding: 16, cornerRadius: 18)
     }
 
     // MARK: - Honest 1-Tap Cancel Guide CTA
@@ -268,8 +268,9 @@ struct SubscriptionDetailView: View {
                 }
             }
             .buttonStyle(
-                KansoPrimaryButtonStyle(
-                    backgroundColor: item.status == .trial ? ThemeColors.urgencyCritical : ThemeColors.brandPrimary
+                SubWardPrimaryButtonStyle(
+                    backgroundColor: item.status == .trial ? ThemeColors.urgencyCritical : ThemeColors.brandPrimary,
+                    foregroundColor: item.status == .trial ? ThemeColors.onUrgencyForeground(for: .critical) : .white
                 )
             )
 
@@ -302,7 +303,7 @@ struct SubscriptionDetailView: View {
             }
             Spacer()
         }
-        .kansoCard(
+        .subWardCard(
             padding: 16,
             cornerRadius: 18,
             fill: ThemeColors.urgencySafeBg,
@@ -316,7 +317,7 @@ struct SubscriptionDetailView: View {
     private var billingDetailsCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Billing Details")
-                .font(KansoTypography.cardTitle)
+                .font(SubWardTypography.cardTitle)
                 .foregroundStyle(ThemeColors.textPrimary)
 
             detailRow(label: L10n.tr("Billed via", locale: locale), value: item.billingPlatform.displayName, icon: item.billingPlatform.sfSymbol)
@@ -348,7 +349,7 @@ struct SubscriptionDetailView: View {
                 }
             }
         }
-        .kansoCard(padding: 16, cornerRadius: 18)
+        .subWardCard(padding: 16, cornerRadius: 18)
     }
 
     private func detailRow(label: String, value: String, icon: String) -> some View {
@@ -374,7 +375,7 @@ struct SubscriptionDetailView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Label("Scheduled Reminders", systemImage: "bell.badge.fill")
-                    .font(KansoTypography.cardTitle)
+                    .font(SubWardTypography.cardTitle)
                     .foregroundStyle(ThemeColors.textPrimary)
                 Spacer()
                 if !revenueCat.isPro && item.status == .active && item.reminderOffsetsMinutes.count > 1 {
@@ -404,7 +405,7 @@ struct SubscriptionDetailView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .kansoCard(padding: 16, cornerRadius: 18)
+        .subWardCard(padding: 16, cornerRadius: 18)
     }
 
     // MARK: - Pause / Resume / Delete
@@ -421,7 +422,7 @@ struct SubscriptionDetailView: View {
                 } label: {
                     Label("Pause Tracking", systemImage: "pause.circle")
                 }
-                .buttonStyle(KansoSecondaryButtonStyle(tint: ThemeColors.textPrimary, background: ThemeColors.bgSubtle))
+                .buttonStyle(SubWardSecondaryButtonStyle(tint: ThemeColors.textPrimary, background: ThemeColors.bgSubtle))
             } else {
                 Button {
                     if !revenueCat.canAddActiveSubscription(currentActiveCount: activeSlotCount) {
@@ -439,7 +440,7 @@ struct SubscriptionDetailView: View {
                 } label: {
                     Label("Resume Subscription", systemImage: "play.circle.fill")
                 }
-                .buttonStyle(KansoSecondaryButtonStyle())
+                .buttonStyle(SubWardSecondaryButtonStyle())
             }
 
             Button(role: .destructive) {
@@ -456,7 +457,7 @@ struct SubscriptionDetailView: View {
     }
 
     private func syncAfterChange() {
-        KansoSyncService.syncAll(
+        SubWardSyncService.syncAll(
             items: allItems,
             preferences: preferences,
             isPro: revenueCat.isPro,

@@ -33,7 +33,7 @@ struct CardSurfaceModifier: ViewModifier {
 }
 
 /// Spring press scale button style for interactive cards and chips.
-struct KansoCardPressStyle: ButtonStyle {
+struct SubWardCardPressStyle: ButtonStyle {
     var pressedScale: CGFloat = 0.98
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -47,7 +47,7 @@ struct KansoCardPressStyle: ButtonStyle {
 }
 
 /// Primary prominent pill CTA button style safe for long translations (+35%).
-struct KansoPrimaryButtonStyle: ButtonStyle {
+struct SubWardPrimaryButtonStyle: ButtonStyle {
     var backgroundColor: Color = ThemeColors.brandPrimary
     var foregroundColor: Color = .white
 
@@ -75,7 +75,7 @@ struct KansoPrimaryButtonStyle: ButtonStyle {
 }
 
 /// Secondary subtle tinted CTA button style.
-struct KansoSecondaryButtonStyle: ButtonStyle {
+struct SubWardSecondaryButtonStyle: ButtonStyle {
     var tint: Color = ThemeColors.brandPrimary
     var background: Color = ThemeColors.brandTint
 
@@ -122,8 +122,25 @@ struct GlassChromeBar<Content: View>: View {
     }
 }
 
+/// Centers primary content within a readable max width on iPad (regular horizontal size class).
+struct AdaptiveReadableWidthModifier: ViewModifier {
+    var maxWidth: CGFloat = 720
+
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    func body(content: Content) -> some View {
+        if horizontalSizeClass == .regular {
+            content
+                .frame(maxWidth: maxWidth)
+                .frame(maxWidth: .infinity)
+        } else {
+            content
+        }
+    }
+}
+
 extension View {
-    func kansoCard(
+    func subWardCard(
         padding: CGFloat = 16,
         cornerRadius: CGFloat = 16,
         fill: Color = ThemeColors.bgElevated,
@@ -137,5 +154,9 @@ extension View {
             borderColor: border,
             showsShadow: showsShadow
         ))
+    }
+
+    func adaptiveReadableWidth(maxWidth: CGFloat = 720) -> some View {
+        modifier(AdaptiveReadableWidthModifier(maxWidth: maxWidth))
     }
 }

@@ -27,8 +27,7 @@ project.build_configurations.each do |config|
   config.build_settings['CLANG_ENABLE_MODULES'] = 'YES'
   config.build_settings['ENABLE_USER_SCRIPT_SANDBOXING'] = 'YES'
   config.build_settings['MARKETING_VERSION'] = '1.0.0'
-  config.build_settings['CURRENT_PROJECT_VERSION'] = '1'
-  config.build_settings['REVENUECAT_API_KEY'] = 'appl_REPLACE_WITH_REVENUECAT_PUBLIC_KEY'
+  config.build_settings['CURRENT_PROJECT_VERSION'] = '3'
   config.build_settings['STRING_CATALOG_GENERATE_SYMBOLS'] = 'NO'
 end
 
@@ -56,7 +55,6 @@ app_target.build_configurations.each do |config|
   s['IPHONEOS_DEPLOYMENT_TARGET'] = '17.0'
   s['LOCALIZATION_PREFERS_STRING_CATALOGS'] = 'YES'
   s['LD_RUNPATH_SEARCH_PATHS'] = ['$(inherited)', '@executable_path/Frameworks']
-  s['REVENUECAT_API_KEY'] = 'appl_REPLACE_WITH_REVENUECAT_PUBLIC_KEY'
   s['SWIFT_EMIT_LOC_STRINGS'] = 'YES'
 end
 
@@ -94,6 +92,20 @@ test_target.build_configurations.each do |config|
   s['IPHONEOS_DEPLOYMENT_TARGET'] = '17.0'
   s['LOCALIZATION_PREFERS_STRING_CATALOGS'] = 'YES'
 end
+
+# ---------------------------------------------------------------------------
+# Release-only guard: fail Release builds if REVENUECAT_API_KEY is a placeholder
+# ---------------------------------------------------------------------------
+rc_guard_phase = app_target.new_shell_script_build_phase('Verify RevenueCat API Key (Release)')
+rc_guard_phase.always_out_of_date = '1'
+rc_guard_phase.shell_script = <<~SH
+  if [ "$CONFIGURATION" = "Release" ]; then
+    if [ -z "$REVENUECAT_API_KEY" ] || echo "$REVENUECAT_API_KEY" | grep -Eq "REPLACE|PLACEHOLDER"; then
+      echo "error: REVENUECAT_API_KEY is still a placeholder ($REVENUECAT_API_KEY). Set a valid RevenueCat public SDK key before building Release."
+      exit 1
+    fi
+  fi
+SH
 
 # ---------------------------------------------------------------------------
 # Embed Widget Extension into Main App
@@ -190,16 +202,28 @@ if File.exist?(File.join(PROJECT_ROOT, widget_privacy_rel))
   widget_target.resources_build_phase.add_file_reference(widget_privacy_ref, true)
 end
 
-# 6. Support files (Info.plist, entitlements, StoreKit config) visible in Xcode navigator
+# 6. Support files (Info.plist, entitlements, StoreKit config, xcconfig) visible in Xcode navigator
 %w[
   App/Info.plist
   App/SubscriptionTracker.entitlements
   App/Configuration.storekit
+  Config/Base.xcconfig
+  Config/Secrets.xcconfig.example
   WidgetExtension/Info.plist
   WidgetExtension/WidgetExtension.entitlements
 ].each do |rel|
   abs = File.join(PROJECT_ROOT, rel)
   add_file_ref(project, rel) if File.exist?(abs)
+end
+
+# 6b. Attach Config/Base.xcconfig to SubscriptionTracker Debug & Release configurations
+# (Base.xcconfig sets placeholder default and optionally #include? "Secrets.xcconfig" when present)
+base_xcconfig_rel = 'Config/Base.xcconfig'
+if File.exist?(File.join(PROJECT_ROOT, base_xcconfig_rel))
+  base_xcconfig_ref = add_file_ref(project, base_xcconfig_rel)
+  app_target.build_configurations.each do |config|
+    config.base_configuration_reference = base_xcconfig_ref
+  end
 end
 
 # ---------------------------------------------------------------------------

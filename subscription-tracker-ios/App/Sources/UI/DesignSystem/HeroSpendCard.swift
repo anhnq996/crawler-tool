@@ -51,7 +51,7 @@ struct HeroSpendCard: View {
             // Hero Numeric Figure
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(displayedAmount)
-                    .kansoHeroAmountStyle()
+                    .subWardHeroAmountStyle()
                     .foregroundStyle(ThemeColors.textPrimary)
 
                 Text(selectedPeriod == .monthly ? "/ mo" : "/ yr")
@@ -76,7 +76,13 @@ struct HeroSpendCard: View {
                 HStack(spacing: 5) {
                     Image(systemName: "arrow.triangle.2.circlepath")
                         .font(.caption2)
-                    Text("Converted to \(baseCurrencyCode) · rates as of Dec 2026")
+                    Text(
+                        L10n.tr(
+                            "Converted to %@ · rates as of %@",
+                            locale: locale,
+                            arguments: [baseCurrencyCode, FXDateFormatting.formattedRatesAsOfDate(locale: locale)]
+                        )
+                    )
                         .font(.caption2)
                         .lineLimit(2)
                         .minimumScaleFactor(0.85)
@@ -193,6 +199,7 @@ struct HeroSpendCard: View {
             Capsule(style: .continuous)
                 .fill(ThemeColors.bgSubtle)
         )
+        .fixedSize(horizontal: true, vertical: false)
     }
 
     private var savedBadge: some View {
@@ -212,5 +219,6 @@ struct HeroSpendCard: View {
             Capsule(style: .continuous)
                 .fill(ThemeColors.urgencySafeBg)
         )
+        .fixedSize(horizontal: true, vertical: false)
     }
 }

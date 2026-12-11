@@ -4,26 +4,26 @@ import WidgetKit
 
 // MARK: - Timeline Provider
 
-struct KansoTimelineEntry: TimelineEntry {
+struct SubWardTimelineEntry: TimelineEntry {
     let date: Date
     let snapshot: WidgetSnapshot
 }
 
-struct KansoTimelineProvider: TimelineProvider {
-    func placeholder(in context: Context) -> KansoTimelineEntry {
-        KansoTimelineEntry(date: Date(), snapshot: .placeholderSample)
+struct SubWardTimelineProvider: TimelineProvider {
+    func placeholder(in context: Context) -> SubWardTimelineEntry {
+        SubWardTimelineEntry(date: Date(), snapshot: .placeholderSample)
     }
 
-    func getSnapshot(in context: Context, completion: @escaping (KansoTimelineEntry) -> Void) {
+    func getSnapshot(in context: Context, completion: @escaping (SubWardTimelineEntry) -> Void) {
         let loaded = WidgetSnapshotStore.load()
         let snapshot = context.isPreview && loaded.upcomingItems.isEmpty ? .placeholderSample : loaded
-        completion(KansoTimelineEntry(date: Date(), snapshot: snapshot))
+        completion(SubWardTimelineEntry(date: Date(), snapshot: snapshot))
     }
 
-    func getTimeline(in context: Context, completion: @escaping (Timeline<KansoTimelineEntry>) -> Void) {
+    func getTimeline(in context: Context, completion: @escaping (Timeline<SubWardTimelineEntry>) -> Void) {
         let snapshot = WidgetSnapshotStore.load()
         let now = Date()
-        let entry = KansoTimelineEntry(date: now, snapshot: snapshot)
+        let entry = SubWardTimelineEntry(date: now, snapshot: snapshot)
         let nextRefresh = Calendar.current.date(byAdding: .hour, value: 1, to: now) ?? now.addingTimeInterval(3600)
         completion(Timeline(entries: [entry], policy: .after(nextRefresh)))
     }
@@ -32,10 +32,10 @@ struct KansoTimelineProvider: TimelineProvider {
 // MARK: - Widget Definition
 
 struct UpcomingRenewalsWidget: Widget {
-    let kind: String = "KansoUpcomingRenewalsWidget"
+    let kind: String = "SubWardUpcomingRenewalsWidget"
 
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: kind, provider: KansoTimelineProvider()) { entry in
+        StaticConfiguration(kind: kind, provider: SubWardTimelineProvider()) { entry in
             UpcomingRenewalsWidgetEntryView(entry: entry)
         }
         .configurationDisplayName(L10n.tr("Upcoming Renewals"))
@@ -53,7 +53,7 @@ struct UpcomingRenewalsWidget: Widget {
 
 struct UpcomingRenewalsWidgetEntryView: View {
     @Environment(\.widgetFamily) private var family
-    let entry: KansoTimelineEntry
+    let entry: SubWardTimelineEntry
 
     private var snapshot: WidgetSnapshot { entry.snapshot }
     private var activeLocale: Locale { L10n.activeLocale }
@@ -120,7 +120,7 @@ struct UpcomingRenewalsWidgetEntryView: View {
                             .font(.caption2.weight(.bold))
                             .foregroundStyle(WidgetPalette.brandPrimary)
                             .accessibilityHidden(true)
-                        Text(L10n.tr("Kanso", locale: activeLocale))
+                        Text(L10n.tr("SubWard", locale: activeLocale))
                             .font(.caption.weight(.bold))
                             .foregroundStyle(WidgetPalette.textSecondary)
                         Spacer()
@@ -199,7 +199,7 @@ struct UpcomingRenewalsWidgetEntryView: View {
                                 .font(.caption2.weight(.bold))
                                 .foregroundStyle(WidgetPalette.brandPrimary)
                                 .accessibilityHidden(true)
-                            Text(L10n.tr("Kanso Radar", locale: activeLocale))
+                            Text(L10n.tr("SubWard Radar", locale: activeLocale))
                                 .font(.caption.weight(.bold))
                                 .foregroundStyle(WidgetPalette.textSecondary)
                         }
@@ -279,7 +279,7 @@ struct UpcomingRenewalsWidgetEntryView: View {
         Group {
             if !snapshot.isPro {
                 VStack(alignment: .leading, spacing: 2) {
-                    Label(L10n.tr("Kanso Pro", locale: activeLocale), systemImage: "crown.fill")
+                    Label(L10n.tr("SubWard Pro", locale: activeLocale), systemImage: "crown.fill")
                         .font(.caption.weight(.bold))
                     Text(L10n.tr("Tap to unlock live widgets", locale: activeLocale))
                         .font(.caption2)
@@ -307,7 +307,7 @@ struct UpcomingRenewalsWidgetEntryView: View {
                 }
             } else {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(L10n.tr("Kanso", locale: activeLocale))
+                    Text(L10n.tr("SubWard", locale: activeLocale))
                         .font(.caption.weight(.bold))
                     Text(L10n.tr("%@/mo", locale: activeLocale, arguments: [snapshot.monthlyTotalFormatted]))
                         .font(.caption2)
@@ -399,7 +399,7 @@ struct UpcomingRenewalsWidgetEntryView: View {
             }
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(L10n.tr("Kanso Pro Widgets", locale: activeLocale))
+                Text(L10n.tr("SubWard Pro Widgets", locale: activeLocale))
                     .font(.headline.weight(.bold))
                     .foregroundStyle(WidgetPalette.textPrimary)
                 Text(L10n.tr("See your monthly spend and free-trial countdowns live on your Home & Lock Screen. Pay once, own forever.", locale: activeLocale))

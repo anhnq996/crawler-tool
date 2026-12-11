@@ -23,12 +23,12 @@ struct PrivacyPolicySheetView: View {
                                 .font(.title3.weight(.bold))
                                 .foregroundStyle(ThemeColors.textPrimary)
                         }
-                        Text(L10n.tr("Kanso is built so your financial life stays yours. No accounts, no bank logins, no tracking pixels, and no data brokers.", locale: locale))
+                        Text(L10n.tr("SubWard is built so your financial life stays yours. No accounts, no bank logins, no tracking pixels, and no data brokers.", locale: locale))
                             .font(.subheadline)
                             .foregroundStyle(ThemeColors.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    .kansoCard(
+                    .subWardCard(
                         padding: 16,
                         cornerRadius: 16,
                         fill: ThemeColors.urgencySafeBg,
@@ -38,7 +38,7 @@ struct PrivacyPolicySheetView: View {
 
                     policySection(
                         title: L10n.tr("1. Subscription Data Stays On Your Device", locale: locale),
-                        body: L10n.tr("All subscriptions, free trials, prices, notes, and reminder schedules are stored locally on your iPhone or iPad using Apple SwiftData. Kanso does not require an account and never uploads your subscription list to our servers.", locale: locale)
+                        body: L10n.tr("All subscriptions, free trials, prices, notes, and reminder schedules are stored locally on your iPhone or iPad using Apple SwiftData. SubWard does not require an account and never uploads your subscription list to our servers.", locale: locale)
                     )
 
                     policySection(
@@ -48,12 +48,12 @@ struct PrivacyPolicySheetView: View {
 
                     policySection(
                         title: L10n.tr("3. Zero Bank Credentials", locale: locale),
-                        body: L10n.tr("Kanso never asks for your bank login, Plaid credentials, or credit card numbers. Cancel Guide routes you directly to Apple Subscriptions, Google Play, or the merchant's official billing page.", locale: locale)
+                        body: L10n.tr("SubWard never asks for your bank login, Plaid credentials, or credit card numbers. Cancel Guide routes you directly to Apple Subscriptions, other app stores, or the merchant's official billing page.", locale: locale)
                     )
 
                     policySection(
                         title: L10n.tr("4. In-App Purchases & RevenueCat Disclosure", locale: locale),
-                        body: L10n.tr("To verify your Kanso Pro entitlement (Pay-Once Lifetime or Annual) and support Restore Purchases across your devices, Kanso uses Apple StoreKit and RevenueCat. RevenueCat processes anonymous App Store purchase receipts (Purchase History) solely for App Functionality. This data is not linked to your personal identity and is never used for advertising or cross-app tracking.", locale: locale)
+                        body: L10n.tr("To verify your SubWard Pro entitlement (Pay-Once Lifetime or Annual) and support Restore Purchases across your devices, SubWard uses Apple StoreKit and RevenueCat. RevenueCat processes anonymous App Store purchase receipts (Purchase History) solely for App Functionality. This data is not linked to your personal identity and is never used for advertising or cross-app tracking.", locale: locale)
                     )
 
                     policySection(
@@ -77,14 +77,14 @@ struct PrivacyPolicySheetView: View {
                         } label: {
                             Label(L10n.tr("Online Privacy Policy", locale: locale), systemImage: "safari")
                         }
-                        .buttonStyle(KansoSecondaryButtonStyle())
+                        .buttonStyle(SubWardSecondaryButtonStyle())
 
                         Button {
                             activeSafariURL = AppConstants.supportURL
                         } label: {
                             Label(L10n.tr("Help & Support", locale: locale), systemImage: "questionmark.circle")
                         }
-                        .buttonStyle(KansoSecondaryButtonStyle())
+                        .buttonStyle(SubWardSecondaryButtonStyle())
                     }
                 }
                 .padding(.horizontal, 20)
@@ -122,6 +122,6 @@ struct PrivacyPolicySheetView: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .kansoCard(padding: 15, cornerRadius: 15, showsShadow: false)
+        .subWardCard(padding: 15, cornerRadius: 15, showsShadow: false)
     }
 }

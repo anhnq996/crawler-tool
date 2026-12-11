@@ -12,6 +12,8 @@ public struct ParsedSubscriptionCandidate: Identifiable, Hashable, Sendable {
     public let billingPlatform: BillingPlatform
     public let confidence: Double
     public let rawExcerpt: String
+    public let paymentMethodHint: String?
+    public let notesHint: String?
 
     public init(
         id: UUID = UUID(),
@@ -24,7 +26,9 @@ public struct ParsedSubscriptionCandidate: Identifiable, Hashable, Sendable {
         isTrial: Bool = false,
         billingPlatform: BillingPlatform = .directWeb,
         confidence: Double = 0.5,
-        rawExcerpt: String = ""
+        rawExcerpt: String = "",
+        paymentMethodHint: String? = nil,
+        notesHint: String? = nil
     ) {
         self.id = id
         self.merchantName = merchantName
@@ -37,6 +41,8 @@ public struct ParsedSubscriptionCandidate: Identifiable, Hashable, Sendable {
         self.billingPlatform = billingPlatform
         self.confidence = confidence
         self.rawExcerpt = rawExcerpt
+        self.paymentMethodHint = paymentMethodHint
+        self.notesHint = notesHint
     }
 }
 
@@ -54,6 +60,8 @@ public struct ReceiptParser {
         guard !cleanedLines.isEmpty else { return [] }
 
         let isAppleSubscriptionsList = detectAppleSubscriptionsScreenshot(cleanedLines)
+        let isSingleReceiptDocument = detectSingleReceiptDocument(cleanedLines) && !isAppleSubscriptionsList
+
         if isAppleSubscriptionsList {
             let multi = parseMultiRowBlocks(
                 cleanedLines,
@@ -66,15 +74,25 @@ public struct ReceiptParser {
             }
         }
 
-        // Also try multi-row segmentation if multiple distinct catalog merchants + renewal/price lines exist
-        let heuristicMulti = parseMultiRowBlocks(
-            cleanedLines,
-            defaultCurrency: defaultCurrency,
-            defaultPlatform: isAppleSubscriptionsList ? .appleAppStore : nil,
-            referenceDate: referenceDate
-        )
-        if heuristicMulti.count >= 2 {
-            return heuristicMulti
+        // Only allow heuristic multi-row segmentation when NOT a single receipt document AND
+        // multiple distinct catalog merchants or multiple renewal metadata lines exist.
+        if !isSingleReceiptDocument {
+            let distinctCatalogMatches = Set(
+                cleanedLines.compactMap { ServiceCatalog.matchTemplate(forMerchantLine: $0)?.id }
+            ).count
+            let renewalMetadataLines = cleanedLines.filter { isRenewalMetadataLine($0) }.count
+
+            if distinctCatalogMatches >= 2 || renewalMetadataLines >= 2 {
+                let heuristicMulti = parseMultiRowBlocks(
+                    cleanedLines,
+                    defaultCurrency: defaultCurrency,
+                    defaultPlatform: isAppleSubscriptionsList ? .appleAppStore : nil,
+                    referenceDate: referenceDate
+                )
+                if heuristicMulti.count >= 2 {
+                    return heuristicMulti
+                }
+            }
         }
 
         if let single = parseSingleReceipt(
@@ -87,6 +105,35 @@ public struct ReceiptParser {
         }
 
         return []
+    }
+
+    // MARK: - Single Receipt Document Guard
+
+    private static func detectSingleReceiptDocument(_ lines: [String]) -> Bool {
+        let joined = lines.joined(separator: "\n").lowercased()
+        let substringMarkers = [
+            "receipt from",
+            "receipt #",
+            "invoice #",
+            "invoice from",
+            "subtotal",
+            "total excluding tax",
+            "amount paid",
+            "paid on",
+            "payment method",
+            "bill to",
+            "qty ",
+            "order #",
+            "transaction id"
+        ]
+        if substringMarkers.contains(where: { joined.contains($0) }) {
+            return true
+        }
+        // Word-boundary check for VAT so words like "private" or "activation" never false-trigger
+        if joined.range(of: #"(?<![\p{L}])vat(?![\p{L}])"#, options: .regularExpression) != nil {
+            return true
+        }
+        return false
     }
 
     // MARK: - Apple Subscriptions Multi-Row Detection
@@ -211,12 +258,13 @@ public struct ReceiptParser {
     // MARK: - Single Receipt Parsing
 
     private static func parseSingleReceipt(
-        _ lines: [String],
+        _ rawLines: [String],
         defaultCurrency: String,
         forcedPlatform: BillingPlatform?,
         referenceDate: Date
     ) -> ParsedSubscriptionCandidate? {
-        guard !lines.isEmpty else { return nil }
+        guard !rawLines.isEmpty else { return nil }
+        let lines = pairSplitLabelAndPriceLines(rawLines, defaultCurrency: defaultCurrency)
         let fullText = lines.joined(separator: "\n")
 
         // 1. Merchant & Catalog Match
@@ -235,41 +283,30 @@ public struct ReceiptParser {
             merchantName = inferFallbackMerchantName(from: lines) ?? L10n.tr("Subscription")
         }
 
-        // 2. Price & Currency (prefer lines with renewal/total/plan hints or highest-confidence monetary match)
-        var bestPrice: (amount: Decimal, currency: String, score: Int)?
-        for line in lines {
-            if let extracted = extractPriceAndCurrency(from: line, defaultCurrency: defaultCurrency) {
-                let low = line.lowercased()
-                var score = 10
-                if low.contains("total") || low.contains("amount") || low.contains("billed") || low.contains("price") {
-                    score += 15
-                }
-                if low.contains("/mo") || low.contains("/yr") || low.contains("month") || low.contains("year") || low.contains("renews") {
-                    score += 12
-                }
-                if low.contains("tax") || low.contains("subtotal") || low.contains("vat") {
-                    score -= 8
-                }
-                if extracted.currency != defaultCurrency || line.contains("$") || line.contains("€") || line.contains("£") || line.contains("¥") || line.contains("₩") || line.contains("₫") {
-                    score += 5
-                }
-                if bestPrice == nil || score > bestPrice!.score {
-                    bestPrice = (extracted.amount, extracted.currency, score)
-                }
-            }
-        }
+        // 2. Billing Period Date Range & Date Detection (needed before promo notes so cycle suffix is accurate)
+        let billingPeriod = extractBillingPeriodRange(in: lines)
+        let detectedDate = detectBestDate(in: lines, billingPeriod: billingPeriod, referenceDate: referenceDate)
 
-        let detectedCurrency = bestPrice?.currency
+        // 3. Billing Cycle
+        let explicitCycle = detectBillingCycle(in: fullText)
+        let rangeCycle = billingPeriod.flatMap { inferBillingCycle(fromStart: $0.start, toEnd: $0.end) }
+        let cycle = explicitCycle ?? rangeCycle ?? matchedTemplate?.defaultCycle ?? .monthly
+
+        // 4. Price & Currency (2-column aware, skips discounts/tax/FX, promo-aware regular renewal calculation)
+        let priceOutcome = extractBestPriceAndPromoNote(
+            from: lines,
+            defaultCurrency: defaultCurrency,
+            billingCycle: cycle
+        )
+
+        let detectedCurrency = priceOutcome.currency
             ?? matchedTemplate?.defaultCurrency
             ?? defaultCurrency.uppercased()
 
-        // 3. Billing Cycle
-        let cycle = detectBillingCycle(in: fullText) ?? matchedTemplate?.defaultCycle ?? .monthly
-
-        // 4. Trial Detection
+        // 5. Trial Detection
         let isTrial = detectIsTrial(in: fullText)
 
-        // 5. Platform Detection
+        // 6. Platform Detection
         let platform: BillingPlatform
         if let forcedPlatform {
             platform = forcedPlatform
@@ -279,29 +316,282 @@ public struct ReceiptParser {
             platform = matchedTemplate?.defaultPlatform ?? .directWeb
         }
 
-        // 6. Date Detection
-        let detectedDate = detectBestDate(in: lines, referenceDate: referenceDate)
+        // 7. Payment Method Hint (e.g. Card •••• 9707)
+        let paymentMethodHint = extractPaymentMethodHint(from: lines)
 
-        // 7. Confidence score
+        // 8. Confidence score
         var confidence = 0.25
         if matchedTemplate != nil { confidence += 0.30 }
-        if bestPrice != nil { confidence += 0.25 }
+        if priceOutcome.amount != nil { confidence += 0.25 }
         if detectedDate != nil { confidence += 0.15 }
-        if isTrial || detectBillingCycle(in: fullText) != nil { confidence += 0.05 }
+        if isTrial || explicitCycle != nil || rangeCycle != nil { confidence += 0.05 }
         confidence = min(0.99, confidence)
 
         return ParsedSubscriptionCandidate(
             merchantName: merchantName,
             matchedTemplateID: matchedTemplate?.id,
-            amount: bestPrice?.amount,
+            amount: priceOutcome.amount,
             currencyCode: detectedCurrency,
             billingCycle: cycle,
             detectedDate: detectedDate,
             isTrial: isTrial,
             billingPlatform: platform,
             confidence: confidence,
-            rawExcerpt: lines.prefix(4).joined(separator: " · ")
+            rawExcerpt: lines.prefix(4).joined(separator: " · "),
+            paymentMethodHint: paymentMethodHint,
+            notesHint: priceOutcome.notesHint
         )
+    }
+
+    // MARK: - 2-Column Line Pairing & Promo-Aware Price Resolution
+
+    private static func pairSplitLabelAndPriceLines(
+        _ lines: [String],
+        defaultCurrency: String
+    ) -> [String] {
+        guard lines.count >= 2 else { return lines }
+        var paired: [String] = []
+        var index = 0
+
+        while index < lines.count {
+            let current = lines[index]
+            if index + 1 < lines.count {
+                let next = lines[index + 1]
+                if isStandalonePriceLine(next, defaultCurrency: defaultCurrency)
+                    && !isParentheticalFXLine(next)
+                    && isPairableReceiptLabelLine(current, nextIsNegative: isNegativePriceLine(next), defaultCurrency: defaultCurrency) {
+                    paired.append("\(current) \(next)")
+                    index += 2
+                    continue
+                }
+            }
+            paired.append(current)
+            index += 1
+        }
+
+        return paired
+    }
+
+    private static func isStandalonePriceLine(_ line: String, defaultCurrency: String) -> Bool {
+        let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, trimmed.count <= 24 else { return false }
+        // Must have a monetary amount (positive or negative) and essentially no descriptive words
+        guard extractPriceAndCurrency(from: trimmed, defaultCurrency: defaultCurrency) != nil else {
+            return false
+        }
+        // Strip currency tokens, signs, punctuation, whitespace, and digits — if significant letters remain, it's not standalone
+        let stripped = trimmed.replacingOccurrences(
+            of: #"(?i)(?:NT\$|US\$|CA\$|A\$|HK\$|S\$|MX\$|NZ\$|R\$|VNĐ|USD|EUR|GBP|JPY|KRW|CNY|TWD|THB|IDR|PLN|CZK|TRY|SEK|NOK|DKK|CAD|AUD|SGD|INR|BRL|MXN|CHF|VND|Rp|RM|zł|Kč|Ft|kr|[$€£¥￥₩₫đ₺฿₹₱]|[0-9.,\s+\-−–()])"#,
+            with: "",
+            options: .regularExpression
+        )
+        return stripped.isEmpty
+    }
+
+    private static func isPairableReceiptLabelLine(
+        _ line: String,
+        nextIsNegative: Bool,
+        defaultCurrency: String
+    ) -> Bool {
+        let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
+        let low = trimmed.lowercased()
+        guard !trimmed.isEmpty, trimmed.count <= 80 else { return false }
+        if isStandalonePriceLine(trimmed, defaultCurrency: defaultCurrency) || isParentheticalFXLine(trimmed) {
+            return false
+        }
+        // Never merge receipt headers / payment lines / invoice IDs / date lines with a standalone hero amount below them
+        let nonLabelPrefixes = [
+            "receipt from", "invoice from", "payment to", "bill from",
+            "receipt #", "invoice #", "order #", "paid on", "date:", "qty "
+        ]
+        if nonLabelPrefixes.contains(where: { low.hasPrefix($0) }) {
+            return false
+        }
+
+        // Promo/discount lines like "Starter First Month Promo ($5.00 off)" followed by "-$5.00"
+        if nextIsNegative && isDiscountOrPromoLine(trimmed) {
+            return true
+        }
+
+        // If the label already has a price on it, don't merge another price into it
+        if extractPriceAndCurrency(from: trimmed, defaultCurrency: defaultCurrency) != nil {
+            return false
+        }
+
+        let labelKeywords = [
+            "subtotal", "total", "excluding tax", "excl. tax", "amount paid", "amount due",
+            "tax", "vat", "gst", "hst", "pst", "promo", "discount", "coupon", "voucher",
+            "per subscription", "subscription", "plan", "starter", "pro", "plus", "premium",
+            "standard", "basic", "enterprise", "team", "business", "membership", "credit", "fee"
+        ]
+        if labelKeywords.contains(where: { low.contains($0) }) {
+            return true
+        }
+        return false
+    }
+
+    private static func isParentheticalFXLine(_ line: String) -> Bool {
+        let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.hasPrefix("(") && trimmed.hasSuffix(")") && trimmed.count <= 32
+    }
+
+    private static func isNegativePriceLine(_ line: String) -> Bool {
+        let patterns = [
+            #"[-−–]\s*(?:NT\$|US\$|CA\$|A\$|HK\$|S\$|MX\$|NZ\$|R\$|\$|€|£|¥|￥|₩|₫|₺|฿|₹|₱)\s*\d"#,
+            #"(?:NT\$|US\$|CA\$|A\$|HK\$|S\$|MX\$|NZ\$|R\$|\$|€|£|¥|￥|₩|₫|₺|฿|₹|₱)\s*[-−–]\s*\d"#,
+            #"(?i)(?:^|[\s(])[-−–]\s*\d+(?:[.,]\d{1,2})?\s*(?:USD|EUR|GBP|CAD|AUD|SGD|CHF|VND|JPY|KRW|€|£|₫|đ|kr)(?![\p{L}])"#
+        ]
+        return patterns.contains { line.range(of: $0, options: .regularExpression) != nil }
+    }
+
+    private static func isDiscountOrPromoLine(_ line: String) -> Bool {
+        if isNegativePriceLine(line) {
+            return true
+        }
+        let low = line.lowercased()
+        let markers = [
+            "promo", "first month", "introductory", "intro ", "discount",
+            "coupon", "voucher", "off)", "% off", "savings", "rebate", "credit applied"
+        ]
+        return markers.contains { low.contains($0) }
+    }
+
+    private static func isPureTaxLine(_ line: String) -> Bool {
+        let low = line.lowercased()
+        if low.contains("total") || low.contains("subtotal") {
+            return false
+        }
+        if low.range(of: #"(?<![\p{L}])(?:vat|tax|gst|hst|pst|tva|iva|mwst)(?![\p{L}])"#, options: .regularExpression) != nil {
+            return true
+        }
+        return low.contains("sales tax") || low.contains("thuế") || low.contains("消費税")
+    }
+
+    private static func extractTaxPercent(from lines: [String]) -> Decimal? {
+        guard let regex = try? NSRegularExpression(pattern: #"(\d{1,2}(?:[.,]\d{1,2})?)\s*%"#) else {
+            return nil
+        }
+        for line in lines where isPureTaxLine(line) {
+            let nsRange = NSRange(line.startIndex..<line.endIndex, in: line)
+            if let match = regex.firstMatch(in: line, range: nsRange),
+               match.numberOfRanges >= 2,
+               let range = Range(match.range(at: 1), in: line) {
+                let raw = String(line[range]).replacingOccurrences(of: ",", with: ".")
+                if let value = Decimal(string: raw, locale: Locale(identifier: "en_US_POSIX")),
+                   value > 0 && value <= 35 {
+                    return value
+                }
+            }
+        }
+        return nil
+    }
+
+    private static func extractBestPriceAndPromoNote(
+        from lines: [String],
+        defaultCurrency: String,
+        billingCycle: BillingCycle
+    ) -> (amount: Decimal?, currency: String?, notesHint: String?) {
+        let hasPromoSignal = lines.contains { isDiscountOrPromoLine($0) }
+        let taxPercent = extractTaxPercent(from: lines)
+
+        var bestStandard: (amount: Decimal, currency: String, score: Int)?
+        var paidTotal: (amount: Decimal, currency: String, score: Int)?
+        var regularPreDiscount: (amount: Decimal, currency: String, score: Int)?
+
+        for (index, line) in lines.enumerated() {
+            if isParentheticalFXLine(line) || isDiscountOrPromoLine(line) || isPureTaxLine(line) {
+                continue
+            }
+            guard let extracted = extractPriceAndCurrency(from: line, defaultCurrency: defaultCurrency) else {
+                continue
+            }
+
+            let low = line.lowercased()
+            let hasExplicitSymbol = extracted.currency != defaultCurrency
+                || line.contains("$") || line.contains("€") || line.contains("£")
+                || line.contains("¥") || line.contains("₩") || line.contains("₫")
+
+            let isSubtotal = low.contains("subtotal")
+            let isExcludingTax = low.contains("excluding tax") || low.contains("excl. tax") || low.contains("before tax")
+            let isFinalTotal = (low.contains("total") && !isSubtotal && !isExcludingTax)
+                || low.contains("amount paid") || low.contains("amount due")
+                || low.contains("charged") || low.contains("billed")
+            let isPlanLine = low.contains("per subscription") || low.contains("subscription")
+                || low.contains("plan") || low.contains("starter") || low.contains("pro ")
+                || low.contains("plus") || low.contains("premium") || low.contains("standard")
+                || low.contains("/mo") || low.contains("/yr") || low.contains("month") || low.contains("year")
+
+            // Standard scoring (final total beats subtotal / excluding tax)
+            var score = 10
+            if isFinalTotal || low.contains("price") {
+                score += 20
+            } else if low.contains("amount") {
+                score += 15
+            } else if isSubtotal || isExcludingTax {
+                score += 4
+            }
+            if low.contains("/mo") || low.contains("/yr") || low.contains("month") || low.contains("year") || low.contains("renews") || low.contains("per subscription") {
+                score += 12
+            }
+            if hasExplicitSymbol {
+                score += 5
+            }
+
+            if bestStandard == nil || score > bestStandard!.score {
+                bestStandard = (extracted.amount, extracted.currency, score)
+            }
+
+            // Track final paid total specifically (for promo comparison)
+            if isFinalTotal {
+                let paidScore = (low.contains("total") ? 30 : 25) + (hasExplicitSymbol ? 5 : 0)
+                if paidTotal == nil || paidScore > paidTotal!.score {
+                    paidTotal = (extracted.amount, extracted.currency, paidScore)
+                }
+            } else if index <= 3 && isStandalonePriceLine(line, defaultCurrency: defaultCurrency) {
+                let paidScore = 20 + (hasExplicitSymbol ? 5 : 0)
+                if paidTotal == nil || paidScore > paidTotal!.score {
+                    paidTotal = (extracted.amount, extracted.currency, paidScore)
+                }
+            }
+
+            // Track regular pre-discount plan / subtotal price
+            if isSubtotal {
+                let regScore = 25 + (hasExplicitSymbol ? 5 : 0)
+                if regularPreDiscount == nil || regScore > regularPreDiscount!.score {
+                    regularPreDiscount = (extracted.amount, extracted.currency, regScore)
+                }
+            } else if isPlanLine && !isFinalTotal && !isExcludingTax {
+                let regScore = 28 + (hasExplicitSymbol ? 5 : 0)
+                if regularPreDiscount == nil || regScore > regularPreDiscount!.score {
+                    regularPreDiscount = (extracted.amount, extracted.currency, regScore)
+                }
+            }
+        }
+
+        // Promo / First-Month Discount Handling:
+        // Use regular recurring renewal price (with tax rate applied if explicitly present on receipt).
+        if hasPromoSignal,
+           let regular = regularPreDiscount,
+           let paid = paidTotal ?? bestStandard,
+           regular.currency == paid.currency,
+           regular.amount > paid.amount {
+            let digits = CurrencyFormatting.fractionDigits(for: regular.currency)
+            let recurringAmount: Decimal
+            if let taxPercent {
+                let withTax = regular.amount * (Decimal(1) + taxPercent / Decimal(100))
+                recurringAmount = CurrencyFormatting.rounded(withTax, scale: digits)
+            } else {
+                recurringAmount = CurrencyFormatting.rounded(regular.amount, scale: digits)
+            }
+
+            let formattingLocale = Locale(identifier: "en_US")
+            let paidFormatted = CurrencyFormatting.format(paid.amount, currencyCode: paid.currency, locale: formattingLocale)
+            let regularFormatted = CurrencyFormatting.format(recurringAmount, currencyCode: regular.currency, locale: formattingLocale)
+            let note = "Promo/intro discount detected (\(paidFormatted) paid now; regular renewal ~\(regularFormatted)\(billingCycle.shortSuffixKey))"
+            return (recurringAmount, regular.currency, note)
+        }
+
+        return (bestStandard?.amount, bestStandard?.currency, nil)
     }
 
     // MARK: - Price & Currency Extraction
@@ -596,33 +886,188 @@ public struct ReceiptParser {
         return nil
     }
 
-    private static func detectBestDate(in lines: [String], referenceDate: Date) -> Date? {
-        guard let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue) else {
+    private static func extractBillingPeriodRange(in lines: [String]) -> (start: Date, end: Date)? {
+        // 1. Shared-year month-first range: "Nov 26–Dec 26, 2026" or "Nov 26 - Dec 26, 2026" or "Nov 26 to Dec 26, 2026"
+        let monthFirstPattern = #"(?i)\b([A-Za-z]{3,9})\s+(\d{1,2})\s*(?:[–—-]|\bto\b)\s*([A-Za-z]{3,9})\s+(\d{1,2}),?\s+(\d{4})\b"#
+        if let regex = try? NSRegularExpression(pattern: monthFirstPattern) {
+            for line in lines {
+                let nsRange = NSRange(line.startIndex..<line.endIndex, in: line)
+                guard let match = regex.firstMatch(in: line, range: nsRange),
+                      match.numberOfRanges == 6,
+                      let r1 = Range(match.range(at: 1), in: line),
+                      let r2 = Range(match.range(at: 2), in: line),
+                      let r3 = Range(match.range(at: 3), in: line),
+                      let r4 = Range(match.range(at: 4), in: line),
+                      let r5 = Range(match.range(at: 5), in: line) else {
+                    continue
+                }
+                let startMonth = String(line[r1])
+                let startDay = String(line[r2])
+                let endMonth = String(line[r3])
+                let endDay = String(line[r4])
+                let year = String(line[r5])
+
+                if let endDate = parseEnglishDate("\(endMonth) \(endDay), \(year)"),
+                   var startDate = parseEnglishDate("\(startMonth) \(startDay), \(year)") {
+                    if startDate > endDate,
+                       let previousYearStart = Calendar(identifier: .gregorian).date(byAdding: .year, value: -1, to: startDate) {
+                        startDate = previousYearStart
+                    }
+                    if endDate > startDate {
+                        return (startDate, endDate)
+                    }
+                }
+            }
+        }
+
+        // 2. Shared-year day-first range: "26 Nov – 26 Dec 2026"
+        let dayFirstPattern = #"(?i)\b(\d{1,2})\s+([A-Za-z]{3,9})\s*(?:[–—-]|\bto\b)\s*(\d{1,2})\s+([A-Za-z]{3,9}),?\s+(\d{4})\b"#
+        if let regex = try? NSRegularExpression(pattern: dayFirstPattern) {
+            for line in lines {
+                let nsRange = NSRange(line.startIndex..<line.endIndex, in: line)
+                guard let match = regex.firstMatch(in: line, range: nsRange),
+                      match.numberOfRanges == 6,
+                      let r1 = Range(match.range(at: 1), in: line),
+                      let r2 = Range(match.range(at: 2), in: line),
+                      let r3 = Range(match.range(at: 3), in: line),
+                      let r4 = Range(match.range(at: 4), in: line),
+                      let r5 = Range(match.range(at: 5), in: line) else {
+                    continue
+                }
+                let startDay = String(line[r1])
+                let startMonth = String(line[r2])
+                let endDay = String(line[r3])
+                let endMonth = String(line[r4])
+                let year = String(line[r5])
+
+                if let endDate = parseEnglishDate("\(endMonth) \(endDay), \(year)"),
+                   var startDate = parseEnglishDate("\(startMonth) \(startDay), \(year)") {
+                    if startDate > endDate,
+                       let previousYearStart = Calendar(identifier: .gregorian).date(byAdding: .year, value: -1, to: startDate) {
+                        startDate = previousYearStart
+                    }
+                    if endDate > startDate {
+                        return (startDate, endDate)
+                    }
+                }
+            }
+        }
+
+        // 3. Full-date range separated by –, —, -, or " to ": "Nov 26, 2026 – Dec 26, 2026"
+        guard let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue),
+              let separatorRegex = try? NSRegularExpression(pattern: #"(?i)\s*(?:[–—]|\s-\s|\bto\b)\s*"#) else {
             return nil
         }
 
-        var scoredDates: [(date: Date, score: Int)] = []
-
         for line in lines {
             let low = line.lowercased()
+            if low.contains("receipt #") || low.contains("invoice #") || low.contains("order #") {
+                continue
+            }
             let nsRange = NSRange(line.startIndex..<line.endIndex, in: line)
-            let matches = detector.matches(in: line, range: nsRange)
-            for match in matches {
-                guard let date = match.date else { continue }
-                var score = 10
-                if isRenewalMetadataLine(line) {
-                    score += 25
+            guard let sepMatch = separatorRegex.firstMatch(in: line, range: nsRange),
+                  let sepRange = Range(sepMatch.range, in: line) else {
+                continue
+            }
+            let leftPart = String(line[..<sepRange.lowerBound]).trimmingCharacters(in: .whitespacesAndNewlines)
+            let rightPart = String(line[sepRange.upperBound...]).trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !leftPart.isEmpty, !rightPart.isEmpty else { continue }
+
+            let leftMatches = detector.matches(in: leftPart, range: NSRange(leftPart.startIndex..<leftPart.endIndex, in: leftPart))
+            let rightMatches = detector.matches(in: rightPart, range: NSRange(rightPart.startIndex..<rightPart.endIndex, in: rightPart))
+            if let startDate = leftMatches.first?.date,
+               let endDate = rightMatches.first?.date,
+               endDate > startDate {
+                return (startDate, endDate)
+            }
+        }
+
+        return nil
+    }
+
+    private static func parseEnglishDate(_ text: String) -> Date? {
+        let formats = ["MMM d, yyyy", "MMMM d, yyyy", "MMM dd, yyyy", "MMMM dd, yyyy"]
+        let gregorian = Calendar(identifier: .gregorian)
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.calendar = gregorian
+        formatter.timeZone = TimeZone.current
+
+        for format in formats {
+            formatter.dateFormat = format
+            if let parsed = formatter.date(from: text) {
+                var comps = gregorian.dateComponents([.year, .month, .day], from: parsed)
+                comps.hour = 12
+                return gregorian.date(from: comps) ?? parsed
+            }
+        }
+        return nil
+    }
+
+    private static func inferBillingCycle(fromStart start: Date, toEnd end: Date) -> BillingCycle? {
+        let days = Calendar(identifier: .gregorian).dateComponents([.day], from: start, to: end).day ?? 0
+        switch days {
+        case 5...9:
+            return .weekly
+        case 26...35:
+            return .monthly
+        case 80...100:
+            return .quarterly
+        case 170...195:
+            return .semiAnnual
+        case 350...380:
+            return .yearly
+        default:
+            return nil
+        }
+    }
+
+    private static func detectBestDate(
+        in lines: [String],
+        billingPeriod: (start: Date, end: Date)? = nil,
+        referenceDate: Date
+    ) -> Date? {
+        var scoredDates: [(date: Date, score: Int)] = []
+
+        if let period = billingPeriod {
+            var score = 55
+            if period.end >= referenceDate.addingTimeInterval(-86_400) {
+                score += 10
+            }
+            scoredDates.append((period.end, score))
+        }
+
+        if let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue) {
+            for line in lines {
+                // Skip the billing period range line itself so NSDataDetector doesn't mis-score its start date
+                if extractBillingPeriodRange(in: [line]) != nil {
+                    continue
                 }
-                if low.contains("trial") || low.contains("ends") || low.contains("expires") {
-                    score += 20
+                let low = line.lowercased()
+                let nsRange = NSRange(line.startIndex..<line.endIndex, in: line)
+                let matches = detector.matches(in: line, range: nsRange)
+                for match in matches {
+                    guard let date = match.date else { continue }
+                    var score = 10
+                    if isRenewalMetadataLine(line) {
+                        score += 25
+                    }
+                    if low.contains("trial") || low.contains("ends") || low.contains("expires") {
+                        score += 20
+                    }
+                    if low.contains("invoice date")
+                        || low.contains("receipt date")
+                        || low.contains("purchased")
+                        || low.contains("paid on")
+                        || low.contains("billed on")
+                        || low.contains("payment date") {
+                        score -= 15
+                    }
+                    if date >= referenceDate.addingTimeInterval(-86_400) {
+                        score += 10
+                    }
+                    scoredDates.append((date, score))
                 }
-                if low.contains("invoice date") || low.contains("receipt date") || low.contains("purchased") {
-                    score -= 10
-                }
-                if date >= referenceDate.addingTimeInterval(-86_400) {
-                    score += 10
-                }
-                scoredDates.append((date, score))
             }
         }
 
@@ -630,6 +1075,56 @@ public struct ReceiptParser {
             if lhs.score != rhs.score { return lhs.score < rhs.score }
             return lhs.date < rhs.date
         }?.date
+    }
+
+    private static func extractPaymentMethodHint(from lines: [String]) -> String? {
+        let contextKeywords = [
+            "paid", "card", "visa", "mastercard", "amex", "american express",
+            "discover", "payment method", "ending in", "••••", "••"
+        ]
+        let patterns = [
+            #"(?i)(?:ending\s+in|last\s*4|••••|•••|••|\*{2,4})\s*[-–—]?\s*(\d{4})\b"#,
+            #"(?i)(?:visa|mastercard|amex|american express|discover|card|with\b[^\n]{0,20})\s*[-–—•·*)\]]+\s*(\d{4})\b"#,
+            #"(?i)[-–—]\s*(\d{4})\s*$"#
+        ]
+
+        // Check individual lines and adjacent line pairs (for split OCR rows like "Paid on ... with" + "- 9707")
+        var candidatesToInspect: [String] = lines
+        if lines.count >= 2 {
+            for i in 0..<(lines.count - 1) {
+                candidatesToInspect.append("\(lines[i]) \(lines[i + 1])")
+            }
+        }
+
+        for candidate in candidatesToInspect {
+            let low = candidate.lowercased()
+            if low.contains("receipt #") || low.contains("invoice #") || low.contains("order #") {
+                continue
+            }
+            guard contextKeywords.contains(where: { low.contains($0) }) else { continue }
+
+            for pattern in patterns {
+                guard let regex = try? NSRegularExpression(pattern: pattern) else { continue }
+                let nsRange = NSRange(candidate.startIndex..<candidate.endIndex, in: candidate)
+                if let match = regex.firstMatch(in: candidate, range: nsRange),
+                   match.numberOfRanges >= 2,
+                   let range = Range(match.range(at: 1), in: candidate) {
+                    let digits = String(candidate[range])
+                    let brand: String
+                    if low.contains("visa") {
+                        brand = "Visa"
+                    } else if low.contains("mastercard") {
+                        brand = "Mastercard"
+                    } else if low.contains("amex") || low.contains("american express") {
+                        brand = "Amex"
+                    } else {
+                        brand = "Card"
+                    }
+                    return "\(brand) •••• \(digits)"
+                }
+            }
+        }
+        return nil
     }
 
     private static func isRenewalMetadataLine(_ line: String) -> Bool {
@@ -653,7 +1148,42 @@ public struct ReceiptParser {
         return false
     }
 
+    private static func extractHeaderMerchantName(from lines: [String]) -> String? {
+        let pattern = #"(?i)^(?:your\s+)?(?:receipt\s+from|invoice\s+from|payment\s+to|bill\s+from)\s+(.+)$"#
+        guard let regex = try? NSRegularExpression(pattern: pattern) else { return nil }
+
+        for line in lines {
+            let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
+            let nsRange = NSRange(trimmed.startIndex..<trimmed.endIndex, in: trimmed)
+            guard let match = regex.firstMatch(in: trimmed, range: nsRange),
+                  match.numberOfRanges >= 2,
+                  let range = Range(match.range(at: 1), in: trimmed) else {
+                continue
+            }
+            let rawName = String(trimmed[range])
+            let cleaned = stripLegalSuffixes(from: rawName)
+            if cleaned.count >= 2 && cleaned.count <= 48 {
+                return cleaned
+            }
+        }
+        return nil
+    }
+
+    private static func stripLegalSuffixes(from name: String) -> String {
+        var result = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let suffixPattern = #"(?i)(?:,?\s+(?:pte\.?\s*ltd\.?|inc\.?|l\.?l\.?c\.?|ltd\.?|corp\.?|co\.?|gmbh|s\.a\.?))\s*$"#
+        while let range = result.range(of: suffixPattern, options: .regularExpression) {
+            result.removeSubrange(range)
+            result = result.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: ",.:;")))
+        }
+        return result.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: ",.:;")))
+    }
+
     private static func inferFallbackMerchantName(from lines: [String]) -> String? {
+        if let headerMerchant = extractHeaderMerchantName(from: lines) {
+            return headerMerchant
+        }
+
         let boilerplate: [String] = [
             "receipt", "invoice", "order", "total", "subtotal", "tax", "vat",
             "billed to", "payment", "renews", "expires", "thank you", "date",

@@ -1,3 +1,4 @@
+#if DEBUG
 import Foundation
 import SwiftData
 
@@ -276,3 +277,4 @@ public enum DemoDataSeeder {
         return items.count
     }
 }
+#endif

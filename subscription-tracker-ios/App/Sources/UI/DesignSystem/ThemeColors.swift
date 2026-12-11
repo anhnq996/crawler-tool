@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// Adaptive Light & Dark semantic palette for Kanso (Section 2.1 of 03-final-plan.md).
+/// Adaptive Light & Dark semantic palette for SubWard (Section 2.1 of 03-final-plan.md).
 enum ThemeColors {
     // MARK: - Surfaces
     static let bgPrimary = Color(lightHex: "#F6F8FB", darkHex: "#0B0E14")
@@ -87,6 +87,15 @@ enum ThemeColors {
         case .warning: return urgencyWarningBg
         case .upcoming: return urgencyUpcomingBg
         case .safe: return urgencySafeBg
+        }
+    }
+
+    /// High-contrast foreground color for text/icons placed on top of filled urgency buttons.
+    /// Uses white on deep Light Mode fills and dark ink on bright Dark Mode amber/coral fills (>= 4.5:1 WCAG AA).
+    static func onUrgencyForeground(for urgency: UrgencyLevel) -> Color {
+        switch urgency {
+        case .critical, .warning, .upcoming, .safe:
+            return Color(lightHex: "#FFFFFF", darkHex: "#141008")
         }
     }
 }

@@ -1,16 +1,11 @@
-import SwiftData
 import SwiftUI
 
 /// Calm 3-screen onboarding experience with zero account wall and zero forced paywall.
 struct OnboardingFlowView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
-    @Environment(RevenueCatManager.self) private var revenueCat
 
     @State private var currentPage = 0
-    @State private var enableReminders = true
-    @State private var loadSampleTrials = false
     @State private var showCurrencyPicker = false
     @State private var isFinishing = false
 
@@ -80,7 +75,7 @@ struct OnboardingFlowView: View {
                                     .font(.subheadline.weight(.bold))
                             }
                         }
-                        .buttonStyle(KansoPrimaryButtonStyle())
+                        .buttonStyle(SubWardPrimaryButtonStyle())
                     } else {
                         Button {
                             Task { await completeOnboarding() }
@@ -92,7 +87,7 @@ struct OnboardingFlowView: View {
                                 Text("Get Started")
                             }
                         }
-                        .buttonStyle(KansoPrimaryButtonStyle())
+                        .buttonStyle(SubWardPrimaryButtonStyle())
                         .disabled(isFinishing)
                     }
                 }
@@ -100,6 +95,7 @@ struct OnboardingFlowView: View {
                 .padding(.top, 12)
                 .padding(.bottom, 24)
             }
+            .adaptiveReadableWidth()
         }
         .sheet(isPresented: $showCurrencyPicker) {
             OnboardingCurrencyPickerSheet(selectedCode: Bindable(preferences).baseCurrencyCode)
@@ -126,11 +122,12 @@ struct OnboardingFlowView: View {
 
                         VStack(alignment: .leading, spacing: 4) {
                             Text("AI Pro Free Trial")
-                                .font(KansoTypography.cardTitle)
+                                .font(SubWardTypography.cardTitle)
                                 .foregroundStyle(ThemeColors.textPrimary)
-                            Text("Renews at $19.99/mo tomorrow")
+                            Text("Renews at $19.99\u{2060}/mo tomorrow")
                                 .font(.caption)
                                 .foregroundStyle(ThemeColors.textSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
 
                         Spacer(minLength: 8)
@@ -149,14 +146,14 @@ struct OnboardingFlowView: View {
                     HStack(spacing: 8) {
                         Image(systemName: "bell.badge.fill")
                             .foregroundStyle(ThemeColors.brandPrimary)
-                        Text("Kanso warns you 24h before Apple's renewal cutoff.")
+                        Text("SubWard warns you 24h before Apple's renewal cutoff.")
                             .font(.caption.weight(.medium))
                             .foregroundStyle(ThemeColors.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 0)
                     }
                 }
-                .kansoCard(padding: 18, cornerRadius: 20)
+                .subWardCard(padding: 18, cornerRadius: 20)
                 .padding(.horizontal, 24)
 
                 // Trust pill
@@ -219,7 +216,7 @@ struct OnboardingFlowView: View {
 
                         VStack(alignment: .leading, spacing: 3) {
                             Text("On-Device Smart Scan")
-                                .font(KansoTypography.cardTitle)
+                                .font(SubWardTypography.cardTitle)
                                 .foregroundStyle(ThemeColors.textPrimary)
                             Text("Import one receipt or a full Apple Subscriptions screenshot in seconds.")
                                 .font(.caption)
@@ -247,7 +244,7 @@ struct OnboardingFlowView: View {
                     }
                     .padding(.top, 2)
                 }
-                .kansoCard(padding: 18, cornerRadius: 20)
+                .subWardCard(padding: 18, cornerRadius: 20)
                 .padding(.horizontal, 24)
 
                 VStack(spacing: 12) {
@@ -304,12 +301,12 @@ struct OnboardingFlowView: View {
                             .foregroundStyle(ThemeColors.brandPrimary)
                     }
 
-                    Text("Make Kanso yours")
+                    Text("Make SubWard yours")
                         .font(.system(.title, design: .rounded).weight(.bold))
                         .multilineTextAlignment(.center)
                         .foregroundStyle(ThemeColors.textPrimary)
 
-                    Text("Choose your home currency and trial alerts. You can change these anytime in Settings.")
+                    Text("Choose your home currency. You can change this anytime in Settings.")
                         .font(.subheadline)
                         .multilineTextAlignment(.center)
                         .foregroundStyle(ThemeColors.textSecondary)
@@ -350,57 +347,9 @@ struct OnboardingFlowView: View {
                                     .foregroundStyle(ThemeColors.textTertiary)
                             }
                         }
-                        .kansoCard(padding: 16, cornerRadius: 16)
+                        .subWardCard(padding: 16, cornerRadius: 16)
                     }
-                    .buttonStyle(KansoCardPressStyle())
-
-                    // Smart Trial Reminders Toggle
-                    HStack(spacing: 12) {
-                        Image(systemName: "bell.badge.fill")
-                            .font(.title2)
-                            .foregroundStyle(ThemeColors.urgencyWarning)
-
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Smart Trial Reminders")
-                                .font(.headline)
-                                .foregroundStyle(ThemeColors.textPrimary)
-                            Text("Alerts at 3 days, 24 hours, and 2 hours before cancel cutoffs")
-                                .font(.caption)
-                                .foregroundStyle(ThemeColors.textSecondary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-
-                        Spacer(minLength: 8)
-
-                        Toggle("", isOn: $enableReminders)
-                            .labelsHidden()
-                            .tint(ThemeColors.brandPrimary)
-                    }
-                    .kansoCard(padding: 16, cornerRadius: 16)
-
-                    // Optional Sample Data Toggle
-                    HStack(spacing: 12) {
-                        Image(systemName: "sparkles.rectangle.stack.fill")
-                            .font(.title2)
-                            .foregroundStyle(ThemeColors.urgencySafe)
-
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Start with Sample Items")
-                                .font(.headline)
-                                .foregroundStyle(ThemeColors.textPrimary)
-                            Text("Explore Radar, Calendar, and Cancel Guides immediately")
-                                .font(.caption)
-                                .foregroundStyle(ThemeColors.textSecondary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-
-                        Spacer(minLength: 8)
-
-                        Toggle("", isOn: $loadSampleTrials)
-                            .labelsHidden()
-                            .tint(ThemeColors.brandPrimary)
-                    }
-                    .kansoCard(padding: 16, cornerRadius: 16)
+                    .buttonStyle(SubWardCardPressStyle())
                 }
                 .padding(.horizontal, 24)
             }
@@ -412,23 +361,6 @@ struct OnboardingFlowView: View {
     private func completeOnboarding() async {
         isFinishing = true
         defer { isFinishing = false }
-
-        if enableReminders {
-            let scheduler = NotificationScheduler()
-            _ = await scheduler.requestAuthorization()
-            preferences.hasRequestedNotifications = true
-        }
-
-        if loadSampleTrials {
-            DemoDataSeeder.seedIfNeeded(into: modelContext, locale: preferences.effectiveLocale, forceReset: false)
-            try? modelContext.save()
-            KansoSyncService.syncAll(
-                items: [],
-                preferences: preferences,
-                isPro: revenueCat.isPro,
-                modelContext: modelContext
-            )
-        }
 
         HapticEngine.success()
         if reduceMotion {

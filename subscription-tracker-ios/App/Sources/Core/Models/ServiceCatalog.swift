@@ -307,6 +307,20 @@ public enum ServiceCatalog {
             brandColorHex: "#312E81"
         ),
         ServiceTemplate(
+            id: "elevenlabs",
+            name: "ElevenLabs",
+            aliases: ["elevenlabs", "eleven labs", "eleven labs inc"],
+            category: .aiProductivity,
+            regions: ["GLOBAL"],
+            defaultCycle: .monthly,
+            defaultPlatform: .directWeb,
+            defaultCurrency: "USD",
+            manageURLString: "https://elevenlabs.io/app/subscription",
+            cancelStepKeys: standardWebSteps,
+            iconSymbol: "waveform.circle.fill",
+            brandColorHex: "#111827"
+        ),
+        ServiceTemplate(
             id: "adobe-cc",
             name: "Adobe Creative Cloud",
             aliases: ["adobe", "photoshop", "lightroom", "adobe.com"],

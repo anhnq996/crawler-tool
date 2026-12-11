@@ -42,8 +42,8 @@ public final class NotificationScheduler {
     public static let shared = NotificationScheduler()
     public static let maxScheduledNotifications = 60
     public static let maxRegularSlotsWhenKeepAliveNeeded = 59
-    public static let identifierPrefix = "kanso.reminder."
-    public static let keepAliveIdentifier = "kanso.reminder.keepalive"
+    public static let identifierPrefix = "subward.reminder."
+    public static let keepAliveIdentifier = "subward.reminder.keepalive"
 
     private let client: NotificationCenterClient
     private let calendar: Calendar
@@ -210,7 +210,7 @@ public final class NotificationScheduler {
             )
             let content = UNMutableNotificationContent()
             content.title = L10n.tr("Keep your reminders active")
-            content.body = L10n.tr("Open Kanso to schedule your upcoming subscription and free trial alerts.")
+            content.body = L10n.tr("Open SubWard to schedule your upcoming subscription and free trial alerts.")
             content.sound = .default
 
             let triggerDate = calendar.dateComponents(
@@ -232,21 +232,6 @@ public final class NotificationScheduler {
         }
 
         return scheduledCount
-    }
-
-    public func scheduleTestNotification() async throws {
-        let content = UNMutableNotificationContent()
-        content.title = L10n.tr("Kanso Reminder Test")
-        content.body = L10n.tr("Your free trial and renewal alerts are working cleanly on this device.")
-        content.sound = .default
-
-        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 3, repeats: false)
-        let request = UNNotificationRequest(
-            identifier: "\(Self.identifierPrefix)test.\(UUID().uuidString)",
-            content: content,
-            trigger: trigger
-        )
-        try await client.add(request)
     }
 
     private func computeFireDate(

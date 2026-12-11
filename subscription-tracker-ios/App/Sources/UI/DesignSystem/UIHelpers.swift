@@ -50,10 +50,29 @@ struct SafariView: UIViewControllerRepresentable {
     func updateUIViewController(_ uiViewController: SFSafariViewController, context: Context) {}
 }
 
+// MARK: - FX Rate Snapshot Date Formatting
+
+enum FXDateFormatting {
+    private static let isoParser: DateFormatter = {
+        let df = DateFormatter()
+        df.locale = Locale(identifier: "en_US_POSIX")
+        df.calendar = Calendar(identifier: .gregorian)
+        df.dateFormat = "yyyy-MM-dd"
+        return df
+    }()
+
+    static func formattedRatesAsOfDate(locale: Locale) -> String {
+        guard let date = isoParser.date(from: CurrencyConverter.ratesAsOfDateString) else {
+            return CurrencyConverter.ratesAsOfDateString
+        }
+        return date.formatted(.dateTime.month(.abbreviated).year().locale(locale))
+    }
+}
+
 // MARK: - Sync Coordinator (SwiftData -> WidgetSnapshot + Notifications)
 
 @MainActor
-enum KansoSyncService {
+enum SubWardSyncService {
     private static var pendingRescheduleTask: Task<Void, Never>?
 
     static func syncAll(

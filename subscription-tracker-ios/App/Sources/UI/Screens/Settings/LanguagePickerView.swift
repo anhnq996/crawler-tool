@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// Searchable in-app language switcher supporting System Default + all 23 Kanso locales.
+/// Searchable in-app language switcher supporting System Default + all 23 SubWard locales.
 /// Selecting a language persists immediately and re-renders the entire UI,
 /// StoreKit/RevenueCat fallback copy, notifications, and Home/Lock Screen widgets live.
 struct LanguagePickerView: View {
@@ -77,7 +77,7 @@ struct LanguagePickerView: View {
                 Section {
                     languageRow(systemOption)
                 } footer: {
-                    Text(L10n.tr("Changes apply immediately across Kanso—no restart required.", locale: locale))
+                    Text(L10n.tr("Changes apply immediately across SubWard—no restart required.", locale: locale))
                 }
 
                 Section {
@@ -108,14 +108,22 @@ struct LanguagePickerView: View {
             selectLanguage(option)
         } label: {
             HStack(spacing: 12) {
-                Text(option.flag)
-                    .font(.title3)
-                    .frame(width: 32, height: 32)
-                    .background(
-                        RoundedRectangle(cornerRadius: 8, style: .continuous)
-                            .fill(ThemeColors.bgSubtle)
-                    )
-                    .accessibilityHidden(true)
+                Group {
+                    if option.isSystemDefault {
+                        Image(systemName: "globe")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(ThemeColors.brandPrimary)
+                    } else {
+                        Text(option.flag)
+                            .font(.title3)
+                    }
+                }
+                .frame(width: 32, height: 32)
+                .background(
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .fill(ThemeColors.bgSubtle)
+                )
+                .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 2) {
                     if option.isSystemDefault {
@@ -159,7 +167,7 @@ struct LanguagePickerView: View {
         preferences.selectedLanguageCode = option.code
         let updatedLocale = preferences.effectiveLocale
         revenueCat.refreshLocalizedCopy(locale: updatedLocale)
-        KansoSyncService.syncAll(
+        SubWardSyncService.syncAll(
             items: allItems,
             preferences: preferences,
             isPro: revenueCat.isPro,

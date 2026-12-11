@@ -160,6 +160,7 @@ struct RenewalCalendarView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
                 .padding(.bottom, 32)
+                .adaptiveReadableWidth()
             }
             .scrollIndicators(.hidden)
             .background(ThemeColors.bgPrimary.ignoresSafeArea())
@@ -245,7 +246,7 @@ struct RenewalCalendarView: View {
 
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Total due")
+                    Text("Due This Month")
                         .font(.caption)
                         .foregroundStyle(ThemeColors.textSecondary)
                     Text(CurrencyFormatting.format(monthTotalBase, currencyCode: preferences.baseCurrencyCode, locale: locale))
@@ -283,8 +284,13 @@ struct RenewalCalendarView: View {
                     }
                 }
             }
+
+            Text("Actual charges scheduled this month (includes annual bills)")
+                .font(.caption2)
+                .foregroundStyle(ThemeColors.textTertiary)
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .kansoCard(padding: 16, cornerRadius: 18)
+        .subWardCard(padding: 16, cornerRadius: 18)
     }
 
     // MARK: - 7-Column Calendar Grid
@@ -311,8 +317,28 @@ struct RenewalCalendarView: View {
                     }
                 }
             }
+
+            Divider().overlay(ThemeColors.hairlineBorder)
+
+            HStack(spacing: 14) {
+                legendDot(color: ThemeColors.urgencyCritical, label: L10n.tr("Trial", locale: locale))
+                legendDot(color: ThemeColors.brandPrimary, label: L10n.tr("Renewal", locale: locale))
+                legendDot(color: ThemeColors.urgencySafe, label: L10n.tr("Canceled", locale: locale))
+                Spacer(minLength: 0)
+            }
         }
-        .kansoCard(padding: 14, cornerRadius: 18)
+        .subWardCard(padding: 14, cornerRadius: 18)
+    }
+
+    private func legendDot(color: Color, label: String) -> some View {
+        HStack(spacing: 5) {
+            Circle()
+                .fill(color)
+                .frame(width: 7, height: 7)
+            Text(label)
+                .font(.caption2.weight(.medium))
+                .foregroundStyle(ThemeColors.textSecondary)
+        }
     }
 
     private func dayCell(for date: Date) -> some View {
@@ -394,7 +420,7 @@ struct RenewalCalendarView: View {
             HStack {
                 if let selected = selectedDate {
                     Text(selected.formatted(Date.FormatStyle(date: .long, time: .omitted, locale: locale)))
-                        .font(KansoTypography.sectionTitle)
+                        .font(SubWardTypography.sectionTitle)
                         .foregroundStyle(ThemeColors.textPrimary)
                     Spacer()
                     Button("Show all month") {
@@ -405,7 +431,7 @@ struct RenewalCalendarView: View {
                     .foregroundStyle(ThemeColors.brandPrimary)
                 } else {
                     Text("Renewals & Trial Deadlines")
-                        .font(KansoTypography.sectionTitle)
+                        .font(SubWardTypography.sectionTitle)
                         .foregroundStyle(ThemeColors.textPrimary)
                     Spacer()
                     Text("\(monthOccurrences.count)")
@@ -428,7 +454,7 @@ struct RenewalCalendarView: View {
                         .foregroundStyle(ThemeColors.textSecondary)
                 }
                 .frame(maxWidth: .infinity)
-                .kansoCard(padding: 24, cornerRadius: 16)
+                .subWardCard(padding: 24, cornerRadius: 16)
             } else {
                 VStack(spacing: 10) {
                     ForEach(displayedOccurrences) { occ in
@@ -470,12 +496,12 @@ struct RenewalCalendarView: View {
                                 Spacer(minLength: 6)
 
                                 Text(CurrencyFormatting.format(occ.item.amount, currencyCode: occ.item.currencyCode, locale: locale))
-                                    .kansoRowPriceStyle()
+                                    .subWardRowPriceStyle()
                                     .foregroundStyle(ThemeColors.textPrimary)
                             }
-                            .kansoCard(padding: 13, cornerRadius: 16)
+                            .subWardCard(padding: 13, cornerRadius: 16)
                         }
-                        .buttonStyle(KansoCardPressStyle())
+                        .buttonStyle(SubWardCardPressStyle())
                     }
                 }
             }

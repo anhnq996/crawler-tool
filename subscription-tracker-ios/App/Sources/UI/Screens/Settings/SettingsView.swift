@@ -1,11 +1,12 @@
+import StoreKit
 import SwiftData
 import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
 
 /// Tab 4: Settings — Pro membership, App Language, Base Currency & Manual FX overrides,
-/// Notification delivery schedule & diagnostic test, PDF / Excel (.xlsx) / CSV Export (Free),
-/// JSON Backup/Restore (Pro), Demo Data helper, Privacy Policy, Support, and Delete All Data.
+/// Notification delivery schedule, PDF / Excel (.xlsx) / CSV Export (Free),
+/// JSON Backup/Restore (Pro), Privacy Policy, Support, and Delete All Data.
 struct SettingsView: View {
     private struct ShareableExportFile: Identifiable {
         let id = UUID()
@@ -24,13 +25,13 @@ struct SettingsView: View {
     @State private var showCurrencySheet = false
     @State private var showFXOverridesSheet = false
     @State private var showPrivacySheet = false
+    @State private var showManageSubscriptions = false
     @State private var activeSafariURL: URL? = nil
     @State private var showDeleteAllConfirm = false
     @State private var showJSONImporter = false
     @State private var exportedShareFile: ShareableExportFile? = nil
     @State private var alertTitle = ""
     @State private var alertMessage = ""
-    @State private var alertShowsOpenSettings = false
     @State private var showStatusAlert = false
     @State private var isRestoring = false
 
@@ -63,26 +64,145 @@ struct SettingsView: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                // Pro Status Card
-                Section {
-                    proStatusCard
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
-                }
+            ZStack {
+                ThemeColors.bgPrimary.ignoresSafeArea()
 
-                // Currency, Language & FX
-                Section("Currency & Exchange Rates") {
-                    NavigationLink {
-                        LanguagePickerView()
-                    } label: {
-                        HStack {
-                            Label("App Language", systemImage: "globe")
-                                .foregroundStyle(ThemeColors.textPrimary)
-                            Spacer(minLength: 8)
-                            let currentLang = preferences.currentLanguageOption
-                            HStack(spacing: 5) {
-                                Text(currentLang.flag)
+                List {
+                    // Pro Status Card
+                    Section {
+                        proStatusCard
+                            .listRowInsets(EdgeInsets())
+                            .listRowBackground(Color.clear)
+                    }
+
+                    // Reports & Backup (prominently placed for quick PDF / Excel export)
+                    Section {
+                        Button {
+                            exportPDF()
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: "doc.richtext.fill")
+                                    .foregroundStyle(ThemeColors.brandPrimary)
+                                    .frame(width: 24)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Export PDF Report")
+                                        .foregroundStyle(ThemeColors.textPrimary)
+                                    Text("Formatted spending summary (.pdf)")
+                                        .font(.caption)
+                                        .foregroundStyle(ThemeColors.textSecondary)
+                                }
+                                Spacer()
+                                Text("Free")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(ThemeColors.urgencySafe)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+
+                        Button {
+                            exportXLSX()
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: "tablecells.fill")
+                                    .foregroundStyle(ThemeColors.urgencySafe)
+                                    .frame(width: 24)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Export Excel (.xlsx)")
+                                        .foregroundStyle(ThemeColors.textPrimary)
+                                    Text("Spreadsheet with totals & formulas")
+                                        .font(.caption)
+                                        .foregroundStyle(ThemeColors.textSecondary)
+                                }
+                                Spacer()
+                                Text("Free")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(ThemeColors.urgencySafe)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+
+                        Button {
+                            exportCSV()
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: "doc.plaintext")
+                                    .foregroundStyle(ThemeColors.textSecondary)
+                                    .frame(width: 24)
+                                Text("Export CSV")
+                                    .foregroundStyle(ThemeColors.textPrimary)
+                                Spacer()
+                                Text("Free")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(ThemeColors.urgencySafe)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+
+                        Button {
+                            if revenueCat.isPro {
+                                exportJSON()
+                            } else {
+                                router.showPaywall = true
+                            }
+                        } label: {
+                            HStack {
+                                Label("Export JSON Backup", systemImage: "arrow.up.doc")
+                                    .foregroundStyle(ThemeColors.textPrimary)
+                                Spacer()
+                                if !revenueCat.isPro {
+                                    Text("Pro")
+                                        .font(.caption.weight(.bold))
+                                        .foregroundStyle(ThemeColors.proGold)
+                                        .padding(.horizontal, 8)
+                                        .padding(.vertical, 2)
+                                        .background(Capsule().fill(ThemeColors.proGoldBg))
+                                }
+                            }
+                        }
+
+                        Button {
+                            if revenueCat.isPro {
+                                showJSONImporter = true
+                            } else {
+                                router.showPaywall = true
+                            }
+                        } label: {
+                            HStack {
+                                Label("Restore JSON Backup", systemImage: "arrow.down.doc")
+                                    .foregroundStyle(ThemeColors.textPrimary)
+                                Spacer()
+                                if !revenueCat.isPro {
+                                    Text("Pro")
+                                        .font(.caption.weight(.bold))
+                                        .foregroundStyle(ThemeColors.proGold)
+                                        .padding(.horizontal, 8)
+                                        .padding(.vertical, 2)
+                                        .background(Capsule().fill(ThemeColors.proGoldBg))
+                                }
+                            }
+                        }
+
+                    } header: {
+                        Text("Reports & Backup")
+                    } footer: {
+                        Text("Export PDF, Excel, or CSV reports for free anytime. Pro includes local JSON backup & restore — no cloud account needed.")
+                    }
+
+                    // General
+                    Section("General") {
+                        NavigationLink {
+                            LanguagePickerView()
+                        } label: {
+                            HStack(spacing: 10) {
+                                Label("App Language", systemImage: "globe")
+                                    .foregroundStyle(ThemeColors.textPrimary)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.85)
+                                Spacer(minLength: 8)
+                                let currentLang = preferences.currentLanguageOption
                                 Text(
                                     currentLang.isSystemDefault
                                         ? L10n.tr("System Default", locale: preferences.effectiveLocale)
@@ -91,202 +211,61 @@ struct SettingsView: View {
                                 .font(.subheadline)
                                 .foregroundStyle(ThemeColors.textSecondary)
                                 .lineLimit(1)
+                                .minimumScaleFactor(0.8)
+                                .layoutPriority(1)
                             }
                         }
                     }
 
-                    Button {
-                        HapticEngine.selection()
-                        showCurrencySheet = true
-                    } label: {
-                        HStack {
-                            Label("Base Currency", systemImage: "coloncurrencysign.circle.fill")
-                                .foregroundStyle(ThemeColors.textPrimary)
-                            Spacer()
-                            Text("\(preferences.baseCurrencyCode) · \(CurrencyFormatting.symbol(for: preferences.baseCurrencyCode, locale: preferences.effectiveLocale))")
-                                .font(.subheadline.weight(.semibold))
-                                .monospacedDigit()
-                                .foregroundStyle(ThemeColors.textSecondary)
-                        }
-                    }
-
-                    Button {
-                        HapticEngine.selection()
-                        showFXOverridesSheet = true
-                    } label: {
-                        HStack {
-                            Label("Manual FX Rate Overrides", systemImage: "slider.horizontal.3")
-                                .foregroundStyle(ThemeColors.textPrimary)
-                            Spacer()
-                            let overrideCount = preferences.manualFXOverrides.count
-                            Text(
-                                overrideCount > 0
-                                    ? L10n.tr("%lld custom", Int64(overrideCount))
-                                    : L10n.tr("Dec 2026")
-                            )
-                            .font(.subheadline)
-                            .foregroundStyle(ThemeColors.textSecondary)
-                        }
-                    }
-                }
-
-                // Notifications
-                Section {
-                    DatePicker(
-                        "Daily Reminder Time",
-                        selection: reminderTimeBinding,
-                        displayedComponents: [.hourAndMinute]
-                    )
-
-                    Button {
-                        Task { await sendTestNotification() }
-                    } label: {
-                        Label("Send Test Notification", systemImage: "bell.badge.fill")
-                    }
-                } header: {
-                    Text("Reminders")
-                } footer: {
-                    Text("Kanso automatically prioritizes your nearest 60 reminders on-device and warns you 24h early for App Store & Google Play trials.")
-                }
-
-                // Reports & Backup
-                Section {
-                    Button {
-                        exportPDF()
-                    } label: {
-                        HStack(spacing: 12) {
-                            Image(systemName: "doc.richtext.fill")
-                                .foregroundStyle(ThemeColors.brandPrimary)
-                                .frame(width: 24)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Export PDF Report")
+                    // Currency & FX
+                    Section("Currency & Exchange Rates") {
+                        Button {
+                            HapticEngine.selection()
+                            showCurrencySheet = true
+                        } label: {
+                            HStack {
+                                Label("Base Currency", systemImage: "coloncurrencysign.circle.fill")
                                     .foregroundStyle(ThemeColors.textPrimary)
-                                Text("Formatted spending summary (.pdf)")
-                                    .font(.caption)
+                                Spacer()
+                                Text("\(preferences.baseCurrencyCode) · \(CurrencyFormatting.symbol(for: preferences.baseCurrencyCode, locale: preferences.effectiveLocale))")
+                                    .font(.subheadline.weight(.semibold))
+                                    .monospacedDigit()
                                     .foregroundStyle(ThemeColors.textSecondary)
                             }
-                            Spacer()
-                            Text("Free")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(ThemeColors.urgencySafe)
                         }
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
 
-                    Button {
-                        exportXLSX()
-                    } label: {
-                        HStack(spacing: 12) {
-                            Image(systemName: "tablecells.fill")
-                                .foregroundStyle(ThemeColors.urgencySafe)
-                                .frame(width: 24)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Export Excel (.xlsx)")
+                        Button {
+                            HapticEngine.selection()
+                            showFXOverridesSheet = true
+                        } label: {
+                            HStack {
+                                Label("Manual FX Rate Overrides", systemImage: "slider.horizontal.3")
                                     .foregroundStyle(ThemeColors.textPrimary)
-                                Text("Spreadsheet with totals & formulas")
-                                    .font(.caption)
-                                    .foregroundStyle(ThemeColors.textSecondary)
-                            }
-                            Spacer()
-                            Text("Free")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(ThemeColors.urgencySafe)
-                        }
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-
-                    Button {
-                        exportCSV()
-                    } label: {
-                        HStack(spacing: 12) {
-                            Image(systemName: "doc.plaintext")
+                                Spacer()
+                                let overrideCount = preferences.manualFXOverrides.count
+                                Text(
+                                    overrideCount > 0
+                                        ? L10n.tr("%lld custom", Int64(overrideCount))
+                                        : FXDateFormatting.formattedRatesAsOfDate(locale: preferences.effectiveLocale)
+                                )
+                                .font(.subheadline)
                                 .foregroundStyle(ThemeColors.textSecondary)
-                                .frame(width: 24)
-                            Text("Export CSV")
-                                .foregroundStyle(ThemeColors.textPrimary)
-                            Spacer()
-                            Text("Free")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(ThemeColors.urgencySafe)
-                        }
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-
-                    Button {
-                        if revenueCat.isPro {
-                            exportJSON()
-                        } else {
-                            router.showPaywall = true
-                        }
-                    } label: {
-                        HStack {
-                            Label("Export JSON Backup", systemImage: "arrow.up.doc")
-                                .foregroundStyle(ThemeColors.textPrimary)
-                            Spacer()
-                            if !revenueCat.isPro {
-                                Text("Pro")
-                                    .font(.caption.weight(.bold))
-                                    .foregroundStyle(ThemeColors.proGold)
-                                    .padding(.horizontal, 8)
-                                    .padding(.vertical, 2)
-                                    .background(Capsule().fill(ThemeColors.proGoldBg))
                             }
                         }
                     }
 
-                    Button {
-                        if revenueCat.isPro {
-                            showJSONImporter = true
-                        } else {
-                            router.showPaywall = true
-                        }
-                    } label: {
-                        HStack {
-                            Label("Restore JSON Backup", systemImage: "arrow.down.doc")
-                                .foregroundStyle(ThemeColors.textPrimary)
-                            Spacer()
-                            if !revenueCat.isPro {
-                                Text("Pro")
-                                    .font(.caption.weight(.bold))
-                                    .foregroundStyle(ThemeColors.proGold)
-                                    .padding(.horizontal, 8)
-                                    .padding(.vertical, 2)
-                                    .background(Capsule().fill(ThemeColors.proGoldBg))
-                            }
-                        }
-                    }
-
-                    Button {
-                        HapticEngine.impact(.light)
-                        let inserted = DemoDataSeeder.seedIfNeeded(
-                            into: modelContext,
-                            locale: preferences.effectiveLocale,
-                            forceReset: false
+                    // Notifications
+                    Section {
+                        DatePicker(
+                            "Daily Reminder Time",
+                            selection: reminderTimeBinding,
+                            displayedComponents: [.hourAndMinute]
                         )
-                        try? modelContext.save()
-                        resyncAll()
-                        if inserted > 0 {
-                            presentAlert(
-                                title: L10n.tr("Sample Data Loaded"),
-                                message: L10n.tr("Sample subscriptions and trials are ready on your Radar tab.")
-                            )
-                        } else {
-                            presentAlert(
-                                title: L10n.tr("Subscriptions Already Tracked"),
-                                message: L10n.tr("Sample data is only added when your list is empty so your existing items are never overwritten.")
-                            )
-                        }
-                    } label: {
-                        Label("Load Sample Subscriptions", systemImage: "sparkles.rectangle.stack")
+                    } header: {
+                        Text("Reminders")
+                    } footer: {
+                        Text("SubWard automatically prioritizes your nearest 60 reminders on-device and warns you 24h early for App Store & other stores.")
                     }
-                } header: {
-                    Text("Reports & Backup")
-                } footer: {
-                    Text("Export PDF, Excel, or CSV reports for free anytime. Pro includes local JSON backup & restore — no cloud account needed.")
-                }
 
                 // Privacy & Support
                 Section(L10n.tr("Privacy & Support", locale: locale)) {
@@ -377,9 +356,11 @@ struct SettingsView: View {
                 } footer: {
                     Text("All subscriptions live locally on your device. Deleting removes every item and cancels pending reminders.")
                 }
+                }
+                .scrollContentBackground(.hidden)
+                .adaptiveReadableWidth()
             }
-            .scrollContentBackground(.hidden)
-            .background(ThemeColors.bgPrimary)
+            .manageSubscriptionsSheet(isPresented: $showManageSubscriptions)
             .navigationTitle("Settings")
             .sheet(isPresented: $showCurrencySheet) {
                 SettingsCurrencySheet(selectedCode: Bindable(preferences).baseCurrencyCode) {
@@ -424,16 +405,7 @@ struct SettingsView: View {
                 Text("This permanently deletes all \(allItems.count) subscriptions and cancels all reminders on this device.")
             }
             .alert(alertTitle, isPresented: $showStatusAlert) {
-                if alertShowsOpenSettings {
-                    Button("Open Settings") {
-                        if let url = URL(string: UIApplication.openSettingsURLString) {
-                            openURL(url)
-                        }
-                    }
-                    Button("Cancel", role: .cancel) {}
-                } else {
-                    Button("OK", role: .cancel) {}
-                }
+                Button("OK", role: .cancel) {}
             } message: {
                 Text(alertMessage)
             }
@@ -454,16 +426,35 @@ struct SettingsView: View {
                             .font(.title3)
                             .foregroundStyle(ThemeColors.urgencySafe)
                     }
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Kanso Pro Active")
-                            .font(.headline)
-                            .foregroundStyle(ThemeColors.textPrimary)
+                    VStack(alignment: .leading, spacing: 3) {
+                        HStack(spacing: 6) {
+                            Text("SubWard Pro Active")
+                                .font(.headline)
+                                .foregroundStyle(ThemeColors.textPrimary)
+                            if let planType = revenueCat.activePlanType {
+                                Text(planType)
+                                    .font(.caption2.weight(.bold))
+                                    .foregroundStyle(ThemeColors.urgencySafe)
+                                    .padding(.horizontal, 7)
+                                    .padding(.vertical, 2)
+                                    .background(Capsule().fill(ThemeColors.urgencySafeBg))
+                                    .lineLimit(1)
+                            }
+                        }
                         Text("Thank you for supporting independent, privacy-first software.")
                             .font(.caption)
                             .foregroundStyle(ThemeColors.textSecondary)
                     }
                     Spacer()
                 }
+
+                Button {
+                    HapticEngine.selection()
+                    showManageSubscriptions = true
+                } label: {
+                    Label(L10n.tr("Manage Subscription", locale: locale), systemImage: "creditcard")
+                }
+                .buttonStyle(SubWardSecondaryButtonStyle())
             } else {
                 HStack(spacing: 12) {
                     ZStack {
@@ -492,7 +483,7 @@ struct SettingsView: View {
                 } label: {
                     Text("Upgrade to Lifetime Pro")
                 }
-                .buttonStyle(KansoPrimaryButtonStyle())
+                .buttonStyle(SubWardPrimaryButtonStyle())
             }
 
             HStack(spacing: 6) {
@@ -505,36 +496,10 @@ struct SettingsView: View {
             }
             .padding(.top, 2)
         }
-        .kansoCard(padding: 16, cornerRadius: 18)
+        .subWardCard(padding: 16, cornerRadius: 18)
     }
 
     // MARK: - Actions
-
-    private func sendTestNotification() async {
-        let scheduler = NotificationScheduler()
-        let granted = await scheduler.requestAuthorization()
-        guard granted else {
-            presentAlert(
-                title: L10n.tr("Notifications Disabled"),
-                message: L10n.tr("Enable notifications for Kanso in iOS Settings to receive trial and renewal alerts."),
-                showsOpenSettings: true
-            )
-            return
-        }
-        do {
-            try await scheduler.scheduleTestNotification()
-            HapticEngine.success()
-            presentAlert(
-                title: L10n.tr("Test Notification Scheduled"),
-                message: L10n.tr("A sample Kanso alert will arrive in a few seconds.")
-            )
-        } catch {
-            presentAlert(
-                title: L10n.tr("Could Not Schedule"),
-                message: error.localizedDescription
-            )
-        }
-    }
 
     private func exportPDF() {
         do {
@@ -599,7 +564,7 @@ struct SettingsView: View {
     }
 
     private func contactSupport() {
-        if let url = URL(string: "mailto:\(AppConstants.supportEmail)?subject=Kanso%20Support") {
+        if let url = URL(string: "mailto:\(AppConstants.supportEmail)?subject=SubWard%20Support") {
             openURL(url) { accepted in
                 if !accepted {
                     UIPasteboard.general.string = AppConstants.supportEmail
@@ -655,7 +620,7 @@ struct SettingsView: View {
             } catch {
                 presentAlert(
                     title: L10n.tr("Invalid Backup File"),
-                    message: L10n.tr("Please choose a JSON backup file exported by Kanso.")
+                    message: L10n.tr("Please choose a JSON backup file exported by SubWard.")
                 )
             }
         }
@@ -669,7 +634,7 @@ struct SettingsView: View {
             HapticEngine.success()
             presentAlert(
                 title: L10n.tr("Purchases Restored"),
-                message: L10n.tr("Kanso Pro is now active on this device.")
+                message: L10n.tr("SubWard Pro is now active on this device.")
             )
         } else {
             presentAlert(
@@ -693,7 +658,7 @@ struct SettingsView: View {
     }
 
     private func resyncAll() {
-        KansoSyncService.syncAll(
+        SubWardSyncService.syncAll(
             items: allItems,
             preferences: preferences,
             isPro: revenueCat.isPro,
@@ -701,10 +666,9 @@ struct SettingsView: View {
         )
     }
 
-    private func presentAlert(title: String, message: String, showsOpenSettings: Bool = false) {
+    private func presentAlert(title: String, message: String) {
         alertTitle = title
         alertMessage = message
-        alertShowsOpenSettings = showsOpenSettings
         showStatusAlert = true
     }
 }
@@ -782,7 +746,13 @@ private struct FXOverridesSheet: View {
         NavigationStack {
             List {
                 Section {
-                    Text("Kanso includes offline rates for 32 currencies (as of Dec 2026). Enter a custom rate per 1 USD below if you prefer your own conversion rate.")
+                    Text(
+                        L10n.tr(
+                            "SubWard includes offline rates for 32 currencies (as of %@). Enter a custom rate per 1 USD below if you prefer your own conversion rate.",
+                            locale: preferences.effectiveLocale,
+                            arguments: [FXDateFormatting.formattedRatesAsOfDate(locale: preferences.effectiveLocale)]
+                        )
+                    )
                         .font(.caption)
                         .foregroundStyle(ThemeColors.textSecondary)
                 }

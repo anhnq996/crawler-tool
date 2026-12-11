@@ -36,6 +36,7 @@ struct PaywallView: View {
                     .padding(.horizontal, 20)
                     .padding(.top, 8)
                     .padding(.bottom, 24)
+                    .adaptiveReadableWidth()
                 }
                 .scrollIndicators(.hidden)
 
@@ -109,13 +110,13 @@ struct PaywallView: View {
                     .foregroundStyle(ThemeColors.proGold)
             }
 
-            Text("Stop subscription fatigue—pay once")
+            Text("Take control of every renewal")
                 .font(.system(.title2, design: .rounded).weight(.bold))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(ThemeColors.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
 
-            Text("One forgotten trial pays for Kanso Pro. Unlimited tracking, Smart Scan OCR, Widgets, Insights, and JSON backups.")
+            Text("One forgotten trial pays for SubWard Pro. Unlimited tracking, Smart Scan OCR, Widgets, Insights, and JSON backups.")
                 .font(.subheadline)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(ThemeColors.textSecondary)
@@ -133,7 +134,7 @@ struct PaywallView: View {
                         .font(.title2)
                         .foregroundStyle(ThemeColors.urgencySafe)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Kanso Pro is Active")
+                        Text("SubWard Pro is Active")
                             .font(.headline)
                             .foregroundStyle(ThemeColors.urgencySafe)
                         Text("All Pro features are unlocked on this device.")
@@ -142,7 +143,7 @@ struct PaywallView: View {
                     }
                     Spacer()
                 }
-                .kansoCard(
+                .subWardCard(
                     padding: 16,
                     cornerRadius: 16,
                     fill: ThemeColors.urgencySafeBg,
@@ -227,7 +228,7 @@ struct PaywallView: View {
                     )
             )
         }
-        .buttonStyle(KansoCardPressStyle())
+        .buttonStyle(SubWardCardPressStyle())
     }
 
     // MARK: - No Login / Apple ID Trust Note
@@ -264,7 +265,7 @@ struct PaywallView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("Free vs. Pro")
-                    .font(KansoTypography.cardTitle)
+                    .font(SubWardTypography.cardTitle)
                     .foregroundStyle(ThemeColors.textPrimary)
                 Spacer()
                 Text("Free")
@@ -288,7 +289,7 @@ struct PaywallView: View {
             comparisonRow(feature: L10n.tr("PDF, Excel & CSV Export", locale: locale), free: "✓", pro: "✓")
             comparisonRow(feature: L10n.tr("JSON Backup & Restore", locale: locale), free: "—", pro: "✓")
         }
-        .kansoCard(padding: 16, cornerRadius: 18)
+        .subWardCard(padding: 16, cornerRadius: 18)
     }
 
     private func comparisonRow(feature: String, free: String, pro: String) -> some View {
@@ -393,29 +394,77 @@ struct PaywallView: View {
 
     private var stickyPurchaseFooter: some View {
         GlassChromeBar {
-            if revenueCat.isPro {
-                Button("Done") { dismiss() }
-                    .buttonStyle(KansoPrimaryButtonStyle(backgroundColor: ThemeColors.urgencySafe))
-            } else if let pkg = selectedPackage {
-                Button {
-                    Task { await handlePurchase(pkg) }
-                } label: {
-                    if isPurchasing {
-                        ProgressView().tint(.white)
-                    } else if pkg.isLifetime {
-                        Text("Unlock Lifetime Pro · \(pkg.localizedPriceString)")
-                    } else {
-                        Text("Continue Annual · \(pkg.localizedPriceString)/yr")
+            VStack(spacing: 8) {
+                if revenueCat.isPro {
+                    Button("Done") { dismiss() }
+                        .buttonStyle(SubWardPrimaryButtonStyle(backgroundColor: ThemeColors.urgencySafe))
+                } else if let pkg = selectedPackage {
+                    Button {
+                        Task { await handlePurchase(pkg) }
+                    } label: {
+                        if isPurchasing {
+                            ProgressView().tint(.white)
+                        } else if pkg.isLifetime {
+                            Text("Unlock Lifetime Pro · \(pkg.localizedPriceString)")
+                        } else {
+                            Text("Continue Annual · \(pkg.localizedPriceString)/yr")
+                        }
                     }
+                    .buttonStyle(SubWardPrimaryButtonStyle())
+                    .disabled(isPurchasing || isRestoring)
+
+                    footerComplianceDisclosure(for: pkg)
+                } else {
+                    Button("Continue") {
+                        Task { await revenueCat.loadOfferings() }
+                    }
+                    .buttonStyle(SubWardPrimaryButtonStyle())
                 }
-                .buttonStyle(KansoPrimaryButtonStyle())
-                .disabled(isPurchasing || isRestoring)
-            } else {
-                Button("Continue") {
-                    Task { await revenueCat.loadOfferings() }
-                }
-                .buttonStyle(KansoPrimaryButtonStyle())
             }
+            .adaptiveReadableWidth()
+        }
+    }
+
+    @ViewBuilder
+    private func footerComplianceDisclosure(for pkg: PaywallPackage) -> some View {
+        VStack(spacing: 4) {
+            if pkg.isLifetime {
+                Text(
+                    L10n.tr(
+                        "One-time purchase (%@). Annual plan auto-renews unless canceled 24h prior.",
+                        locale: locale,
+                        arguments: [pkg.localizedPriceString]
+                    )
+                )
+                .font(.caption2)
+                .foregroundStyle(ThemeColors.textTertiary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text(
+                    L10n.tr(
+                        "Auto-renews at %@/yr unless canceled at least 24h before renewal.",
+                        locale: locale,
+                        arguments: [pkg.localizedPriceString]
+                    )
+                )
+                .font(.caption2)
+                .foregroundStyle(ThemeColors.textTertiary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            }
+
+            HStack(spacing: 10) {
+                Button(L10n.tr("Terms of Use", locale: locale)) {
+                    activeSafariURL = AppConstants.appleStandardEULAURL
+                }
+                Text("·").foregroundStyle(ThemeColors.textTertiary)
+                Button(L10n.tr("Privacy Policy", locale: locale)) {
+                    activeSafariURL = AppConstants.privacyPolicyURL
+                }
+            }
+            .font(.caption2.weight(.semibold))
+            .foregroundStyle(ThemeColors.textSecondary)
         }
     }
 

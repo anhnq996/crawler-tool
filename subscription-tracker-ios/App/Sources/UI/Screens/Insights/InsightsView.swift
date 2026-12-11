@@ -173,7 +173,8 @@ struct InsightsView: View {
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
-                .padding(.bottom, 32)
+                .padding(.bottom, revenueCat.isPro ? 32 : 76)
+                .adaptiveReadableWidth()
             }
             .scrollIndicators(.hidden)
             .background(ThemeColors.bgPrimary.ignoresSafeArea())
@@ -196,11 +197,11 @@ struct InsightsView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Money Saved So Far")
+                    Text("Projected Yearly Savings")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(ThemeColors.textSecondary)
                     Text(CurrencyFormatting.format(totalSavedAnnualBase, currencyCode: preferences.baseCurrencyCode, locale: locale))
-                        .font(KansoTypography.heroAmountCompact)
+                        .font(SubWardTypography.heroAmountCompact)
                         .monospacedDigit()
                         .foregroundStyle(ThemeColors.urgencySafe)
                         .lineLimit(1)
@@ -221,7 +222,7 @@ struct InsightsView: View {
                     .foregroundStyle(ThemeColors.textSecondary)
             }
         }
-        .kansoCard(
+        .subWardCard(
             padding: 18,
             cornerRadius: 20,
             fill: ThemeColors.urgencySafeBg,
@@ -236,7 +237,7 @@ struct InsightsView: View {
         VStack(alignment: .leading, spacing: 16) {
             HStack {
                 Text("Spend by Category")
-                    .font(KansoTypography.sectionTitle)
+                    .font(SubWardTypography.sectionTitle)
                     .foregroundStyle(ThemeColors.textPrimary)
                 Spacer()
                 Text(preferences.baseCurrencyCode)
@@ -290,13 +291,13 @@ struct InsightsView: View {
                             .foregroundStyle(ThemeColors.textTertiary)
 
                         Text(CurrencyFormatting.format(slice.decimalAmount, currencyCode: preferences.baseCurrencyCode, locale: locale))
-                            .kansoRowPriceStyle()
+                            .subWardRowPriceStyle()
                             .foregroundStyle(ThemeColors.textPrimary)
                     }
                 }
             }
         }
-        .kansoCard(padding: 18, cornerRadius: 20)
+        .subWardCard(padding: 18, cornerRadius: 20)
     }
 
     // MARK: - Monthly vs Yearly Commitment Split
@@ -309,7 +310,7 @@ struct InsightsView: View {
 
         return VStack(alignment: .leading, spacing: 14) {
             Text("Billing Commitment Split")
-                .font(KansoTypography.sectionTitle)
+                .font(SubWardTypography.sectionTitle)
                 .foregroundStyle(ThemeColors.textPrimary)
 
             GeometryReader { geo in
@@ -358,7 +359,7 @@ struct InsightsView: View {
                 }
             }
         }
-        .kansoCard(padding: 18, cornerRadius: 20)
+        .subWardCard(padding: 18, cornerRadius: 20)
     }
 
     // MARK: - 12-Month Spend Projection Chart
@@ -367,7 +368,7 @@ struct InsightsView: View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 3) {
                 Text("12-Month Spend Projection")
-                    .font(KansoTypography.sectionTitle)
+                    .font(SubWardTypography.sectionTitle)
                     .foregroundStyle(ThemeColors.textPrimary)
                 Text("Spot upcoming annual renewal spikes early")
                     .font(.caption)
@@ -388,12 +389,18 @@ struct InsightsView: View {
             .frame(height: 190)
 
             if converter.hasConversion(items: activeItems, baseCurrency: preferences.baseCurrencyCode) {
-                Text("Multi-currency totals converted to \(preferences.baseCurrencyCode) · rates as of Dec 2026")
+                Text(
+                    L10n.tr(
+                        "Multi-currency totals converted to %@ · rates as of %@",
+                        locale: locale,
+                        arguments: [preferences.baseCurrencyCode, FXDateFormatting.formattedRatesAsOfDate(locale: locale)]
+                    )
+                )
                     .font(.caption2)
                     .foregroundStyle(ThemeColors.textTertiary)
             }
         }
-        .kansoCard(padding: 18, cornerRadius: 20)
+        .subWardCard(padding: 18, cornerRadius: 20)
     }
 
     // MARK: - Free User Tasteful Blurred Preview
@@ -432,9 +439,9 @@ struct InsightsView: View {
                     HapticEngine.impact(.light)
                     router.showPaywall = true
                 } label: {
-                    Label("Unlock Kanso Pro", systemImage: "sparkles")
+                    Label("Unlock SubWard Pro", systemImage: "sparkles")
                 }
-                .buttonStyle(KansoPrimaryButtonStyle())
+                .buttonStyle(SubWardPrimaryButtonStyle())
             }
             .padding(22)
             .background(
@@ -458,12 +465,12 @@ struct InsightsView: View {
             Text("Add subscriptions to see charts")
                 .font(.headline)
                 .foregroundStyle(ThemeColors.textPrimary)
-            Text("Once you track active plans, Kanso visualizes your categories and 12-month forecast here.")
+            Text("Once you track active plans, SubWard visualizes your categories and 12-month forecast here.")
                 .font(.caption)
                 .foregroundStyle(ThemeColors.textSecondary)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
-        .kansoCard(padding: 28, cornerRadius: 20)
+        .subWardCard(padding: 28, cornerRadius: 20)
     }
 }
