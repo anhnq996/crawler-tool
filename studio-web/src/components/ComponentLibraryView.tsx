@@ -18,7 +18,7 @@ import { APPS, POSTS, TOOLS } from './data'
 
 type Viewport = 'desktop' | 'mobile' | 'both'
 
-const [pulse, closet, kanso] = APPS
+const [pulse, subward, stillhum] = APPS
 
 const FAQ = [
   {
@@ -229,11 +229,11 @@ export default function ComponentLibraryView() {
           ]}
         >
           <div className="flex flex-wrap items-center gap-6 rounded-2xl bg-canvas p-8 ring-1 ring-line">
-            <AppStoreBadge appName="Kanso" />
-            <AppStoreBadge appName="Kanso" size="lg" />
-            <AppStoreBadge appName="Kanso" tone="light" />
+            <AppStoreBadge appName="SubWard" />
+            <AppStoreBadge appName="SubWard" size="lg" />
+            <AppStoreBadge appName="SubWard" tone="light" />
             <div className="rounded-2xl bg-ink p-5">
-              <AppStoreBadge appName="Kanso" tone="light" size="lg" />
+              <AppStoreBadge appName="SubWard" tone="light" size="lg" />
             </div>
           </div>
         </Spec>
@@ -245,7 +245,7 @@ export default function ComponentLibraryView() {
           notes={[
             'An article with a heading link; the whole card is clickable via a stretched link.',
             'Responds to its own width: stacked in a grid, horizontal when it spans wide (featured).',
-            'Accent is scoped per card with CSS variables. Kanso adds its green savings highlight.',
+            'Accent is scoped per card with CSS variables. SubWard adds its green savings highlight.',
             'Optional App Store badge in place of “Learn more”.',
           ]}
         >
@@ -256,7 +256,7 @@ export default function ComponentLibraryView() {
                   <AppCard key={a.slug} app={a} />
                 ))}
               </div>
-              <AppCard app={kanso} showBadge />
+              <AppCard app={subward} showBadge />
             </div>
           </Frame>
         </Spec>
@@ -284,13 +284,13 @@ export default function ComponentLibraryView() {
             />
             <FeatureRow
               reverse
-              eyebrow="ClosetCraft"
-              title="Rediscover the wardrobe you already own"
-              body="Photograph a piece once, then mix it into outfits for any day or trip."
-              points={['Outfit calendar', 'Packing lists for travel', 'Cost-per-wear insights']}
-              accent={closet.accent}
-              accentSoft={closet.accentSoft}
-              visual={<PhoneMock accent={closet.accent} accentSoft={closet.accentSoft} kind="grid" />}
+              eyebrow="StillHum"
+              title="Blend 25 offline sleep sounds with zero ads"
+              body="Combine procedural DSP noise colors with stereo field recordings and smooth S-curve sleep timers."
+              points={['6 pure DSP + 19 CC0 field recordings', 'Per-channel 3-band Tone EQ', 'Works 100% offline on flights']}
+              accent={stillhum.accent}
+              accentSoft={stillhum.accentSoft}
+              visual={<PhoneMock accent={stillhum.accent} accentSoft={stillhum.accentSoft} kind="grid" />}
             />
             <div className="mx-auto max-w-[1200px] px-5 pb-16 @3xl:px-10 @3xl:pb-24">
               <FeatureGrid />
@@ -358,12 +358,12 @@ export default function ComponentLibraryView() {
           <Frame viewport={vp} pad>
             <div className="mx-auto max-w-[1200px] px-5 @3xl:px-10">
               <ComparisonTable
-                caption="Kanso compared with typical bank-linked subscription trackers"
-                accent={kanso.accent}
-                accentSoft={kanso.accentSoft}
-                columns={[{ name: 'Kanso', note: 'HelpfulBench', highlight: true }, { name: 'Typical tracker', note: 'Bank-linked, subscription' }]}
+                caption="SubWard compared with typical bank-linked subscription trackers"
+                accent={subward.accent}
+                accentSoft={subward.accentSoft}
+                columns={[{ name: 'SubWard', note: 'HelpfulBench', highlight: true }, { name: 'Typical tracker', note: 'Bank-linked, subscription' }]}
                 rows={[
-                  { label: 'Price', cells: ['Free, or $14.99 once', '$4–10 / month'] },
+                  { label: 'Price', cells: ['Starter $0, or $14.99 once', '$4–10 / month'] },
                   { label: 'Ads', cells: [{ mark: 'yes', text: 'None' }, { mark: 'partial', text: 'Some tiers' }] },
                   { label: 'Account required', cells: [{ mark: 'yes', text: 'No account' }, { mark: 'no', text: 'Email + password' }] },
                   { label: 'Where data lives', cells: [{ mark: 'yes', text: 'On your iPhone' }, { mark: 'no', text: 'Company servers' }] },
@@ -392,17 +392,17 @@ export default function ComponentLibraryView() {
               />
               <CtaBand
                 variant="accent"
-                appName="Kanso"
-                accent={kanso.accent}
+                appName="SubWard"
+                accent={subward.accent}
                 title="Never pay for a forgotten trial again"
-                body="Free up to 5 active items, or $14.99 once for lifetime Pro with Family Sharing."
+                body="Starter tier up to 5 active items, or $14.99 once for Lifetime Pro with Family Sharing."
               />
               <CtaBand
                 variant="soft"
-                appName="ClosetCraft"
-                accent={closet.accent}
-                accentSoft={closet.accentSoft}
-                title="Get more from the clothes you own"
+                appName="StillHum"
+                accent={stillhum.accent}
+                accentSoft={stillhum.accentSoft}
+                title="Sleep through the night with 25 offline sounds"
               />
             </div>
           </Frame>

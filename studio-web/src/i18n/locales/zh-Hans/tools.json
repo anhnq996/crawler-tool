@@ -8,11 +8,19 @@
     "title": "按年龄划分的血压对照表与分级自测器",
     "titleTail": "",
     "intro": "输入血压计上的两个数值，即可查看读数所属的分级范围，并在对照图表中直观定位。",
-    "badges": ["完全免费", "无需注册", "不保存、不上传任何数据"],
+    "badges": [
+      "完全免费",
+      "无需注册",
+      "不保存、不上传任何数据"
+    ],
     "cta": {
       "title": "记一本医生一目了然的血压日记",
       "body": "PulseLog 可在几秒钟内记录读数、拍照扫描血压计屏幕，并生成医生可用的 PDF 报告。所有数据均保留在您的 iPhone 上。",
-      "points": ["免费下载", "Pro 版一次性买断 $12.99", "无广告"]
+      "points": [
+        "免费下载",
+        "Pro 版一次性买断 $12.99",
+        "无广告"
+      ]
     },
     "howTo": {
       "title": "如何自测血压所属分级",
@@ -89,18 +97,26 @@
   },
   "subscription-cost-calculator": {
     "seo": {
-      "title": "订阅费用计算器：您的真实订阅开销是多少？ | Kanso",
+      "title": "订阅费用计算器：您的真实订阅开销是多少？ | SubWard",
       "description": "免费订阅费用计算器。添加您的流媒体、应用与会员服务，即时算出真实的月度与年度总支出，并查看即将结束的免费试用。无需注册。"
     },
     "breadcrumbLabel": "订阅费用计算器",
     "title": "订阅费用计算器",
     "titleTail": "您究竟每年花了多少钱？",
     "intro": "依次添加每项服务、价格与扣费周期，月度与年度总计将在您输入的同时实时更新。",
-    "badges": ["完全免费", "无需注册", "不保存、不上传任何数据"],
+    "badges": [
+      "完全免费",
+      "无需注册",
+      "不保存、不上传任何数据"
+    ],
     "cta": {
       "title": "在 iPhone 上接收试用扣费提醒",
-      "body": "Kanso 会在免费试用转为付费以及订阅续费前及时提醒您，让您只为还在使用的服务买单。",
-      "points": ["免费追踪 5 项活跃订阅", "Pro 版一次性买断 $14.99", "无需绑定银行"]
+      "body": "SubWard 会在免费试用转为付费以及订阅续费前及时提醒您，让您只为还在使用的服务买单。",
+      "points": [
+        "免费追踪 5 项活跃订阅",
+        "Pro 版一次性买断 $14.99",
+        "无需绑定银行"
+      ]
     },
     "howTo": {
       "title": "如何使用订阅费用计算器",
@@ -133,7 +149,9 @@
         },
         {
           "title": "如何找出被遗忘的订阅",
-          "paragraphs": ["花几分钟盘点一次账单，通常都能找出至少一项早已不用的扣费项目。"],
+          "paragraphs": [
+            "花几分钟盘点一次账单，通常都能找出至少一项早已不用的扣费项目。"
+          ],
           "list": [
             "在 iPhone 上打开「设置」，轻点您的姓名，再点击「订阅」。",
             "在邮箱中搜索“receipt（收据）”“renewal（续费）”和“trial（试用）”等关键词。",
@@ -163,25 +181,33 @@
         },
         {
           "q": "怎样才能在免费试用结束前收到提醒？",
-          "a": "您可以在试用结束日前几天手动设置日历提醒，或者使用 Kanso 这类应用，在试用转为付费以及订阅续费前自动提醒您。"
+          "a": "您可以在试用结束日前几天手动设置日历提醒，或者使用 SubWard 这类应用，在试用转为付费以及订阅续费前自动提醒您。"
         }
       ]
     }
   },
   "free-trial-end-date": {
     "seo": {
-      "title": "免费试用结束日期计算器：什么时候该取消？ | Kanso",
+      "title": "免费试用结束日期计算器：什么时候该取消？ | SubWard",
       "description": "算出 3 天、7 天、14 天或 1 个月免费试用自动转为付费的确切日期，以及在 Apple App Store 或 Google Play 上确保不被扣款的安全取消截止时间。"
     },
     "breadcrumbLabel": "免费试用结束日期计算器",
     "title": "免费试用结束日期计算器",
     "titleTail": "算出最稳妥的取消日期",
     "intro": "输入试用开始日期和试用时长，即可查看自动扣费日期、安全取消截止日，并下载日历提醒文件。",
-    "badges": ["完全免费", "无需注册", "不保存、不上传任何数据"],
+    "badges": [
+      "完全免费",
+      "无需注册",
+      "不保存、不上传任何数据"
+    ],
     "cta": {
       "title": "在试用扣费前 3 天、24 小时和 2 小时收到提醒",
-      "body": "Kanso 会在您的 iPhone 上盯紧每一项免费试用，并可一键打开官方取消页面。无需登录银行，无需账号。",
-      "points": ["免费追踪 5 项活跃订阅", "Pro 版一次性买断 $14.99", "100% 设备本地运行"]
+      "body": "SubWard 会在您的 iPhone 上盯紧每一项免费试用，并可一键打开官方取消页面。无需登录银行，无需账号。",
+      "points": [
+        "免费追踪 5 项活跃订阅",
+        "Pro 版一次性买断 $14.99",
+        "100% 设备本地运行"
+      ]
     },
     "howTo": {
       "title": "如何避免免费试用结束时被自动扣费",
@@ -196,7 +222,7 @@
         },
         {
           "title": "提前一天设置好提醒",
-          "body": "可直接下载上方的 .ics 日历提醒文件，或者使用 Kanso 在手机上自动追踪所有试用。"
+          "body": "可直接下载上方的 .ics 日历提醒文件，或者使用 SubWard 在手机上自动追踪所有试用。"
         },
         {
           "title": "直接在应用商店设置中取消",
@@ -214,7 +240,9 @@
         },
         {
           "title": "详解 24 小时续费规则",
-          "paragraphs": ["应用商店的计费系统通常会在您当初订阅时刻的最多 24 小时前，就开始排队处理续费扣款。"],
+          "paragraphs": [
+            "应用商店的计费系统通常会在您当初订阅时刻的最多 24 小时前，就开始排队处理续费扣款。"
+          ],
           "list": [
             "如果周一上午开启了 7 天试用，最晚也应在周日上午前取消。",
             "如果是 3 天试用，建议在第 2 天就做出决定，避免因时区换算导致来不及取消。",
@@ -244,83 +272,85 @@
       ]
     }
   },
-  "cost-per-wear-calculator": {
+  "white-noise-mixer": {
     "seo": {
-      "title": "单次穿着成本计算器：这件衣服买得值吗？ | ClosetCraft",
-      "description": "免费单次穿着成本计算器。输入购买价格、穿着频率和预计持有年限，即可算出每件衣物的真实单次成本，并支持多件单品横向对比。"
+      "title": "White, Pink & Brown Noise Generator | StillHum",
+      "description": "Listen to real-time procedural white, pink, brown, and green noise in your browser with a tone warmth filter and sleep timer. Zero ads, zero uploads."
     },
-    "breadcrumbLabel": "单次穿着成本计算器",
-    "title": "单次穿着成本计算器",
-    "titleTail": "每件衣物究竟每次值多少钱？",
-    "intro": "输入购入价格、穿着频率和预计持有年数即可算出单次成本，还可继续添加多件衣物横向比较。",
-    "badges": ["完全免费", "无需注册", "不保存、不上传任何数据"],
+    "breadcrumbLabel": "White noise generator",
+    "title": "White, Pink & Brown Noise Generator",
+    "titleTail": "compare sleep noise colors live",
+    "intro": "Test real-time white, pink, brown, and green noise right in your browser, adjust tone warmth, and set a fade-out sleep timer.",
+    "badges": [
+      "Runs in your browser",
+      "Zero uploads",
+      "100% Web Audio"
+    ],
     "cta": {
-      "title": "掌握整个衣橱的单次穿着成本",
-      "body": "ClosetCraft 自动统计您的实际穿着次数，并帮您用现有衣物搭配出更多造型，让每一件单品都穿回本。",
-      "points": ["免费收录多达 60 件单品", "Pro 版一次性买断 $19.99", "无广告"]
+      "title": "Blend 25 offline sleep sounds on your iPhone",
+      "body": "StillHum combines 6 procedural DSP generators and 19 stereo field recordings with 3-band EQ, S-curve fade timers, and zero ads.",
+      "points": [
+        "9 core sounds at $0",
+        "25 sounds in Pro ($14.99 once)",
+        "100% offline"
+      ]
     },
     "howTo": {
-      "title": "如何计算单次穿着成本",
+      "title": "How to pick the right noise color for sleep or focus",
       "steps": [
         {
-          "title": "输入实付价格",
-          "body": "填写实际支付的金额；如果想算得更严谨，也可以把改衣费一并计入。"
+          "title": "Switch between White, Pink, Brown, and Green",
+          "body": "Start with Pink or Brown noise for overnight sleep; try White noise if sudden hallway or traffic spikes wake you up."
         },
         {
-          "title": "估算穿着频率",
-          "body": "按全年平均每月会穿几次来估计。比如一件季节性大衣，全年摊下来可能平均每月穿 4 到 8 次。"
+          "title": "Dial down harsh hiss with Tone Warmth",
+          "body": "Slide Tone Warmth higher to softly roll off treble frequencies so speakers sound calm rather than sharp."
         },
         {
-          "title": "设定预计持有年数",
-          "body": "请尽量贴近实际：做工扎实的基础款往往能穿很多年，而偏潮流的款式可能穿不了那么久。"
+          "title": "Set a sleep timer",
+          "body": "Choose 15, 30, 45, or 60 minutes — or run continuously while you study or work."
         },
         {
-          "title": "横向对比不同单品",
-          "body": "多添加几件衣物，看看哪些单品真正物超所值，哪些还需要多安排几次穿搭。"
+          "title": "Keep volume comfortable",
+          "body": "Use the lowest level that masks distracting spikes, especially in a nursery or overnight with headphones."
         }
       ],
       "sections": [
         {
-          "title": "单次穿着成本计算公式",
+          "title": "Why noise colors sound different to your ears",
           "paragraphs": [
-            "单次穿着成本等于衣物价格除以总穿着次数。本计算器通过“每月穿着次数 × 12 × 持有年数”来估算总穿着次数。",
-            "举个例子：一件 $180 的大衣每月穿 8 次、穿满 4 年，总共大约穿 384 次，折合每次仅约 $0.47；而一件 $40 的上衣如果每月只穿 1 次、仅穿 1 年，每次穿着成本则高达约 $3.33。"
+            "White noise distributes equal energy across every frequency (0 dB per octave), which makes high frequencies feel bright. Pink noise rolls off at -3 dB per octave so each octave carries equal perceived energy, similar to steady rain.",
+            "Brown noise drops faster (-6 dB per octave), emphasizing deep low-frequency rumble like distant thunder or an airplane cabin. Green noise centers around natural mid-range frequencies near 500 Hz."
           ],
           "list": []
         },
         {
-          "title": "如何降低单次穿着成本",
-          "paragraphs": ["最划算的那件衣服，往往正是您衣橱里已有、且经常上身的那一件。"],
+          "title": "Procedural DSP vs short MP3 loops",
+          "paragraphs": [
+            "Many ad-supported sleep apps repeat a 10-second audio clip. Light sleepers often detect the click or repeating rhythm right as they drift off."
+          ],
           "list": [
-            "试着围绕平时较少穿的单品重新构思几套新搭配。",
-            "妥善洗护衣物以延长寿命：冷水洗涤、自然晾干、尽早修补磨损。",
-            "下单购买前，先问问自己：实际能穿上多少次？",
-            "优先选择能与现有衣物轻松搭配的百搭色调与版型。"
+            "Procedural DSP synthesizes every sample mathematically in real time with zero loop seams.",
+            "StillHum pairs 6 procedural generators with 19 stereo CC0 field recordings crossfaded over 100ms equal-power buffers.",
+            "Everything works offline in Airplane Mode with zero streaming or mid-night ad breaks."
           ]
         }
       ]
     },
     "faq": {
+      "title": "Frequently asked questions",
       "items": [
         {
-          "q": "单次穿着成本多少才算划算？",
-          "a": "这取决于您的个人预算和单品品类。比起追求一个固定数字，把自己衣橱里不同衣物的成本放在一起对比更有参考价值。"
+          "q": "Which noise color is best for falling asleep?",
+          "a": "Most adults prefer pink noise or brown noise for sleep because they soften bright high frequencies compared with flat white noise."
         },
         {
-          "q": "我应该把干洗费和修补费算进去吗？",
-          "a": "可以。将这些后续养护成本加进购买价格中，得出的数字会更贴近真实开销。计算器会直接按您输入的价格进行计算。"
+          "q": "Does this browser generator work offline once loaded?",
+          "a": "Yes. All four noise colors are synthesized directly inside your browser using the Web Audio API without streaming audio from a server."
         },
         {
-          "q": "越贵的衣服是不是越耐穿、越划算？",
-          "a": "不一定，只有当您真的经常穿它时才更划算。不妨用上方的对比功能算一算，一件单品究竟要穿多少次才能赶上另一件的性价比。"
-        },
-        {
-          "q": "你们会保存我添加的衣物清单吗？",
-          "a": "不会。没有任何内容会被保存或上传，刷新页面后列表就会清空。"
-        },
-        {
-          "q": "如何自动记录衣物的实际穿着次数？",
-          "a": "使用 ClosetCraft 等数字衣橱应用，每次换好衣服在日历上轻点记录，每件单品的单次穿着成本便会随时间推移自动更新。"
+          "q": "How is the StillHum iPhone app different from this web tool?",
+          "a": "StillHum adds 19 bundled stereo field recordings (rain, ocean, fire, forest), 6-channel multi-layer mixing, per-channel 3-band RBJ Biquad EQ, Lock Screen background audio, and Home & Lock Screen Widgets."
         }
       ]
     }

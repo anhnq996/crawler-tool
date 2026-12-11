@@ -7,7 +7,11 @@
     "hero": {
       "title": "Bloeddruktracker & -logboek voor iPhone",
       "subtitle": "Leg metingen in seconden vast, scan je bloeddrukmeter en deel een overzichtelijke PDF voor je arts. Geen advertenties, geen account.",
-      "trust": ["Gratis te downloaden", "Pro kost eenmalig $12.99", "Gegevens blijven op je iPhone"]
+      "trust": [
+        "Gratis te downloaden",
+        "Pro kost eenmalig $12.99",
+        "Gegevens blijven op je iPhone"
+      ]
     },
     "pain": {
       "eyebrow": "Waarom PulseLog",
@@ -96,12 +100,30 @@
       "title": "PulseLog van dichtbij",
       "intro": "Rustige schermen, grote cijfers en niets waar je naar hoeft te graven.",
       "items": [
-        { "title": "Vandaag", "caption": "Je laatste meting en weekbereik in één oogopslag." },
-        { "title": "Scannen", "caption": "Leg een meting rechtstreeks vanaf je meter vast." },
-        { "title": "Trends", "caption": "Ochtend- en avondgemiddelden overzichtelijk naast elkaar." },
-        { "title": "Rapport", "caption": "Een PDF voor je arts voor elk gewenst datumbereik." },
-        { "title": "Familie", "caption": "Aparte profielen op één iPhone." },
-        { "title": "Apple Health", "caption": "Optionele tweerichtingssynchronisatie onder jouw controle." }
+        {
+          "title": "Vandaag",
+          "caption": "Je laatste meting en weekbereik in één oogopslag."
+        },
+        {
+          "title": "Scannen",
+          "caption": "Leg een meting rechtstreeks vanaf je meter vast."
+        },
+        {
+          "title": "Trends",
+          "caption": "Ochtend- en avondgemiddelden overzichtelijk naast elkaar."
+        },
+        {
+          "title": "Rapport",
+          "caption": "Een PDF voor je arts voor elk gewenst datumbereik."
+        },
+        {
+          "title": "Familie",
+          "caption": "Aparte profielen op één iPhone."
+        },
+        {
+          "title": "Apple Health",
+          "caption": "Optionele tweerichtingssynchronisatie onder jouw controle."
+        }
       ]
     },
     "pricing": {
@@ -150,13 +172,43 @@
       "intro": "Hoe PulseLog zich verhoudt tot trackers met advertenties en abonnementen in de App Store.",
       "caption": "PulseLog vergeleken met gangbare bloeddrukapps",
       "linkLabel": "Lees de volledige vergelijking",
-      "columnNames": ["PulseLog", "Standaard BP-apps"],
-      "columnNotes": ["", "Met advertenties of abonnement"],
+      "columnNames": [
+        "PulseLog",
+        "Standaard BP-apps"
+      ],
+      "columnNotes": [
+        "",
+        "Met advertenties of abonnement"
+      ],
       "rows": [
-        { "label": "Advertenties", "cells": ["Nooit", "Gebruikelijk in gratis versies"] },
-        { "label": "Account vereist", "cells": ["Geen account", "Meestal vereist"] },
-        { "label": "PDF-rapport voor arts", "cells": ["Inbegrepen in Pro", "Vaak alleen met abonnement"] },
-        { "label": "Prijs", "cells": ["Gratis, of eenmalig $12.99", "$3–10 per maand"] }
+        {
+          "label": "Advertenties",
+          "cells": [
+            "Nooit",
+            "Gebruikelijk in gratis versies"
+          ]
+        },
+        {
+          "label": "Account vereist",
+          "cells": [
+            "Geen account",
+            "Meestal vereist"
+          ]
+        },
+        {
+          "label": "PDF-rapport voor arts",
+          "cells": [
+            "Inbegrepen in Pro",
+            "Vaak alleen met abonnement"
+          ]
+        },
+        {
+          "label": "Prijs",
+          "cells": [
+            "Gratis, of eenmalig $12.99",
+            "$3–10 per maand"
+          ]
+        }
       ]
     },
     "faq": {
@@ -196,214 +248,25 @@
     },
     "schemaDescription": "Private bloeddruktracker en -logboek voor iPhone."
   },
-  "closetcraft": {
+  "subward": {
     "seo": {
-      "title": "Digitale kledingkast & outfitplanner voor iPhone — Privé, zonder advertenties | ClosetCraft",
-      "description": "Organiseer je garderobe met gratis achtergrondverwijdering op je apparaat, slimme outfitsuggesties, een draagkalender en inpaklijsten voor reizen. Geen sociale feed, geen advertenties."
-    },
-    "hero": {
-      "title": "Digitale kledingkast & outfitplanner — privé, zonder advertenties",
-      "subtitle": "Fotografeer je kleding, verwijder gratis achtergronden op je iPhone, stel outfits samen en pak in voor reizen. Geen sociale feed, geen account.",
-      "trust": ["Gratis achtergrondverwijdering", "Geen sociale feed", "Pro kost eenmalig $19.99"]
-    },
-    "pain": {
-      "eyebrow": "Waarom ClosetCraft",
-      "title": "Kledingkast-apps hoeven niet te voelen als social media",
-      "intro": "Je garderobe is persoonlijk. Je aankleden hoort rustig en snel te gaan, zonder feeds of creditlimieten.",
-      "fixLabel": "Met ClosetCraft",
-      "items": [
-        {
-          "pain": "Andere kledingkast-apps zetten achtergrondverwijdering achter credits of maandelijkse abonnementen.",
-          "fix": "Onbeperkte achtergrondverwijdering op je apparaat is voor altijd gratis op je iPhone."
-        },
-        {
-          "pain": "Veel garderobe-apps pushen influencer-feeds, shoplinks en drukke meldingen.",
-          "fix": "Geen sociale feed, geen advertenties en geen accounts. Alleen de kleding die je zelf al hebt."
-        },
-        {
-          "pain": "Voor je het weet draag je steeds dezelfde 10 items terwijl de helft van je kast stof ligt te happen.",
-          "fix": "Kosten per draagbeurt en meldingen voor ongedragen kleding helpen je variëren en vergeten stukken opnieuw te ontdekken."
-        }
-      ]
-    },
-    "features": {
-      "eyebrow": "Functies",
-      "title": "Alles om meer te dragen van wat je al hebt",
-      "intro": "Vijf rustige tools gebouwd rond jouw echte garderobe.",
-      "items": [
-        {
-          "eyebrow": "AI op apparaat",
-          "tag": "",
-          "title": "Gratis achtergrondverwijdering",
-          "body": "Fotografeer elk kledingstuk op je bed of een hanger. ClosetCraft verwijdert de achtergrond rechtstreeks op je iPhone en herkent automatisch de hoofdkleur.",
-          "points": [
-            "Onbeperkt uitsnijden in de gratis versie",
-            "Geen clouduploads of AI-credits",
-            "Werkt volledig offline"
-          ]
-        },
-        {
-          "eyebrow": "Outfitideeën",
-          "tag": "",
-          "title": "Slimme suggester met accessoires",
-          "body": "Kies het seizoen en de gelegenheid, zet één item vast dat je wilt dragen en schud combinaties uit je schone kleding — inclusief tassen, schoenen en sieraden.",
-          "points": [
-            "Zet elk kledingstuk vast en combineer daaromheen",
-            "Slaat kleding over die in de was zit",
-            "Zet accessoires aan of uit"
-          ]
-        },
-        {
-          "eyebrow": "Lookbook",
-          "tag": "",
-          "title": "Vrij outfitcanvas",
-          "body": "Schik uitgeknipte items vrij als een digitaal tijdschrift. Sleep, knijp om te schalen, draai en pas de laagvolgorde soepel aan zonder verspringen.",
-          "points": [
-            "Vloeiend in lagen plaatsen en draaien",
-            "Sla looks op per gelegenheid en seizoen",
-            "Gebruik opgeslagen outfits opnieuw in je kalender"
-          ]
-        },
-        {
-          "eyebrow": "Kalender & reizen",
-          "tag": "Pro voor Reizen",
-          "title": "Draagkalender en inpaklijst",
-          "body": "Log ochtend-, dag-, avond- of sportoutfits in de kalender. Kies voor reizen je outfits en krijg automatisch een ontdubbelde inpakchecklist.",
-          "points": [
-            "Meerdere outfits per dag",
-            "Automatisch getelde draagbeurten per item",
-            "Laat zien hoeveel outfits elk item dekt"
-          ]
-        },
-        {
-          "eyebrow": "Garderobecijfers",
-          "tag": "Pro",
-          "title": "Kosten per draagbeurt & meldingen voor ongedragen items",
-          "body": "Zie de totale waarde van je kast, je voordeligste kledingstukken en items die 90 dagen onaangeraakt bleven, zodat je weet wat je kunt dragen — of wegdoen.",
-          "points": [
-            "Ranglijst van kosten per draagbeurt",
-            "Overzicht per categorie en kleurenpalet",
-            "Automatische lokale momentopnames & JSON-back-up"
-          ]
-        }
-      ]
-    },
-    "screenshots": {
-      "eyebrow": "Schermafbeeldingen",
-      "title": "Een kijkje in ClosetCraft",
-      "intro": "Warme, rustige schermen die jouw kleding centraal zetten.",
-      "items": [
-        { "title": "Kledingkast", "caption": "Blader door strak uitgesneden items per categorie, seizoen of wasstatus." },
-        { "title": "Uitsnijden", "caption": "Achtergrondverwijdering op je apparaat zonder uploads." },
-        { "title": "Voorstellen", "caption": "Zet een favoriet item vast en wissel outfitideeën af." },
-        { "title": "Canvas", "caption": "Plaats kleding natuurlijk in lagen, draai en schaal." },
-        { "title": "Inpaklijst", "caption": "Ontdubbelde checklists direct opgebouwd uit je outfits." },
-        { "title": "Inzichten", "caption": "Volg kosten per draagbeurt en ontdek vergeten kleding." }
-      ]
-    },
-    "pricing": {
-      "eyebrow": "Prijzen",
-      "title": "Ruime gratis versie. Betaal één keer voor Pro.",
-      "intro": "Begin gratis met het vastleggen van je kast. Upgrade één keer als je onbeperkte items en inpaklijsten wilt.",
-      "note": "Pro Levenslang is één eenmalige in-app aankoop met Family Sharing. Alle toekomstige updates zijn inbegrepen.",
-      "plans": [
-        {
-          "name": "Gratis",
-          "price": "$0",
-          "cadence": "voor altijd",
-          "description": "Alles wat je nodig hebt om een capsule- of alledaagse kast te digitaliseren.",
-          "featuresLabel": "",
-          "tag": "",
-          "ctaNote": "Download en fotografeer meteen je eerste kledingstukken.",
-          "features": [
-            "Tot 60 kledingstukken & 25 outfits",
-            "Onbeperkt gratis achtergrondverwijdering",
-            "Slimme outfitsuggester & canvas",
-            "Draagkalender & CSV-export",
-            "Geen advertenties, geen account"
-          ]
-        },
-        {
-          "name": "Pro",
-          "price": "$19.99",
-          "cadence": "eenmalig, levenslang",
-          "description": "Gebouwd voor complete garderobes en wie vaak reist.",
-          "featuresLabel": "Alles uit Gratis, plus:",
-          "tag": "Levenslang",
-          "ctaNote": "Of $9.99/jaar als je dat liever wilt. Family Sharing inbegrepen bij Levenslang.",
-          "features": [
-            "Onbeperkt kledingstukken & outfits",
-            "Slimme inpakchecklists voor reizen",
-            "Volledige inzichten in kosten per draagbeurt & ongedragen items",
-            "Widgets voor het beginscherm",
-            "Volledige JSON-back-up & herstel"
-          ]
-        }
-      ]
-    },
-    "compare": {
-      "eyebrow": "Vergelijk",
-      "title": "ClosetCraft vs. kledingkast-apps met abonnement",
-      "intro": "Waarom we sociale feeds, cloudverplichtingen en creditmuren hebben weggelaten.",
-      "caption": "ClosetCraft vergeleken met gangbare kledingkast-apps met abonnement en sociale functies",
-      "linkLabel": "Lees de volledige vergelijking",
-      "columnNames": ["ClosetCraft", "Standaard kledingkast-apps"],
-      "columnNotes": ["", "Sociaal of abonnement"],
-      "rows": [
-        { "label": "Achtergrondverwijdering", "cells": ["Gratis & onbeperkt op apparaat", "Credits of Pro-abonnement"] },
-        { "label": "Sociale feed / advertenties", "cells": ["Nooit", "Feeds, shoplinks of advertenties"] },
-        { "label": "Account vereist", "cells": ["Geen account", "Meestal vereist"] },
-        { "label": "Prijs", "cells": ["Gratis, of eenmalig $19.99", "$5–15 per maand"] }
-      ]
-    },
-    "faq": {
-      "title": "Vragen over ClosetCraft beantwoord",
-      "intro": "Duidelijke antwoorden over privacy, achtergrondverwijdering en prijzen.",
-      "items": [
-        {
-          "q": "Worden mijn kledingfoto's naar een server geüpload?",
-          "a": "Nee. Achtergrondverwijdering draait rechtstreeks op je iPhone via Apple Vision. Je foto's en outfitplannen blijven op je apparaat en komen nooit op onze servers."
-        },
-        {
-          "q": "Hoe goed werkt de gratis achtergrondverwijdering?",
-          "a": "De app gebruikt de ingebouwde iOS-techniek voor onderwerp-isolatie, zodat truien, overhemden, schoenen en tassen binnen ongeveer een seconde netjes worden uitgesneden zonder cloudcredits of watermerken. Je kunt altijd de originele foto behouden als je dat wilt."
-        },
-        {
-          "q": "Wat zit er in de gratis versie versus Pro?",
-          "a": "De gratis versie geeft je tot 60 kledingstukken, 25 opgeslagen outfits, onbeperkte achtergrondverwijdering op je apparaat, een draagkalender en CSV-export. ClosetCraft Pro (eenmalig $19.99 of $9.99/jaar) ontgrendelt onbeperkte items en outfits, inpaklijsten voor reizen, volledige inzichten in kosten per draagbeurt, widgets en JSON-back-ups."
-        },
-        {
-          "q": "Kan ik tassen, schoenen en accessoires toevoegen?",
-          "a": "Ja. Accessoires hebben 8 speciale categorieën (tassen, sieraden, hoeden, riemen, sokken, brillen, sjaals en overig), en je kunt bij het genereren van outfits aan- of uitzetten of accessoires worden meegenomen."
-        },
-        {
-          "q": "Is er een sociale feed of een marktplaats van influencers?",
-          "a": "Nee. ClosetCraft heeft geen openbare profielen, geen volgers en geen gesponsorde kledinglinks. De app is puur gebouwd als privé-tool voor jouw eigen garderobe."
-        }
-      ]
-    },
-    "cta": {
-      "title": "Word weer blij van je eigen kledingkast",
-      "body": "Gratis tot 60 kledingstukken met onbeperkte achtergrondverwijdering op je apparaat. Upgrade wanneer je wilt eenmalig voor $19.99.",
-      "secondaryLabel": "Bekijk prijzen"
-    },
-    "schemaDescription": "Private digitale kledingkast en outfitplanner met gratis achtergrondverwijdering op je iPhone."
-  },
-  "kanso": {
-    "seo": {
-      "title": "Abonnementen- & proefperiodetracker zonder bankinlog | Kanso",
+      "title": "Abonnementen- & proefperiodetracker zonder bankinlog | SubWard",
       "description": "Volg elk abonnement en elke gratis proefperiode op één rustig scherm. Meldingen voordat proefperiodes afschrijven, bonnen scannen op je apparaat en opzegwijzers in 1 tik. Geen bankinlog, betaal één keer."
     },
     "hero": {
       "title": "Abonnementen- & proefperiodetracker — zonder bankinlog",
       "subtitle": "Elk abonnement en elke gratis proefperiode op één rustig scherm. Krijg een melding voordat een proefperiode wordt omgezet en zeg in één tik op.",
-      "trust": ["Geen bankinlog", "Gratis tot 5 actieve items", "Pro kost eenmalig $14.99"]
+      "trust": [
+        "Geen bankinlog",
+        "Gratis tot 5 actieve items",
+        "Pro kost eenmalig $14.99"
+      ]
     },
     "pain": {
-      "eyebrow": "Waarom Kanso",
+      "eyebrow": "Waarom SubWard",
       "title": "Gratis proefperiodes zijn ervoor gemaakt om vergeten te worden",
-      "intro": "Eén vergeten jaarproefperiode op tijd opzeggen verdient Kanso vele malen terug.",
-      "fixLabel": "Met Kanso",
+      "intro": "Eén vergeten jaarproefperiode op tijd opzeggen verdient SubWard vele malen terug.",
+      "fixLabel": "Met SubWard",
       "items": [
         {
           "pain": "Je start een proefperiode van 7 dagen, vergeet 24 uur van tevoren op te zeggen en betaalt ineens voor een heel jaar.",
@@ -427,8 +290,8 @@
         {
           "eyebrow": "Snelle invoer",
           "tag": "",
-          "title": "55+ dienstsjablonen & scan op apparaat",
-          "body": "Kies uit populaire wereldwijde en regionale diensten — of maak een foto van een bon of een App Store-schermafbeelding. Kanso haalt prijs, cyclus en verlengdatum lokaal op je iPhone uit de afbeelding.",
+          "title": "60+ dienstsjablonen & scan op apparaat",
+          "body": "Kies uit populaire wereldwijde en regionale diensten — of maak een foto van een bon of een App Store-schermafbeelding. SubWard haalt prijs, cyclus en verlengdatum lokaal op je iPhone uit de afbeelding.",
           "points": [
             "Vooraf ingevulde opzeglinks en iconen",
             "Apple Vision OCR werkt 100% offline",
@@ -476,22 +339,40 @@
           "points": [
             "Kleine & middelgrote beginschermwidgets",
             "Aftelmeter op het toegangsscherm",
-            "20+ valuta's ondersteund"
+            "30+ valuta's ondersteund"
           ]
         }
       ]
     },
     "screenshots": {
       "eyebrow": "Schermafbeeldingen",
-      "title": "Kanso van dichtbij",
+      "title": "SubWard van dichtbij",
       "intro": "Rustige cijfers, duidelijke waarschuwingen voor proefperiodes en niets rommeligs.",
       "items": [
-        { "title": "Radar", "caption": "Maandelijkse uitgaven, urgente proefperiodes en aankomende afschrijvingen." },
-        { "title": "Bonscan", "caption": "Haal prijzen en datums rechtstreeks uit schermafbeeldingen." },
-        { "title": "Opzegwijzer", "caption": "Stapsgewijze instructies met een directe link." },
-        { "title": "Kalender", "caption": "Zie drukke afschrijvingsweken ruim van tevoren aankomen." },
-        { "title": "Inzichten", "caption": "Verdeling per categorie en besparing door opgezegde proefperiodes." },
-        { "title": "Widgets", "caption": "Aftellers op je begin- en toegangsscherm." }
+        {
+          "title": "Radar",
+          "caption": "Maandelijkse uitgaven, urgente proefperiodes en aankomende afschrijvingen."
+        },
+        {
+          "title": "Bonscan",
+          "caption": "Haal prijzen en datums rechtstreeks uit schermafbeeldingen."
+        },
+        {
+          "title": "Opzegwijzer",
+          "caption": "Stapsgewijze instructies met een directe link."
+        },
+        {
+          "title": "Kalender",
+          "caption": "Zie drukke afschrijvingsweken ruim van tevoren aankomen."
+        },
+        {
+          "title": "Inzichten",
+          "caption": "Verdeling per categorie en besparing door opgezegde proefperiodes."
+        },
+        {
+          "title": "Widgets",
+          "caption": "Aftellers op je begin- en toegangsscherm."
+        }
       ]
     },
     "pricing": {
@@ -513,7 +394,7 @@
             "Opgezegde items tellen niet mee voor je 5 plekken",
             "Volledige 3-fasen proefmeldingen (3d, 24u, 2u)",
             "Alle geverifieerde opzegwijzers in 1 tik",
-            "20+ valuta's & CSV-export"
+            "30+ valuta's & CSV-export"
           ]
         },
         {
@@ -523,7 +404,7 @@
           "description": "Om elke dienst, bon en valuta zonder limieten bij te houden.",
           "featuresLabel": "Alles uit Gratis, plus:",
           "tag": "Levenslang",
-          "ctaNote": "Of $7.99/jaar als je dat liever wilt. Family Sharing inbegrepen bij Levenslang.",
+          "ctaNote": "Of $10.00/jaar als je dat liever wilt. Family Sharing inbegrepen bij Levenslang.",
           "features": [
             "Onbeperkt abonnementen & gratis proefperiodes",
             "Onbeperkt bonnen & schermafbeeldingen scannen op apparaat",
@@ -536,42 +417,72 @@
     },
     "compare": {
       "eyebrow": "Vergelijk",
-      "title": "Kanso vs. bankgekoppelde abonnementtrackers",
-      "intro": "Hoe Kanso zich verhoudt tot Rocket Money en handmatige trackers zoals Bobby.",
-      "caption": "Kanso vergeleken met bankgekoppelde en handmatige abonnementenapps",
+      "title": "SubWard vs. bankgekoppelde abonnementtrackers",
+      "intro": "Hoe SubWard zich verhoudt tot Rocket Money en handmatige trackers zoals Bobby.",
+      "caption": "SubWard vergeleken met bankgekoppelde en handmatige abonnementenapps",
       "linkLabel": "Lees de volledige vergelijking",
-      "columnNames": ["Kanso", "Bankgekoppelde apps"],
-      "columnNotes": ["", "bijv. Rocket Money"],
+      "columnNames": [
+        "SubWard",
+        "Bankgekoppelde apps"
+      ],
+      "columnNotes": [
+        "",
+        "bijv. Rocket Money"
+      ],
       "rows": [
-        { "label": "Bankinlog vereist", "cells": ["Nooit gevraagd", "Kern van hoe het werkt"] },
-        { "label": "Proefperiodemeldingen", "cells": ["3d, 24u & 2u voor de deadline", "Meestal pas na afschrijving"] },
-        { "label": "Account vereist", "cells": ["Geen account", "Vereist"] },
-        { "label": "Prijs", "cells": ["Gratis, of eenmalig $14.99", "Maandelijks abonnement"] }
+        {
+          "label": "Bankinlog vereist",
+          "cells": [
+            "Nooit gevraagd",
+            "Kern van hoe het werkt"
+          ]
+        },
+        {
+          "label": "Proefperiodemeldingen",
+          "cells": [
+            "3d, 24u & 2u voor de deadline",
+            "Meestal pas na afschrijving"
+          ]
+        },
+        {
+          "label": "Account vereist",
+          "cells": [
+            "Geen account",
+            "Vereist"
+          ]
+        },
+        {
+          "label": "Prijs",
+          "cells": [
+            "Gratis, of eenmalig $14.99",
+            "Maandelijks abonnement"
+          ]
+        }
       ]
     },
     "faq": {
-      "title": "Vragen over Kanso beantwoord",
+      "title": "Vragen over SubWard beantwoord",
       "intro": "Eerlijke antwoorden over privacy, proefperiodemeldingen en opzeggen.",
       "items": [
         {
-          "q": "Maakt Kanso verbinding met mijn bankrekening?",
-          "a": "Nee. Kanso vraagt nooit om bankinloggegevens, kaartnummers of Plaid-gegevens. Je voegt abonnementen in seconden toe vanuit de ingebouwde catalogus of door een schermafbeelding van een bon op je iPhone te scannen."
+          "q": "Maakt SubWard verbinding met mijn bankrekening?",
+          "a": "Nee. SubWard vraagt nooit om bankinloggegevens, kaartnummers of Plaid-gegevens. Je voegt abonnementen in seconden toe vanuit de ingebouwde catalogus of door een schermafbeelding van een bon op je iPhone te scannen."
         },
         {
           "q": "Hoe werken meldingen voor gratis proefperiodes?",
-          "a": "Apple en de meeste diensten vereisen dat je minimaal 24 uur voordat een proefperiode afloopt opzegt. Kanso plant lokale meldingen in op 3 dagen, 24 uur en 2 uur vóór de deadline, zodat je ruim op tijd kunt beslissen."
+          "a": "Apple en de meeste diensten vereisen dat je minimaal 24 uur voordat een proefperiode afloopt opzegt. SubWard plant lokale meldingen in op 3 dagen, 24 uur en 2 uur vóór de deadline, zodat je ruim op tijd kunt beslissen."
         },
         {
-          "q": "Kan Kanso abonnementen automatisch voor mij opzeggen?",
-          "a": "Nee — en geen enkele private app zonder toegang tot jouw Apple ID of bankwachtwoord kan dat rechtmatig namens jou doen. In plaats daarvan geeft Kanso je een geverifieerde opzegwijzer in 1 tik die direct Apple-abonnementen of de opzegpagina van de dienst opent."
+          "q": "Kan SubWard abonnementen automatisch voor mij opzeggen?",
+          "a": "Nee — en geen enkele private app zonder toegang tot jouw Apple ID of bankwachtwoord kan dat rechtmatig namens jou doen. In plaats daarvan geeft SubWard je een geverifieerde opzegwijzer in 1 tik die direct Apple-abonnementen of de opzegpagina van de dienst opent."
         },
         {
           "q": "Wat zit er in Gratis versus Pro?",
-          "a": "De gratis versie dekt tot 5 actieve abonnementen of gratis proefperiodes (opgezegde items tellen niet mee voor de limiet), volledige 3-fasen proefmeldingen, alle opzegwijzers en CSV-export. Pro (eenmalig $14.99 of $7.99/jaar) ontgrendelt onbeperkte items, onbeperkt bonnen scannen, widgets, volledige inzichten en JSON-back-up."
+          "a": "De gratis versie dekt tot 5 actieve abonnementen of gratis proefperiodes (opgezegde items tellen niet mee voor de limiet), volledige 3-fasen proefmeldingen, alle opzegwijzers en CSV-export. Pro (eenmalig $14.99 of $10.00/jaar) ontgrendelt onbeperkte items, onbeperkt bonnen scannen, widgets, volledige inzichten en JSON-back-up."
         },
         {
-          "q": "Welke valuta's ondersteunt Kanso?",
-          "a": "Kanso ondersteunt 20+ valuta's waaronder USD, EUR, GBP, JPY, KRW en VND, en rekent totalen automatisch om naar jouw gekozen basisvaluta."
+          "q": "Welke valuta's ondersteunt SubWard?",
+          "a": "SubWard ondersteunt 30+ valuta's waaronder USD, EUR, GBP, JPY, KRW en VND, en rekent totalen automatisch om naar jouw gekozen basisvaluta."
         }
       ]
     },
@@ -581,5 +492,250 @@
       "secondaryLabel": "Bekijk prijzen"
     },
     "schemaDescription": "Private abonnementen- en proefperiodetracker voor iPhone zonder bankinlog en met eenmalige Pro-aankoop."
+  },
+  "stillhum": {
+    "seo": {
+      "title": "StillHum: Offline White Noise & Sleep Mixer",
+      "description": "Blend 25 offline sleep sounds (6 procedural DSP + 19 stereo recordings) on iPhone. Zero ads, 3-band EQ, smooth fade sleep timer, and $14.99 Lifetime Pro."
+    },
+    "hero": {
+      "title": "StillHum: Offline White Noise & Sleep Soundscape Mixer",
+      "subtitle": "Combine 6 pure procedural noise generators and 19 bundled stereo field recordings. Zero mid-night ads, zero streaming, and a pay-once Lifetime option.",
+      "trust": [
+        "25 offline sounds",
+        "9 core sounds at $0",
+        "Lifetime Pro $14.99"
+      ]
+    },
+    "pain": {
+      "eyebrow": "Why StillHum",
+      "title": "Sleep apps should never wake you up",
+      "intro": "Built from real listener frustrations with ad-filled and subscription-locked white noise apps.",
+      "fixLabel": "With StillHum",
+      "items": [
+        {
+          "pain": "Ad-supported sleep apps blast loud pop-ups or stop playing when your screen locks.",
+          "fix": "Zero ads in every tier, native background audio, and smooth S-curve fade sleep timers."
+        },
+        {
+          "pain": "Short looped recordings click or repeat every 10 seconds, keeping light sleepers awake.",
+          "fix": "Real-time procedural DSP synthesis plus 100ms equal-power stereo crossfade buffers."
+        },
+        {
+          "pain": "Big sleep apps demand $50–$70/year subscriptions and an internet connection just to play rain.",
+          "fix": "100% offline on flights. Start with 9 core sounds at $0, or own all 25 sounds forever for $14.99."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "25 hybrid sounds tuned for uninterrupted rest",
+      "intro": "Real-time DSP math meets curated field acoustics, all inside one calm nocturnal studio.",
+      "items": [
+        {
+          "eyebrow": "Hybrid engine",
+          "tag": "",
+          "title": "6 procedural DSP + 19 bundled stereo recordings",
+          "body": "Synthesize pure White, Voss-McCartney Pink, Brown, Green, Box Fan, and Womb & Heartbeat audio in real time — or layer 19 bundled CC0/Public Domain field recordings completely offline.",
+          "points": [
+            "9 core sounds unlocked at $0 forever",
+            "15-second live Pro previews directly inside your mix",
+            "Works in Airplane Mode with zero downloads"
+          ]
+        },
+        {
+          "eyebrow": "Multi-layer mixer",
+          "tag": "Pro",
+          "title": "Blend up to 6 simultaneous channels",
+          "body": "Combine soft pink noise with distant rain on a roof and a quiet box fan. Save unlimited custom mixes for bedtime, deep focus, travel, or baby naps.",
+          "points": [
+            "Independent volume sliders per layer",
+            "4 single-layer presets included at $0",
+            "12 curated presets including Baby Nursery & Tinnitus Relief"
+          ]
+        },
+        {
+          "eyebrow": "Acoustic shaping",
+          "tag": "Pro",
+          "title": "Per-channel 3-band RBJ Biquad EQ",
+          "body": "Roll off harsh high frequencies or boost warm lows on every individual layer so your soundscape fits your ears and speaker.",
+          "points": [
+            "Low, Mid, and High tone sculpting per channel",
+            "Ideal for sensitive ears and tinnitus masking",
+            "Zero latency native Apple AVAudioEngine processing"
+          ]
+        },
+        {
+          "eyebrow": "Sleep reliability",
+          "tag": "",
+          "title": "Smooth fade timers & interruption safety",
+          "body": "Drift off with gentle S-curve or linear fade-in and fade-out envelopes. StillHum recovers automatically after phone calls and pauses safely if headphones unplug.",
+          "points": [
+            "Full sleep timer & fade curves included at $0",
+            "Lock Screen Now Playing & remote controls",
+            "Sleep session history log on-device"
+          ]
+        },
+        {
+          "eyebrow": "Quick access",
+          "tag": "Pro",
+          "title": "Home & Lock Screen Widgets + open backups",
+          "body": "Launch your favorite bedtime mix from your Home or Lock Screen in one tap, and back up your custom mixes anytime via portable JSON/CSV.",
+          "points": [
+            "Small & Medium Home widgets",
+            "Lock Screen circular & rectangular controls",
+            "Available in 23 languages with zero account required"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Screenshots",
+      "title": "Inside StillHum",
+      "intro": "Dark, eye-friendly screens designed for bedside use without glare.",
+      "items": [
+        {
+          "title": "Mixer",
+          "caption": "Layer up to 6 sounds with live waveform feedback."
+        },
+        {
+          "title": "25 Sounds",
+          "caption": "6 pure DSP generators and 19 offline field recordings."
+        },
+        {
+          "title": "3-Band EQ",
+          "caption": "Warm up harsh hiss per channel in real time."
+        },
+        {
+          "title": "Sleep Timer",
+          "caption": "Smooth S-curve fade-out and call recovery."
+        },
+        {
+          "title": "Presets",
+          "caption": "12 presets for deep sleep, focus, baby, and tinnitus."
+        },
+        {
+          "title": "Widgets",
+          "caption": "Start your bedtime mix from the Lock Screen."
+        }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "Calm sleep without a $70/year subscription",
+      "intro": "Start with 9 core sounds and smooth sleep timers at $0. Unlock everything once for $14.99.",
+      "note": "StillHum Pro Lifetime is a single in-app purchase with Family Sharing. Every sound works 100% offline forever.",
+      "plans": [
+        {
+          "name": "Starter",
+          "price": "$0",
+          "cadence": "forever",
+          "description": "Everything you need for calm, ad-free nightly sleep.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Open and press play — no sign-up required.",
+          "features": [
+            "9 core sounds (White, Pink, Brown, Rain, Fan & more)",
+            "15-second live previews of all Pro sounds",
+            "4 built-in presets & smooth fade-in/fade-out sleep timer",
+            "100% offline background audio playback",
+            "Zero ads, zero accounts, zero tracking"
+          ]
+        },
+        {
+          "name": "StillHum Pro",
+          "price": "$14.99",
+          "cadence": "one time, lifetime",
+          "description": "The complete 25-sound offline studio you own for good.",
+          "featuresLabel": "Everything in Starter, plus:",
+          "tag": "Lifetime",
+          "ctaNote": "Or $8.99/year (with 7-day free trial). Family Sharing included on Lifetime.",
+          "features": [
+            "All 25 sounds (6 pure DSP + 19 CC0 field recordings)",
+            "Mix up to 6 simultaneous channels",
+            "Per-channel 3-band RBJ Biquad Tone EQ",
+            "All 12 presets (Baby Nursery & Tinnitus Relief) & unlimited mixes",
+            "JSON/CSV backup & Home/Lock Screen Widgets"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Compare",
+      "title": "StillHum vs subscription sleep apps",
+      "intro": "Why we skipped accounts, streaming DRM, mid-night ads, and $70/year renewals.",
+      "caption": "StillHum compared with typical subscription and ad-supported white noise apps",
+      "linkLabel": "Read the full comparison",
+      "columnNames": [
+        "StillHum",
+        "Subscription sleep apps"
+      ],
+      "columnNotes": [
+        "",
+        "e.g. Calm, BetterSleep"
+      ],
+      "rows": [
+        {
+          "label": "Works 100% offline",
+          "cells": [
+            "All 25 sounds bundled",
+            "Requires downloads or login"
+          ]
+        },
+        {
+          "label": "Ads or audio interruptions",
+          "cells": [
+            "None, ever",
+            "Ads in free tiers / upsells"
+          ]
+        },
+        {
+          "label": "Account required",
+          "cells": [
+            "No account",
+            "Usually required"
+          ]
+        },
+        {
+          "label": "Price",
+          "cells": [
+            "$0 starter, $14.99 once ($8.99/yr)",
+            "$40–$70 per year"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "title": "StillHum questions, answered",
+      "intro": "Straight answers about offline audio, DSP synthesis, and pricing.",
+      "items": [
+        {
+          "q": "Does StillHum work 100% offline on flights?",
+          "a": "Yes. All 25 sounds — 6 real-time procedural DSP generators and 19 bundled stereo field recordings — live directly inside the app with zero streaming, zero cloud license checks, and zero accounts."
+        },
+        {
+          "q": "Will StillHum ever play mid-night ads or audio interruptions?",
+          "a": "Never. StillHum has zero ads in both the Starter and Pro versions, and handles background playback, phone-call recovery, and headphone-unplug safety pause cleanly."
+        },
+        {
+          "q": "What is included in Starter vs StillHum Pro?",
+          "a": "Starter ($0 forever) includes 9 core sounds, 15-second live Pro previews, 4 built-in presets, and smooth sleep timers. StillHum Pro ($14.99 Lifetime with Family Sharing, or $8.99/year with 7-day trial) unlocks all 25 sounds, 6-channel mixing, 3-band EQ, all 12 presets, unlimited custom mixes, backup, and Widgets."
+        },
+        {
+          "q": "Are there audible loop seams in the rain or ocean tracks?",
+          "a": "No. Procedural sounds are synthesized continuously in real time via AVAudioSourceNode, and all 19 CC0/Public Domain field recordings use 100ms equal-power stereo crossfade buffers."
+        },
+        {
+          "q": "Does StillHum collect audio, microphone, or personal data?",
+          "a": "No. StillHum requests zero microphone, camera, or location permissions and runs with zero third-party analytics SDKs."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Sleep through the night with zero ads",
+      "body": "Start with 9 offline sounds at $0, audition Pro sounds live for 15 seconds, or unlock all 25 sounds once for $14.99.",
+      "secondaryLabel": "See pricing"
+    },
+    "schemaDescription": "100% offline hybrid white noise and sleep soundscape mixer for iPhone with 25 sounds, 3-band EQ, and pay-once Lifetime Pro."
   }
 }

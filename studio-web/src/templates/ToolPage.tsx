@@ -8,7 +8,7 @@ import ToolCard from '../components/ToolCard'
 import SoftCta from '../components/tools/SoftCta'
 import { CheckIcon } from '../components/Icons'
 import type { AppInfo } from '../components/data'
-import { DEFAULT_LOCALE, getLanguageOption, interpolate, type Locale } from '@/i18n/config'
+import { DEFAULT_LOCALE, SITE_LAST_MODIFIED, SITE_URL, getLanguageOption, interpolate, type Locale } from '@/i18n/config'
 import { getLocalizedTools } from '@/i18n/shared'
 import type { UiMessages } from '@/i18n/I18nProvider'
 import enUi from '@/i18n/locales/en/ui.json'
@@ -50,27 +50,35 @@ export default function ToolPage({
   const badges = c.badges ?? ui.toolsPage.badges
   const langOpt = getLanguageOption(locale)
 
-  const schema = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'WebApplication',
-      name: c.title,
-      url: c.seo.canonical,
-      inLanguage: langOpt.hreflang,
-      applicationCategory: 'UtilitiesApplication',
-      operatingSystem: 'Any (web browser)',
-      isAccessibleForFree: true,
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      publisher: { '@type': 'Organization', name: 'HelpfulBench' },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      name: c.howTo.title,
-      inLanguage: langOpt.hreflang,
-      step: c.howTo.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.body })),
-    },
-  ]
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebApplication',
+        name: c.title,
+        url: c.seo.canonical,
+        description: c.seo.description,
+        inLanguage: langOpt.hreflang,
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'Any (web browser)',
+        isAccessibleForFree: true,
+        dateModified: SITE_LAST_MODIFIED,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        author: { '@type': 'Organization', name: 'HelpfulBench', url: SITE_URL },
+        publisher: { '@type': 'Organization', name: 'HelpfulBench', url: SITE_URL },
+      },
+      {
+        '@type': 'WebPage',
+        name: c.title,
+        url: c.seo.canonical,
+        description: c.seo.description,
+        inLanguage: langOpt.hreflang,
+        datePublished: '2026-12-01',
+        dateModified: SITE_LAST_MODIFIED,
+        author: { '@type': 'Organization', name: 'HelpfulBench', url: SITE_URL },
+      },
+    ],
+  }
 
   return (
     <div className="@container flex min-h-screen flex-col bg-canvas" style={vars}>
@@ -122,7 +130,7 @@ export default function ToolPage({
                   <li key={s.title} className="grid grid-cols-[36px_1fr] gap-4">
                     <span className="grid size-9 place-items-center rounded-full bg-ink text-[14px] font-semibold text-white tabular-nums">{i + 1}</span>
                     <div className="pt-1">
-                      <h3 className="text-[18px] font-semibold tracking-[-0.01em] text-ink">{s.title}</h3>
+                      <h3 id={`step-${i + 1}`} className="text-[18px] font-semibold tracking-[-0.01em] text-ink">{s.title}</h3>
                       <p className="mt-1.5 text-[16px] leading-relaxed text-ink-soft">{s.body}</p>
                     </div>
                   </li>

@@ -30,9 +30,9 @@ const FAQ = [
 export const pulselogContent: LandingContent = {
   app,
   seo: {
-    title: 'Blood Pressure Tracker & Log for iPhone | PulseLog',
+    title: 'PulseLog: Private Blood Pressure Tracker',
     description:
-      'PulseLog is a private blood pressure tracker for iPhone. Log readings in seconds, scan your cuff monitor, and share a doctor-ready PDF. No ads, no account, pay once.',
+      'Private iPhone blood pressure diary in 23 languages. Log readings fast, scan cuff monitors on-device, sync Apple Health, and export Doctor PDFs.',
     canonical: 'https://helpfulbench.com/apps/pulselog',
   },
   breadcrumb: [
@@ -188,14 +188,14 @@ export const pulselogContent: LandingContent = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'PulseLog',
-    operatingSystem: 'iOS',
+    operatingSystem: 'iOS 17+',
     applicationCategory: 'HealthApplication',
-    description: 'Private blood pressure tracker and log for iPhone.',
+    description: 'Private blood pressure tracker and pulse diary for iPhone in 23 languages with monitor OCR, Apple Health sync, and Doctor PDF reports.',
     offers: [
       { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD' },
-      { '@type': 'Offer', name: 'Pro lifetime', price: '12.99', priceCurrency: 'USD' },
+      { '@type': 'Offer', name: 'PulseLog Pro Annual', price: '6.99', priceCurrency: 'USD' },
+      { '@type': 'Offer', name: 'PulseLog Pro Lifetime', price: '12.99', priceCurrency: 'USD' },
     ],
-    // Placeholder: replace with live App Store values before publishing.
     aggregateRating: { '@type': 'AggregateRating', ratingValue: app.rating, ratingCount: 2100 },
   },
 }

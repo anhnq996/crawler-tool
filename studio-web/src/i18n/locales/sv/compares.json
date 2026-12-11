@@ -1,49 +1,135 @@
 {
   "bobby-rocket-money-alternative": {
     "seo": {
-      "title": "Bästa alternativet till Bobby & Rocket Money (2026): Ingen reklam, betala en gång | Kanso",
-      "description": "En ärlig jämförelse mellan Kanso, Bobby och Rocket Money för att spåra prenumerationer och gratis provperioder: pris, bankinloggning, reklam, offlineanvändning och vem varje app passar bäst för."
+      "title": "Bästa alternativet till Bobby & Rocket Money (2026): Ingen reklam, betala en gång | SubWard",
+      "description": "En ärlig jämförelse mellan SubWard, Bobby och Rocket Money för att spåra prenumerationer och gratis provperioder: pris, bankinloggning, reklam, offlineanvändning och vem varje app passar bäst för."
     },
     "breadcrumbLabel": "Alternativ till Bobby & Rocket Money",
-    "competitorNames": ["Bobby", "Rocket Money"],
-    "competitorMakers": ["Manuell prenumerationsspårare", "Bankkopplad ekonomiapp"],
+    "competitorNames": [
+      "Bobby",
+      "Rocket Money"
+    ],
+    "competitorMakers": [
+      "Manuell prenumerationsspårare",
+      "Bankkopplad ekonomiapp"
+    ],
     "hero": {
       "eyebrow": "Jämförelse",
       "title": "Bästa alternativet till Bobby & Rocket Money 2026 — utan reklam, betala en gång",
-      "intro": "Kanso, Bobby och Rocket Money hjälper dig alla att hålla koll på återkommande kostnader, men de fungerar väldigt olika. Här är en rak jämförelse – inklusive när de andra apparna är det bättre valet.",
-      "byline": "Av teamet bakom HelpfulBench. Vi skapar Kanso.",
+      "intro": "SubWard, Bobby och Rocket Money hjälper dig alla att hålla koll på återkommande kostnader, men de fungerar väldigt olika. Här är en rak jämförelse – inklusive när de andra apparna är det bättre valet.",
+      "byline": "Av teamet bakom HelpfulBench. Vi skapar SubWard.",
       "updatedLabel": "15 januari 2026"
     },
     "verdict": {
-      "summary": "Om du vill ha en privat spårare för prenumerationer och gratis provperioder utan bankinloggning, utan reklam och med ett engångspris passar Kanso utmärkt. Om du vill att prenumerationer ska hittas automatiskt, eller ha hjälp att säga upp och förhandla räkningar, gör Rocket Money sådant som Kanso inte gör. Bobby är en stabil manuell spårare, och om den redan fungerar bra för dig finns det liten anledning att byta.",
+      "summary": "Om du vill ha en privat spårare för prenumerationer och gratis provperioder utan bankinloggning, utan reklam och med ett engångspris passar SubWard utmärkt. Om du vill att prenumerationer ska hittas automatiskt, eller ha hjälp att säga upp och förhandla räkningar, gör Rocket Money sådant som SubWard inte gör. Bobby är en stabil manuell spårare, och om den redan fungerar bra för dig finns det liten anledning att byta.",
       "picks": [
-        { "label": "Välj Kanso om", "body": "du vill ha påminnelser för gratis provperioder, hög integritet och föredrar att betala en gång." },
-        { "label": "Välj Bobby om", "body": "du vill ha en enkel manuell lista och är nöjd med hur appen fungerar idag." },
-        { "label": "Välj Rocket Money om", "body": "du är bekväm med att koppla ditt bankkonto och vill ha automatisk upptäckt och hjälp att säga upp tjänster." }
+        {
+          "label": "Välj SubWard om",
+          "body": "du vill ha påminnelser för gratis provperioder, hög integritet och föredrar att betala en gång."
+        },
+        {
+          "label": "Välj Bobby om",
+          "body": "du vill ha en enkel manuell lista och är nöjd med hur appen fungerar idag."
+        },
+        {
+          "label": "Välj Rocket Money om",
+          "body": "du är bekväm med att koppla ditt bankkonto och vill ha automatisk upptäckt och hjälp att säga upp tjänster."
+        }
       ]
     },
     "table": {
-      "title": "Kanso mot Bobby mot Rocket Money i korthet",
-      "caption": "Jämförelse av funktioner, integritet och priser för Kanso, Bobby och Rocket Money",
-      "columnNames": ["Kanso", "Bobby", "Rocket Money"],
-      "columnNotes": ["HelpfulBench", "Manuell spårare", "Bankkopplad"],
+      "title": "SubWard mot Bobby mot Rocket Money i korthet",
+      "caption": "Jämförelse av funktioner, integritet och priser för SubWard, Bobby och Rocket Money",
+      "columnNames": [
+        "SubWard",
+        "Bobby",
+        "Rocket Money"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "Manuell spårare",
+        "Bankkopplad"
+      ],
       "rows": [
-        { "label": "Hur prenumerationer läggs till", "cells": ["Katalog, manuellt eller kvittoskanning", "Du skriver in dem själv", "Hittas via kopplade konton"] },
-        { "label": "Påminnelser före provperiodens slut", "cells": ["Varningar 3 d, 24 tim & 2 tim innan", "Förnyelsepåminnelser", "Varningar vid debitering"] },
-        { "label": "Bankinloggning krävs", "cells": ["Nej", "Nej", "Ja, centralt för funktionen"] },
-        { "label": "Konto krävs", "cells": ["Nej", "Nej", "Ja"] },
-        { "label": "Reklam", "cells": ["Ingen", "Ingen", "Inga banners; merförsäljning för Premium"] },
-        { "label": "Fungerar offline", "cells": ["Ja", "Ja", "Kräver internetanslutning"] },
-        { "label": "Stöd för uppsägning", "cells": ["Uppsägningsguider med ett tryck", "Nej", "Concierge & räkningsförhandling"] },
-        { "label": "Plattformar", "cells": ["iPhone", "iPhone", "iOS, Android, webb"] },
-        { "label": "Pris", "cells": ["Gratis (5 aktiva), eller $14.99 en gång", "Gratisnivå, engångsuppgradering", "Gratisnivå, Premium per månad"] }
+        {
+          "label": "Hur prenumerationer läggs till",
+          "cells": [
+            "Katalog, manuellt eller kvittoskanning",
+            "Du skriver in dem själv",
+            "Hittas via kopplade konton"
+          ]
+        },
+        {
+          "label": "Påminnelser före provperiodens slut",
+          "cells": [
+            "Varningar 3 d, 24 tim & 2 tim innan",
+            "Förnyelsepåminnelser",
+            "Varningar vid debitering"
+          ]
+        },
+        {
+          "label": "Bankinloggning krävs",
+          "cells": [
+            "Nej",
+            "Nej",
+            "Ja, centralt för funktionen"
+          ]
+        },
+        {
+          "label": "Konto krävs",
+          "cells": [
+            "Nej",
+            "Nej",
+            "Ja"
+          ]
+        },
+        {
+          "label": "Reklam",
+          "cells": [
+            "Ingen",
+            "Ingen",
+            "Inga banners; merförsäljning för Premium"
+          ]
+        },
+        {
+          "label": "Fungerar offline",
+          "cells": [
+            "Ja",
+            "Ja",
+            "Kräver internetanslutning"
+          ]
+        },
+        {
+          "label": "Stöd för uppsägning",
+          "cells": [
+            "Uppsägningsguider med ett tryck",
+            "Nej",
+            "Concierge & räkningsförhandling"
+          ]
+        },
+        {
+          "label": "Plattformar",
+          "cells": [
+            "iPhone",
+            "iPhone",
+            "iOS, Android, webb"
+          ]
+        },
+        {
+          "label": "Pris",
+          "cells": [
+            "Gratis (5 aktiva), eller $14.99 en gång",
+            "Gratisnivå, engångsuppgradering",
+            "Gratisnivå, Premium per månad"
+          ]
+        }
       ],
       "footnote": "Priser i USD enligt uppgift i januari 2026 och kan variera beroende på region. Rocket Money Premium använder flexibel prissättning per månad (”betala vad du väljer”), och tjänsten för räkningsförhandling tar en andel av eventuella besparingar. Kontrollera varje apps sida i App Store för aktuella uppgifter."
     },
     "whoShouldSwitch": {
       "title": "Vem bör byta",
-      "intro": "Att byta är bara meningsfullt om Kanso löser något som stör dig i din nuvarande app.",
-      "switchTitle": "Kanso passar dig bra om du…",
+      "intro": "Att byta är bara meningsfullt om SubWard löser något som stör dig i din nuvarande app.",
+      "switchTitle": "SubWard passar dig bra om du…",
       "switchItems": [
         "helst slipper dela bankinloggningar med en tredje part",
         "framför allt vill fånga gratis provperioder innan de går över till betalning",
@@ -52,17 +138,29 @@
       ],
       "stayTitle": "Du har det kanske bättre kvar om du…",
       "stayItems": [
-        { "text": "vill att prenumerationer hittas automatiskt åt dig", "who": "Rocket Money" },
-        { "text": "vill att en app ska säga upp tjänster eller förhandla räkningar åt dig", "who": "Rocket Money" },
-        { "text": "använder Android eller behöver åtkomst på webben", "who": "Rocket Money" },
-        { "text": "redan är nöjd med den enkla manuella lista du har", "who": "Bobby" }
+        {
+          "text": "vill att prenumerationer hittas automatiskt åt dig",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "vill att en app ska säga upp tjänster eller förhandla räkningar åt dig",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "använder Android eller behöver åtkomst på webben",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "redan är nöjd med den enkla manuella lista du har",
+          "who": "Bobby"
+        }
       ]
     },
     "prosCons": {
       "title": "Fördelar och nackdelar med varje app",
       "entries": [
         {
-          "name": "Kanso",
+          "name": "SubWard",
           "maker": "",
           "bestFor": "Privat spårning av provperioder och förnyelser",
           "pros": [
@@ -113,33 +211,45 @@
       ]
     },
     "migration": {
-      "title": "Så byter du till Kanso",
+      "title": "Så byter du till SubWard",
       "intro": "Det finns ingen automatisk import, så räkna med några minuters manuell inmatning. De flesta spårar högst ett par dussin poster.",
       "steps": [
         {
           "title": "Lista vad du betalar för idag",
           "body": "Skriv ner varje prenumeration med pris, debiteringsintervall och nästa förnyelsedatum. Kolla de två senaste månadernas kontoutdrag så att inget missas.",
           "notes": [
-            { "label": "Från Bobby", "body": "Öppna din prenumerationslista och för över varje post." },
-            { "label": "Från Rocket Money", "body": "Öppna vyn för återkommande kostnader eller prenumerationer och anteckna varje post." }
+            {
+              "label": "Från Bobby",
+              "body": "Öppna din prenumerationslista och för över varje post."
+            },
+            {
+              "label": "Från Rocket Money",
+              "body": "Öppna vyn för återkommande kostnader eller prenumerationer och anteckna varje post."
+            }
           ]
         },
         {
-          "title": "Lägg in dem i Kanso",
-          "body": "Ange varje prenumeration med pris, intervall och nästa förnyelsedatum. Kanso schemalägger en påminnelse före varje förnyelse.",
+          "title": "Lägg in dem i SubWard",
+          "body": "Ange varje prenumeration med pris, intervall och nästa förnyelsedatum. SubWard schemalägger en påminnelse före varje förnyelse.",
           "notes": []
         },
         {
           "title": "Lägg till aktiva gratis provperioder",
-          "body": "Lägg till slutdatum för varje provperiod så att Kanso kan påminna dig innan den övergår i en betald prenumeration.",
+          "body": "Lägg till slutdatum för varje provperiod så att SubWard kan påminna dig innan den övergår i en betald prenumeration.",
           "notes": []
         },
         {
           "title": "Avsluta din gamla app",
-          "body": "När allt finns inne i Kanso kan du städa undan appen du lämnar.",
+          "body": "När allt finns inne i SubWard kan du städa undan appen du lämnar.",
           "notes": [
-            { "label": "Bobby", "body": "Data lagras på enheten, så om du raderar appen försvinner den. Spara en kopia först om du vill ha kvar den." },
-            { "label": "Rocket Money", "body": "Säg upp eventuellt Premium-abonnemang där du tecknade det, koppla bort dina bankkonton och radera sedan ditt konto i appens inställningar." }
+            {
+              "label": "Bobby",
+              "body": "Data lagras på enheten, så om du raderar appen försvinner den. Spara en kopia först om du vill ha kvar den."
+            },
+            {
+              "label": "Rocket Money",
+              "body": "Säg upp eventuellt Premium-abonnemang där du tecknade det, koppla bort dina bankkonton och radera sedan ditt konto i appens inställningar."
+            }
           ]
         }
       ]
@@ -147,7 +257,7 @@
     "methodology": {
       "reviewed": "15 januari 2026",
       "method": "Vi jämförde varje apps aktuella App Store-sida, officiella webbplats och publicerade priser med fokus på kostnad, integritet och centrala funktioner för prenumerationsspårning. Vi testade inte räkningsförhandling.",
-      "disclosure": "HelpfulBench skapar Kanso. Vi har strävat efter att vara rättvisa och tydligt ange var andra appar gör mer.",
+      "disclosure": "HelpfulBench skapar SubWard. Vi har strävat efter att vara rättvisa och tydligt ange var andra appar gör mer.",
       "sourceLabels": [
         "Bobby på App Store",
         "Rocket Money på App Store",
@@ -159,31 +269,31 @@
       "title": "Vanliga frågor",
       "items": [
         {
-          "q": "Är Kanso ett bra alternativ till Rocket Money?",
-          "a": "Det beror på vad du använder Rocket Money till. Om du förlitar dig på automatisk upptäckt, hjälp med uppsägningar eller räkningsförhandling gör Rocket Money mer. Om du främst vill hålla koll på prenumerationer och gratis provperioder utan att koppla din bank eller betala varje månad täcker Kanso det behovet."
+          "q": "Är SubWard ett bra alternativ till Rocket Money?",
+          "a": "Det beror på vad du använder Rocket Money till. Om du förlitar dig på automatisk upptäckt, hjälp med uppsägningar eller räkningsförhandling gör Rocket Money mer. Om du främst vill hålla koll på prenumerationer och gratis provperioder utan att koppla din bank eller betala varje månad täcker SubWard det behovet."
         },
         {
-          "q": "Behöver Kanso tillgång till mitt bankkonto?",
-          "a": "Nej. Du lägger till prenumerationer själv. Kanso kopplar aldrig upp sig mot din bank och kräver inget konto."
+          "q": "Behöver SubWard tillgång till mitt bankkonto?",
+          "a": "Nej. Du lägger till prenumerationer själv. SubWard kopplar aldrig upp sig mot din bank och kräver inget konto."
         },
         {
-          "q": "Kan Kanso säga upp prenumerationer åt mig?",
-          "a": "Nej. Kanso påminner dig före förnyelser och slutdatum för provperioder. Du säger upp direkt hos leverantören, eller i iPhone Inställningar under ditt namn och Prenumerationer för köp via App Store."
+          "q": "Kan SubWard säga upp prenumerationer åt mig?",
+          "a": "Nej. SubWard påminner dig före förnyelser och slutdatum för provperioder. Du säger upp direkt hos leverantören, eller i iPhone Inställningar under ditt namn och Prenumerationer för köp via App Store."
         },
         {
           "q": "Kan jag importera mina prenumerationer från Bobby eller Rocket Money?",
           "a": "Inte automatiskt. Du lägger till dem för hand, vilket oftast bara tar några minuter. Se stegen ovan."
         },
         {
-          "q": "Finns det en gratisversion av Kanso?",
-          "a": "Ja. Kanso är gratis för upp till 5 aktiva prenumerationer eller gratis provperioder (uppsagda poster räknas inte), med fulla provperiodspåminnelser och uppsägningsguider. Pro är ett engångsköp på $14.99 med Family Sharing (eller $7.99/år)."
+          "q": "Finns det en gratisversion av SubWard?",
+          "a": "Ja. SubWard är gratis för upp till 5 aktiva prenumerationer eller gratis provperioder (uppsagda poster räknas inte), med fulla provperiodspåminnelser och uppsägningsguider. Pro är ett engångsköp på $14.99 med Family Sharing (eller $10.00/år)."
         }
       ]
     },
     "cta": {
       "title": "Spåra prenumerationer utan att lämna ut din bankinloggning",
       "body": "Gratis för upp till 5 aktiva poster. Uppgradera en gång för $14.99 – ingen reklam, inget konto, ingen bankkoppling.",
-      "secondaryLabel": "Läs om Kanso"
+      "secondaryLabel": "Läs om SubWard"
     },
     "trademarkNote": "Bobby och Rocket Money är varumärken som tillhör respektive ägare. HelpfulBench är inte anslutet till eller godkänt av dem. Informationen tillhandahålls som jämförelse och kan ändras; kontrollera respektive leverantör för aktuella uppgifter."
   },
@@ -193,8 +303,14 @@
       "description": "Jämför PulseLog med molnbaserade och reklamfinansierade blodtrycksappar: integritet, reklam, kameraskanning av mätare, PDF-rapporter till läkare, familjeprofiler och engångspris."
     },
     "breadcrumbLabel": "PulseLog mot molnbaserade hälsoappar",
-    "competitorNames": ["Reklamfinansierade spårare", "Molnbaserade hälsoappar"],
-    "competitorMakers": ["Gratis blodtrycksloggar med bannerannonser", "Kontobaserade hälsoportaler"],
+    "competitorNames": [
+      "Reklamfinansierade spårare",
+      "Molnbaserade hälsoappar"
+    ],
+    "competitorMakers": [
+      "Gratis blodtrycksloggar med bannerannonser",
+      "Kontobaserade hälsoportaler"
+    ],
     "hero": {
       "eyebrow": "Jämförelse",
       "title": "Bästa alternativet till moln- och reklamfyllda blodtrycksappar 2026 — utan reklam, betala en gång",
@@ -205,24 +321,90 @@
     "verdict": {
       "summary": "Välj PulseLog om du vill ha en lättläst blodtrycksdagbok för alla åldrar helt utan reklam, utan kontokrav, med OCR-skanning på enheten och tydliga PDF-rapporter för läkare genom ett engångsköp på $12.99. Välj en hårdvarutillverkares molnapp (som Omron Connect eller Withings) om du föredrar automatisk Bluetooth-synk direkt från deras smarta manschett.",
       "picks": [
-        { "label": "Välj PulseLog om", "body": "du vill ha integritet, noll reklam, familjeprofiler för anhöriga och Pro som engångsköp." },
-        { "label": "Välj reklamfinansierade loggar om", "body": "du inte har något emot bannerannonser och bara vill ha en enkel gratislogg." },
-        { "label": "Välj mätartillverkarnas molnappar om", "body": "du äger en Bluetooth-mätare och vill ha automatisk överföring i bakgrunden." }
+        {
+          "label": "Välj PulseLog om",
+          "body": "du vill ha integritet, noll reklam, familjeprofiler för anhöriga och Pro som engångsköp."
+        },
+        {
+          "label": "Välj reklamfinansierade loggar om",
+          "body": "du inte har något emot bannerannonser och bara vill ha en enkel gratislogg."
+        },
+        {
+          "label": "Välj mätartillverkarnas molnappar om",
+          "body": "du äger en Bluetooth-mätare och vill ha automatisk överföring i bakgrunden."
+        }
       ]
     },
     "table": {
       "title": "PulseLog mot molnbaserade och reklamfinansierade blodtrycksappar",
       "caption": "Jämförelse av funktioner, integritet och priser för appar som loggar blodtryck",
-      "columnNames": ["PulseLog", "Reklamfinansierade loggar", "Molnbaserade hälsoappar"],
-      "columnNotes": ["HelpfulBench", "Banners & helskärmsannonser", "Konto + prenumeration"],
+      "columnNames": [
+        "PulseLog",
+        "Reklamfinansierade loggar",
+        "Molnbaserade hälsoappar"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "Banners & helskärmsannonser",
+        "Konto + prenumeration"
+      ],
       "rows": [
-        { "label": "Konto / inloggning krävs", "cells": ["Inget", "Oftast valfritt", "Krävs"] },
-        { "label": "Reklam i appen", "cells": ["Aldrig någon reklam", "Banners & popup-fönster", "Kampanjer & merförsäljning"] },
-        { "label": "Kameraskanning (OCR) av mätare", "cells": ["Vision OCR på enheten (Pro)", "Sällsynt", "Endast Bluetooth på utvalda mätare"] },
-        { "label": "PDF-rapport för läkare", "cells": ["Flersidig klinisk PDF", "Enkel CSV eller vattenstämplad", "Ofta låst bakom prenumeration"] },
-        { "label": "Familjeprofiler", "cells": ["Jag, mamma, pappa på 1 iPhone", "En enda profil", "Separata konton krävs"] },
-        { "label": "Synk med Apple Hälsa", "cells": ["Valfri tvåvägssynk", "Ofta bara skrivning", "Stöds oftast"] },
-        { "label": "Pris", "cells": ["Gratis, eller $12.99 en gång", "Gratis med reklam / $4–8 mån", "$5–12 per månad"] }
+        {
+          "label": "Konto / inloggning krävs",
+          "cells": [
+            "Inget",
+            "Oftast valfritt",
+            "Krävs"
+          ]
+        },
+        {
+          "label": "Reklam i appen",
+          "cells": [
+            "Aldrig någon reklam",
+            "Banners & popup-fönster",
+            "Kampanjer & merförsäljning"
+          ]
+        },
+        {
+          "label": "Kameraskanning (OCR) av mätare",
+          "cells": [
+            "Vision OCR på enheten (Pro)",
+            "Sällsynt",
+            "Endast Bluetooth på utvalda mätare"
+          ]
+        },
+        {
+          "label": "PDF-rapport för läkare",
+          "cells": [
+            "Flersidig klinisk PDF",
+            "Enkel CSV eller vattenstämplad",
+            "Ofta låst bakom prenumeration"
+          ]
+        },
+        {
+          "label": "Familjeprofiler",
+          "cells": [
+            "Jag, mamma, pappa på 1 iPhone",
+            "En enda profil",
+            "Separata konton krävs"
+          ]
+        },
+        {
+          "label": "Synk med Apple Hälsa",
+          "cells": [
+            "Valfri tvåvägssynk",
+            "Ofta bara skrivning",
+            "Stöds oftast"
+          ]
+        },
+        {
+          "label": "Pris",
+          "cells": [
+            "Gratis, eller $12.99 en gång",
+            "Gratis med reklam / $4–8 mån",
+            "$5–12 per månad"
+          ]
+        }
       ],
       "footnote": "Typiskt beteende hos konkurrenter speglar vanliga blodtrycksappar i App Store granskade under 2026. Tillverkarnas egna appar (Omron, Withings) är gratis tillsammans med deras enheter."
     },
@@ -238,9 +420,18 @@
       ],
       "stayTitle": "Du kanske föredrar en annan app om du…",
       "stayItems": [
-        { "text": "förlitar dig på automatisk Bluetooth-synk från en Omron- eller Withings-manschett", "who": "Tillverkarens app" },
-        { "text": "behöver åtkomst tvärs över Android och webbportal för en klinik", "who": "Molnbaserad hälsoapp" },
-        { "text": "föredrar en enkel anteckningsbok på papper i kökslådan", "who": "Papperslogg" }
+        {
+          "text": "förlitar dig på automatisk Bluetooth-synk från en Omron- eller Withings-manschett",
+          "who": "Tillverkarens app"
+        },
+        {
+          "text": "behöver åtkomst tvärs över Android och webbportal för en klinik",
+          "who": "Molnbaserad hälsoapp"
+        },
+        {
+          "text": "föredrar en enkel anteckningsbok på papper i kökslådan",
+          "who": "Papperslogg"
+        }
       ]
     },
     "prosCons": {
@@ -331,147 +522,229 @@
     },
     "trademarkNote": ""
   },
-  "closetcraft-vs-subscription-closet-apps": {
+  "stillhum-vs-subscription-white-noise-apps": {
     "seo": {
-      "title": "ClosetCraft mot prenumerations- & sociala garderobsappar (2026)",
-      "description": "Jämför ClosetCraft med populära digitala garderobsappar: gratis bakgrundsborttagning på enheten, inget socialt flöde, resepackning, kostnad per användning och engångspris."
+      "title": "StillHum vs Subscription White Noise Apps (2026)",
+      "description": "Compare StillHum with subscription and ad-supported white noise apps: offline playback, loop seams, 3-band EQ, zero ads, and pay-once Lifetime pricing."
     },
-    "breadcrumbLabel": "ClosetCraft mot prenumerationsgarderober",
-    "competitorNames": ["Indyx / Whering", "Kreditbaserade appar"],
-    "competitorMakers": ["Sociala & stylistdrivna garderobsappar", "AI-garderober med betalning per friläggning"],
+    "breadcrumbLabel": "StillHum vs. subscription sleep apps",
+    "competitorNames": [
+      "Subscription Sleep Apps",
+      "Ad-Supported Noise Apps"
+    ],
+    "competitorMakers": [
+      "e.g. Calm, BetterSleep",
+      "Banner & pop-up white noise"
+    ],
     "hero": {
-      "eyebrow": "Jämförelse",
-      "title": "Bästa alternativet till prenumerations- och sociala garderobsappar 2026 — utan reklam, betala en gång",
-      "intro": "Digitala garderobsappar tar ofta betalt i AI-krediter för bakgrundsborttagning eller gör om din garderob till ännu ett socialt flöde. Så här jämför sig ClosetCraft.",
-      "byline": "Av teamet bakom HelpfulBench. Vi skapar ClosetCraft.",
-      "updatedLabel": "1 december 2026"
+      "eyebrow": "Comparison",
+      "title": "Best Subscription & Ad-Filled Sleep Apps Alternative in 2026 — No Ads, Pay Once",
+      "intro": "Most white noise apps either interrupt your sleep with loud ads or lock basic rain and fan sounds behind $50–$70/year accounts. Here is how StillHum compares.",
+      "byline": "By the HelpfulBench team. We make StillHum.",
+      "updatedLabel": "December 11, 2026"
     },
     "verdict": {
-      "summary": "Välj ClosetCraft om du vill ha en helt privat iPhone-garderob med obegränsad gratis bakgrundsborttagning, en ren arbetsyta för outfits, resepackning och ett engångsköp på $19.99 för Pro. Välj sociala garderobsplattformar som Indyx eller Whering om du vill ha stilflöden från communityn, boka riktiga stylister eller ha stöd för Android.",
+      "summary": "Choose StillHum if you want a 100% offline, zero-ad hybrid white noise mixer with 25 bundled sounds (6 pure DSP + 19 stereo recordings), per-channel 3-band EQ, and a $14.99 Lifetime option. Choose Calm or BetterSleep if you primarily want celebrity bedtime stories or guided meditations.",
       "picks": [
-        { "label": "Välj ClosetCraft om", "body": "du vill ha gratis friläggning på enheten, inget socialt brus och ägande med engångsbetalning." },
-        { "label": "Välj Indyx / Whering om", "body": "du gillar lookbooks från andra användare, feedback från stylister eller webbåtkomst över flera plattformar." },
-        { "label": "Välj kreditbaserade appar om", "body": "du behöver molnbaserade AI-avatarer för virtuell provning och inte har något emot löpande krediter." }
+        {
+          "label": "Choose StillHum if",
+          "body": "you want pure offline soundscapes, zero ads, 3-band EQ, and pay-once ownership."
+        },
+        {
+          "label": "Choose Subscription Sleep Apps if",
+          "body": "you want narrated sleep stories, guided meditations, and video content."
+        },
+        {
+          "label": "Avoid Ad-Supported Noise Apps if",
+          "body": "sudden banner audio or mid-night pop-ups wake you or your baby."
+        }
       ]
     },
     "table": {
-      "title": "ClosetCraft mot sociala och prenumerationsbaserade garderobsappar",
-      "caption": "Jämförelse av funktioner, integritet och priser för digitala garderobsappar",
-      "columnNames": ["ClosetCraft", "Sociala garderobsappar", "Kreditbaserade AI-garderober"],
-      "columnNotes": ["HelpfulBench", "Stil som Indyx, Whering", "Månadsprenumerationer"],
+      "title": "StillHum vs subscription and ad-supported noise apps",
+      "caption": "Feature, offline reliability, and pricing comparison for iPhone white noise apps",
+      "columnNames": [
+        "StillHum",
+        "Subscription Sleep Apps",
+        "Ad-Supported Noise Apps"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "e.g. Calm, BetterSleep",
+        "Free with ads"
+      ],
       "rows": [
-        { "label": "Bakgrundsborttagning", "cells": ["Gratis & obegränsat på enheten", "Bearbetas i molnet", "Kreditgränser eller betalversion"] },
-        { "label": "Socialt flöde & reklam", "cells": ["Inget", "Socialt flöde & varumärkeslänkar", "Merförsäljning & shoppingreklam"] },
-        { "label": "Konto krävs", "cells": ["Nej", "Krävs", "Krävs"] },
-        { "label": "Fungerar offline", "cells": ["100 % offline", "Molnsynkad", "Molnberoende"] },
-        { "label": "Resepackning från outfits", "cells": ["Automatiskt utan dubbletter (Pro)", "Packlistor", "Oftast betaltillägg"] },
-        { "label": "Pris", "cells": ["Gratis (60 plagg), eller $19.99 en gång", "Gratis + betald stylist / Pro", "$6–15 per månad"] }
-      ],
-      "footnote": ""
-    },
-    "whoShouldSwitch": {
-      "title": "Vem bör byta till ClosetCraft",
-      "intro": "ClosetCraft skapades efter att vi läst hundratals klagomål på långsamma molngarderober och betalväggar för bakgrundsborttagning.",
-      "switchTitle": "ClosetCraft passar bäst om du…",
-      "switchItems": [
-        "vill ha snabb, obegränsad bakgrundsborttagning utan att ladda upp foton från ditt sovrum",
-        "inte är intresserad av följare, offentliga profiler eller shoppingflöden",
-        "vill planera outfits i en kalender och omvandla resor till en packlista",
-        "föredrar att äga ditt verktyg med en enda betalning på $19.99 i stället för att betala för alltid"
-      ],
-      "stayTitle": "Du kanske föredrar en annan app om du…",
-      "stayItems": [
-        { "text": "vill anlita en mänsklig stylist som sätter ihop outfits åt dig", "who": "Indyx" },
-        { "text": "älskar att dela outfits med vänner och bläddra i offentliga garderober", "who": "Whering" },
-        { "text": "använder en Android-telefon eller vill redigera i webbläsare på datorn", "who": "Plattformsoberoende appar" }
-      ]
-    },
-    "prosCons": {
-      "title": "Fördelar och nackdelar",
-      "entries": [
         {
-          "name": "ClosetCraft",
-          "maker": "",
-          "bestFor": "Privat garderobsordning & lugn outfitplanering",
-          "pros": [
-            "Gratis obegränsade friläggningar på enheten via Apple Vision",
-            "Outfitgenerator med accessoarer i fokus + fri arbetsyta",
-            "Flera outfits per dag & resepackning utan dubbletter",
-            "Engångsköp på $19.99 för Pro med Family Sharing"
-          ],
-          "cons": [
-            "Endast för iPhone (ingen Android- eller webbapp)",
-            "Ingen community-styling eller virtuella provningsavatarer"
+          "label": "Works 100% offline",
+          "cells": [
+            "All 25 sounds bundled",
+            "Selective downloads, login check",
+            "Needs network for ads"
           ]
         },
         {
-          "name": "Sociala & stylistdrivna garderobsappar",
-          "maker": "Molnbaserade garderobsplattformar",
-          "bestFor": "Community-inspiration & stylistkonsultationer",
+          "label": "Mid-night ads / pop-ups",
+          "cells": [
+            "Zero ads, ever",
+            "Upgrade prompts",
+            "Banners & loud interstitials"
+          ]
+        },
+        {
+          "label": "Audio engine",
+          "cells": [
+            "6 real-time DSP + 19 CC0 stereo",
+            "Streamed loops & voice tracks",
+            "Short MP3 loops"
+          ]
+        },
+        {
+          "label": "Per-channel 3-band EQ",
+          "cells": [
+            "RBJ Biquad EQ (Pro)",
+            "Rare",
+            "None"
+          ]
+        },
+        {
+          "label": "Pro sound previews",
+          "cells": [
+            "15s live preview inside mix",
+            "Trial requires card",
+            "Locked or ad-gated"
+          ]
+        },
+        {
+          "label": "Account required",
+          "cells": [
+            "No account",
+            "Required",
+            "Tracking IDs common"
+          ]
+        },
+        {
+          "label": "Price",
+          "cells": [
+            "$0 (9 sounds), $14.99 once ($8.99/yr)",
+            "$40–$70 per year",
+            "Ads or $4–$10/mo"
+          ]
+        }
+      ],
+      "footnote": "Comparisons reflect typical App Store sleep and white noise apps reviewed in December 2026."
+    },
+    "whoShouldSwitch": {
+      "title": "Who should switch to StillHum",
+      "intro": "StillHum is focused strictly on acoustic quality, offline reliability, and zero distractions.",
+      "switchTitle": "StillHum fits best if you…",
+      "switchItems": [
+        "fly often or sleep in Airplane Mode and need 100% offline audio",
+        "notice audible loop clicks in short MP3 rain tracks",
+        "want per-channel EQ to tame high-frequency hiss for tinnitus or baby sleep",
+        "prefer owning your sleep sound machine once for $14.99 instead of paying $70/year"
+      ],
+      "stayTitle": "You may prefer another app if you…",
+      "stayItems": [
+        {
+          "text": "fall asleep to narrated bedtime stories or guided mindfulness sessions",
+          "who": "Calm / Headspace"
+        },
+        {
+          "text": "want sleep-stage tracking from an Apple Watch or bedside radar",
+          "who": "Sleep Tracker App"
+        },
+        {
+          "text": "prefer a physical fan or mechanical white noise machine",
+          "who": "Hardware Machine"
+        }
+      ]
+    },
+    "prosCons": {
+      "title": "Pros and cons",
+      "entries": [
+        {
+          "name": "StillHum",
+          "maker": "HelpfulBench",
+          "bestFor": "Pure offline soundscapes with zero ads and pay-once Pro",
           "pros": [
-            "Synk mellan Android, iOS och webb över flera enheter",
-            "Tillgång till mänskliga stylister och sociala lookbooks"
+            "9 core sounds + 15s live Pro previews + sleep timer at $0",
+            "All 25 sounds (6 DSP + 19 CC0 stereo) bundled offline",
+            "6-channel mixer + per-channel 3-band EQ + 12 curated presets",
+            "$14.99 Lifetime Pro (Family Sharing) or $8.99/yr with 7-day trial"
           ],
           "cons": [
-            "Kräver konto och bilduppladdning till molnet",
-            "Shoppinguppmaningar och återkommande Pro-prenumerationer"
+            "No narrated sleep stories or guided meditations",
+            "iPhone & iPad (iOS 17+) only"
+          ]
+        },
+        {
+          "name": "Subscription Sleep Apps",
+          "maker": "Calm / BetterSleep category",
+          "bestFor": "Guided meditations and narrated sleep stories",
+          "pros": [
+            "Large library of spoken stories and meditation courses",
+            "Cross-platform accounts"
+          ],
+          "cons": [
+            "Expensive $40–$70/year recurring subscriptions",
+            "Account login and cloud streaming required"
           ]
         }
       ]
     },
     "migration": {
-      "title": "Så börjar du smidigt i ClosetCraft",
-      "intro": "Du behöver inte fotografera varenda byrålåda första dagen.",
+      "title": "How to set up your bedtime mix in StillHum",
+      "intro": "No account creation needed — your first custom mix takes under 30 seconds.",
       "steps": [
         {
-          "title": "Börja med 15–20 plagg du använt den här veckan",
-          "body": "Välj foton från kamerarullen eller fota direkt på galge. Bakgrundsborttagningen på enheten frilägger varje plagg snyggt på ungefär en sekund.",
+          "title": "Pick a base noise color or field recording",
+          "body": "Start with Voss-McCartney Pink Noise, Brown Noise, Rain, or Box Fan from the 9 starter sounds — or audition any of the 25 sounds live for 15 seconds.",
           "notes": []
         },
         {
-          "title": "Tagga årstider och accessoarer",
-          "body": "Lägg till skor, väskor och ytterplagg så att den smarta förslagsgeneratorn kan sätta ihop kompletta outfits från topp till tå.",
+          "title": "Dial in warmth and volume",
+          "body": "In StillHum Pro, layer up to 6 sounds and use the 3-band Tone EQ to soften sharp treble for sensitive ears or nurseries.",
           "notes": []
         },
         {
-          "title": "Logga outfits när du klär på dig",
-          "body": "Ett tryck i användningskalendern uppdaterar antal användningar och kostnad per användning automatiskt utan krångliga kalkylark.",
+          "title": "Set your S-curve sleep timer & widget",
+          "body": "Choose a gentle fade-out timer and add the Lock Screen widget so bedtime playback is always one tap away.",
           "notes": []
         }
       ]
     },
     "methodology": {
-      "reviewed": "1 december 2026",
-      "method": "Vi jämförde publika App Store-sidor, gränser för bakgrundsborttagning, integritetspolicyer och prenumerationsnivåer hos ledande garderobsappar.",
-      "disclosure": "HelpfulBench bygger ClosetCraft. Vi ger sociala och stylistdrivna plattformar rättvist erkännande där deras funktioner skiljer sig åt.",
+      "reviewed": "December 11, 2026",
+      "method": "We compared popular App Store white noise and sleep apps on offline Airplane Mode playback, ad interruptions, loop seam quality, EQ controls, privacy labels, and annual vs lifetime pricing.",
+      "disclosure": "HelpfulBench builds StillHum. We note clearly where story-led apps like Calm remain a better choice.",
       "sourceLabels": [
-        "ClosetCraft Integritetspolicy",
-        "Kalkylator för kostnad per användning"
+        "American Academy of Pediatrics: Safe Nursery Sound Levels",
+        "StillHum Privacy Policy"
       ],
-      "correctionsLabel": "Skicka en rättelse till oss"
+      "correctionsLabel": "Send us a correction"
     },
     "faq": {
-      "title": "Vanliga frågor",
+      "title": "Frequently asked questions",
       "items": [
         {
-          "q": "Varför är bakgrundsborttagning gratis i ClosetCraft när andra tar betalt i krediter?",
-          "a": "Eftersom den körs 100 % på din iPhone med hjälp av Apple Vision i stället för att kosta oss GPU-avgifter i molnet för varje bild."
+          "q": "Does StillHum work on flights in Airplane Mode?",
+          "a": "Yes. All 25 sounds (6 procedural DSP + 19 stereo field recordings) are bundled inside the app with zero network or license checks."
         },
         {
-          "q": "Kan jag testa ClosetCraft utan att betala?",
-          "a": "Ja. Gratisversionen inkluderar upp till 60 plagg, 25 outfits, obegränsad gratis bakgrundsborttagning och CSV-export."
+          "q": "Why does StillHum combine procedural DSP with field recordings?",
+          "a": "Procedural DSP gives infinitely seamless mathematical White, Pink, Brown, Green, Fan, and Womb audio with zero loop patterns, while 19 CC0 stereo recordings add authentic natural rain, ocean, forest, and fireplace texture."
         },
         {
-          "q": "Hur säkerhetskopierar jag min garderob om allt ligger lokalt?",
-          "a": "ClosetCraft sparar automatiskt rullande lokala ögonblicksbilder och stöder full JSON-backup & återställning via iCloud Drive eller Filer."
+          "q": "How much does StillHum Pro cost?",
+          "a": "StillHum Pro is $14.99 once for Lifetime ownership (with Apple Family Sharing), or $8.99/year with a 7-day free trial."
         }
       ]
     },
     "cta": {
-      "title": "Din garderob, privat och reklamfri",
-      "body": "Börja gratis för upp till 60 plagg med obegränsade friläggningar på enheten, eller lås upp obegränsat Pro en gång för $19.99.",
-      "secondaryLabel": "Läs om ClosetCraft"
+      "title": "Own your offline sleep sound machine",
+      "body": "Start with 9 core sounds and smooth fade timers at $0. Unlock all 25 sounds, 6-layer mixing, and 3-band EQ once for $14.99.",
+      "secondaryLabel": "Learn about StillHum"
     },
-    "trademarkNote": ""
+    "trademarkNote": "Calm, BetterSleep, and Headspace are trademarks of their respective owners. HelpfulBench is not affiliated with or endorsed by them."
   }
 }

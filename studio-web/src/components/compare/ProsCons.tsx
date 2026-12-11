@@ -14,7 +14,7 @@ export default function ProsCons({ entries, ui = enUi }: { entries: ProsConsEntr
         return (
           <li key={name} className="rounded-[20px] bg-white p-6 shadow-[0_0_0_1px_var(--color-line)] @3xl:p-7">
             <div className="flex flex-col gap-3 @xl:flex-row @xl:items-center @xl:justify-between">
-              <h3>
+              <h3 id={`pros-cons-${(name ?? 'item').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
                 <ContenderName app={e.app} competitor={e.competitor} />
               </h3>
               <p className="text-[14px] text-ink-muted">

@@ -1,16 +1,16 @@
 ---
 title: "How to take an accurate blood pressure reading at home"
-seoTitle: "How to Take an Accurate Blood Pressure Reading at Home"
+seoTitle: "How to Take an Accurate Blood Pressure Reading"
 excerpt: "Posture, timing, and cuff size matter more than most people think. A short, practical checklist."
 seoDescription: "A calm, practical checklist for measuring blood pressure accurately at home: timing, posture, cuff placement, and what to bring to your doctor."
 category: "Health"
 app: "pulselog"
-date: "2025-05-12"
+date: "2026-12-08"
 readTime: "6 min read"
 intro: "Small differences in posture, cuff placement, or timing can swing a systolic blood pressure reading by 10 to 20 mmHg. Following a simple five-minute routine ensures the log you share with your doctor reflects your real baseline."
 inlineCta:
   title: "Keep a clean blood pressure diary on your iPhone"
-  body: "PulseLog lets you log readings in seconds, scan digital cuff displays on-device, and generate a doctor-ready PDF report without ads or accounts."
+  body: "PulseLog lets you log readings in seconds, scan digital cuff displays on-device, sync with Apple Health, and generate a doctor-ready PDF report without ads or accounts."
   toolLabel: "Try the free Blood Pressure Category Checker"
   toolHref: "/tools/blood-pressure-chart"
 faq:
@@ -24,7 +24,7 @@ faq:
 
 ## 1. Prepare 30 minutes before measuring
 
-Caffeine, nicotine, exercise, and a full bladder all push blood pressure temporarily upward. Try to measure before morning coffee or at least 30 minutes afterward.
+Caffeine, nicotine, exercise, and a full bladder all push blood pressure temporarily upward. Following the [American Heart Association home blood pressure monitoring guidance](https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home), measure before morning coffee or at least 30 minutes afterward.
 
 Empty your bladder first — a full bladder alone can raise readings by roughly 10 to 15 mmHg.
 

@@ -2,7 +2,7 @@
   "meta": {
     "defaultTitle": "HelpfulBench — Rauhalliset, yksityiset iOS-sovellukset kertamaksulla",
     "titleTemplate": "%s | HelpfulBench",
-    "description": "HelpfulBench tekee rauhallisia ja yksityisiä iPhone-sovelluksia: PulseLog, ClosetCraft ja Kanso. Ei mainoksia, ei tilejä, tiedot pysyvät laitteellasi ja maksat vain kerran."
+    "description": "HelpfulBench tekee rauhallisia ja yksityisiä iPhone-sovelluksia: PulseLog, StillHum ja SubWard. Ei mainoksia, ei tilejä, tiedot pysyvät laitteellasi ja maksat vain kerran."
   },
   "nav": {
     "apps": "Sovellukset",
@@ -104,10 +104,9 @@
     "accentLabel": "Korostusväri {accent}",
     "categoryLabels": {
       "Health": "Terveys",
-      "Lifestyle": "Elämäntyyli",
       "Finance": "Talous",
       "Money": "Raha",
-      "Style": "Tyyli"
+      "Sleep": "Uni"
     }
   },
   "footer": {
@@ -121,9 +120,9 @@
     "allTools": "Kaikki työkalut",
     "allComparisons": "Kaikki vertailut",
     "compareLinks": {
-      "kanso": "Bobby & Rocket Money -vaihtoehto",
+      "subward": "Bobby & Rocket Money -vaihtoehto",
       "pulselog": "PulseLog vs. pilvipohjaiset terveyssovellukset",
-      "closetcraft": "ClosetCraft vs. tilauspohjaiset vaatekaappisovellukset"
+      "stillhum": "StillHum vs. subscription white noise apps"
     },
     "copyright": "© 2026 HelpfulBench. Itsenäinen ja omarahoitteinen.",
     "noTrackers": "Tämä sivusto ei käytä seuraimia tai kolmannen osapuolen evästeitä."
@@ -153,18 +152,18 @@
       "tagline": "Kirjaa verenpaine sekunneissa ja näe trendit, joita lääkärisi voi lukea.",
       "description": "Tallenna mittaukset, lisää muistiinpanot ja vie siisti PDF lääkärikäyntiä varten. Kaikki tallennetaan iPhonellesi, ei koskaan palvelimelle."
     },
-    "closetcraft": {
-      "category": "Elämäntyyli",
-      "short": "Digitaalinen vaatekaappi ja asusuunnittelija",
-      "tagline": "Muuta omistamasi vaatteet asuiksi, joita todella käytät.",
-      "description": "Luetteloi vaatekaappisi, kokoa asukokonaisuuksia ja löydä uudelleen unohtamasi vaatteet. Vaatekaappisi pysyy yksityisenä."
-    },
-    "kanso": {
+    "subward": {
       "category": "Talous",
       "short": "Tilausten ja ilmaisten kokeilujen seuranta",
       "tagline": "Nappaa jokainen uusiminen ja ilmainen kokeilu ennen kuin sinulta veloitetaan.",
       "description": "Lisää tilaukset käsin, saa muistutus ennen jokaista uusimista ja näe, kuinka paljon säästät peruuttamalla. Ei pankkitunnuksia.",
       "highlightLabel": "Seuraa säästöjä"
+    },
+    "stillhum": {
+      "category": "Terveys",
+      "short": "Proseduraalinen valkoinen kohina ja uniäänet",
+      "tagline": "Syntetisoi saumattomia uniäänimaisemia paikallisesti reaaliajassa täysin ilman lupapyyntöjä.",
+      "description": "Sekoita proseduraalisesti tuotettua valkoista, vaaleanpunaista, ruskeaa ja vihreää kohinaa sekä sade-, valtameri- ja tuuletingeneraattoreita RAM-muistissa pehmeällä uniajastimen häivytyksellä."
     }
   },
   "toolsMeta": {
@@ -180,15 +179,15 @@
       "title": "Ilmaisen kokeilun päättymispäivälaskuri",
       "body": "Selvitä tarkka päivä, jolloin kokeilu muuttuu maksulliseksi ja milloin se kannattaa peruuttaa."
     },
-    "cost-per-wear-calculator": {
-      "title": "Käyttökertahinnan laskuri",
-      "body": "Selvitä, mitkä vaatteet todella ansaitsevat paikkansa kaapissasi."
+    "white-noise-mixer": {
+      "title": "White, pink & brown noise generator",
+      "body": "Compare real-time procedural noise colors in your browser with a sleep fade timer."
     }
   },
   "home": {
     "seo": {
       "title": "HelpfulBench: rauhalliset, yksityiset iOS-sovellukset kertamaksulla",
-      "description": "HelpfulBench tekee rauhallisia ja yksityisiä iPhone-sovelluksia: PulseLog, ClosetCraft ja Kanso. Ei mainoksia, ei tilejä, tiedot pysyvät laitteellasi ja maksat vain kerran."
+      "description": "HelpfulBench tekee rauhallisia ja yksityisiä iPhone-sovelluksia: PulseLog, StillHum ja SubWard. Ei mainoksia, ei tilejä, tiedot pysyvät laitteellasi ja maksat vain kerran."
     },
     "heroBadge": "Itsenäinen iOS-studio",
     "heroTitle": "Rauhalliset, yksityiset sovellukset, jotka kunnioittavat sinua",
@@ -209,17 +208,29 @@
         {
           "title": "Yksityinen alusta alkaen",
           "body": "Merkintäsi pysyvät iPhonessasi. Tiliä ei tarvitse luoda, eikä yksikään palvelimemme koskaan näe tietojasi.",
-          "points": ["Ei rekisteröitymistä tai sähköpostia", "Ei analytiikkaa tai seuraimia", "Valinnainen Face ID -lukitus"]
+          "points": [
+            "Ei rekisteröitymistä tai sähköpostia",
+            "Ei analytiikkaa tai seuraimia",
+            "Valinnainen Face ID -lukitus"
+          ]
         },
         {
           "title": "Maksa kerran",
           "body": "Yksi rehellinen hinta App Storessa. Kaikki päivitykset sisältyvät, ja tarjolla on maksuton alkuversio sekä elinikäinen Pro-vaihtoehto.",
-          "points": ["Family Sharing sisältyy", "Ilmaiset päivitykset ikuisesti", "Ei pakotettuja tilauksia"]
+          "points": [
+            "Family Sharing sisältyy",
+            "Ilmaiset päivitykset ikuisesti",
+            "Ei pakotettuja tilauksia"
+          ]
         },
         {
           "title": "Tehty todellisiin ongelmiin",
           "body": "Jokainen sovellus sai alkunsa arjen turhautumisesta, jota tutkimme tuhansista käyttäjäarvosteluista, ja keskittyy ratkaisemaan juuri sen.",
-          "points": ["Kirjaa sekunneissa", "Toimii täysin offline-tilassa", "Vie tietosi milloin tahansa"]
+          "points": [
+            "Kirjaa sekunneissa",
+            "Toimii täysin offline-tilassa",
+            "Vie tietosi milloin tahansa"
+          ]
         }
       ]
     },
@@ -237,8 +248,8 @@
   },
   "appsPage": {
     "seo": {
-      "title": "iPhone-sovelluksemme — PulseLog, ClosetCraft & Kanso",
-      "description": "Tutustu kaikkiin HelpfulBenchin rauhallisiin, yksityisiin iPhone-sovelluksiin: PulseLog-verenpainepäiväkirja, ClosetCraft-vaatekaappi ja Kanso-tilausten seuranta."
+      "title": "iPhone-sovelluksemme — PulseLog, StillHum & SubWard",
+      "description": "Tutustu kaikkiin HelpfulBenchin rauhallisiin, yksityisiin iPhone-sovelluksiin: PulseLog-verenpainepäiväkirja, StillHum-vaatekaappi ja SubWard-tilausten seuranta."
     },
     "eyebrow": "iPhone-sovellukset",
     "title": "Kolme keskittynyttä sovellusta ilman mainoksia tai tilejä",
@@ -257,7 +268,11 @@
     "eyebrow": "Ilmaiset työkalut",
     "title": "Kätevät laskurit suoraan selaimessasi",
     "intro": "Ei rekisteröitymistä, ei sähköpostimuuria, eikä mitään syöttämääsi tallenneta tai lähetetä palvelimelle.",
-    "badges": ["100 % ilmainen", "Ei rekisteröitymistä", "Toimii offline-tilassa selaimessasi"],
+    "badges": [
+      "100 % ilmainen",
+      "Ei rekisteröitymistä",
+      "Toimii offline-tilassa selaimessasi"
+    ],
     "ctaTitle": "Haluatko nämä työkalut taskuusi?",
     "ctaBody": "iPhone-sovelluksemme tuovat mukanasi muistutukset, offline-lokit ja siistit viennit ilman mainoksia ja tilejä.",
     "ctaSecondary": "Katso kaikki sovellukset"
@@ -265,7 +280,7 @@
   "comparePage": {
     "seo": {
       "title": "Sovellusvertailut — Rehelliset oppaat ilman mainoslinkkejä",
-      "description": "Rinnakkaiset vertailut PulseLog-, ClosetCraft- ja Kanso-sovelluksista verrattuna pilvipohjaisiin terveyssovelluksiin, tilausvaatekaappeihin ja pankkitunnuksia vaativiin seurantoihin."
+      "description": "Rinnakkaiset vertailut PulseLog-, StillHum- ja SubWard-sovelluksista verrattuna pilvipohjaisiin terveyssovelluksiin, tilausvaatekaappeihin ja pankkitunnuksia vaativiin seurantoihin."
     },
     "eyebrow": "Vertaile",
     "title": "Rehelliset vertailut — myös silloin kun me emme ole paras valinta",
@@ -348,10 +363,10 @@
     },
     "eyebrow": "Mediapaketti",
     "title": "Lehdistö- ja mediamateriaalit",
-    "introPrefix": "Kaikki mitä toimittajat, uutiskirjeet ja arvostelijat tarvitsevat PulseLog-, ClosetCraft- ja Kanso-sovellusten käsittelyyn. Lähetä sähköpostia osoitteeseen",
+    "introPrefix": "Kaikki mitä toimittajat, uutiskirjeet ja arvostelijat tarvitsevat PulseLog-, StillHum- ja SubWard-sovellusten käsittelyyn. Lähetä sähköpostia osoitteeseen",
     "introSuffix": "saadaksesi App Store -promokoodeja tai kuvakaappauksia.",
     "boilerplateTitle": "Studion esittely",
-    "boilerplateBody": "HelpfulBench on itsenäinen, omarahoitteinen iOS-sovellusstudio, joka rakentaa rauhallisia arjen apuohjelmia ilman mainoksia, ilman pakollisia tilejä ja 100 % laitteella tapahtuvalla tallennuksella. Valikoimaan kuuluvat PulseLog (verenpainepäiväkirja), ClosetCraft (yksityinen digitaalinen vaatekaappi ja asusuunnittelija) sekä Kanso (tilausten ja ilmaisten kokeilujen seuranta). Jokaisessa sovelluksessa on käytännöllinen ilmaisversio sekä kertamaksullinen Elinikäinen Pro -päivitys Family Sharing -tuella.",
+    "boilerplateBody": "HelpfulBench on itsenäinen, omarahoitteinen iOS-sovellusstudio, joka rakentaa rauhallisia arjen apuohjelmia ilman mainoksia, ilman pakollisia tilejä ja 100 % laitteella tapahtuvalla tallennuksella. Valikoimaan kuuluvat PulseLog (verenpainepäiväkirja), StillHum (yksityinen digitaalinen vaatekaappi ja asusuunnittelija) sekä SubWard (tilausten ja ilmaisten kokeilujen seuranta). Jokaisessa sovelluksessa on käytännöllinen ilmaisversio sekä kertamaksullinen Elinikäinen Pro -päivitys Family Sharing -tuella.",
     "factsTitle": "Sovellusten faktataulukko",
     "tableHeaders": {
       "app": "Sovellus",
@@ -373,7 +388,11 @@
     "eyebrow": "Tietosuoja",
     "title": "HelpfulBench-tietosuojakäytäntö",
     "intro": "Liiketoimintamallimme on yksinkertainen: myymme selkeitä iOS-sovelluksia emmekä henkilötietoja tai mainosnäyttöjä.",
-    "badges": ["Ei mainos-SDK:ita", "Ei seurantaevästeitä tällä sivustolla", "Sovellusmerkinnät pysyvät iPhonessasi"],
+    "badges": [
+      "Ei mainos-SDK:ita",
+      "Ei seurantaevästeitä tällä sivustolla",
+      "Sovellusmerkinnät pysyvät iPhonessasi"
+    ],
     "sections": [
       {
         "title": "Tämä verkkosivusto ja selaintyökalut",
@@ -399,11 +418,36 @@
   "toolWidgets": {
     "bloodPressure": {
       "cats": {
-        "normal": { "label": "Normaali", "sys": "Alle 120", "join": "ja", "dia": "Alle 80" },
-        "elevated": { "label": "Koholla", "sys": "120–129", "join": "ja", "dia": "Alle 80" },
-        "stage1": { "label": "Korkea: vaihe 1", "sys": "130–139", "join": "tai", "dia": "80–89" },
-        "stage2": { "label": "Korkea: vaihe 2", "sys": "140 tai enemmän", "join": "tai", "dia": "90 tai enemmän" },
-        "crisis": { "label": "Vakava (kriisiraja)", "sys": "Yli 180", "join": "ja/tai", "dia": "Yli 120" }
+        "normal": {
+          "label": "Normaali",
+          "sys": "Alle 120",
+          "join": "ja",
+          "dia": "Alle 80"
+        },
+        "elevated": {
+          "label": "Koholla",
+          "sys": "120–129",
+          "join": "ja",
+          "dia": "Alle 80"
+        },
+        "stage1": {
+          "label": "Korkea: vaihe 1",
+          "sys": "130–139",
+          "join": "tai",
+          "dia": "80–89"
+        },
+        "stage2": {
+          "label": "Korkea: vaihe 2",
+          "sys": "140 tai enemmän",
+          "join": "tai",
+          "dia": "90 tai enemmän"
+        },
+        "crisis": {
+          "label": "Vakava (kriisiraja)",
+          "sys": "Yli 180",
+          "join": "ja/tai",
+          "dia": "Yli 120"
+        }
       },
       "chartAria": "Kaavio, joka näyttää lukeman {sys}/{dia} mmHg sijoitettuna verenpaineluokkiin",
       "chartAriaDefault": "Verenpaineluokkien kaavio",
@@ -440,8 +484,24 @@
         "quarterly": "3 kk välein",
         "yearly": "Vuosittain"
       },
-      "quickAdd": ["Videoiden suoratoisto", "Musiikki", "Pilvitallennus", "Uutiset", "Kuntoilu", "VPN", "Pelaaminen", "Ateriaboksi"],
-      "examples": ["Videoiden suoratoisto", "Musiikki", "Pilvitallennus", "Uutissovellus", "Kuntoilusovellus", "Kuvaeditori"],
+      "quickAdd": [
+        "Videoiden suoratoisto",
+        "Musiikki",
+        "Pilvitallennus",
+        "Uutiset",
+        "Kuntoilu",
+        "VPN",
+        "Pelaaminen",
+        "Ateriaboksi"
+      ],
+      "examples": [
+        "Videoiden suoratoisto",
+        "Musiikki",
+        "Pilvitallennus",
+        "Uutissovellus",
+        "Kuntoilusovellus",
+        "Kuvaeditori"
+      ],
       "colService": "Palvelu",
       "colPrice": "Hinta",
       "colBilled": "Laskutus",
@@ -537,44 +597,6 @@
       "insightIphoneKeep": "iPhonella ilmaisen kokeilun välitön peruuttaminen säilyttää yleensä käyttöoikeuden kokeilujakson loppuun asti — tarkista vahvistusnäkymä.",
       "insightAvoidCharge": "Peruuttamalla ennen päivämäärää {cancelBy} vältät automaattisen {amount} veloituksen.",
       "insightEnterPrice": "Syötä kokeilun jälkeinen hinta ylle nähdäksesi, mitä unohtaminen maksaisi."
-    },
-    "costPerWear": {
-      "examples": ["Villakangastakki", "Juhlapusero", "Arkilenkkarit"],
-      "colItem": "Vaate",
-      "colPricePaid": "Maksettu hinta",
-      "colWearsMonth": "Käyttökerrat / kk",
-      "colYearsKept": "Käyttövuodet",
-      "itemFallback": "Tuote {index}",
-      "itemNameAria": "Tuotteen {index} nimi",
-      "itemPlaceholder": "esim. Farkkutakki",
-      "removeAria": "Poista {name}",
-      "priceAria": "Tuotteen {name} maksettu hinta",
-      "wearsAria": "Tuotteen {name} käyttökerrat kuukaudessa",
-      "yearsAria": "Tuotteen {name} käyttövuodet",
-      "mobileHint": "Hinta · käyttökerrat/kk · käyttövuodet",
-      "addButton": "Lisää tuote",
-      "resetExample": "Palauta esimerkki",
-      "tip": "Vinkki: lisää useita vaatteita vertaillaksesi niitä. Valitse rivi nähdäksesi sen tuloksen.",
-      "thisItem": "Tämä tuote",
-      "itemCosts": "{name} maksaa",
-      "perWearUnit": "per käyttökerta",
-      "wearsSummarySingle": "{wears} käyttökertaa {years} vuoden aikana hintaan {price}",
-      "wearsSummaryPlural": "{wears} käyttökertaa {years} vuoden aikana hintaan {price}",
-      "comparedLabel": "Vertailu, edullisin käyttökertahinta ensin",
-      "unnamed": "Nimetön",
-      "emptyLabel": "Käyttökertahinta",
-      "emptyHint": "Syötä hinta ja kuinka usein käytät sitä.",
-      "mobileSummary": "{name}: {cpw} per käyttökerta",
-      "mobileItemFallback": "Tuote",
-      "headlineEmpty": "Lisää vaate ylle nähdäksesi sen käyttökertahinnan.",
-      "headlineResult": "Tuotteen {name} hinnaksi tulee {cpw} joka kerta kun käytät sitä.",
-      "headlineItemFallback": "tuote",
-      "insightDropBelow1Single": "Käytä sitä vielä {count} kerran, niin hinta putoaa alle $1 per käyttökerta.",
-      "insightDropBelow1Plural": "Käytä sitä vielä {count} kertaa, niin hinta putoaa alle $1 per käyttökerta.",
-      "insightMatchBest": "Päästäksesi samanarvoiseen käyttökertahintaan kuin {bestName} ({bestCpw} per käyttökerta), sinun pitäisi käyttää tätä yhteensä {need} kertaa.",
-      "insightBestFallback": "parhaan hinta-laatusuhteen tuotteesi",
-      "insightDoubleYears": "Jos pidät sen {yearsDouble} vuotta {years} vuoden sijaan, käyttökertahinta puolittuu tasolle {halfCpw} per käyttökerta.",
-      "insightIgnoreCare": "Käyttökertahinta ei huomioi huoltoa ja korjauksia. Lisää ne hintaan saadaksesi tarkemman kuvan."
     }
   }
 }

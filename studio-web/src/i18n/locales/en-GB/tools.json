@@ -1,18 +1,26 @@
 {
   "blood-pressure-chart": {
     "seo": {
-      "title": "Blood Pressure Chart by Age & Category Checker | PulseLog",
-      "description": "Check which blood pressure category your reading falls into, with a clear chart of adult ranges and what they mean at every age. Free, private, no sign-up."
+      "title": "Blood Pressure Chart & Category Checker",
+      "description": "Check any systolic and diastolic reading against ACC/AHA blood pressure guidelines instantly in your browser. Zero accounts, zero data stored."
     },
     "breadcrumbLabel": "Blood pressure chart",
     "title": "Blood Pressure Chart by Age & Category Checker",
     "titleTail": "",
     "intro": "Enter the two numbers from your monitor to see which category the reading falls into, and how it compares on the chart.",
-    "badges": ["Free", "No sign-up", "Nothing is saved or sent"],
+    "badges": [
+      "Free",
+      "No sign-up",
+      "Nothing is saved or sent"
+    ],
     "cta": {
       "title": "Keep a blood pressure log your doctor can read",
       "body": "PulseLog records readings in seconds, scans your cuff monitor, and creates a doctor-ready PDF. Your data stays on your iPhone.",
-      "points": ["Free to download", "Pro $12.99 once", "No ads"]
+      "points": [
+        "Free to download",
+        "Pro $12.99 once",
+        "No ads"
+      ]
     },
     "howTo": {
       "title": "How to check your blood pressure category",
@@ -89,18 +97,26 @@
   },
   "subscription-cost-calculator": {
     "seo": {
-      "title": "Subscription Cost Calculator: How Much Do You Really Spend? | Kanso",
-      "description": "Free subscription cost calculator. Add your streaming, apps, and memberships to see your real monthly and yearly total, and which free trials end soon. No sign-up."
+      "title": "Subscription Cost Calculator (Yearly)",
+      "description": "Add streaming, apps, and memberships to see your real monthly and yearly subscription total, plus expiring free trials. Runs privately in your browser."
     },
     "breadcrumbLabel": "Subscription cost calculator",
     "title": "Subscription Cost Calculator",
     "titleTail": "how much do you really spend?",
     "intro": "Add each service, its price, and how often it bills. Your monthly and yearly totals update as you type.",
-    "badges": ["Free", "No sign-up", "Nothing is saved or sent"],
+    "badges": [
+      "Free",
+      "No sign-up",
+      "Nothing is saved or sent"
+    ],
     "cta": {
       "title": "Get trial alerts on your iPhone",
-      "body": "Kanso reminds you before free trials convert and subscriptions renew, so you only pay for what you still use.",
-      "points": ["Free for 5 active items", "Pro $14.99 once", "No bank login"]
+      "body": "SubWard reminds you before free trials convert and subscriptions renew, so you only pay for what you still use.",
+      "points": [
+        "Free for 5 active items",
+        "Pro $14.99 once",
+        "No bank login"
+      ]
     },
     "howTo": {
       "title": "How to use the subscription cost calculator",
@@ -133,7 +149,9 @@
         },
         {
           "title": "How to find subscriptions you have forgotten",
-          "paragraphs": ["A quick audit usually turns up at least one charge you no longer use."],
+          "paragraphs": [
+            "A quick audit usually turns up at least one charge you no longer use."
+          ],
           "list": [
             "On iPhone, open Settings, tap your name, then Subscriptions.",
             "Search your email for “receipt”, “renewal”, and “trial”.",
@@ -163,25 +181,33 @@
         },
         {
           "q": "How can I get reminded before a free trial ends?",
-          "a": "Add a calendar reminder a few days before the end date, or use an app like Kanso that reminds you before trials convert and subscriptions renew."
+          "a": "Add a calendar reminder a few days before the end date, or use an app like SubWard that reminds you before trials convert and subscriptions renew."
         }
       ]
     }
   },
   "free-trial-end-date": {
     "seo": {
-      "title": "Free Trial End-Date Calculator: When Should You Cancel? | Kanso",
-      "description": "Find the exact date a 3-day, 7-day, 14-day, or 1-month free trial converts to a paid plan, plus the safe deadline to cancel on Apple App Store or Google Play."
+      "title": "Free Trial End-Date & Cancel Calculator",
+      "description": "Find the exact date a 3-day, 7-day, 14-day, or 1-month trial converts, plus the safe 24-hour cancel deadline for Apple App Store and Google Play."
     },
     "breadcrumbLabel": "Free trial end-date calculator",
     "title": "Free Trial End-Date Calculator",
     "titleTail": "find the exact day to cancel",
     "intro": "Enter when you started a trial and its length. See the conversion date, the safe cancel-by date, and download a calendar reminder.",
-    "badges": ["Free", "No sign-up", "Nothing is saved or sent"],
+    "badges": [
+      "Free",
+      "No sign-up",
+      "Nothing is saved or sent"
+    ],
     "cta": {
       "title": "Get reminded 3 days, 24h, and 2h before a trial charges you",
-      "body": "Kanso watches every free trial on your iPhone and opens the official cancel page in one tap. No bank login, no account.",
-      "points": ["Free for 5 active items", "Pro $14.99 once", "100% on-device"]
+      "body": "SubWard watches every free trial on your iPhone and opens the official cancel page in one tap. No bank login, no account.",
+      "points": [
+        "Free for 5 active items",
+        "Pro $14.99 once",
+        "100% on-device"
+      ]
     },
     "howTo": {
       "title": "How to avoid getting billed when a free trial ends",
@@ -196,7 +222,7 @@
         },
         {
           "title": "Set a reminder one day earlier",
-          "body": "Download the .ics calendar file right above, or track trials automatically inside Kanso."
+          "body": "Download the .ics calendar file right above, or track trials automatically inside SubWard."
         },
         {
           "title": "Cancel directly in store settings",
@@ -214,7 +240,9 @@
         },
         {
           "title": "The 24-hour renewal rule explained",
-          "paragraphs": ["Store billing systems queue renewal charges up to 24 hours ahead of the timestamp when you subscribed."],
+          "paragraphs": [
+            "Store billing systems queue renewal charges up to 24 hours ahead of the timestamp when you subscribed."
+          ],
           "list": [
             "For a 7-day trial started Monday morning, cancel by Sunday morning at the latest.",
             "For a 3-day trial, decide on day 2 so time zone differences never catch you.",
@@ -244,83 +272,85 @@
       ]
     }
   },
-  "cost-per-wear-calculator": {
+  "white-noise-mixer": {
     "seo": {
-      "title": "Cost Per Wear Calculator: Is It Worth It? | ClosetCraft",
-      "description": "Free cost per wear calculator. Enter what you paid, how often you wear it, and how long you will keep it to see the real cost of each piece. Compare items side by side."
+      "title": "White, Pink & Brown Noise Generator | StillHum",
+      "description": "Listen to real-time procedural white, pink, brown, and green noise in your browser with a tone warmth filter and sleep timer. Zero ads, zero uploads."
     },
-    "breadcrumbLabel": "Cost per wear calculator",
-    "title": "Cost Per Wear Calculator",
-    "titleTail": "what does each piece really cost?",
-    "intro": "Enter the price, how often you wear it, and how long you expect to keep it. Add more items to compare them.",
-    "badges": ["Free", "No sign-up", "Nothing is saved or sent"],
+    "breadcrumbLabel": "White noise generator",
+    "title": "White, Pink & Brown Noise Generator",
+    "titleTail": "compare sleep noise colors live",
+    "intro": "Test real-time white, pink, brown, and green noise right in your browser, adjust tone warmth, and set a fade-out sleep timer.",
+    "badges": [
+      "Runs in your browser",
+      "Zero uploads",
+      "100% Web Audio"
+    ],
     "cta": {
-      "title": "See cost per wear for your whole wardrobe",
-      "body": "ClosetCraft tracks what you wear and plans outfits from clothes you already own, so you get more from every piece.",
-      "points": ["Free up to 60 items", "Pro $19.99 once", "No ads"]
+      "title": "Blend 25 offline sleep sounds on your iPhone",
+      "body": "StillHum combines 6 procedural DSP generators and 19 stereo field recordings with 3-band EQ, S-curve fade timers, and zero ads.",
+      "points": [
+        "9 core sounds at $0",
+        "25 sounds in Pro ($14.99 once)",
+        "100% offline"
+      ]
     },
     "howTo": {
-      "title": "How to calculate cost per wear",
+      "title": "How to pick the right noise color for sleep or focus",
       "steps": [
         {
-          "title": "Enter the price you paid",
-          "body": "Use the actual amount, including any alterations if you want a fuller picture."
+          "title": "Switch between White, Pink, Brown, and Green",
+          "body": "Start with Pink or Brown noise for overnight sleep; try White noise if sudden hallway or traffic spikes wake you up."
         },
         {
-          "title": "Estimate how often you wear it",
-          "body": "Think in a typical month. A seasonal coat might average 4 to 8 wears a month across the year."
+          "title": "Dial down harsh hiss with Tone Warmth",
+          "body": "Slide Tone Warmth higher to softly roll off treble frequencies so speakers sound calm rather than sharp."
         },
         {
-          "title": "Choose how many years you will keep it",
-          "body": "Be realistic. Well-made basics often last several years; trend pieces may not."
+          "title": "Set a sleep timer",
+          "body": "Choose 15, 30, 45, or 60 minutes — or run continuously while you study or work."
         },
         {
-          "title": "Compare pieces",
-          "body": "Add more items to see which ones give you the best value, and which need more outfits."
+          "title": "Keep volume comfortable",
+          "body": "Use the lowest level that masks distracting spikes, especially in a nursery or overnight with headphones."
         }
       ],
       "sections": [
         {
-          "title": "The cost per wear formula",
+          "title": "Why noise colors sound different to your ears",
           "paragraphs": [
-            "Cost per wear is the price divided by the number of times you wear something. This calculator estimates total wears as wears per month × 12 × years kept.",
-            "For example, a $180 coat worn 8 times a month for 4 years is worn about 384 times, or roughly $0.47 per wear. A $40 top worn once a month for a year costs about $3.33 per wear."
+            "White noise distributes equal energy across every frequency (0 dB per octave), which makes high frequencies feel bright. Pink noise rolls off at -3 dB per octave so each octave carries equal perceived energy, similar to steady rain.",
+            "Brown noise drops faster (-6 dB per octave), emphasizing deep low-frequency rumble like distant thunder or an airplane cabin. Green noise centers around natural mid-range frequencies near 500 Hz."
           ],
           "list": []
         },
         {
-          "title": "How to lower your cost per wear",
-          "paragraphs": ["The cheapest piece is often the one you already own and wear often."],
+          "title": "Procedural DSP vs short MP3 loops",
+          "paragraphs": [
+            "Many ad-supported sleep apps repeat a 10-second audio clip. Light sleepers often detect the click or repeating rhythm right as they drift off."
+          ],
           "list": [
-            "Build new outfits around pieces you rarely wear.",
-            "Care for clothes so they last longer: wash cool, air-dry, repair early.",
-            "Before buying, ask how many times you will realistically wear it.",
-            "Choose versatile colours and cuts that pair with what you have."
+            "Procedural DSP synthesizes every sample mathematically in real time with zero loop seams.",
+            "StillHum pairs 6 procedural generators with 19 stereo CC0 field recordings crossfaded over 100ms equal-power buffers.",
+            "Everything works offline in Airplane Mode with zero streaming or mid-night ad breaks."
           ]
         }
       ]
     },
     "faq": {
+      "title": "Frequently asked questions",
       "items": [
         {
-          "q": "What is a good cost per wear?",
-          "a": "It depends on your budget and the item. Comparing pieces in your own wardrobe is more useful than a fixed number."
+          "q": "Which noise color is best for falling asleep?",
+          "a": "Most adults prefer pink noise or brown noise for sleep because they soften bright high frequencies compared with flat white noise."
         },
         {
-          "q": "Should I include cleaning and repairs?",
-          "a": "You can. Add those costs to the price for a more complete figure. The calculator uses whatever price you enter."
+          "q": "Does this browser generator work offline once loaded?",
+          "a": "Yes. All four noise colors are synthesized directly inside your browser using the Web Audio API without streaming audio from a server."
         },
         {
-          "q": "Is a more expensive item always better value?",
-          "a": "No. It is better value only if you wear it enough. Use the comparison to see how many wears an item needs to match another."
-        },
-        {
-          "q": "Do you save my items?",
-          "a": "No. Nothing is saved or sent. Refreshing the page clears your list."
-        },
-        {
-          "q": "How can I track wears automatically?",
-          "a": "Apps like ClosetCraft let you log outfits as you wear them, so cost per wear updates over time."
+          "q": "How is the StillHum iPhone app different from this web tool?",
+          "a": "StillHum adds 19 bundled stereo field recordings (rain, ocean, fire, forest), 6-channel multi-layer mixing, per-channel 3-band RBJ Biquad EQ, Lock Screen background audio, and Home & Lock Screen Widgets."
         }
       ]
     }

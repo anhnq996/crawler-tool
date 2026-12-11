@@ -3,11 +3,12 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import WebPageSchema from '@/components/WebPageSchema'
 import Breadcrumb from '@/components/Breadcrumb'
 import AppIcon from '@/components/AppIcon'
 import FaqAccordion from '@/components/FaqAccordion'
 import { LANDING_CONTENT, SUPPORT_DOCS } from '@/content'
-import { buildAlternates, interpolate, isValidLocale, localePath } from '@/i18n/config'
+import { buildPageMetadata, interpolate, isValidLocale, localePath } from '@/i18n/config'
 import { getLocalizedSupportDoc } from '@/i18n/builders'
 
 export function generateStaticParams() {
@@ -23,11 +24,12 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {}
   const data = await getLocalizedSupportDoc(slug, locale)
   if (!data) return {}
-  return {
+  return buildPageMetadata({
     title: interpolate(data.ui.common.appSupportFaq, { name: data.doc.app.name }),
     description: data.doc.intro,
-    alternates: buildAlternates(`/apps/${slug}/support`, locale),
-  }
+    barePath: `/apps/${slug}/support`,
+    locale,
+  })
 }
 
 export default async function AppSupportPage({
@@ -57,6 +59,12 @@ export default async function AppSupportPage({
 
   return (
     <div className="@container flex min-h-screen flex-col bg-canvas">
+      <WebPageSchema
+        title={interpolate(ui.common.appSupportFaq, { name: doc.app.name })}
+        description={doc.intro}
+        barePath={`/apps/${slug}/support`}
+        locale={locale}
+      />
       <Header current="Apps" />
 
       <main>
@@ -76,7 +84,7 @@ export default async function AppSupportPage({
             </div>
 
             <aside className="rounded-[24px] bg-white p-6 ring-1 ring-line @3xl:p-7">
-              <h2 className="text-[18px] font-semibold text-ink">{ui.contactPage.needHelpTitle}</h2>
+              <h2 id="support-contact" className="text-[18px] font-semibold text-ink">{ui.contactPage.needHelpTitle}</h2>
               <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
                 {ui.contactPage.needHelpBody}
               </p>

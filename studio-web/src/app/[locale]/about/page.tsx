@@ -3,12 +3,13 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import WebPageSchema from '@/components/WebPageSchema'
 import Breadcrumb from '@/components/Breadcrumb'
 import AppIcon from '@/components/AppIcon'
 import { FeatureGrid } from '@/components/FeatureRow'
 import CtaBand from '@/components/CtaBand'
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/MotionPrimitives'
-import { buildAlternates, isValidLocale, localePath } from '@/i18n/config'
+import { buildPageMetadata, isValidLocale, localePath } from '@/i18n/config'
 import { getUi } from '@/i18n/loader'
 import { getLocalizedApps } from '@/i18n/builders'
 
@@ -16,11 +17,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   if (!isValidLocale(locale)) return {}
   const ui = await getUi(locale)
-  return {
+  return buildPageMetadata({
     title: ui.aboutPage.seo.title,
     description: ui.aboutPage.seo.description,
-    alternates: buildAlternates('/about', locale),
-  }
+    barePath: '/about',
+    locale,
+  })
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -32,6 +34,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
   return (
     <div className="@container flex min-h-screen flex-col bg-canvas">
+      <WebPageSchema title={ui.aboutPage.seo.title} description={ui.aboutPage.seo.description} barePath="/about" locale={locale} />
       <Header />
 
       <main>
@@ -59,7 +62,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               <StaggerItem key={s.step} className="h-full">
                 <div className="hb-card-lift h-full rounded-[24px] bg-white p-7 shadow-[0_0_0_1px_var(--color-line)] hover:shadow-[0_0_0_1px_var(--color-line-strong),0_18px_36px_-22px_rgba(15,23,42,0.16)]">
                   <span className="font-mono text-[13px] text-ink-muted">{s.step}</span>
-                  <h2 className="mt-4 text-[20px] font-semibold tracking-[-0.015em] text-ink">{s.title}</h2>
+                  <h2 id={`about-step-${s.step}`} className="mt-4 text-[20px] font-semibold tracking-[-0.015em] text-ink">{s.title}</h2>
                   <p className="mt-2.5 text-[15px] leading-relaxed text-ink-soft">{s.body}</p>
                 </div>
               </StaggerItem>
@@ -70,7 +73,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <section className="border-y border-line bg-white py-20 @3xl:py-24">
           <div className="mx-auto max-w-[1200px] px-5 @3xl:px-10">
             <Reveal y={18}>
-              <h2 className="mb-8 text-[28px] font-semibold tracking-[-0.025em] text-ink @3xl:text-[36px]">{ui.aboutPage.promisesTitle}</h2>
+              <h2 id="about-promises" className="mb-8 text-[28px] font-semibold tracking-[-0.025em] text-ink @3xl:text-[36px]">{ui.aboutPage.promisesTitle}</h2>
             </Reveal>
             <FeatureGrid ui={ui} />
           </div>
@@ -78,7 +81,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
         <section className="mx-auto max-w-[1200px] px-5 py-20 @3xl:px-10">
           <Reveal y={16}>
-            <h2 className="text-[24px] font-semibold tracking-[-0.02em] text-ink">{ui.aboutPage.appsTitle}</h2>
+            <h2 id="about-apps" className="text-[24px] font-semibold tracking-[-0.02em] text-ink">{ui.aboutPage.appsTitle}</h2>
           </Reveal>
           <StaggerGroup className="mt-6 grid gap-4 @3xl:grid-cols-3">
             {apps.map((a) => (

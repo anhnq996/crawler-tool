@@ -2,15 +2,15 @@
 title: "The quiet cost of forgotten subscriptions"
 seoTitle: "The Quiet Cost of Forgotten Subscriptions"
 excerpt: "Why small recurring charges are easy to miss, and a 15-minute audit to find them."
-seoDescription: "Why small recurring charges and free trials slip past notice, and a 15-minute audit to keep only what you actually use."
+seoDescription: "Why small recurring charges and free trials slip past notice, and a 15-minute audit to keep only the subscriptions you actually use."
 category: "Money"
-app: "kanso"
-date: "2025-04-28"
+app: "subward"
+date: "2026-12-09"
 readTime: "5 min read"
 intro: "Most people estimate their monthly subscription spending at half of what actually leaves their accounts. Individually, $4.99 here and $12.99 there look harmless — until you add up an entire year."
 inlineCta:
   title: "Track every trial and subscription without a bank login"
-  body: "Kanso stays 100% on your iPhone, alerts you 3 days, 24h, and 2h before a free trial ends, and opens the official cancel page in one tap."
+  body: "SubWard stays 100% on your iPhone, alerts you 3 days, 24h, and 2h before a free trial ends, and opens the official cancel page in one tap."
   toolLabel: "Add up your subscriptions with our free calculator"
   toolHref: "/tools/subscription-cost-calculator"
 faq:
@@ -30,7 +30,7 @@ Free trials compound the issue. Many 7-day trials roll automatically into a full
 
 You do not need to hand your bank password to a third-party platform to find recurring charges. Run through three places once every quarter:
 
-- Open iPhone Settings → your name → Subscriptions to see every App Store plan and trial
+- Open iPhone Settings → your name → Subscriptions (see [Apple Support's subscription cancellation guide](https://support.apple.com/en-us/118428)) to review every App Store plan and trial
 - Check Google Play Subscriptions if you use Android or shared family devices
 - Search your email inbox for "receipt", "renewal", and "free trial"
 - Scan the last 60 days of credit card statements for repeating monthly or yearly amounts

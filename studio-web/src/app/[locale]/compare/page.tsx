@@ -3,12 +3,13 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import WebPageSchema from '@/components/WebPageSchema'
 import Breadcrumb from '@/components/Breadcrumb'
 import AppIcon from '@/components/AppIcon'
 import { CompetitorTile } from '@/components/compare/Contender'
 import { ArrowRightIcon } from '@/components/Icons'
 import CtaBand from '@/components/CtaBand'
-import { buildAlternates, interpolate, isValidLocale, localePath } from '@/i18n/config'
+import { buildPageMetadata, interpolate, isValidLocale, localePath } from '@/i18n/config'
 import { getLocalizedAllCompares } from '@/i18n/builders'
 import { getUi } from '@/i18n/loader'
 
@@ -16,11 +17,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   if (!isValidLocale(locale)) return {}
   const ui = await getUi(locale)
-  return {
+  return buildPageMetadata({
     title: ui.comparePage.seo.title,
     description: ui.comparePage.seo.description,
-    alternates: buildAlternates('/compare', locale),
-  }
+    barePath: '/compare',
+    locale,
+  })
 }
 
 export default async function CompareIndexPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -31,6 +33,7 @@ export default async function CompareIndexPage({ params }: { params: Promise<{ l
 
   return (
     <div className="@container flex min-h-screen flex-col bg-canvas">
+      <WebPageSchema title={ui.comparePage.seo.title} description={ui.comparePage.seo.description} barePath="/compare" locale={locale} />
       <Header current="Compare" />
 
       <main>
@@ -67,7 +70,7 @@ export default async function CompareIndexPage({ params }: { params: Promise<{ l
                   <p className="mt-5 text-[12px] font-semibold tracking-[0.06em] uppercase" style={{ color: c.app.accent }}>
                     {c.app.name}
                   </p>
-                  <h2 className="mt-2 text-[20px] leading-snug font-semibold tracking-[-0.02em] text-ink">
+                  <h2 id={`compare-${slug}`} className="mt-2 text-[20px] leading-snug font-semibold tracking-[-0.02em] text-ink">
                     <Link href={localePath(`/compare/${slug}`, locale)} className="after:absolute after:inset-0 group-hover:underline">
                       {c.hero.title}
                     </Link>

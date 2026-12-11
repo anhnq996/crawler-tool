@@ -8,11 +8,19 @@
     "title": "Tabela de Pressão Arterial por Idade e Verificador",
     "titleTail": "",
     "intro": "Digite os dois números do seu aparelho para ver em qual categoria a medição cai e como ela aparece na tabela.",
-    "badges": ["Grátis", "Sem cadastro", "Nada é salvo ou enviado"],
+    "badges": [
+      "Grátis",
+      "Sem cadastro",
+      "Nada é salvo ou enviado"
+    ],
     "cta": {
       "title": "Mantenha um diário de pressão que seu médico entende",
       "body": "O PulseLog registra medições em segundos, escaneia seu aparelho de pressão e gera um PDF pronto para o médico. Seus dados ficam no seu iPhone.",
-      "points": ["Grátis para baixar", "Pro $12.99 uma vez", "Sem anúncios"]
+      "points": [
+        "Grátis para baixar",
+        "Pro $12.99 uma vez",
+        "Sem anúncios"
+      ]
     },
     "howTo": {
       "title": "Como conferir sua categoria de pressão arterial",
@@ -89,18 +97,26 @@
   },
   "subscription-cost-calculator": {
     "seo": {
-      "title": "Calculadora de Custo de Assinaturas: Quanto Você Realmente Gasta? | Kanso",
+      "title": "Calculadora de Custo de Assinaturas: Quanto Você Realmente Gasta? | SubWard",
       "description": "Calculadora gratuita de assinaturas. Adicione streamings, apps e clubes para ver seu gasto real por mês e por ano e quais testes grátis vencem em breve. Sem cadastro."
     },
     "breadcrumbLabel": "Calculadora de custo de assinaturas",
     "title": "Calculadora de Custo de Assinaturas",
     "titleTail": "quanto você realmente gasta?",
     "intro": "Adicione cada serviço, o preço e a frequência da cobrança. Os totais mensais e anuais atualizam enquanto você digita.",
-    "badges": ["Grátis", "Sem cadastro", "Nada é salvo ou enviado"],
+    "badges": [
+      "Grátis",
+      "Sem cadastro",
+      "Nada é salvo ou enviado"
+    ],
     "cta": {
       "title": "Receba alertas de testes grátis no seu iPhone",
-      "body": "O Kanso avisa antes de testes grátis cobrarem e assinaturas renovarem, para você pagar só pelo que ainda usa.",
-      "points": ["Grátis para 5 itens ativos", "Pro $14.99 uma vez", "Sem login bancário"]
+      "body": "O SubWard avisa antes de testes grátis cobrarem e assinaturas renovarem, para você pagar só pelo que ainda usa.",
+      "points": [
+        "Grátis para 5 itens ativos",
+        "Pro $14.99 uma vez",
+        "Sem login bancário"
+      ]
     },
     "howTo": {
       "title": "Como usar a calculadora de custo de assinaturas",
@@ -133,7 +149,9 @@
         },
         {
           "title": "Como encontrar assinaturas que você esqueceu",
-          "paragraphs": ["Uma revisão rápida quase sempre revela pelo menos uma cobrança que você não usa mais."],
+          "paragraphs": [
+            "Uma revisão rápida quase sempre revela pelo menos uma cobrança que você não usa mais."
+          ],
           "list": [
             "No iPhone, abra Ajustes, toque no seu nome e depois em Assinaturas.",
             "Busque no seu e-mail por “recibo”, “renovação” e “teste grátis”.",
@@ -163,25 +181,33 @@
         },
         {
           "q": "Como posso ser avisado antes de um teste grátis acabar?",
-          "a": "Crie um lembrete no calendário alguns dias antes da data final, ou use um app como o Kanso, que avisa antes de testes converterem em cobrança e assinaturas renovarem."
+          "a": "Crie um lembrete no calendário alguns dias antes da data final, ou use um app como o SubWard, que avisa antes de testes converterem em cobrança e assinaturas renovarem."
         }
       ]
     }
   },
   "free-trial-end-date": {
     "seo": {
-      "title": "Calculadora de Fim de Teste Grátis: Quando Cancelar? | Kanso",
+      "title": "Calculadora de Fim de Teste Grátis: Quando Cancelar? | SubWard",
       "description": "Descubra a data exata em que um teste grátis de 3, 7, 14 dias ou 1 mês vira plano pago, além do prazo seguro para cancelar na Apple App Store ou Google Play."
     },
     "breadcrumbLabel": "Calculadora de fim de teste grátis",
     "title": "Calculadora de Fim de Teste Grátis",
     "titleTail": "descubra o dia exato para cancelar",
     "intro": "Informe quando você iniciou um teste grátis e sua duração. Veja a data de cobrança, a data segura para cancelar e baixe um lembrete de calendário.",
-    "badges": ["Grátis", "Sem cadastro", "Nada é salvo ou enviado"],
+    "badges": [
+      "Grátis",
+      "Sem cadastro",
+      "Nada é salvo ou enviado"
+    ],
     "cta": {
       "title": "Receba avisos 3 dias, 24h e 2h antes da cobrança",
-      "body": "O Kanso acompanha todo teste grátis no seu iPhone e abre a página oficial de cancelamento em um toque. Sem login bancário, sem conta.",
-      "points": ["Grátis para 5 itens ativos", "Pro $14.99 uma vez", "100% no aparelho"]
+      "body": "O SubWard acompanha todo teste grátis no seu iPhone e abre a página oficial de cancelamento em um toque. Sem login bancário, sem conta.",
+      "points": [
+        "Grátis para 5 itens ativos",
+        "Pro $14.99 uma vez",
+        "100% no aparelho"
+      ]
     },
     "howTo": {
       "title": "Como evitar cobranças quando um teste grátis termina",
@@ -196,7 +222,7 @@
         },
         {
           "title": "Crie um lembrete um dia antes",
-          "body": "Baixe o arquivo de calendário .ics logo acima ou acompanhe seus testes automaticamente dentro do Kanso."
+          "body": "Baixe o arquivo de calendário .ics logo acima ou acompanhe seus testes automaticamente dentro do SubWard."
         },
         {
           "title": "Cancele direto nos ajustes da loja",
@@ -214,7 +240,9 @@
         },
         {
           "title": "A regra das 24 horas de renovação explicada",
-          "paragraphs": ["Os sistemas de cobrança das lojas enfileiram a renovação até 24 horas antes do horário em que você assinou."],
+          "paragraphs": [
+            "Os sistemas de cobrança das lojas enfileiram a renovação até 24 horas antes do horário em que você assinou."
+          ],
           "list": [
             "Em um teste de 7 dias iniciado na segunda-feira de manhã, cancele até domingo de manhã no máximo.",
             "Em um teste de 3 dias, decida já no 2º dia para não ser pego por diferenças de fuso horário.",
@@ -244,83 +272,85 @@
       ]
     }
   },
-  "cost-per-wear-calculator": {
+  "white-noise-mixer": {
     "seo": {
-      "title": "Calculadora de Custo por Uso: Vale a Pena Comprar? | ClosetCraft",
-      "description": "Calculadora gratuita de custo por uso. Informe quanto pagou, com que frequência usa e por quanto tempo vai manter a peça para ver o custo real de cada uso. Compare roupas lado a lado."
+      "title": "White, Pink & Brown Noise Generator | StillHum",
+      "description": "Listen to real-time procedural white, pink, brown, and green noise in your browser with a tone warmth filter and sleep timer. Zero ads, zero uploads."
     },
-    "breadcrumbLabel": "Calculadora de custo por uso",
-    "title": "Calculadora de Custo por Uso",
-    "titleTail": "quanto cada peça custa de verdade?",
-    "intro": "Digite o preço, quantas vezes pretende usar e por quantos anos vai manter a peça. Adicione mais itens para comparar.",
-    "badges": ["Grátis", "Sem cadastro", "Nada é salvo ou enviado"],
+    "breadcrumbLabel": "White noise generator",
+    "title": "White, Pink & Brown Noise Generator",
+    "titleTail": "compare sleep noise colors live",
+    "intro": "Test real-time white, pink, brown, and green noise right in your browser, adjust tone warmth, and set a fade-out sleep timer.",
+    "badges": [
+      "Runs in your browser",
+      "Zero uploads",
+      "100% Web Audio"
+    ],
     "cta": {
-      "title": "Veja o custo por uso de todo o seu guarda-roupa",
-      "body": "O ClosetCraft registra o que você veste e monta looks com as roupas que você já tem, para aproveitar melhor cada peça.",
-      "points": ["Grátis até 60 peças", "Pro $19.99 uma vez", "Sem anúncios"]
+      "title": "Blend 25 offline sleep sounds on your iPhone",
+      "body": "StillHum combines 6 procedural DSP generators and 19 stereo field recordings with 3-band EQ, S-curve fade timers, and zero ads.",
+      "points": [
+        "9 core sounds at $0",
+        "25 sounds in Pro ($14.99 once)",
+        "100% offline"
+      ]
     },
     "howTo": {
-      "title": "Como calcular o custo por uso",
+      "title": "How to pick the right noise color for sleep or focus",
       "steps": [
         {
-          "title": "Informe o preço pago",
-          "body": "Use o valor real, somando ajustes de costura se quiser uma conta mais completa."
+          "title": "Switch between White, Pink, Brown, and Green",
+          "body": "Start with Pink or Brown noise for overnight sleep; try White noise if sudden hallway or traffic spikes wake you up."
         },
         {
-          "title": "Estime a frequência de uso",
-          "body": "Pense em um mês típico. Um casaco de estação pode ter uma média de 4 a 8 usos por mês ao longo do ano."
+          "title": "Dial down harsh hiss with Tone Warmth",
+          "body": "Slide Tone Warmth higher to softly roll off treble frequencies so speakers sound calm rather than sharp."
         },
         {
-          "title": "Escolha por quantos anos vai manter a peça",
-          "body": "Seja realista. Básicos bem feitos costumam durar vários anos; peças muito ligadas a tendências podem durar menos."
+          "title": "Set a sleep timer",
+          "body": "Choose 15, 30, 45, or 60 minutes — or run continuously while you study or work."
         },
         {
-          "title": "Compare as peças",
-          "body": "Adicione outros itens para ver quais entregam o melhor custo-benefício e quais precisam aparecer em mais looks."
+          "title": "Keep volume comfortable",
+          "body": "Use the lowest level that masks distracting spikes, especially in a nursery or overnight with headphones."
         }
       ],
       "sections": [
         {
-          "title": "A fórmula do custo por uso",
+          "title": "Why noise colors sound different to your ears",
           "paragraphs": [
-            "O custo por uso é o preço dividido pela quantidade de vezes que você veste a peça. Esta calculadora estima o total de usos como usos por mês × 12 × anos de uso.",
-            "Por exemplo, um casaco de $180 usado 8 vezes por mês durante 4 anos soma cerca de 384 usos, ou aproximadamente $0.47 por uso. Já uma blusa de $40 usada uma vez por mês durante um ano custa cerca de $3.33 por uso."
+            "White noise distributes equal energy across every frequency (0 dB per octave), which makes high frequencies feel bright. Pink noise rolls off at -3 dB per octave so each octave carries equal perceived energy, similar to steady rain.",
+            "Brown noise drops faster (-6 dB per octave), emphasizing deep low-frequency rumble like distant thunder or an airplane cabin. Green noise centers around natural mid-range frequencies near 500 Hz."
           ],
           "list": []
         },
         {
-          "title": "Como diminuir o seu custo por uso",
-          "paragraphs": ["A peça mais barata quase sempre é aquela que você já tem e usa bastante."],
+          "title": "Procedural DSP vs short MP3 loops",
+          "paragraphs": [
+            "Many ad-supported sleep apps repeat a 10-second audio clip. Light sleepers often detect the click or repeating rhythm right as they drift off."
+          ],
           "list": [
-            "Monte novos looks em torno das peças que você raramente veste.",
-            "Cuide das roupas para que durem mais: lave em água fria, seque à sombra e conserte cedo.",
-            "Antes de comprar, pergunte quantas vezes você vai vestir a peça de verdade.",
-            "Prefira cores e cortes versáteis que combinem com o que já existe no seu armário."
+            "Procedural DSP synthesizes every sample mathematically in real time with zero loop seams.",
+            "StillHum pairs 6 procedural generators with 19 stereo CC0 field recordings crossfaded over 100ms equal-power buffers.",
+            "Everything works offline in Airplane Mode with zero streaming or mid-night ad breaks."
           ]
         }
       ]
     },
     "faq": {
+      "title": "Frequently asked questions",
       "items": [
         {
-          "q": "O que é um bom custo por uso?",
-          "a": "Depende do seu orçamento e do tipo de peça. Comparar roupas dentro do seu próprio guarda-roupa é mais útil do que seguir um número fixo."
+          "q": "Which noise color is best for falling asleep?",
+          "a": "Most adults prefer pink noise or brown noise for sleep because they soften bright high frequencies compared with flat white noise."
         },
         {
-          "q": "Devo incluir lavanderia e consertos?",
-          "a": "Pode incluir. Some esses custos ao preço pago para ter um número mais completo. A calculadora usa o valor que você informar."
+          "q": "Does this browser generator work offline once loaded?",
+          "a": "Yes. All four noise colors are synthesized directly inside your browser using the Web Audio API without streaming audio from a server."
         },
         {
-          "q": "Uma peça mais cara sempre compensa mais?",
-          "a": "Não. Ela só compensa se você usá-la o suficiente. Use a comparação para ver quantos usos uma peça precisa para empatar com outra."
-        },
-        {
-          "q": "Vocês salvam as minhas peças?",
-          "a": "Não. Nada é salvo nem enviado. Atualizar a página apaga a lista."
-        },
-        {
-          "q": "Como posso acompanhar os usos automaticamente?",
-          "a": "Apps como o ClosetCraft permitem registrar seus looks conforme você se veste, atualizando o custo por uso automaticamente ao longo do tempo."
+          "q": "How is the StillHum iPhone app different from this web tool?",
+          "a": "StillHum adds 19 bundled stereo field recordings (rain, ocean, fire, forest), 6-channel multi-layer mixing, per-channel 3-band RBJ Biquad EQ, Lock Screen background audio, and Home & Lock Screen Widgets."
         }
       ]
     }

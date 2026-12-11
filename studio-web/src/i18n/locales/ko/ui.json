@@ -2,7 +2,7 @@
   "meta": {
     "defaultTitle": "HelpfulBench — 한 번 결제로 평생 쓰는 차분하고 안전한 iOS 앱",
     "titleTemplate": "%s | HelpfulBench",
-    "description": "HelpfulBench는 차분하고 프라이버시를 지키는 iPhone 앱 PulseLog, ClosetCraft, Kanso를 만듭니다. 광고와 계정 가입 없이, 내 기기 안에만 데이터가 저장되며 단 한 번만 결제합니다."
+    "description": "HelpfulBench는 차분하고 프라이버시를 지키는 iPhone 앱 PulseLog, StillHum, SubWard를 만듭니다. 광고와 계정 가입 없이, 내 기기 안에만 데이터가 저장되며 단 한 번만 결제합니다."
   },
   "nav": {
     "apps": "앱",
@@ -104,10 +104,9 @@
     "accentLabel": "강조 색상 {accent}",
     "categoryLabels": {
       "Health": "건강",
-      "Lifestyle": "라이프스타일",
       "Finance": "금융",
       "Money": "돈 관리",
-      "Style": "스타일"
+      "Sleep": "수면"
     }
   },
   "footer": {
@@ -121,9 +120,9 @@
     "allTools": "모든 도구",
     "allComparisons": "모든 비교",
     "compareLinks": {
-      "kanso": "Bobby 및 Rocket Money 대안",
+      "subward": "Bobby 및 Rocket Money 대안",
       "pulselog": "PulseLog vs. 클라우드 건강 앱",
-      "closetcraft": "ClosetCraft vs. 구독형 옷장 앱"
+      "stillhum": "StillHum vs. subscription white noise apps"
     },
     "copyright": "© 2026 HelpfulBench. 독립 자립형 스튜디오.",
     "noTrackers": "이 사이트는 추적기나 서드파티 쿠키를 전혀 사용하지 않아요."
@@ -153,18 +152,18 @@
       "tagline": "몇 초 만에 혈압을 기록하고 의사에게 보여줄 수 있는 추이를 한눈에 확인하세요.",
       "description": "혈압 수치를 기록하고 메모를 남긴 뒤, 진료에 바로 쓸 수 있는 깔끔한 PDF로 내보내세요. 모든 기록은 서버가 아닌 내 iPhone에만 저장돼요."
     },
-    "closetcraft": {
-      "category": "라이프스타일",
-      "short": "디지털 옷장 & 코디 플래너",
-      "tagline": "이미 가진 옷으로 실제로 매일 손이 가는 코디를 완성하세요.",
-      "description": "옷장을 정리하고 코디를 조합하며 잊고 있던 옷을 다시 발견해 보세요. 내 옷장은 철저히 비공개로 유지돼요."
-    },
-    "kanso": {
+    "subward": {
       "category": "금융",
       "short": "구독 & 무료 체험 관리",
       "tagline": "결제되기 전에 모든 정기 구독과 무료 체험 종료일을 미리 챙기세요.",
       "description": "구독을 직접 추가하고 갱신 전에 알림을 받으며, 해지로 절약한 금액을 확인하세요. 은행 로그인은 필요 없어요.",
       "highlightLabel": "절약 금액 추적"
+    },
+    "stillhum": {
+      "category": "건강",
+      "short": "절차적 생성 백색소음 & 수면 사운드",
+      "tagline": "어떤 권한 요청도 없이 끊김 없는 수면 사운드스케이프를 기기 내에서 실시간으로 합성하세요.",
+      "description": "RAM에서 실시간 생성한 화이트·핑크·브라운·그린 노이즈와 빗소리, 파도, 선풍기 소리를 조합해 부드러운 페이드 수면 타이머와 함께 들으세요."
     }
   },
   "toolsMeta": {
@@ -180,15 +179,15 @@
       "title": "무료 체험 종료일 계산기",
       "body": "유료로 전환되는 정확한 날짜와 안전하게 해지해야 할 마감일을 계산하세요."
     },
-    "cost-per-wear-calculator": {
-      "title": "1회 착용 비용 계산기",
-      "body": "내 옷장에서 실제로 제값을 다하는 옷이 무엇인지 계산해 보세요."
+    "white-noise-mixer": {
+      "title": "White, pink & brown noise generator",
+      "body": "Compare real-time procedural noise colors in your browser with a sleep fade timer."
     }
   },
   "home": {
     "seo": {
       "title": "HelpfulBench: 한 번 결제로 평생 쓰는 차분하고 안전한 iOS 앱",
-      "description": "HelpfulBench는 차분하고 프라이버시를 지키는 iPhone 앱 PulseLog, ClosetCraft, Kanso를 만듭니다. 광고와 계정 가입 없이, 데이터는 기기 안에만 저장되며 단 한 번만 결제합니다."
+      "description": "HelpfulBench는 차분하고 프라이버시를 지키는 iPhone 앱 PulseLog, StillHum, SubWard를 만듭니다. 광고와 계정 가입 없이, 데이터는 기기 안에만 저장되며 단 한 번만 결제합니다."
     },
     "heroBadge": "독립 iOS 앱 스튜디오",
     "heroTitle": "사용자를 존중하는 차분하고 안전한 앱",
@@ -209,17 +208,29 @@
         {
           "title": "설계부터 철저한 프라이버시",
           "body": "모든 기록은 내 iPhone 안에만 남아요. 계정을 만들 필요도, 우리의 서버로 데이터가 전송될 일도 전혀 없습니다.",
-          "points": ["회원가입 및 이메일 불필요", "분석 도구 및 추적기 없음", "선택형 Face ID 잠금"]
+          "points": [
+            "회원가입 및 이메일 불필요",
+            "분석 도구 및 추적기 없음",
+            "선택형 Face ID 잠금"
+          ]
         },
         {
           "title": "단 한 번의 결제",
           "body": "App Store에서 정직한 단일 가격으로 만나보세요. 무료 기본 플랜과 평생 소장용 Pro 옵션을 제공하며 모든 업데이트가 포함돼요.",
-          "points": ["Family Sharing 포함", "평생 무료 업데이트", "강제 정기 구독 없음"]
+          "points": [
+            "Family Sharing 포함",
+            "평생 무료 업데이트",
+            "강제 정기 구독 없음"
+          ]
         },
         {
           "title": "실제 불편함에서 출발한 설계",
           "body": "수천 개의 사용자 리뷰에서 반복되는 일상의 불편함을 연구한 뒤, 그 문제를 해결하는 데만 집중해 만들었어요.",
-          "points": ["몇 초 만에 간편 기록", "완벽한 오프라인 지원", "언제든 내 데이터 내보내기"]
+          "points": [
+            "몇 초 만에 간편 기록",
+            "완벽한 오프라인 지원",
+            "언제든 내 데이터 내보내기"
+          ]
         }
       ]
     },
@@ -237,8 +248,8 @@
   },
   "appsPage": {
     "seo": {
-      "title": "iPhone 앱 라인업 — PulseLog, ClosetCraft & Kanso",
-      "description": "HelpfulBench의 차분하고 안전한 iPhone 앱을 살펴보세요: 혈압 다이어리 PulseLog, 디지털 옷장 ClosetCraft, 구독 및 체험 관리 앱 Kanso."
+      "title": "iPhone 앱 라인업 — PulseLog, StillHum & SubWard",
+      "description": "HelpfulBench의 차분하고 안전한 iPhone 앱을 살펴보세요: 혈압 다이어리 PulseLog, 디지털 옷장 StillHum, 구독 및 체험 관리 앱 SubWard."
     },
     "eyebrow": "iPhone 앱",
     "title": "광고도 계정도 없이 핵심에만 집중한 세 가지 앱",
@@ -257,7 +268,11 @@
     "eyebrow": "무료 도구",
     "title": "브라우저에서 바로 동작하는 실용적인 계산기",
     "intro": "회원가입도 이메일 입력도 필요 없으며, 입력한 어떤 내용도 저장되거나 서버로 전송되지 않아요.",
-    "badges": ["100% 무료", "가입 불필요", "브라우저 내 오프라인 실행"],
+    "badges": [
+      "100% 무료",
+      "가입 불필요",
+      "브라우저 내 오프라인 실행"
+    ],
     "ctaTitle": "이 도구들을 주머니 속에 넣고 다니고 싶으신가요?",
     "ctaBody": "우리의 iPhone 앱은 광고와 계정 없이 알림, 오프라인 기록, 깔끔한 내보내기 기능까지 더해 드립니다.",
     "ctaSecondary": "모든 앱 보기"
@@ -265,7 +280,7 @@
   "comparePage": {
     "seo": {
       "title": "앱 비교 — 제휴 편향 없는 솔직한 가이드",
-      "description": "PulseLog, ClosetCraft, Kanso를 클라우드 건강 앱, 구독형 옷장 앱, 은행 연동 구독 관리 앱과 항목별로 비교해 드립니다."
+      "description": "PulseLog, StillHum, SubWard를 클라우드 건강 앱, 구독형 옷장 앱, 은행 연동 구독 관리 앱과 항목별로 비교해 드립니다."
     },
     "eyebrow": "비교",
     "title": "우리 앱을 선택하지 말아야 할 경우까지 담은 솔직한 비교",
@@ -348,10 +363,10 @@
     },
     "eyebrow": "프레스 키트",
     "title": "언론 및 미디어 자료",
-    "introPrefix": "기자, 뉴스레터 에디터, 리뷰어가 PulseLog, ClosetCraft, Kanso를 소개하는 데 필요한 모든 자료가 준비되어 있습니다. App Store 프로모션 코드나 스크린샷이 필요하시면",
+    "introPrefix": "기자, 뉴스레터 에디터, 리뷰어가 PulseLog, StillHum, SubWard를 소개하는 데 필요한 모든 자료가 준비되어 있습니다. App Store 프로모션 코드나 스크린샷이 필요하시면",
     "introSuffix": "으로 문의해 주세요.",
     "boilerplateTitle": "스튜디오 소개",
-    "boilerplateBody": "HelpfulBench는 광고, 필수 계정 가입 없이 100% 기기 내 데이터 저장을 원칙으로 차분한 일상 유틸리티를 개발하는 독립 자립형 iOS 앱 스튜디오입니다. 라인업에는 PulseLog(혈압 기록 다이어리), ClosetCraft(프라이빗 디지털 옷장 & 코디 플래너), Kanso(구독 & 무료 체험 관리 앱)가 있습니다. 모든 앱은 실용적인 무료 버전과 Family Sharing이 포함된 1회 결제 평생 Pro 업그레이드를 제공합니다.",
+    "boilerplateBody": "HelpfulBench는 광고, 필수 계정 가입 없이 100% 기기 내 데이터 저장을 원칙으로 차분한 일상 유틸리티를 개발하는 독립 자립형 iOS 앱 스튜디오입니다. 라인업에는 PulseLog(혈압 기록 다이어리), StillHum(프라이빗 디지털 옷장 & 코디 플래너), SubWard(구독 & 무료 체험 관리 앱)가 있습니다. 모든 앱은 실용적인 무료 버전과 Family Sharing이 포함된 1회 결제 평생 Pro 업그레이드를 제공합니다.",
     "factsTitle": "앱 팩트 시트",
     "tableHeaders": {
       "app": "앱",
@@ -373,7 +388,11 @@
     "eyebrow": "개인정보 보호",
     "title": "HelpfulBench 개인정보 처리방침",
     "intro": "우리의 비즈니스 모델은 단순해요. 개인정보나 광고 노출을 파는 대신 정직하고 깔끔한 iOS 앱을 판매합니다.",
-    "badges": ["광고 SDK 없음", "사이트 내 추적 쿠키 없음", "앱 기록은 iPhone에만 저장"],
+    "badges": [
+      "광고 SDK 없음",
+      "사이트 내 추적 쿠키 없음",
+      "앱 기록은 iPhone에만 저장"
+    ],
     "sections": [
       {
         "title": "웹사이트 및 브라우저 도구",
@@ -399,11 +418,36 @@
   "toolWidgets": {
     "bloodPressure": {
       "cats": {
-        "normal": { "label": "정상", "sys": "120 미만", "join": "그리고", "dia": "80 미만" },
-        "elevated": { "label": "주의 혈압", "sys": "120–129", "join": "그리고", "dia": "80 미만" },
-        "stage1": { "label": "고혈압 1기", "sys": "130–139", "join": "또는", "dia": "80–89" },
-        "stage2": { "label": "고혈압 2기", "sys": "140 이상", "join": "또는", "dia": "90 이상" },
-        "crisis": { "label": "고혈압 위기(심각)", "sys": "180 초과", "join": "및/또는", "dia": "120 초과" }
+        "normal": {
+          "label": "정상",
+          "sys": "120 미만",
+          "join": "그리고",
+          "dia": "80 미만"
+        },
+        "elevated": {
+          "label": "주의 혈압",
+          "sys": "120–129",
+          "join": "그리고",
+          "dia": "80 미만"
+        },
+        "stage1": {
+          "label": "고혈압 1기",
+          "sys": "130–139",
+          "join": "또는",
+          "dia": "80–89"
+        },
+        "stage2": {
+          "label": "고혈압 2기",
+          "sys": "140 이상",
+          "join": "또는",
+          "dia": "90 이상"
+        },
+        "crisis": {
+          "label": "고혈압 위기(심각)",
+          "sys": "180 초과",
+          "join": "및/또는",
+          "dia": "120 초과"
+        }
       },
       "chartAria": "혈압 단계 기준에 따라 {sys}/{dia} mmHg 수치를 표시한 차트",
       "chartAriaDefault": "혈압 단계 기준 차트",
@@ -440,8 +484,24 @@
         "quarterly": "3개월마다",
         "yearly": "매년"
       },
-      "quickAdd": ["영상 스트리밍", "음악", "클라우드 저장소", "뉴스", "피트니스", "VPN", "게임", "밀키트"],
-      "examples": ["영상 스트리밍", "음악", "클라우드 저장소", "뉴스 앱", "피트니스 앱", "사진 편집기"],
+      "quickAdd": [
+        "영상 스트리밍",
+        "음악",
+        "클라우드 저장소",
+        "뉴스",
+        "피트니스",
+        "VPN",
+        "게임",
+        "밀키트"
+      ],
+      "examples": [
+        "영상 스트리밍",
+        "음악",
+        "클라우드 저장소",
+        "뉴스 앱",
+        "피트니스 앱",
+        "사진 편집기"
+      ],
       "colService": "서비스",
       "colPrice": "가격",
       "colBilled": "결제 주기",
@@ -537,44 +597,6 @@
       "insightIphoneKeep": "iPhone에서는 무료 체험을 바로 해지해도 보통 원래 종료일까지는 계속 이용할 수 있어요. 해지 확인 화면의 안내를 살펴보세요.",
       "insightAvoidCharge": "{cancelBy} 전에 해지하면 {amount} 자동 결제를 피할 수 있어요.",
       "insightEnterPrice": "해지를 잊었을 때 얼마가 결제되는지 보려면 위 칸에 체험 후 가격을 입력해 보세요."
-    },
-    "costPerWear": {
-      "examples": ["울 코트", "파티용 상의", "데일리 스니커즈"],
-      "colItem": "옷 이름",
-      "colPricePaid": "구매 가격",
-      "colWearsMonth": "월 착용 횟수",
-      "colYearsKept": "보관 연수",
-      "itemFallback": "아이템 {index}",
-      "itemNameAria": "아이템 {index} 이름",
-      "itemPlaceholder": "예: 데님 재킷",
-      "removeAria": "{name} 삭제",
-      "priceAria": "{name} 구매 가격",
-      "wearsAria": "{name} 월 착용 횟수",
-      "yearsAria": "{name} 보관 연수",
-      "mobileHint": "가격 · 월 착용 횟수 · 보관 연수",
-      "addButton": "아이템 추가",
-      "resetExample": "예시로 초기화",
-      "tip": "팁: 여러 벌을 추가해 서로 비교해 보세요. 행을 선택하면 상세 결과가 표시됩니다.",
-      "thisItem": "선택한 옷",
-      "itemCosts": "{name}의 1회 착용 비용",
-      "perWearUnit": "/ 회",
-      "wearsSummarySingle": "{years}년 동안 {wears}회 착용 · 총 {price}",
-      "wearsSummaryPlural": "{years}년 동안 {wears}회 착용 · 총 {price}",
-      "comparedLabel": "비교 결과 (1회 착용 비용이 낮은 순)",
-      "unnamed": "이름 없음",
-      "emptyLabel": "1회 착용 비용",
-      "emptyHint": "가격과 얼마나 자주 입는지 입력하세요.",
-      "mobileSummary": "{name}: 회당 {cpw}",
-      "mobileItemFallback": "아이템",
-      "headlineEmpty": "위에 옷 정보를 추가해 1회 착용 비용을 확인해 보세요.",
-      "headlineResult": "'{name}'의 1회 착용 비용은 약 {cpw}예요.",
-      "headlineItemFallback": "선택한 옷",
-      "insightDropBelow1Single": "{count}번만 더 입으면 1회 착용 비용이 $1 미만으로 내려가요.",
-      "insightDropBelow1Plural": "{count}번만 더 입으면 1회 착용 비용이 $1 미만으로 내려가요.",
-      "insightMatchBest": "가장 효율적인 '{bestName}'(회당 {bestCpw})과 같은 가성비가 되려면 이 옷을 총 {need}번 입어야 해요.",
-      "insightBestFallback": "가장 가성비 높은 옷",
-      "insightDoubleYears": "{years}년이 아니라 {yearsDouble}년 동안 입으면 1회 비용이 절반인 {halfCpw}로 줄어들어요.",
-      "insightIgnoreCare": "1회 착용 비용 계산에는 세탁비와 수선비가 포함되지 않아요. 더 정확한 계산을 원하시면 가격에 더해 입력하세요."
     }
   }
 }

@@ -11,7 +11,7 @@ export default function WhoShouldSwitch({ content }: { content: SwitchContent })
   return (
     <div className="grid gap-4 @xl:grid-cols-2">
       <div className="rounded-[20px] bg-white p-6 shadow-[0_0_0_1px_var(--color-line)] @3xl:p-7">
-        <h3 className="text-[17px] font-semibold text-ink">{content.switchTitle}</h3>
+        <h3 id="who-should-switch-yes" className="text-[17px] font-semibold text-ink">{content.switchTitle}</h3>
         <ul className="mt-5 space-y-3.5">
           {content.switchItems.map((t) => (
             <li key={t} className="flex gap-3 text-[15px] leading-relaxed text-ink">
@@ -24,7 +24,7 @@ export default function WhoShouldSwitch({ content }: { content: SwitchContent })
         </ul>
       </div>
       <div className="rounded-[20px] bg-canvas p-6 ring-1 ring-line @3xl:p-7">
-        <h3 className="text-[17px] font-semibold text-ink">{content.stayTitle}</h3>
+        <h3 id="who-should-switch-stay" className="text-[17px] font-semibold text-ink">{content.stayTitle}</h3>
         <ul className="mt-5 space-y-3.5">
           {content.stayItems.map((t) => (
             <li key={t.text} className="flex gap-3 text-[15px] leading-relaxed text-ink-soft">

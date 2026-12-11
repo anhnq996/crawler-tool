@@ -15,7 +15,7 @@ import PricingBlock, { type PricingContent } from '../components/landing/Pricing
 import CompareStrip, { type CompareContent } from '../components/landing/CompareStrip'
 import { DeviceStage } from '../components/landing/DeviceFrame'
 import DeviceFrame from '../components/landing/DeviceFrame'
-import { DEFAULT_LOCALE, interpolate, localePath, type Locale } from '@/i18n/config'
+import { DEFAULT_LOCALE, SITE_LAST_MODIFIED, SITE_URL, getLanguageOption, interpolate, localePath, type Locale } from '@/i18n/config'
 import type { UiMessages } from '@/i18n/I18nProvider'
 import enUi from '@/i18n/locales/en/ui.json'
 
@@ -58,9 +58,33 @@ export default function AppLandingPage({
 }) {
   const { app } = c
   const tone = { accent: app.accent, accentSoft: app.accentSoft }
+  const langOpt = getLanguageOption(locale)
+  const graphSchema = c.schema
+    ? {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            ...(c.schema as Record<string, unknown>),
+            '@context': undefined,
+            author: { '@type': 'Organization', name: 'HelpfulBench', url: SITE_URL },
+            dateModified: SITE_LAST_MODIFIED,
+          },
+          {
+            '@type': 'WebPage',
+            name: c.seo.title,
+            url: c.seo.canonical,
+            description: c.seo.description,
+            inLanguage: langOpt.hreflang,
+            datePublished: '2026-12-01',
+            dateModified: SITE_LAST_MODIFIED,
+            author: { '@type': 'Organization', name: 'HelpfulBench', url: SITE_URL },
+          },
+        ],
+      }
+    : null
   return (
     <div className="@container flex min-h-screen flex-col bg-canvas">
-      {c.schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(c.schema) }} />}
+      {graphSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graphSchema) }} />}
 
       <Header current="Apps" />
 

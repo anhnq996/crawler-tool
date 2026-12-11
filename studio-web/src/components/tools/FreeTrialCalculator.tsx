@@ -98,7 +98,7 @@ export default function FreeTrialCalculator() {
       'VERSION:2.0',
       'PRODID:-//HelpfulBench//Free Trial Calculator//EN',
       'BEGIN:VEVENT',
-      `UID:kanso-trial-${dtStart}@helpfulbench.com`,
+      `UID:subward-trial-${dtStart}@helpfulbench.com`,
       `DTSTART;VALUE=DATE:${dtStart}`,
       `DTEND;VALUE=DATE:${dtEnd}`,
       `SUMMARY:${interpolate(tw.icsSummary, { name })}`,

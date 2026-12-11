@@ -73,6 +73,7 @@ export default async function LocaleLayout({
       <head>
         <link rel="help" type="text/plain" title="LLMs Knowledge Index" href="https://helpfulbench.com/llms.txt" />
         <link rel="alternate" type="text/plain" title="LLMs Full Knowledge Base" href="https://helpfulbench.com/llms-full.txt" />
+        <link rel="alternate" type="application/json" title="HelpfulBench AI Summary" href="https://helpfulbench.com/ai/summary.json" />
         <link rel="alternate" type="application/rss+xml" title="HelpfulBench RSS Feed" href="https://helpfulbench.com/feed.xml" />
       </head>
       <body>

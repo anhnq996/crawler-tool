@@ -2,7 +2,7 @@
   "meta": {
     "defaultTitle": "HelpfulBench — Ứng dụng iOS nhẹ nhàng, riêng tư, trả phí một lần",
     "titleTemplate": "%s | HelpfulBench",
-    "description": "HelpfulBench tạo ra các ứng dụng iPhone nhẹ nhàng, riêng tư: PulseLog, ClosetCraft và Kanso. Không quảng cáo, không cần tài khoản, dữ liệu lưu trên thiết bị và trả phí một lần."
+    "description": "HelpfulBench tạo ra các ứng dụng iPhone nhẹ nhàng, riêng tư: PulseLog, StillHum và SubWard. Không quảng cáo, không cần tài khoản, dữ liệu lưu trên thiết bị và trả phí một lần."
   },
   "nav": {
     "apps": "Ứng dụng",
@@ -104,10 +104,9 @@
     "accentLabel": "Màu nhấn {accent}",
     "categoryLabels": {
       "Health": "Sức khỏe",
-      "Lifestyle": "Lối sống",
       "Finance": "Tài chính",
       "Money": "Tiền bạc",
-      "Style": "Phong cách"
+      "Sleep": "Giấc ngủ"
     }
   },
   "footer": {
@@ -121,9 +120,9 @@
     "allTools": "Tất cả công cụ",
     "allComparisons": "Tất cả bài so sánh",
     "compareLinks": {
-      "kanso": "Giải pháp thay thế Bobby & Rocket Money",
+      "subward": "Giải pháp thay thế Bobby & Rocket Money",
       "pulselog": "PulseLog so với các ứng dụng sức khỏe đám mây",
-      "closetcraft": "ClosetCraft so với các ứng dụng tủ đồ trả phí định kỳ"
+      "stillhum": "StillHum vs ứng dụng ngủ thu phí"
     },
     "copyright": "© 2026 HelpfulBench. Độc lập và tự chủ tài chính.",
     "noTrackers": "Trang web này không dùng trình theo dõi hay cookie bên thứ ba."
@@ -153,18 +152,18 @@
       "tagline": "Ghi huyết áp chỉ trong vài giây và xem xu hướng để bác sĩ dễ theo dõi.",
       "description": "Lưu chỉ số đo, thêm ghi chú và xuất file PDF gọn gàng cho buổi khám. Mọi thứ được lưu trên iPhone của bạn, không bao giờ gửi lên máy chủ."
     },
-    "closetcraft": {
-      "category": "Lối sống",
-      "short": "Tủ đồ số & lên đồ mỗi ngày",
-      "tagline": "Biến quần áo bạn đang có thành những bộ trang phục thực sự muốn mặc.",
-      "description": "Số hóa tủ quần áo, phối đồ nhanh và tìm lại những món đồ bị lãng quên. Tủ đồ của bạn luôn riêng tư."
-    },
-    "kanso": {
+    "subward": {
       "category": "Tài chính",
       "short": "Theo dõi gói đăng ký & dùng thử",
       "tagline": "Nhắc mọi lần gia hạn và gói dùng thử trước khi bạn bị trừ tiền.",
       "description": "Thêm gói đăng ký thủ công, nhận nhắc nhở trước mỗi kỳ gia hạn và xem bạn tiết kiệm được bao nhiêu khi hủy. Không cần đăng nhập ngân hàng.",
       "highlightLabel": "Theo dõi tiền tiết kiệm"
+    },
+    "stillhum": {
+      "category": "Sức khỏe",
+      "short": "Tiếng ồn trắng & âm thanh ngủ tạo theo thuật toán",
+      "tagline": "Tổng hợp không gian âm thanh dễ ngủ liền mạch theo thời gian thực ngay trên thiết bị, không cần bất kỳ quyền nào.",
+      "description": "Pha trộn tiếng ồn trắng, hồng, nâu, xanh lá cùng âm thanh mưa, đại dương và quạt ngay trong RAM với hẹn giờ tắt nhỏ dần êm ái."
     }
   },
   "toolsMeta": {
@@ -180,15 +179,15 @@
       "title": "Công cụ tính ngày kết thúc dùng thử",
       "body": "Tìm đúng ngày gói dùng thử chuyển sang tính phí và thời điểm nên hủy."
     },
-    "cost-per-wear-calculator": {
-      "title": "Công cụ tính chi phí mỗi lần mặc",
-      "body": "Tính xem món đồ nào trong tủ thực sự xứng đáng với số tiền bỏ ra."
+    "white-noise-mixer": {
+      "title": "Bộ tạo tiếng ồn trắng, hồng & nâu",
+      "body": "So sánh trực tiếp các màu tiếng ồn tổng hợp trong trình duyệt kèm hẹn giờ ngủ."
     }
   },
   "home": {
     "seo": {
       "title": "HelpfulBench: ứng dụng iOS nhẹ nhàng, riêng tư, trả phí một lần",
-      "description": "HelpfulBench tạo ra các ứng dụng iPhone nhẹ nhàng, riêng tư: PulseLog, ClosetCraft và Kanso. Không quảng cáo, không cần tài khoản, dữ liệu lưu trên thiết bị và trả phí một lần."
+      "description": "HelpfulBench tạo ra các ứng dụng iPhone nhẹ nhàng, riêng tư: PulseLog, StillHum và SubWard. Không quảng cáo, không cần tài khoản, dữ liệu lưu trên thiết bị và trả phí một lần."
     },
     "heroBadge": "Studio iOS độc lập",
     "heroTitle": "Ứng dụng nhẹ nhàng, riêng tư và tôn trọng bạn",
@@ -209,17 +208,29 @@
         {
           "title": "Riêng tư từ thiết kế",
           "body": "Dữ liệu của bạn nằm gọn trên iPhone. Không cần tạo tài khoản và không có máy chủ nào của chúng tôi từng chạm vào dữ liệu đó.",
-          "points": ["Không đăng ký hay email", "Không công cụ phân tích hay theo dõi", "Tùy chọn khóa Face ID"]
+          "points": [
+            "Không đăng ký hay email",
+            "Không công cụ phân tích hay theo dõi",
+            "Tùy chọn khóa Face ID"
+          ]
         },
         {
           "title": "Trả phí một lần",
           "body": "Một mức giá minh bạch trên App Store. Mọi bản cập nhật đều được bao gồm, có bản dùng miễn phí và tùy chọn Pro trọn đời.",
-          "points": ["Hỗ trợ Family Sharing", "Cập nhật miễn phí trọn đời", "Không ép đăng ký định kỳ"]
+          "points": [
+            "Hỗ trợ Family Sharing",
+            "Cập nhật miễn phí trọn đời",
+            "Không ép đăng ký định kỳ"
+          ]
         },
         {
           "title": "Giải quyết vấn đề có thật",
           "body": "Mỗi ứng dụng bắt nguồn từ một sự bất tiện hằng ngày mà chúng tôi đọc thấy trong hàng nghìn đánh giá người dùng, rồi tập trung giải quyết triệt để đúng việc đó.",
-          "points": ["Ghi chép trong vài giây", "Hoạt động hoàn toàn ngoại tuyến", "Xuất dữ liệu bất cứ lúc nào"]
+          "points": [
+            "Ghi chép trong vài giây",
+            "Hoạt động hoàn toàn ngoại tuyến",
+            "Xuất dữ liệu bất cứ lúc nào"
+          ]
         }
       ]
     },
@@ -237,8 +248,8 @@
   },
   "appsPage": {
     "seo": {
-      "title": "Ứng dụng iPhone của chúng tôi — PulseLog, ClosetCraft & Kanso",
-      "description": "Khám phá tất cả ứng dụng iPhone nhẹ nhàng, riêng tư của HelpfulBench: nhật ký huyết áp PulseLog, tủ đồ số ClosetCraft và trình theo dõi gói đăng ký Kanso."
+      "title": "Ứng dụng iPhone của chúng tôi — PulseLog, StillHum & SubWard",
+      "description": "Khám phá tất cả ứng dụng iPhone nhẹ nhàng, riêng tư của HelpfulBench: nhật ký huyết áp PulseLog, tủ đồ số StillHum và trình theo dõi gói đăng ký SubWard."
     },
     "eyebrow": "Ứng dụng iPhone",
     "title": "Ba ứng dụng chuyên biệt, không quảng cáo và không tài khoản",
@@ -257,7 +268,11 @@
     "eyebrow": "Công cụ miễn phí",
     "title": "Công cụ tính tiện lợi chạy ngay trong trình duyệt",
     "intro": "Không cần đăng ký, không yêu cầu email và mọi thông tin bạn nhập đều không được lưu hay gửi tới máy chủ nào.",
-    "badges": ["Miễn phí 100%", "Không cần đăng ký", "Chạy ngoại tuyến trong trình duyệt"],
+    "badges": [
+      "Miễn phí 100%",
+      "Không cần đăng ký",
+      "Chạy ngoại tuyến trong trình duyệt"
+    ],
     "ctaTitle": "Muốn mang các công cụ này theo bên mình?",
     "ctaBody": "Các ứng dụng iPhone của chúng tôi có thêm nhắc nhở, lưu lịch sử ngoại tuyến và xuất báo cáo gọn gàng — không quảng cáo, không tài khoản.",
     "ctaSecondary": "Xem tất cả ứng dụng"
@@ -265,7 +280,7 @@
   "comparePage": {
     "seo": {
       "title": "So sánh ứng dụng — Hướng dẫn trung thực, không thiên vị tiếp thị liên kết",
-      "description": "So sánh trực tiếp PulseLog, ClosetCraft và Kanso với các ứng dụng sức khỏe đám mây, tủ đồ thu phí định kỳ và ứng dụng tài chính liên kết ngân hàng."
+      "description": "So sánh trực tiếp PulseLog, StillHum và SubWard với các ứng dụng sức khỏe đám mây, tủ đồ thu phí định kỳ và ứng dụng tài chính liên kết ngân hàng."
     },
     "eyebrow": "So sánh",
     "title": "So sánh trung thực, kể cả khi bạn không nên chọn chúng tôi",
@@ -348,10 +363,10 @@
     },
     "eyebrow": "Bộ tư liệu báo chí",
     "title": "Tài nguyên dành cho báo chí & truyền thông",
-    "introPrefix": "Mọi thông tin nhà báo, bản tin và người đánh giá cần để đưa tin về PulseLog, ClosetCraft và Kanso. Gửi email tới",
+    "introPrefix": "Mọi thông tin nhà báo, bản tin và người đánh giá cần để đưa tin về PulseLog, StillHum và SubWard. Gửi email tới",
     "introSuffix": "để nhận mã khuyến mãi App Store hoặc ảnh chụp màn hình.",
     "boilerplateTitle": "Giới thiệu chung về studio",
-    "boilerplateBody": "HelpfulBench là một studio ứng dụng iOS độc lập, tự chủ tài chính, chuyên tạo ra các tiện ích hằng ngày nhẹ nhàng, không quảng cáo, không bắt buộc tài khoản và lưu dữ liệu 100% trên thiết bị. Danh mục sản phẩm gồm PulseLog (nhật ký huyết áp), ClosetCraft (tủ đồ số & lên đồ riêng tư) và Kanso (theo dõi gói đăng ký & dùng thử miễn phí). Mỗi ứng dụng đều có bản miễn phí thiết thực cùng gói nâng cấp Pro trọn đời trả phí một lần hỗ trợ Family Sharing.",
+    "boilerplateBody": "HelpfulBench là một studio ứng dụng iOS độc lập, tự chủ tài chính, chuyên tạo ra các tiện ích hằng ngày nhẹ nhàng, không quảng cáo, không bắt buộc tài khoản và lưu dữ liệu 100% trên thiết bị. Danh mục sản phẩm gồm PulseLog (nhật ký huyết áp), StillHum (tủ đồ số & lên đồ riêng tư) và SubWard (theo dõi gói đăng ký & dùng thử miễn phí). Mỗi ứng dụng đều có bản miễn phí thiết thực cùng gói nâng cấp Pro trọn đời trả phí một lần hỗ trợ Family Sharing.",
     "factsTitle": "Bảng thông tin ứng dụng",
     "tableHeaders": {
       "app": "Ứng dụng",
@@ -373,7 +388,11 @@
     "eyebrow": "Quyền riêng tư",
     "title": "Chính sách quyền riêng tư của HelpfulBench",
     "intro": "Mô hình kinh doanh của chúng tôi rất đơn giản: bán các ứng dụng iOS rõ ràng, minh bạch thay vì dữ liệu cá nhân hay lượt hiển thị quảng cáo.",
-    "badges": ["Không SDK quảng cáo", "Không cookie theo dõi trên trang này", "Dữ liệu ứng dụng nằm trên iPhone của bạn"],
+    "badges": [
+      "Không SDK quảng cáo",
+      "Không cookie theo dõi trên trang này",
+      "Dữ liệu ứng dụng nằm trên iPhone của bạn"
+    ],
     "sections": [
       {
         "title": "Trang web & công cụ trình duyệt này",
@@ -399,11 +418,36 @@
   "toolWidgets": {
     "bloodPressure": {
       "cats": {
-        "normal": { "label": "Bình thường", "sys": "Dưới 120", "join": "và", "dia": "Dưới 80" },
-        "elevated": { "label": "Huyết áp tăng", "sys": "120–129", "join": "và", "dia": "Dưới 80" },
-        "stage1": { "label": "Cao: Giai đoạn 1", "sys": "130–139", "join": "hoặc", "dia": "80–89" },
-        "stage2": { "label": "Cao: Giai đoạn 2", "sys": "140 trở lên", "join": "hoặc", "dia": "90 trở lên" },
-        "crisis": { "label": "Nặng (ngưỡng nguy kịch)", "sys": "Trên 180", "join": "và/hoặc", "dia": "Trên 120" }
+        "normal": {
+          "label": "Bình thường",
+          "sys": "Dưới 120",
+          "join": "và",
+          "dia": "Dưới 80"
+        },
+        "elevated": {
+          "label": "Huyết áp tăng",
+          "sys": "120–129",
+          "join": "và",
+          "dia": "Dưới 80"
+        },
+        "stage1": {
+          "label": "Cao: Giai đoạn 1",
+          "sys": "130–139",
+          "join": "hoặc",
+          "dia": "80–89"
+        },
+        "stage2": {
+          "label": "Cao: Giai đoạn 2",
+          "sys": "140 trở lên",
+          "join": "hoặc",
+          "dia": "90 trở lên"
+        },
+        "crisis": {
+          "label": "Nặng (ngưỡng nguy kịch)",
+          "sys": "Trên 180",
+          "join": "và/hoặc",
+          "dia": "Trên 120"
+        }
       },
       "chartAria": "Biểu đồ biểu diễn mức {sys}/{dia} mmHg theo các phân loại huyết áp",
       "chartAriaDefault": "Biểu đồ phân loại huyết áp",
@@ -440,8 +484,24 @@
         "quarterly": "Mỗi 3 tháng",
         "yearly": "Hằng năm"
       },
-      "quickAdd": ["Xem phim trực tuyến", "Âm nhạc", "Lưu trữ đám mây", "Tin tức", "Thể dục", "VPN", "Trò chơi", "Gói bữa ăn"],
-      "examples": ["Xem phim trực tuyến", "Âm nhạc", "Lưu trữ đám mây", "Ứng dụng tin tức", "Ứng dụng tập luyện", "Chỉnh sửa ảnh"],
+      "quickAdd": [
+        "Xem phim trực tuyến",
+        "Âm nhạc",
+        "Lưu trữ đám mây",
+        "Tin tức",
+        "Thể dục",
+        "VPN",
+        "Trò chơi",
+        "Gói bữa ăn"
+      ],
+      "examples": [
+        "Xem phim trực tuyến",
+        "Âm nhạc",
+        "Lưu trữ đám mây",
+        "Ứng dụng tin tức",
+        "Ứng dụng tập luyện",
+        "Chỉnh sửa ảnh"
+      ],
       "colService": "Dịch vụ",
       "colPrice": "Giá",
       "colBilled": "Chu kỳ thu phí",
@@ -537,44 +597,6 @@
       "insightIphoneKeep": "Trên iPhone, việc hủy sớm thường vẫn giữ nguyên quyền dùng thử cho đến ngày kết thúc — hãy kiểm tra lại trên màn hình xác nhận.",
       "insightAvoidCharge": "Hủy trước {cancelBy} sẽ tránh bị trừ tự động {amount}.",
       "insightEnterPrice": "Nhập mức giá sau dùng thử ở trên để biết bạn sẽ mất bao nhiêu nếu quên hủy."
-    },
-    "costPerWear": {
-      "examples": ["Áo khoác len", "Áo dự tiệc", "Giày sneaker hằng ngày"],
-      "colItem": "Món đồ",
-      "colPricePaid": "Giá mua",
-      "colWearsMonth": "Số lần mặc / tháng",
-      "colYearsKept": "Số năm giữ lại",
-      "itemFallback": "Món đồ {index}",
-      "itemNameAria": "Tên món đồ {index}",
-      "itemPlaceholder": "VD: Áo khoác jean",
-      "removeAria": "Xóa {name}",
-      "priceAria": "Giá mua của {name}",
-      "wearsAria": "Số lần mặc mỗi tháng của {name}",
-      "yearsAria": "Số năm giữ của {name}",
-      "mobileHint": "Giá · số lần mặc/tháng · số năm giữ",
-      "addButton": "Thêm món đồ",
-      "resetExample": "Đặt lại ví dụ",
-      "tip": "Mẹo: thêm nhiều món để so sánh với nhau. Chọn một dòng để xem kết quả chi tiết.",
-      "thisItem": "Món đồ này",
-      "itemCosts": "{name} có chi phí",
-      "perWearUnit": "mỗi lần mặc",
-      "wearsSummarySingle": "{wears} lần mặc trong {years} năm với giá {price}",
-      "wearsSummaryPlural": "{wears} lần mặc trong {years} năm với giá {price}",
-      "comparedLabel": "Xếp hạng so sánh, chi phí mỗi lần mặc thấp nhất trước",
-      "unnamed": "Chưa đặt tên",
-      "emptyLabel": "Chi phí mỗi lần mặc",
-      "emptyHint": "Nhập giá tiền và tần suất bạn mặc.",
-      "mobileSummary": "{name}: {cpw} mỗi lần mặc",
-      "mobileItemFallback": "Món đồ",
-      "headlineEmpty": "Thêm một món đồ ở trên để xem chi phí mỗi lần mặc.",
-      "headlineResult": "Món {name} của bạn tính ra hết {cpw} cho mỗi lần mặc.",
-      "headlineItemFallback": "đồ",
-      "insightDropBelow1Single": "Mặc thêm {count} lần nữa là chi phí mỗi lần mặc sẽ xuống dưới $1.",
-      "insightDropBelow1Plural": "Mặc thêm {count} lần nữa là chi phí mỗi lần mặc sẽ xuống dưới $1.",
-      "insightMatchBest": "Để đạt mức {bestCpw} mỗi lần mặc như {bestName}, bạn cần mặc món này tổng cộng {need} lần.",
-      "insightBestFallback": "món đồ hiệu quả nhất của bạn",
-      "insightDoubleYears": "Giữ món đồ trong {yearsDouble} năm thay vì {years} năm sẽ giảm một nửa chi phí xuống còn {halfCpw} mỗi lần mặc.",
-      "insightIgnoreCare": "Chi phí mỗi lần mặc chưa tính tiền giặt ủi và sửa chữa. Hãy cộng thêm vào giá mua để có con số đầy đủ hơn."
     }
   }
 }

@@ -199,12 +199,12 @@ type HeroPhoneApp = {
 
 /** Interactive 3-phone hero stage with spring entrance, scroll parallax fan-out, and hover lift. */
 export function HomeHeroPhones({
-  closet,
-  kanso,
+  stillhum,
+  subward,
   pulse,
 }: {
-  closet: HeroPhoneApp
-  kanso: HeroPhoneApp
+  stillhum: HeroPhoneApp
+  subward: HeroPhoneApp
   pulse: HeroPhoneApp
 }) {
   const stageRef = useRef<HTMLDivElement>(null)
@@ -236,11 +236,11 @@ export function HomeHeroPhones({
       {/* Subtle ambient breathing glows */}
       <div
         className="hb-glow-orb absolute top-[30%] left-[18%] size-[45%] rounded-full blur-3xl"
-        style={{ background: closet.accent, opacity: 0.1 }}
+        style={{ background: stillhum.accent, opacity: 0.1 }}
       />
       <div
         className="hb-glow-orb-delayed absolute top-[20%] left-[30%] size-[40%] rounded-full blur-3xl"
-        style={{ background: kanso.accent, opacity: 0.11 }}
+        style={{ background: subward.accent, opacity: 0.11 }}
       />
       <div
         className="hb-glow-orb absolute top-[35%] right-[16%] size-[40%] rounded-full blur-3xl"
@@ -248,7 +248,7 @@ export function HomeHeroPhones({
       />
 
       <div className="absolute inset-x-0 bottom-0 flex translate-y-[24%] items-end justify-center">
-        {/* Left phone: ClosetCraft */}
+        {/* Left phone: StillHum */}
         <motion.div
           initial={{ opacity: 0, y: 56, rotate: -14 }}
           animate={{ opacity: 1, y: 0, rotate: -8 }}
@@ -258,14 +258,14 @@ export function HomeHeroPhones({
           className="-mr-5 translate-y-[8%] will-change-transform @3xl:-mr-10"
         >
           <PhoneScreen
-            accent={closet.accent}
-            accentSoft={closet.accentSoft}
+            accent={stillhum.accent}
+            accentSoft={stillhum.accentSoft}
             kind="grid"
             className="w-[112px] @3xl:w-[224px]"
           />
         </motion.div>
 
-        {/* Center phone: Kanso */}
+        {/* Center phone: SubWard */}
         <motion.div
           initial={{ opacity: 0, y: 44, scale: 0.94 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -275,8 +275,8 @@ export function HomeHeroPhones({
           className="relative z-10 will-change-transform"
         >
           <PhoneScreen
-            accent={kanso.accent}
-            accentSoft={kanso.accentSoft}
+            accent={subward.accent}
+            accentSoft={subward.accentSoft}
             kind="list"
             className="w-[136px] @3xl:w-[264px]"
           />

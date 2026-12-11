@@ -60,7 +60,7 @@ export default function OpenGraphImage() {
             Calm, private iOS apps you pay for once.
           </div>
           <div style={{ fontSize: '28px', color: '#334155', lineHeight: 1.4 }}>
-            PulseLog &middot; ClosetCraft &middot; Kanso
+            PulseLog &middot; SubWard &middot; StillHum
           </div>
         </div>
 

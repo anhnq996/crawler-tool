@@ -7,7 +7,11 @@
     "hero": {
       "title": "Nhật ký & Theo dõi Huyết áp cho iPhone",
       "subtitle": "Ghi chỉ số trong vài giây, quét màn hình máy đo và xuất PDF chuẩn phòng khám gửi bác sĩ. Không quảng cáo, không tài khoản.",
-      "trust": ["Tải về miễn phí", "Pro chỉ $12.99 một lần", "Dữ liệu lưu trên iPhone"]
+      "trust": [
+        "Tải về miễn phí",
+        "Pro chỉ $12.99 một lần",
+        "Dữ liệu lưu trên iPhone"
+      ]
     },
     "pain": {
       "eyebrow": "Vì sao chọn PulseLog",
@@ -96,12 +100,30 @@
       "title": "Nhìn gần hơn vào PulseLog",
       "intro": "Giao diện dịu mắt, chữ số lớn rõ ràng và không phải lục tìm bất cứ thứ gì.",
       "items": [
-        { "title": "Hôm nay", "caption": "Chỉ số mới nhất và biên độ trong tuần trong nháy mắt." },
-        { "title": "Quét máy đo", "caption": "Nhận diện chỉ số trực tiếp từ màn hình máy đo." },
-        { "title": "Xu hướng", "caption": "So sánh trực tiếp trung bình buổi sáng và buổi tối." },
-        { "title": "Báo cáo", "caption": "Tệp PDF chuẩn phòng khám cho mọi khoảng ngày." },
-        { "title": "Gia đình", "caption": "Các hồ sơ riêng biệt trên cùng một iPhone." },
-        { "title": "Apple Health", "caption": "Tùy chọn đồng bộ hai chiều do bạn kiểm soát." }
+        {
+          "title": "Hôm nay",
+          "caption": "Chỉ số mới nhất và biên độ trong tuần trong nháy mắt."
+        },
+        {
+          "title": "Quét máy đo",
+          "caption": "Nhận diện chỉ số trực tiếp từ màn hình máy đo."
+        },
+        {
+          "title": "Xu hướng",
+          "caption": "So sánh trực tiếp trung bình buổi sáng và buổi tối."
+        },
+        {
+          "title": "Báo cáo",
+          "caption": "Tệp PDF chuẩn phòng khám cho mọi khoảng ngày."
+        },
+        {
+          "title": "Gia đình",
+          "caption": "Các hồ sơ riêng biệt trên cùng một iPhone."
+        },
+        {
+          "title": "Apple Health",
+          "caption": "Tùy chọn đồng bộ hai chiều do bạn kiểm soát."
+        }
       ]
     },
     "pricing": {
@@ -150,13 +172,43 @@
       "intro": "So sánh PulseLog với các ứng dụng theo dõi gắn quảng cáo hoặc thu phí hằng tháng trên App Store.",
       "caption": "So sánh PulseLog với các ứng dụng theo dõi huyết áp phổ biến",
       "linkLabel": "Đọc bài so sánh chi tiết",
-      "columnNames": ["PulseLog", "Ứng dụng huyết áp thông thường"],
-      "columnNotes": ["", "Có quảng cáo hoặc thu phí định kỳ"],
+      "columnNames": [
+        "PulseLog",
+        "Ứng dụng huyết áp thông thường"
+      ],
+      "columnNotes": [
+        "",
+        "Có quảng cáo hoặc thu phí định kỳ"
+      ],
       "rows": [
-        { "label": "Quảng cáo", "cells": ["Không bao giờ có", "Thường gặp ở bản miễn phí"] },
-        { "label": "Yêu cầu tài khoản", "cells": ["Không cần tài khoản", "Thường bắt buộc"] },
-        { "label": "Báo cáo PDF cho bác sĩ", "cells": ["Đã gồm trong bản Pro", "Thường chỉ có ở gói thuê bao"] },
-        { "label": "Giá", "cells": ["Miễn phí, hoặc $12.99 một lần", "$3–10 mỗi tháng"] }
+        {
+          "label": "Quảng cáo",
+          "cells": [
+            "Không bao giờ có",
+            "Thường gặp ở bản miễn phí"
+          ]
+        },
+        {
+          "label": "Yêu cầu tài khoản",
+          "cells": [
+            "Không cần tài khoản",
+            "Thường bắt buộc"
+          ]
+        },
+        {
+          "label": "Báo cáo PDF cho bác sĩ",
+          "cells": [
+            "Đã gồm trong bản Pro",
+            "Thường chỉ có ở gói thuê bao"
+          ]
+        },
+        {
+          "label": "Giá",
+          "cells": [
+            "Miễn phí, hoặc $12.99 một lần",
+            "$3–10 mỗi tháng"
+          ]
+        }
       ]
     },
     "faq": {
@@ -196,214 +248,25 @@
     },
     "schemaDescription": "Ứng dụng nhật ký và theo dõi huyết áp riêng tư cho iPhone."
   },
-  "closetcraft": {
+  "subward": {
     "seo": {
-      "title": "Tủ đồ Số & Lên đồ cho iPhone — Riêng tư, Không quảng cáo | ClosetCraft",
-      "description": "Sắp xếp tủ quần áo với tính năng tách nền miễn phí trên thiết bị, gợi ý phối đồ thông minh, lịch mặc đồ và danh sách hành lý chuyến đi. Không bảng tin mạng xã hội, không quảng cáo."
-    },
-    "hero": {
-      "title": "Tủ đồ Số & Lên đồ — riêng tư, không quảng cáo",
-      "subtitle": "Chụp ảnh quần áo, tách nền sạch sẽ miễn phí ngay trên iPhone, phối đồ và chuẩn bị hành lý đi xa. Không bảng tin xã hội, không tài khoản.",
-      "trust": ["Tách nền miễn phí", "Không mạng xã hội", "Pro chỉ $19.99 một lần"]
-    },
-    "pain": {
-      "eyebrow": "Vì sao chọn ClosetCraft",
-      "title": "Ứng dụng tủ đồ không nên giống mạng xã hội",
-      "intro": "Tủ quần áo là không gian riêng tư. Việc chọn đồ mỗi ngày cần nhẹ nhàng, nhanh chóng và không bị giới hạn lượt tách nền.",
-      "fixLabel": "Với ClosetCraft",
-      "items": [
-        {
-          "pain": "Các ứng dụng tủ đồ khác khóa tính năng tách nền sau gói credit hoặc thuê bao hằng tháng.",
-          "fix": "Tách nền không giới hạn ngay trên iPhone luôn miễn phí trọn đời."
-        },
-        {
-          "pain": "Nhiều ứng dụng tủ đồ đẩy bảng tin influencer, liên kết mua sắm và thông báo ồn ào.",
-          "fix": "Không bảng tin xã hội, không quảng cáo và không tài khoản. Chỉ có những món đồ bạn đang sở hữu."
-        },
-        {
-          "pain": "Bạn rất dễ mặc đi mặc lại đúng 10 món trong khi nửa tủ còn lại bám bụi.",
-          "fix": "Theo dõi chi phí mỗi lần mặc và nhắc đồ lâu chưa mặc giúp bạn xoay vòng và khám phá lại những món đã quên."
-        }
-      ]
-    },
-    "features": {
-      "eyebrow": "Tính năng",
-      "title": "Mọi thứ bạn cần để mặc nhiều hơn những gì mình đã có",
-      "intro": "Năm công cụ tinh gọn xoay quanh tủ đồ thực tế của bạn.",
-      "items": [
-        {
-          "eyebrow": "AI trên thiết bị",
-          "tag": "",
-          "title": "Tách nền miễn phí",
-          "body": "Chụp bất kỳ món đồ nào đặt trên giường hay treo trên móc. ClosetCraft xóa phông nền ngay trên iPhone và tự động nhận diện màu sắc chủ đạo.",
-          "points": [
-            "Không giới hạn số ảnh tách nền ở bản miễn phí",
-            "Không tải lên đám mây hay tốn credit AI",
-            "Hoạt động hoàn toàn ngoại tuyến"
-          ]
-        },
-        {
-          "eyebrow": "Ý tưởng phối đồ",
-          "tag": "",
-          "title": "Gợi ý thông minh kèm phụ kiện",
-          "body": "Chọn mùa và dịp mặc, ghim một món bạn muốn diện rồi xáo trộn các cách phối từ những món đồ sạch — bao gồm túi, giày và trang sức.",
-          "points": [
-            "Ghim bất kỳ món đồ nào và phối xoay quanh nó",
-            "Tự động bỏ qua đồ đang đánh dấu giặt",
-            "Bật hoặc tắt phụ kiện linh hoạt"
-          ]
-        },
-        {
-          "eyebrow": "Lookbook",
-          "tag": "",
-          "title": "Bảng phối đồ Canvas tự do",
-          "body": "Sắp xếp ảnh tách nền tự do như một trang tạp chí số. Kéo, chụm tay phóng to thu nhỏ, xoay và chỉnh thứ tự lớp mượt mà không bị giật về vị trí cũ.",
-          "points": [
-            "Xếp lớp và xoay góc mượt mà",
-            "Lưu set đồ theo dịp và theo mùa",
-            "Dùng lại set đồ đã lưu trên lịch mặc đồ"
-          ]
-        },
-        {
-          "eyebrow": "Lịch & du lịch",
-          "tag": "Pro cho Chuyến đi",
-          "title": "Lịch mặc đồ và đóng gói hành lý",
-          "body": "Ghi lại trang phục buổi sáng, ban ngày, buổi tối hoặc tập luyện lên lịch. Khi đi du lịch, chọn các set đồ dự kiến và nhận ngay danh sách hành lý đã tự động gộp món trùng.",
-          "points": [
-            "Nhiều bộ đồ trong cùng một ngày",
-            "Tự động cộng số lần mặc cho từng món",
-            "Hiển thị mỗi món đồ dùng được cho bao nhiêu set"
-          ]
-        },
-        {
-          "eyebrow": "Thống kê tủ đồ",
-          "tag": "Pro",
-          "title": "Chi phí mỗi lần mặc & cảnh báo đồ bỏ quên",
-          "body": "Xem tổng giá trị tủ đồ, những món mặc hời nhất và những món đã nằm yên suốt 90 ngày để biết nên mặc gì tiếp theo — hoặc thanh lý bớt.",
-          "points": [
-            "Bảng xếp hạng chi phí mỗi lần mặc",
-            "Thống kê theo danh mục và bảng màu",
-            "Tự động lưu ảnh chụp cục bộ & sao lưu JSON"
-          ]
-        }
-      ]
-    },
-    "screenshots": {
-      "eyebrow": "Ảnh chụp màn hình",
-      "title": "Bên trong ClosetCraft",
-      "intro": "Những màn hình ấm áp, dịu mắt được thiết kế để làm nổi bật chính trang phục của bạn.",
-      "items": [
-        { "title": "Tủ đồ", "caption": "Duyệt ảnh tách nền sạch sẽ theo danh mục, mùa hoặc trạng thái giặt." },
-        { "title": "Tách nền", "caption": "Tách nền ngay trên thiết bị, không tải ảnh lên mạng." },
-        { "title": "Gợi ý", "caption": "Ghim một món yêu thích và xáo trộn ý tưởng phối đồ." },
-        { "title": "Canvas", "caption": "Xếp lớp, xoay và chỉnh kích thước set đồ tự nhiên." },
-        { "title": "Hành lý chuyến đi", "caption": "Danh sách đồ mang theo tự gộp món trùng từ các set đã chọn." },
-        { "title": "Thống kê", "caption": "Theo dõi chi phí mỗi lần mặc và tìm ra đồ bị bỏ quên." }
-      ]
-    },
-    "pricing": {
-      "eyebrow": "Bảng giá",
-      "title": "Bản miễn phí rộng rãi. Trả một lần cho Pro.",
-      "intro": "Bắt đầu số hóa tủ đồ miễn phí. Chỉ nâng cấp một lần khi bạn cần lưu không giới hạn và lập hành lý chuyến đi.",
-      "note": "Pro trọn đời là một giao dịch mua trong ứng dụng duy nhất có Family Sharing. Mọi bản cập nhật sau này đều miễn phí.",
-      "plans": [
-        {
-          "name": "Miễn phí",
-          "price": "$0",
-          "cadence": "mãi mãi",
-          "description": "Đủ để số hóa một tủ đồ tối giản hoặc trang phục mặc hằng ngày.",
-          "featuresLabel": "",
-          "tag": "",
-          "ctaNote": "Tải về và chụp những món đồ đầu tiên ngay lập tức.",
-          "features": [
-            "Tối đa 60 món đồ & 25 bộ trang phục",
-            "Tách nền miễn phí không giới hạn",
-            "Gợi ý phối đồ thông minh & Canvas",
-            "Lịch mặc đồ & xuất CSV",
-            "Không quảng cáo, không tài khoản"
-          ]
-        },
-        {
-          "name": "Pro",
-          "price": "$19.99",
-          "cadence": "một lần, trọn đời",
-          "description": "Dành cho tủ đồ đầy đủ và người hay đi công tác, du lịch.",
-          "featuresLabel": "Mọi tính năng bản Miễn phí, cộng thêm:",
-          "tag": "Trọn đời",
-          "ctaNote": "Hoặc $9.99/năm nếu bạn muốn. Gói Trọn đời hỗ trợ Family Sharing.",
-          "features": [
-            "Không giới hạn món đồ & bộ trang phục",
-            "Danh sách hành lý chuyến đi thông minh",
-            "Thống kê chi phí mỗi lần mặc & đồ chưa mặc",
-            "Widget Màn hình chính",
-            "Sao lưu & khôi phục JSON đầy đủ"
-          ]
-        }
-      ]
-    },
-    "compare": {
-      "eyebrow": "So sánh",
-      "title": "ClosetCraft so với ứng dụng tủ đồ thu phí định kỳ",
-      "intro": "Lý do chúng tôi loại bỏ bảng tin mạng xã hội, lệ thuộc đám mây và rào cản credit.",
-      "caption": "So sánh ClosetCraft với các ứng dụng tủ đồ mạng xã hội và thuê bao phổ biến",
-      "linkLabel": "Đọc bài so sánh chi tiết",
-      "columnNames": ["ClosetCraft", "Ứng dụng tủ đồ thông thường"],
-      "columnNotes": ["", "Mạng xã hội hoặc thuê bao"],
-      "rows": [
-        { "label": "Tách nền ảnh", "cells": ["Miễn phí & không giới hạn trên máy", "Tính theo credit hoặc gói Pro"] },
-        { "label": "Bảng tin xã hội / quảng cáo", "cells": ["Không bao giờ có", "Có bảng tin, link mua sắm hoặc quảng cáo"] },
-        { "label": "Yêu cầu tài khoản", "cells": ["Không cần tài khoản", "Thường bắt buộc"] },
-        { "label": "Giá", "cells": ["Miễn phí, hoặc $19.99 một lần", "$5–15 mỗi tháng"] }
-      ]
-    },
-    "faq": {
-      "title": "Giải đáp câu hỏi về ClosetCraft",
-      "intro": "Câu trả lời rõ ràng về quyền riêng tư, tách nền và giá bán.",
-      "items": [
-        {
-          "q": "Ảnh quần áo của tôi có bị tải lên máy chủ không?",
-          "a": "Không. Quá trình tách nền chạy trực tiếp trên iPhone bằng Apple Vision. Ảnh chụp và kế hoạch phối đồ của bạn nằm lại trên thiết bị và không bao giờ chạm tới máy chủ của chúng tôi."
-        },
-        {
-          "q": "Chất lượng tách nền miễn phí có tốt không?",
-          "a": "Tính năng sử dụng công nghệ tách chủ thể tích hợp sẵn của iOS, nên áo len, áo sơ mi, giày và túi xách đều được tách gọn gàng chỉ trong khoảng một giây mà không tốn credit đám mây hay gắn watermark. Bạn luôn có thể giữ lại ảnh gốc nếu thích."
-        },
-        {
-          "q": "Bản miễn phí và bản Pro khác nhau những gì?",
-          "a": "Bản miễn phí cho phép lưu tối đa 60 món đồ, 25 bộ trang phục đã lưu, tách nền trên thiết bị không giới hạn, ghi lịch mặc đồ và xuất CSV. ClosetCraft Pro ($19.99 một lần hoặc $9.99/năm) mở khóa không giới hạn món đồ và bộ trang phục, danh sách hành lý chuyến đi, thống kê chi phí mỗi lần mặc đầy đủ, widget và sao lưu JSON."
-        },
-        {
-          "q": "Tôi có thể thêm túi xách, giày dép và phụ kiện không?",
-          "a": "Có. Phụ kiện có 8 nhóm riêng biệt (túi xách, trang sức, mũ nón, thắt lưng, tất vớ, kính mắt, khăn quàng và nhóm khác), và bạn có thể bật hoặc tắt việc gộp phụ kiện khi tạo gợi ý phối đồ."
-        },
-        {
-          "q": "Ứng dụng có bảng tin xã hội hay sàn kết nối mua sắm không?",
-          "a": "Không. ClosetCraft không có hồ sơ công khai, không người theo dõi và không liên kết quần áo tài trợ. Ứng dụng được làm thuần túy như một công cụ riêng tư cho chính tủ đồ của bạn."
-        }
-      ]
-    },
-    "cta": {
-      "title": "Yêu lại tủ quần áo của bạn một lần nữa",
-      "body": "Miễn phí tới 60 món đồ kèm tách nền trên thiết bị không giới hạn. Nâng cấp một lần chỉ $19.99 bất cứ lúc nào.",
-      "secondaryLabel": "Xem bảng giá"
-    },
-    "schemaDescription": "Tủ đồ số và công cụ phối đồ riêng tư cho iPhone với tính năng tách nền miễn phí trên thiết bị."
-  },
-  "kanso": {
-    "seo": {
-      "title": "Theo dõi Gói đăng ký & Dùng thử, Không đăng nhập ngân hàng | Kanso",
+      "title": "Theo dõi Gói đăng ký & Dùng thử, Không đăng nhập ngân hàng | SubWard",
       "description": "Quản lý mọi gói đăng ký và dùng thử miễn phí trên một màn hình tĩnh lặng. Nhắc trước khi bị trừ tiền, quét hóa đơn trên thiết bị và hướng dẫn hủy 1 chạm. Không đăng nhập ngân hàng, trả phí một lần."
     },
     "hero": {
       "title": "Theo dõi Gói đăng ký & Dùng thử — không đăng nhập ngân hàng",
       "subtitle": "Mọi gói đăng ký và dùng thử miễn phí gọn gàng trên một màn hình. Nhận nhắc nhở trước khi tự chuyển tính phí và hủy chỉ với một chạm.",
-      "trust": ["Không đăng nhập ngân hàng", "Miễn phí tới 5 mục đang chạy", "Pro chỉ $14.99 một lần"]
+      "trust": [
+        "Không đăng nhập ngân hàng",
+        "Miễn phí tới 5 mục đang chạy",
+        "Pro chỉ $14.99 một lần"
+      ]
     },
     "pain": {
-      "eyebrow": "Vì sao chọn Kanso",
+      "eyebrow": "Vì sao chọn SubWard",
       "title": "Gói dùng thử sinh ra để bạn quên hủy",
-      "intro": "Chỉ cần chặn kịp một gói dùng thử năm bị quên là Kanso đã hoàn vốn gấp nhiều lần.",
-      "fixLabel": "Với Kanso",
+      "intro": "Chỉ cần chặn kịp một gói dùng thử năm bị quên là SubWard đã hoàn vốn gấp nhiều lần.",
+      "fixLabel": "Với SubWard",
       "items": [
         {
           "pain": "Bạn đăng ký dùng thử 7 ngày, quên hủy trước 24 giờ và bị trừ tiền cho cả một năm.",
@@ -427,8 +290,8 @@
         {
           "eyebrow": "Nhập siêu nhanh",
           "tag": "",
-          "title": "55+ mẫu dịch vụ & quét trên thiết bị",
-          "body": "Chọn từ các dịch vụ phổ biến toàn cầu và khu vực — hoặc chụp ảnh hóa đơn, ảnh màn hình App Store. Kanso trích xuất giá, chu kỳ và ngày gia hạn ngay trên iPhone.",
+          "title": "60+ mẫu dịch vụ & quét trên thiết bị",
+          "body": "Chọn từ các dịch vụ phổ biến toàn cầu và khu vực — hoặc chụp ảnh hóa đơn, ảnh màn hình App Store. SubWard trích xuất giá, chu kỳ và ngày gia hạn ngay trên iPhone.",
           "points": [
             "Điền sẵn đường dẫn hủy và biểu tượng",
             "Apple Vision OCR chạy ngoại tuyến 100%",
@@ -483,15 +346,33 @@
     },
     "screenshots": {
       "eyebrow": "Ảnh chụp màn hình",
-      "title": "Nhìn gần hơn vào Kanso",
+      "title": "Nhìn gần hơn vào SubWard",
       "intro": "Con số rõ ràng, cảnh báo dùng thử mạch lạc và không rối mắt.",
       "items": [
-        { "title": "Radar", "caption": "Chi tiêu hằng tháng, gói dùng thử gấp và các khoản sắp thu." },
-        { "title": "Quét hóa đơn", "caption": "Trích xuất giá và ngày tháng thẳng từ ảnh chụp màn hình." },
-        { "title": "Hướng dẫn hủy", "caption": "Chỉ dẫn từng bước kèm liên kết mở thẳng trang hủy." },
-        { "title": "Lịch", "caption": "Nhận diện sớm những tuần có nhiều hóa đơn dồn lại." },
-        { "title": "Thống kê", "caption": "Phân bổ theo danh mục và tiền tiết kiệm từ gói đã hủy." },
-        { "title": "Widget", "caption": "Bộ đếm ngược ngay trên Màn hình chính và Màn hình khóa." }
+        {
+          "title": "Radar",
+          "caption": "Chi tiêu hằng tháng, gói dùng thử gấp và các khoản sắp thu."
+        },
+        {
+          "title": "Quét hóa đơn",
+          "caption": "Trích xuất giá và ngày tháng thẳng từ ảnh chụp màn hình."
+        },
+        {
+          "title": "Hướng dẫn hủy",
+          "caption": "Chỉ dẫn từng bước kèm liên kết mở thẳng trang hủy."
+        },
+        {
+          "title": "Lịch",
+          "caption": "Nhận diện sớm những tuần có nhiều hóa đơn dồn lại."
+        },
+        {
+          "title": "Thống kê",
+          "caption": "Phân bổ theo danh mục và tiền tiết kiệm từ gói đã hủy."
+        },
+        {
+          "title": "Widget",
+          "caption": "Bộ đếm ngược ngay trên Màn hình chính và Màn hình khóa."
+        }
       ]
     },
     "pricing": {
@@ -523,7 +404,7 @@
           "description": "Để theo dõi mọi dịch vụ, hóa đơn và ngoại tệ không giới hạn.",
           "featuresLabel": "Mọi tính năng bản Miễn phí, cộng thêm:",
           "tag": "Trọn đời",
-          "ctaNote": "Hoặc $7.99/năm nếu bạn muốn. Gói Trọn đời hỗ trợ Family Sharing.",
+          "ctaNote": "Hoặc $10.00/năm nếu bạn muốn. Gói Trọn đời hỗ trợ Family Sharing.",
           "features": [
             "Không giới hạn gói đăng ký & dùng thử miễn phí",
             "Quét hóa đơn & ảnh chụp màn hình trên thiết bị không giới hạn",
@@ -536,42 +417,72 @@
     },
     "compare": {
       "eyebrow": "So sánh",
-      "title": "Kanso so với ứng dụng theo dõi liên kết ngân hàng",
-      "intro": "Cách Kanso khác với Rocket Money và các ứng dụng nhập tay như Bobby.",
-      "caption": "So sánh Kanso với ứng dụng theo dõi gói đăng ký liên kết ngân hàng và nhập tay",
+      "title": "SubWard so với ứng dụng theo dõi liên kết ngân hàng",
+      "intro": "Cách SubWard khác với Rocket Money và các ứng dụng nhập tay như Bobby.",
+      "caption": "So sánh SubWard với ứng dụng theo dõi gói đăng ký liên kết ngân hàng và nhập tay",
       "linkLabel": "Đọc bài so sánh chi tiết",
-      "columnNames": ["Kanso", "Ứng dụng liên kết ngân hàng"],
-      "columnNotes": ["", "VD: Rocket Money"],
+      "columnNames": [
+        "SubWard",
+        "Ứng dụng liên kết ngân hàng"
+      ],
+      "columnNotes": [
+        "",
+        "VD: Rocket Money"
+      ],
       "rows": [
-        { "label": "Yêu cầu đăng nhập ngân hàng", "cells": ["Không bao giờ hỏi", "Là cơ chế cốt lõi"] },
-        { "label": "Nhắc hết hạn dùng thử", "cells": ["Trước hạn 3 ngày, 24h & 2h", "Chủ yếu báo sau khi đã trừ tiền"] },
-        { "label": "Yêu cầu tài khoản", "cells": ["Không cần tài khoản", "Bắt buộc"] },
-        { "label": "Giá", "cells": ["Miễn phí, hoặc $14.99 một lần", "Thu phí hằng tháng"] }
+        {
+          "label": "Yêu cầu đăng nhập ngân hàng",
+          "cells": [
+            "Không bao giờ hỏi",
+            "Là cơ chế cốt lõi"
+          ]
+        },
+        {
+          "label": "Nhắc hết hạn dùng thử",
+          "cells": [
+            "Trước hạn 3 ngày, 24h & 2h",
+            "Chủ yếu báo sau khi đã trừ tiền"
+          ]
+        },
+        {
+          "label": "Yêu cầu tài khoản",
+          "cells": [
+            "Không cần tài khoản",
+            "Bắt buộc"
+          ]
+        },
+        {
+          "label": "Giá",
+          "cells": [
+            "Miễn phí, hoặc $14.99 một lần",
+            "Thu phí hằng tháng"
+          ]
+        }
       ]
     },
     "faq": {
-      "title": "Giải đáp câu hỏi về Kanso",
+      "title": "Giải đáp câu hỏi về SubWard",
       "intro": "Câu trả lời thẳng thắn về quyền riêng tư, nhắc dùng thử và hủy gói.",
       "items": [
         {
-          "q": "Kanso có kết nối với tài khoản ngân hàng của tôi không?",
-          "a": "Không. Kanso không bao giờ hỏi thông tin đăng nhập ngân hàng, số thẻ hay quyền truy cập Plaid. Bạn thêm gói đăng ký trong vài giây từ danh mục có sẵn hoặc quét ảnh chụp hóa đơn ngay trên iPhone."
+          "q": "SubWard có kết nối với tài khoản ngân hàng của tôi không?",
+          "a": "Không. SubWard không bao giờ hỏi thông tin đăng nhập ngân hàng, số thẻ hay quyền truy cập Plaid. Bạn thêm gói đăng ký trong vài giây từ danh mục có sẵn hoặc quét ảnh chụp hóa đơn ngay trên iPhone."
         },
         {
           "q": "Tính năng nhắc dùng thử miễn phí hoạt động thế nào?",
-          "a": "Apple và hầu hết dịch vụ yêu cầu hủy ít nhất 24 giờ trước khi thời gian dùng thử kết thúc. Kanso đặt thông báo cục bộ trước hạn chót 3 ngày, 24 giờ và 2 giờ để bạn có dư dả thời gian quyết định."
+          "a": "Apple và hầu hết dịch vụ yêu cầu hủy ít nhất 24 giờ trước khi thời gian dùng thử kết thúc. SubWard đặt thông báo cục bộ trước hạn chót 3 ngày, 24 giờ và 2 giờ để bạn có dư dả thời gian quyết định."
         },
         {
-          "q": "Kanso có tự động hủy gói đăng ký thay tôi được không?",
-          "a": "Không — và bất kỳ ứng dụng riêng tư nào không nắm giữ mật khẩu Apple ID hay ngân hàng của bạn đều không thể hủy hợp lệ thay bạn. Thay vào đó, Kanso cung cấp hướng dẫn hủy 1 chạm đã xác thực để mở thẳng Apple Subscriptions hoặc trang hủy của dịch vụ."
+          "q": "SubWard có tự động hủy gói đăng ký thay tôi được không?",
+          "a": "Không — và bất kỳ ứng dụng riêng tư nào không nắm giữ mật khẩu Apple ID hay ngân hàng của bạn đều không thể hủy hợp lệ thay bạn. Thay vào đó, SubWard cung cấp hướng dẫn hủy 1 chạm đã xác thực để mở thẳng Apple Subscriptions hoặc trang hủy của dịch vụ."
         },
         {
           "q": "Bản Miễn phí và bản Pro bao gồm những gì?",
-          "a": "Bản Miễn phí hỗ trợ tối đa 5 gói đăng ký hoặc dùng thử đang hoạt động (các mục đã hủy không bị tính vào giới hạn), đầy đủ nhắc nhở 3 mốc, toàn bộ hướng dẫn hủy và xuất CSV. Pro ($14.99 một lần hoặc $7.99/năm) mở khóa không giới hạn số lượng, quét hóa đơn không giới hạn, widget, thống kê chi tiết và sao lưu JSON."
+          "a": "Bản Miễn phí hỗ trợ tối đa 5 gói đăng ký hoặc dùng thử đang hoạt động (các mục đã hủy không bị tính vào giới hạn), đầy đủ nhắc nhở 3 mốc, toàn bộ hướng dẫn hủy và xuất CSV. Pro ($14.99 một lần hoặc $10.00/năm) mở khóa không giới hạn số lượng, quét hóa đơn không giới hạn, widget, thống kê chi tiết và sao lưu JSON."
         },
         {
-          "q": "Kanso hỗ trợ những loại tiền tệ nào?",
-          "a": "Kanso hỗ trợ hơn 20 loại tiền tệ gồm USD, EUR, GBP, JPY, KRW và VND, đồng thời tự động quy đổi tổng chi phí về đồng tiền gốc bạn chọn."
+          "q": "SubWard hỗ trợ những loại tiền tệ nào?",
+          "a": "SubWard hỗ trợ hơn 20 loại tiền tệ gồm USD, EUR, GBP, JPY, KRW và VND, đồng thời tự động quy đổi tổng chi phí về đồng tiền gốc bạn chọn."
         }
       ]
     },
@@ -581,5 +492,250 @@
       "secondaryLabel": "Xem bảng giá"
     },
     "schemaDescription": "Ứng dụng theo dõi gói đăng ký và dùng thử miễn phí riêng tư cho iPhone, không đăng nhập ngân hàng và Pro trả phí một lần."
+  },
+  "stillhum": {
+    "seo": {
+      "title": "StillHum: Tiếng ồn trắng & âm thanh ngủ ngoại tuyến",
+      "description": "Trộn 25 âm thanh ngủ ngoại tuyến (6 DSP thời gian thực + 19 bản thu stereo) trên iPhone. Không quảng cáo, EQ 3 băng tần, hẹn giờ giảm dần và Pro $14.99 mua một lần."
+    },
+    "hero": {
+      "title": "StillHum: Máy tạo tiếng ồn trắng & âm thanh ngủ ngoại tuyến",
+      "subtitle": "Kết hợp 6 bộ tạo tiếng ồn DSP thuần túy và 19 bản thu hiện trường stereo tích hợp sẵn. Không quảng cáo giữa đêm, không cần mạng, có gói Trọn đời trả một lần.",
+      "trust": [
+        "25 âm thanh ngoại tuyến",
+        "9 âm thanh cốt lõi $0",
+        "Pro trọn đời $14.99"
+      ]
+    },
+    "pain": {
+      "eyebrow": "Why StillHum",
+      "title": "Sleep apps should never wake you up",
+      "intro": "Built from real listener frustrations with ad-filled and subscription-locked white noise apps.",
+      "fixLabel": "With StillHum",
+      "items": [
+        {
+          "pain": "Ad-supported sleep apps blast loud pop-ups or stop playing when your screen locks.",
+          "fix": "Zero ads in every tier, native background audio, and smooth S-curve fade sleep timers."
+        },
+        {
+          "pain": "Short looped recordings click or repeat every 10 seconds, keeping light sleepers awake.",
+          "fix": "Real-time procedural DSP synthesis plus 100ms equal-power stereo crossfade buffers."
+        },
+        {
+          "pain": "Big sleep apps demand $50–$70/year subscriptions and an internet connection just to play rain.",
+          "fix": "100% offline on flights. Start with 9 core sounds at $0, or own all 25 sounds forever for $14.99."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "25 hybrid sounds tuned for uninterrupted rest",
+      "intro": "Real-time DSP math meets curated field acoustics, all inside one calm nocturnal studio.",
+      "items": [
+        {
+          "eyebrow": "Hybrid engine",
+          "tag": "",
+          "title": "6 procedural DSP + 19 bundled stereo recordings",
+          "body": "Synthesize pure White, Voss-McCartney Pink, Brown, Green, Box Fan, and Womb & Heartbeat audio in real time — or layer 19 bundled CC0/Public Domain field recordings completely offline.",
+          "points": [
+            "9 core sounds unlocked at $0 forever",
+            "15-second live Pro previews directly inside your mix",
+            "Works in Airplane Mode with zero downloads"
+          ]
+        },
+        {
+          "eyebrow": "Multi-layer mixer",
+          "tag": "Pro",
+          "title": "Blend up to 6 simultaneous channels",
+          "body": "Combine soft pink noise with distant rain on a roof and a quiet box fan. Save unlimited custom mixes for bedtime, deep focus, travel, or baby naps.",
+          "points": [
+            "Independent volume sliders per layer",
+            "4 single-layer presets included at $0",
+            "12 curated presets including Baby Nursery & Tinnitus Relief"
+          ]
+        },
+        {
+          "eyebrow": "Acoustic shaping",
+          "tag": "Pro",
+          "title": "Per-channel 3-band RBJ Biquad EQ",
+          "body": "Roll off harsh high frequencies or boost warm lows on every individual layer so your soundscape fits your ears and speaker.",
+          "points": [
+            "Low, Mid, and High tone sculpting per channel",
+            "Ideal for sensitive ears and tinnitus masking",
+            "Zero latency native Apple AVAudioEngine processing"
+          ]
+        },
+        {
+          "eyebrow": "Sleep reliability",
+          "tag": "",
+          "title": "Smooth fade timers & interruption safety",
+          "body": "Drift off with gentle S-curve or linear fade-in and fade-out envelopes. StillHum recovers automatically after phone calls and pauses safely if headphones unplug.",
+          "points": [
+            "Full sleep timer & fade curves included at $0",
+            "Lock Screen Now Playing & remote controls",
+            "Sleep session history log on-device"
+          ]
+        },
+        {
+          "eyebrow": "Quick access",
+          "tag": "Pro",
+          "title": "Home & Lock Screen Widgets + open backups",
+          "body": "Launch your favorite bedtime mix from your Home or Lock Screen in one tap, and back up your custom mixes anytime via portable JSON/CSV.",
+          "points": [
+            "Small & Medium Home widgets",
+            "Lock Screen circular & rectangular controls",
+            "Available in 23 languages with zero account required"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Screenshots",
+      "title": "Inside StillHum",
+      "intro": "Dark, eye-friendly screens designed for bedside use without glare.",
+      "items": [
+        {
+          "title": "Mixer",
+          "caption": "Layer up to 6 sounds with live waveform feedback."
+        },
+        {
+          "title": "25 Sounds",
+          "caption": "6 pure DSP generators and 19 offline field recordings."
+        },
+        {
+          "title": "3-Band EQ",
+          "caption": "Warm up harsh hiss per channel in real time."
+        },
+        {
+          "title": "Sleep Timer",
+          "caption": "Smooth S-curve fade-out and call recovery."
+        },
+        {
+          "title": "Presets",
+          "caption": "12 presets for deep sleep, focus, baby, and tinnitus."
+        },
+        {
+          "title": "Widgets",
+          "caption": "Start your bedtime mix from the Lock Screen."
+        }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "Calm sleep without a $70/year subscription",
+      "intro": "Start with 9 core sounds and smooth sleep timers at $0. Unlock everything once for $14.99.",
+      "note": "StillHum Pro Lifetime is a single in-app purchase with Family Sharing. Every sound works 100% offline forever.",
+      "plans": [
+        {
+          "name": "Starter",
+          "price": "$0",
+          "cadence": "forever",
+          "description": "Everything you need for calm, ad-free nightly sleep.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Open and press play — no sign-up required.",
+          "features": [
+            "9 core sounds (White, Pink, Brown, Rain, Fan & more)",
+            "15-second live previews of all Pro sounds",
+            "4 built-in presets & smooth fade-in/fade-out sleep timer",
+            "100% offline background audio playback",
+            "Zero ads, zero accounts, zero tracking"
+          ]
+        },
+        {
+          "name": "StillHum Pro",
+          "price": "$14.99",
+          "cadence": "one time, lifetime",
+          "description": "The complete 25-sound offline studio you own for good.",
+          "featuresLabel": "Everything in Starter, plus:",
+          "tag": "Lifetime",
+          "ctaNote": "Or $8.99/year (with 7-day free trial). Family Sharing included on Lifetime.",
+          "features": [
+            "All 25 sounds (6 pure DSP + 19 CC0 field recordings)",
+            "Mix up to 6 simultaneous channels",
+            "Per-channel 3-band RBJ Biquad Tone EQ",
+            "All 12 presets (Baby Nursery & Tinnitus Relief) & unlimited mixes",
+            "JSON/CSV backup & Home/Lock Screen Widgets"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Compare",
+      "title": "StillHum vs subscription sleep apps",
+      "intro": "Why we skipped accounts, streaming DRM, mid-night ads, and $70/year renewals.",
+      "caption": "StillHum compared with typical subscription and ad-supported white noise apps",
+      "linkLabel": "Read the full comparison",
+      "columnNames": [
+        "StillHum",
+        "Subscription sleep apps"
+      ],
+      "columnNotes": [
+        "",
+        "e.g. Calm, BetterSleep"
+      ],
+      "rows": [
+        {
+          "label": "Works 100% offline",
+          "cells": [
+            "All 25 sounds bundled",
+            "Requires downloads or login"
+          ]
+        },
+        {
+          "label": "Ads or audio interruptions",
+          "cells": [
+            "None, ever",
+            "Ads in free tiers / upsells"
+          ]
+        },
+        {
+          "label": "Account required",
+          "cells": [
+            "No account",
+            "Usually required"
+          ]
+        },
+        {
+          "label": "Price",
+          "cells": [
+            "$0 starter, $14.99 once ($8.99/yr)",
+            "$40–$70 per year"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "title": "StillHum questions, answered",
+      "intro": "Straight answers about offline audio, DSP synthesis, and pricing.",
+      "items": [
+        {
+          "q": "Does StillHum work 100% offline on flights?",
+          "a": "Yes. All 25 sounds — 6 real-time procedural DSP generators and 19 bundled stereo field recordings — live directly inside the app with zero streaming, zero cloud license checks, and zero accounts."
+        },
+        {
+          "q": "Will StillHum ever play mid-night ads or audio interruptions?",
+          "a": "Never. StillHum has zero ads in both the Starter and Pro versions, and handles background playback, phone-call recovery, and headphone-unplug safety pause cleanly."
+        },
+        {
+          "q": "What is included in Starter vs StillHum Pro?",
+          "a": "Starter ($0 forever) includes 9 core sounds, 15-second live Pro previews, 4 built-in presets, and smooth sleep timers. StillHum Pro ($14.99 Lifetime with Family Sharing, or $8.99/year with 7-day trial) unlocks all 25 sounds, 6-channel mixing, 3-band EQ, all 12 presets, unlimited custom mixes, backup, and Widgets."
+        },
+        {
+          "q": "Are there audible loop seams in the rain or ocean tracks?",
+          "a": "No. Procedural sounds are synthesized continuously in real time via AVAudioSourceNode, and all 19 CC0/Public Domain field recordings use 100ms equal-power stereo crossfade buffers."
+        },
+        {
+          "q": "Does StillHum collect audio, microphone, or personal data?",
+          "a": "No. StillHum requests zero microphone, camera, or location permissions and runs with zero third-party analytics SDKs."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Ngủ ngon trọn đêm không lo quảng cáo",
+      "body": "Bắt đầu với 9 âm thanh ngoại tuyến $0, nghe thử âm thanh Pro 15 giây trực tiếp hoặc mở khóa cả 25 âm thanh một lần với $14.99.",
+      "secondaryLabel": "Xem bảng giá"
+    },
+    "schemaDescription": "100% offline hybrid white noise and sleep soundscape mixer for iPhone with 25 sounds, 3-band EQ, and pay-once Lifetime Pro."
   }
 }

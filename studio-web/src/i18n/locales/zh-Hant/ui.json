@@ -2,7 +2,7 @@
   "meta": {
     "defaultTitle": "HelpfulBench — 寧靜、重視隱私的一次買斷 iOS App",
     "titleTemplate": "%s | HelpfulBench",
-    "description": "HelpfulBench 打造寧靜、重視隱私的 iPhone App：PulseLog、ClosetCraft 與 Kanso。無廣告、免帳號、資料僅存於裝置本機，且只需付費一次。"
+    "description": "HelpfulBench 打造寧靜、重視隱私的 iPhone App：PulseLog、StillHum 與 SubWard。無廣告、免帳號、資料僅存於裝置本機，且只需付費一次。"
   },
   "nav": {
     "apps": "App 產品",
@@ -104,10 +104,9 @@
     "accentLabel": "強調色 {accent}",
     "categoryLabels": {
       "Health": "健康",
-      "Lifestyle": "生活風格",
       "Finance": "財經",
       "Money": "理財",
-      "Style": "穿搭風格"
+      "Sleep": "睡眠"
     }
   },
   "footer": {
@@ -121,9 +120,9 @@
     "allTools": "所有工具",
     "allComparisons": "所有比較",
     "compareLinks": {
-      "kanso": "Bobby 與 Rocket Money 替代方案",
+      "subward": "Bobby 與 Rocket Money 替代方案",
       "pulselog": "PulseLog 與雲端健康 App 比較",
-      "closetcraft": "ClosetCraft 與訂閱制衣櫥 App 比較"
+      "stillhum": "StillHum vs. subscription white noise apps"
     },
     "copyright": "© 2026 HelpfulBench。獨立營運且自給自足。",
     "noTrackers": "本網站不使用任何追蹤器或第三方 Cookie。"
@@ -153,18 +152,18 @@
       "tagline": "幾秒內記錄血壓數值，呈現醫師一目了然的趨勢報告。",
       "description": "記錄量測數值、加上備註，並匯出整潔的就診 PDF 報告。所有資料皆儲存在您的 iPhone 本機，絕不上傳伺服器。"
     },
-    "closetcraft": {
-      "category": "生活風格",
-      "short": "數位衣櫥與穿搭規劃",
-      "tagline": "把衣櫃裡的現有衣物，搭配出真正會穿出門的造型。",
-      "description": "整理您的衣櫥單品、建立穿搭造型，並重新發掘被遺忘的衣物。您的衣櫥始終保有完全隱私。"
-    },
-    "kanso": {
+    "subward": {
       "category": "財經",
       "short": "訂閱與免費試用追蹤器",
       "tagline": "在扣款前及早攔截每一筆自動續訂與免費試用。",
       "description": "手動新增訂閱項目、在每次續訂前收到提醒，並查看取消後省下的金額。完全無須登入銀行帳號。",
       "highlightLabel": "追蹤省下金額"
+    },
+    "stillhum": {
+      "category": "健康",
+      "short": "程式即時合成白噪音與助眠音效",
+      "tagline": "無須任何權限要求，在裝置端即時合成無接縫的助眠聲景。",
+      "description": "在記憶體（RAM）中混音程式生成的白噪音、粉紅噪音、棕噪音、綠噪音以及雨聲、海浪與風扇聲，並搭配柔順淡出的睡眠計時器。"
     }
   },
   "toolsMeta": {
@@ -180,15 +179,15 @@
       "title": "免費試用到期日計算機",
       "body": "找出免費試用轉為付費的確切日期，以及最晚該何時取消。"
     },
-    "cost-per-wear-calculator": {
-      "title": "單次穿搭成本計算機",
-      "body": "算出哪些衣服真正值得留在您的衣櫥裡。"
+    "white-noise-mixer": {
+      "title": "White, pink & brown noise generator",
+      "body": "Compare real-time procedural noise colors in your browser with a sleep fade timer."
     }
   },
   "home": {
     "seo": {
       "title": "HelpfulBench：寧靜、重視隱私的一次買斷 iOS App",
-      "description": "HelpfulBench 打造寧靜、重視隱私的 iPhone App：PulseLog、ClosetCraft 與 Kanso。無廣告、免帳號、資料留於裝置本機，只需付費一次。"
+      "description": "HelpfulBench 打造寧靜、重視隱私的 iPhone App：PulseLog、StillHum 與 SubWard。無廣告、免帳號、資料留於裝置本機，只需付費一次。"
     },
     "heroBadge": "獨立 iOS 開發工作室",
     "heroTitle": "寧靜、重視隱私且尊重您的 App",
@@ -209,17 +208,29 @@
         {
           "title": "從設計落實隱私",
           "body": "您的紀錄都儲存在自己的 iPhone 中。無須建立帳號，我們也沒有任何伺服器能接觸到您的資料。",
-          "points": ["免註冊、免電子郵件", "無分析工具或追蹤器", "可選用 Face ID 鎖定"]
+          "points": [
+            "免註冊、免電子郵件",
+            "無分析工具或追蹤器",
+            "可選用 Face ID 鎖定"
+          ]
         },
         {
           "title": "一次買斷",
           "body": "App Store 上的單一誠實價格。提供免費入門版本與終身 Pro 選項，並包含後續所有更新。",
-          "points": ["包含 Family Sharing", "終身免費更新", "絕不強迫訂閱"]
+          "points": [
+            "包含 Family Sharing",
+            "終身免費更新",
+            "絕不強迫訂閱"
+          ]
         },
         {
           "title": "為真實問題而生",
           "body": "每款 App 都源自我們研究數千則使用者評論後發現的日常痛點，並始終專注於解決該問題。",
-          "points": ["幾秒內完成記錄", "支援完整離線使用", "隨時匯出您的資料"]
+          "points": [
+            "幾秒內完成記錄",
+            "支援完整離線使用",
+            "隨時匯出您的資料"
+          ]
         }
       ]
     },
@@ -237,8 +248,8 @@
   },
   "appsPage": {
     "seo": {
-      "title": "我們的 iPhone App — PulseLog、ClosetCraft 與 Kanso",
-      "description": "探索 HelpfulBench 打造的寧靜私密 iPhone App：PulseLog 血壓日誌、ClosetCraft 數位衣櫥，以及 Kanso 訂閱與免費試用追蹤器。"
+      "title": "我們的 iPhone App — PulseLog、StillHum 與 SubWard",
+      "description": "探索 HelpfulBench 打造的寧靜私密 iPhone App：PulseLog 血壓日誌、StillHum 數位衣櫥，以及 SubWard 訂閱與免費試用追蹤器。"
     },
     "eyebrow": "iPhone App",
     "title": "三款專注實用的 App，無廣告也免帳號",
@@ -257,7 +268,11 @@
     "eyebrow": "免費工具",
     "title": "直接在瀏覽器執行的實用計算機",
     "intro": "免註冊、無需輸入電子郵件，您輸入的任何資料都不會被儲存或傳送至任何伺服器。",
-    "badges": ["100% 免費", "免註冊", "於瀏覽器離線運作"],
+    "badges": [
+      "100% 免費",
+      "免註冊",
+      "於瀏覽器離線運作"
+    ],
     "ctaTitle": "想把這些工具帶在身邊嗎？",
     "ctaBody": "我們的 iPhone App 提供到期提醒、離線記錄與整潔匯出功能，同樣零廣告且免帳號。",
     "ctaSecondary": "查看所有 App"
@@ -265,7 +280,7 @@
   "comparePage": {
     "seo": {
       "title": "App 比較指南 — 無聯盟行銷偏見的誠實評比",
-      "description": "PulseLog、ClosetCraft 與 Kanso 對比雲端健康 App、訂閱制衣櫥與需綁定銀行的訂閱追蹤服務。"
+      "description": "PulseLog、StillHum 與 SubWard 對比雲端健康 App、訂閱制衣櫥與需綁定銀行的訂閱追蹤服務。"
     },
     "eyebrow": "比較指南",
     "title": "誠實比較，包含什麼情況下不建議選我們",
@@ -348,10 +363,10 @@
     },
     "eyebrow": "媒體資料包",
     "title": "新聞與媒體資源",
-    "introPrefix": "記者、電子報編輯與評測者報導 PulseLog、ClosetCraft 與 Kanso 所需的一切資訊都在這裡。如需 App Store 兌換碼或高解析度截圖，請寄信至",
+    "introPrefix": "記者、電子報編輯與評測者報導 PulseLog、StillHum 與 SubWard 所需的一切資訊都在這裡。如需 App Store 兌換碼或高解析度截圖，請寄信至",
     "introSuffix": "。",
     "boilerplateTitle": "工作室簡介",
-    "boilerplateBody": "HelpfulBench 是一間獨立且自給自足的 iOS App 工作室，致力於打造零廣告、免強制註冊帳號且資料 100% 儲存於裝置本機的寧靜日常工具。旗下產品包括 PulseLog（血壓日誌）、ClosetCraft（私密數位衣櫥與穿搭規劃）以及 Kanso（訂閱與免費試用追蹤器）。每款 App 皆提供實用的免費版，並搭配支援 Family Sharing 的一次買斷終身 Pro 升級方案。",
+    "boilerplateBody": "HelpfulBench 是一間獨立且自給自足的 iOS App 工作室，致力於打造零廣告、免強制註冊帳號且資料 100% 儲存於裝置本機的寧靜日常工具。旗下產品包括 PulseLog（血壓日誌）、StillHum（私密數位衣櫥與穿搭規劃）以及 SubWard（訂閱與免費試用追蹤器）。每款 App 皆提供實用的免費版，並搭配支援 Family Sharing 的一次買斷終身 Pro 升級方案。",
     "factsTitle": "App 規格一覽表",
     "tableHeaders": {
       "app": "App",
@@ -373,7 +388,11 @@
     "eyebrow": "隱私權",
     "title": "HelpfulBench 隱私權政策",
     "intro": "我們的商業模式很單純：我們販售直覺實用的 iOS App，而不是販售您的個人資料或廣告曝光。",
-    "badges": ["無廣告 SDK", "本網站無追蹤 Cookie", "App 資料僅留於您的 iPhone"],
+    "badges": [
+      "無廣告 SDK",
+      "本網站無追蹤 Cookie",
+      "App 資料僅留於您的 iPhone"
+    ],
     "sections": [
       {
         "title": "本網站與瀏覽器工具",
@@ -399,11 +418,36 @@
   "toolWidgets": {
     "bloodPressure": {
       "cats": {
-        "normal": { "label": "正常", "sys": "低於 120", "join": "且", "dia": "低於 80" },
-        "elevated": { "label": "血壓偏高", "sys": "120–129", "join": "且", "dia": "低於 80" },
-        "stage1": { "label": "高血壓：第 1 期", "sys": "130–139", "join": "或", "dia": "80–89" },
-        "stage2": { "label": "高血壓：第 2 期", "sys": "140 以上", "join": "或", "dia": "90 以上" },
-        "crisis": { "label": "重度（危象範圍）", "sys": "高於 180", "join": "且／或", "dia": "高於 120" }
+        "normal": {
+          "label": "正常",
+          "sys": "低於 120",
+          "join": "且",
+          "dia": "低於 80"
+        },
+        "elevated": {
+          "label": "血壓偏高",
+          "sys": "120–129",
+          "join": "且",
+          "dia": "低於 80"
+        },
+        "stage1": {
+          "label": "高血壓：第 1 期",
+          "sys": "130–139",
+          "join": "或",
+          "dia": "80–89"
+        },
+        "stage2": {
+          "label": "高血壓：第 2 期",
+          "sys": "140 以上",
+          "join": "或",
+          "dia": "90 以上"
+        },
+        "crisis": {
+          "label": "重度（危象範圍）",
+          "sys": "高於 180",
+          "join": "且／或",
+          "dia": "高於 120"
+        }
       },
       "chartAria": "在血壓分級圖表上標示 {sys}/{dia} mmHg",
       "chartAriaDefault": "血壓分級圖表",
@@ -440,8 +484,24 @@
         "quarterly": "每 3 個月",
         "yearly": "每年"
       },
-      "quickAdd": ["影音串流", "音樂", "雲端空間", "新聞", "健身", "VPN", "遊戲", "食材訂閱盒"],
-      "examples": ["影音串流", "音樂", "雲端空間", "新聞 App", "健身 App", "修圖軟體"],
+      "quickAdd": [
+        "影音串流",
+        "音樂",
+        "雲端空間",
+        "新聞",
+        "健身",
+        "VPN",
+        "遊戲",
+        "食材訂閱盒"
+      ],
+      "examples": [
+        "影音串流",
+        "音樂",
+        "雲端空間",
+        "新聞 App",
+        "健身 App",
+        "修圖軟體"
+      ],
       "colService": "服務名稱",
       "colPrice": "金額",
       "colBilled": "計費週期",
@@ -537,44 +597,6 @@
       "insightIphoneKeep": "在 iPhone 上立即取消免費試用後，通常仍可繼續使用至試用期結束——實際請以取消確認畫面為準。",
       "insightAvoidCharge": "在 {cancelBy} 前取消，即可避免自動扣款 {amount}。",
       "insightEnterPrice": "在上方輸入試用後的方案價格，即可查看忘記取消的費用。"
-    },
-    "costPerWear": {
-      "examples": ["羊毛大衣", "派對上衣", "日常運動鞋"],
-      "colItem": "單品",
-      "colPricePaid": "購入價格",
-      "colWearsMonth": "每月穿著次數",
-      "colYearsKept": "持有年數",
-      "itemFallback": "單品 {index}",
-      "itemNameAria": "單品 {index} 名稱",
-      "itemPlaceholder": "例如：牛仔外套",
-      "removeAria": "移除 {name}",
-      "priceAria": "{name} 購入價格",
-      "wearsAria": "{name} 每月穿著次數",
-      "yearsAria": "{name} 持有年數",
-      "mobileHint": "價格 · 每月次數 · 持有年數",
-      "addButton": "新增單品",
-      "resetExample": "重設範例",
-      "tip": "小提示：多新增幾件衣物即可互相比較。點選任一列查看詳細結果。",
-      "thisItem": "此單品",
-      "itemCosts": "{name} 的平均成本",
-      "perWearUnit": "每次穿著",
-      "wearsSummarySingle": "以 {price} 購入，{years} 年共穿 {wears} 次",
-      "wearsSummaryPlural": "以 {price} 購入，{years} 年共穿 {wears} 次",
-      "comparedLabel": "比較結果，依單次穿搭成本由低到高排列",
-      "unnamed": "未命名",
-      "emptyLabel": "單次穿搭成本",
-      "emptyHint": "請輸入價格與穿著頻率。",
-      "mobileSummary": "{name}：每次 {cpw}",
-      "mobileItemFallback": "單品",
-      "headlineEmpty": "在上方新增一件衣物，查看它的單次穿搭成本。",
-      "headlineResult": "您的「{name}」每次穿出門的成本約為 {cpw}。",
-      "headlineItemFallback": "單品",
-      "insightDropBelow1Single": "再穿 {count} 次，單次穿搭成本就會降到 $1 以下。",
-      "insightDropBelow1Plural": "再穿 {count} 次，單次穿搭成本就會降到 $1 以下。",
-      "insightMatchBest": "若要達到「{bestName}」每次 {bestCpw} 的水準，這件衣物總共需要穿 {need} 次。",
-      "insightBestFallback": "最划算的單品",
-      "insightDoubleYears": "若能保留 {yearsDouble} 年而非 {years} 年，單次穿搭成本將減半至 {halfCpw}。",
-      "insightIgnoreCare": "此計算未計入洗護與修補費用。您可將相關花費加入價格中，獲得更完整的估算。"
     }
   }
 }

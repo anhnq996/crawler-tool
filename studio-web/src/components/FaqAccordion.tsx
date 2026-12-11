@@ -54,7 +54,7 @@ export default function FaqAccordion({ items, title, intro, withSchema = true, f
             const panelId = `${baseId}-panel-${idx}`
             return (
               <div key={item.q} className="border-b border-line transition-colors duration-200">
-                <h3 className="m-0">
+                <h3 id={`${baseId}-q-${idx}`} className="m-0">
                   <button
                     type="button"
                     aria-expanded={isOpen}

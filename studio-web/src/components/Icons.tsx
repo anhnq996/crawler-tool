@@ -113,6 +113,11 @@ export const CalendarIcon = (p: P) => (
     <path d="M9.5 14.5l1.8 1.8 3.2-3.3" />
   </svg>
 )
+export const SoundWaveIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M4 12v0M8 8v8M12 5v14M16 8v8M20 12v0" strokeWidth={2} />
+  </svg>
+)
 export const ShirtIcon = (p: P) => (
   <svg {...base(p)}>
     <path d="M9 3.5L4 6l1.5 4.5L8 9.8V20.5h8V9.8l2.5.7L20 6l-5-2.5c-.4 1.4-1.6 2.4-3 2.4s-2.6-1-3-2.4z" />

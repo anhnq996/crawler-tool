@@ -2,7 +2,7 @@
   "meta": {
     "defaultTitle": "HelpfulBench — Ruhige, private iOS-Apps mit Einmalkauf",
     "titleTemplate": "%s | HelpfulBench",
-    "description": "HelpfulBench entwickelt ruhige, private iPhone-Apps: PulseLog, ClosetCraft und Kanso. Ohne Werbung, ohne Konto – deine Daten bleiben auf deinem Gerät und du zahlst nur einmal."
+    "description": "HelpfulBench entwickelt ruhige, private iPhone-Apps: PulseLog, StillHum und SubWard. Ohne Werbung, ohne Konto – deine Daten bleiben auf deinem Gerät und du zahlst nur einmal."
   },
   "nav": {
     "apps": "Apps",
@@ -104,10 +104,9 @@
     "accentLabel": "Akzent {accent}",
     "categoryLabels": {
       "Health": "Gesundheit",
-      "Lifestyle": "Lifestyle",
       "Finance": "Finanzen",
       "Money": "Geld",
-      "Style": "Stil"
+      "Sleep": "Schlaf"
     }
   },
   "footer": {
@@ -121,9 +120,9 @@
     "allTools": "Alle Tools",
     "allComparisons": "Alle Vergleiche",
     "compareLinks": {
-      "kanso": "Bobby & Rocket Money Alternative",
+      "subward": "Bobby & Rocket Money Alternative",
       "pulselog": "PulseLog vs. Cloud-Gesundheits-Apps",
-      "closetcraft": "ClosetCraft vs. Abo-Kleiderschrank-Apps"
+      "stillhum": "StillHum vs. subscription white noise apps"
     },
     "copyright": "© 2026 HelpfulBench. Unabhängig und eigenfinanziert.",
     "noTrackers": "Diese Website verwendet weder Tracker noch Drittanbieter-Cookies."
@@ -153,18 +152,18 @@
       "tagline": "Erfasse Blutdruckwerte in Sekunden und erkenne Trends, die dein Arzt sofort versteht.",
       "description": "Speichere Messwerte, ergänze Notizen und exportiere ein übersichtliches PDF für deinen Arzttermin. Alles bleibt auf deinem iPhone – niemals auf einem Server."
     },
-    "closetcraft": {
-      "category": "Lifestyle",
-      "short": "Digitaler Kleiderschrank & Outfit-Planer",
-      "tagline": "Mach aus der Kleidung, die du bereits besitzt, Outfits, die du wirklich trägst.",
-      "description": "Katalogisiere deine Garderobe, stelle Looks zusammen und entdecke vergessene Stücke neu. Dein Kleiderschrank bleibt privat."
-    },
-    "kanso": {
+    "subward": {
       "category": "Finanzen",
       "short": "Abo- & Probeabo-Tracker",
       "tagline": "Erwische jede Verlängerung und jedes Probeabo, bevor du dafür bezahlst.",
       "description": "Füge Abos manuell hinzu, lass dich vor jeder Verlängerung erinnern und sieh, wie viel du durch Kündigungen sparst. Kein Bank-Login nötig.",
       "highlightLabel": "Ersparnis im Blick"
+    },
+    "stillhum": {
+      "category": "Gesundheit",
+      "short": "Prozedurales Weißes Rauschen & Schlafklänge",
+      "tagline": "Erzeuge nahtlose Schlafgeräusche in Echtzeit lokal auf dem Gerät – ganz ohne Berechtigungen.",
+      "description": "Mische prozedurale Generatoren für Weißes, Rosa, Braunes und Grünes Rauschen sowie Regen, Meer und Ventilator direkt im RAM mit sanften Schlaf-Timern."
     }
   },
   "toolsMeta": {
@@ -180,15 +179,15 @@
       "title": "Probeabo-Enddatum-Rechner",
       "body": "Finde den genauen Tag heraus, an dem ein Probeabo kostenpflichtig wird – und bis wann du kündigen musst."
     },
-    "cost-per-wear-calculator": {
-      "title": "Kosten-pro-Tragen-Rechner",
-      "body": "Berechne, welche Kleidungsstücke ihren Platz in deinem Schrank wirklich verdienen."
+    "white-noise-mixer": {
+      "title": "White, pink & brown noise generator",
+      "body": "Compare real-time procedural noise colors in your browser with a sleep fade timer."
     }
   },
   "home": {
     "seo": {
       "title": "HelpfulBench: Ruhige, private iOS-Apps mit Einmalkauf",
-      "description": "HelpfulBench entwickelt ruhige, private iPhone-Apps: PulseLog, ClosetCraft und Kanso. Ohne Werbung, ohne Konto – deine Daten bleiben auf deinem Gerät und du zahlst nur einmal."
+      "description": "HelpfulBench entwickelt ruhige, private iPhone-Apps: PulseLog, StillHum und SubWard. Ohne Werbung, ohne Konto – deine Daten bleiben auf deinem Gerät und du zahlst nur einmal."
     },
     "heroBadge": "Ein unabhängiges iOS-Studio",
     "heroTitle": "Ruhige, private Apps, die dich respektieren",
@@ -209,17 +208,29 @@
         {
           "title": "Von Grund auf privat",
           "body": "Deine Einträge bleiben auf deinem iPhone. Du musst kein Konto anlegen und kein Server von uns sieht jemals deine Daten.",
-          "points": ["Keine Anmeldung oder E-Mail", "Keine Analysen oder Tracker", "Optionale Face ID-Sperre"]
+          "points": [
+            "Keine Anmeldung oder E-Mail",
+            "Keine Analysen oder Tracker",
+            "Optionale Face ID-Sperre"
+          ]
         },
         {
           "title": "Einmal zahlen",
           "body": "Ein fairer Preis im App Store. Jedes Update ist inklusive – mit kostenlosen Basisversionen und lebenslanger Pro-Option.",
-          "points": ["Inklusive Family Sharing", "Kostenlose Updates für immer", "Keine aufgezwungenen Abos"]
+          "points": [
+            "Inklusive Family Sharing",
+            "Kostenlose Updates für immer",
+            "Keine aufgezwungenen Abos"
+          ]
         },
         {
           "title": "Für echte Probleme gemacht",
           "body": "Jede App beginnt mit einem Alltagsärgernis, das wir in tausenden Nutzerbewertungen untersucht haben – und konzentriert sich genau darauf.",
-          "points": ["Einträge in Sekunden erfassen", "Vollständig offline nutzbar", "Daten jederzeit exportieren"]
+          "points": [
+            "Einträge in Sekunden erfassen",
+            "Vollständig offline nutzbar",
+            "Daten jederzeit exportieren"
+          ]
         }
       ]
     },
@@ -237,8 +248,8 @@
   },
   "appsPage": {
     "seo": {
-      "title": "Unsere iPhone-Apps — PulseLog, ClosetCraft & Kanso",
-      "description": "Entdecke alle ruhigen, privaten iPhone-Apps von HelpfulBench: das Blutdruck-Tagebuch PulseLog, den digitalen Kleiderschrank ClosetCraft und den Abo- & Probeabo-Tracker Kanso."
+      "title": "Unsere iPhone-Apps — PulseLog, StillHum & SubWard",
+      "description": "Entdecke alle ruhigen, privaten iPhone-Apps von HelpfulBench: das Blutdruck-Tagebuch PulseLog, den digitalen Kleiderschrank StillHum und den Abo- & Probeabo-Tracker SubWard."
     },
     "eyebrow": "iPhone-Apps",
     "title": "Drei fokussierte Apps – ohne Werbung und ohne Konto",
@@ -257,7 +268,11 @@
     "eyebrow": "Kostenlose Tools",
     "title": "Praktische Rechner direkt in deinem Browser",
     "intro": "Keine Anmeldung, keine E-Mail-Abfrage – und nichts von dem, was du eingibst, wird gespeichert oder an einen Server gesendet.",
-    "badges": ["100 % kostenlos", "Keine Anmeldung", "Läuft offline im Browser"],
+    "badges": [
+      "100 % kostenlos",
+      "Keine Anmeldung",
+      "Läuft offline im Browser"
+    ],
     "ctaTitle": "Du möchtest diese Tools für unterwegs?",
     "ctaBody": "Unsere iPhone-Apps bringen Erinnerungen, Offline-Protokolle und saubere Exporte – ganz ohne Werbung und ohne Konto.",
     "ctaSecondary": "Alle Apps ansehen"
@@ -265,7 +280,7 @@
   "comparePage": {
     "seo": {
       "title": "App-Vergleiche — Ehrliche Ratgeber ohne Affiliate-Verzerrung",
-      "description": "Direkte Vergleiche von PulseLog, ClosetCraft und Kanso mit Cloud-Gesundheits-Apps, Abo-Kleiderschränken und bankverknüpften Trackern."
+      "description": "Direkte Vergleiche von PulseLog, StillHum und SubWard mit Cloud-Gesundheits-Apps, Abo-Kleiderschränken und bankverknüpften Trackern."
     },
     "eyebrow": "Vergleich",
     "title": "Ehrliche Vergleiche – auch wann du uns nicht wählen solltest",
@@ -277,7 +292,7 @@
   "blogPage": {
     "seo": {
       "title": "Blog — Gedanken zu Gesundheit, Geld & weniger Besitz",
-      "description": "Praxisnahe, ruhige Ratgeber von HelpfulBench: Blutdruck richtig messen, vergessene Abos aufspüren und eine Capsule Wardrobe aufbauen."
+      "description": "Praxisnahe, ruhige Ratgeber von HelpfulBench: Blutdruck richtig messen, vergessene Abos aufspüren und eine better sleep soundscapes aufbauen."
     },
     "eyebrow": "Blog",
     "title": "Ratgeber & ruhige Ideen",
@@ -348,10 +363,10 @@
     },
     "eyebrow": "Presse-Kit",
     "title": "Presse- & Medienressourcen",
-    "introPrefix": "Alles, was Journalisten, Newsletter und Tester für Berichte über PulseLog, ClosetCraft und Kanso brauchen. Schreib an",
+    "introPrefix": "Alles, was Journalisten, Newsletter und Tester für Berichte über PulseLog, StillHum und SubWard brauchen. Schreib an",
     "introSuffix": "für App Store-Promo-Codes oder Screenshots.",
     "boilerplateTitle": "Studio-Kurzporträt",
-    "boilerplateBody": "HelpfulBench ist ein unabhängiges, eigenfinanziertes iOS-App-Studio für ruhige Alltagshelfer ohne Werbung, ohne Kontozwang und mit 100 % lokaler Datenspeicherung. Zum Portfolio gehören PulseLog (Blutdruck-Tagebuch), ClosetCraft (privater digitaler Kleiderschrank & Outfit-Planer) und Kanso (Abo- & Probeabo-Tracker). Jede App bietet eine praxistaugliche Gratis-Version sowie ein einmaliges Pro-Upgrade auf Lebenszeit mit Family Sharing.",
+    "boilerplateBody": "HelpfulBench ist ein unabhängiges, eigenfinanziertes iOS-App-Studio für ruhige Alltagshelfer ohne Werbung, ohne Kontozwang und mit 100 % lokaler Datenspeicherung. Zum Portfolio gehören PulseLog (Blutdruck-Tagebuch), StillHum (privater digitaler Kleiderschrank & Outfit-Planer) und SubWard (Abo- & Probeabo-Tracker). Jede App bietet eine praxistaugliche Gratis-Version sowie ein einmaliges Pro-Upgrade auf Lebenszeit mit Family Sharing.",
     "factsTitle": "App-Datenblatt",
     "tableHeaders": {
       "app": "App",
@@ -373,7 +388,11 @@
     "eyebrow": "Datenschutz",
     "title": "HelpfulBench Datenschutzerklärung",
     "intro": "Unser Geschäftsmodell ist einfach: Wir verkaufen klare iOS-Apps – keine persönlichen Daten und keine Werbeeinblendungen.",
-    "badges": ["Keine Werbe-SDKs", "Keine Tracking-Cookies auf dieser Website", "App-Einträge bleiben auf deinem iPhone"],
+    "badges": [
+      "Keine Werbe-SDKs",
+      "Keine Tracking-Cookies auf dieser Website",
+      "App-Einträge bleiben auf deinem iPhone"
+    ],
     "sections": [
       {
         "title": "Diese Website & Browser-Tools",
@@ -399,11 +418,36 @@
   "toolWidgets": {
     "bloodPressure": {
       "cats": {
-        "normal": { "label": "Normal", "sys": "Unter 120", "join": "und", "dia": "Unter 80" },
-        "elevated": { "label": "Erhöht", "sys": "120–129", "join": "und", "dia": "Unter 80" },
-        "stage1": { "label": "Bluthochdruck: Stufe 1", "sys": "130–139", "join": "oder", "dia": "80–89" },
-        "stage2": { "label": "Bluthochdruck: Stufe 2", "sys": "140 oder höher", "join": "oder", "dia": "90 oder höher" },
-        "crisis": { "label": "Schwer (Krise)", "sys": "Über 180", "join": "und/oder", "dia": "Über 120" }
+        "normal": {
+          "label": "Normal",
+          "sys": "Unter 120",
+          "join": "und",
+          "dia": "Unter 80"
+        },
+        "elevated": {
+          "label": "Erhöht",
+          "sys": "120–129",
+          "join": "und",
+          "dia": "Unter 80"
+        },
+        "stage1": {
+          "label": "Bluthochdruck: Stufe 1",
+          "sys": "130–139",
+          "join": "oder",
+          "dia": "80–89"
+        },
+        "stage2": {
+          "label": "Bluthochdruck: Stufe 2",
+          "sys": "140 oder höher",
+          "join": "oder",
+          "dia": "90 oder höher"
+        },
+        "crisis": {
+          "label": "Schwer (Krise)",
+          "sys": "Über 180",
+          "join": "und/oder",
+          "dia": "Über 120"
+        }
       },
       "chartAria": "Diagramm mit {sys}/{dia} mmHg im Vergleich zu den Blutdruck-Kategorien",
       "chartAriaDefault": "Blutdruck-Kategorien-Diagramm",
@@ -440,8 +484,24 @@
         "quarterly": "Alle 3 Monate",
         "yearly": "Jährlich"
       },
-      "quickAdd": ["Video-Streaming", "Musik", "Cloud-Speicher", "Nachrichten", "Fitness", "VPN", "Gaming", "Kochbox"],
-      "examples": ["Video-Streaming", "Musik", "Cloud-Speicher", "Nachrichten-App", "Fitness-App", "Foto-Editor"],
+      "quickAdd": [
+        "Video-Streaming",
+        "Musik",
+        "Cloud-Speicher",
+        "Nachrichten",
+        "Fitness",
+        "VPN",
+        "Gaming",
+        "Kochbox"
+      ],
+      "examples": [
+        "Video-Streaming",
+        "Musik",
+        "Cloud-Speicher",
+        "Nachrichten-App",
+        "Fitness-App",
+        "Foto-Editor"
+      ],
       "colService": "Dienst",
       "colPrice": "Preis",
       "colBilled": "Abrechnung",
@@ -537,44 +597,6 @@
       "insightIphoneKeep": "Auf dem iPhone bleibt der Zugriff nach sofortiger Kündigung meist bis zum Enddatum bestehen – prüfe den Bestätigungsbildschirm.",
       "insightAvoidCharge": "Wenn du vor dem {cancelBy} kündigst, vermeidest du eine automatische Abbuchung von {amount}.",
       "insightEnterPrice": "Gib oben den Preis nach der Testphase ein, um zu sehen, was Vergessen kosten würde."
-    },
-    "costPerWear": {
-      "examples": ["Wollmantel", "Party-Top", "Alltags-Sneaker"],
-      "colItem": "Kleidungsstück",
-      "colPricePaid": "Kaufpreis",
-      "colWearsMonth": "Tragen / Monat",
-      "colYearsKept": "Nutzungsdauer (Jahre)",
-      "itemFallback": "Teil {index}",
-      "itemNameAria": "Name von Teil {index}",
-      "itemPlaceholder": "z. B. Jeansjacke",
-      "removeAria": "{name} entfernen",
-      "priceAria": "Kaufpreis für {name}",
-      "wearsAria": "Tragehäufigkeit pro Monat für {name}",
-      "yearsAria": "Nutzungsdauer in Jahren für {name}",
-      "mobileHint": "Preis · Tragen pro Monat · Nutzungsjahre",
-      "addButton": "Kleidungsstück hinzufügen",
-      "resetExample": "Beispiel zurücksetzen",
-      "tip": "Tipp: Füge mehrere Teile zum Vergleich hinzu. Wähle eine Zeile aus, um ihr Ergebnis zu sehen.",
-      "thisItem": "Dieses Teil",
-      "itemCosts": "Für {name} zahlst du",
-      "perWearUnit": "pro Tragen",
-      "wearsSummarySingle": "{wears}-mal getragen in {years} Jahr für {price}",
-      "wearsSummaryPlural": "{wears}-mal getragen in {years} Jahren für {price}",
-      "comparedLabel": "Im Vergleich, niedrigste Kosten pro Tragen zuerst",
-      "unnamed": "Unbenannt",
-      "emptyLabel": "Kosten pro Tragen",
-      "emptyHint": "Gib einen Preis ein und wie oft du das Teil trägst.",
-      "mobileSummary": "{name}: {cpw} pro Tragen",
-      "mobileItemFallback": "Teil",
-      "headlineEmpty": "Füge oben ein Kleidungsstück hinzu, um seine Kosten pro Tragen zu sehen.",
-      "headlineResult": "Für „{name}“ zahlst du {cpw} bei jedem Tragen.",
-      "headlineItemFallback": "dieses Kleidungsstück",
-      "insightDropBelow1Single": "Trage es noch {count} weiteres Mal, und die Kosten sinken unter $1 pro Tragen.",
-      "insightDropBelow1Plural": "Trage es noch {count} weitere Male, und die Kosten sinken unter $1 pro Tragen.",
-      "insightMatchBest": "Um gleichzuziehen mit {bestName} ({bestCpw} pro Tragen), müsstest du dieses Teil insgesamt {need}-mal tragen.",
-      "insightBestFallback": "deinem Preis-Leistungs-Sieger",
-      "insightDoubleYears": "Wenn du es {yearsDouble} Jahre statt {years} Jahre behältst, halbieren sich die Kosten auf {halfCpw} pro Tragen.",
-      "insightIgnoreCare": "Kosten pro Tragen berücksichtigen keine Reinigung oder Reparaturen. Rechne diese zum Preis dazu, um ein genaueres Bild zu erhalten."
     }
   }
 }

@@ -1,49 +1,135 @@
 {
   "bobby-rocket-money-alternative": {
     "seo": {
-      "title": "2026 年最佳 Bobby 与 Rocket Money 替代方案：无广告、一次买断 | Kanso",
-      "description": "Kanso、Bobby 与 Rocket Money 在追踪订阅和免费试用方面的坦诚对比：价格、是否绑定银行、广告、离线支持，以及各自最适合的人群。"
+      "title": "2026 年最佳 Bobby 与 Rocket Money 替代方案：无广告、一次买断 | SubWard",
+      "description": "SubWard、Bobby 与 Rocket Money 在追踪订阅和免费试用方面的坦诚对比：价格、是否绑定银行、广告、离线支持，以及各自最适合的人群。"
     },
     "breadcrumbLabel": "Bobby 与 Rocket Money 替代方案",
-    "competitorNames": ["Bobby", "Rocket Money"],
-    "competitorMakers": ["手动订阅追踪应用", "绑定银行的财务管理应用"],
+    "competitorNames": [
+      "Bobby",
+      "Rocket Money"
+    ],
+    "competitorMakers": [
+      "手动订阅追踪应用",
+      "绑定银行的财务管理应用"
+    ],
     "hero": {
       "eyebrow": "横向对比",
       "title": "2026 年最佳 Bobby 与 Rocket Money 替代方案 — 无广告、一次买断",
-      "intro": "Kanso、Bobby 和 Rocket Money 都能帮您梳理周期性扣款，但它们的工作方式截然不同。以下是坦诚对比，其中也会说明何时另外两款更适合您。",
-      "byline": "由 HelpfulBench 团队撰写。Kanso 为我们出品的应用。",
+      "intro": "SubWard、Bobby 和 Rocket Money 都能帮您梳理周期性扣款，但它们的工作方式截然不同。以下是坦诚对比，其中也会说明何时另外两款更适合您。",
+      "byline": "由 HelpfulBench 团队撰写。SubWard 为我们出品的应用。",
       "updatedLabel": "2026 年 1 月 15 日"
     },
     "verdict": {
-      "summary": "如果您希望拥有一款无需绑定银行、无广告且一次买断的私密订阅与免费试用追踪工具，Kanso 会很合适。如果您希望自动扫描发现订阅，或者需要代客退订与账单议价服务，Rocket Money 具备 Kanso 没有的功能。Bobby 是一款扎实好用的手动追踪工具，如果它目前已经完全满足您的需求，其实没有必要切换。",
+      "summary": "如果您希望拥有一款无需绑定银行、无广告且一次买断的私密订阅与免费试用追踪工具，SubWard 会很合适。如果您希望自动扫描发现订阅，或者需要代客退订与账单议价服务，Rocket Money 具备 SubWard 没有的功能。Bobby 是一款扎实好用的手动追踪工具，如果它目前已经完全满足您的需求，其实没有必要切换。",
       "picks": [
-        { "label": "选择 Kanso，如果您", "body": "重视免费试用提醒与隐私安全，并且更偏好一次买断制。" },
-        { "label": "选择 Bobby，如果您", "body": "只想要一份简洁的手动订阅清单，且对目前的使用体验已经满意。" },
-        { "label": "选择 Rocket Money，如果您", "body": "不介意授权绑定银行账户，并希望获得自动账单识别与代客取消服务。" }
+        {
+          "label": "选择 SubWard，如果您",
+          "body": "重视免费试用提醒与隐私安全，并且更偏好一次买断制。"
+        },
+        {
+          "label": "选择 Bobby，如果您",
+          "body": "只想要一份简洁的手动订阅清单，且对目前的使用体验已经满意。"
+        },
+        {
+          "label": "选择 Rocket Money，如果您",
+          "body": "不介意授权绑定银行账户，并希望获得自动账单识别与代客取消服务。"
+        }
       ]
     },
     "table": {
-      "title": "Kanso vs Bobby vs Rocket Money 一览对比",
-      "caption": "Kanso、Bobby 与 Rocket Money 在功能、隐私与定价方面的对比",
-      "columnNames": ["Kanso", "Bobby", "Rocket Money"],
-      "columnNotes": ["HelpfulBench", "手动追踪", "绑定银行"],
+      "title": "SubWard vs Bobby vs Rocket Money 一览对比",
+      "caption": "SubWard、Bobby 与 Rocket Money 在功能、隐私与定价方面的对比",
+      "columnNames": [
+        "SubWard",
+        "Bobby",
+        "Rocket Money"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "手动追踪",
+        "绑定银行"
+      ],
       "rows": [
-        { "label": "添加订阅的方式", "cells": ["内置目录、手动添加或扫描收据", "全手动输入", "从已关联的银行账户自动识别"] },
-        { "label": "免费试用结束提醒", "cells": ["截止前 3 天、24 小时及 2 小时预警", "仅续费提醒", "扣款后发出提醒"] },
-        { "label": "是否需要登录银行", "cells": ["否", "否", "是，核心功能依赖绑定银行"] },
-        { "label": "是否需要注册账号", "cells": ["否", "否", "是"] },
-        { "label": "广告情况", "cells": ["完全无广告", "完全无广告", "无横幅广告，但有 Premium 升级推销"] },
-        { "label": "离线使用", "cells": ["支持", "支持", "需要联网"] },
-        { "label": "取消订阅协助", "cells": ["一键直达取消指南", "无", "专员代办退订与账单议价"] },
-        { "label": "支持平台", "cells": ["iPhone", "iPhone", "iOS、Android 与网页端"] },
-        { "label": "价格", "cells": ["免费（5 项活跃），或 $14.99 买断", "提供免费版，支持一次性升级", "提供免费版，Premium 按月订阅"] }
+        {
+          "label": "添加订阅的方式",
+          "cells": [
+            "内置目录、手动添加或扫描收据",
+            "全手动输入",
+            "从已关联的银行账户自动识别"
+          ]
+        },
+        {
+          "label": "免费试用结束提醒",
+          "cells": [
+            "截止前 3 天、24 小时及 2 小时预警",
+            "仅续费提醒",
+            "扣款后发出提醒"
+          ]
+        },
+        {
+          "label": "是否需要登录银行",
+          "cells": [
+            "否",
+            "否",
+            "是，核心功能依赖绑定银行"
+          ]
+        },
+        {
+          "label": "是否需要注册账号",
+          "cells": [
+            "否",
+            "否",
+            "是"
+          ]
+        },
+        {
+          "label": "广告情况",
+          "cells": [
+            "完全无广告",
+            "完全无广告",
+            "无横幅广告，但有 Premium 升级推销"
+          ]
+        },
+        {
+          "label": "离线使用",
+          "cells": [
+            "支持",
+            "支持",
+            "需要联网"
+          ]
+        },
+        {
+          "label": "取消订阅协助",
+          "cells": [
+            "一键直达取消指南",
+            "无",
+            "专员代办退订与账单议价"
+          ]
+        },
+        {
+          "label": "支持平台",
+          "cells": [
+            "iPhone",
+            "iPhone",
+            "iOS、Android 与网页端"
+          ]
+        },
+        {
+          "label": "价格",
+          "cells": [
+            "免费（5 项活跃），或 $14.99 买断",
+            "提供免费版，支持一次性升级",
+            "提供免费版，Premium 按月订阅"
+          ]
+        }
       ],
       "footnote": "价格以 2026 年 1 月所列美元价格为准，不同地区可能有所差异。Rocket Money Premium 采用自选阶梯月费定价，其账单议价服务还会抽取所省金额的一定比例作为佣金。请以各应用在 App Store 的最新页面信息为准。"
     },
     "whoShouldSwitch": {
       "title": "哪些人适合迁移过来",
-      "intro": "只有当 Kanso 能切实解决您当前应用令您困扰的问题时，切换才真正有意义。",
-      "switchTitle": "Kanso 更适合您，如果您…",
+      "intro": "只有当 SubWard 能切实解决您当前应用令您困扰的问题时，切换才真正有意义。",
+      "switchTitle": "SubWard 更适合您，如果您…",
       "switchItems": [
         "不愿把自己的银行登录凭据交给第三方服务",
         "主要想在免费试用自动转为付费前及时拦住扣款",
@@ -52,17 +138,29 @@
       ],
       "stayTitle": "继续留用现有应用可能更好，如果您…",
       "stayItems": [
-        { "text": "希望系统自动帮您揪出所有隐藏扣费", "who": "Rocket Money" },
-        { "text": "需要应用代您联系客服退订或去谈账单折扣", "who": "Rocket Money" },
-        { "text": "使用 Android 手机或需要在网页端访问", "who": "Rocket Money" },
-        { "text": "已经顺手用着一份简洁的手动订阅列表且一切正常", "who": "Bobby" }
+        {
+          "text": "希望系统自动帮您揪出所有隐藏扣费",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "需要应用代您联系客服退订或去谈账单折扣",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "使用 Android 手机或需要在网页端访问",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "已经顺手用着一份简洁的手动订阅列表且一切正常",
+          "who": "Bobby"
+        }
       ]
     },
     "prosCons": {
       "title": "各应用优缺点分析",
       "entries": [
         {
-          "name": "Kanso",
+          "name": "SubWard",
           "maker": "",
           "bestFor": "注重隐私的免费试用与续费追踪",
           "pros": [
@@ -113,33 +211,45 @@
       ]
     },
     "migration": {
-      "title": "如何切换到 Kanso",
+      "title": "如何切换到 SubWard",
       "intro": "由于不支持自动导入，请预留几分钟手动整理一下。大多数人经常关注的订阅也就几十项以内。",
       "steps": [
         {
           "title": "列出目前正在付费的项目",
           "body": "记下每项订阅的价格、扣费周期和下次续费日期，并对照最近两个月的银行账单，确保没有漏网之鱼。",
           "notes": [
-            { "label": "从 Bobby 迁移", "body": "打开您的订阅列表，依次核对并抄录每一条项目。" },
-            { "label": "从 Rocket Money 迁移", "body": "打开周期性扣款或订阅视图，记下每一项服务名称与金额。" }
+            {
+              "label": "从 Bobby 迁移",
+              "body": "打开您的订阅列表，依次核对并抄录每一条项目。"
+            },
+            {
+              "label": "从 Rocket Money 迁移",
+              "body": "打开周期性扣款或订阅视图，记下每一项服务名称与金额。"
+            }
           ]
         },
         {
-          "title": "将其添加到 Kanso 中",
-          "body": "逐一录入每项订阅的价格、周期与下次续费日期，Kanso 会自动在每次续费前安排提醒。",
+          "title": "将其添加到 SubWard 中",
+          "body": "逐一录入每项订阅的价格、周期与下次续费日期，SubWard 会自动在每次续费前安排提醒。",
           "notes": []
         },
         {
           "title": "添入进行中的免费试用",
-          "body": "为每项试用填写结束日期，以便 Kanso 在试用转为正式扣费前及时提醒您。",
+          "body": "为每项试用填写结束日期，以便 SubWard 在试用转为正式扣费前及时提醒您。",
           "notes": []
         },
         {
           "title": "清理旧应用的数据与权限",
-          "body": "所有项目都安顿进 Kanso 后，别忘了妥善处理即将停用的旧应用。",
+          "body": "所有项目都安顿进 SubWard 后，别忘了妥善处理即将停用的旧应用。",
           "notes": [
-            { "label": "Bobby", "body": "由于数据存在设备本地，直接删除应用即可清除数据。如需要留底，请先自行备份。" },
-            { "label": "Rocket Money", "body": "先在当初开通的渠道取消 Premium 会员，解除所有已关联的银行账户，然后在应用设置中注销账号。" }
+            {
+              "label": "Bobby",
+              "body": "由于数据存在设备本地，直接删除应用即可清除数据。如需要留底，请先自行备份。"
+            },
+            {
+              "label": "Rocket Money",
+              "body": "先在当初开通的渠道取消 Premium 会员，解除所有已关联的银行账户，然后在应用设置中注销账号。"
+            }
           ]
         }
       ]
@@ -147,7 +257,7 @@
     "methodology": {
       "reviewed": "2026 年 1 月 15 日",
       "method": "我们对比了各应用在 App Store 上的公开页面、官方网站及公布的价格方案，重点考察定价模式、隐私保护与核心订阅追踪功能。我们未实际测试其账单议价服务。",
-      "disclosure": "HelpfulBench 是 Kanso 的开发团队。我们在文中尽量保持客观公允，并明确指出其他应用功能更强的地方。",
+      "disclosure": "HelpfulBench 是 SubWard 的开发团队。我们在文中尽量保持客观公允，并明确指出其他应用功能更强的地方。",
       "sourceLabels": [
         "Bobby 在 App Store 的页面",
         "Rocket Money 在 App Store 的页面",
@@ -159,31 +269,31 @@
       "title": "常见问题",
       "items": [
         {
-          "q": "Kanso 是 Rocket Money 的理想替代品吗？",
-          "a": "这取决于您最看重 Rocket Money 的哪些功能。如果您依赖自动银行流水抓账、代客退订或账单议价，Rocket Money 功能确实更多。如果您主要只想追踪订阅和免费试用，又不希望关联银行或再付月费，Kanso 完全能胜任。"
+          "q": "SubWard 是 Rocket Money 的理想替代品吗？",
+          "a": "这取决于您最看重 Rocket Money 的哪些功能。如果您依赖自动银行流水抓账、代客退订或账单议价，Rocket Money 功能确实更多。如果您主要只想追踪订阅和免费试用，又不希望关联银行或再付月费，SubWard 完全能胜任。"
         },
         {
-          "q": "Kanso 需要访问我的银行账户吗？",
-          "a": "不需要。由您自己添加订阅，Kanso 永远不会连接您的银行，也无需注册任何账号。"
+          "q": "SubWard 需要访问我的银行账户吗？",
+          "a": "不需要。由您自己添加订阅，SubWard 永远不会连接您的银行，也无需注册任何账号。"
         },
         {
-          "q": "Kanso 能直接帮我取消订阅吗？",
-          "a": "不能。Kanso 会在续费和免费试用到期前提醒您，您可以通过内置指南跳转至服务商官网直接取消；如果是通过 App Store 订阅的项目，则可前往 iPhone「设置」→ 您的姓名 →「订阅」中取消。"
+          "q": "SubWard 能直接帮我取消订阅吗？",
+          "a": "不能。SubWard 会在续费和免费试用到期前提醒您，您可以通过内置指南跳转至服务商官网直接取消；如果是通过 App Store 订阅的项目，则可前往 iPhone「设置」→ 您的姓名 →「订阅」中取消。"
         },
         {
           "q": "可以从 Bobby 或 Rocket Money 一键导入订阅吗？",
           "a": "目前不支持自动导入，您需要手动添加一次，通常只需几分钟即可完成。具体步骤请参见上方的迁移指南。"
         },
         {
-          "q": "Kanso 有免费版吗？",
-          "a": "有的。Kanso 免费版支持追踪最多 5 项活跃订阅或免费试用（已取消项目不占名额），并包含完整的试用提醒和取消指南。Pro 版为 $14.99 一次性买断，支持「家人共享」（亦可选择 $7.99/年）。"
+          "q": "SubWard 有免费版吗？",
+          "a": "有的。SubWard 免费版支持追踪最多 5 项活跃订阅或免费试用（已取消项目不占名额），并包含完整的试用提醒和取消指南。Pro 版为 $14.99 一次性买断，支持「家人共享」（亦可选择 $10.00/年）。"
         }
       ]
     },
     "cta": {
       "title": "不用交出银行账号密码，也能管好所有订阅",
       "body": "免费支持多达 5 项活跃订阅。随时以 $14.99 一次买断升级——无广告、无账号、不连接银行。",
-      "secondaryLabel": "了解 Kanso"
+      "secondaryLabel": "了解 SubWard"
     },
     "trademarkNote": "Bobby 和 Rocket Money 均为其各自所有者的商标。HelpfulBench 与之无关联或赞助背书关系。以上信息仅作横向参考之用，随时可能调整；请以各服务商发布的最新信息为准。"
   },
@@ -193,8 +303,14 @@
       "description": "将 PulseLog 与需注册云账号及含广告的血压记录应用进行全面对比：隐私安全、广告干扰、血压计拍照识别、医生 PDF 报告、家庭档案与一次买断定价。"
     },
     "breadcrumbLabel": "PulseLog 对比云端健康应用",
-    "competitorNames": ["含广告追踪应用", "云端健康应用"],
-    "competitorMakers": ["带横幅广告的免费血压记录软件", "需要账号的云端健康管理平台"],
+    "competitorNames": [
+      "含广告追踪应用",
+      "云端健康应用"
+    ],
+    "competitorMakers": [
+      "带横幅广告的免费血压记录软件",
+      "需要账号的云端健康管理平台"
+    ],
     "hero": {
       "eyebrow": "横向对比",
       "title": "2026 年最佳云端与多广告血压应用替代方案 — 无广告、一次买断",
@@ -205,24 +321,90 @@
     "verdict": {
       "summary": "如果您想要一本字迹清晰、长辈也能轻松看懂的血压日记——零广告、无账号门槛、支持设备本地扫描识别血压计，还能以 $12.99 一次性买断生成整洁的医生 PDF 报告，请选择 PulseLog。如果您已经在使用智能血压计，并偏好蓝牙自动同步至硬件厂商自家的云端应用（如 Omron Connect 或 Withings），那么官方配套应用会更适合您。",
       "picks": [
-        { "label": "选择 PulseLog，如果您", "body": "重视数据隐私、讨厌广告、需要为家人建立看护档案，并认可一次买断 Pro 版。" },
-        { "label": "选择含广告追踪应用，如果您", "body": "不介意横幅广告，且只需要最基础的免费记录功能。" },
-        { "label": "选择血压计厂商云端应用，如果您", "body": "手里有蓝牙电子血压计，且希望后台自动回传测量结果。" }
+        {
+          "label": "选择 PulseLog，如果您",
+          "body": "重视数据隐私、讨厌广告、需要为家人建立看护档案，并认可一次买断 Pro 版。"
+        },
+        {
+          "label": "选择含广告追踪应用，如果您",
+          "body": "不介意横幅广告，且只需要最基础的免费记录功能。"
+        },
+        {
+          "label": "选择血压计厂商云端应用，如果您",
+          "body": "手里有蓝牙电子血压计，且希望后台自动回传测量结果。"
+        }
       ]
     },
     "table": {
       "title": "PulseLog 对比云端与含广告血压应用",
       "caption": "血压记录应用在功能、隐私与定价方面的横向对比",
-      "columnNames": ["PulseLog", "含广告追踪应用", "云端健康应用"],
-      "columnNotes": ["HelpfulBench", "含横幅及插屏广告", "需注册账号 + 订阅制"],
+      "columnNames": [
+        "PulseLog",
+        "含广告追踪应用",
+        "云端健康应用"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "含横幅及插屏广告",
+        "需注册账号 + 订阅制"
+      ],
       "rows": [
-        { "label": "需要账号 / 登录", "cells": ["无需账号", "通常可选登录", "强制要求登录"] },
-        { "label": "应用内广告", "cells": ["永无任何广告", "横幅广告与弹窗广告", "推广促销与付费引导"] },
-        { "label": "血压计屏幕 OCR 识别", "cells": ["设备本地 Vision OCR（Pro）", "少见", "仅支持特定型号的蓝牙同步"] },
-        { "label": "医生 PDF 报告", "cells": ["多页专业临床排版 PDF", "仅基础 CSV 或带水印导出", "通常锁定在订阅会员中"] },
-        { "label": "家庭成员档案", "cells": ["一台 iPhone 上可建“我、妈妈、爸爸”档案", "仅限单个档案", "需分别注册不同账号"] },
-        { "label": "Apple 健康同步", "cells": ["可选双向同步", "往往仅支持单向写入", "通常支持"] },
-        { "label": "价格", "cells": ["免费，或 $12.99 买断", "含广告免费 / 每月 $4–8", "每月 $5–12"] }
+        {
+          "label": "需要账号 / 登录",
+          "cells": [
+            "无需账号",
+            "通常可选登录",
+            "强制要求登录"
+          ]
+        },
+        {
+          "label": "应用内广告",
+          "cells": [
+            "永无任何广告",
+            "横幅广告与弹窗广告",
+            "推广促销与付费引导"
+          ]
+        },
+        {
+          "label": "血压计屏幕 OCR 识别",
+          "cells": [
+            "设备本地 Vision OCR（Pro）",
+            "少见",
+            "仅支持特定型号的蓝牙同步"
+          ]
+        },
+        {
+          "label": "医生 PDF 报告",
+          "cells": [
+            "多页专业临床排版 PDF",
+            "仅基础 CSV 或带水印导出",
+            "通常锁定在订阅会员中"
+          ]
+        },
+        {
+          "label": "家庭成员档案",
+          "cells": [
+            "一台 iPhone 上可建“我、妈妈、爸爸”档案",
+            "仅限单个档案",
+            "需分别注册不同账号"
+          ]
+        },
+        {
+          "label": "Apple 健康同步",
+          "cells": [
+            "可选双向同步",
+            "往往仅支持单向写入",
+            "通常支持"
+          ]
+        },
+        {
+          "label": "价格",
+          "cells": [
+            "免费，或 $12.99 买断",
+            "含广告免费 / 每月 $4–8",
+            "每月 $5–12"
+          ]
+        }
       ],
       "footnote": "典型竞品表现基于 2026 年对 App Store 常见血压记录应用的评估。硬件厂商配套应用（如 Omron、Withings）通常随设备免费提供。"
     },
@@ -238,9 +420,18 @@
       ],
       "stayTitle": "其他应用可能更适合您，如果您…",
       "stayItems": [
-        { "text": "已经习惯 Omron 或 Withings 血压计的蓝牙自动同步", "who": "血压计厂商配套应用" },
-        { "text": "需要跨 Android 设备和桌面网页端给诊所查看的云端面板", "who": "云端健康应用" },
-        { "text": "依然更喜欢放在厨房抽屉里的传统纸质笔记本", "who": "纸质记录本" }
+        {
+          "text": "已经习惯 Omron 或 Withings 血压计的蓝牙自动同步",
+          "who": "血压计厂商配套应用"
+        },
+        {
+          "text": "需要跨 Android 设备和桌面网页端给诊所查看的云端面板",
+          "who": "云端健康应用"
+        },
+        {
+          "text": "依然更喜欢放在厨房抽屉里的传统纸质笔记本",
+          "who": "纸质记录本"
+        }
       ]
     },
     "prosCons": {
@@ -331,147 +522,229 @@
     },
     "trademarkNote": ""
   },
-  "closetcraft-vs-subscription-closet-apps": {
+  "stillhum-vs-subscription-white-noise-apps": {
     "seo": {
-      "title": "ClosetCraft 对比订阅制与社交衣橱应用 (2026)",
-      "description": "将 ClosetCraft 与热门数字衣橱应用对比：免费本地抠图去背、无社交信息流、旅行打包清单、单次穿着成本统计与一次买断定价。"
+      "title": "StillHum vs Subscription White Noise Apps (2026)",
+      "description": "Compare StillHum with subscription and ad-supported white noise apps: offline playback, loop seams, 3-band EQ, zero ads, and pay-once Lifetime pricing."
     },
-    "breadcrumbLabel": "ClosetCraft 对比订阅制衣橱应用",
-    "competitorNames": ["Indyx / Whering", "按点数收费应用"],
-    "competitorMakers": ["社交与搭配师衣橱应用", "按张扣费的 AI 云端衣橱"],
+    "breadcrumbLabel": "StillHum vs. subscription sleep apps",
+    "competitorNames": [
+      "Subscription Sleep Apps",
+      "Ad-Supported Noise Apps"
+    ],
+    "competitorMakers": [
+      "e.g. Calm, BetterSleep",
+      "Banner & pop-up white noise"
+    ],
     "hero": {
-      "eyebrow": "横向对比",
-      "title": "2026 年最佳订阅制与社交衣橱应用替代方案 — 无广告、一次买断",
-      "intro": "数字衣橱应用常常因为 AI 抠图按点数收费，或者把您的私人衣橱变成又一个社交媒体平台。来看看 ClosetCraft 有何不同。",
-      "byline": "由 HelpfulBench 团队撰写。ClosetCraft 为我们出品的应用。",
-      "updatedLabel": "2026 年 12 月 1 日"
+      "eyebrow": "Comparison",
+      "title": "Best Subscription & Ad-Filled Sleep Apps Alternative in 2026 — No Ads, Pay Once",
+      "intro": "Most white noise apps either interrupt your sleep with loud ads or lock basic rain and fan sounds behind $50–$70/year accounts. Here is how StillHum compares.",
+      "byline": "By the HelpfulBench team. We make StillHum.",
+      "updatedLabel": "December 11, 2026"
     },
     "verdict": {
-      "summary": "如果您想要一个完全私密的 iPhone 衣橱——支持无限次免费本地抠图去背、自由穿搭画布、智能旅行打包以及 $19.99 一次买断的 Pro 版，请选择 ClosetCraft。如果您喜欢社区穿搭广场、预约真人造型师服务，或需要 Android 客户端支持，那么 Indyx 或 Whering 等社交型衣橱平台会更合您的胃口。",
+      "summary": "Choose StillHum if you want a 100% offline, zero-ad hybrid white noise mixer with 25 bundled sounds (6 pure DSP + 19 stereo recordings), per-channel 3-band EQ, and a $14.99 Lifetime option. Choose Calm or BetterSleep if you primarily want celebrity bedtime stories or guided meditations.",
       "picks": [
-        { "label": "选择 ClosetCraft，如果您", "body": "想要免费且本地运行的智能抠图、零社交打扰以及一次买断的所有权。" },
-        { "label": "选择 Indyx / Whering，如果您", "body": "喜欢逛社区造型画册、获取造型师建议或需要跨平台网页访问。" },
-        { "label": "选择按点数收费应用，如果您", "body": "需要云端 AI 虚拟试衣人像，且不介意持续购买点数或订阅。" }
+        {
+          "label": "Choose StillHum if",
+          "body": "you want pure offline soundscapes, zero ads, 3-band EQ, and pay-once ownership."
+        },
+        {
+          "label": "Choose Subscription Sleep Apps if",
+          "body": "you want narrated sleep stories, guided meditations, and video content."
+        },
+        {
+          "label": "Avoid Ad-Supported Noise Apps if",
+          "body": "sudden banner audio or mid-night pop-ups wake you or your baby."
+        }
       ]
     },
     "table": {
-      "title": "ClosetCraft 对比社交型与订阅制衣橱应用",
-      "caption": "数字衣橱应用在功能、隐私与定价方面的对比",
-      "columnNames": ["ClosetCraft", "社交型衣橱应用", "按点数收费 AI 衣橱"],
-      "columnNotes": ["HelpfulBench", "如 Indyx、Whering 模式", "按月订阅收费"],
+      "title": "StillHum vs subscription and ad-supported noise apps",
+      "caption": "Feature, offline reliability, and pricing comparison for iPhone white noise apps",
+      "columnNames": [
+        "StillHum",
+        "Subscription Sleep Apps",
+        "Ad-Supported Noise Apps"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "e.g. Calm, BetterSleep",
+        "Free with ads"
+      ],
       "rows": [
-        { "label": "抠图去背", "cells": ["设备本地免费且不限次数", "云端处理", "限制点数或需付费会员"] },
-        { "label": "社交动态与广告", "cells": ["无", "含社交动态与品牌导购链接", "含增值推销与购物推荐"] },
-        { "label": "是否需要账号", "cells": ["否", "必须登录", "必须登录"] },
-        { "label": "离线使用", "cells": ["100% 离线可用", "依赖云端同步", "完全依赖云端"] },
-        { "label": "根据穿搭生成旅行打包清单", "cells": ["自动去重打包清单（Pro）", "提供打包清单", "通常需额外付费"] },
-        { "label": "价格", "cells": ["免费（60 件），或 $19.99 买断", "免费版 + 付费造型师 / Pro", "每月 $6–15"] }
-      ],
-      "footnote": ""
-    },
-    "whoShouldSwitch": {
-      "title": "哪些人适合改用 ClosetCraft",
-      "intro": "我们在细读了数百条抱怨云端衣橱卡顿、基础抠图被设为付费墙的用户评价后，专门打造了 ClosetCraft。",
-      "switchTitle": "ClosetCraft 最契合您，如果您…",
-      "switchItems": [
-        "希望快速、不限次数地完成抠图，同时不必把卧室背景照上传给服务器",
-        "对关注粉丝、公开主页或购物信息流毫无兴趣",
-        "想在日历上提前排好每天穿搭，并把旅行造型一键转成行李打包清单",
-        "更愿意以 $19.99 一次买断一款趁手工具，而不是永远按月缴费"
-      ],
-      "stayTitle": "其他应用可能更适合您，如果您…",
-      "stayItems": [
-        { "text": "希望付费聘请真人造型师帮您搭配造型", "who": "Indyx" },
-        { "text": "热衷于和朋友分享穿搭并浏览公开衣橱", "who": "Whering" },
-        { "text": "使用 Android 手机或习惯在电脑网页端整理衣橱", "who": "跨平台应用" }
-      ]
-    },
-    "prosCons": {
-      "title": "优缺点分析",
-      "entries": [
         {
-          "name": "ClosetCraft",
-          "maker": "",
-          "bestFor": "私密衣橱整理与静谧每日穿搭规划",
-          "pros": [
-            "借助 Apple Vision 实现免费无限次本地抠图去背",
-            "兼顾配饰的智能穿搭推荐 + 自由排版画布",
-            "支持单日多套穿搭记录与自动去重旅行打包清单",
-            "$19.99 一次买断 Pro 版，支持「家人共享」"
-          ],
-          "cons": [
-            "仅支持 iPhone（暂无 Android 版或网页端）",
-            "无社区搭配互动或虚拟试衣形象功能"
+          "label": "Works 100% offline",
+          "cells": [
+            "All 25 sounds bundled",
+            "Selective downloads, login check",
+            "Needs network for ads"
           ]
         },
         {
-          "name": "社交与造型师衣橱应用",
-          "maker": "云端衣橱平台",
-          "bestFor": "社区穿搭灵感与真人造型顾问服务",
+          "label": "Mid-night ads / pop-ups",
+          "cells": [
+            "Zero ads, ever",
+            "Upgrade prompts",
+            "Banners & loud interstitials"
+          ]
+        },
+        {
+          "label": "Audio engine",
+          "cells": [
+            "6 real-time DSP + 19 CC0 stereo",
+            "Streamed loops & voice tracks",
+            "Short MP3 loops"
+          ]
+        },
+        {
+          "label": "Per-channel 3-band EQ",
+          "cells": [
+            "RBJ Biquad EQ (Pro)",
+            "Rare",
+            "None"
+          ]
+        },
+        {
+          "label": "Pro sound previews",
+          "cells": [
+            "15s live preview inside mix",
+            "Trial requires card",
+            "Locked or ad-gated"
+          ]
+        },
+        {
+          "label": "Account required",
+          "cells": [
+            "No account",
+            "Required",
+            "Tracking IDs common"
+          ]
+        },
+        {
+          "label": "Price",
+          "cells": [
+            "$0 (9 sounds), $14.99 once ($8.99/yr)",
+            "$40–$70 per year",
+            "Ads or $4–$10/mo"
+          ]
+        }
+      ],
+      "footnote": "Comparisons reflect typical App Store sleep and white noise apps reviewed in December 2026."
+    },
+    "whoShouldSwitch": {
+      "title": "Who should switch to StillHum",
+      "intro": "StillHum is focused strictly on acoustic quality, offline reliability, and zero distractions.",
+      "switchTitle": "StillHum fits best if you…",
+      "switchItems": [
+        "fly often or sleep in Airplane Mode and need 100% offline audio",
+        "notice audible loop clicks in short MP3 rain tracks",
+        "want per-channel EQ to tame high-frequency hiss for tinnitus or baby sleep",
+        "prefer owning your sleep sound machine once for $14.99 instead of paying $70/year"
+      ],
+      "stayTitle": "You may prefer another app if you…",
+      "stayItems": [
+        {
+          "text": "fall asleep to narrated bedtime stories or guided mindfulness sessions",
+          "who": "Calm / Headspace"
+        },
+        {
+          "text": "want sleep-stage tracking from an Apple Watch or bedside radar",
+          "who": "Sleep Tracker App"
+        },
+        {
+          "text": "prefer a physical fan or mechanical white noise machine",
+          "who": "Hardware Machine"
+        }
+      ]
+    },
+    "prosCons": {
+      "title": "Pros and cons",
+      "entries": [
+        {
+          "name": "StillHum",
+          "maker": "HelpfulBench",
+          "bestFor": "Pure offline soundscapes with zero ads and pay-once Pro",
           "pros": [
-            "支持 Android、iOS 与网页端多设备同步",
-            "可对接真人造型师并浏览社区公开造型画册"
+            "9 core sounds + 15s live Pro previews + sleep timer at $0",
+            "All 25 sounds (6 DSP + 19 CC0 stereo) bundled offline",
+            "6-channel mixer + per-channel 3-band EQ + 12 curated presets",
+            "$14.99 Lifetime Pro (Family Sharing) or $8.99/yr with 7-day trial"
           ],
           "cons": [
-            "强制注册账号并将衣物照片上传至云端",
-            "包含购物导流提示与周期性 Pro 订阅费用"
+            "No narrated sleep stories or guided meditations",
+            "iPhone & iPad (iOS 17+) only"
+          ]
+        },
+        {
+          "name": "Subscription Sleep Apps",
+          "maker": "Calm / BetterSleep category",
+          "bestFor": "Guided meditations and narrated sleep stories",
+          "pros": [
+            "Large library of spoken stories and meditation courses",
+            "Cross-platform accounts"
+          ],
+          "cons": [
+            "Expensive $40–$70/year recurring subscriptions",
+            "Account login and cloud streaming required"
           ]
         }
       ]
     },
     "migration": {
-      "title": "如何干净利落地从零开启 ClosetCraft",
-      "intro": "您完全不必在第一天就把所有衣柜抽屉翻出来拍个遍。",
+      "title": "How to set up your bedtime mix in StillHum",
+      "intro": "No account creation needed — your first custom mix takes under 30 seconds.",
       "steps": [
         {
-          "title": "先从本周穿过的 15–20 件单品入手",
-          "body": "从相册导入或对着衣架直接拍下来，设备本地抠图大约一秒就能把每件衣服干净分离出来。",
+          "title": "Pick a base noise color or field recording",
+          "body": "Start with Voss-McCartney Pink Noise, Brown Noise, Rain, or Box Fan from the 9 starter sounds — or audition any of the 25 sounds live for 15 seconds.",
           "notes": []
         },
         {
-          "title": "补全季节标签与鞋包配饰",
-          "body": "录入常穿的鞋子、包包和外套，智能推荐才能为您生成从头到脚的完整造型。",
+          "title": "Dial in warmth and volume",
+          "body": "In StillHum Pro, layer up to 6 sounds and use the 3-band Tone EQ to soften sharp treble for sensitive ears or nurseries.",
           "notes": []
         },
         {
-          "title": "在每天穿衣时顺手记一笔",
-          "body": "在穿搭日历上轻轻一点，系统就会自动更新穿着次数与单次穿着成本，彻底告别繁琐的手工表格。",
+          "title": "Set your S-curve sleep timer & widget",
+          "body": "Choose a gentle fade-out timer and add the Lock Screen widget so bedtime playback is always one tap away.",
           "notes": []
         }
       ]
     },
     "methodology": {
-      "reviewed": "2026 年 12 月 1 日",
-      "method": "我们对比了主流数字衣橱应用在 App Store 的公开说明、抠图次数限制、隐私政策条款与订阅收费层级。",
-      "disclosure": "HelpfulBench 是 ClosetCraft 的开发团队。对于社交平台与造型师服务各有特色的方面，我们在文中均予以客观肯定。",
+      "reviewed": "December 11, 2026",
+      "method": "We compared popular App Store white noise and sleep apps on offline Airplane Mode playback, ad interruptions, loop seam quality, EQ controls, privacy labels, and annual vs lifetime pricing.",
+      "disclosure": "HelpfulBench builds StillHum. We note clearly where story-led apps like Calm remain a better choice.",
       "sourceLabels": [
-        "ClosetCraft 隐私政策",
-        "单次穿着成本计算器"
+        "American Academy of Pediatrics: Safe Nursery Sound Levels",
+        "StillHum Privacy Policy"
       ],
-      "correctionsLabel": "向我们反馈纠错"
+      "correctionsLabel": "Send us a correction"
     },
     "faq": {
-      "title": "常见问题",
+      "title": "Frequently asked questions",
       "items": [
         {
-          "q": "为什么其他应用对抠图按点数收费，ClosetCraft 却能免费使用？",
-          "a": "因为我们的抠图通过 Apple Vision 100% 在您的 iPhone 本地芯片上运行，不需要我们为每一张照片支付云端 GPU 算力成本。"
+          "q": "Does StillHum work on flights in Airplane Mode?",
+          "a": "Yes. All 25 sounds (6 procedural DSP + 19 stereo field recordings) are bundled inside the app with zero network or license checks."
         },
         {
-          "q": "不付费可以先体验 ClosetCraft 吗？",
-          "a": "可以。免费版支持收录最多 60 件衣物、保存 25 套造型，享有无限次免费抠图去背以及 CSV 导出功能。"
+          "q": "Why does StillHum combine procedural DSP with field recordings?",
+          "a": "Procedural DSP gives infinitely seamless mathematical White, Pink, Brown, Green, Fan, and Womb audio with zero loop patterns, while 19 CC0 stereo recordings add authentic natural rain, ocean, forest, and fireplace texture."
         },
         {
-          "q": "数据全都存在本地，我要怎么备份我的衣橱？",
-          "a": "ClosetCraft 会自动保留轮换的本地恢复快照，同时支持将完整数据导出为 JSON 备份并保存到 iCloud 云盘或「文件」App，随时恢复。"
+          "q": "How much does StillHum Pro cost?",
+          "a": "StillHum Pro is $14.99 once for Lifetime ownership (with Apple Family Sharing), or $8.99/year with a 7-day free trial."
         }
       ]
     },
     "cta": {
-      "title": "私密、无广告的个人专属衣橱",
-      "body": "免费收录多达 60 件单品并享无限次本地抠图，或随时以 $19.99 一次性买断解锁无限 Pro 版。",
-      "secondaryLabel": "了解 ClosetCraft"
+      "title": "Own your offline sleep sound machine",
+      "body": "Start with 9 core sounds and smooth fade timers at $0. Unlock all 25 sounds, 6-layer mixing, and 3-band EQ once for $14.99.",
+      "secondaryLabel": "Learn about StillHum"
     },
-    "trademarkNote": ""
+    "trademarkNote": "Calm, BetterSleep, and Headspace are trademarks of their respective owners. HelpfulBench is not affiliated with or endorsed by them."
   }
 }

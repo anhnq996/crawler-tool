@@ -45,7 +45,7 @@ export default function AppCard({
 
         <div className="flex flex-1 flex-col @xl:order-1">
           <p className="mb-2 hidden text-[13px] font-medium tracking-wide text-(--accent) uppercase @xl:block">{app.category}</p>
-          <H className="text-[22px] leading-tight font-semibold tracking-[-0.02em] text-ink @xl:text-[32px]">
+          <H id={`app-${app.slug}`} className="text-[22px] leading-tight font-semibold tracking-[-0.02em] text-ink @xl:text-[32px]">
             <Link href={href} className="transition-colors duration-200 hover:text-(--accent)">
               {app.name}
             </Link>

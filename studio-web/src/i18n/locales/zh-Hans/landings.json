@@ -7,7 +7,11 @@
     "hero": {
       "title": "iPhone 血压追踪与记录日记",
       "subtitle": "几秒钟记录读数，直接扫描血压计屏幕，并分享可供医生阅览的 PDF 报告。无广告，无需账号。",
-      "trust": ["免费下载", "Pro 版一次性买断 $12.99", "数据仅保存在您的 iPhone 上"]
+      "trust": [
+        "免费下载",
+        "Pro 版一次性买断 $12.99",
+        "数据仅保存在您的 iPhone 上"
+      ]
     },
     "pain": {
       "eyebrow": "为什么选择 PulseLog",
@@ -96,12 +100,30 @@
       "title": "近距离了解 PulseLog",
       "intro": "舒缓柔和的界面、清晰醒目的大字读数，所有常用功能触手可及。",
       "items": [
-        { "title": "今日", "caption": "最新读数与本周血压波动范围一目了然。" },
-        { "title": "扫描", "caption": "直接从血压计屏幕识别并抓取数值。" },
-        { "title": "趋势", "caption": "晨起与晚间平均值并排清晰对比。" },
-        { "title": "报告", "caption": "为任意时间段生成可直接交给医生的 PDF 报告。" },
-        { "title": "家人档案", "caption": "在一台 iPhone 上为不同家人建立独立档案。" },
-        { "title": "Apple 健康", "caption": "完全由您掌控的可选双向数据同步。" }
+        {
+          "title": "今日",
+          "caption": "最新读数与本周血压波动范围一目了然。"
+        },
+        {
+          "title": "扫描",
+          "caption": "直接从血压计屏幕识别并抓取数值。"
+        },
+        {
+          "title": "趋势",
+          "caption": "晨起与晚间平均值并排清晰对比。"
+        },
+        {
+          "title": "报告",
+          "caption": "为任意时间段生成可直接交给医生的 PDF 报告。"
+        },
+        {
+          "title": "家人档案",
+          "caption": "在一台 iPhone 上为不同家人建立独立档案。"
+        },
+        {
+          "title": "Apple 健康",
+          "caption": "完全由您掌控的可选双向数据同步。"
+        }
       ]
     },
     "pricing": {
@@ -150,13 +172,43 @@
       "intro": "看看 PulseLog 与 App Store 中常见的广告型和订阅制血压追踪应用有何不同。",
       "caption": "PulseLog 与常见血压追踪应用对比表",
       "linkLabel": "阅读完整对比指南",
-      "columnNames": ["PulseLog", "常见血压应用"],
-      "columnNotes": ["", "含广告或采用订阅制"],
+      "columnNames": [
+        "PulseLog",
+        "常见血压应用"
+      ],
+      "columnNotes": [
+        "",
+        "含广告或采用订阅制"
+      ],
       "rows": [
-        { "label": "广告", "cells": ["永无任何广告", "免费版常见大量广告"] },
-        { "label": "是否需要账号", "cells": ["无需账号", "通常强制登录"] },
-        { "label": "医生 PDF 报告", "cells": ["已包含在 Pro 版中", "往往仅限订阅用户"] },
-        { "label": "价格", "cells": ["免费，或 $12.99 一次性买断", "每月 $3–10 订阅费"] }
+        {
+          "label": "广告",
+          "cells": [
+            "永无任何广告",
+            "免费版常见大量广告"
+          ]
+        },
+        {
+          "label": "是否需要账号",
+          "cells": [
+            "无需账号",
+            "通常强制登录"
+          ]
+        },
+        {
+          "label": "医生 PDF 报告",
+          "cells": [
+            "已包含在 Pro 版中",
+            "往往仅限订阅用户"
+          ]
+        },
+        {
+          "label": "价格",
+          "cells": [
+            "免费，或 $12.99 一次性买断",
+            "每月 $3–10 订阅费"
+          ]
+        }
       ]
     },
     "faq": {
@@ -196,214 +248,25 @@
     },
     "schemaDescription": "专为 iPhone 打造的私密血压追踪与记录应用。"
   },
-  "closetcraft": {
+  "subward": {
     "seo": {
-      "title": "iPhone 数字衣橱与穿搭规划 — 私密、无广告 | ClosetCraft",
-      "description": "使用免费的本地智能抠图整理衣橱，获取穿搭灵感、记录每日穿搭日历并生成旅行打包清单。无社交动态，无广告。"
-    },
-    "hero": {
-      "title": "数字衣橱与穿搭规划 — 私密、无广告",
-      "subtitle": "随手拍下衣物，在 iPhone 本地免费自动抠图去背，轻松搭配造型并整理旅行打包清单。无社交信息流，无需账号。",
-      "trust": ["免费智能抠图", "无社交动态", "Pro 版一次性买断 $19.99"]
-    },
-    "pain": {
-      "eyebrow": "为什么选择 ClosetCraft",
-      "title": "衣橱应用不该让人感觉像在刷社交媒体",
-      "intro": "您的衣橱属于私人空间。每天选穿搭应该轻松、快速，没有喧嚣的动态流，也没有抠图点数限制。",
-      "fixLabel": "使用 ClosetCraft",
-      "items": [
-        {
-          "pain": "其他衣橱应用往往把背景抠图锁在按次计费点数或按月订阅的付费墙后面。",
-          "fix": "在您的 iPhone 本地提供无限次免费抠图去背，永久免费。"
-        },
-        {
-          "pain": "许多穿搭应用充斥着达人动态、带货导购链接和嘈杂的推送通知。",
-          "fix": "零社交动态、零广告、零账号体系，眼中只有您真正拥有的衣物。"
-        },
-        {
-          "pain": "人很容易反复穿那固定的十来件衣服，让衣橱里一半的衣物默默积灰。",
-          "fix": "单次穿着成本统计与闲置提醒，帮您重新轮换并唤醒被遗忘的角落单品。"
-        }
-      ]
-    },
-    "features": {
-      "eyebrow": "功能亮点",
-      "title": "让您更充分利用现有衣橱的一切工具",
-      "intro": "围绕您真实衣橱打造的五款静谧实用工具。",
-      "items": [
-        {
-          "eyebrow": "本地 AI 识别",
-          "tag": "",
-          "title": "免费智能抠图去背",
-          "body": "无论把衣物放在床上还是挂在衣架上拍下来，ClosetCraft 都能直接在您的 iPhone 上去除背景并自动识别主色调。",
-          "points": [
-            "免费版即享无限次抠图",
-            "无需上传云端，无需消耗 AI 点数",
-            "支持完全离线运行"
-          ]
-        },
-        {
-          "eyebrow": "穿搭灵感",
-          "tag": "",
-          "title": "含配饰的智能穿搭推荐",
-          "body": "选定季节与场合，固定一件您想穿的单品，即可从待洗衣物之外的洁净衣物中随机组合搭配——连包袋、鞋履和首饰都能一并纳入。",
-          "points": [
-            "锁定任意单品并围绕它自由切换搭配",
-            "自动跳过标记为「清洗中」的衣物",
-            "可自由开关是否包含配饰"
-          ]
-        },
-        {
-          "eyebrow": "造型画册",
-          "tag": "",
-          "title": "自由排版穿搭画布",
-          "body": "像制作电子时尚杂志一样自由排列抠图单品。拖拽、双指缩放、旋转以及调整图层前后顺序，丝滑流畅，绝不自动弹回。",
-          "points": [
-            "顺滑的图层叠加与旋转操作",
-            "按场合与季节分类保存造型",
-            "在穿搭日历中直接复用已保存造型"
-          ]
-        },
-        {
-          "eyebrow": "日历与出行",
-          "tag": "出行清单需 Pro",
-          "title": "穿搭日历与旅行打包清单",
-          "body": "在日历上记录晨间、日间、晚间或运动穿搭。出行前只需选好几天要穿的造型，即可自动生成去重后的行李打包清单。",
-          "points": [
-            "支持单日记录多套穿搭",
-            "自动累计每件单品的穿着次数",
-            "清晰展示每件单品在行程中可复用几套造型"
-          ]
-        },
-        {
-          "eyebrow": "衣橱账本",
-          "tag": "Pro",
-          "title": "单次穿着成本与闲置提醒",
-          "body": "查看衣橱总价值、性价比最高的宝藏单品，以及连续 90 天未曾穿过的衣物，帮您决定下一套该穿什么——或该断舍离什么。",
-          "points": [
-            "单次穿着成本排行榜",
-            "品类与色系占比分布图",
-            "自动本地快照与 JSON 完整备份"
-          ]
-        }
-      ]
-    },
-    "screenshots": {
-      "eyebrow": "应用截图",
-      "title": "走进 ClosetCraft",
-      "intro": "温润克制的界面设计，只为让您的衣物成为绝对主角。",
-      "items": [
-        { "title": "衣橱", "caption": "按品类、季节或待洗状态浏览干净利落的抠图单品。" },
-        { "title": "抠图", "caption": "设备本地智能抠图去背，照片绝不上传。" },
-        { "title": "推荐", "caption": "固定心仪单品，一键探索多种穿搭组合。" },
-        { "title": "画布", "caption": "自然流畅地叠加图层、旋转与缩放单品。" },
-        { "title": "旅行打包", "caption": "直接根据行程穿搭生成去重打包清单。" },
-        { "title": "数据洞察", "caption": "追踪单次穿着成本，发现被冷落的衣物。" }
-      ]
-    },
-    "pricing": {
-      "eyebrow": "价格方案",
-      "title": "慷慨的免费版，一次买断升级 Pro",
-      "intro": "免费开始整理您的数字衣橱。需要无限单品容量与旅行打包功能时，只需一次性升级即可。",
-      "note": "Pro 终身版为一次性 App 内购买，支持「家人共享」，并包含未来所有功能更新。",
-      "plans": [
-        {
-          "name": "免费版",
-          "price": "$0",
-          "cadence": "永久免费",
-          "description": "足以将一套胶囊衣橱或日常高频单品全面数字化。",
-          "featuresLabel": "",
-          "tag": "",
-          "ctaNote": "下载即可立即拍摄录入您的第一批衣物。",
-          "features": [
-            "最多收录 60 件衣物与 25 套造型",
-            "无限次免费本地抠图去背",
-            "智能穿搭推荐与自由画布",
-            "穿搭日历与 CSV 数据导出",
-            "无广告，无需账号"
-          ]
-        },
-        {
-          "name": "Pro 版",
-          "price": "$19.99",
-          "cadence": "一次性买断，终身使用",
-          "description": "专为完整大衣橱和经常出差旅行的用户打造。",
-          "featuresLabel": "包含免费版全部功能，外加：",
-          "tag": "终身版",
-          "ctaNote": "若您更习惯按年付费，也可选择 $9.99/年。终身版支持「家人共享」。",
-          "features": [
-            "无限数量衣物与穿搭造型",
-            "智能旅行打包核对清单",
-            "完整单次穿着成本与闲置统计",
-            "主屏幕小组件",
-            "完整 JSON 备份与恢复"
-          ]
-        }
-      ]
-    },
-    "compare": {
-      "eyebrow": "横向对比",
-      "title": "ClosetCraft 对比订阅制衣橱应用",
-      "intro": "为什么我们坚持舍弃社交信息流、云端绑定和抠图点数付费墙。",
-      "caption": "ClosetCraft 与常见订阅制及社交衣橱应用对比表",
-      "linkLabel": "阅读完整对比指南",
-      "columnNames": ["ClosetCraft", "常见衣橱应用"],
-      "columnNotes": ["", "含社交功能或订阅制"],
-      "rows": [
-        { "label": "抠图去背", "cells": ["设备本地免费且不限次数", "按点数计费或需 Pro 会员"] },
-        { "label": "社交动态 / 广告", "cells": ["永无", "含社区动态、导购链接或广告"] },
-        { "label": "是否需要账号", "cells": ["无需账号", "通常强制登录"] },
-        { "label": "价格", "cells": ["免费，或 $19.99 一次性买断", "每月 $5–15 订阅费"] }
-      ]
-    },
-    "faq": {
-      "title": "关于 ClosetCraft 的常见解答",
-      "intro": "关于隐私安全、智能抠图与定价方式的坦诚说明。",
-      "items": [
-        {
-          "q": "我的衣物照片会被上传到服务器吗？",
-          "a": "不会。抠图去背全程使用 Apple Vision 直接在您的 iPhone 本地运行。您的照片与穿搭计划只留在自己的设备上，绝不会触及我们的服务器。"
-        },
-        {
-          "q": "免费的背景抠图效果怎么样？",
-          "a": "它调用 iOS 系统内置的主体提取引擎，毛衣、衬衫、鞋履和包袋通常在一秒左右即可干净抠出，无需云端点数，也没有水印。如果您更喜欢，也可以随时保留原图。"
-        },
-        {
-          "q": "免费版和 Pro 版分别包含哪些功能？",
-          "a": "免费版支持最多 60 件衣物、25 套已保存造型、无限次本地抠图去背、穿搭日历记录和 CSV 导出。ClosetCraft Pro（$19.99 买断或 $9.99/年）则解锁无限衣物与造型数量、旅行打包清单、完整单次穿着成本洞察、小组件和 JSON 备份。"
-        },
-        {
-          "q": "我可以添加包袋、鞋子和配饰吗？",
-          "a": "可以。配饰拥有 8 个专属分类（包袋、首饰、帽子、腰带、袜类、眼镜、围巾及其他），您在生成穿搭建议时还可以自由切换是否包含配饰。"
-        },
-        {
-          "q": "应用里有社交动态或博主带货广场吗？",
-          "a": "没有。ClosetCraft 没有公开个人主页、没有粉丝关注，也没有赞助商导购链接。它纯粹是为管理您自己衣橱而生的私密工具。"
-        }
-      ]
-    },
-    "cta": {
-      "title": "重新爱上您自己的衣橱",
-      "body": "免费支持多达 60 件单品及无限次本地抠图。随时以 $19.99 一次买断解锁全部功能。",
-      "secondaryLabel": "查看价格"
-    },
-    "schemaDescription": "专为 iPhone 打造的私密数字衣橱与穿搭规划应用，自带免费本地抠图去背。"
-  },
-  "kanso": {
-    "seo": {
-      "title": "无需绑定银行的订阅与免费试用追踪应用 | Kanso",
+      "title": "无需绑定银行的订阅与免费试用追踪应用 | SubWard",
       "description": "在一个清爽的界面上掌握每一项订阅和免费试用。试用扣款前及时提醒、本地扫描账单截图、一键直达取消指南。无需登录银行账号，一次买断。"
     },
     "hero": {
       "title": "订阅与免费试用追踪 — 无需登录银行",
       "subtitle": "所有订阅与免费试用尽收一个静谧界面。在试用期转为扣费前及时预警，一键直达取消页面。",
-      "trust": ["无需登录银行", "免费追踪 5 项活跃订阅", "Pro 版一次性买断 $14.99"]
+      "trust": [
+        "无需登录银行",
+        "免费追踪 5 项活跃订阅",
+        "Pro 版一次性买断 $14.99"
+      ]
     },
     "pain": {
-      "eyebrow": "为什么选择 Kanso",
+      "eyebrow": "为什么选择 SubWard",
       "title": "免费试用往往就是为了让人遗忘而设计的",
-      "intro": "哪怕只及时拦住一次被遗忘的年度试用扣费，Kanso 就已经值回票价好几倍。",
-      "fixLabel": "使用 Kanso",
+      "intro": "哪怕只及时拦住一次被遗忘的年度试用扣费，SubWard 就已经值回票价好几倍。",
+      "fixLabel": "使用 SubWard",
       "items": [
         {
           "pain": "您开启了一个 7 天免费试用，忘了提前 24 小时取消，结果直接被扣了一整年的年费。",
@@ -427,8 +290,8 @@
         {
           "eyebrow": "快速录入",
           "tag": "",
-          "title": "55+ 服务模板与本地截图识别",
-          "body": "直接从热门全球及区域服务模板中选择——或随手拍摄账单、选取 App Store 截图，Kanso 会在您的 iPhone 本地自动提取价格、周期与续费日期。",
+          "title": "60+ 服务模板与本地截图识别",
+          "body": "直接从热门全球及区域服务模板中选择——或随手拍摄账单、选取 App Store 截图，SubWard 会在您的 iPhone 本地自动提取价格、周期与续费日期。",
           "points": [
             "预填官方退订链接与服务图标",
             "Apple Vision OCR 全程 100% 离线运行",
@@ -483,15 +346,33 @@
     },
     "screenshots": {
       "eyebrow": "应用截图",
-      "title": "近距离了解 Kanso",
+      "title": "近距离了解 SubWard",
       "intro": "克制清晰的数字排版、醒目的试用预警，绝无杂乱信息。",
       "items": [
-        { "title": "雷达总览", "caption": "本月总支出、临期试用及即将扣费项目一览。" },
-        { "title": "账单识别", "caption": "直接从截图中提取价格与扣款日期。" },
-        { "title": "取消指南", "caption": "清晰的分步说明与直达取消页面的链接。" },
-        { "title": "日历视图", "caption": "在扣款高峰周到来前提前预知。" },
-        { "title": "消费洞察", "caption": "分类支出明细与已取消试用的省钱统计。" },
-        { "title": "小组件", "caption": "直接常驻主屏幕与锁定屏幕的到期倒计时。" }
+        {
+          "title": "雷达总览",
+          "caption": "本月总支出、临期试用及即将扣费项目一览。"
+        },
+        {
+          "title": "账单识别",
+          "caption": "直接从截图中提取价格与扣款日期。"
+        },
+        {
+          "title": "取消指南",
+          "caption": "清晰的分步说明与直达取消页面的链接。"
+        },
+        {
+          "title": "日历视图",
+          "caption": "在扣款高峰周到来前提前预知。"
+        },
+        {
+          "title": "消费洞察",
+          "caption": "分类支出明细与已取消试用的省钱统计。"
+        },
+        {
+          "title": "小组件",
+          "caption": "直接常驻主屏幕与锁定屏幕的到期倒计时。"
+        }
       ]
     },
     "pricing": {
@@ -513,7 +394,7 @@
             "已取消项目不占用这 5 个名额",
             "完整三阶段试用提醒（3 天、24 小时、2 小时）",
             "全部经核验的一键取消指南",
-            "支持 20+ 种货币与 CSV 导出"
+            "支持 30+ 种货币与 CSV 导出"
           ]
         },
         {
@@ -523,7 +404,7 @@
           "description": "适合希望无限制追踪所有服务、账单和币种的用户。",
           "featuresLabel": "包含免费版全部功能，外加：",
           "tag": "终身版",
-          "ctaNote": "若您更习惯按年付费，也可选择 $7.99/年。终身版支持「家人共享」。",
+          "ctaNote": "若您更习惯按年付费，也可选择 $10.00/年。终身版支持「家人共享」。",
           "features": [
             "无限数量订阅与免费试用",
             "无限次本地账单与截图识别",
@@ -536,42 +417,72 @@
     },
     "compare": {
       "eyebrow": "横向对比",
-      "title": "Kanso 对比绑定银行的订阅追踪应用",
-      "intro": "看看 Kanso 与 Rocket Money 以及 Bobby 这类手动记录工具相比有何差异。",
-      "caption": "Kanso 与绑定银行型及手动订阅追踪应用对比表",
+      "title": "SubWard 对比绑定银行的订阅追踪应用",
+      "intro": "看看 SubWard 与 Rocket Money 以及 Bobby 这类手动记录工具相比有何差异。",
+      "caption": "SubWard 与绑定银行型及手动订阅追踪应用对比表",
       "linkLabel": "阅读完整对比指南",
-      "columnNames": ["Kanso", "绑定银行类应用"],
-      "columnNotes": ["", "例如 Rocket Money"],
+      "columnNames": [
+        "SubWard",
+        "绑定银行类应用"
+      ],
+      "columnNotes": [
+        "",
+        "例如 Rocket Money"
+      ],
       "rows": [
-        { "label": "是否需登录银行", "cells": ["绝不索取", "核心运作依赖银行授权"] },
-        { "label": "免费试用提醒", "cells": ["截止前 3 天、24 小时与 2 小时提醒", "多为扣款后通知"] },
-        { "label": "是否需要账号", "cells": ["无需账号", "必须注册登录"] },
-        { "label": "价格", "cells": ["免费，或 $14.99 一次性买断", "按月订阅收费"] }
+        {
+          "label": "是否需登录银行",
+          "cells": [
+            "绝不索取",
+            "核心运作依赖银行授权"
+          ]
+        },
+        {
+          "label": "免费试用提醒",
+          "cells": [
+            "截止前 3 天、24 小时与 2 小时提醒",
+            "多为扣款后通知"
+          ]
+        },
+        {
+          "label": "是否需要账号",
+          "cells": [
+            "无需账号",
+            "必须注册登录"
+          ]
+        },
+        {
+          "label": "价格",
+          "cells": [
+            "免费，或 $14.99 一次性买断",
+            "按月订阅收费"
+          ]
+        }
       ]
     },
     "faq": {
-      "title": "关于 Kanso 的常见解答",
+      "title": "关于 SubWard 的常见解答",
       "intro": "关于隐私保护、试用预警和退订机制的坦诚回答。",
       "items": [
         {
-          "q": "Kanso 会连接我的银行账户吗？",
-          "a": "不会。Kanso 绝不会索取您的银行登录凭据、银行卡号或 Plaid 授权。您可以从内置服务目录中几秒添加订阅，或者直接在 iPhone 本地扫描账单截图。"
+          "q": "SubWard 会连接我的银行账户吗？",
+          "a": "不会。SubWard 绝不会索取您的银行登录凭据、银行卡号或 Plaid 授权。您可以从内置服务目录中几秒添加订阅，或者直接在 iPhone 本地扫描账单截图。"
         },
         {
           "q": "免费试用提醒是如何工作的？",
-          "a": "Apple 和绝大多数服务商都要求至少在试用结束前 24 小时取消订阅。Kanso 会在取消截止时间前 3 天、24 小时和 2 小时在本地推送通知，留给您充裕的考虑时间。"
+          "a": "Apple 和绝大多数服务商都要求至少在试用结束前 24 小时取消订阅。SubWard 会在取消截止时间前 3 天、24 小时和 2 小时在本地推送通知，留给您充裕的考虑时间。"
         },
         {
-          "q": "Kanso 能替我自动取消订阅吗？",
-          "a": "不能——任何未持有您 Apple ID 或银行密码的隐私应用，都无法在合法合规的前提下替您直接退订。Kanso 采取更务实的做法：为您提供经过核验的一键取消指南，直接打开 Apple「订阅」页面或对应服务商的官方退订入口。"
+          "q": "SubWard 能替我自动取消订阅吗？",
+          "a": "不能——任何未持有您 Apple ID 或银行密码的隐私应用，都无法在合法合规的前提下替您直接退订。SubWard 采取更务实的做法：为您提供经过核验的一键取消指南，直接打开 Apple「订阅」页面或对应服务商的官方退订入口。"
         },
         {
           "q": "免费版和 Pro 版包含哪些区别？",
-          "a": "免费版涵盖最多 5 项活跃订阅或免费试用（已标记取消的项目不占名额）、完整三阶段试用提醒、全部取消指南及 CSV 导出。Pro 版（$14.99 买断或 $7.99/年）则解锁无限项目数、无限次截图扫描、小组件、完整统计洞察和 JSON 备份。"
+          "a": "免费版涵盖最多 5 项活跃订阅或免费试用（已标记取消的项目不占名额）、完整三阶段试用提醒、全部取消指南及 CSV 导出。Pro 版（$14.99 买断或 $10.00/年）则解锁无限项目数、无限次截图扫描、小组件、完整统计洞察和 JSON 备份。"
         },
         {
-          "q": "Kanso 支持哪些货币？",
-          "a": "Kanso 支持包括 USD、EUR、GBP、JPY、KRW、VND 在内的 20 多种货币，并会自动将总额折算为您选定的基准货币。"
+          "q": "SubWard 支持哪些货币？",
+          "a": "SubWard 支持包括 USD、EUR、GBP、JPY、KRW、VND 在内的 20 多种货币，并会自动将总额折算为您选定的基准货币。"
         }
       ]
     },
@@ -581,5 +492,250 @@
       "secondaryLabel": "查看价格"
     },
     "schemaDescription": "专为 iPhone 打造的私密订阅与免费试用追踪应用，无需绑定银行账号，支持一次买断升级 Pro。"
+  },
+  "stillhum": {
+    "seo": {
+      "title": "StillHum: Offline White Noise & Sleep Mixer",
+      "description": "Blend 25 offline sleep sounds (6 procedural DSP + 19 stereo recordings) on iPhone. Zero ads, 3-band EQ, smooth fade sleep timer, and $14.99 Lifetime Pro."
+    },
+    "hero": {
+      "title": "StillHum: Offline White Noise & Sleep Soundscape Mixer",
+      "subtitle": "Combine 6 pure procedural noise generators and 19 bundled stereo field recordings. Zero mid-night ads, zero streaming, and a pay-once Lifetime option.",
+      "trust": [
+        "25 offline sounds",
+        "9 core sounds at $0",
+        "Lifetime Pro $14.99"
+      ]
+    },
+    "pain": {
+      "eyebrow": "Why StillHum",
+      "title": "Sleep apps should never wake you up",
+      "intro": "Built from real listener frustrations with ad-filled and subscription-locked white noise apps.",
+      "fixLabel": "With StillHum",
+      "items": [
+        {
+          "pain": "Ad-supported sleep apps blast loud pop-ups or stop playing when your screen locks.",
+          "fix": "Zero ads in every tier, native background audio, and smooth S-curve fade sleep timers."
+        },
+        {
+          "pain": "Short looped recordings click or repeat every 10 seconds, keeping light sleepers awake.",
+          "fix": "Real-time procedural DSP synthesis plus 100ms equal-power stereo crossfade buffers."
+        },
+        {
+          "pain": "Big sleep apps demand $50–$70/year subscriptions and an internet connection just to play rain.",
+          "fix": "100% offline on flights. Start with 9 core sounds at $0, or own all 25 sounds forever for $14.99."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "25 hybrid sounds tuned for uninterrupted rest",
+      "intro": "Real-time DSP math meets curated field acoustics, all inside one calm nocturnal studio.",
+      "items": [
+        {
+          "eyebrow": "Hybrid engine",
+          "tag": "",
+          "title": "6 procedural DSP + 19 bundled stereo recordings",
+          "body": "Synthesize pure White, Voss-McCartney Pink, Brown, Green, Box Fan, and Womb & Heartbeat audio in real time — or layer 19 bundled CC0/Public Domain field recordings completely offline.",
+          "points": [
+            "9 core sounds unlocked at $0 forever",
+            "15-second live Pro previews directly inside your mix",
+            "Works in Airplane Mode with zero downloads"
+          ]
+        },
+        {
+          "eyebrow": "Multi-layer mixer",
+          "tag": "Pro",
+          "title": "Blend up to 6 simultaneous channels",
+          "body": "Combine soft pink noise with distant rain on a roof and a quiet box fan. Save unlimited custom mixes for bedtime, deep focus, travel, or baby naps.",
+          "points": [
+            "Independent volume sliders per layer",
+            "4 single-layer presets included at $0",
+            "12 curated presets including Baby Nursery & Tinnitus Relief"
+          ]
+        },
+        {
+          "eyebrow": "Acoustic shaping",
+          "tag": "Pro",
+          "title": "Per-channel 3-band RBJ Biquad EQ",
+          "body": "Roll off harsh high frequencies or boost warm lows on every individual layer so your soundscape fits your ears and speaker.",
+          "points": [
+            "Low, Mid, and High tone sculpting per channel",
+            "Ideal for sensitive ears and tinnitus masking",
+            "Zero latency native Apple AVAudioEngine processing"
+          ]
+        },
+        {
+          "eyebrow": "Sleep reliability",
+          "tag": "",
+          "title": "Smooth fade timers & interruption safety",
+          "body": "Drift off with gentle S-curve or linear fade-in and fade-out envelopes. StillHum recovers automatically after phone calls and pauses safely if headphones unplug.",
+          "points": [
+            "Full sleep timer & fade curves included at $0",
+            "Lock Screen Now Playing & remote controls",
+            "Sleep session history log on-device"
+          ]
+        },
+        {
+          "eyebrow": "Quick access",
+          "tag": "Pro",
+          "title": "Home & Lock Screen Widgets + open backups",
+          "body": "Launch your favorite bedtime mix from your Home or Lock Screen in one tap, and back up your custom mixes anytime via portable JSON/CSV.",
+          "points": [
+            "Small & Medium Home widgets",
+            "Lock Screen circular & rectangular controls",
+            "Available in 23 languages with zero account required"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Screenshots",
+      "title": "Inside StillHum",
+      "intro": "Dark, eye-friendly screens designed for bedside use without glare.",
+      "items": [
+        {
+          "title": "Mixer",
+          "caption": "Layer up to 6 sounds with live waveform feedback."
+        },
+        {
+          "title": "25 Sounds",
+          "caption": "6 pure DSP generators and 19 offline field recordings."
+        },
+        {
+          "title": "3-Band EQ",
+          "caption": "Warm up harsh hiss per channel in real time."
+        },
+        {
+          "title": "Sleep Timer",
+          "caption": "Smooth S-curve fade-out and call recovery."
+        },
+        {
+          "title": "Presets",
+          "caption": "12 presets for deep sleep, focus, baby, and tinnitus."
+        },
+        {
+          "title": "Widgets",
+          "caption": "Start your bedtime mix from the Lock Screen."
+        }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "Calm sleep without a $70/year subscription",
+      "intro": "Start with 9 core sounds and smooth sleep timers at $0. Unlock everything once for $14.99.",
+      "note": "StillHum Pro Lifetime is a single in-app purchase with Family Sharing. Every sound works 100% offline forever.",
+      "plans": [
+        {
+          "name": "Starter",
+          "price": "$0",
+          "cadence": "forever",
+          "description": "Everything you need for calm, ad-free nightly sleep.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Open and press play — no sign-up required.",
+          "features": [
+            "9 core sounds (White, Pink, Brown, Rain, Fan & more)",
+            "15-second live previews of all Pro sounds",
+            "4 built-in presets & smooth fade-in/fade-out sleep timer",
+            "100% offline background audio playback",
+            "Zero ads, zero accounts, zero tracking"
+          ]
+        },
+        {
+          "name": "StillHum Pro",
+          "price": "$14.99",
+          "cadence": "one time, lifetime",
+          "description": "The complete 25-sound offline studio you own for good.",
+          "featuresLabel": "Everything in Starter, plus:",
+          "tag": "Lifetime",
+          "ctaNote": "Or $8.99/year (with 7-day free trial). Family Sharing included on Lifetime.",
+          "features": [
+            "All 25 sounds (6 pure DSP + 19 CC0 field recordings)",
+            "Mix up to 6 simultaneous channels",
+            "Per-channel 3-band RBJ Biquad Tone EQ",
+            "All 12 presets (Baby Nursery & Tinnitus Relief) & unlimited mixes",
+            "JSON/CSV backup & Home/Lock Screen Widgets"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Compare",
+      "title": "StillHum vs subscription sleep apps",
+      "intro": "Why we skipped accounts, streaming DRM, mid-night ads, and $70/year renewals.",
+      "caption": "StillHum compared with typical subscription and ad-supported white noise apps",
+      "linkLabel": "Read the full comparison",
+      "columnNames": [
+        "StillHum",
+        "Subscription sleep apps"
+      ],
+      "columnNotes": [
+        "",
+        "e.g. Calm, BetterSleep"
+      ],
+      "rows": [
+        {
+          "label": "Works 100% offline",
+          "cells": [
+            "All 25 sounds bundled",
+            "Requires downloads or login"
+          ]
+        },
+        {
+          "label": "Ads or audio interruptions",
+          "cells": [
+            "None, ever",
+            "Ads in free tiers / upsells"
+          ]
+        },
+        {
+          "label": "Account required",
+          "cells": [
+            "No account",
+            "Usually required"
+          ]
+        },
+        {
+          "label": "Price",
+          "cells": [
+            "$0 starter, $14.99 once ($8.99/yr)",
+            "$40–$70 per year"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "title": "StillHum questions, answered",
+      "intro": "Straight answers about offline audio, DSP synthesis, and pricing.",
+      "items": [
+        {
+          "q": "Does StillHum work 100% offline on flights?",
+          "a": "Yes. All 25 sounds — 6 real-time procedural DSP generators and 19 bundled stereo field recordings — live directly inside the app with zero streaming, zero cloud license checks, and zero accounts."
+        },
+        {
+          "q": "Will StillHum ever play mid-night ads or audio interruptions?",
+          "a": "Never. StillHum has zero ads in both the Starter and Pro versions, and handles background playback, phone-call recovery, and headphone-unplug safety pause cleanly."
+        },
+        {
+          "q": "What is included in Starter vs StillHum Pro?",
+          "a": "Starter ($0 forever) includes 9 core sounds, 15-second live Pro previews, 4 built-in presets, and smooth sleep timers. StillHum Pro ($14.99 Lifetime with Family Sharing, or $8.99/year with 7-day trial) unlocks all 25 sounds, 6-channel mixing, 3-band EQ, all 12 presets, unlimited custom mixes, backup, and Widgets."
+        },
+        {
+          "q": "Are there audible loop seams in the rain or ocean tracks?",
+          "a": "No. Procedural sounds are synthesized continuously in real time via AVAudioSourceNode, and all 19 CC0/Public Domain field recordings use 100ms equal-power stereo crossfade buffers."
+        },
+        {
+          "q": "Does StillHum collect audio, microphone, or personal data?",
+          "a": "No. StillHum requests zero microphone, camera, or location permissions and runs with zero third-party analytics SDKs."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Sleep through the night with zero ads",
+      "body": "Start with 9 offline sounds at $0, audition Pro sounds live for 15 seconds, or unlock all 25 sounds once for $14.99.",
+      "secondaryLabel": "See pricing"
+    },
+    "schemaDescription": "100% offline hybrid white noise and sleep soundscape mixer for iPhone with 25 sounds, 3-band EQ, and pay-once Lifetime Pro."
   }
 }

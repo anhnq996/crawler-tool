@@ -7,7 +7,11 @@
     "hero": {
       "title": "iPhone için Tansiyon Takipçisi ve Günlüğü",
       "subtitle": "Ölçümleri saniyeler içinde kaydedin, tansiyon cihazınızın ekranını tarayın, doktorunuza hazır PDF paylaşın. Reklam yok, hesap yok.",
-      "trust": ["Ücretsiz indirin", "Pro tek seferlik $12.99", "Veriler iPhone'unuzda kalır"]
+      "trust": [
+        "Ücretsiz indirin",
+        "Pro tek seferlik $12.99",
+        "Veriler iPhone'unuzda kalır"
+      ]
     },
     "pain": {
       "eyebrow": "Neden PulseLog",
@@ -96,12 +100,30 @@
       "title": "PulseLog'a yakından bakın",
       "intro": "Sakin ekranlar, büyük rakamlar ve aramak zorunda kalmadığınız her şey.",
       "items": [
-        { "title": "Bugün", "caption": "Son ölçümünüz ve haftalık aralığınız bir bakışta." },
-        { "title": "Tara", "caption": "Ölçümü doğrudan cihazınızın ekranından yakalayın." },
-        { "title": "Eğilimler", "caption": "Sabah ve akşam ortalamaları yan yana." },
-        { "title": "Rapor", "caption": "İstediğiniz tarih aralığı için doktora hazır PDF." },
-        { "title": "Aile", "caption": "Tek iPhone'da ayrı profiller." },
-        { "title": "Apple Sağlık", "caption": "Kontrolü sizde olan isteğe bağlı çift yönlü eşzamanlama." }
+        {
+          "title": "Bugün",
+          "caption": "Son ölçümünüz ve haftalık aralığınız bir bakışta."
+        },
+        {
+          "title": "Tara",
+          "caption": "Ölçümü doğrudan cihazınızın ekranından yakalayın."
+        },
+        {
+          "title": "Eğilimler",
+          "caption": "Sabah ve akşam ortalamaları yan yana."
+        },
+        {
+          "title": "Rapor",
+          "caption": "İstediğiniz tarih aralığı için doktora hazır PDF."
+        },
+        {
+          "title": "Aile",
+          "caption": "Tek iPhone'da ayrı profiller."
+        },
+        {
+          "title": "Apple Sağlık",
+          "caption": "Kontrolü sizde olan isteğe bağlı çift yönlü eşzamanlama."
+        }
       ]
     },
     "pricing": {
@@ -150,13 +172,43 @@
       "intro": "PulseLog'un App Store'daki reklam destekli ve abonelikli takipçilerle karşılaştırması.",
       "caption": "PulseLog ile klasik tansiyon takip uygulamalarının karşılaştırması",
       "linkLabel": "Tam karşılaştırmayı okuyun",
-      "columnNames": ["PulseLog", "Klasik tansiyon uygulamaları"],
-      "columnNotes": ["", "Reklam destekli veya abonelikli"],
+      "columnNames": [
+        "PulseLog",
+        "Klasik tansiyon uygulamaları"
+      ],
+      "columnNotes": [
+        "",
+        "Reklam destekli veya abonelikli"
+      ],
       "rows": [
-        { "label": "Reklamlar", "cells": ["Asla yok", "Ücretsiz sürümlerde yaygın"] },
-        { "label": "Hesap zorunluluğu", "cells": ["Hesap yok", "Genellikle zorunlu"] },
-        { "label": "Doktor PDF raporu", "cells": ["Pro'ya dahil", "Çoğunlukla yalnızca abonelikte"] },
-        { "label": "Fiyat", "cells": ["Ücretsiz veya tek sefer $12.99", "Aylık $3–10"] }
+        {
+          "label": "Reklamlar",
+          "cells": [
+            "Asla yok",
+            "Ücretsiz sürümlerde yaygın"
+          ]
+        },
+        {
+          "label": "Hesap zorunluluğu",
+          "cells": [
+            "Hesap yok",
+            "Genellikle zorunlu"
+          ]
+        },
+        {
+          "label": "Doktor PDF raporu",
+          "cells": [
+            "Pro'ya dahil",
+            "Çoğunlukla yalnızca abonelikte"
+          ]
+        },
+        {
+          "label": "Fiyat",
+          "cells": [
+            "Ücretsiz veya tek sefer $12.99",
+            "Aylık $3–10"
+          ]
+        }
       ]
     },
     "faq": {
@@ -196,214 +248,25 @@
     },
     "schemaDescription": "iPhone için gizlilik odaklı tansiyon takipçisi ve günlüğü."
   },
-  "closetcraft": {
+  "subward": {
     "seo": {
-      "title": "iPhone için Dijital Dolap ve Kombin Planlayıcı — Gizli, Reklamsız | ClosetCraft",
-      "description": "Cihaz üzerinde ücretsiz arka plan kaldırma, akıllı kombin önerileri, giyim takvimi ve seyahat valiz listeleriyle gardırobunuzu düzenleyin. Sosyal akış yok, reklam yok."
-    },
-    "hero": {
-      "title": "Dijital Dolap ve Kombin Planlayıcı — gizli, reklamsız",
-      "subtitle": "Kıyafetlerinizi çekin, iPhone'unuzda ücretsiz temiz kesimler alın, kombinler oluşturun ve seyahatler için hazırlanın. Sosyal akış yok, hesap yok.",
-      "trust": ["Ücretsiz arka plan kaldırma", "Sosyal akış yok", "Pro tek seferlik $19.99"]
-    },
-    "pain": {
-      "eyebrow": "Neden ClosetCraft",
-      "title": "Dolap uygulamaları sosyal medya gibi hissettirmemeli",
-      "intro": "Gardırobunuz kişiseldir. Giyinmek; akışlar veya kredi limitleri olmadan sakin ve hızlı olmalıdır.",
-      "fixLabel": "ClosetCraft ile",
-      "items": [
-        {
-          "pain": "Diğer dolap uygulamaları arka plan kaldırmayı kredilerin veya aylık aboneliklerin arkasına kilitler.",
-          "fix": "Cihaz üzerinde sınırsız arka plan kaldırma iPhone'unuzda sonsuza kadar ücretsizdir."
-        },
-        {
-          "pain": "Birçok gardırop uygulaması influencer akışları, alışveriş bağlantıları ve gürültülü bildirimler dayatır.",
-          "fix": "Sıfır sosyal akış, sıfır reklam ve sıfır hesap. Yalnızca zaten sahip olduğunuz kıyafetler."
-        },
-        {
-          "pain": "Dolabınızın yarısı toz toplarken hep aynı 10 parçayı giymeye devam etmek çok kolaydır.",
-          "fix": "Giyme başına maliyet takibi ve giyilmemiş uyarıları, unutulan parçaları döndürüp yeniden keşfetmenize yardımcı olur."
-        }
-      ]
-    },
-    "features": {
-      "eyebrow": "Özellikler",
-      "title": "Sahip olduklarınızı daha çok giymek için ihtiyacınız olan her şey",
-      "intro": "Gerçek gardırobunuz etrafında tasarlanmış beş sakin araç.",
-      "items": [
-        {
-          "eyebrow": "Cihaz içi yapay zeka",
-          "tag": "",
-          "title": "Ücretsiz arka plan kaldırma",
-          "body": "Yatağınızdaki veya askıdaki herhangi bir giysinin fotoğrafını çekin. ClosetCraft arka planı doğrudan iPhone'unuzda temizler ve baskın rengi otomatik algılar.",
-          "points": [
-            "Ücretsiz sürümde sınırsız kesim",
-            "Sıfır bulut yüklemesi veya yapay zeka kredisi",
-            "Tamamen çevrimdışı çalışır"
-          ]
-        },
-        {
-          "eyebrow": "Kombin fikirleri",
-          "tag": "",
-          "title": "Aksesuarlı akıllı önerici",
-          "body": "Mevsimi ve ortamı seçin, giymek istediğiniz bir parçayı sabitleyin ve çanta, ayakkabı ve takılar dahil temiz kıyafetlerinizden kombinler karıştırın.",
-          "points": [
-            "Herhangi bir parçayı sabitleyip etrafında karıştırın",
-            "Çamaşırda olarak işaretlenenleri atlar",
-            "Aksesuarları açıp kapatın"
-          ]
-        },
-        {
-          "eyebrow": "Kombin defteri",
-          "tag": "",
-          "title": "Serbest kombin tuvali",
-          "body": "Kesimleri dijital bir dergi sayfası gibi özgürce düzenleyin. Sürükleyin, parmakla büyütüp küçültün, döndürün ve geri sekme olmadan katman sırasını ayarlayın.",
-          "points": [
-            "Akıcı katmanlama ve döndürme",
-            "Kombinleri ortama ve mevsime göre kaydedin",
-            "Kayıtlı kombinleri takviminizde yeniden kullanın"
-          ]
-        },
-        {
-          "eyebrow": "Takvim ve seyahat",
-          "tag": "Seyahatler için Pro",
-          "title": "Giyim takvimi ve seyahat valizi",
-          "body": "Sabah, gündüz, akşam veya spor kombinlerini takvime kaydedin. Seyahatler için kombinlerinizi seçin ve otomatik olarak tekilleştirilmiş bir valiz kontrol listesi alın.",
-          "points": [
-            "Günde birden fazla kombin",
-            "Her parça için otomatik sayılan giymeler",
-            "Her parçanın kaç kombini karşıladığını gösterir"
-          ]
-        },
-        {
-          "eyebrow": "Gardırop matematiği",
-          "tag": "Pro",
-          "title": "Giyme başına maliyet ve giyilmemiş uyarıları",
-          "body": "Toplam dolap değerini, en verimli parçalarınızı ve 90 gündür el değmemiş ürünleri görün; böylece sıradaki giyeceklerinizi veya elden çıkaracaklarınızı bilin.",
-          "points": [
-            "Giyme başına maliyet sıralaması",
-            "Kategori ve renk paleti dökümü",
-            "Otomatik yerel anlık görüntüler ve JSON yedekleme"
-          ]
-        }
-      ]
-    },
-    "screenshots": {
-      "eyebrow": "Ekran Görüntüleri",
-      "title": "ClosetCraft'ın içi",
-      "intro": "Kıyafetlerinizi odağa koymak için tasarlanmış sıcak, sakin ekranlar.",
-      "items": [
-        { "title": "Dolap", "caption": "Temiz kesimlere kategori, mevsim veya çamaşır durumuna göre göz atın." },
-        { "title": "Kesim", "caption": "Sıfır yüklemeyle cihaz üzerinde arka plan kaldırma." },
-        { "title": "Öneri", "caption": "Favori bir parçayı sabitleyin ve kombin fikirleri karıştırın." },
-        { "title": "Tuval", "caption": "Kombinleri doğal biçimde katmanlayın, döndürün ve ölçekleyin." },
-        { "title": "Valiz hazırlama", "caption": "Doğrudan kombinlerinizden oluşturulan tekilleştirilmiş kontrol listeleri." },
-        { "title": "İçgörüler", "caption": "Giyme başına maliyeti takip edin ve ihmal edilen parçaları fark edin." }
-      ]
-    },
-    "pricing": {
-      "eyebrow": "Fiyatlandırma",
-      "title": "Cömert ücretsiz sürüm. Pro için tek sefer ödeyin.",
-      "intro": "Dolabınızı ücretsiz kataloglamaya başlayın. Sınırsız parça ve seyahat valizi gerektiğinde bir kez yükseltin.",
-      "note": "Pro Ömür Boyu, Family Sharing özellikli tek seferlik bir uygulama içi satın alımdır. Gelecekteki tüm güncellemeler dahildir.",
-      "plans": [
-        {
-          "name": "Ücretsiz",
-          "price": "$0",
-          "cadence": "süresiz",
-          "description": "Bir kapsül veya günlük dolabı dijitalleştirmek için gereken her şey.",
-          "featuresLabel": "",
-          "tag": "",
-          "ctaNote": "İndirin ve ilk parçalarınızı hemen fotoğraflayın.",
-          "features": [
-            "60 adede kadar kıyafet ve 25 kombin",
-            "Sınırsız ücretsiz arka plan kaldırma",
-            "Akıllı kombin önerici ve tuval",
-            "Giyim takvimi ve CSV dışa aktarım",
-            "Reklam yok, hesap yok"
-          ]
-        },
-        {
-          "name": "Pro",
-          "price": "$19.99",
-          "cadence": "tek seferlik, ömür boyu",
-          "description": "Tam gardıroplar ve sık seyahat edenler için üretildi.",
-          "featuresLabel": "Ücretsiz sürümdeki her şey, artı:",
-          "tag": "Ömür Boyu",
-          "ctaNote": "İsterseniz yıllık $9.99 da seçebilirsiniz. Ömür Boyu sürümde Family Sharing dahildir.",
-          "features": [
-            "Sınırsız kıyafet ve kombin",
-            "Akıllı seyahat valiz listeleri",
-            "Tam giyme başına maliyet ve giyilmemiş içgörüleri",
-            "Ana Ekran araç takımları",
-            "Tam JSON yedekleme ve geri yükleme"
-          ]
-        }
-      ]
-    },
-    "compare": {
-      "eyebrow": "Karşılaştır",
-      "title": "ClosetCraft vs abonelikli dolap uygulamaları",
-      "intro": "Neden sosyal akışları, bulut bağımlılığını ve kredi duvarlarını dışarıda bıraktık.",
-      "caption": "ClosetCraft ile klasik abonelikli ve sosyal dolap uygulamalarının karşılaştırması",
-      "linkLabel": "Tam karşılaştırmayı okuyun",
-      "columnNames": ["ClosetCraft", "Klasik dolap uygulamaları"],
-      "columnNotes": ["", "Sosyal veya abonelikli"],
-      "rows": [
-        { "label": "Arka plan kaldırma", "cells": ["Cihazda ücretsiz ve sınırsız", "Kredi veya Pro sürüm"] },
-        { "label": "Sosyal akış / reklamlar", "cells": ["Asla yok", "Akışlar, alışveriş bağlantıları veya reklamlar"] },
-        { "label": "Hesap zorunluluğu", "cells": ["Hesap yok", "Genellikle zorunlu"] },
-        { "label": "Fiyat", "cells": ["Ücretsiz veya tek sefer $19.99", "Aylık $5–15"] }
-      ]
-    },
-    "faq": {
-      "title": "ClosetCraft hakkında sorular ve yanıtlar",
-      "intro": "Gizlilik, arka plan kaldırma ve fiyatlandırma hakkında net yanıtlar.",
-      "items": [
-        {
-          "q": "Kıyafet fotoğraflarım bir sunucuya yükleniyor mu?",
-          "a": "Hayır. Arka plan kaldırma Apple Vision kullanılarak doğrudan iPhone'unuzda çalışır. Fotoğraflarınız ve kombin planlarınız cihazınızda kalır ve sunucularımıza asla dokunmaz."
-        },
-        {
-          "q": "Ücretsiz arka plan kaldırma ne kadar iyi çalışıyor?",
-          "a": "Yerleşik iOS özne ayırma motorunu kullanır; böylece kazaklar, gömlekler, ayakkabılar ve çantalar bulut kredisi veya filigran olmadan yaklaşık bir saniyede temizce kesilir. Dilerseniz her zaman orijinal fotoğrafı koruyabilirsiniz."
-        },
-        {
-          "q": "Ücretsiz sürüm ve Pro arasındaki fark nedir?",
-          "a": "Ücretsiz sürüm 60 adede kadar kıyafet, 25 kayıtlı kombin, cihazda sınırsız arka plan kaldırma, giyim takvimi kaydı ve CSV dışa aktarım sunar. ClosetCraft Pro (tek seferlik $19.99 veya yıllık $9.99) sınırsız parça ve kombin, seyahat valiz listeleri, tam giyme başına maliyet içgörüleri, araç takımları ve JSON yedeklemenin kilidini açar."
-        },
-        {
-          "q": "Çanta, ayakkabı ve aksesuar ekleyebilir miyim?",
-          "a": "Evet. Aksesuarlar için 8 özel tür bulunur (çanta, takı, şapka, kemer, çorap, gözlük, atkı/şal ve diğer) ve kombin oluştururken aksesuarların dahil edilip edilmeyeceğini seçebilirsiniz."
-        },
-        {
-          "q": "Sosyal bir akış veya influencer pazaryeri var mı?",
-          "a": "Hayır. ClosetCraft'ta herkese açık profil, takipçi veya sponsorlu kıyafet bağlantısı yoktur. Tamamen kendi gardırobunuz için gizli bir araç olarak tasarlanmıştır."
-        }
-      ]
-    },
-    "cta": {
-      "title": "Dolabınıza yeniden aşık olun",
-      "body": "Cihazda sınırsız arka plan kaldırma ile 60 parçaya kadar ücretsiz. İstediğiniz zaman $19.99'a tek sefer yükseltin.",
-      "secondaryLabel": "Fiyatlandırmayı görün"
-    },
-    "schemaDescription": "iPhone için ücretsiz cihaz içi arka plan kaldırmalı gizlilik odaklı dijital dolap ve kombin planlayıcı."
-  },
-  "kanso": {
-    "seo": {
-      "title": "Abonelik ve Ücretsiz Deneme Takipçisi, Banka Girişi Yok | Kanso",
+      "title": "Abonelik ve Ücretsiz Deneme Takipçisi, Banka Girişi Yok | SubWard",
       "description": "Tüm aboneliklerinizi ve ücretsiz denemelerinizi tek bir sakin ekranda takip edin. Denemeler ücret kesmeden önce uyarılar, cihaz içi fiş tarama ve tek dokunuşla iptal rehberleri. Banka girişi yok, tek sefer ödeyin."
     },
     "hero": {
       "title": "Abonelik ve Ücretsiz Deneme Takipçisi — banka girişi yok",
       "subtitle": "Her abonelik ve ücretsiz deneme tek sakin ekranda. Denemeler ücretliye dönmeden uyarı alın ve tek dokunuşla iptal edin.",
-      "trust": ["Banka girişi yok", "5 aktif öğeye kadar ücretsiz", "Pro tek seferlik $14.99"]
+      "trust": [
+        "Banka girişi yok",
+        "5 aktif öğeye kadar ücretsiz",
+        "Pro tek seferlik $14.99"
+      ]
     },
     "pain": {
-      "eyebrow": "Neden Kanso",
+      "eyebrow": "Neden SubWard",
       "title": "Ücretsiz denemeler unutulmak üzere tasarlanmıştır",
-      "intro": "Unutulan tek bir yıllık denemeyi bile yakalamak, Kanso'nun ücretini katbekat çıkarır.",
-      "fixLabel": "Kanso ile",
+      "intro": "Unutulan tek bir yıllık denemeyi bile yakalamak, SubWard'nun ücretini katbekat çıkarır.",
+      "fixLabel": "SubWard ile",
       "items": [
         {
           "pain": "7 günlük bir denemeye kaydolursunuz, 24 saat önceden iptal etmeyi unutursunuz ve tam bir yıllık ücret kesilir.",
@@ -427,8 +290,8 @@
         {
           "eyebrow": "Hızlı giriş",
           "tag": "",
-          "title": "55+ hizmet şablonu ve cihaz içi tarama",
-          "body": "Popüler küresel ve bölgesel hizmetlerden seçin — ya da bir fiş veya App Store ekran görüntüsü çekin. Kanso fiyatı, döngüyü ve yenileme tarihini iPhone'unuzda yerel olarak çıkarır.",
+          "title": "60+ hizmet şablonu ve cihaz içi tarama",
+          "body": "Popüler küresel ve bölgesel hizmetlerden seçin — ya da bir fiş veya App Store ekran görüntüsü çekin. SubWard fiyatı, döngüyü ve yenileme tarihini iPhone'unuzda yerel olarak çıkarır.",
           "points": [
             "Önceden doldurulmuş iptal bağlantıları ve simgeler",
             "Apple Vision OCR %100 çevrimdışı çalışır",
@@ -476,22 +339,40 @@
           "points": [
             "Küçük ve Orta boy Ana Ekran araç takımları",
             "Kilit Ekranı geri sayım göstergesi",
-            "20+ para birimi desteklenir"
+            "30+ para birimi desteklenir"
           ]
         }
       ]
     },
     "screenshots": {
       "eyebrow": "Ekran Görüntüleri",
-      "title": "Kanso'ya yakından bakın",
+      "title": "SubWard'ya yakından bakın",
       "intro": "Sakin rakamlar, net deneme uyarıları ve karmaşadan uzak bir tasarım.",
       "items": [
-        { "title": "Radar", "caption": "Aylık harcama, acil denemeler ve yaklaşan ödemeler." },
-        { "title": "Fiş tarama", "caption": "Fiyatları ve tarihleri doğrudan ekran görüntülerinden çıkarın." },
-        { "title": "İptal rehberi", "caption": "Doğrudan bağlantılı adım adım talimatlar." },
-        { "title": "Takvim", "caption": "Yoğun fatura haftalarını gelmeden önce fark edin." },
-        { "title": "İçgörüler", "caption": "Kategori dökümü ve iptal edilen deneme tasarrufları." },
-        { "title": "Araç takımları", "caption": "Ana Ekran ve Kilit Ekranınızda geri sayımlar." }
+        {
+          "title": "Radar",
+          "caption": "Aylık harcama, acil denemeler ve yaklaşan ödemeler."
+        },
+        {
+          "title": "Fiş tarama",
+          "caption": "Fiyatları ve tarihleri doğrudan ekran görüntülerinden çıkarın."
+        },
+        {
+          "title": "İptal rehberi",
+          "caption": "Doğrudan bağlantılı adım adım talimatlar."
+        },
+        {
+          "title": "Takvim",
+          "caption": "Yoğun fatura haftalarını gelmeden önce fark edin."
+        },
+        {
+          "title": "İçgörüler",
+          "caption": "Kategori dökümü ve iptal edilen deneme tasarrufları."
+        },
+        {
+          "title": "Araç takımları",
+          "caption": "Ana Ekran ve Kilit Ekranınızda geri sayımlar."
+        }
       ]
     },
     "pricing": {
@@ -513,7 +394,7 @@
             "İptal edilen öğeler 5 öğelik sınırınızdan düşmez",
             "Tam 3 aşamalı deneme uyarıları (3g, 24s, 2s)",
             "Doğrulanmış tüm tek dokunuşla iptal rehberleri",
-            "20+ para birimi ve CSV dışa aktarım"
+            "30+ para birimi ve CSV dışa aktarım"
           ]
         },
         {
@@ -523,7 +404,7 @@
           "description": "Her hizmeti, fişi ve para birimini sınırsız takip etmek için.",
           "featuresLabel": "Ücretsiz sürümdeki her şey, artı:",
           "tag": "Ömür Boyu",
-          "ctaNote": "İsterseniz yıllık $7.99 da seçebilirsiniz. Ömür Boyu sürümde Family Sharing dahildir.",
+          "ctaNote": "İsterseniz yıllık $10.00 da seçebilirsiniz. Ömür Boyu sürümde Family Sharing dahildir.",
           "features": [
             "Sınırsız abonelik ve ücretsiz deneme",
             "Cihazda sınırsız fiş ve ekran görüntüsü tarama",
@@ -536,42 +417,72 @@
     },
     "compare": {
       "eyebrow": "Karşılaştır",
-      "title": "Kanso vs banka bağlantılı abonelik takipçileri",
-      "intro": "Kanso'nun Rocket Money ve Bobby gibi manuel takipçilerle karşılaştırması.",
-      "caption": "Kanso ile banka bağlantılı ve manuel abonelik uygulamalarının karşılaştırması",
+      "title": "SubWard vs banka bağlantılı abonelik takipçileri",
+      "intro": "SubWard'nun Rocket Money ve Bobby gibi manuel takipçilerle karşılaştırması.",
+      "caption": "SubWard ile banka bağlantılı ve manuel abonelik uygulamalarının karşılaştırması",
       "linkLabel": "Tam karşılaştırmayı okuyun",
-      "columnNames": ["Kanso", "Banka bağlantılı uygulamalar"],
-      "columnNotes": ["", "örn. Rocket Money"],
+      "columnNames": [
+        "SubWard",
+        "Banka bağlantılı uygulamalar"
+      ],
+      "columnNotes": [
+        "",
+        "örn. Rocket Money"
+      ],
       "rows": [
-        { "label": "Banka girişi zorunluluğu", "cells": ["Asla istenmez", "Çalışma mantığının temeli"] },
-        { "label": "Ücretsiz deneme uyarıları", "cells": ["Son tarihten 3g, 24s ve 2s önce", "Çoğunlukla çekim sonrası uyarılar"] },
-        { "label": "Hesap zorunluluğu", "cells": ["Hesap yok", "Zorunlu"] },
-        { "label": "Fiyat", "cells": ["Ücretsiz veya tek sefer $14.99", "Aylık abonelik"] }
+        {
+          "label": "Banka girişi zorunluluğu",
+          "cells": [
+            "Asla istenmez",
+            "Çalışma mantığının temeli"
+          ]
+        },
+        {
+          "label": "Ücretsiz deneme uyarıları",
+          "cells": [
+            "Son tarihten 3g, 24s ve 2s önce",
+            "Çoğunlukla çekim sonrası uyarılar"
+          ]
+        },
+        {
+          "label": "Hesap zorunluluğu",
+          "cells": [
+            "Hesap yok",
+            "Zorunlu"
+          ]
+        },
+        {
+          "label": "Fiyat",
+          "cells": [
+            "Ücretsiz veya tek sefer $14.99",
+            "Aylık abonelik"
+          ]
+        }
       ]
     },
     "faq": {
-      "title": "Kanso hakkında sorular ve yanıtlar",
+      "title": "SubWard hakkında sorular ve yanıtlar",
       "intro": "Gizlilik, deneme uyarıları ve iptal hakkında dürüst yanıtlar.",
       "items": [
         {
-          "q": "Kanso banka hesabıma bağlanır mı?",
-          "a": "Hayır. Kanso asla banka girişi, kart numarası veya Plaid bilgisi istemez. Abonelikleri yerleşik katalogdan veya iPhone'unuzda bir fiş ekran görüntüsü tarayarak saniyeler içinde eklersiniz."
+          "q": "SubWard banka hesabıma bağlanır mı?",
+          "a": "Hayır. SubWard asla banka girişi, kart numarası veya Plaid bilgisi istemez. Abonelikleri yerleşik katalogdan veya iPhone'unuzda bir fiş ekran görüntüsü tarayarak saniyeler içinde eklersiniz."
         },
         {
           "q": "Ücretsiz deneme uyarıları nasıl çalışır?",
-          "a": "Apple ve çoğu hizmet, deneme bitmeden en az 24 saat önce iptal edilmesini gerektirir. Kanso, karar vermeniz için bolca zaman kalacak şekilde son tarihten 3 gün, 24 saat ve 2 saat önce yerel bildirimler planlar."
+          "a": "Apple ve çoğu hizmet, deneme bitmeden en az 24 saat önce iptal edilmesini gerektirir. SubWard, karar vermeniz için bolca zaman kalacak şekilde son tarihten 3 gün, 24 saat ve 2 saat önce yerel bildirimler planlar."
         },
         {
-          "q": "Kanso abonelikleri benim yerime otomatik olarak iptal edebilir mi?",
-          "a": "Hayır — ve Apple ID'nizi veya banka parolanızı tutmayan hiçbir gizli uygulama sizin adınıza yasal olarak iptal yapamaz. Bunun yerine Kanso, Apple Aboneliklerini veya hizmetin iptal sayfasını doğrudan açan doğrulanmış tek dokunuşla iptal rehberi sunar."
+          "q": "SubWard abonelikleri benim yerime otomatik olarak iptal edebilir mi?",
+          "a": "Hayır — ve Apple ID'nizi veya banka parolanızı tutmayan hiçbir gizli uygulama sizin adınıza yasal olarak iptal yapamaz. Bunun yerine SubWard, Apple Aboneliklerini veya hizmetin iptal sayfasını doğrudan açan doğrulanmış tek dokunuşla iptal rehberi sunar."
         },
         {
           "q": "Ücretsiz ve Pro sürümlerde neler var?",
-          "a": "Ücretsiz sürüm 5 adede kadar aktif abonelik veya ücretsiz denemeyi (iptal edilenler sınıra sayılmaz), tam 3 aşamalı deneme uyarılarını, tüm iptal rehberlerini ve CSV dışa aktarımı kapsar. Pro (tek seferlik $14.99 veya yıllık $7.99) sınırsız öğe, sınırsız fiş tarama, araç takımları, tam içgörüler ve JSON yedeklemenin kilidini açar."
+          "a": "Ücretsiz sürüm 5 adede kadar aktif abonelik veya ücretsiz denemeyi (iptal edilenler sınıra sayılmaz), tam 3 aşamalı deneme uyarılarını, tüm iptal rehberlerini ve CSV dışa aktarımı kapsar. Pro (tek seferlik $14.99 veya yıllık $10.00) sınırsız öğe, sınırsız fiş tarama, araç takımları, tam içgörüler ve JSON yedeklemenin kilidini açar."
         },
         {
-          "q": "Kanso hangi para birimlerini destekliyor?",
-          "a": "Kanso; USD, EUR, GBP, JPY, KRW ve VND dahil 20'den fazla para birimini destekler ve toplamları seçtiğiniz temel para birimine otomatik olarak çevirir."
+          "q": "SubWard hangi para birimlerini destekliyor?",
+          "a": "SubWard; USD, EUR, GBP, JPY, KRW ve VND dahil 20'den fazla para birimini destekler ve toplamları seçtiğiniz temel para birimine otomatik olarak çevirir."
         }
       ]
     },
@@ -581,5 +492,250 @@
       "secondaryLabel": "Fiyatlandırmayı görün"
     },
     "schemaDescription": "Banka girişi gerektirmeyen ve tek seferlik Pro sunan iPhone için gizlilik odaklı abonelik ve ücretsiz deneme takipçisi."
+  },
+  "stillhum": {
+    "seo": {
+      "title": "StillHum: Offline White Noise & Sleep Mixer",
+      "description": "Blend 25 offline sleep sounds (6 procedural DSP + 19 stereo recordings) on iPhone. Zero ads, 3-band EQ, smooth fade sleep timer, and $14.99 Lifetime Pro."
+    },
+    "hero": {
+      "title": "StillHum: Offline White Noise & Sleep Soundscape Mixer",
+      "subtitle": "Combine 6 pure procedural noise generators and 19 bundled stereo field recordings. Zero mid-night ads, zero streaming, and a pay-once Lifetime option.",
+      "trust": [
+        "25 offline sounds",
+        "9 core sounds at $0",
+        "Lifetime Pro $14.99"
+      ]
+    },
+    "pain": {
+      "eyebrow": "Why StillHum",
+      "title": "Sleep apps should never wake you up",
+      "intro": "Built from real listener frustrations with ad-filled and subscription-locked white noise apps.",
+      "fixLabel": "With StillHum",
+      "items": [
+        {
+          "pain": "Ad-supported sleep apps blast loud pop-ups or stop playing when your screen locks.",
+          "fix": "Zero ads in every tier, native background audio, and smooth S-curve fade sleep timers."
+        },
+        {
+          "pain": "Short looped recordings click or repeat every 10 seconds, keeping light sleepers awake.",
+          "fix": "Real-time procedural DSP synthesis plus 100ms equal-power stereo crossfade buffers."
+        },
+        {
+          "pain": "Big sleep apps demand $50–$70/year subscriptions and an internet connection just to play rain.",
+          "fix": "100% offline on flights. Start with 9 core sounds at $0, or own all 25 sounds forever for $14.99."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "25 hybrid sounds tuned for uninterrupted rest",
+      "intro": "Real-time DSP math meets curated field acoustics, all inside one calm nocturnal studio.",
+      "items": [
+        {
+          "eyebrow": "Hybrid engine",
+          "tag": "",
+          "title": "6 procedural DSP + 19 bundled stereo recordings",
+          "body": "Synthesize pure White, Voss-McCartney Pink, Brown, Green, Box Fan, and Womb & Heartbeat audio in real time — or layer 19 bundled CC0/Public Domain field recordings completely offline.",
+          "points": [
+            "9 core sounds unlocked at $0 forever",
+            "15-second live Pro previews directly inside your mix",
+            "Works in Airplane Mode with zero downloads"
+          ]
+        },
+        {
+          "eyebrow": "Multi-layer mixer",
+          "tag": "Pro",
+          "title": "Blend up to 6 simultaneous channels",
+          "body": "Combine soft pink noise with distant rain on a roof and a quiet box fan. Save unlimited custom mixes for bedtime, deep focus, travel, or baby naps.",
+          "points": [
+            "Independent volume sliders per layer",
+            "4 single-layer presets included at $0",
+            "12 curated presets including Baby Nursery & Tinnitus Relief"
+          ]
+        },
+        {
+          "eyebrow": "Acoustic shaping",
+          "tag": "Pro",
+          "title": "Per-channel 3-band RBJ Biquad EQ",
+          "body": "Roll off harsh high frequencies or boost warm lows on every individual layer so your soundscape fits your ears and speaker.",
+          "points": [
+            "Low, Mid, and High tone sculpting per channel",
+            "Ideal for sensitive ears and tinnitus masking",
+            "Zero latency native Apple AVAudioEngine processing"
+          ]
+        },
+        {
+          "eyebrow": "Sleep reliability",
+          "tag": "",
+          "title": "Smooth fade timers & interruption safety",
+          "body": "Drift off with gentle S-curve or linear fade-in and fade-out envelopes. StillHum recovers automatically after phone calls and pauses safely if headphones unplug.",
+          "points": [
+            "Full sleep timer & fade curves included at $0",
+            "Lock Screen Now Playing & remote controls",
+            "Sleep session history log on-device"
+          ]
+        },
+        {
+          "eyebrow": "Quick access",
+          "tag": "Pro",
+          "title": "Home & Lock Screen Widgets + open backups",
+          "body": "Launch your favorite bedtime mix from your Home or Lock Screen in one tap, and back up your custom mixes anytime via portable JSON/CSV.",
+          "points": [
+            "Small & Medium Home widgets",
+            "Lock Screen circular & rectangular controls",
+            "Available in 23 languages with zero account required"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Screenshots",
+      "title": "Inside StillHum",
+      "intro": "Dark, eye-friendly screens designed for bedside use without glare.",
+      "items": [
+        {
+          "title": "Mixer",
+          "caption": "Layer up to 6 sounds with live waveform feedback."
+        },
+        {
+          "title": "25 Sounds",
+          "caption": "6 pure DSP generators and 19 offline field recordings."
+        },
+        {
+          "title": "3-Band EQ",
+          "caption": "Warm up harsh hiss per channel in real time."
+        },
+        {
+          "title": "Sleep Timer",
+          "caption": "Smooth S-curve fade-out and call recovery."
+        },
+        {
+          "title": "Presets",
+          "caption": "12 presets for deep sleep, focus, baby, and tinnitus."
+        },
+        {
+          "title": "Widgets",
+          "caption": "Start your bedtime mix from the Lock Screen."
+        }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "Calm sleep without a $70/year subscription",
+      "intro": "Start with 9 core sounds and smooth sleep timers at $0. Unlock everything once for $14.99.",
+      "note": "StillHum Pro Lifetime is a single in-app purchase with Family Sharing. Every sound works 100% offline forever.",
+      "plans": [
+        {
+          "name": "Starter",
+          "price": "$0",
+          "cadence": "forever",
+          "description": "Everything you need for calm, ad-free nightly sleep.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Open and press play — no sign-up required.",
+          "features": [
+            "9 core sounds (White, Pink, Brown, Rain, Fan & more)",
+            "15-second live previews of all Pro sounds",
+            "4 built-in presets & smooth fade-in/fade-out sleep timer",
+            "100% offline background audio playback",
+            "Zero ads, zero accounts, zero tracking"
+          ]
+        },
+        {
+          "name": "StillHum Pro",
+          "price": "$14.99",
+          "cadence": "one time, lifetime",
+          "description": "The complete 25-sound offline studio you own for good.",
+          "featuresLabel": "Everything in Starter, plus:",
+          "tag": "Lifetime",
+          "ctaNote": "Or $8.99/year (with 7-day free trial). Family Sharing included on Lifetime.",
+          "features": [
+            "All 25 sounds (6 pure DSP + 19 CC0 field recordings)",
+            "Mix up to 6 simultaneous channels",
+            "Per-channel 3-band RBJ Biquad Tone EQ",
+            "All 12 presets (Baby Nursery & Tinnitus Relief) & unlimited mixes",
+            "JSON/CSV backup & Home/Lock Screen Widgets"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Compare",
+      "title": "StillHum vs subscription sleep apps",
+      "intro": "Why we skipped accounts, streaming DRM, mid-night ads, and $70/year renewals.",
+      "caption": "StillHum compared with typical subscription and ad-supported white noise apps",
+      "linkLabel": "Read the full comparison",
+      "columnNames": [
+        "StillHum",
+        "Subscription sleep apps"
+      ],
+      "columnNotes": [
+        "",
+        "e.g. Calm, BetterSleep"
+      ],
+      "rows": [
+        {
+          "label": "Works 100% offline",
+          "cells": [
+            "All 25 sounds bundled",
+            "Requires downloads or login"
+          ]
+        },
+        {
+          "label": "Ads or audio interruptions",
+          "cells": [
+            "None, ever",
+            "Ads in free tiers / upsells"
+          ]
+        },
+        {
+          "label": "Account required",
+          "cells": [
+            "No account",
+            "Usually required"
+          ]
+        },
+        {
+          "label": "Price",
+          "cells": [
+            "$0 starter, $14.99 once ($8.99/yr)",
+            "$40–$70 per year"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "title": "StillHum questions, answered",
+      "intro": "Straight answers about offline audio, DSP synthesis, and pricing.",
+      "items": [
+        {
+          "q": "Does StillHum work 100% offline on flights?",
+          "a": "Yes. All 25 sounds — 6 real-time procedural DSP generators and 19 bundled stereo field recordings — live directly inside the app with zero streaming, zero cloud license checks, and zero accounts."
+        },
+        {
+          "q": "Will StillHum ever play mid-night ads or audio interruptions?",
+          "a": "Never. StillHum has zero ads in both the Starter and Pro versions, and handles background playback, phone-call recovery, and headphone-unplug safety pause cleanly."
+        },
+        {
+          "q": "What is included in Starter vs StillHum Pro?",
+          "a": "Starter ($0 forever) includes 9 core sounds, 15-second live Pro previews, 4 built-in presets, and smooth sleep timers. StillHum Pro ($14.99 Lifetime with Family Sharing, or $8.99/year with 7-day trial) unlocks all 25 sounds, 6-channel mixing, 3-band EQ, all 12 presets, unlimited custom mixes, backup, and Widgets."
+        },
+        {
+          "q": "Are there audible loop seams in the rain or ocean tracks?",
+          "a": "No. Procedural sounds are synthesized continuously in real time via AVAudioSourceNode, and all 19 CC0/Public Domain field recordings use 100ms equal-power stereo crossfade buffers."
+        },
+        {
+          "q": "Does StillHum collect audio, microphone, or personal data?",
+          "a": "No. StillHum requests zero microphone, camera, or location permissions and runs with zero third-party analytics SDKs."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Sleep through the night with zero ads",
+      "body": "Start with 9 offline sounds at $0, audition Pro sounds live for 15 seconds, or unlock all 25 sounds once for $14.99.",
+      "secondaryLabel": "See pricing"
+    },
+    "schemaDescription": "100% offline hybrid white noise and sleep soundscape mixer for iPhone with 25 sounds, 3-band EQ, and pay-once Lifetime Pro."
   }
 }

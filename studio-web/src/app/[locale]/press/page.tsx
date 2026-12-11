@@ -3,10 +3,11 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import WebPageSchema from '@/components/WebPageSchema'
 import Breadcrumb from '@/components/Breadcrumb'
 import AppIcon from '@/components/AppIcon'
 import Logo from '@/components/Logo'
-import { buildAlternates, interpolate, isValidLocale, localePath } from '@/i18n/config'
+import { buildPageMetadata, interpolate, isValidLocale, localePath } from '@/i18n/config'
 import { getUi } from '@/i18n/loader'
 import { getLocalizedApps } from '@/i18n/builders'
 
@@ -14,11 +15,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   if (!isValidLocale(locale)) return {}
   const ui = await getUi(locale)
-  return {
+  return buildPageMetadata({
     title: ui.pressPage.seo.title,
     description: ui.pressPage.seo.description,
-    alternates: buildAlternates('/press', locale),
-  }
+    barePath: '/press',
+    locale,
+  })
 }
 
 export default async function PressPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -30,6 +32,7 @@ export default async function PressPage({ params }: { params: Promise<{ locale: 
 
   return (
     <div className="@container flex min-h-screen flex-col bg-canvas">
+      <WebPageSchema title={ui.pressPage.seo.title} description={ui.pressPage.seo.description} barePath="/press" locale={locale} />
       <Header />
 
       <main className="mx-auto w-full max-w-[1200px] px-5 pt-6 pb-24 @3xl:px-10 @3xl:pt-8 @3xl:pb-32">

@@ -7,7 +7,11 @@
     "hero": {
       "title": "Carnet et suivi de tension artérielle pour iPhone",
       "subtitle": "Notez vos mesures en quelques secondes, scannez votre tensiomètre et partagez un PDF prêt pour votre médecin. Sans pub, sans compte.",
-      "trust": ["Téléchargement gratuit", "Pro à $12.99 en 1 fois", "Données sur votre iPhone"]
+      "trust": [
+        "Téléchargement gratuit",
+        "Pro à $12.99 en 1 fois",
+        "Données sur votre iPhone"
+      ]
     },
     "pain": {
       "eyebrow": "Pourquoi PulseLog",
@@ -96,12 +100,30 @@
       "title": "PulseLog en images",
       "intro": "Des écrans apaisants, des chiffres bien lisibles et aucune option cachée.",
       "items": [
-        { "title": "Aujourd’hui", "caption": "Votre dernière mesure et votre plage hebdomadaire d’un coup d’œil." },
-        { "title": "Scan", "caption": "Capturez une mesure directement depuis votre tensiomètre." },
-        { "title": "Tendances", "caption": "Moyennes du matin et du soir, côte à côte." },
-        { "title": "Rapport", "caption": "Un PDF prêt pour le médecin sur la période de votre choix." },
-        { "title": "Famille", "caption": "Des profils séparés sur un seul iPhone." },
-        { "title": "Apple Santé", "caption": "Synchronisation bidirectionnelle facultative sous votre contrôle." }
+        {
+          "title": "Aujourd’hui",
+          "caption": "Votre dernière mesure et votre plage hebdomadaire d’un coup d’œil."
+        },
+        {
+          "title": "Scan",
+          "caption": "Capturez une mesure directement depuis votre tensiomètre."
+        },
+        {
+          "title": "Tendances",
+          "caption": "Moyennes du matin et du soir, côte à côte."
+        },
+        {
+          "title": "Rapport",
+          "caption": "Un PDF prêt pour le médecin sur la période de votre choix."
+        },
+        {
+          "title": "Famille",
+          "caption": "Des profils séparés sur un seul iPhone."
+        },
+        {
+          "title": "Apple Santé",
+          "caption": "Synchronisation bidirectionnelle facultative sous votre contrôle."
+        }
       ]
     },
     "pricing": {
@@ -150,13 +172,43 @@
       "intro": "Comment PulseLog se positionne face aux trackers financés par la pub ou par abonnement sur l’App Store.",
       "caption": "PulseLog comparé aux apps de suivi de tension artérielle classiques",
       "linkLabel": "Lire le comparatif complet",
-      "columnNames": ["PulseLog", "Apps de tension classiques"],
-      "columnNotes": ["", "Avec pub ou abonnement"],
+      "columnNames": [
+        "PulseLog",
+        "Apps de tension classiques"
+      ],
+      "columnNotes": [
+        "",
+        "Avec pub ou abonnement"
+      ],
       "rows": [
-        { "label": "Publicités", "cells": ["Aucune, jamais", "Fréquentes en version gratuite"] },
-        { "label": "Compte obligatoire", "cells": ["Aucun compte", "Généralement requis"] },
-        { "label": "Rapport PDF médecin", "cells": ["Inclus dans Pro", "Souvent réservé à l’abonnement"] },
-        { "label": "Prix", "cells": ["Gratuit, ou $12.99 en 1 fois", "$3–10 par mois"] }
+        {
+          "label": "Publicités",
+          "cells": [
+            "Aucune, jamais",
+            "Fréquentes en version gratuite"
+          ]
+        },
+        {
+          "label": "Compte obligatoire",
+          "cells": [
+            "Aucun compte",
+            "Généralement requis"
+          ]
+        },
+        {
+          "label": "Rapport PDF médecin",
+          "cells": [
+            "Inclus dans Pro",
+            "Souvent réservé à l’abonnement"
+          ]
+        },
+        {
+          "label": "Prix",
+          "cells": [
+            "Gratuit, ou $12.99 en 1 fois",
+            "$3–10 par mois"
+          ]
+        }
       ]
     },
     "faq": {
@@ -196,214 +248,25 @@
     },
     "schemaDescription": "Carnet et suivi privé de tension artérielle pour iPhone."
   },
-  "closetcraft": {
+  "subward": {
     "seo": {
-      "title": "Dressing numérique et tenues pour iPhone — Privé, sans pub | ClosetCraft",
-      "description": "Organisez votre garde-robe avec le détourage gratuit sur l’appareil, des suggestions de tenues intelligentes, un calendrier de ports et des listes de valise. Sans réseau social, sans pub."
-    },
-    "hero": {
-      "title": "Dressing numérique et tenues — privé, sans pub",
-      "subtitle": "Photographiez vos vêtements, profitez d’un détourage gratuit sur votre iPhone, composez vos tenues et préparez vos valises. Sans fil social, sans compte.",
-      "trust": ["Détourage gratuit", "Aucun fil social", "Pro à $19.99 en 1 fois"]
-    },
-    "pain": {
-      "eyebrow": "Pourquoi ClosetCraft",
-      "title": "Une app de dressing ne devrait pas ressembler à un réseau social",
-      "intro": "Votre garde-robe est personnelle. S’habiller devrait être simple, rapide et sans fil d’actualité ni système de crédits.",
-      "fixLabel": "Avec ClosetCraft",
-      "items": [
-        {
-          "pain": "Les autres apps de dressing bloquent le détourage derrière des crédits ou des abonnements mensuels.",
-          "fix": "Le détourage illimité sur votre iPhone est gratuit pour toujours."
-        },
-        {
-          "pain": "Beaucoup d’apps de garde-robe poussent des fils d’influenceurs, des liens marchands et des notifications envahissantes.",
-          "fix": "Zéro réseau social, zéro pub et zéro compte. Uniquement les vêtements que vous possédez déjà."
-        },
-        {
-          "pain": "On finit vite par porter toujours les mêmes 10 pièces pendant que la moitié du dressing prend la poussière.",
-          "fix": "Le suivi du coût par utilisation et les alertes de pièces non portées vous aident à faire tourner votre garde-robe et à redécouvrir vos oubliés."
-        }
-      ]
-    },
-    "features": {
-      "eyebrow": "Fonctionnalités",
-      "title": "Tout pour porter davantage ce que vous possédez déjà",
-      "intro": "Cinq outils discrets bâtis autour de votre vraie garde-robe.",
-      "items": [
-        {
-          "eyebrow": "IA sur l’appareil",
-          "tag": "",
-          "title": "Détourage gratuit",
-          "body": "Photographiez n’importe quel vêtement posé sur votre lit ou sur un cintre. ClosetCraft supprime l’arrière-plan directement sur votre iPhone et détecte automatiquement la couleur dominante.",
-          "points": [
-            "Détourages illimités dans la version gratuite",
-            "Aucun envoi vers le cloud ni crédit IA",
-            "Fonctionne entièrement hors ligne"
-          ]
-        },
-        {
-          "eyebrow": "Idées de tenues",
-          "tag": "",
-          "title": "Suggestions intelligentes avec accessoires",
-          "body": "Choisissez la saison et l’occasion, épinglez une pièce que vous voulez porter et brassez des associations à partir de vos vêtements propres — sacs, chaussures et bijoux inclus.",
-          "points": [
-            "Épinglez n’importe quel vêtement et composez autour",
-            "Écarte les pièces marquées au linge sale",
-            "Activez ou masquez les accessoires à la demande"
-          ]
-        },
-        {
-          "eyebrow": "Lookbook",
-          "tag": "",
-          "title": "Tableau libre de tenues",
-          "body": "Disposez vos vêtements détourés comme sur une page de magazine numérique. Déplacez, pincez pour redimensionner, pivotez et ajustez l’ordre des calques avec précision.",
-          "points": [
-            "Superposition et rotation fluides",
-            "Enregistrez vos looks par occasion et saison",
-            "Réutilisez vos tenues enregistrées dans le calendrier"
-          ]
-        },
-        {
-          "eyebrow": "Calendrier et voyage",
-          "tag": "Pro pour Voyages",
-          "title": "Calendrier de ports et préparation de valise",
-          "body": "Enregistrez vos tenues du matin, de la journée, du soir ou de sport sur le calendrier. Pour vos voyages, sélectionnez vos tenues et obtenez automatiquement une liste de valise sans doublons.",
-          "points": [
-            "Plusieurs tenues possibles par jour",
-            "Comptage automatique des ports pour chaque pièce",
-            "Affiche combien de tenues couvre chaque article"
-          ]
-        },
-        {
-          "eyebrow": "Statistiques",
-          "tag": "Pro",
-          "title": "Coût par utilisation et pièces oubliées",
-          "body": "Visualisez la valeur totale de votre dressing, vos pièces les plus rentables et celles restées intactes depuis 90 jours pour savoir quoi porter ensuite — ou donner.",
-          "points": [
-            "Classement par coût par utilisation",
-            "Répartition par catégorie et palette de couleurs",
-            "Instantanés locaux automatiques et sauvegarde JSON"
-          ]
-        }
-      ]
-    },
-    "screenshots": {
-      "eyebrow": "Captures d’écran",
-      "title": "À l’intérieur de ClosetCraft",
-      "intro": "Des écrans chaleureux et épurés pensés pour mettre vos vêtements en valeur.",
-      "items": [
-        { "title": "Dressing", "caption": "Parcourez vos pièces détourées par catégorie, saison ou statut de linge." },
-        { "title": "Détourage", "caption": "Suppression de l’arrière-plan sur l’appareil, sans aucun envoi en ligne." },
-        { "title": "Suggestions", "caption": "Épinglez une pièce favorite et testez de nouvelles tenues." },
-        { "title": "Tableau", "caption": "Superposez, pivotez et ajustez vos tenues librement." },
-        { "title": "Valise de voyage", "caption": "Listes sans doublons générées directement depuis vos tenues." },
-        { "title": "Statistiques", "caption": "Suivez le coût par utilisation et repérez les pièces oubliées." }
-      ]
-    },
-    "pricing": {
-      "eyebrow": "Tarifs",
-      "title": "Une version gratuite généreuse. Un seul paiement pour Pro.",
-      "intro": "Commencez à cataloguer votre dressing gratuitement. Passez à Pro en une fois si vous voulez des articles illimités et les listes de voyage.",
-      "note": "Pro À vie est un achat intégré unique avec Family Sharing. Toutes les futures mises à jour sont incluses.",
-      "plans": [
-        {
-          "name": "Gratuit",
-          "price": "$0",
-          "cadence": "pour toujours",
-          "description": "Tout ce qu’il faut pour numériser une garde-robe capsule ou quotidienne.",
-          "featuresLabel": "",
-          "tag": "",
-          "ctaNote": "Téléchargez l’app et photographiez vos premières pièces dès maintenant.",
-          "features": [
-            "Jusqu’à 60 vêtements et 25 tenues",
-            "Détourage gratuit et illimité",
-            "Suggestions intelligentes et tableau libre",
-            "Calendrier de ports et export CSV",
-            "Sans pub, sans compte"
-          ]
-        },
-        {
-          "name": "Pro",
-          "price": "$19.99",
-          "cadence": "paiement unique, à vie",
-          "description": "Pensé pour les garde-robes complètes et les voyageurs fréquents.",
-          "featuresLabel": "Tout ce qui est inclus dans Gratuit, plus :",
-          "tag": "À vie",
-          "ctaNote": "Ou $9.99/an si vous préférez. Family Sharing inclus avec la licence à vie.",
-          "features": [
-            "Vêtements et tenues illimités",
-            "Listes de valise intelligentes",
-            "Analyses complètes de coût par utilisation et pièces non portées",
-            "Widgets pour l’écran d’accueil",
-            "Sauvegarde et restauration JSON complètes"
-          ]
-        }
-      ]
-    },
-    "compare": {
-      "eyebrow": "Comparer",
-      "title": "ClosetCraft face aux apps de dressing par abonnement",
-      "intro": "Pourquoi nous avons écarté les fils sociaux, le verrouillage cloud et les systèmes de crédits.",
-      "caption": "ClosetCraft comparé aux apps de dressing sociales et par abonnement",
-      "linkLabel": "Lire le comparatif complet",
-      "columnNames": ["ClosetCraft", "Apps de dressing classiques"],
-      "columnNotes": ["", "Sociales ou par abonnement"],
-      "rows": [
-        { "label": "Détourage de l’arrière-plan", "cells": ["Gratuit et illimité sur l’appareil", "Crédits ou offre Pro"] },
-        { "label": "Fil social / publicités", "cells": ["Aucun, jamais", "Fils sociaux, liens marchands ou pubs"] },
-        { "label": "Compte obligatoire", "cells": ["Aucun compte", "Généralement requis"] },
-        { "label": "Prix", "cells": ["Gratuit, ou $19.99 en 1 fois", "$5–15 par mois"] }
-      ]
-    },
-    "faq": {
-      "title": "Vos questions sur ClosetCraft",
-      "intro": "Des réponses directes sur la confidentialité, le détourage et les tarifs.",
-      "items": [
-        {
-          "q": "Mes photos de vêtements sont-elles envoyées sur un serveur ?",
-          "a": "Non. La suppression de l’arrière-plan s’effectue directement sur votre iPhone grâce à Apple Vision. Vos photos et vos tenues restent sur votre appareil et ne touchent jamais nos serveurs."
-        },
-        {
-          "q": "Quelle est la qualité du détourage gratuit ?",
-          "a": "Il s’appuie sur le moteur d’isolation du sujet intégré à iOS : pulls, chemises, chaussures et sacs se détoureront proprement en environ une seconde, sans crédits cloud ni filigrane. Vous pouvez toujours garder la photo d’origine si vous préférez."
-        },
-        {
-          "q": "Qu’est-ce qui est inclus dans la version gratuite vs Pro ?",
-          "a": "La version gratuite comprend jusqu’à 60 vêtements, 25 tenues enregistrées, le détourage illimité sur l’appareil, le calendrier de ports et l’export CSV. ClosetCraft Pro ($19.99 en une fois ou $9.99/an) débloque les articles et tenues illimités, les listes de valise pour voyager, l’analyse complète du coût par utilisation, les widgets et la sauvegarde JSON."
-        },
-        {
-          "q": "Puis-je ajouter des sacs, des chaussures et des accessoires ?",
-          "a": "Oui. Les accessoires disposent de 8 types dédiés (sacs, bijoux, chapeaux, ceintures, chaussettes, lunettes, foulards et autre), et vous pouvez choisir de les inclure ou non lors de la génération de tenues."
-        },
-        {
-          "q": "Y a-t-il un fil social ou une boutique d’influenceurs ?",
-          "a": "Non. ClosetCraft ne propose ni profil public, ni abonnés, ni liens sponsorisés. Elle est conçue uniquement comme un outil privé pour votre propre garde-robe."
-        }
-      ]
-    },
-    "cta": {
-      "title": "Redonnez envie à votre dressing",
-      "body": "Gratuit jusqu’à 60 pièces avec détourage illimité sur l’appareil. Passez à Pro en une fois pour $19.99 quand vous voulez.",
-      "secondaryLabel": "Voir les tarifs"
-    },
-    "schemaDescription": "Dressing numérique privé et planificateur de tenues avec détourage gratuit sur iPhone."
-  },
-  "kanso": {
-    "seo": {
-      "title": "Suivi d’abonnements et d’essais gratuits sans connexion bancaire | Kanso",
+      "title": "Suivi d’abonnements et d’essais gratuits sans connexion bancaire | SubWard",
       "description": "Suivez tous vos abonnements et essais gratuits sur un écran apaisé. Alertes avant facturation, scan de reçus sur l’appareil et guides de résiliation en 1 geste. Sans connexion bancaire, paiement unique."
     },
     "hero": {
       "title": "Suivi d’abonnements et d’essais gratuits — sans connexion bancaire",
       "subtitle": "Tous vos abonnements et essais gratuits sur un seul écran clair. Recevez une alerte avant qu’un essai ne devienne payant et résiliez en un geste.",
-      "trust": ["Sans connexion bancaire", "Gratuit jusqu’à 5 actifs", "Pro à $14.99 en 1 fois"]
+      "trust": [
+        "Sans connexion bancaire",
+        "Gratuit jusqu’à 5 actifs",
+        "Pro à $14.99 en 1 fois"
+      ]
     },
     "pain": {
-      "eyebrow": "Pourquoi Kanso",
+      "eyebrow": "Pourquoi SubWard",
       "title": "Les essais gratuits sont conçus pour être oubliés",
-      "intro": "Éviter ne serait-ce qu’un seul essai annuel oublié rentabilise Kanso plusieurs fois.",
-      "fixLabel": "Avec Kanso",
+      "intro": "Éviter ne serait-ce qu’un seul essai annuel oublié rentabilise SubWard plusieurs fois.",
+      "fixLabel": "Avec SubWard",
       "items": [
         {
           "pain": "Vous lancez un essai de 7 jours, oubliez de résilier 24 heures avant et êtes facturé pour toute une année.",
@@ -427,8 +290,8 @@
         {
           "eyebrow": "Saisie rapide",
           "tag": "",
-          "title": "55+ modèles de services et scan local",
-          "body": "Choisissez parmi les services mondiaux et régionaux courants — ou photographiez un reçu ou une capture d’écran App Store. Kanso extrait le tarif, le cycle et la date de renouvellement localement sur votre iPhone.",
+          "title": "60+ modèles de services et scan local",
+          "body": "Choisissez parmi les services mondiaux et régionaux courants — ou photographiez un reçu ou une capture d’écran App Store. SubWard extrait le tarif, le cycle et la date de renouvellement localement sur votre iPhone.",
           "points": [
             "Liens de résiliation et icônes préremplis",
             "L’OCR Apple Vision fonctionne 100 % hors ligne",
@@ -483,15 +346,33 @@
     },
     "screenshots": {
       "eyebrow": "Captures d’écran",
-      "title": "Kanso en images",
+      "title": "SubWard en images",
       "intro": "Des chiffres lisibles, des alertes d’essai claires et aucune surcharge.",
       "items": [
-        { "title": "Radar", "caption": "Dépenses mensuelles, essais urgents et prochains prélèvements." },
-        { "title": "Scan de reçu", "caption": "Extrayez prix et dates directement depuis vos captures." },
-        { "title": "Guide d’annulation", "caption": "Instructions étape par étape avec lien direct." },
-        { "title": "Calendrier", "caption": "Repérez les semaines chargées avant les prélèvements." },
-        { "title": "Analyses", "caption": "Répartition par catégorie et économies sur les essais annulés." },
-        { "title": "Widgets", "caption": "Comptes à rebours sur l’écran d’accueil et l’écran verrouillé." }
+        {
+          "title": "Radar",
+          "caption": "Dépenses mensuelles, essais urgents et prochains prélèvements."
+        },
+        {
+          "title": "Scan de reçu",
+          "caption": "Extrayez prix et dates directement depuis vos captures."
+        },
+        {
+          "title": "Guide d’annulation",
+          "caption": "Instructions étape par étape avec lien direct."
+        },
+        {
+          "title": "Calendrier",
+          "caption": "Repérez les semaines chargées avant les prélèvements."
+        },
+        {
+          "title": "Analyses",
+          "caption": "Répartition par catégorie et économies sur les essais annulés."
+        },
+        {
+          "title": "Widgets",
+          "caption": "Comptes à rebours sur l’écran d’accueil et l’écran verrouillé."
+        }
       ]
     },
     "pricing": {
@@ -513,7 +394,7 @@
             "Les éléments résiliés ne comptent pas dans vos 5 emplacements",
             "Alertes d’essai complètes en 3 étapes (3 j, 24 h, 2 h)",
             "Tous les guides de résiliation en 1 geste vérifiés",
-            "20+ devises et export CSV"
+            "30+ devises et export CSV"
           ]
         },
         {
@@ -523,7 +404,7 @@
           "description": "Pour suivre chaque service, reçu et devise sans limite.",
           "featuresLabel": "Tout ce qui est inclus dans Gratuit, plus :",
           "tag": "À vie",
-          "ctaNote": "Ou $7.99/an si vous préférez. Family Sharing inclus avec la licence à vie.",
+          "ctaNote": "Ou $10.00/an si vous préférez. Family Sharing inclus avec la licence à vie.",
           "features": [
             "Abonnements et essais gratuits illimités",
             "Scans illimités de reçus et captures sur l’appareil",
@@ -536,42 +417,72 @@
     },
     "compare": {
       "eyebrow": "Comparer",
-      "title": "Kanso face aux apps reliées aux banques",
-      "intro": "Comment Kanso se compare à Rocket Money et aux suivis manuels comme Bobby.",
-      "caption": "Kanso comparée aux applications d’abonnements reliées aux banques ou manuelles",
+      "title": "SubWard face aux apps reliées aux banques",
+      "intro": "Comment SubWard se compare à Rocket Money et aux suivis manuels comme Bobby.",
+      "caption": "SubWard comparée aux applications d’abonnements reliées aux banques ou manuelles",
       "linkLabel": "Lire le comparatif complet",
-      "columnNames": ["Kanso", "Apps reliées aux banques"],
-      "columnNotes": ["", "ex. Rocket Money"],
+      "columnNames": [
+        "SubWard",
+        "Apps reliées aux banques"
+      ],
+      "columnNotes": [
+        "",
+        "ex. Rocket Money"
+      ],
       "rows": [
-        { "label": "Connexion bancaire requise", "cells": ["Jamais demandée", "Au cœur du fonctionnement"] },
-        { "label": "Alertes d’essai gratuit", "cells": ["3 j, 24 h et 2 h avant la limite", "Surtout après prélèvement"] },
-        { "label": "Compte obligatoire", "cells": ["Aucun compte", "Obligatoire"] },
-        { "label": "Prix", "cells": ["Gratuit, ou $14.99 en 1 fois", "Abonnement mensuel"] }
+        {
+          "label": "Connexion bancaire requise",
+          "cells": [
+            "Jamais demandée",
+            "Au cœur du fonctionnement"
+          ]
+        },
+        {
+          "label": "Alertes d’essai gratuit",
+          "cells": [
+            "3 j, 24 h et 2 h avant la limite",
+            "Surtout après prélèvement"
+          ]
+        },
+        {
+          "label": "Compte obligatoire",
+          "cells": [
+            "Aucun compte",
+            "Obligatoire"
+          ]
+        },
+        {
+          "label": "Prix",
+          "cells": [
+            "Gratuit, ou $14.99 en 1 fois",
+            "Abonnement mensuel"
+          ]
+        }
       ]
     },
     "faq": {
-      "title": "Vos questions sur Kanso",
+      "title": "Vos questions sur SubWard",
       "intro": "Des réponses franches sur la confidentialité, les alertes d’essai et la résiliation.",
       "items": [
         {
-          "q": "Kanso se connecte-t-elle à mon compte bancaire ?",
-          "a": "Non. Kanso ne demande jamais vos identifiants bancaires, vos numéros de carte ni d’accès Plaid. Vous ajoutez vos abonnements en quelques secondes depuis le catalogue intégré ou en scannant la capture d’un reçu sur votre iPhone."
+          "q": "SubWard se connecte-t-elle à mon compte bancaire ?",
+          "a": "Non. SubWard ne demande jamais vos identifiants bancaires, vos numéros de carte ni d’accès Plaid. Vous ajoutez vos abonnements en quelques secondes depuis le catalogue intégré ou en scannant la capture d’un reçu sur votre iPhone."
         },
         {
           "q": "Comment fonctionnent les alertes d’essai gratuit ?",
-          "a": "Apple et la plupart des services exigent de résilier au moins 24 heures avant la fin de l’essai. Kanso programme des notifications locales 3 jours, 24 heures et 2 heures avant la date limite pour vous laisser largement le temps de décider."
+          "a": "Apple et la plupart des services exigent de résilier au moins 24 heures avant la fin de l’essai. SubWard programme des notifications locales 3 jours, 24 heures et 2 heures avant la date limite pour vous laisser largement le temps de décider."
         },
         {
-          "q": "Kanso peut-elle résilier les abonnements automatiquement pour moi ?",
-          "a": "Non — et aucune app respectueuse de votre vie privée ne détenant ni votre identifiant Apple ni votre mot de passe bancaire ne peut légitimement résilier à votre place. À la place, Kanso vous fournit un guide vérifié en 1 geste qui ouvre directement les Abonnements Apple ou la page d’annulation du service."
+          "q": "SubWard peut-elle résilier les abonnements automatiquement pour moi ?",
+          "a": "Non — et aucune app respectueuse de votre vie privée ne détenant ni votre identifiant Apple ni votre mot de passe bancaire ne peut légitimement résilier à votre place. À la place, SubWard vous fournit un guide vérifié en 1 geste qui ouvre directement les Abonnements Apple ou la page d’annulation du service."
         },
         {
           "q": "Quelles sont les différences entre Gratuit et Pro ?",
-          "a": "La version gratuite couvre jusqu’à 5 abonnements ou essais gratuits actifs (les éléments résiliés ne comptent pas dans la limite), les alertes d’essai complètes en 3 étapes, tous les guides de résiliation et l’export CSV. Pro ($14.99 en une fois ou $7.99/an) débloque les éléments illimités, les scans de reçus illimités, les widgets, les analyses complètes et la sauvegarde JSON."
+          "a": "La version gratuite couvre jusqu’à 5 abonnements ou essais gratuits actifs (les éléments résiliés ne comptent pas dans la limite), les alertes d’essai complètes en 3 étapes, tous les guides de résiliation et l’export CSV. Pro ($14.99 en une fois ou $10.00/an) débloque les éléments illimités, les scans de reçus illimités, les widgets, les analyses complètes et la sauvegarde JSON."
         },
         {
-          "q": "Quelles devises Kanso prend-elle en charge ?",
-          "a": "Kanso prend en charge plus de 20 devises dont USD, EUR, GBP, JPY, KRW et VND, et convertit automatiquement les totaux vers votre devise principale."
+          "q": "Quelles devises SubWard prend-elle en charge ?",
+          "a": "SubWard prend en charge plus de 20 devises dont USD, EUR, GBP, JPY, KRW et VND, et convertit automatiquement les totaux vers votre devise principale."
         }
       ]
     },
@@ -581,5 +492,250 @@
       "secondaryLabel": "Voir les tarifs"
     },
     "schemaDescription": "Suivi privé d’abonnements et d’essais gratuits pour iPhone, sans connexion bancaire et avec option Pro à paiement unique."
+  },
+  "stillhum": {
+    "seo": {
+      "title": "StillHum: Offline White Noise & Sleep Mixer",
+      "description": "Blend 25 offline sleep sounds (6 procedural DSP + 19 stereo recordings) on iPhone. Zero ads, 3-band EQ, smooth fade sleep timer, and $14.99 Lifetime Pro."
+    },
+    "hero": {
+      "title": "StillHum: Offline White Noise & Sleep Soundscape Mixer",
+      "subtitle": "Combine 6 pure procedural noise generators and 19 bundled stereo field recordings. Zero mid-night ads, zero streaming, and a pay-once Lifetime option.",
+      "trust": [
+        "25 offline sounds",
+        "9 core sounds at $0",
+        "Lifetime Pro $14.99"
+      ]
+    },
+    "pain": {
+      "eyebrow": "Why StillHum",
+      "title": "Sleep apps should never wake you up",
+      "intro": "Built from real listener frustrations with ad-filled and subscription-locked white noise apps.",
+      "fixLabel": "With StillHum",
+      "items": [
+        {
+          "pain": "Ad-supported sleep apps blast loud pop-ups or stop playing when your screen locks.",
+          "fix": "Zero ads in every tier, native background audio, and smooth S-curve fade sleep timers."
+        },
+        {
+          "pain": "Short looped recordings click or repeat every 10 seconds, keeping light sleepers awake.",
+          "fix": "Real-time procedural DSP synthesis plus 100ms equal-power stereo crossfade buffers."
+        },
+        {
+          "pain": "Big sleep apps demand $50–$70/year subscriptions and an internet connection just to play rain.",
+          "fix": "100% offline on flights. Start with 9 core sounds at $0, or own all 25 sounds forever for $14.99."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "25 hybrid sounds tuned for uninterrupted rest",
+      "intro": "Real-time DSP math meets curated field acoustics, all inside one calm nocturnal studio.",
+      "items": [
+        {
+          "eyebrow": "Hybrid engine",
+          "tag": "",
+          "title": "6 procedural DSP + 19 bundled stereo recordings",
+          "body": "Synthesize pure White, Voss-McCartney Pink, Brown, Green, Box Fan, and Womb & Heartbeat audio in real time — or layer 19 bundled CC0/Public Domain field recordings completely offline.",
+          "points": [
+            "9 core sounds unlocked at $0 forever",
+            "15-second live Pro previews directly inside your mix",
+            "Works in Airplane Mode with zero downloads"
+          ]
+        },
+        {
+          "eyebrow": "Multi-layer mixer",
+          "tag": "Pro",
+          "title": "Blend up to 6 simultaneous channels",
+          "body": "Combine soft pink noise with distant rain on a roof and a quiet box fan. Save unlimited custom mixes for bedtime, deep focus, travel, or baby naps.",
+          "points": [
+            "Independent volume sliders per layer",
+            "4 single-layer presets included at $0",
+            "12 curated presets including Baby Nursery & Tinnitus Relief"
+          ]
+        },
+        {
+          "eyebrow": "Acoustic shaping",
+          "tag": "Pro",
+          "title": "Per-channel 3-band RBJ Biquad EQ",
+          "body": "Roll off harsh high frequencies or boost warm lows on every individual layer so your soundscape fits your ears and speaker.",
+          "points": [
+            "Low, Mid, and High tone sculpting per channel",
+            "Ideal for sensitive ears and tinnitus masking",
+            "Zero latency native Apple AVAudioEngine processing"
+          ]
+        },
+        {
+          "eyebrow": "Sleep reliability",
+          "tag": "",
+          "title": "Smooth fade timers & interruption safety",
+          "body": "Drift off with gentle S-curve or linear fade-in and fade-out envelopes. StillHum recovers automatically after phone calls and pauses safely if headphones unplug.",
+          "points": [
+            "Full sleep timer & fade curves included at $0",
+            "Lock Screen Now Playing & remote controls",
+            "Sleep session history log on-device"
+          ]
+        },
+        {
+          "eyebrow": "Quick access",
+          "tag": "Pro",
+          "title": "Home & Lock Screen Widgets + open backups",
+          "body": "Launch your favorite bedtime mix from your Home or Lock Screen in one tap, and back up your custom mixes anytime via portable JSON/CSV.",
+          "points": [
+            "Small & Medium Home widgets",
+            "Lock Screen circular & rectangular controls",
+            "Available in 23 languages with zero account required"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Screenshots",
+      "title": "Inside StillHum",
+      "intro": "Dark, eye-friendly screens designed for bedside use without glare.",
+      "items": [
+        {
+          "title": "Mixer",
+          "caption": "Layer up to 6 sounds with live waveform feedback."
+        },
+        {
+          "title": "25 Sounds",
+          "caption": "6 pure DSP generators and 19 offline field recordings."
+        },
+        {
+          "title": "3-Band EQ",
+          "caption": "Warm up harsh hiss per channel in real time."
+        },
+        {
+          "title": "Sleep Timer",
+          "caption": "Smooth S-curve fade-out and call recovery."
+        },
+        {
+          "title": "Presets",
+          "caption": "12 presets for deep sleep, focus, baby, and tinnitus."
+        },
+        {
+          "title": "Widgets",
+          "caption": "Start your bedtime mix from the Lock Screen."
+        }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "Calm sleep without a $70/year subscription",
+      "intro": "Start with 9 core sounds and smooth sleep timers at $0. Unlock everything once for $14.99.",
+      "note": "StillHum Pro Lifetime is a single in-app purchase with Family Sharing. Every sound works 100% offline forever.",
+      "plans": [
+        {
+          "name": "Starter",
+          "price": "$0",
+          "cadence": "forever",
+          "description": "Everything you need for calm, ad-free nightly sleep.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Open and press play — no sign-up required.",
+          "features": [
+            "9 core sounds (White, Pink, Brown, Rain, Fan & more)",
+            "15-second live previews of all Pro sounds",
+            "4 built-in presets & smooth fade-in/fade-out sleep timer",
+            "100% offline background audio playback",
+            "Zero ads, zero accounts, zero tracking"
+          ]
+        },
+        {
+          "name": "StillHum Pro",
+          "price": "$14.99",
+          "cadence": "one time, lifetime",
+          "description": "The complete 25-sound offline studio you own for good.",
+          "featuresLabel": "Everything in Starter, plus:",
+          "tag": "Lifetime",
+          "ctaNote": "Or $8.99/year (with 7-day free trial). Family Sharing included on Lifetime.",
+          "features": [
+            "All 25 sounds (6 pure DSP + 19 CC0 field recordings)",
+            "Mix up to 6 simultaneous channels",
+            "Per-channel 3-band RBJ Biquad Tone EQ",
+            "All 12 presets (Baby Nursery & Tinnitus Relief) & unlimited mixes",
+            "JSON/CSV backup & Home/Lock Screen Widgets"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Compare",
+      "title": "StillHum vs subscription sleep apps",
+      "intro": "Why we skipped accounts, streaming DRM, mid-night ads, and $70/year renewals.",
+      "caption": "StillHum compared with typical subscription and ad-supported white noise apps",
+      "linkLabel": "Read the full comparison",
+      "columnNames": [
+        "StillHum",
+        "Subscription sleep apps"
+      ],
+      "columnNotes": [
+        "",
+        "e.g. Calm, BetterSleep"
+      ],
+      "rows": [
+        {
+          "label": "Works 100% offline",
+          "cells": [
+            "All 25 sounds bundled",
+            "Requires downloads or login"
+          ]
+        },
+        {
+          "label": "Ads or audio interruptions",
+          "cells": [
+            "None, ever",
+            "Ads in free tiers / upsells"
+          ]
+        },
+        {
+          "label": "Account required",
+          "cells": [
+            "No account",
+            "Usually required"
+          ]
+        },
+        {
+          "label": "Price",
+          "cells": [
+            "$0 starter, $14.99 once ($8.99/yr)",
+            "$40–$70 per year"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "title": "StillHum questions, answered",
+      "intro": "Straight answers about offline audio, DSP synthesis, and pricing.",
+      "items": [
+        {
+          "q": "Does StillHum work 100% offline on flights?",
+          "a": "Yes. All 25 sounds — 6 real-time procedural DSP generators and 19 bundled stereo field recordings — live directly inside the app with zero streaming, zero cloud license checks, and zero accounts."
+        },
+        {
+          "q": "Will StillHum ever play mid-night ads or audio interruptions?",
+          "a": "Never. StillHum has zero ads in both the Starter and Pro versions, and handles background playback, phone-call recovery, and headphone-unplug safety pause cleanly."
+        },
+        {
+          "q": "What is included in Starter vs StillHum Pro?",
+          "a": "Starter ($0 forever) includes 9 core sounds, 15-second live Pro previews, 4 built-in presets, and smooth sleep timers. StillHum Pro ($14.99 Lifetime with Family Sharing, or $8.99/year with 7-day trial) unlocks all 25 sounds, 6-channel mixing, 3-band EQ, all 12 presets, unlimited custom mixes, backup, and Widgets."
+        },
+        {
+          "q": "Are there audible loop seams in the rain or ocean tracks?",
+          "a": "No. Procedural sounds are synthesized continuously in real time via AVAudioSourceNode, and all 19 CC0/Public Domain field recordings use 100ms equal-power stereo crossfade buffers."
+        },
+        {
+          "q": "Does StillHum collect audio, microphone, or personal data?",
+          "a": "No. StillHum requests zero microphone, camera, or location permissions and runs with zero third-party analytics SDKs."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Sleep through the night with zero ads",
+      "body": "Start with 9 offline sounds at $0, audition Pro sounds live for 15 seconds, or unlock all 25 sounds once for $14.99.",
+      "secondaryLabel": "See pricing"
+    },
+    "schemaDescription": "100% offline hybrid white noise and sleep soundscape mixer for iPhone with 25 sounds, 3-band EQ, and pay-once Lifetime Pro."
   }
 }

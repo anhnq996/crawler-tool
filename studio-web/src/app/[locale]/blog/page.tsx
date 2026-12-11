@@ -2,11 +2,12 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import WebPageSchema from '@/components/WebPageSchema'
 import Breadcrumb from '@/components/Breadcrumb'
 import BlogListClient from '@/components/BlogListClient'
 import CtaBand from '@/components/CtaBand'
 import { getAllPosts } from '@/lib/posts'
-import { buildAlternates, isValidLocale, localePath } from '@/i18n/config'
+import { buildPageMetadata, isValidLocale, localePath } from '@/i18n/config'
 import { getUi } from '@/i18n/loader'
 
 export const revalidate = 300
@@ -15,11 +16,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   if (!isValidLocale(locale)) return {}
   const ui = await getUi(locale)
-  return {
+  return buildPageMetadata({
     title: ui.blogPage.seo.title,
     description: ui.blogPage.seo.description,
-    alternates: buildAlternates('/blog', locale),
-  }
+    barePath: '/blog',
+    locale,
+  })
 }
 
 export default async function BlogIndexPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -31,6 +33,7 @@ export default async function BlogIndexPage({ params }: { params: Promise<{ loca
 
   return (
     <div className="@container flex min-h-screen flex-col bg-canvas">
+      <WebPageSchema title={ui.blogPage.seo.title} description={ui.blogPage.seo.description} barePath="/blog" locale={locale} />
       <Header current="Blog" />
 
       <main>

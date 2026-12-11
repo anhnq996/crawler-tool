@@ -7,7 +7,11 @@
     "hero": {
       "title": "Verenpaineseuranta ja -päiväkirja iPhonelle",
       "subtitle": "Kirjaa lukemat sekunneissa, skannaa mittarisi näyttö ja jaa lääkärille valmis PDF. Ei mainoksia, ei tiliä.",
-      "trust": ["Ilmainen ladata", "Pro maksaa $12.99 kerran", "Tiedot pysyvät iPhonessasi"]
+      "trust": [
+        "Ilmainen ladata",
+        "Pro maksaa $12.99 kerran",
+        "Tiedot pysyvät iPhonessasi"
+      ]
     },
     "pain": {
       "eyebrow": "Miksi PulseLog",
@@ -96,12 +100,30 @@
       "title": "Lähempi katsaus PulseLogiin",
       "intro": "Rauhalliset näkymät, suuret numerot eikä mitään etsittävää.",
       "items": [
-        { "title": "Tänään", "caption": "Viimeisin mittaus ja viikon vaihteluväli yhdellä silmäyksellä." },
-        { "title": "Skannaus", "caption": "Nappaa lukema suoraan mittaristasi." },
-        { "title": "Trendit", "caption": "Aamu- ja iltakeskiarvot rinnakkain." },
-        { "title": "Raportti", "caption": "Lääkärille valmis PDF mille tahansa aikavälille." },
-        { "title": "Perhe", "caption": "Erilliset profiilit yhdellä iPhonella." },
-        { "title": "Apple Health", "caption": "Valinnainen kaksisuuntainen synkronointi hallinnassasi." }
+        {
+          "title": "Tänään",
+          "caption": "Viimeisin mittaus ja viikon vaihteluväli yhdellä silmäyksellä."
+        },
+        {
+          "title": "Skannaus",
+          "caption": "Nappaa lukema suoraan mittaristasi."
+        },
+        {
+          "title": "Trendit",
+          "caption": "Aamu- ja iltakeskiarvot rinnakkain."
+        },
+        {
+          "title": "Raportti",
+          "caption": "Lääkärille valmis PDF mille tahansa aikavälille."
+        },
+        {
+          "title": "Perhe",
+          "caption": "Erilliset profiilit yhdellä iPhonella."
+        },
+        {
+          "title": "Apple Health",
+          "caption": "Valinnainen kaksisuuntainen synkronointi hallinnassasi."
+        }
       ]
     },
     "pricing": {
@@ -150,13 +172,43 @@
       "intro": "Näin PulseLog vertautuu App Storen mainosrahoitteisiin ja tilauspohjaisiin seurantasovelluksiin.",
       "caption": "PulseLog verrattuna tyypillisiin verenpaineseurantasovelluksiin",
       "linkLabel": "Lue koko vertailu",
-      "columnNames": ["PulseLog", "Tyypilliset verenpainesovellukset"],
-      "columnNotes": ["", "Mainosrahoitteinen tai tilaus"],
+      "columnNames": [
+        "PulseLog",
+        "Tyypilliset verenpainesovellukset"
+      ],
+      "columnNotes": [
+        "",
+        "Mainosrahoitteinen tai tilaus"
+      ],
       "rows": [
-        { "label": "Mainokset", "cells": ["Ei koskaan", "Yleisiä ilmaisversioissa"] },
-        { "label": "Tili vaaditaan", "cells": ["Ei tiliä", "Yleensä vaaditaan"] },
-        { "label": "PDF-raportti lääkärille", "cells": ["Sisältyy Prohon", "Usein vain tilauksella"] },
-        { "label": "Hinta", "cells": ["Ilmainen tai $12.99 kerran", "$3–10 kuukaudessa"] }
+        {
+          "label": "Mainokset",
+          "cells": [
+            "Ei koskaan",
+            "Yleisiä ilmaisversioissa"
+          ]
+        },
+        {
+          "label": "Tili vaaditaan",
+          "cells": [
+            "Ei tiliä",
+            "Yleensä vaaditaan"
+          ]
+        },
+        {
+          "label": "PDF-raportti lääkärille",
+          "cells": [
+            "Sisältyy Prohon",
+            "Usein vain tilauksella"
+          ]
+        },
+        {
+          "label": "Hinta",
+          "cells": [
+            "Ilmainen tai $12.99 kerran",
+            "$3–10 kuukaudessa"
+          ]
+        }
       ]
     },
     "faq": {
@@ -196,211 +248,22 @@
     },
     "schemaDescription": "Yksityinen verenpaineseuranta ja -päiväkirja iPhonelle."
   },
-  "closetcraft": {
+  "subward": {
     "seo": {
-      "title": "Digitaalinen vaatekaappi ja asusuunnittelija iPhonelle — Yksityinen, ei mainoksia | ClosetCraft",
-      "description": "Järjestä vaatekaappisi ilmaisella laitteella tapahtuvalla taustan poistolla, älykkäillä asuehdotuksilla, käyttökalenterilla ja matkapakkauslistoilla. Ei somesyötettä, ei mainoksia."
-    },
-    "hero": {
-      "title": "Digitaalinen vaatekaappi ja asusuunnittelija — yksityinen, ei mainoksia",
-      "subtitle": "Kuvaa vaatteesi, poista taustat ilmaiseksi iPhonellasi, kokoa asuja ja pakkaa matkoille. Ei somesyötettä, ei tiliä.",
-      "trust": ["Ilmainen taustan poisto", "Ei somesyötettä", "Pro maksaa $19.99 kerran"]
-    },
-    "pain": {
-      "eyebrow": "Miksi ClosetCraft",
-      "title": "Vaatekaappisovelluksen ei kuulu tuntua sosiaaliselta medialta",
-      "intro": "Vaatekaappisi on henkilökohtainen. Pukeutumisen pitäisi olla rauhallista, nopeaa ja vailla syötteitä tai krediittirajoja.",
-      "fixLabel": "ClosetCraftilla",
-      "items": [
-        {
-          "pain": "Muut vaatekaappisovellukset lukitsevat taustan poiston krediittien tai kuukausitilausten taakse.",
-          "fix": "Rajaton laitteella tapahtuva taustan poisto on ilmainen ikuisesti iPhonessasi."
-        },
-        {
-          "pain": "Monet vaatekaappisovellukset tyrkyttävät vaikuttajasyötteitä, ostoslinkkejä ja äänekkäitä ilmoituksia.",
-          "fix": "Nolla somesyötettä, nolla mainosta ja nolla tiliä. Vain vaatteet, jotka jo omistat."
-        },
-        {
-          "pain": "On helppoa käyttää jatkuvasti samoja 10 vaatetta samalla kun puolet kaapista kerää pölyä.",
-          "fix": "Käyttökertahinnan seuranta ja käyttämättömien vaatteiden muistutukset auttavat kierrättämään ja löytämään unohtuneet helmet."
-        }
-      ]
-    },
-    "features": {
-      "eyebrow": "Ominaisuudet",
-      "title": "Kaikki mitä tarvitset käyttääksesi omistamiasi vaatteita enemmän",
-      "intro": "Viisi rauhallista työkalua todellisen vaatekaappisi ympärille.",
-      "items": [
-        {
-          "eyebrow": "Tekoäly laitteella",
-          "tag": "",
-          "title": "Ilmainen taustan poisto",
-          "body": "Kuvaa mikä tahansa vaate sängyllä tai henkarilla. ClosetCraft poistaa taustan suoraan iPhonellasi ja tunnistaa hallitsevan värin automaattisesti.",
-          "points": [
-            "Rajattomasti leikkeitä ilmaisversiossa",
-            "Ei pilvilatauksia tai tekoälykrediittejä",
-            "Toimii täysin offline-tilassa"
-          ]
-        },
-        {
-          "eyebrow": "Asuideat",
-          "tag": "",
-          "title": "Älykäs ehdottaja asusteineen",
-          "body": "Valitse vuodenaika ja tilaisuus, kiinnitä yksi haluamasi vaate ja sekoita yhdistelmiä puhtaista vaatteistasi — mukaan lukien laukut, kengät ja korut.",
-          "points": [
-            "Kiinnitä mikä tahansa vaate ja rakenna asu sen ympärille",
-            "Ohittaa pyykissä oleviksi merkityt vaatteet",
-            "Ota asusteet mukaan tai jätä pois"
-          ]
-        },
-        {
-          "eyebrow": "Lookbook",
-          "tag": "",
-          "title": "Vapaamuotoinen asupohja",
-          "body": "Asettele vaatekuvat vapaasti kuin digitaalisen lehden taitossa. Vedä, skaalaa nipistämällä, kierrä ja säädä tasojärjestystä ilman nykimistä.",
-          "points": [
-            "Sujuva kerrostus ja kierto",
-            "Tallenna asut tilaisuuden ja vuodenajan mukaan",
-            "Käytä tallennettuja asuja uudelleen kalenterissasi"
-          ]
-        },
-        {
-          "eyebrow": "Kalenteri ja matkailu",
-          "tag": "Pro matkoille",
-          "title": "Käyttökalenteri ja matkapakkaus",
-          "body": "Kirjaa aamu-, päivä-, ilta- tai treeniasut kalenteriin. Matkoja varten valitse asusi ja saat automaattisesti pakkauslistan ilman kaksoiskappaleita.",
-          "points": [
-            "Useita asuja päivää kohden",
-            "Automaattisesti lasketut käyttökerrat jokaiselle vaatteelle",
-            "Näyttää kuinka monta asua kukin vaate kattaa"
-          ]
-        },
-        {
-          "eyebrow": "Vaatekaappimatematiikka",
-          "tag": "Pro",
-          "title": "Käyttökertahinta ja käyttämättömien hälytykset",
-          "body": "Näe vaatekaapin kokonaisarvo, parhaan vastineen vaatteet sekä kappaleet, joihin ei ole koskettu 90 päivään — jotta tiedät mitä käyttää seuraavaksi tai laittaa eteenpäin.",
-          "points": [
-            "Käyttökertahinnan kärkilista",
-            "Kategoria- ja väripalettijakauma",
-            "Automaattiset paikalliset vedokset ja JSON-varmuuskopio"
-          ]
-        }
-      ]
-    },
-    "screenshots": {
-      "eyebrow": "Kuvakaappaukset",
-      "title": "Kurkistus ClosetCraftiin",
-      "intro": "Lämpimät, rauhalliset näkymät, jotka tuovat vaatteesi keskiöön.",
-      "items": [
-        { "title": "Kaappi", "caption": "Selaa siistejä leikkeitä kategorian, vuodenajan tai pyykkitilan mukaan." },
-        { "title": "Leike", "caption": "Taustan poisto laitteella ilman yhtäkään pilvilatausta." },
-        { "title": "Ehdotus", "caption": "Kiinnitä suosikkivaate ja selaa asuideoita." },
-        { "title": "Pohja", "caption": "Kerrosta, kierrä ja skaalaa asuja luontevasti." },
-        { "title": "Matkapakkaus", "caption": "Karsitut pakkauslistat suoraan asuistasi." },
-        { "title": "Näkymät", "caption": "Seuraa käyttökertahintaa ja huomaa unohtuneet vaatteet." }
-      ]
-    },
-    "pricing": {
-      "eyebrow": "Hinnoittelu",
-      "title": "Reilu ilmaisversio. Maksa Prosta kerran.",
-      "intro": "Aloita vaatekaappisi luettelointi ilmaiseksi. Päivitä kerran, jos tarvitset rajattomasti vaatteita ja matkapakkauksen.",
-      "note": "Elinikäinen Pro on yksittäinen sovelluksen sisäinen osto Family Sharing -tuella. Kaikki tulevat päivitykset sisältyvät.",
-      "plans": [
-        {
-          "name": "Ilmainen",
-          "price": "$0",
-          "cadence": "ikuisesti",
-          "description": "Kaikki tarvittava kapselivaatekaapin tai arkikaapin digitalisointiin.",
-          "featuresLabel": "",
-          "tag": "",
-          "ctaNote": "Lataa ja kuvaa ensimmäiset vaatteesi heti.",
-          "features": [
-            "Jopa 60 vaatetta ja 25 asua",
-            "Rajaton ilmainen taustan poisto",
-            "Älykäs asuehdottaja ja asupohja",
-            "Käyttökalenteri ja CSV-vienti",
-            "Ei mainoksia, ei tiliä"
-          ]
-        },
-        {
-          "name": "Pro",
-          "price": "$19.99",
-          "cadence": "kertamaksu, elinikäinen",
-          "description": "Suunniteltu täysille vaatekaapeille ja paljon matkustaville.",
-          "featuresLabel": "Kaikki ilmaisen ominaisuudet sekä:",
-          "tag": "Elinikäinen",
-          "ctaNote": "Tai $9.99/vuosi halutessasi. Family Sharing sisältyy elinikäiseen versioon.",
-          "features": [
-            "Rajattomasti vaatteita ja asuja",
-            "Älykkäät matkapakkauslistat",
-            "Täysi käyttökertahinta ja käyttämättömien analyysi",
-            "Kotinäytön widgetit",
-            "Täysi JSON-varmuuskopiointi ja palautus"
-          ]
-        }
-      ]
-    },
-    "compare": {
-      "eyebrow": "Vertaile",
-      "title": "ClosetCraft vs. tilauspohjaiset vaatekaappisovellukset",
-      "intro": "Miksi jätimme pois somesyötteet, pilvilukituksen ja krediittimuurit.",
-      "caption": "ClosetCraft verrattuna tyypillisiin tilaus- ja somevaatekaappisovelluksiin",
-      "linkLabel": "Lue koko vertailu",
-      "columnNames": ["ClosetCraft", "Tyypilliset vaatekaappisovellukset"],
-      "columnNotes": ["", "Some tai tilaus"],
-      "rows": [
-        { "label": "Taustan poisto", "cells": ["Ilmainen ja rajaton laitteella", "Krediitit tai Pro-taso"] },
-        { "label": "Somesyöte / mainokset", "cells": ["Ei koskaan", "Syötteet, ostoslinkit tai mainokset"] },
-        { "label": "Tili vaaditaan", "cells": ["Ei tiliä", "Yleensä vaaditaan"] },
-        { "label": "Hinta", "cells": ["Ilmainen tai $19.99 kerran", "$5–15 kuukaudessa"] }
-      ]
-    },
-    "faq": {
-      "title": "Vastauksia ClosetCraft-kysymyksiin",
-      "intro": "Suorat vastaukset tietosuojasta, taustan poistosta ja hinnoittelusta.",
-      "items": [
-        {
-          "q": "Ladataanko vaatekuvani palvelimelle?",
-          "a": "Ei. Taustan poisto toimii suoraan iPhonessasi Apple Visionin avulla. Kuvasi ja asusuunnitelmasi pysyvät laitteellasi eivätkä koskaan koske palvelimiimme."
-        },
-        {
-          "q": "Kuinka hyvä ilmainen taustan poisto on?",
-          "a": "Se käyttää iOS:n sisäänrakennettua kohteen erottelumoottoria, joten neuleet, paidat, kengät ja laukut leikkautuvat siististi noin sekunnissa ilman pilvikrediittejä tai vesileimoja. Voit aina myös säilyttää alkuperäisen kuvan."
-        },
-        {
-          "q": "Mitä ilmaisversio sisältää verrattuna Prohon?",
-          "a": "Ilmaisversio antaa sinulle jopa 60 vaatetta, 25 tallennettua asua, rajattoman laitekohtaisen taustan poiston, käyttökalenterin kirjauksen ja CSV-viennin. ClosetCraft Pro ($19.99 kerran tai $9.99/vuosi) avaa rajattomat vaatteet ja asut, matkapakkauslistat, täydet käyttökertahintatiedot, widgetit ja JSON-varmuuskopioinnin."
-        },
-        {
-          "q": "Voinko lisätä laukkuja, kenkiä ja asusteita?",
-          "a": "Kyllä. Asusteille on 8 omaa tyyppiä (laukut, korut, hatut, vyöt, sukat, silmälasit, huivit ja muut), ja voit valita otetaanko asusteet mukaan asuja luodessa."
-        },
-        {
-          "q": "Onko sovelluksessa somesyötettä tai vaikuttajakauppapaikkaa?",
-          "a": "Ei. ClosetCraftissa ei ole julkisia profiileja, seuraajia eikä sponsoroituja vaatelinkkejä. Se on rakennettu puhtaasti yksityiseksi työkaluksi omalle vaatekaapillesi."
-        }
-      ]
-    },
-    "cta": {
-      "title": "Rakastu vaatekaappiisi uudelleen",
-      "body": "Ilmainen jopa 60 vaatteeseen asti rajattomalla laitekohtaisella taustan poistolla. Päivitä kerran hintaan $19.99 milloin tahansa.",
-      "secondaryLabel": "Katso hinnoittelu"
-    },
-    "schemaDescription": "Yksityinen digitaalinen vaatekaappi ja asusuunnittelija ilmaisella laitteella tapahtuvalla taustan poistolla iPhonelle."
-  },
-  "kanso": {
-    "seo": {
-      "title": "Tilausten ja ilmaisten kokeilujen seuranta, ei pankkitunnuksia | Kanso",
+      "title": "Tilausten ja ilmaisten kokeilujen seuranta, ei pankkitunnuksia | SubWard",
       "description": "Seuraa kaikkia tilauksia ja ilmaisia kokeiluja yhdessä rauhallisessa näkymässä. Hälytykset ennen veloitusta, kuittien skannaus laitteella ja yhden napautuksen peruutusoppaat. Ei pankkitunnuksia, maksa kerran."
     },
     "hero": {
       "title": "Tilausten ja ilmaisten kokeilujen seuranta — ei pankkitunnuksia",
       "subtitle": "Kaikki tilaukset ja ilmaiset kokeilut yhdessä rauhallisessa näkymässä. Saat hälytyksen ennen kokeilujen muuttumista maksullisiksi ja peruutat yhdellä napautuksella.",
-      "trust": ["Ei pankkitunnuksia", "Ilmainen 5 aktiiviseen asti", "Pro maksaa $14.99 kerran"]
+      "trust": [
+        "Ei pankkitunnuksia",
+        "Ilmainen 5 aktiiviseen asti",
+        "Pro maksaa $14.99 kerran"
+      ]
     },
     "pain": {
-      "eyebrow": "Miksi Kanso",
+      "eyebrow": "Miksi SubWard",
       "title": "Ilmaiset kokeilut on suunniteltu unohtumaan",
       "intro": "Jo yhden unohtuneen vuosikokeilun nappaaminen maksaa Kanson moninkertaisesti takaisin.",
       "fixLabel": "Kansolla",
@@ -428,7 +291,7 @@
           "eyebrow": "Nopea kirjaus",
           "tag": "",
           "title": "Yli 55 palvelumallia ja laitteella skannaus",
-          "body": "Valitse suosituista kansainvälisistä ja paikallisista palveluista — tai ota kuva kuitista tai App Store -kuvakaappauksesta. Kanso poimii hinnan, laskutusvälin ja uusimispäivän paikallisesti iPhonessasi.",
+          "body": "Valitse suosituista kansainvälisistä ja paikallisista palveluista — tai ota kuva kuitista tai App Store -kuvakaappauksesta. SubWard poimii hinnan, laskutusvälin ja uusimispäivän paikallisesti iPhonessasi.",
           "points": [
             "Esitäytetyt peruutuslinkit ja kuvakkeet",
             "Apple Vision -tekstintunnistus toimii 100 % offline-tilassa",
@@ -486,12 +349,30 @@
       "title": "Lähempi katsaus Kansoon",
       "intro": "Rauhalliset luvut, selkeät kokeiluvaroitukset eikä mitään sekavaa.",
       "items": [
-        { "title": "Tutka", "caption": "Kuukausikulut, kiireelliset kokeilut ja tulevat veloitukset." },
-        { "title": "Kuittiskannaus", "caption": "Poimi hinnat ja päivämäärät suoraan kuvakaappauksista." },
-        { "title": "Peruutusopas", "caption": "Vaiheittaiset ohjeet suoralla linkillä." },
-        { "title": "Kalenteri", "caption": "Huomaa vilkkaat laskutusviikot ennen kuin ne osuvat kohdalle." },
-        { "title": "Näkymät", "caption": "Kategoriajakauma ja peruutettujen kokeilujen säästöt." },
-        { "title": "Widgetit", "caption": "Lähtölaskennat koti- ja lukitusnäytölläsi." }
+        {
+          "title": "Tutka",
+          "caption": "Kuukausikulut, kiireelliset kokeilut ja tulevat veloitukset."
+        },
+        {
+          "title": "Kuittiskannaus",
+          "caption": "Poimi hinnat ja päivämäärät suoraan kuvakaappauksista."
+        },
+        {
+          "title": "Peruutusopas",
+          "caption": "Vaiheittaiset ohjeet suoralla linkillä."
+        },
+        {
+          "title": "Kalenteri",
+          "caption": "Huomaa vilkkaat laskutusviikot ennen kuin ne osuvat kohdalle."
+        },
+        {
+          "title": "Näkymät",
+          "caption": "Kategoriajakauma ja peruutettujen kokeilujen säästöt."
+        },
+        {
+          "title": "Widgetit",
+          "caption": "Lähtölaskennat koti- ja lukitusnäytölläsi."
+        }
       ]
     },
     "pricing": {
@@ -523,7 +404,7 @@
           "description": "Kaikkien palveluiden, kuittien ja valuuttojen rajattomaan seurantaan.",
           "featuresLabel": "Kaikki ilmaisen ominaisuudet sekä:",
           "tag": "Elinikäinen",
-          "ctaNote": "Tai $7.99/vuosi halutessasi. Family Sharing sisältyy elinikäiseen versioon.",
+          "ctaNote": "Tai $10.00/vuosi halutessasi. Family Sharing sisältyy elinikäiseen versioon.",
           "features": [
             "Rajattomasti tilauksia ja ilmaisia kokeiluja",
             "Rajattomasti kuittien ja kuvakaappausten skannausta laitteella",
@@ -536,42 +417,72 @@
     },
     "compare": {
       "eyebrow": "Vertaile",
-      "title": "Kanso vs. pankkitunnuksia käyttävät tilausseurannat",
-      "intro": "Näin Kanso vertautuu Rocket Money -sovellukseen ja manuaalisiin seurantoihin kuten Bobby.",
-      "caption": "Kanso verrattuna pankkiin kytkettyihin ja manuaalisiin tilaussovelluksiin",
+      "title": "SubWard vs. pankkitunnuksia käyttävät tilausseurannat",
+      "intro": "Näin SubWard vertautuu Rocket Money -sovellukseen ja manuaalisiin seurantoihin kuten Bobby.",
+      "caption": "SubWard verrattuna pankkiin kytkettyihin ja manuaalisiin tilaussovelluksiin",
       "linkLabel": "Lue koko vertailu",
-      "columnNames": ["Kanso", "Pankkiin kytketyt sovellukset"],
-      "columnNotes": ["", "esim. Rocket Money"],
+      "columnNames": [
+        "SubWard",
+        "Pankkiin kytketyt sovellukset"
+      ],
+      "columnNotes": [
+        "",
+        "esim. Rocket Money"
+      ],
       "rows": [
-        { "label": "Pankkitunnukset vaaditaan", "cells": ["Ei koskaan kysytä", "Toiminnan ydin"] },
-        { "label": "Kokeiluhälytykset", "cells": ["3 pv, 24 h & 2 h ennen takarajaa", "Useimmiten ilmoitus veloituksen jälkeen"] },
-        { "label": "Tili vaaditaan", "cells": ["Ei tiliä", "Vaaditaan"] },
-        { "label": "Hinta", "cells": ["Ilmainen tai $14.99 kerran", "Kuukausitilaus"] }
+        {
+          "label": "Pankkitunnukset vaaditaan",
+          "cells": [
+            "Ei koskaan kysytä",
+            "Toiminnan ydin"
+          ]
+        },
+        {
+          "label": "Kokeiluhälytykset",
+          "cells": [
+            "3 pv, 24 h & 2 h ennen takarajaa",
+            "Useimmiten ilmoitus veloituksen jälkeen"
+          ]
+        },
+        {
+          "label": "Tili vaaditaan",
+          "cells": [
+            "Ei tiliä",
+            "Vaaditaan"
+          ]
+        },
+        {
+          "label": "Hinta",
+          "cells": [
+            "Ilmainen tai $14.99 kerran",
+            "Kuukausitilaus"
+          ]
+        }
       ]
     },
     "faq": {
-      "title": "Vastauksia Kanso-kysymyksiin",
+      "title": "Vastauksia SubWard-kysymyksiin",
       "intro": "Rehelliset vastaukset tietosuojasta, kokeiluhälytyksistä ja peruuttamisesta.",
       "items": [
         {
-          "q": "Yhdistyykö Kanso pankkitililleni?",
-          "a": "Ei. Kanso ei koskaan kysy pankkitunnuksia, korttinumeroita tai Plaid-tunnuksia. Lisäät tilaukset sekunneissa sisäänrakennetusta luettelosta tai skannaamalla kuittikuvakaappauksen iPhonellasi."
+          "q": "Yhdistyykö SubWard pankkitililleni?",
+          "a": "Ei. SubWard ei koskaan kysy pankkitunnuksia, korttinumeroita tai Plaid-tunnuksia. Lisäät tilaukset sekunneissa sisäänrakennetusta luettelosta tai skannaamalla kuittikuvakaappauksen iPhonellasi."
         },
         {
           "q": "Miten ilmaisen kokeilun hälytykset toimivat?",
-          "a": "Apple ja useimmat palvelut vaativat peruuttamista vähintään 24 tuntia ennen kokeilun päättymistä. Kanso ajastaa paikalliset ilmoitukset 3 päivää, 24 tuntia ja 2 tuntia ennen takarajaa, joten sinulla on runsaasti aikaa päättää."
+          "a": "Apple ja useimmat palvelut vaativat peruuttamista vähintään 24 tuntia ennen kokeilun päättymistä. SubWard ajastaa paikalliset ilmoitukset 3 päivää, 24 tuntia ja 2 tuntia ennen takarajaa, joten sinulla on runsaasti aikaa päättää."
         },
         {
-          "q": "Voiko Kanso peruuttaa tilaukset automaattisesti puolestani?",
-          "a": "Ei — eikä yksikään yksityinen sovellus, jolla ei ole Apple ID -tunnustasi tai pankkisalasanaasi, voi laillisesti peruuttaa puolestasi. Sen sijaan Kanso antaa sinulle vahvistetun yhden napautuksen peruutusoppaan, joka avaa suoraan Apple-tilaukset tai palvelun peruutussivun."
+          "q": "Voiko SubWard peruuttaa tilaukset automaattisesti puolestani?",
+          "a": "Ei — eikä yksikään yksityinen sovellus, jolla ei ole Apple ID -tunnustasi tai pankkisalasanaasi, voi laillisesti peruuttaa puolestasi. Sen sijaan SubWard antaa sinulle vahvistetun yhden napautuksen peruutusoppaan, joka avaa suoraan Apple-tilaukset tai palvelun peruutussivun."
         },
         {
           "q": "Mitä sisältyy ilmaiseen versioon verrattuna Prohon?",
-          "a": "Ilmaisversio kattaa jopa 5 aktiivista tilausta tai ilmaista kokeilua (peruutetut kohteet eivät kuluta rajaa), täydet 3-vaiheiset kokeiluhälytykset, kaikki peruutusoppaat ja CSV-viennin. Pro ($14.99 kerran tai $7.99/vuosi) avaa rajattomat kohteet, rajattomat kuittiskannaukset, widgetit, täydet näkymät ja JSON-varmuuskopioinnin."
+          "a": "Ilmaisversio kattaa jopa 5 aktiivista tilausta tai ilmaista kokeilua (peruutetut kohteet eivät kuluta rajaa), täydet 3-vaiheiset kokeiluhälytykset, kaikki peruutusoppaat ja CSV-viennin. Pro ($14.99 kerran tai $10.00/vuosi) avaa rajattomat kohteet, rajattomat kuittiskannaukset, widgetit, täydet näkymät ja JSON-varmuuskopioinnin."
         },
         {
-          "q": "Mitä valuuttoja Kanso tukee?",
-          "a": "Kanso tukee yli 20 valuuttaa, mukaan lukien USD, EUR, GBP, JPY, KRW ja VND, ja muuntaa summat automaattisesti valitsemaasi perusvaluuttaan."
+          "q": "Mitä valuuttoja SubWard tukee?",
+          "a": "SubWard tukee yli 20 valuuttaa, mukaan lukien USD, EUR, GBP, JPY, KRW ja VND, ja muuntaa summat automaattisesti valitsemaasi perusvaluuttaan."
         }
       ]
     },
@@ -581,5 +492,250 @@
       "secondaryLabel": "Katso hinnoittelu"
     },
     "schemaDescription": "Yksityinen tilausten ja ilmaisten kokeilujen seuranta iPhonelle ilman pankkitunnuksia ja kertamaksullisella Prolla."
+  },
+  "stillhum": {
+    "seo": {
+      "title": "StillHum: Offline White Noise & Sleep Mixer",
+      "description": "Blend 25 offline sleep sounds (6 procedural DSP + 19 stereo recordings) on iPhone. Zero ads, 3-band EQ, smooth fade sleep timer, and $14.99 Lifetime Pro."
+    },
+    "hero": {
+      "title": "StillHum: Offline White Noise & Sleep Soundscape Mixer",
+      "subtitle": "Combine 6 pure procedural noise generators and 19 bundled stereo field recordings. Zero mid-night ads, zero streaming, and a pay-once Lifetime option.",
+      "trust": [
+        "25 offline sounds",
+        "9 core sounds at $0",
+        "Lifetime Pro $14.99"
+      ]
+    },
+    "pain": {
+      "eyebrow": "Why StillHum",
+      "title": "Sleep apps should never wake you up",
+      "intro": "Built from real listener frustrations with ad-filled and subscription-locked white noise apps.",
+      "fixLabel": "With StillHum",
+      "items": [
+        {
+          "pain": "Ad-supported sleep apps blast loud pop-ups or stop playing when your screen locks.",
+          "fix": "Zero ads in every tier, native background audio, and smooth S-curve fade sleep timers."
+        },
+        {
+          "pain": "Short looped recordings click or repeat every 10 seconds, keeping light sleepers awake.",
+          "fix": "Real-time procedural DSP synthesis plus 100ms equal-power stereo crossfade buffers."
+        },
+        {
+          "pain": "Big sleep apps demand $50–$70/year subscriptions and an internet connection just to play rain.",
+          "fix": "100% offline on flights. Start with 9 core sounds at $0, or own all 25 sounds forever for $14.99."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "25 hybrid sounds tuned for uninterrupted rest",
+      "intro": "Real-time DSP math meets curated field acoustics, all inside one calm nocturnal studio.",
+      "items": [
+        {
+          "eyebrow": "Hybrid engine",
+          "tag": "",
+          "title": "6 procedural DSP + 19 bundled stereo recordings",
+          "body": "Synthesize pure White, Voss-McCartney Pink, Brown, Green, Box Fan, and Womb & Heartbeat audio in real time — or layer 19 bundled CC0/Public Domain field recordings completely offline.",
+          "points": [
+            "9 core sounds unlocked at $0 forever",
+            "15-second live Pro previews directly inside your mix",
+            "Works in Airplane Mode with zero downloads"
+          ]
+        },
+        {
+          "eyebrow": "Multi-layer mixer",
+          "tag": "Pro",
+          "title": "Blend up to 6 simultaneous channels",
+          "body": "Combine soft pink noise with distant rain on a roof and a quiet box fan. Save unlimited custom mixes for bedtime, deep focus, travel, or baby naps.",
+          "points": [
+            "Independent volume sliders per layer",
+            "4 single-layer presets included at $0",
+            "12 curated presets including Baby Nursery & Tinnitus Relief"
+          ]
+        },
+        {
+          "eyebrow": "Acoustic shaping",
+          "tag": "Pro",
+          "title": "Per-channel 3-band RBJ Biquad EQ",
+          "body": "Roll off harsh high frequencies or boost warm lows on every individual layer so your soundscape fits your ears and speaker.",
+          "points": [
+            "Low, Mid, and High tone sculpting per channel",
+            "Ideal for sensitive ears and tinnitus masking",
+            "Zero latency native Apple AVAudioEngine processing"
+          ]
+        },
+        {
+          "eyebrow": "Sleep reliability",
+          "tag": "",
+          "title": "Smooth fade timers & interruption safety",
+          "body": "Drift off with gentle S-curve or linear fade-in and fade-out envelopes. StillHum recovers automatically after phone calls and pauses safely if headphones unplug.",
+          "points": [
+            "Full sleep timer & fade curves included at $0",
+            "Lock Screen Now Playing & remote controls",
+            "Sleep session history log on-device"
+          ]
+        },
+        {
+          "eyebrow": "Quick access",
+          "tag": "Pro",
+          "title": "Home & Lock Screen Widgets + open backups",
+          "body": "Launch your favorite bedtime mix from your Home or Lock Screen in one tap, and back up your custom mixes anytime via portable JSON/CSV.",
+          "points": [
+            "Small & Medium Home widgets",
+            "Lock Screen circular & rectangular controls",
+            "Available in 23 languages with zero account required"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Screenshots",
+      "title": "Inside StillHum",
+      "intro": "Dark, eye-friendly screens designed for bedside use without glare.",
+      "items": [
+        {
+          "title": "Mixer",
+          "caption": "Layer up to 6 sounds with live waveform feedback."
+        },
+        {
+          "title": "25 Sounds",
+          "caption": "6 pure DSP generators and 19 offline field recordings."
+        },
+        {
+          "title": "3-Band EQ",
+          "caption": "Warm up harsh hiss per channel in real time."
+        },
+        {
+          "title": "Sleep Timer",
+          "caption": "Smooth S-curve fade-out and call recovery."
+        },
+        {
+          "title": "Presets",
+          "caption": "12 presets for deep sleep, focus, baby, and tinnitus."
+        },
+        {
+          "title": "Widgets",
+          "caption": "Start your bedtime mix from the Lock Screen."
+        }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "Calm sleep without a $70/year subscription",
+      "intro": "Start with 9 core sounds and smooth sleep timers at $0. Unlock everything once for $14.99.",
+      "note": "StillHum Pro Lifetime is a single in-app purchase with Family Sharing. Every sound works 100% offline forever.",
+      "plans": [
+        {
+          "name": "Starter",
+          "price": "$0",
+          "cadence": "forever",
+          "description": "Everything you need for calm, ad-free nightly sleep.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Open and press play — no sign-up required.",
+          "features": [
+            "9 core sounds (White, Pink, Brown, Rain, Fan & more)",
+            "15-second live previews of all Pro sounds",
+            "4 built-in presets & smooth fade-in/fade-out sleep timer",
+            "100% offline background audio playback",
+            "Zero ads, zero accounts, zero tracking"
+          ]
+        },
+        {
+          "name": "StillHum Pro",
+          "price": "$14.99",
+          "cadence": "one time, lifetime",
+          "description": "The complete 25-sound offline studio you own for good.",
+          "featuresLabel": "Everything in Starter, plus:",
+          "tag": "Lifetime",
+          "ctaNote": "Or $8.99/year (with 7-day free trial). Family Sharing included on Lifetime.",
+          "features": [
+            "All 25 sounds (6 pure DSP + 19 CC0 field recordings)",
+            "Mix up to 6 simultaneous channels",
+            "Per-channel 3-band RBJ Biquad Tone EQ",
+            "All 12 presets (Baby Nursery & Tinnitus Relief) & unlimited mixes",
+            "JSON/CSV backup & Home/Lock Screen Widgets"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Compare",
+      "title": "StillHum vs subscription sleep apps",
+      "intro": "Why we skipped accounts, streaming DRM, mid-night ads, and $70/year renewals.",
+      "caption": "StillHum compared with typical subscription and ad-supported white noise apps",
+      "linkLabel": "Read the full comparison",
+      "columnNames": [
+        "StillHum",
+        "Subscription sleep apps"
+      ],
+      "columnNotes": [
+        "",
+        "e.g. Calm, BetterSleep"
+      ],
+      "rows": [
+        {
+          "label": "Works 100% offline",
+          "cells": [
+            "All 25 sounds bundled",
+            "Requires downloads or login"
+          ]
+        },
+        {
+          "label": "Ads or audio interruptions",
+          "cells": [
+            "None, ever",
+            "Ads in free tiers / upsells"
+          ]
+        },
+        {
+          "label": "Account required",
+          "cells": [
+            "No account",
+            "Usually required"
+          ]
+        },
+        {
+          "label": "Price",
+          "cells": [
+            "$0 starter, $14.99 once ($8.99/yr)",
+            "$40–$70 per year"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "title": "StillHum questions, answered",
+      "intro": "Straight answers about offline audio, DSP synthesis, and pricing.",
+      "items": [
+        {
+          "q": "Does StillHum work 100% offline on flights?",
+          "a": "Yes. All 25 sounds — 6 real-time procedural DSP generators and 19 bundled stereo field recordings — live directly inside the app with zero streaming, zero cloud license checks, and zero accounts."
+        },
+        {
+          "q": "Will StillHum ever play mid-night ads or audio interruptions?",
+          "a": "Never. StillHum has zero ads in both the Starter and Pro versions, and handles background playback, phone-call recovery, and headphone-unplug safety pause cleanly."
+        },
+        {
+          "q": "What is included in Starter vs StillHum Pro?",
+          "a": "Starter ($0 forever) includes 9 core sounds, 15-second live Pro previews, 4 built-in presets, and smooth sleep timers. StillHum Pro ($14.99 Lifetime with Family Sharing, or $8.99/year with 7-day trial) unlocks all 25 sounds, 6-channel mixing, 3-band EQ, all 12 presets, unlimited custom mixes, backup, and Widgets."
+        },
+        {
+          "q": "Are there audible loop seams in the rain or ocean tracks?",
+          "a": "No. Procedural sounds are synthesized continuously in real time via AVAudioSourceNode, and all 19 CC0/Public Domain field recordings use 100ms equal-power stereo crossfade buffers."
+        },
+        {
+          "q": "Does StillHum collect audio, microphone, or personal data?",
+          "a": "No. StillHum requests zero microphone, camera, or location permissions and runs with zero third-party analytics SDKs."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Sleep through the night with zero ads",
+      "body": "Start with 9 offline sounds at $0, audition Pro sounds live for 15 seconds, or unlock all 25 sounds once for $14.99.",
+      "secondaryLabel": "See pricing"
+    },
+    "schemaDescription": "100% offline hybrid white noise and sleep soundscape mixer for iPhone with 25 sounds, 3-band EQ, and pay-once Lifetime Pro."
   }
 }

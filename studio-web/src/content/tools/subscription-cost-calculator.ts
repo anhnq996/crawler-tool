@@ -6,11 +6,11 @@ const SLUG = 'subscription-cost-calculator'
 
 export const subscriptionCostCalculator: ToolContent = {
   slug: SLUG,
-  app: appBySlug('kanso'),
+  app: appBySlug('subward'),
   seo: {
-    title: 'Subscription Cost Calculator: How Much Do You Really Spend? | Kanso',
+    title: 'Subscription Cost Calculator (Yearly & Monthly)',
     description:
-      'Free subscription cost calculator. Add your streaming, apps, and memberships to see your real monthly and yearly total, and which free trials end soon. No sign-up.',
+      'Add streaming, apps, and memberships to see your real monthly and yearly subscription total, plus expiring free trials. Runs privately in your browser.',
     canonical: `https://helpfulbench.com/tools/${SLUG}`,
   },
   breadcrumb: [
@@ -24,8 +24,8 @@ export const subscriptionCostCalculator: ToolContent = {
   Tool: SubscriptionCalculator,
   cta: {
     title: 'Get trial alerts on your iPhone',
-    body: 'Kanso reminds you before free trials convert and subscriptions renew, so you only pay for what you still use.',
-    points: ['Free for 5 active items', 'Pro $14.99 once', 'No bank login'],
+    body: 'SubWard reminds you before free trials convert and subscriptions renew, so you only pay for what you still use.',
+    points: ['Up to 5 active items at $0', 'Pro $14.99 once', 'No bank login'],
   },
   howTo: {
     title: 'How to use the subscription cost calculator',
@@ -64,7 +64,7 @@ export const subscriptionCostCalculator: ToolContent = {
         a: 'Weekly prices are multiplied by 52 and divided by 12. Plans billed every 3 months are divided by 3, and yearly plans by 12. The yearly total is the monthly total times 12.',
       },
       { q: 'Does the calculator include taxes?', a: 'Only if you include them in the price. Enter the amount you are actually charged for the most accurate total.' },
-      { q: 'How can I get reminded before a free trial ends?', a: 'Add a calendar reminder a few days before the end date, or use an app like Kanso that reminds you before trials convert and subscriptions renew.' },
+      { q: 'How can I get reminded before a free trial ends?', a: 'Add a calendar reminder a few days before the end date, or use an app like SubWard that reminds you before trials convert and subscriptions renew.' },
     ],
   },
 }

@@ -8,11 +8,19 @@
     "title": "연령별 혈압 기준표 & 단계 확인기",
     "titleTail": "",
     "intro": "혈압계에 표시된 두 숫자를 입력해 내 혈압이 어떤 단계에 속하는지, 기준표에서 어디에 위치하는지 확인해 보세요.",
-    "badges": ["무료", "가입 불필요", "입력 데이터 저장·전송 없음"],
+    "badges": [
+      "무료",
+      "가입 불필요",
+      "입력 데이터 저장·전송 없음"
+    ],
     "cta": {
       "title": "의사가 한눈에 읽을 수 있는 혈압 기록을 남기세요",
       "body": "PulseLog는 몇 초 만에 수치를 기록하고, 혈압계 모니터를 스캔하며, 진료용 PDF를 만들어 줍니다. 모든 데이터는 iPhone 안에만 저장돼요.",
-      "points": ["무료 다운로드", "Pro 1회 $12.99", "광고 없음"]
+      "points": [
+        "무료 다운로드",
+        "Pro 1회 $12.99",
+        "광고 없음"
+      ]
     },
     "howTo": {
       "title": "혈압 단계 확인하는 방법",
@@ -89,18 +97,26 @@
   },
   "subscription-cost-calculator": {
     "seo": {
-      "title": "구독 비용 계산기: 매달·매년 실제로 얼마나 쓰고 있을까요? | Kanso",
+      "title": "구독 비용 계산기: 매달·매년 실제로 얼마나 쓰고 있을까요? | SubWard",
       "description": "무료 구독 비용 계산기입니다. 스트리밍, 앱, 멤버십을 추가해 실제 월간·연간 총지출과 곧 종료되는 무료 체험을 확인해 보세요. 회원가입 불필요."
     },
     "breadcrumbLabel": "구독 비용 계산기",
     "title": "구독 비용 계산기",
     "titleTail": "실제로 얼마나 쓰고 있을까요?",
     "intro": "이용 중인 서비스와 가격, 결제 주기를 입력하세요. 입력하는 즉시 월간 및 연간 총합이 계산됩니다.",
-    "badges": ["무료", "가입 불필요", "입력 데이터 저장·전송 없음"],
+    "badges": [
+      "무료",
+      "가입 불필요",
+      "입력 데이터 저장·전송 없음"
+    ],
     "cta": {
       "title": "iPhone에서 무료 체험 만료 알림을 받아보세요",
-      "body": "Kanso는 무료 체험이 유료로 전환되거나 구독이 갱신되기 전에 미리 알려 주어, 실제로 쓰는 서비스에만 비용을 내도록 도와줘요.",
-      "points": ["활성 항목 5개 무료", "Pro 1회 $14.99", "은행 로그인 불필요"]
+      "body": "SubWard는 무료 체험이 유료로 전환되거나 구독이 갱신되기 전에 미리 알려 주어, 실제로 쓰는 서비스에만 비용을 내도록 도와줘요.",
+      "points": [
+        "활성 항목 5개 무료",
+        "Pro 1회 $14.99",
+        "은행 로그인 불필요"
+      ]
     },
     "howTo": {
       "title": "구독 비용 계산기 사용법",
@@ -133,7 +149,9 @@
         },
         {
           "title": "잊고 있던 구독을 찾아내는 방법",
-          "paragraphs": ["잠깐만 점검해 봐도 더 이상 쓰지 않는 결제를 최소 한두 개는 찾게 돼요."],
+          "paragraphs": [
+            "잠깐만 점검해 봐도 더 이상 쓰지 않는 결제를 최소 한두 개는 찾게 돼요."
+          ],
           "list": [
             "iPhone에서 설정 앱을 열고 내 이름을 탭한 뒤 '구독'을 확인하세요.",
             "이메일에서 '영수증', '갱신', '무료 체험'(또는 'receipt', 'renewal', 'trial')으로 검색해 보세요.",
@@ -163,25 +181,33 @@
         },
         {
           "q": "무료 체험이 끝나기 전에 알림을 받으려면 어떻게 하나요?",
-          "a": "종료일 며칠 전으로 캘린더 알림을 등록하거나, 체험 전환과 구독 갱신 전에 자동으로 알림을 보내주는 Kanso 같은 앱을 이용해 보세요."
+          "a": "종료일 며칠 전으로 캘린더 알림을 등록하거나, 체험 전환과 구독 갱신 전에 자동으로 알림을 보내주는 SubWard 같은 앱을 이용해 보세요."
         }
       ]
     }
   },
   "free-trial-end-date": {
     "seo": {
-      "title": "무료 체험 종료일 계산기: 언제까지 해지해야 할까요? | Kanso",
+      "title": "무료 체험 종료일 계산기: 언제까지 해지해야 할까요? | SubWard",
       "description": "3일, 7일, 14일 또는 1개월 무료 체험이 유료 결제로 전환되는 정확한 날짜와 Apple App Store 및 Google Play에서 안전하게 해지해야 할 마감일을 확인하세요."
     },
     "breadcrumbLabel": "무료 체험 종료일 계산기",
     "title": "무료 체험 종료일 계산기",
     "titleTail": "정확한 해지 날짜 찾기",
     "intro": "무료 체험을 시작한 날짜와 체험 기간을 입력하세요. 유료 전환일과 안전한 해지 마감일을 확인하고 캘린더 알림 파일도 다운로드할 수 있어요.",
-    "badges": ["무료", "가입 불필요", "입력 데이터 저장·전송 없음"],
+    "badges": [
+      "무료",
+      "가입 불필요",
+      "입력 데이터 저장·전송 없음"
+    ],
     "cta": {
       "title": "결제 전 3일, 24시간, 2시간 전에 미리 알림을 받으세요",
-      "body": "Kanso는 iPhone에서 모든 무료 체험을 챙겨주고 원탭으로 공식 해지 페이지를 열어 드려요. 은행 로그인도 계정도 필요 없습니다.",
-      "points": ["활성 항목 5개 무료", "Pro 1회 $14.99", "100% 기기 내 처리"]
+      "body": "SubWard는 iPhone에서 모든 무료 체험을 챙겨주고 원탭으로 공식 해지 페이지를 열어 드려요. 은행 로그인도 계정도 필요 없습니다.",
+      "points": [
+        "활성 항목 5개 무료",
+        "Pro 1회 $14.99",
+        "100% 기기 내 처리"
+      ]
     },
     "howTo": {
       "title": "무료 체험 종료 시 요금이 청구되지 않도록 막는 방법",
@@ -196,7 +222,7 @@
         },
         {
           "title": "하루 전으로 알림 설정하기",
-          "body": "위에서 .ics 캘린더 알림 파일을 바로 다운로드하거나 Kanso 앱 안에서 자동으로 알림을 받아보세요."
+          "body": "위에서 .ics 캘린더 알림 파일을 바로 다운로드하거나 SubWard 앱 안에서 자동으로 알림을 받아보세요."
         },
         {
           "title": "스토어 설정에서 직접 해지하기",
@@ -214,7 +240,9 @@
         },
         {
           "title": "24시간 전 갱신 규칙 이해하기",
-          "paragraphs": ["앱 스토어 결제 시스템은 구독한 시각보다 최대 24시간 앞서 갱신 청구를 대기열에 올립니다."],
+          "paragraphs": [
+            "앱 스토어 결제 시스템은 구독한 시각보다 최대 24시간 앞서 갱신 청구를 대기열에 올립니다."
+          ],
           "list": [
             "월요일 오전에 시작한 7일 체험이라면 늦어도 일요일 오전까지는 해지하세요.",
             "3일 체험이라면 시간대 차이로 인해 결제되지 않도록 2일 차에 결정하는 것이 안전해요.",
@@ -244,83 +272,85 @@
       ]
     }
   },
-  "cost-per-wear-calculator": {
+  "white-noise-mixer": {
     "seo": {
-      "title": "1회 착용 비용 계산기: 살 만한 가치가 있을까요? | ClosetCraft",
-      "description": "무료 1회 착용 비용(CPW) 계산기입니다. 구매 가격, 착용 빈도, 보관 기간을 입력해 옷 한 벌을 한 번 입을 때마다 드는 실제 비용을 계산하고 여러 벌을 비교해 보세요."
+      "title": "White, Pink & Brown Noise Generator | StillHum",
+      "description": "Listen to real-time procedural white, pink, brown, and green noise in your browser with a tone warmth filter and sleep timer. Zero ads, zero uploads."
     },
-    "breadcrumbLabel": "1회 착용 비용 계산기",
-    "title": "1회 착용 비용 계산기",
-    "titleTail": "옷 한 벌의 진짜 비용은 얼마일까요?",
-    "intro": "가격과 얼마나 자주 입는지, 몇 년 동안 입을지 입력하세요. 여러 옷을 추가하면 서로 비교할 수 있어요.",
-    "badges": ["무료", "가입 불필요", "입력 데이터 저장·전송 없음"],
+    "breadcrumbLabel": "White noise generator",
+    "title": "White, Pink & Brown Noise Generator",
+    "titleTail": "compare sleep noise colors live",
+    "intro": "Test real-time white, pink, brown, and green noise right in your browser, adjust tone warmth, and set a fade-out sleep timer.",
+    "badges": [
+      "Runs in your browser",
+      "Zero uploads",
+      "100% Web Audio"
+    ],
     "cta": {
-      "title": "내 옷장 전체의 1회 착용 비용을 확인해 보세요",
-      "body": "ClosetCraft는 내가 입은 옷을 기록하고 이미 가진 옷으로 코디를 제안해 모든 옷을 더 알차게 입을 수 있도록 도와줘요.",
-      "points": ["60벌까지 무료", "Pro 1회 $19.99", "광고 없음"]
+      "title": "Blend 25 offline sleep sounds on your iPhone",
+      "body": "StillHum combines 6 procedural DSP generators and 19 stereo field recordings with 3-band EQ, S-curve fade timers, and zero ads.",
+      "points": [
+        "9 core sounds at $0",
+        "25 sounds in Pro ($14.99 once)",
+        "100% offline"
+      ]
     },
     "howTo": {
-      "title": "1회 착용 비용 계산하는 방법",
+      "title": "How to pick the right noise color for sleep or focus",
       "steps": [
         {
-          "title": "지불한 가격 입력하기",
-          "body": "실제 구매 가격을 입력하세요. 더 정확한 계산을 원한다면 수선비까지 포함해도 좋아요."
+          "title": "Switch between White, Pink, Brown, and Green",
+          "body": "Start with Pink or Brown noise for overnight sleep; try White noise if sudden hallway or traffic spikes wake you up."
         },
         {
-          "title": "착용 빈도 가늠하기",
-          "body": "평소 한 달 평균으로 생각해 보세요. 계절용 코트라면 연평균 월 4~8회 정도 입는 경우가 많아요."
+          "title": "Dial down harsh hiss with Tone Warmth",
+          "body": "Slide Tone Warmth higher to softly roll off treble frequencies so speakers sound calm rather than sharp."
         },
         {
-          "title": "입을 수 있는 연수 정하기",
-          "body": "현실적으로 판단해 보세요. 잘 만든 기본 아이템은 몇 년씩 입지만 유행 아이템은 그보다 짧을 수 있어요."
+          "title": "Set a sleep timer",
+          "body": "Choose 15, 30, 45, or 60 minutes — or run continuously while you study or work."
         },
         {
-          "title": "아이템끼리 비교하기",
-          "body": "여러 벌을 추가해 어떤 옷이 가장 가성비가 좋은지, 어떤 옷을 더 자주 입어야 할지 확인해 보세요."
+          "title": "Keep volume comfortable",
+          "body": "Use the lowest level that masks distracting spikes, especially in a nursery or overnight with headphones."
         }
       ],
       "sections": [
         {
-          "title": "1회 착용 비용(CPW) 계산 공식",
+          "title": "Why noise colors sound different to your ears",
           "paragraphs": [
-            "1회 착용 비용은 구매 가격을 총 착용 횟수로 나눈 값입니다. 이 계산기는 총 착용 횟수를 '월 착용 횟수 × 12 × 보관 연수'로 추정해요.",
-            "예를 들어 $180짜리 코트를 4년 동안 한 달에 8번 입으면 총 약 384번 입게 되어 1회 착용 비용이 약 $0.47가 됩니다. 반면 $40짜리 상의를 1년 동안 한 달에 한 번만 입으면 1회 비용이 약 $3.33에 달해요."
+            "White noise distributes equal energy across every frequency (0 dB per octave), which makes high frequencies feel bright. Pink noise rolls off at -3 dB per octave so each octave carries equal perceived energy, similar to steady rain.",
+            "Brown noise drops faster (-6 dB per octave), emphasizing deep low-frequency rumble like distant thunder or an airplane cabin. Green noise centers around natural mid-range frequencies near 500 Hz."
           ],
           "list": []
         },
         {
-          "title": "1회 착용 비용을 낮추는 방법",
-          "paragraphs": ["가장 저렴한 옷은 이미 가지고 있으면서 자주 손이 가는 옷인 경우가 많아요."],
+          "title": "Procedural DSP vs short MP3 loops",
+          "paragraphs": [
+            "Many ad-supported sleep apps repeat a 10-second audio clip. Light sleepers often detect the click or repeating rhythm right as they drift off."
+          ],
           "list": [
-            "평소 잘 안 입던 옷을 중심으로 새로운 코디를 조합해 보세요.",
-            "찬물 세탁, 자연 건조, 빠른 수선 등 옷을 오래 입을 수 있게 관리하세요.",
-            "새 옷을 사기 전에 실제로 몇 번이나 입게 될지 먼저 따져보세요.",
-            "기존 옷들과 잘 어울리는 활용도 높은 색상과 핏을 고르세요."
+            "Procedural DSP synthesizes every sample mathematically in real time with zero loop seams.",
+            "StillHum pairs 6 procedural generators with 19 stereo CC0 field recordings crossfaded over 100ms equal-power buffers.",
+            "Everything works offline in Airplane Mode with zero streaming or mid-night ad breaks."
           ]
         }
       ]
     },
     "faq": {
+      "title": "Frequently asked questions",
       "items": [
         {
-          "q": "적당한 1회 착용 비용 기준은 얼마인가요?",
-          "a": "예산과 옷의 종류에 따라 달라져요. 절대적인 숫자보다 내 옷장 안의 다른 옷들과 비교해 보는 편이 훨씬 실용적입니다."
+          "q": "Which noise color is best for falling asleep?",
+          "a": "Most adults prefer pink noise or brown noise for sleep because they soften bright high frequencies compared with flat white noise."
         },
         {
-          "q": "세탁비와 수선비도 포함해야 하나요?",
-          "a": "포함해도 좋아요. 전체 유지 비용까지 반영하고 싶다면 해당 금액을 가격에 더해 입력하세요. 계산기는 입력된 금액 그대로 계산합니다."
+          "q": "Does this browser generator work offline once loaded?",
+          "a": "Yes. All four noise colors are synthesized directly inside your browser using the Web Audio API without streaming audio from a server."
         },
         {
-          "q": "비싼 옷이 항상 더 가성비가 좋나요?",
-          "a": "아니요. 충분히 자주 입을 때만 그만한 가치가 있어요. 비교 기능을 통해 다른 옷의 가성비를 따라잡으려면 총 몇 번을 입어야 하는지 확인해 보세요."
-        },
-        {
-          "q": "제가 입력한 옷 목록이 저장되나요?",
-          "a": "아니요. 어떤 내용도 저장되거나 전송되지 않으며 페이지를 새로고침하면 목록이 초기화됩니다."
-        },
-        {
-          "q": "착용 횟수를 자동으로 기록하려면 어떻게 해야 하나요?",
-          "a": "ClosetCraft 같은 앱을 사용하면 매일 입은 코디를 기록할 때마다 각 옷의 1회 착용 비용이 자동으로 업데이트돼요."
+          "q": "How is the StillHum iPhone app different from this web tool?",
+          "a": "StillHum adds 19 bundled stereo field recordings (rain, ocean, fire, forest), 6-channel multi-layer mixing, per-channel 3-band RBJ Biquad EQ, Lock Screen background audio, and Home & Lock Screen Widgets."
         }
       ]
     }

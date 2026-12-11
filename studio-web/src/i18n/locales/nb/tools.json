@@ -8,11 +8,19 @@
     "title": "Blodtrykkstabell etter alder og kategorisjekk",
     "titleTail": "",
     "intro": "Skriv inn de to tallene fra måleren din for å se hvilken kategori målingen faller i, og hvordan den plasserer seg i tabellen.",
-    "badges": ["Gratis", "Ingen registrering", "Ingenting lagres eller sendes"],
+    "badges": [
+      "Gratis",
+      "Ingen registrering",
+      "Ingenting lagres eller sendes"
+    ],
     "cta": {
       "title": "Før en blodtrykkslogg legen din kan lese",
       "body": "PulseLog registrerer målinger på sekunder, skanner blodtrykksmåleren din og lager en legeklar PDF. Dataene dine forblir på din iPhone.",
-      "points": ["Gratis å laste ned", "Pro $12.99 én gang", "Ingen reklame"]
+      "points": [
+        "Gratis å laste ned",
+        "Pro $12.99 én gang",
+        "Ingen reklame"
+      ]
     },
     "howTo": {
       "title": "Slik sjekker du blodtrykkskategorien din",
@@ -89,18 +97,26 @@
   },
   "subscription-cost-calculator": {
     "seo": {
-      "title": "Kostnadskalkulator for abonnementer: Hvor mye bruker du egentlig? | Kanso",
+      "title": "Kostnadskalkulator for abonnementer: Hvor mye bruker du egentlig? | SubWard",
       "description": "Gratis kostnadskalkulator for abonnementer. Legg inn strømming, apper og medlemskap for å se din faktiske månedlige og årlige sum, og hvilke prøveperioder som snart utløper. Ingen registrering."
     },
     "breadcrumbLabel": "Kostnadskalkulator for abonnementer",
     "title": "Kostnadskalkulator for abonnementer",
     "titleTail": "hvor mye bruker du egentlig?",
     "intro": "Legg inn hver tjeneste, pris og hvor ofte den faktureres. Månedlige og årlige summer oppdateres mens du skriver.",
-    "badges": ["Gratis", "Ingen registrering", "Ingenting lagres eller sendes"],
+    "badges": [
+      "Gratis",
+      "Ingen registrering",
+      "Ingenting lagres eller sendes"
+    ],
     "cta": {
       "title": "Få varsler om prøveperioder på din iPhone",
-      "body": "Kanso minner deg på før gratis prøveperioder går over til betalt og abonnementer fornyes, så du bare betaler for det du fortsatt bruker.",
-      "points": ["Gratis for 5 aktive", "Pro $14.99 én gang", "Ingen bankinnlogging"]
+      "body": "SubWard minner deg på før gratis prøveperioder går over til betalt og abonnementer fornyes, så du bare betaler for det du fortsatt bruker.",
+      "points": [
+        "Gratis for 5 aktive",
+        "Pro $14.99 én gang",
+        "Ingen bankinnlogging"
+      ]
     },
     "howTo": {
       "title": "Slik bruker du kostnadskalkulatoren for abonnementer",
@@ -133,7 +149,9 @@
         },
         {
           "title": "Slik finner du abonnementer du har glemt",
-          "paragraphs": ["En rask gjennomgang avdekker som regel minst én betaling du ikke lenger bruker."],
+          "paragraphs": [
+            "En rask gjennomgang avdekker som regel minst én betaling du ikke lenger bruker."
+          ],
           "list": [
             "På iPhone åpner du Innstillinger, trykker på navnet ditt og deretter Abonnementer.",
             "Søk i e-posten etter «kvittering», «fornyelse» og «prøveperiode» (eller «receipt», «renewal» og «trial»).",
@@ -163,25 +181,33 @@
         },
         {
           "q": "Hvordan kan jeg bli minnet på før en gratis prøveperiode utløper?",
-          "a": "Legg inn en kalenderpåminnelse noen dager før sluttdatoen, eller bruk en app som Kanso som varsler deg før prøveperioder fornyes og abonnementer trekkes."
+          "a": "Legg inn en kalenderpåminnelse noen dager før sluttdatoen, eller bruk en app som SubWard som varsler deg før prøveperioder fornyes og abonnementer trekkes."
         }
       ]
     }
   },
   "free-trial-end-date": {
     "seo": {
-      "title": "Kalkulator for utløp av gratis prøveperiode: Når bør du si opp? | Kanso",
+      "title": "Kalkulator for utløp av gratis prøveperiode: Når bør du si opp? | SubWard",
       "description": "Finn nøyaktig dato for når en 3-dagers, 7-dagers, 14-dagers eller 1-måneds gratis prøveperiode går over til betalt, pluss trygg frist for oppsigelse i Apple App Store eller Google Play."
     },
     "breadcrumbLabel": "Kalkulator for prøveperiode",
     "title": "Kalkulator for utløp av gratis prøveperiode",
     "titleTail": "finn riktig dag å si opp på",
     "intro": "Skriv inn når du startet en prøveperiode og hvor lenge den varer. Se fornyelsesdato, trygg oppsigelsesfrist og last ned en kalenderpåminnelse.",
-    "badges": ["Gratis", "Ingen registrering", "Ingenting lagres eller sendes"],
+    "badges": [
+      "Gratis",
+      "Ingen registrering",
+      "Ingenting lagres eller sendes"
+    ],
     "cta": {
       "title": "Bli varslet 3 dager, 24 timer og 2 timer før en prøveperiode trekker penger",
-      "body": "Kanso følger med på hver eneste gratis prøveperiode på din iPhone og åpner den offisielle oppsigelsessiden med ett trykk. Ingen bankinnlogging, ingen konto.",
-      "points": ["Gratis for 5 aktive", "Pro $14.99 én gang", "100 % på enheten"]
+      "body": "SubWard følger med på hver eneste gratis prøveperiode på din iPhone og åpner den offisielle oppsigelsessiden med ett trykk. Ingen bankinnlogging, ingen konto.",
+      "points": [
+        "Gratis for 5 aktive",
+        "Pro $14.99 én gang",
+        "100 % på enheten"
+      ]
     },
     "howTo": {
       "title": "Slik unngår du å bli belastet når en gratis prøveperiode utløper",
@@ -196,7 +222,7 @@
         },
         {
           "title": "Sett en påminnelse dagen før",
-          "body": "Last ned .ics-kalenderfilen rett ovenfor, eller spor prøveperioder automatisk inne i Kanso."
+          "body": "Last ned .ics-kalenderfilen rett ovenfor, eller spor prøveperioder automatisk inne i SubWard."
         },
         {
           "title": "Si opp direkte i butikkinnstillingene",
@@ -214,7 +240,9 @@
         },
         {
           "title": "24-timersregelen for fornyelse forklart",
-          "paragraphs": ["Appbutikkenes betalingssystemer legger fornyelsestrekk i kø inntil 24 timer før klokkeslettet du startet abonnementet."],
+          "paragraphs": [
+            "Appbutikkenes betalingssystemer legger fornyelsestrekk i kø inntil 24 timer før klokkeslettet du startet abonnementet."
+          ],
           "list": [
             "For en 7-dagers prøveperiode startet mandag morgen må du si opp senest søndag morgen.",
             "For en 3-dagers prøveperiode bør du bestemme deg på dag 2 så tidssoneforskjeller ikke overrasker deg.",
@@ -244,83 +272,85 @@
       ]
     }
   },
-  "cost-per-wear-calculator": {
+  "white-noise-mixer": {
     "seo": {
-      "title": "Kalkulator for pris per bruk: Er plagget verdt det? | ClosetCraft",
-      "description": "Gratis kalkulator for pris per bruk. Skriv inn hva du betalte, hvor ofte du bruker plagget og hvor lenge du skal beholde det for å se den reelle kostnaden. Sammenlign plagg side om side."
+      "title": "White, Pink & Brown Noise Generator | StillHum",
+      "description": "Listen to real-time procedural white, pink, brown, and green noise in your browser with a tone warmth filter and sleep timer. Zero ads, zero uploads."
     },
-    "breadcrumbLabel": "Kalkulator for pris per bruk",
-    "title": "Kalkulator for pris per bruk",
-    "titleTail": "hva koster egentlig hvert plagg?",
-    "intro": "Skriv inn prisen, hvor ofte du bruker plagget og hvor lenge du regner med å beholde det. Legg til flere plagg for å sammenligne.",
-    "badges": ["Gratis", "Ingen registrering", "Ingenting lagres eller sendes"],
+    "breadcrumbLabel": "White noise generator",
+    "title": "White, Pink & Brown Noise Generator",
+    "titleTail": "compare sleep noise colors live",
+    "intro": "Test real-time white, pink, brown, and green noise right in your browser, adjust tone warmth, and set a fade-out sleep timer.",
+    "badges": [
+      "Runs in your browser",
+      "Zero uploads",
+      "100% Web Audio"
+    ],
     "cta": {
-      "title": "Se pris per bruk for hele klesskapet ditt",
-      "body": "ClosetCraft sporer hva du bruker og planlegger antrekk av klærne du allerede eier, så du får mer ut av hvert plagg.",
-      "points": ["Gratis opptil 60 plagg", "Pro $19.99 én gang", "Ingen reklame"]
+      "title": "Blend 25 offline sleep sounds on your iPhone",
+      "body": "StillHum combines 6 procedural DSP generators and 19 stereo field recordings with 3-band EQ, S-curve fade timers, and zero ads.",
+      "points": [
+        "9 core sounds at $0",
+        "25 sounds in Pro ($14.99 once)",
+        "100% offline"
+      ]
     },
     "howTo": {
-      "title": "Slik regner du ut pris per bruk",
+      "title": "How to pick the right noise color for sleep or focus",
       "steps": [
         {
-          "title": "Skriv inn prisen du betalte",
-          "body": "Bruk det faktiske beløpet, inkludert eventuell skredderjustering hvis du vil ha et fullstendig bilde."
+          "title": "Switch between White, Pink, Brown, and Green",
+          "body": "Start with Pink or Brown noise for overnight sleep; try White noise if sudden hallway or traffic spikes wake you up."
         },
         {
-          "title": "Anslå hvor ofte du bruker det",
-          "body": "Tenk på en vanlig måned. En sesongkåpe brukes kanskje 4 til 8 ganger i måneden i snitt gjennom året."
+          "title": "Dial down harsh hiss with Tone Warmth",
+          "body": "Slide Tone Warmth higher to softly roll off treble frequencies so speakers sound calm rather than sharp."
         },
         {
-          "title": "Velg hvor mange år du vil beholde det",
-          "body": "Vær realistisk. Solide basisplagg varer ofte i flere år; trendplagg varer kanskje kortere."
+          "title": "Set a sleep timer",
+          "body": "Choose 15, 30, 45, or 60 minutes — or run continuously while you study or work."
         },
         {
-          "title": "Sammenlign plagg",
-          "body": "Legg til flere plagg for å se hvilke som gir deg mest verdi, og hvilke som trenger flere antrekk."
+          "title": "Keep volume comfortable",
+          "body": "Use the lowest level that masks distracting spikes, especially in a nursery or overnight with headphones."
         }
       ],
       "sections": [
         {
-          "title": "Formelen for pris per bruk",
+          "title": "Why noise colors sound different to your ears",
           "paragraphs": [
-            "Pris per bruk er prisen delt på antall ganger du bruker et plagg. Denne kalkulatoren beregner totalt antall gangers bruk som bruk per måned × 12 × antall år beholdt.",
-            "For eksempel blir en kåpe til $180 som brukes 8 ganger i måneden i 4 år brukt omtrent 384 ganger, eller rundt $0.47 per bruk. En topp til $40 som brukes én gang i måneden i ett år koster omtrent $3.33 per bruk."
+            "White noise distributes equal energy across every frequency (0 dB per octave), which makes high frequencies feel bright. Pink noise rolls off at -3 dB per octave so each octave carries equal perceived energy, similar to steady rain.",
+            "Brown noise drops faster (-6 dB per octave), emphasizing deep low-frequency rumble like distant thunder or an airplane cabin. Green noise centers around natural mid-range frequencies near 500 Hz."
           ],
           "list": []
         },
         {
-          "title": "Slik senker du prisen per bruk",
-          "paragraphs": ["Det billigste plagget er ofte det du allerede eier og bruker ofte."],
+          "title": "Procedural DSP vs short MP3 loops",
+          "paragraphs": [
+            "Many ad-supported sleep apps repeat a 10-second audio clip. Light sleepers often detect the click or repeating rhythm right as they drift off."
+          ],
           "list": [
-            "Bygg nye antrekk rundt plagg du sjelden bruker.",
-            "Ta vare på klærne så de varer lenger: vask skånsomt, lufttørk og reparer tidlig.",
-            "Før du kjøper noe nytt, spør deg selv hvor mange ganger du realistisk sett kommer til å bruke det.",
-            "Velg allsidige farger og snitt som passer sammen med det du allerede har."
+            "Procedural DSP synthesizes every sample mathematically in real time with zero loop seams.",
+            "StillHum pairs 6 procedural generators with 19 stereo CC0 field recordings crossfaded over 100ms equal-power buffers.",
+            "Everything works offline in Airplane Mode with zero streaming or mid-night ad breaks."
           ]
         }
       ]
     },
     "faq": {
+      "title": "Frequently asked questions",
       "items": [
         {
-          "q": "Hva er en god pris per bruk?",
-          "a": "Det avhenger av budsjettet ditt og plagget. Det er mer nyttig å sammenligne plaggene i ditt eget klesskap enn å jakte på ett fast tall."
+          "q": "Which noise color is best for falling asleep?",
+          "a": "Most adults prefer pink noise or brown noise for sleep because they soften bright high frequencies compared with flat white noise."
         },
         {
-          "q": "Bør jeg ta med rens og reparasjoner?",
-          "a": "Det kan du gjerne gjøre. Legg disse kostnadene til prisen for å få et mer fullstendig tall. Kalkulatoren bruker prisen du skriver inn."
+          "q": "Does this browser generator work offline once loaded?",
+          "a": "Yes. All four noise colors are synthesized directly inside your browser using the Web Audio API without streaming audio from a server."
         },
         {
-          "q": "Gir et dyrere plagg alltid bedre verdi?",
-          "a": "Nei. Det gir bare bedre verdi hvis du bruker det nok. Bruk sammenligningen for å se hvor mange gangers bruk et plagg trenger for å matche et annet."
-        },
-        {
-          "q": "Lagrer dere plaggene mine?",
-          "a": "Nei. Ingenting lagres eller sendes. Laster du inn siden på nytt, tømmes listen."
-        },
-        {
-          "q": "Hvordan kan jeg spore bruk automatisk?",
-          "a": "Apper som ClosetCraft lar deg logge antrekk etter hvert som du bruker dem, slik at pris per bruk oppdateres over tid."
+          "q": "How is the StillHum iPhone app different from this web tool?",
+          "a": "StillHum adds 19 bundled stereo field recordings (rain, ocean, fire, forest), 6-channel multi-layer mixing, per-channel 3-band RBJ Biquad EQ, Lock Screen background audio, and Home & Lock Screen Widgets."
         }
       ]
     }
