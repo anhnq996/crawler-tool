@@ -44,14 +44,14 @@ public struct SettingsView: View {
                             Text(
                                 storeManager.isPro
                                     ? L10n.tr("StillHum Pro Active", locale: locale)
-                                    : L10n.tr("Free Plan (1 Active Generator + Full Timer)", locale: locale)
+                                    : L10n.tr("Free Plan (9 Core Sounds + Full Timer)", locale: locale)
                             )
                             .font(AppTypography.sectionHeader)
 
                             Text(
                                 storeManager.isPro
-                                    ? L10n.tr("All 6-layer mixing, Biquad EQ, Baby & Tinnitus presets, and Widgets unlocked via StoreKit 2.", locale: locale)
-                                    : L10n.tr("All 9 sounds and sleep timer stay free forever with 0 ads. Upgrade once for 6-layer mixing, EQ, Baby & Tinnitus presets.", locale: locale)
+                                    ? L10n.tr("All 25 sounds, 6-layer mixing, 3-band EQ, unlimited custom mixes, backup & Widgets unlocked via StoreKit 2.", locale: locale)
+                                    : L10n.tr("9 core sounds, 15s Pro previews, 4 presets, and full sleep timer stay free forever with 0 ads.", locale: locale)
                             )
                             .font(AppTypography.caption)
                             .foregroundStyle(ThemeColors.textSecondary)
@@ -130,20 +130,56 @@ public struct SettingsView: View {
                             : L10n.tr("Sample sleep sessions are already present.", locale: locale)
                     }
 
-                    Button(L10n.tr("Export Sleep Log (CSV)", locale: locale)) {
-                        runExport {
-                            try SoundBackupService.writeSleepLogCSVFile(sessions: sleepSessions, locale: locale)
+                    Button {
+                        if storeManager.canExportBackup() {
+                            runExport {
+                                try SoundBackupService.writeSleepLogCSVFile(sessions: sleepSessions, locale: locale)
+                            }
+                        } else {
+                            router.presentPaywallSafely()
+                        }
+                    } label: {
+                        HStack {
+                            Text(L10n.tr("Export Sleep Log (CSV)", locale: locale))
+                            Spacer()
+                            if !storeManager.canExportBackup() {
+                                ProBadgePill()
+                            }
                         }
                     }
 
-                    Button(L10n.tr("Export JSON Backup", locale: locale)) {
-                        runExport {
-                            try SoundBackupService.writeJSONFile(mixes: mixes, sleepSessions: sleepSessions)
+                    Button {
+                        if storeManager.canExportBackup() {
+                            runExport {
+                                try SoundBackupService.writeJSONFile(mixes: mixes, sleepSessions: sleepSessions)
+                            }
+                        } else {
+                            router.presentPaywallSafely()
+                        }
+                    } label: {
+                        HStack {
+                            Text(L10n.tr("Export JSON Backup", locale: locale))
+                            Spacer()
+                            if !storeManager.canExportBackup() {
+                                ProBadgePill()
+                            }
                         }
                     }
 
-                    Button(L10n.tr("Import JSON Backup", locale: locale)) {
-                        showBackupImporter = true
+                    Button {
+                        if storeManager.canExportBackup() {
+                            showBackupImporter = true
+                        } else {
+                            router.presentPaywallSafely()
+                        }
+                    } label: {
+                        HStack {
+                            Text(L10n.tr("Import JSON Backup", locale: locale))
+                            Spacer()
+                            if !storeManager.canExportBackup() {
+                                ProBadgePill()
+                            }
+                        }
                     }
 
                     Button(L10n.tr("Reset Custom Mixes & Sleep Log", locale: locale), role: .destructive) {

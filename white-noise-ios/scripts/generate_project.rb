@@ -164,12 +164,13 @@ test_source_files.each do |rel|
   test_target.source_build_phase.add_file_reference(ref, true)
 end
 
-# 5. App & Widget Resources (Assets.xcassets, Localizable.xcstrings, InfoPlist.xcstrings, PrivacyInfo.xcprivacy)
+# 5. App & Widget Resources (Assets.xcassets, Localizable.xcstrings, InfoPlist.xcstrings, PrivacyInfo.xcprivacy, Sounds)
 %w[
   App/Resources/Assets.xcassets
   App/Resources/Localizable.xcstrings
   App/Resources/InfoPlist.xcstrings
   App/Resources/PrivacyInfo.xcprivacy
+  App/Resources/Sounds
 ].each do |rel|
   abs = File.join(PROJECT_ROOT, rel)
   next unless File.exist?(abs)

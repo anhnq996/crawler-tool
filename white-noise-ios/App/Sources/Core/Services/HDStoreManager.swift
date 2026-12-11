@@ -7,6 +7,7 @@ public struct HDPaywallPackage: Identifiable, Hashable, Sendable {
     public let id: String
     public let productID: String
     public let isLifetime: Bool
+    public let hasFreeTrial: Bool
     public let localizedTitle: String
     public let localizedPriceString: String
     public let localizedSubtitle: String
@@ -16,6 +17,7 @@ public struct HDPaywallPackage: Identifiable, Hashable, Sendable {
         id: String,
         productID: String,
         isLifetime: Bool,
+        hasFreeTrial: Bool = false,
         localizedTitle: String,
         localizedPriceString: String,
         localizedSubtitle: String,
@@ -24,6 +26,7 @@ public struct HDPaywallPackage: Identifiable, Hashable, Sendable {
         self.id = id
         self.productID = productID
         self.isLifetime = isLifetime
+        self.hasFreeTrial = hasFreeTrial
         self.localizedTitle = localizedTitle
         self.localizedPriceString = localizedPriceString
         self.localizedSubtitle = localizedSubtitle
@@ -66,11 +69,19 @@ public final class HDStoreManager {
     }
 
     public var lifetimePriceDisplay: String {
-        packages.first(where: \.isLifetime)?.localizedPriceString ?? "$9.99"
+        packages.first(where: \.isLifetime)?.localizedPriceString ?? AppConstants.defaultLifetimePriceDisplay
     }
 
     public var annualPriceDisplay: String {
-        packages.first(where: { !$0.isLifetime })?.localizedPriceString ?? "$4.99"
+        packages.first(where: { !$0.isLifetime })?.localizedPriceString ?? AppConstants.defaultAnnualPriceDisplay
+    }
+
+    public var hasEligibleAnnualFreeTrial: Bool {
+        packages.first(where: { !$0.isLifetime })?.hasFreeTrial ?? true
+    }
+
+    public func canUseSound(_ soundType: ProceduralSoundType) -> Bool {
+        isPro || !soundType.isProOnly
     }
 
     public func canAddLayer(currentActiveCount: Int) -> Bool {
@@ -81,14 +92,24 @@ public final class HDStoreManager {
         isPro
     }
 
-    public func canUsePreset(category: PresetCategory, layerCount: Int, isProOnly: Bool) -> Bool {
+    public func canUsePreset(
+        category: PresetCategory,
+        layerCount: Int,
+        isProOnly: Bool,
+        sounds: [ProceduralSoundType] = []
+    ) -> Bool {
         if isPro { return true }
         if isProOnly || category.isProCategory { return false }
+        if sounds.contains(where: \.isProOnly) { return false }
         return layerCount <= AppConstants.freeMaxActiveLayers
     }
 
-    public func canSaveCustomMix(currentCustomCount: Int) -> Bool {
-        isPro || currentCustomCount < AppConstants.freeSavedMixLimit
+    public func canSaveCustomMix(currentCustomCount: Int = 0) -> Bool {
+        isPro
+    }
+
+    public func canExportBackup() -> Bool {
+        isPro
     }
 
     public func canUseWidgets() -> Bool {
@@ -133,24 +154,27 @@ public final class HDStoreManager {
                 for product in storeProducts {
                     productsByID[product.id] = product
                     let isLifetime = product.id == AppConstants.lifetimeProductID
+                    var hasFreeTrial = false
+                    if !isLifetime,
+                       let subscription = product.subscription,
+                       let introOffer = subscription.introductoryOffer,
+                       introOffer.paymentMode == .freeTrial {
+                        hasFreeTrial = await subscription.isEligibleForIntroOffer
+                    }
+
                     mapped.append(
-                        HDPaywallPackage(
-                            id: product.id,
+                        Self.makePackage(
                             productID: product.id,
                             isLifetime: isLifetime,
-                            localizedTitle: isLifetime
-                                ? L10n.tr("Lifetime Pro", locale: locale)
-                                : L10n.tr("Annual Pro", locale: locale),
-                            localizedPriceString: product.displayPrice,
-                            localizedSubtitle: isLifetime
-                                ? L10n.tr("One-time purchase · Keep forever · Family Sharing", locale: locale)
-                                : L10n.tr("1 Year · Auto-renewable · Cancel anytime", locale: locale),
-                            badgeText: isLifetime ? L10n.tr("Best Value · Pay Once", locale: locale) : nil
+                            hasFreeTrial: hasFreeTrial,
+                            priceString: product.displayPrice,
+                            locale: locale
                         )
                     )
                 }
 
-                mapped.sort { $0.isLifetime && !$1.isLifetime }
+                // Default Annual Pro (7-Day Free Trial) first, followed by Lifetime Pro
+                mapped.sort { !$0.isLifetime && $1.isLifetime }
                 packages = mapped
                 hasLoadedStoreProducts = true
             } else if packages.isEmpty {
@@ -276,43 +300,67 @@ public final class HDStoreManager {
             return
         }
         packages = packages.map { pkg in
-            HDPaywallPackage(
-                id: pkg.id,
+            Self.makePackage(
                 productID: pkg.productID,
                 isLifetime: pkg.isLifetime,
-                localizedTitle: pkg.isLifetime
-                    ? L10n.tr("Lifetime Pro", locale: locale)
-                    : L10n.tr("Annual Pro", locale: locale),
-                localizedPriceString: pkg.localizedPriceString,
-                localizedSubtitle: pkg.isLifetime
-                    ? L10n.tr("One-time purchase · Keep forever · Family Sharing", locale: locale)
-                    : L10n.tr("1 Year · Auto-renewable · Cancel anytime", locale: locale),
-                badgeText: pkg.isLifetime ? L10n.tr("Best Value · Pay Once", locale: locale) : nil
+                hasFreeTrial: pkg.hasFreeTrial,
+                priceString: pkg.localizedPriceString,
+                locale: locale
             )
         }
     }
 
     public static func deterministicFallbackPackages(locale: Locale = L10n.activeLocale) -> [HDPaywallPackage] {
         [
-            HDPaywallPackage(
-                id: AppConstants.lifetimeProductID,
-                productID: AppConstants.lifetimeProductID,
-                isLifetime: true,
-                localizedTitle: L10n.tr("Lifetime Pro", locale: locale),
-                localizedPriceString: "$9.99",
-                localizedSubtitle: L10n.tr("One-time purchase · Keep forever · Family Sharing", locale: locale),
-                badgeText: L10n.tr("Best Value · Pay Once", locale: locale)
-            ),
-            HDPaywallPackage(
-                id: AppConstants.annualProductID,
+            makePackage(
                 productID: AppConstants.annualProductID,
                 isLifetime: false,
-                localizedTitle: L10n.tr("Annual Pro", locale: locale),
-                localizedPriceString: "$4.99",
-                localizedSubtitle: L10n.tr("1 Year · Auto-renewable · Cancel anytime", locale: locale),
-                badgeText: nil
+                hasFreeTrial: true,
+                priceString: AppConstants.defaultAnnualPriceDisplay,
+                locale: locale
+            ),
+            makePackage(
+                productID: AppConstants.lifetimeProductID,
+                isLifetime: true,
+                hasFreeTrial: false,
+                priceString: AppConstants.defaultLifetimePriceDisplay,
+                locale: locale
             )
         ]
+    }
+
+    private static func makePackage(
+        productID: String,
+        isLifetime: Bool,
+        hasFreeTrial: Bool,
+        priceString: String,
+        locale: Locale
+    ) -> HDPaywallPackage {
+        let title = isLifetime
+            ? L10n.tr("Lifetime Pro", locale: locale)
+            : L10n.tr("Annual Pro", locale: locale)
+        let subtitle: String
+        if isLifetime {
+            subtitle = L10n.tr("One-time purchase · Keep forever · Family Sharing", locale: locale)
+        } else if hasFreeTrial {
+            subtitle = L10n.tr("7 days free, then %@/year · Cancel anytime", locale: locale, arguments: [priceString])
+        } else {
+            subtitle = L10n.tr("1 Year · Auto-renewable · Cancel anytime", locale: locale)
+        }
+        let badge: String? = isLifetime
+            ? L10n.tr("Best Value · Pay Once", locale: locale)
+            : (hasFreeTrial ? L10n.tr("7-Day Free Trial", locale: locale) : nil)
+
+        return HDPaywallPackage(
+            id: productID,
+            productID: productID,
+            isLifetime: isLifetime,
+            hasFreeTrial: hasFreeTrial,
+            localizedTitle: title,
+            localizedPriceString: priceString,
+            localizedSubtitle: subtitle,
+            badgeText: badge
+        )
     }
 
     private func setProStatus(_ enabled: Bool) {

@@ -39,6 +39,7 @@
 		A8391DC5CADC38682C5A873A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F31EF7B07B0D0F1AA6E9763D /* SettingsView.swift */; };
 		B47717387620141C4046C990 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 3D15DCFA57AA951E3C17C66C /* PrivacyInfo.xcprivacy */; };
 		B946FFBF9A8E0C01CCC837A5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2019A064D4077C39C87A1604 /* Assets.xcassets */; };
+		D2E3F4A5B6C718293A4B5C6D /* Sounds in Resources */ = {isa = PBXBuildFile; fileRef = C1D2E3F4A5B60718293A4B5C /* Sounds */; };
 		B9C72A96399D7C4B7D83A5BB /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E224716EC03E90FFDD800B4D /* PaywallView.swift */; };
 		CBCAF18EE65B83F6D1786CA5 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = C84C7FE805193B5ADA91FB2F /* AppConstants.swift */; };
 		DDF9CEC5A769D6FEE1F026E6 /* OnboardingFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01339128A81AC69EEE72273F /* OnboardingFlowView.swift */; };
@@ -124,6 +125,7 @@
 		AFA1CCD3744CF291C9B5984D /* ProceduralSoundDSP.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ProceduralSoundDSP.swift; sourceTree = "<group>"; };
 		B212BDCBBA201F74198E34C3 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
 		C024D91BAA5DE1DDD37E4ED3 /* PresetCatalogSeeder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PresetCatalogSeeder.swift; sourceTree = "<group>"; };
+		C1D2E3F4A5B60718293A4B5C /* Sounds */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = Sounds; sourceTree = "<group>"; };
 		C84C7FE805193B5ADA91FB2F /* AppConstants.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppConstants.swift; sourceTree = "<group>"; };
 		D0F98F4159EFDA9A0679BAF3 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		DE0DC427AD8F86F837D5B5A2 /* ProceduralSoundDSPTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ProceduralSoundDSPTests.swift; sourceTree = "<group>"; };
@@ -417,6 +419,7 @@
 				F43E10FEA894AF022D01F847 /* InfoPlist.xcstrings */,
 				9C085B24E3A152426EAFF757 /* Localizable.xcstrings */,
 				3D15DCFA57AA951E3C17C66C /* PrivacyInfo.xcprivacy */,
+				C1D2E3F4A5B60718293A4B5C /* Sounds */,
 			);
 			name = Resources;
 			path = Resources;
@@ -582,6 +585,7 @@
 				212F2ED02982A5BBD733024A /* Localizable.xcstrings in Resources */,
 				2FAE3E09A5F7610BD7FD3F69 /* InfoPlist.xcstrings in Resources */,
 				B47717387620141C4046C990 /* PrivacyInfo.xcprivacy in Resources */,
+				D2E3F4A5B6C718293A4B5C6D /* Sounds in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

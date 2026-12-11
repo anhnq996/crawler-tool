@@ -3,7 +3,8 @@ import XCTest
 @testable import WhiteNoise
 
 final class ProceduralSoundDSPTests: XCTestCase {
-    func testAllNineGeneratorsProduceContinuousFiniteNonSilentAudio() {
+    func testAllTwentyFiveSoundsProduceContinuousFiniteNonSilentAudio() {
+        XCTAssertEqual(ProceduralSoundType.allCases.count, 25)
         let sampleRate = 44_100.0
         let frameCount = 4_096
 
@@ -25,6 +26,39 @@ final class ProceduralSoundDSPTests: XCTestCase {
             XCTAssertGreaterThan(rms, 0.002, "\(soundType.rawValue) was unexpectedly silent")
             XCTAssertLessThan(maxAbs, 2.5, "\(soundType.rawValue) exceeded expected pre-limiter headroom")
         }
+    }
+
+    func testStereoLoopBufferResamplingWrapCrossfadeAndEQ() {
+        let bufferSampleRate = 44_100.0
+        let loopFrames = 4_410 // 0.1s periodic tone (exact integer cycles at 220 Hz)
+        var pcm = ContiguousArray<Int16>()
+        pcm.reserveCapacity(loopFrames * 2)
+        for i in 0..<loopFrames {
+            let t = Double(i) / bufferSampleRate
+            let l = Int16((sin(2.0 * Double.pi * 220.0 * t) * 16_000.0).rounded())
+            let r = Int16((sin(2.0 * Double.pi * 330.0 * t) * 16_000.0).rounded())
+            pcm.append(l)
+            pcm.append(r)
+        }
+
+        let loopBuffer = StereoLoopBuffer(interleavedPCM: pcm, sampleRate: bufferSampleRate)
+        let controller = AudioRenderController()
+        let layer = SoundLayerConfig(soundType: .rain, volume: 0.9, lowGainDB: 2.0, midGainDB: 0.0, highGainDB: -4.0)
+
+        var bufferSlots = FixedSixLayers<SampleBufferSlot>(repeating: .empty, count: 1)
+        bufferSlots[0] = SampleBufferSlot(soundType: .rain, buffer: loopBuffer)
+
+        controller.updateMixer(layers: [layer], masterVolume: 0.85, isPlaying: true)
+        controller.updateSampleBuffers(bufferSlots)
+        _ = controller.scheduleFade(from: 1.0, to: 1.0, durationSeconds: 0.0, curve: .linear, stopPlaybackAtEnd: false)
+
+        // Render 12,000 frames (~2.7 full loop wraps) at 48 kHz to exercise both resampling and wrap-around
+        let output = controller.renderOfflineStereo(frameCount: 12_000, sampleRate: 48_000.0)
+        XCTAssertEqual(output.count, 24_000)
+        XCTAssertTrue(output.allSatisfy { $0.isFinite && abs($0) <= 1.0 })
+        XCTAssertGreaterThan(rms(of: Array(output.prefix(2_000))), 0.05)
+        XCTAssertGreaterThan(rms(of: Array(output.suffix(2_000))), 0.05)
+        controller.drainRetiredBuffers(now: Date().addingTimeInterval(2.0))
     }
 
     func testVossMcCartneyPinkNoiseHasNegativeSpectralTiltComparedToWhite() {

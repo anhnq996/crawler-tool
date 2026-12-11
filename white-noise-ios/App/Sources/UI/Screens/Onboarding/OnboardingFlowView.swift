@@ -127,12 +127,12 @@ public struct OnboardingFlowView: View {
                 }
 
                 VStack(spacing: 12) {
-                    Text(L10n.tr("Pure Procedural Sleep Audio. Zero Loops.", locale: locale))
+                    Text(L10n.tr("Hybrid Sleep Audio. Pure Calm.", locale: locale))
                         .font(.system(.title, design: .rounded).weight(.bold))
                         .multilineTextAlignment(.center)
                         .foregroundStyle(ThemeColors.textPrimary)
 
-                    Text(L10n.tr("StillHum synthesizes White, Pink, Brown, Green, Fan, Rain, Surf, Cabin, and Womb audio in real time via AVAudioEngine — zero audio gaps, zero ads, and zero servers.", locale: locale))
+                    Text(L10n.tr("StillHum pairs 6 real-time DSP generators with 19 studio-mastered field recordings — zero harsh loops, zero ads, and 100% offline.", locale: locale))
                         .font(AppTypography.body)
                         .multilineTextAlignment(.center)
                         .foregroundStyle(ThemeColors.textSecondary)
@@ -156,23 +156,23 @@ public struct OnboardingFlowView: View {
                 onboardingRow(
                     icon: "waveform.path",
                     color: ThemeColors.statusActive,
-                    title: L10n.tr("Free Generator + Full Timer Forever", locale: locale),
-                    detail: L10n.tr("Play any of the 9 real-time procedural generators with smooth fade-in/fade-out sleep timer and 0 ads forever.", locale: locale)
+                    title: L10n.tr("9 Core Sounds + Full Timer Free Forever", locale: locale),
+                    detail: L10n.tr("Listen to 9 sleep sounds, preview all 16 Pro recordings for 15 seconds, and use the smooth fade-out sleep timer with 0 ads.", locale: locale)
                 )
                 onboardingRow(
                     icon: "slider.horizontal.3",
                     color: ThemeColors.brandTint,
-                    title: L10n.tr("6-Layer Mixer & Biquad Tone EQ", locale: locale),
-                    detail: L10n.tr("Upgrade once to blend up to 6 simultaneous channels with per-layer volume, 3-band EQ, and Baby & Tinnitus presets.", locale: locale)
+                    title: L10n.tr("6-Layer Mixer, 3-Band EQ & 25 Sounds", locale: locale),
+                    detail: L10n.tr("Unlock all 25 sounds, blend up to 6 layers with per-channel EQ, Baby & Tinnitus presets, custom mixes, backup & Widgets.", locale: locale)
                 )
                 onboardingRow(
                     icon: "checkmark.seal.fill",
                     color: ThemeColors.statusWarning,
-                    title: L10n.tr("Pay Once. Never Lose Your Unlock.", locale: locale),
+                    title: L10n.tr("7-Day Free Trial or Pay Once Forever", locale: locale),
                     detail: L10n.tr(
-                        "Optional %@ Lifetime unlock (or %@/yr) verified natively via StoreKit 2 with zero server license checks.",
+                        "Try Annual Pro (%@/yr) free for 7 days, or unlock Lifetime Pro once for %@ with Family Sharing and zero server checks.",
                         locale: locale,
-                        arguments: [storeManager.lifetimePriceDisplay, storeManager.annualPriceDisplay]
+                        arguments: [storeManager.annualPriceDisplay, storeManager.lifetimePriceDisplay]
                     )
                 )
             }

@@ -7,15 +7,19 @@ public enum AppConstants {
     public static let appGroupID = "group.com.helpfulbench.whitenoise"
     public static let urlScheme = "stillhum"
 
-    // StoreKit 2 Product IDs (must match App/Configuration.storekit)
+    // StoreKit 2 Product IDs & Reference Pricing (must match App/Configuration.storekit)
     public static let lifetimeProductID = "pro_lifetime_v1"
     public static let annualProductID = "pro_annual_v1"
-    public static let allProductIDs: [String] = [lifetimeProductID, annualProductID]
+    public static let allProductIDs: [String] = [annualProductID, lifetimeProductID]
+    public static let defaultAnnualPriceDisplay = "$8.99"
+    public static let defaultLifetimePriceDisplay = "$14.99"
+    public static let freeTrialDays: Int = 7
 
-    // Honest Free Tier Limits (1 active procedural generator + full sleep timer + 0 ads forever)
+    // Free vs. Pro Limits (9 core sounds + 15s Pro preview + full sleep timer + 0 ads forever)
     public static let freeMaxActiveLayers = 1
     public static let proMaxActiveLayers = 6
-    public static let freeSavedMixLimit = 2
+    public static let freeSavedMixLimit = 0
+    public static let proPreviewDurationSeconds: TimeInterval = 15.0
 
     // Audio & DSP Bounds
     public static let defaultSampleRate: Double = 44_100.0

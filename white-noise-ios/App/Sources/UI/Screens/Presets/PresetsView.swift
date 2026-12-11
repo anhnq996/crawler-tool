@@ -118,7 +118,8 @@ public struct PresetsView: View {
         let isAllowed = storeManager.canUsePreset(
             category: mix.category,
             layerCount: mix.layerCount,
-            isProOnly: mix.isProOnly
+            isProOnly: mix.isProOnly,
+            sounds: mix.layers.map(\.soundType)
         )
         let isCurrentlyLoaded = audioEngine.activeMixID == mix.id && audioEngine.isPlaying
         let accent = ThemeColors.color(for: mix.primarySound)

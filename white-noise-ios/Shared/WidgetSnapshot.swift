@@ -95,7 +95,7 @@ public struct WidgetSnapshot: Codable, Hashable, Sendable {
         let presets = [
             WidgetPresetSummary(
                 id: UUID(),
-                name: L10n.tr("Nursery Womb & Shush", locale: locale),
+                name: L10n.tr("Nursery Womb & Dryer", locale: locale),
                 category: .baby,
                 layerCount: 3,
                 primarySound: .wombHeartbeat,
@@ -111,7 +111,7 @@ public struct WidgetSnapshot: Codable, Hashable, Sendable {
             ),
             WidgetPresetSummary(
                 id: UUID(),
-                name: L10n.tr("Warm Rainy Window", locale: locale),
+                name: L10n.tr("Gentle Night Rain", locale: locale),
                 category: .sleep,
                 layerCount: 1,
                 primarySound: .rain,
@@ -121,16 +121,16 @@ public struct WidgetSnapshot: Codable, Hashable, Sendable {
 
         return WidgetSnapshot(
             isPlaying: true,
-            activeMixTitle: L10n.tr("Midnight Box Fan & Rain", locale: locale),
+            activeMixTitle: L10n.tr("Cozy Rain & Fireplace", locale: locale),
             activeLayers: [
-                WidgetSoundLayerSummary(soundType: .boxFan, volume: 0.65),
-                WidgetSoundLayerSummary(soundType: .rain, volume: 0.52)
+                WidgetSoundLayerSummary(soundType: .rainOnWindow, volume: 0.72),
+                WidgetSoundLayerSummary(soundType: .cozyFireplace, volume: 0.58)
             ],
             timerRemainingSeconds: 2_280,
             timerTotalSeconds: 2_700,
             timerEndDate: Date().addingTimeInterval(2_280),
             quickPresets: presets,
-            savedMixCount: 8,
+            savedMixCount: 12,
             totalSleepMinutesThisWeek: 420,
             isPro: true,
             updatedAt: Date()
