@@ -55,7 +55,7 @@
       "tagline": "Riduci i video pesanti su iPhone offline con Apple AVFoundation e zero caricamenti sul cloud.",
       "description": "Comprimi clip singoli o interi gruppi localmente su iPhone, visualizza la stima della dimensione finale e salva le copie compresse in Foto."
     },
-    "hushdrift": {
+    "stillhum": {
       "category": "Salute",
       "short": "Rumore bianco procedurale e suoni per dormire",
       "tagline": "Sintetizza paesaggi sonori continui per il sonno in tempo reale localmente, senza permessi richiesti.",
@@ -489,7 +489,7 @@
         }
       ]
     },
-    "hushdrift": {
+    "stillhum": {
       "updated": "10 dicembre 2026",
       "summary": [
         "Nessun permesso hardware necessario",
@@ -501,15 +501,15 @@
           "id": "data-collection",
           "title": "1. Archiviazione locale e zero tracciamento",
           "body": [
-            "HushDrift non richiede account, accesso né connessione internet. Non integriamo mai SDK pubblicitari, tracker di analisi o telemetria remota e non vendiamo mai dati.",
-            "I mix sonori personalizzati e la cronologia del timer per dormire sono salvati localmente sul tuo iPhone in SwiftData. Lo stato del widget per i preset rapidi e le preferenze linguistiche restano esclusivamente sul dispositivo in Apple UserDefaults e nel contenitore App Group di HushDrift (group.com.helpfulbench.whitenoise)."
+            "StillHum non richiede account, accesso né connessione internet. Non integriamo mai SDK pubblicitari, tracker di analisi o telemetria remota e non vendiamo mai dati.",
+            "I mix sonori personalizzati e la cronologia del timer per dormire sono salvati localmente sul tuo iPhone in SwiftData. Lo stato del widget per i preset rapidi e le preferenze linguistiche restano esclusivamente sul dispositivo in Apple UserDefaults e nel contenitore App Group di StillHum (group.com.helpfulbench.whitenoise)."
           ]
         },
         {
           "id": "permissions",
           "title": "2. Zero permessi hardware o di tracciamento",
           "body": [
-            "HushDrift non richiede alcun permesso hardware o dato personale sensibile — nessun accesso a Microfono, Fotocamera, Posizione, Contatti, HealthKit o Libreria foto.",
+            "StillHum non richiede alcun permesso hardware o dato personale sensibile — nessun accesso a Microfono, Fotocamera, Posizione, Contatti, HealthKit o Libreria foto.",
             "Tutti i colori del rumore (Bianco, Rosa, Marrone, Verde) e i livelli ambientali vengono sintetizzati matematicamente in tempo reale nella memoria del dispositivo tramite AVAudioEngine e AVAudioSourceNode, con normale riproduzione audio iOS in background per continuare anche a schermo bloccato."
           ]
         },
@@ -517,7 +517,7 @@
           "id": "purchases",
           "title": "3. Acquisti StoreKit 2, backup ed eliminazione",
           "body": [
-            "HushDrift Pro (a vita con Family Sharing o abbonamento annuale con rinnovo automatico) è gestito esclusivamente da Apple StoreKit 2. I piani annuali si rinnovano automaticamente salvo disdetta almeno 24 ore prima del rinnovo nelle impostazioni del tuo account ID Apple.",
+            "StillHum Pro (a vita con Family Sharing o abbonamento annuale con rinnovo automatico) è gestito esclusivamente da Apple StoreKit 2. I piani annuali si rinnovano automaticamente salvo disdetta almeno 24 ore prima del rinnovo nelle impostazioni del tuo account ID Apple.",
             "I registri del sonno CSV e i backup JSON dei mix facoltativi vengono creati localmente tramite il foglio di condivisione di iOS. Elimina i mix o la cronologia in qualsiasi momento dalle Impostazioni o disinstallando l’app."
           ]
         },
@@ -525,7 +525,7 @@
           "id": "contact",
           "title": "4. Contatti",
           "body": [
-            "Domande sulla privacy di HushDrift? Scrivi a support@helpfulbench.com e ti risponderemo entro 2 giorni lavorativi."
+            "Domande sulla privacy di StillHum? Scrivi a support@helpfulbench.com e ti risponderemo entro 2 giorni lavorativi."
           ]
         }
       ]
@@ -1001,19 +1001,19 @@
         }
       ]
     },
-    "hushdrift": {
+    "stillhum": {
       "intro": "Aiuto per generatori sonori procedurali, mix multilivello, timer sonno, audio in background e Pro.",
       "groups": [
         {
           "title": "Audio procedurale e timer sonno",
           "items": [
             {
-              "q": "Perché HushDrift non ha stacchi udibili durante la riproduzione?",
-              "a": "Invece di mandare in loop brevi file MP3, HushDrift sintetizza dal vivo in RAM rumori Bianco, Rosa, Marrone, Verde e suoni di Ventola, Pioggia, Oceano, Cabina e Battito."
+              "q": "Perché StillHum non ha stacchi udibili durante la riproduzione?",
+              "a": "Invece di mandare in loop brevi file MP3, StillHum sintetizza dal vivo in RAM rumori Bianco, Rosa, Marrone, Verde e suoni di Ventola, Pioggia, Oceano, Cabina e Battito."
             },
             {
               "q": "L’audio continua a suonare quando blocco il mio iPhone?",
-              "a": "Sì. HushDrift usa l’audio in background di iOS e supporta i comandi multimediali nella schermata di blocco insieme ai timer di spegnimento con dissolvenza graduale."
+              "a": "Sì. StillHum usa l’audio in background di iOS e supporta i comandi multimediali nella schermata di blocco insieme ai timer di spegnimento con dissolvenza graduale."
             }
           ]
         },
@@ -1021,11 +1021,11 @@
           "title": "Privacy, lingue e acquisti",
           "items": [
             {
-              "q": "HushDrift richiede il microfono o altri permessi hardware?",
-              "a": "No. HushDrift non chiede alcun permesso hardware o di tracciamento e funziona al 100% offline."
+              "q": "StillHum richiede il microfono o altri permessi hardware?",
+              "a": "No. StillHum non chiede alcun permesso hardware o di tracciamento e funziona al 100% offline."
             },
             {
-              "q": "Come cambio lingua o ripristino HushDrift Pro?",
+              "q": "Come cambio lingua o ripristino StillHum Pro?",
               "a": "Apri Impostazioni → Lingua (Predefinita di sistema + 23 lingue) o tocca Ripristina acquisti con l’ID Apple del tuo acquisto."
             }
           ]

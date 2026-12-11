@@ -139,7 +139,7 @@ public struct WidgetSnapshot: Codable, Hashable, Sendable {
 }
 
 public enum WidgetSnapshotStore {
-    private static let snapshotKey = "hushdrift.widget.snapshot.v1"
+    private static let snapshotKey = "stillhum.widget.snapshot.v1"
 
     public static func save(_ snapshot: WidgetSnapshot) {
         guard let defaults = UserDefaults(suiteName: AppConstants.appGroupID),

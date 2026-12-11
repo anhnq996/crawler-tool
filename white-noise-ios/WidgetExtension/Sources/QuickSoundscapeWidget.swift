@@ -65,8 +65,8 @@ public struct QuickSoundscapeWidget: Widget {
             QuickSoundscapeWidgetEntryView(entry: entry)
                 .environment(\.locale, L10n.activeLocale)
         }
-        .configurationDisplayName(L10n.tr("HushDrift Soundscape"))
-        .description(L10n.tr("Check your active sleep timer, jump to favorite soundscapes, and launch HushDrift in 1 tap."))
+        .configurationDisplayName(L10n.tr("StillHum Soundscape"))
+        .description(L10n.tr("Check your active sleep timer, jump to favorite soundscapes, and launch StillHum in 1 tap."))
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular])
     }
 }
@@ -199,7 +199,7 @@ private struct QuickSoundscapeWidgetEntryView: View {
                         Label(AppConstants.appName, systemImage: "moon.stars.fill")
                             .font(.system(.headline, design: .rounded).weight(.bold))
                             .foregroundStyle(.white)
-                        Text(L10n.tr("Unlock 1-tap sleep presets, live countdown widgets, and 6-layer soundscapes with HushDrift Pro.", locale: activeLocale))
+                        Text(L10n.tr("Unlock 1-tap sleep presets, live countdown widgets, and 6-layer soundscapes with StillHum Pro.", locale: activeLocale))
                             .font(.caption2)
                             .foregroundStyle(.white.opacity(0.78))
                             .lineLimit(3)

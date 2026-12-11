@@ -1,6 +1,6 @@
-# App Store Compliance Audit — HushDrift (`white-noise-ios`)
+# App Store Compliance Audit — StillHum (`white-noise-ios`)
 
-- **App / Bundle ID:** `HushDrift` / `com.helpfulbench.whitenoise` (Widget: `com.helpfulbench.whitenoise.widgets`, App Group: `group.com.helpfulbench.whitenoise`)
+- **App / Bundle ID:** `StillHum` / `com.helpfulbench.whitenoise` (Widget: `com.helpfulbench.whitenoise.widgets`, App Group: `group.com.helpfulbench.whitenoise`)
 - **Audit Environment:** Code-level audit on Linux against `mjmirza/app-store-compliance` (`v2.5.7`) rules (`privacy.md`, `payments.md`, `entitlements.md`, `export.md`, `design.md`, `metadata.md`, `universal-every-app.md`, `subscriptions-and-in-app-purchase.md`). No macOS `xcodebuild` runtime execution was performed.
 
 ---
@@ -32,7 +32,7 @@
   - Removed all hardcoded USD `$9.99` / `$4.99` strings from `PaywallView.swift` and `OnboardingFlowView.swift`, replacing them with dynamic `storeManager.lifetimePriceDisplay` and `storeManager.annualPriceDisplay` (`pkg.localizedPriceString` from StoreKit 2).
   - Displays subscription title (`Annual Pro`), explicit duration (`1 Year`), localized billed price (never emphasizing a smaller per-month figure over the annual total), auto-renewal and 24-hour cancellation notice (`"automatically renews unless canceled at least 24 hours before the end of the current period"`), Apple Account Settings cancellation instructions, working **Restore Purchases** (`AppStore.sync()` + `Transaction.currentEntitlements`), **Manage Subscriptions**, **Terms (EULA)** (`appleStandardEULAURL`), and offline **Privacy Policy** (in-app localized `LocalAudioPrivacySheetView`).
 - **Settings & HelpfulBench URL Unification (`Shared/AppConstants.swift`, `App/Sources/UI/Screens/Settings/SettingsView.swift`, `Localizable.xcstrings`):**
-  - Updated `AppConstants.privacyPolicyURL` to `https://helpfulbench.com/apps/hushdrift/privacy` and added `AppConstants.supportURL` (`https://helpfulbench.com/apps/hushdrift/support`), alongside `appleStandardEULAURL` (`https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`) and `supportEmail` (`support@helpfulbench.com`).
+  - Updated `AppConstants.privacyPolicyURL` to `https://helpfulbench.com/apps/stillhum/privacy` and added `AppConstants.supportURL` (`https://helpfulbench.com/apps/stillhum/support`), alongside `appleStandardEULAURL` (`https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`) and `supportEmail` (`support@helpfulbench.com`).
   - Includes **Restore Purchases**, **Manage Apple Subscriptions**, offline **Privacy Policy** (`LocalAudioPrivacySheetView`), **Online Privacy Policy** (`AppConstants.privacyPolicyURL` via `SafariView`), **Terms of Use (EULA)** (`AppConstants.appleStandardEULAURL`), **Help & Support** (`AppConstants.supportURL` via `SafariView`), and **Contact Support** (`mailto:support@helpfulbench.com` with clipboard fallback), with all UI strings translated across `23` locales (`248` keys × `23` locales).
 
 ---
@@ -40,14 +40,14 @@
 ## 3. Info.plist, Entitlements, Export Compliance & Deep Links
 
 - **Usage Descriptions & Localization (`App/Info.plist`, `WidgetExtension/Info.plist`, `App/Resources/InfoPlist.xcstrings`):**
-  - HushDrift uses `AVAudioEngine` / `AVAudioSourceNode` output playback only (`UIBackgroundModes: ["audio"]`) with zero Microphone, Camera, Photo Library, Location, Contacts, HealthKit, or ATT tracking usage. No unused `NS*UsageDescription` keys or unused capabilities are declared.
-  - `App/Resources/InfoPlist.xcstrings` localizes `CFBundleDisplayName` across all 23 locales (`"HushDrift"`).
+  - StillHum uses `AVAudioEngine` / `AVAudioSourceNode` output playback only (`UIBackgroundModes: ["audio"]`) with zero Microphone, Camera, Photo Library, Location, Contacts, HealthKit, or ATT tracking usage. No unused `NS*UsageDescription` keys or unused capabilities are declared.
+  - `App/Resources/InfoPlist.xcstrings` localizes `CFBundleDisplayName` across all 23 locales (`"StillHum"`).
 - **Entitlements (`App/WhiteNoise.entitlements`, `WidgetExtension/WidgetExtension.entitlements`):**
   - Declares strictly `com.apple.security.application-groups` = `["group.com.helpfulbench.whitenoise"]`. Does NOT add unused `com.apple.developer.associated-domains`.
 - **Export Compliance (`App/Info.plist`):**
   - Sets `ITSAppUsesNonExemptEncryption` = `false` (accurate: zero custom cryptography, zero network audio/license calls; standard OS StoreKit 2 only).
 - **Local URL Scheme Rationale (`BOTH-UNSAFE-DEEPLINK`):**
-  - `App/Info.plist` declares `CFBundleURLSchemes: ["hushdrift"]` strictly for local WidgetKit `widgetURL` / `Link` navigation (`hushdrift://mixer`, `presets`, `timer`, `settings`, `paywall`, `play/<sound>`, `preset/<uuid>`). `AppRouter.handleDeepLink(_:)` validates the exact scheme, maps only allowlisted hosts, safely parses `ProceduralSoundType(rawValue:)` and `UUID(uuidString:)`, and executes zero privileged/destructive actions via deep links.
+  - `App/Info.plist` declares `CFBundleURLSchemes: ["stillhum"]` strictly for local WidgetKit `widgetURL` / `Link` navigation (`stillhum://mixer`, `presets`, `timer`, `settings`, `paywall`, `play/<sound>`, `preset/<uuid>`). `AppRouter.handleDeepLink(_:)` validates the exact scheme, maps only allowlisted hosts, safely parses `ProceduralSoundType(rawValue:)` and `UUID(uuidString:)`, and executes zero privileged/destructive actions via deep links.
 
 ---
 
@@ -60,6 +60,6 @@
 - **Compliance Guard (`bash tools/app-store-compliance/agent-os/hooks/app-store-compliance-guard.sh white-noise-ios`):**
   - Post-fix verdict: **`CLEAR. 0 critical risks in the code scan.`** (`Summary. critical=0 high=1 medium=2`).
   - Remaining non-blocking heuristics documented for App Store Connect submission:
-    1. `[HIGH] BOTH-UNSAFE-DEEPLINK` (`App/Info.plist:28`): Local-only `hushdrift://` WidgetKit scheme documented above (zero Universal Links server exists).
-    2. `[MEDIUM] APPLE-2.3.6-SOCIAL-MEDIA-DECLARATION` (`SleepAudioEngine.swift:752`): Substring `"liveStream"` inside Apple's native `MPNowPlayingInfoPropertyIsLiveStream` Lock Screen Now Playing key; HushDrift has zero social feeds, chat, followers, or streaming.
+    1. `[HIGH] BOTH-UNSAFE-DEEPLINK` (`App/Info.plist:28`): Local-only `stillhum://` WidgetKit scheme documented above (zero Universal Links server exists).
+    2. `[MEDIUM] APPLE-2.3.6-SOCIAL-MEDIA-DECLARATION` (`SleepAudioEngine.swift:752`): Substring `"liveStream"` inside Apple's native `MPNowPlayingInfoPropertyIsLiveStream` Lock Screen Now Playing key; StillHum has zero social feeds, chat, followers, or streaming.
     3. `[MEDIUM] APPLE-2.3-AGE-RATING-2026`: Reminder to complete the 2026 age rating questionnaire in App Store Connect.

@@ -40,7 +40,7 @@ public struct PaywallView: View {
                 }
                 .scrollIndicators(.hidden)
             }
-            .navigationTitle(L10n.tr("HushDrift Pro", locale: locale))
+            .navigationTitle(L10n.tr("StillHum Pro", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {

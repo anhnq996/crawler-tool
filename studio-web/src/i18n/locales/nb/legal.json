@@ -55,7 +55,7 @@
       "tagline": "Krymp store iPhone-videoer uten nett med Apple AVFoundation og null skyopplastinger.",
       "description": "Komprimer enkeltklipp eller serier lokalt på din iPhone, forhåndsvis beregnet filstørrelse og lagre komprimerte kopier i Bilder."
     },
-    "hushdrift": {
+    "stillhum": {
       "category": "Helse",
       "short": "Prosedyregenerert hvit støy og søvnlyder",
       "tagline": "Syntetiser sømløse søvnlydbilder lokalt i sanntid helt uten påkrevde tillatelser.",
@@ -489,7 +489,7 @@
         }
       ]
     },
-    "hushdrift": {
+    "stillhum": {
       "updated": "10. desember 2026",
       "summary": [
         "Ingen maskinvaretillatelser nødvendig",
@@ -501,15 +501,15 @@
           "id": "data-collection",
           "title": "1. Lokal datalagring og ingen sporing",
           "body": [
-            "HushDrift krever ingen konto, innlogging eller internettforbindelse. Vi legger aldri inn reklame-SDK-er, analysesporere eller ekstern telemetri, og vi selger aldri data.",
-            "Egendefinerte lydmikser og søvntimerhistorikk lagres lokalt på din iPhone i SwiftData. Hurtigvalgstatus for widgeter og appens språkinnstillinger forblir strengt på enheten i Apple UserDefaults og HushDrifts App Group-beholder (group.com.helpfulbench.whitenoise)."
+            "StillHum krever ingen konto, innlogging eller internettforbindelse. Vi legger aldri inn reklame-SDK-er, analysesporere eller ekstern telemetri, og vi selger aldri data.",
+            "Egendefinerte lydmikser og søvntimerhistorikk lagres lokalt på din iPhone i SwiftData. Hurtigvalgstatus for widgeter og appens språkinnstillinger forblir strengt på enheten i Apple UserDefaults og StillHums App Group-beholder (group.com.helpfulbench.whitenoise)."
           ]
         },
         {
           "id": "permissions",
           "title": "2. Null maskinvare- eller sporingstillatelser",
           "body": [
-            "HushDrift ber om null sensitive maskinvare- eller personopplysningstillatelser — ingen tilgang til Mikrofon, Kamera, Posisjon, Kontakter, HealthKit eller Bildebibliotek.",
+            "StillHum ber om null sensitive maskinvare- eller personopplysningstillatelser — ingen tilgang til Mikrofon, Kamera, Posisjon, Kontakter, HealthKit eller Bildebibliotek.",
             "Alle støyfarger (hvit, rosa, brun og grønn) og bakgrunnslag syntetiseres matematisk i sanntid i enhetens minne ved hjelp av AVAudioEngine og AVAudioSourceNode, med vanlig iOS-bakgrunnsavspilling av lyd slik at lydbildene fortsetter å spille med låst skjerm."
           ]
         },
@@ -517,7 +517,7 @@
           "id": "purchases",
           "title": "3. StoreKit 2-kjøp, sikkerhetskopier og sletting",
           "body": [
-            "HushDrift Pro (Livstid med Family Sharing eller Årlig abonnement med automatisk fornyelse) håndteres utelukkende av Apple StoreKit 2. Årsabonnementer fornyes automatisk med mindre de sies opp minst 24 timer før fornyelsen i kontoinnstillingene for Apple-ID-en din.",
+            "StillHum Pro (Livstid med Family Sharing eller Årlig abonnement med automatisk fornyelse) håndteres utelukkende av Apple StoreKit 2. Årsabonnementer fornyes automatisk med mindre de sies opp minst 24 timer før fornyelsen i kontoinnstillingene for Apple-ID-en din.",
             "Valgfrie CSV-søvnlogger og JSON-sikkerhetskopier av mikser opprettes lokalt via iOS-delingsarket. Slett mikser eller historikk når som helst i Innstillinger eller ved å avinstallere appen."
           ]
         },
@@ -525,7 +525,7 @@
           "id": "contact",
           "title": "4. Kontakt",
           "body": [
-            "Spørsmål om HushDrifts personvern? Send e-post til support@helpfulbench.com, så svarer vi innen 2 virkedager."
+            "Spørsmål om StillHums personvern? Send e-post til support@helpfulbench.com, så svarer vi innen 2 virkedager."
           ]
         }
       ]
@@ -1001,19 +1001,19 @@
         }
       ]
     },
-    "hushdrift": {
+    "stillhum": {
       "intro": "Hjelp med prosedyregenererte lydgeneratorer, flerlagsmikser, søvntidtaker, bakgrunnslyd og Pro.",
       "groups": [
         {
           "title": "Prosedyregenerert lyd og søvntidtaker",
           "items": [
             {
-              "q": "Hvorfor har HushDrift ingen hørbare skjøter i løkkene?",
-              "a": "I stedet for å gjenta korte MP3-klipp syntetiserer HushDrift hvit, rosa, brun og grønn støy samt vifte-, regn-, hav-, kabin- og hjerteslagslyd direkte i RAM."
+              "q": "Hvorfor har StillHum ingen hørbare skjøter i løkkene?",
+              "a": "I stedet for å gjenta korte MP3-klipp syntetiserer StillHum hvit, rosa, brun og grønn støy samt vifte-, regn-, hav-, kabin- og hjerteslagslyd direkte i RAM."
             },
             {
               "q": "Fortsetter lyden å spille når jeg låser min iPhone?",
-              "a": "Ja. HushDrift bruker iOS-bakgrunnslyd og støtter mediekontroller på låseskjermen sammen med mykt uttonende søvntidtakere."
+              "a": "Ja. StillHum bruker iOS-bakgrunnslyd og støtter mediekontroller på låseskjermen sammen med mykt uttonende søvntidtakere."
             }
           ]
         },
@@ -1021,11 +1021,11 @@
           "title": "Personvern, språk og kjøp",
           "items": [
             {
-              "q": "Krever HushDrift mikrofon eller noen maskinvaretillatelser?",
-              "a": "Nei. HushDrift ber om null maskinvare- eller sporingstillatelser og fungerer 100 % uten nett."
+              "q": "Krever StillHum mikrofon eller noen maskinvaretillatelser?",
+              "a": "Nei. StillHum ber om null maskinvare- eller sporingstillatelser og fungerer 100 % uten nett."
             },
             {
-              "q": "Hvordan endrer jeg språk eller gjenoppretter HushDrift Pro?",
+              "q": "Hvordan endrer jeg språk eller gjenoppretter StillHum Pro?",
               "a": "Åpne Innstillinger → Språk (Systemstandard + 23 språk) eller trykk på Gjenopprett kjøp under Apple-ID-en som ble brukt ved kjøpet."
             }
           ]

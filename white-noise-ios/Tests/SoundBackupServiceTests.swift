@@ -29,7 +29,7 @@ final class SoundBackupServiceTests: XCTestCase {
     @MainActor
     func testJSONBackupRoundTripDeduplicationAcrossIsolatedContainers() throws {
         let schema = Schema([SavedSoundMix.self, SleepTimerSession.self])
-        let config1 = ModelConfiguration("hushdrift-backup-1-\(UUID().uuidString)", schema: schema, isStoredInMemoryOnly: true)
+        let config1 = ModelConfiguration("stillhum-backup-1-\(UUID().uuidString)", schema: schema, isStoredInMemoryOnly: true)
         let container1 = try ModelContainer(for: schema, configurations: [config1])
         let context1 = container1.mainContext
 
@@ -80,7 +80,7 @@ final class SoundBackupServiceTests: XCTestCase {
         XCTAssertEqual(sameResult.sessionsInserted, 0)
 
         // Restore into a second distinct in-memory container inserts cleanly
-        let config2 = ModelConfiguration("hushdrift-backup-2-\(UUID().uuidString)", schema: schema, isStoredInMemoryOnly: true)
+        let config2 = ModelConfiguration("stillhum-backup-2-\(UUID().uuidString)", schema: schema, isStoredInMemoryOnly: true)
         let container2 = try ModelContainer(for: schema, configurations: [config2])
         let freshResult = SoundBackupService.restore(decoded, into: container2.mainContext)
         XCTAssertEqual(freshResult.mixesInserted, 1)

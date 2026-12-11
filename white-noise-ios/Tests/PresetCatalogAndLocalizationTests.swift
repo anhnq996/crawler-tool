@@ -37,7 +37,7 @@ final class PresetCatalogAndLocalizationTests: XCTestCase {
 
     func testPresetCatalogSeederIsIdempotentAndIncludesBabyAndTinnitusPresets() throws {
         let schema = Schema([SavedSoundMix.self, SleepTimerSession.self])
-        let config = ModelConfiguration("hushdrift-catalog-\(UUID().uuidString)", schema: schema, isStoredInMemoryOnly: true)
+        let config = ModelConfiguration("stillhum-catalog-\(UUID().uuidString)", schema: schema, isStoredInMemoryOnly: true)
         let container = try ModelContainer(for: schema, configurations: [config])
         let context = container.mainContext
 
@@ -56,7 +56,7 @@ final class PresetCatalogAndLocalizationTests: XCTestCase {
 
     func testPresetCatalogRefreshLocalizesBuiltInPresetsWithoutModifyingCustomMixes() throws {
         let schema = Schema([SavedSoundMix.self, SleepTimerSession.self])
-        let config = ModelConfiguration("hushdrift-refresh-\(UUID().uuidString)", schema: schema, isStoredInMemoryOnly: true)
+        let config = ModelConfiguration("stillhum-refresh-\(UUID().uuidString)", schema: schema, isStoredInMemoryOnly: true)
         let container = try ModelContainer(for: schema, configurations: [config])
         let context = container.mainContext
 
@@ -81,13 +81,13 @@ final class PresetCatalogAndLocalizationTests: XCTestCase {
     }
 
     func testPreferencesClampValuesAndPersistLanguage() {
-        let suiteName = "hushdrift.tests.prefs.\(UUID().uuidString)"
+        let suiteName = "stillhum.tests.prefs.\(UUID().uuidString)"
         let testDefaults = UserDefaults(suiteName: suiteName)!
         defer { testDefaults.removePersistentDomain(forName: suiteName) }
 
         let prefs = AppPreferences(defaults: testDefaults)
         XCTAssertEqual(prefs.selectedLanguageCode, AppLanguages.systemCode)
-        XCTAssertEqual(AppLanguages.storageKey, "hushdrift.selectedLanguageCode")
+        XCTAssertEqual(AppLanguages.storageKey, "stillhum.selectedLanguageCode")
 
         prefs.defaultFadeInSeconds = 999.0
         XCTAssertEqual(prefs.defaultFadeInSeconds, AppConstants.maxFadeInSeconds)

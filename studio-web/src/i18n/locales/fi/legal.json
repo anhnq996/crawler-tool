@@ -55,7 +55,7 @@
       "tagline": "Pienennä suuria iPhone-videoita ilman verkkoyhteyttä Apple AVFoundationilla ja nollalla pilvilatauksella.",
       "description": "Pakkaa yksittäisiä klippejä tai sarjoja paikallisesti iPhonessasi, esikatsele arvioitu tiedostokoko ja tallenna pakatut kopiot Kuvat-kirjastoon."
     },
-    "hushdrift": {
+    "stillhum": {
       "category": "Terveys",
       "short": "Proseduraalinen valkoinen kohina ja uniäänet",
       "tagline": "Syntetisoi saumattomia uniäänimaisemia paikallisesti reaaliajassa täysin ilman lupapyyntöjä.",
@@ -489,7 +489,7 @@
         }
       ]
     },
-    "hushdrift": {
+    "stillhum": {
       "updated": "10. joulukuuta 2026",
       "summary": [
         "Laitteistolupia ei tarvita",
@@ -501,15 +501,15 @@
           "id": "data-collection",
           "title": "1. Paikallinen tietojen tallennus ja ei seurantaa",
           "body": [
-            "HushDrift ei vaadi tiliä, kirjautumista tai internetyhteyttä. Emme koskaan sisällytä mainos-SDK:ita, analytiikkaseuraimia tai etätelemetriaa, emmekä koskaan myy tietoja.",
-            "Mukautetut äänimiksaukset ja uniajastimen historia tallennetaan paikallisesti iPhonellesi SwiftDataan. Widgettien pikavalintatila ja sovelluksen kieliasetukset pysyvät tiukasti laitteella Apple UserDefaults -muistissa ja HushDriftin App Group -säiliössä (group.com.helpfulbench.whitenoise)."
+            "StillHum ei vaadi tiliä, kirjautumista tai internetyhteyttä. Emme koskaan sisällytä mainos-SDK:ita, analytiikkaseuraimia tai etätelemetriaa, emmekä koskaan myy tietoja.",
+            "Mukautetut äänimiksaukset ja uniajastimen historia tallennetaan paikallisesti iPhonellesi SwiftDataan. Widgettien pikavalintatila ja sovelluksen kieliasetukset pysyvät tiukasti laitteella Apple UserDefaults -muistissa ja StillHumin App Group -säiliössä (group.com.helpfulbench.whitenoise)."
           ]
         },
         {
           "id": "permissions",
           "title": "2. Nolla laitteisto- tai seurantalupaa",
           "body": [
-            "HushDrift ei pyydä lainkaan arkaluonteisia laitteisto- tai henkilötietolupia — ei pääsyä mikrofoniin, kameraan, sijaintiin, yhteystietoihin, HealthKitiin tai kuvakirjastoon.",
+            "StillHum ei pyydä lainkaan arkaluonteisia laitteisto- tai henkilötietolupia — ei pääsyä mikrofoniin, kameraan, sijaintiin, yhteystietoihin, HealthKitiin tai kuvakirjastoon.",
             "Kaikki kohinavärit (valkoinen, vaaleanpunainen, ruskea ja vihreä) sekä taustakerrokset syntetisoidaan matemaattisesti reaaliajassa laitteen muistissa AVAudioEnginen ja AVAudioSourceNoden avulla tavanomaisella iOS-taustaäänentoistolla, joten äänimaisemat jatkuvat näytön ollessa lukittuna."
           ]
         },
@@ -517,7 +517,7 @@
           "id": "purchases",
           "title": "3. StoreKit 2 -ostot, varmuuskopiot ja poistaminen",
           "body": [
-            "HushDrift Pro (Elinikäinen Family Sharing -tuella tai automaattisesti uusiutuva vuositilaus) käsitellään yksinomaan Apple StoreKit 2:n kautta. Vuositilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen uusimista Apple ID -tiliasetuksissa.",
+            "StillHum Pro (Elinikäinen Family Sharing -tuella tai automaattisesti uusiutuva vuositilaus) käsitellään yksinomaan Apple StoreKit 2:n kautta. Vuositilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen uusimista Apple ID -tiliasetuksissa.",
             "Valinnaiset CSV-unilokit ja JSON-miksausvarmuuskopiot luodaan paikallisesti iOS:n jakoikkunan kautta. Poista miksaukset tai historia milloin tahansa Asetuksissa tai poistamalla sovellus."
           ]
         },
@@ -525,7 +525,7 @@
           "id": "contact",
           "title": "4. Yhteydenotto",
           "body": [
-            "Kysymyksiä HushDriftin tietosuojasta? Lähetä sähköpostia osoitteeseen support@helpfulbench.com, niin vastaamme 2 arkipäivän kuluessa."
+            "Kysymyksiä StillHumin tietosuojasta? Lähetä sähköpostia osoitteeseen support@helpfulbench.com, niin vastaamme 2 arkipäivän kuluessa."
           ]
         }
       ]
@@ -1001,19 +1001,19 @@
         }
       ]
     },
-    "hushdrift": {
+    "stillhum": {
       "intro": "Apua proseduraalisiin äänigeneraattoreihin, monikerrosmiksauksiin, uniajastimiin, taustaääneen ja Prohon.",
       "groups": [
         {
           "title": "Proseduraalinen ääni ja uniajastin",
           "items": [
             {
-              "q": "Miksi HushDriftissä ei ole kuultavia silmukkasaumoja?",
-              "a": "Lyhyiden MP3-tiedostojen toistamisen sijaan HushDrift syntetisoi valkoista, vaaleanpunaista, ruskeaa ja vihreää kohinaa sekä tuuletin-, sade-, valtameri-, matkustamo- ja sydämenlyöntiääniä reaaliajassa RAM-muistissa."
+              "q": "Miksi StillHumissa ei ole kuultavia silmukkasaumoja?",
+              "a": "Lyhyiden MP3-tiedostojen toistamisen sijaan StillHum syntetisoi valkoista, vaaleanpunaista, ruskeaa ja vihreää kohinaa sekä tuuletin-, sade-, valtameri-, matkustamo- ja sydämenlyöntiääniä reaaliajassa RAM-muistissa."
             },
             {
               "q": "Jatkuuko äänen toisto, kun lukitsen iPhoneni?",
-              "a": "Kyllä. HushDrift käyttää iOS-taustaääntä ja tukee lukitusnäytön mediasäätimiä sekä pehmeästi häipyviä uniajastimia."
+              "a": "Kyllä. StillHum käyttää iOS-taustaääntä ja tukee lukitusnäytön mediasäätimiä sekä pehmeästi häipyviä uniajastimia."
             }
           ]
         },
@@ -1021,11 +1021,11 @@
           "title": "Tietosuoja, kielet ja ostot",
           "items": [
             {
-              "q": "Vaatiiko HushDrift mikrofonin tai mitään laitteistolupia?",
-              "a": "Ei. HushDrift ei pyydä mitään laitteisto- tai seurantalupia ja toimii 100 % ilman nettiä."
+              "q": "Vaatiiko StillHum mikrofonin tai mitään laitteistolupia?",
+              "a": "Ei. StillHum ei pyydä mitään laitteisto- tai seurantalupia ja toimii 100 % ilman nettiä."
             },
             {
-              "q": "Miten vaihdan kielen tai palautan HushDrift Pron?",
+              "q": "Miten vaihdan kielen tai palautan StillHum Pron?",
               "a": "Avaa Asetukset → Kieli (Järjestelmän oletus + 23 kieltä) tai napauta Palauta ostot oston tehneellä Apple ID:llä."
             }
           ]

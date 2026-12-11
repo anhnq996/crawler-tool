@@ -1,10 +1,10 @@
-# HushDrift — Product Strategy (`01-product-strategy.md`)
+# StillHum — Product Strategy (`01-product-strategy.md`)
 
 **Market Basis:** PakTool Niche & Pain-Point Research Run #40 (`data/exports/run_40_white-noise.md` — 8 keywords, 19 iOS / 20 Android apps, 91 negative 1★–3★ reviews, 100 community posts, 8 pain clusters).
 
 ---
 
-## 1. Why HushDrift (`0đ Server`) Wins
+## 1. Why StillHum (`0đ Server`) Wins
 
 - **Severe Subscription Fatigue & Invalidated Lifetime Anger:**
   - Pain Cluster #1 (**Subscription Fatigue & Pricing Friction**) scores **73.6/100** with **96.5/100 Willingness to Pay** across 29 mentions.
@@ -25,7 +25,7 @@
 
 ## 2. Top Pain Points Directly Addressed from Run #40
 
-| Pain Cluster (Run #40) | Score | Real User Quotes & Complaints | HushDrift Solution |
+| Pain Cluster (Run #40) | Score | Real User Quotes & Complaints | StillHum Solution |
 |---|---:|---|---|
 | **Subscription Fatigue & Pricing Friction** | `73.6/100` (`WTP 96.5`) | *"subscription pricing is wildly exorbitant, coming out to $15/week or $60/month"* / *"Lifetime purchase invalidated"* | **Honest $9.99 Lifetime Unlock** (plus optional `$4.99/yr` Annual) verified via native StoreKit 2 `Transaction.currentEntitlements` + `AppStore.sync()`. |
 | **Intrusive & Unmuted Mid-Night Ads** | `61.5/100` | *"full screen ads"* / *"LOUD ads and no way to skip them"* / *"jar you awake multiple times in the middle of the night"* | **0 Ads Forever:** Free tier has zero banners, zero interstitials, and zero nag popups. |
@@ -41,7 +41,7 @@
 
 ### Free vs. Pro (`pro_lifetime_v1` `$9.99` / `pro_annual_v1` `$4.99/yr`)
 
-| Capability | Free Tier | HushDrift Pro |
+| Capability | Free Tier | StillHum Pro |
 |---|---|---|
 | Ads, Trackers & Nag Popups | **0 ads forever** | **0 ads forever** |
 | All 9 Real-Time Procedural Generators | **1 active generator** | **Up to 6 simultaneous channels** |
@@ -58,3 +58,12 @@
 2. **Parents (`white noise baby sleep`):** Gentle 64 BPM womb heartbeat + pink shush with warm high-frequency rolloff EQ for infant comfort.
 3. **Tinnitus & Sound-Sensitivity Users:** Balanced 500 Hz green noise (`greenNoise`) with customizable 3-band biquad EQ notch shaping.
 4. **Bedroom Box Fan & Rain Lovers:** Seamless procedural fan airflow + randomized rainfall without 60-second MP3 loop clicks.
+
+---
+
+## 5. Locked App Store Metadata & ASO Naming
+- **Home Screen Display Name:** `StillHum`
+- **App Store Name (`en-US`, 29/30 chars):** `StillHum: White Noise Machine`
+- **App Store Subtitle (`en-US`, 30/30 chars):** `Sleep Sounds, Fan, Pink, Brown`
+- **App Store Keywords (`en-US`, 98/100 chars):** `green,rain,ocean,baby,tinnitus,offline,timer,ambient,calm,relax,deep,focus,bedtime,adhd,free,sound`
+- **Metadata Files:** `AppStoreMetadata/metadata/en-US/` and `AppStoreMetadata/metadata/vi/`

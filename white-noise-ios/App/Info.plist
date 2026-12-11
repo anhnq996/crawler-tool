@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>HushDrift</string>
+	<string>StillHum</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -27,7 +27,7 @@
 			<string>com.helpfulbench.whitenoise</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>hushdrift</string>
+				<string>stillhum</string>
 			</array>
 		</dict>
 	</array>

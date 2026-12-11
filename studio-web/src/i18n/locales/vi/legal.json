@@ -55,7 +55,7 @@
       "tagline": "Thu gọn video iPhone dung lượng lớn hoàn toàn ngoại tuyến với Apple AVFoundation, không tải lên đám mây.",
       "description": "Nén từng clip hoặc hàng loạt ngay trên iPhone, xem trước dung lượng ước tính và lưu bản đã nén về ứng dụng Ảnh."
     },
-    "hushdrift": {
+    "stillhum": {
       "category": "Sức khỏe",
       "short": "Tiếng ồn trắng & âm thanh ngủ tạo theo thuật toán",
       "tagline": "Tổng hợp không gian âm thanh dễ ngủ liền mạch theo thời gian thực ngay trên thiết bị, không cần bất kỳ quyền nào.",
@@ -489,7 +489,7 @@
         }
       ]
     },
-    "hushdrift": {
+    "stillhum": {
       "updated": "10 tháng 12, 2026",
       "summary": [
         "Không cần quyền phần cứng nào",
@@ -501,15 +501,15 @@
           "id": "data-collection",
           "title": "1. Lưu trữ dữ liệu cục bộ & không theo dõi",
           "body": [
-            "HushDrift không yêu cầu tài khoản, đăng nhập hay kết nối Internet. Chúng tôi không bao giờ nhúng SDK quảng cáo, trình theo dõi phân tích hay đo lường từ xa, và không bao giờ bán dữ liệu.",
-            "Các bản phối âm thanh tùy chỉnh và lịch sử hẹn giờ ngủ được lưu cục bộ trên iPhone của bạn trong SwiftData. Trạng thái tiện ích chọn nhanh và tùy chọn ngôn ngữ ứng dụng được lưu hoàn toàn trên thiết bị trong Apple UserDefaults và vùng chứa App Group của HushDrift (group.com.helpfulbench.whitenoise)."
+            "StillHum không yêu cầu tài khoản, đăng nhập hay kết nối Internet. Chúng tôi không bao giờ nhúng SDK quảng cáo, trình theo dõi phân tích hay đo lường từ xa, và không bao giờ bán dữ liệu.",
+            "Các bản phối âm thanh tùy chỉnh và lịch sử hẹn giờ ngủ được lưu cục bộ trên iPhone của bạn trong SwiftData. Trạng thái tiện ích chọn nhanh và tùy chọn ngôn ngữ ứng dụng được lưu hoàn toàn trên thiết bị trong Apple UserDefaults và vùng chứa App Group của StillHum (group.com.helpfulbench.whitenoise)."
           ]
         },
         {
           "id": "permissions",
           "title": "2. Không yêu cầu quyền phần cứng hay theo dõi",
           "body": [
-            "HushDrift không yêu cầu bất kỳ quyền phần cứng hay dữ liệu cá nhân nhạy cảm nào — không cần Micro, Camera, Vị trí, Danh bạ, HealthKit hay Thư viện ảnh.",
+            "StillHum không yêu cầu bất kỳ quyền phần cứng hay dữ liệu cá nhân nhạy cảm nào — không cần Micro, Camera, Vị trí, Danh bạ, HealthKit hay Thư viện ảnh.",
             "Mọi sắc thái tiếng ồn (Trắng, Hồng, Nâu, Xanh lá) và các lớp âm thanh môi trường đều được tổng hợp bằng toán học theo thời gian thực trong bộ nhớ thiết bị bằng AVAudioEngine và AVAudioSourceNode, kết hợp phát âm thanh nền chuẩn iOS để âm thanh tiếp tục phát khi khóa màn hình."
           ]
         },
@@ -517,7 +517,7 @@
           "id": "purchases",
           "title": "3. Giao dịch StoreKit 2, sao lưu & xóa",
           "body": [
-            "HushDrift Pro (Trọn đời hỗ trợ Family Sharing hoặc gói đăng ký Hằng năm tự động gia hạn) được xử lý độc quyền bởi Apple StoreKit 2. Gói hằng năm tự động gia hạn trừ khi được hủy ít nhất 24 giờ trước ngày gia hạn trong Cài đặt tài khoản Apple ID.",
+            "StillHum Pro (Trọn đời hỗ trợ Family Sharing hoặc gói đăng ký Hằng năm tự động gia hạn) được xử lý độc quyền bởi Apple StoreKit 2. Gói hằng năm tự động gia hạn trừ khi được hủy ít nhất 24 giờ trước ngày gia hạn trong Cài đặt tài khoản Apple ID.",
             "Nhật ký giấc ngủ CSV và bản sao lưu bản phối JSON tùy chọn được tạo cục bộ qua iOS Share Sheet. Bạn có thể xóa các bản phối hoặc lịch sử bất cứ lúc nào trong Cài đặt hoặc bằng cách gỡ cài đặt ứng dụng."
           ]
         },
@@ -525,7 +525,7 @@
           "id": "contact",
           "title": "4. Liên hệ",
           "body": [
-            "Có câu hỏi về quyền riêng tư của HushDrift? Hãy gửi email tới support@helpfulbench.com và chúng tôi sẽ phản hồi trong vòng 2 ngày làm việc."
+            "Có câu hỏi về quyền riêng tư của StillHum? Hãy gửi email tới support@helpfulbench.com và chúng tôi sẽ phản hồi trong vòng 2 ngày làm việc."
           ]
         }
       ]
@@ -1001,19 +1001,19 @@
         }
       ]
     },
-    "hushdrift": {
+    "stillhum": {
       "intro": "Hướng dẫn bộ tạo âm thanh theo thuật toán, phối nhiều lớp âm thanh, hẹn giờ ngủ, phát nền và gói Pro.",
       "groups": [
         {
           "title": "Âm thanh thuật toán & Hẹn giờ ngủ",
           "items": [
             {
-              "q": "Vì sao HushDrift không có khớp nối lặp lại nghe thấy được?",
-              "a": "Thay vì phát lặp lại các đoạn MP3 ngắn, HushDrift tổng hợp trực tiếp trong RAM các âm thanh tiếng ồn Trắng, Hồng, Nâu, Xanh lá, Quạt, Mưa, Đại dương, Khoang máy bay và Nhịp tim."
+              "q": "Vì sao StillHum không có khớp nối lặp lại nghe thấy được?",
+              "a": "Thay vì phát lặp lại các đoạn MP3 ngắn, StillHum tổng hợp trực tiếp trong RAM các âm thanh tiếng ồn Trắng, Hồng, Nâu, Xanh lá, Quạt, Mưa, Đại dương, Khoang máy bay và Nhịp tim."
             },
             {
               "q": "Âm thanh có tiếp tục phát khi tôi khóa màn hình iPhone không?",
-              "a": "Có. HushDrift sử dụng chế độ phát âm thanh nền của iOS và hỗ trợ điều khiển trên Màn hình khóa cùng hẹn giờ ngủ giảm âm lượng êm ái."
+              "a": "Có. StillHum sử dụng chế độ phát âm thanh nền của iOS và hỗ trợ điều khiển trên Màn hình khóa cùng hẹn giờ ngủ giảm âm lượng êm ái."
             }
           ]
         },
@@ -1021,11 +1021,11 @@
           "title": "Quyền riêng tư, Ngôn ngữ & Giao dịch mua",
           "items": [
             {
-              "q": "HushDrift có cần quyền Micro hay bất kỳ quyền phần cứng nào không?",
-              "a": "Không. HushDrift không yêu cầu quyền phần cứng hay theo dõi nào và hoạt động 100% ngoại tuyến."
+              "q": "StillHum có cần quyền Micro hay bất kỳ quyền phần cứng nào không?",
+              "a": "Không. StillHum không yêu cầu quyền phần cứng hay theo dõi nào và hoạt động 100% ngoại tuyến."
             },
             {
-              "q": "Làm sao đổi ngôn ngữ hoặc khôi phục HushDrift Pro?",
+              "q": "Làm sao đổi ngôn ngữ hoặc khôi phục StillHum Pro?",
               "a": "Mở Cài đặt → Ngôn ngữ (Mặc định hệ thống + 23 ngôn ngữ) hoặc chạm Khôi phục giao dịch mua (Restore Purchases) dưới Apple ID đã mua."
             }
           ]

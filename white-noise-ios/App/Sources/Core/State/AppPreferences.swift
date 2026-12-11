@@ -10,15 +10,15 @@ public final class AppPreferences {
 
     private enum Keys {
         static let selectedLanguageCode = L10n.languageStorageKey
-        static let hasCompletedOnboarding = "hushdrift.pref.hasCompletedOnboarding"
-        static let defaultSleepTimerMinutes = "hushdrift.pref.defaultSleepTimerMinutes"
-        static let defaultFadeInSeconds = "hushdrift.pref.defaultFadeInSeconds"
-        static let defaultFadeOutSeconds = "hushdrift.pref.defaultFadeOutSeconds"
-        static let fadeCurve = "hushdrift.pref.fadeCurve"
-        static let mixWithOtherAudio = "hushdrift.pref.mixWithOtherAudio"
-        static let dimBedsideVisualizer = "hushdrift.pref.dimBedsideVisualizer"
-        static let keepScreenAwake = "hushdrift.pref.keepScreenAwake"
-        static let hapticsEnabled = "hushdrift.pref.hapticsEnabled"
+        static let hasCompletedOnboarding = "stillhum.pref.hasCompletedOnboarding"
+        static let defaultSleepTimerMinutes = "stillhum.pref.defaultSleepTimerMinutes"
+        static let defaultFadeInSeconds = "stillhum.pref.defaultFadeInSeconds"
+        static let defaultFadeOutSeconds = "stillhum.pref.defaultFadeOutSeconds"
+        static let fadeCurve = "stillhum.pref.fadeCurve"
+        static let mixWithOtherAudio = "stillhum.pref.mixWithOtherAudio"
+        static let dimBedsideVisualizer = "stillhum.pref.dimBedsideVisualizer"
+        static let keepScreenAwake = "stillhum.pref.keepScreenAwake"
+        static let hapticsEnabled = "stillhum.pref.hapticsEnabled"
     }
 
     public var selectedLanguageCode: String {

@@ -1,4 +1,4 @@
-# HushDrift — Final Implementation Plan (`03-final-plan.md`)
+# StillHum — Final Implementation Plan (`03-final-plan.md`)
 
 **Target Directory:** `white-noise-ios/`  
 **Targets:** `WhiteNoise` (`com.helpfulbench.whitenoise`), `WhiteNoiseWidget` (`com.helpfulbench.whitenoise.widgets`), `WhiteNoiseTests` (`com.helpfulbench.whitenoise.tests`)  
@@ -9,7 +9,7 @@
 ## 1. File Inventory
 
 ### Shared (`Shared/` — compiled into App & Widget)
-1. `Shared/AppConstants.swift` — Bundle IDs, App Group `group.com.helpfulbench.whitenoise`, URL scheme `hushdrift://`, StoreKit IDs (`pro_lifetime_v1`, `pro_annual_v1`), free vs. Pro layer limits (`1` vs `6`), EQ & fade constants.
+1. `Shared/AppConstants.swift` — Bundle IDs, App Group `group.com.helpfulbench.whitenoise`, URL scheme `stillhum://`, StoreKit IDs (`pro_lifetime_v1`, `pro_annual_v1`), free vs. Pro layer limits (`1` vs `6`), EQ & fade constants.
 2. `Shared/L10n.swift` — In-app live locale switcher (`system`, `en`, `vi`) backed by `UserDefaults.standard` and `group.com.helpfulbench.whitenoise`.
 3. `Shared/SoundEnums.swift` — `SoundCategory`, `ProceduralSoundType` (all 9 procedural generators), `PresetCategory`, `SleepTimerPreset`, `ToneEQPreset`, `SleepFadeCurve`, `SoundLayerConfig`.
 4. `Shared/WidgetSnapshot.swift` — `WidgetSoundLayerSummary`, `WidgetPresetSummary`, `WidgetSnapshot`, `WidgetSnapshotStore`.
@@ -26,7 +26,7 @@
 
 ### SwiftUI Design System & Screens (`App/Sources/UI/`)
 13. `UI/DesignSystem/` — `ThemeColors.swift`, `Typography.swift`, `CardSurface.swift`, `HapticEngine.swift`, `UIHelpers.swift`.
-14. `UI/WhiteNoiseApp.swift` — `@main App`, `AppRouter` (`hushdrift://`), `ModelContainer([SavedSoundMix.self, SleepTimerSession.self])`, StoreKit launch listener, UI test launch flags.
+14. `UI/WhiteNoiseApp.swift` — `@main App`, `AppRouter` (`stillhum://`), `ModelContainer([SavedSoundMix.self, SleepTimerSession.self])`, StoreKit launch listener, UI test launch flags.
 15. `UI/Screens/MainTabView.swift`
 16. `UI/Screens/Onboarding/OnboardingFlowView.swift`
 17. `UI/Screens/Mixer/MixerView.swift`

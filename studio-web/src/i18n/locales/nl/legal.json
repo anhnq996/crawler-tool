@@ -55,7 +55,7 @@
       "tagline": "Verklein grote iPhone-video's offline met Apple AVFoundation en nul clouduploads.",
       "description": "Comprimeer losse video's of batches lokaal op je iPhone, bekijk de geschatte uitvoergrootte vooraf en bewaar gecomprimeerde kopieën in Foto's."
     },
-    "hushdrift": {
+    "stillhum": {
       "category": "Gezondheid",
       "short": "Procedurele witte ruis & slaapgeluiden",
       "tagline": "Synthetiseer naadloze slaapgeluidslandschappen lokaal in realtime zonder enige toestemming te vragen.",
@@ -489,7 +489,7 @@
         }
       ]
     },
-    "hushdrift": {
+    "stillhum": {
       "updated": "10 december 2026",
       "summary": [
         "Geen hardwaretoestemmingen nodig",
@@ -501,15 +501,15 @@
           "id": "data-collection",
           "title": "1. Lokale gegevensopslag & nul tracking",
           "body": [
-            "HushDrift vereist geen account, login of internetverbinding. Wij sluiten nooit advertentie-SDK's, analytics-trackers of externe telemetrie in en verkopen nooit gegevens.",
-            "Aangepaste geluidsmixen en geschiedenis van slaaptimers worden lokaal op je iPhone opgeslagen in SwiftData. Status van snelle widget-presets en taalvoorkeuren van de app blijven strikt op je apparaat in Apple UserDefaults en de App Group-container van HushDrift (group.com.helpfulbench.whitenoise)."
+            "StillHum vereist geen account, login of internetverbinding. Wij sluiten nooit advertentie-SDK's, analytics-trackers of externe telemetrie in en verkopen nooit gegevens.",
+            "Aangepaste geluidsmixen en geschiedenis van slaaptimers worden lokaal op je iPhone opgeslagen in SwiftData. Status van snelle widget-presets en taalvoorkeuren van de app blijven strikt op je apparaat in Apple UserDefaults en de App Group-container van StillHum (group.com.helpfulbench.whitenoise)."
           ]
         },
         {
           "id": "permissions",
           "title": "2. Nul hardware- of trackingtoestemmingen",
           "body": [
-            "HushDrift vraagt nul gevoelige hardware- of persoonsgegevenstoestemmingen — geen toegang tot Microfoon, Camera, Locatie, Contacten, HealthKit of Fotobibliotheek.",
+            "StillHum vraagt nul gevoelige hardware- of persoonsgegevenstoestemmingen — geen toegang tot Microfoon, Camera, Locatie, Contacten, HealthKit of Fotobibliotheek.",
             "Alle ruiskleuren (Wit, Roze, Bruin, Groen) en omgevingslagen worden in realtime wiskundig gesynthetiseerd in het apparaatgeheugen met AVAudioEngine en AVAudioSourceNode, met standaard iOS-achtergrondaudio zodat geluidslandschappen blijven doorspelen als je scherm vergrendeld is."
           ]
         },
@@ -517,7 +517,7 @@
           "id": "purchases",
           "title": "3. StoreKit 2-aankopen, back-ups & verwijdering",
           "body": [
-            "HushDrift Pro (Levenslang met Family Sharing of een automatisch verlengend jaarabonnement) wordt uitsluitend verwerkt door Apple StoreKit 2. Jaarabonnementen worden automatisch verlengd, tenzij je ze minstens 24 uur vóór verlenging opzegt in de accountinstellingen van je Apple ID.",
+            "StillHum Pro (Levenslang met Family Sharing of een automatisch verlengend jaarabonnement) wordt uitsluitend verwerkt door Apple StoreKit 2. Jaarabonnementen worden automatisch verlengd, tenzij je ze minstens 24 uur vóór verlenging opzegt in de accountinstellingen van je Apple ID.",
             "Optionele CSV-slaaplogboeken en JSON-mixback-ups worden lokaal gemaakt via het iOS-deelmenu. Verwijder mixen of geschiedenis op elk moment in Instellingen of door de app te verwijderen."
           ]
         },
@@ -525,7 +525,7 @@
           "id": "contact",
           "title": "4. Contact",
           "body": [
-            "Vragen over de privacy van HushDrift? Mail support@helpfulbench.com en we reageren binnen 2 werkdagen."
+            "Vragen over de privacy van StillHum? Mail support@helpfulbench.com en we reageren binnen 2 werkdagen."
           ]
         }
       ]
@@ -1001,19 +1001,19 @@
         }
       ]
     },
-    "hushdrift": {
+    "stillhum": {
       "intro": "Hulp bij procedurele geluidsgeneratoren, meerlaagse mixen, slaaptimers, achtergrondaudio en Pro.",
       "groups": [
         {
           "title": "Procedurele audio & slaaptimer",
           "items": [
             {
-              "q": "Waarom heeft HushDrift geen hoorbare herhaalnaden?",
-              "a": "In plaats van korte MP3-fragmenten in een lus af te spelen, synthetiseert HushDrift live in RAM audio voor Witte, Roze, Bruine en Groene ruis, Ventilator, Regen, Oceaan, Cabine en Hartslag."
+              "q": "Waarom heeft StillHum geen hoorbare herhaalnaden?",
+              "a": "In plaats van korte MP3-fragmenten in een lus af te spelen, synthetiseert StillHum live in RAM audio voor Witte, Roze, Bruine en Groene ruis, Ventilator, Regen, Oceaan, Cabine en Hartslag."
             },
             {
               "q": "Blijft audio doorspelen als ik mijn iPhone vergrendel?",
-              "a": "Ja. HushDrift gebruikt iOS-achtergrondaudio en ondersteunt mediabediening op het toegangsscherm naast slaaptimers met een vloeiende fade-out."
+              "a": "Ja. StillHum gebruikt iOS-achtergrondaudio en ondersteunt mediabediening op het toegangsscherm naast slaaptimers met een vloeiende fade-out."
             }
           ]
         },
@@ -1021,11 +1021,11 @@
           "title": "Privacy, talen & aankopen",
           "items": [
             {
-              "q": "Vereist HushDrift Microfoon- of andere hardwaretoestemmingen?",
-              "a": "Nee. HushDrift vraagt nul hardware- of trackingtoestemmingen en werkt 100% offline."
+              "q": "Vereist StillHum Microfoon- of andere hardwaretoestemmingen?",
+              "a": "Nee. StillHum vraagt nul hardware- of trackingtoestemmingen en werkt 100% offline."
             },
             {
-              "q": "Hoe wijzig ik de taal of herstel ik HushDrift Pro?",
+              "q": "Hoe wijzig ik de taal of herstel ik StillHum Pro?",
               "a": "Open Instellingen → Taal (Systeemstandaard + 23 talen) of tik op \"Herstel aankopen\" met je aankoop-Apple ID."
             }
           ]

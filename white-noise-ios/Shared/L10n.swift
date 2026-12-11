@@ -27,7 +27,7 @@ public struct AppLanguageOption: Identifiable, Hashable, Sendable {
 
 public enum AppLanguages {
     public static let systemCode = "system"
-    public static let storageKey = "hushdrift.selectedLanguageCode"
+    public static let storageKey = "stillhum.selectedLanguageCode"
 
     public static let all: [AppLanguageOption] = [
         AppLanguageOption(code: systemCode, nativeName: "System Default", englishName: "System Default", flag: "🌐"),

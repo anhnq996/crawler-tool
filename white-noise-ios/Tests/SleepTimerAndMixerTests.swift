@@ -5,7 +5,7 @@ import XCTest
 @MainActor
 final class SleepTimerAndMixerTests: XCTestCase {
     func testFreeTierRestrictsToSingleLayerWhileProAllowsSixLayersAndToneEQ() {
-        let suiteName = "hushdrift.tests.store.\(UUID().uuidString)"
+        let suiteName = "stillhum.tests.store.\(UUID().uuidString)"
         let testDefaults = UserDefaults(suiteName: suiteName)!
         defer { testDefaults.removePersistentDomain(forName: suiteName) }
 
@@ -50,11 +50,11 @@ final class SleepTimerAndMixerTests: XCTestCase {
 
     func testSleepTimerAutomaticFadeOutRecordsSessionToNamedContainer() throws {
         let schema = Schema([SavedSoundMix.self, SleepTimerSession.self])
-        let config = ModelConfiguration("hushdrift-timer-\(UUID().uuidString)", schema: schema, isStoredInMemoryOnly: true)
+        let config = ModelConfiguration("stillhum-timer-\(UUID().uuidString)", schema: schema, isStoredInMemoryOnly: true)
         let container = try ModelContainer(for: schema, configurations: [config])
         let context = container.mainContext
 
-        let suiteName = "hushdrift.tests.timer.\(UUID().uuidString)"
+        let suiteName = "stillhum.tests.timer.\(UUID().uuidString)"
         let testDefaults = UserDefaults(suiteName: suiteName)!
         defer { testDefaults.removePersistentDomain(forName: suiteName) }
 
@@ -101,7 +101,7 @@ final class SleepTimerAndMixerTests: XCTestCase {
     }
 
     func testLoadAllNightMixClearsTimerAndStopImmediatelyPreservesRemainingTime() async {
-        let suiteName = "hushdrift.tests.allnight.\(UUID().uuidString)"
+        let suiteName = "stillhum.tests.allnight.\(UUID().uuidString)"
         let testDefaults = UserDefaults(suiteName: suiteName)!
         defer { testDefaults.removePersistentDomain(forName: suiteName) }
 

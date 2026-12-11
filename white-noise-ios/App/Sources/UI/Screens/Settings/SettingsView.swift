@@ -43,7 +43,7 @@ public struct SettingsView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(
                                 storeManager.isPro
-                                    ? L10n.tr("HushDrift Pro Active", locale: locale)
+                                    ? L10n.tr("StillHum Pro Active", locale: locale)
                                     : L10n.tr("Free Plan (1 Active Generator + Full Timer)", locale: locale)
                             )
                             .font(AppTypography.sectionHeader)
@@ -247,7 +247,7 @@ public struct SettingsView: View {
 
     @MainActor
     private func contactSupport() {
-        if let url = URL(string: "mailto:\(AppConstants.supportEmail)?subject=HushDrift%20Support") {
+        if let url = URL(string: "mailto:\(AppConstants.supportEmail)?subject=StillHum%20Support") {
             openURL(url) { accepted in
                 if !accepted {
                     UIPasteboard.general.string = AppConstants.supportEmail

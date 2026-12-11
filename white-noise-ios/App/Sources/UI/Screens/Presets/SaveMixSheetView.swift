@@ -30,7 +30,7 @@ public struct SaveMixSheetView: View {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(L10n.tr("Free Saved Mix Limit Reached", locale: locale))
                                 .font(AppTypography.sectionHeader)
-                            Text(L10n.tr("Free includes 2 custom saved mixes alongside all 9 single generators and the sleep timer. Unlock HushDrift Pro once for unlimited custom mixes.", locale: locale))
+                            Text(L10n.tr("Free includes 2 custom saved mixes alongside all 9 single generators and the sleep timer. Unlock StillHum Pro once for unlimited custom mixes.", locale: locale))
                                 .font(AppTypography.caption)
                                 .foregroundStyle(ThemeColors.textSecondary)
 

@@ -1,6 +1,6 @@
-# HushDrift — Procedural Sleep Soundscape & White Noise Mixer (iOS & WidgetKit)
+# StillHum — Procedural Sleep Soundscape & White Noise Mixer (iOS & WidgetKit)
 
-**HushDrift** is a 100% offline, zero-ad, real-time procedural white noise and sleep soundscape studio for iOS 17+ built exclusively with native Apple frameworks (**SwiftUI**, **SwiftData**, **AVAudioEngine / AVAudioSourceNode**, **MediaPlayer**, **StoreKit 2**, **WidgetKit**) — **zero audio loops, zero cloud servers, zero license network checks, zero external SPM dependencies**.
+**StillHum** is a 100% offline, zero-ad, real-time procedural white noise and sleep soundscape studio for iOS 17+ built exclusively with native Apple frameworks (**SwiftUI**, **SwiftData**, **AVAudioEngine / AVAudioSourceNode**, **MediaPlayer**, **StoreKit 2**, **WidgetKit**) — **zero audio loops, zero cloud servers, zero license network checks, zero external SPM dependencies**.
 
 Built directly from PakTool niche & pain-point research (`data/exports/run_40_white-noise.md`) to solve the highest-pain 1★ complaints against incumbent white noise apps:
 - **Zero Loop Seams & Zero Network License Checks:** All 9 acoustic generators (**White Noise**, **Voss-McCartney Pink Noise**, **Brown Noise**, **Green Noise**, **Box Fan**, **Steady Rain**, **Ocean Surf**, **Cabin Drone**, **Womb & Heartbeat**) are synthesized sample-by-sample in real time via `AVAudioSourceNode` — works seamlessly on flights or offline nights.
@@ -14,7 +14,7 @@ Built directly from PakTool niche & pain-point research (`data/exports/run_40_wh
 - `Shared/` — Constants, `L10n` (`en`/`vi`), `SoundEnums` (`ProceduralSoundType`, `PresetCategory`, `SleepTimerPreset`, `ToneEQPreset`, `SleepFadeCurve`, `SoundLayerConfig`), and `WidgetSnapshot` compiled into both App and Widget targets.
 - `App/Sources/Core/` — SwiftData models (`SavedSoundMix`, `SleepTimerSession`), `AppPreferences`, `ProceduralSoundDSP` (Voss-McCartney 16-row pink noise, RBJ Biquad EQ, lock-guarded `AudioRenderController`), `SleepAudioEngine`, `PresetCatalogSeeder`, `SoundBackupService`, and `HDStoreManager` (StoreKit 2).
 - `App/Sources/UI/` — Nocturnal Acoustic Sanctuary design system, Onboarding, Multi-Layer Mixer, Presets & Custom Mix Saver, Sleep Timer & History Log, Honest Paywall, and Settings.
-- `WidgetExtension/` — Home Screen (`.systemSmall`, `.systemMedium`) and Lock Screen (`.accessoryCircular`, `.accessoryRectangular`) widgets (`hushdrift://`).
+- `WidgetExtension/` — Home Screen (`.systemSmall`, `.systemMedium`) and Lock Screen (`.accessoryCircular`, `.accessoryRectangular`) widgets (`stillhum://`).
 - `Tests/` — 4 XCTest suites (`ProceduralSoundDSPTests`, `SleepTimerAndMixerTests`, `SoundBackupServiceTests`, `PresetCatalogAndLocalizationTests`) using distinct named in-memory `ModelConfiguration` stores.
 - `scripts/generate_project.rb` — Reproducible `WhiteNoise.xcodeproj` generator targeting iOS 17.0, Swift 5.0, Automatic Signing (Team `9S62582432`).
 

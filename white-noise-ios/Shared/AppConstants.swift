@@ -1,11 +1,11 @@
 import Foundation
 
 public enum AppConstants {
-    public static let appName = "HushDrift"
+    public static let appName = "StillHum"
     public static let bundleIdentifier = "com.helpfulbench.whitenoise"
     public static let widgetBundleIdentifier = "com.helpfulbench.whitenoise.widgets"
     public static let appGroupID = "group.com.helpfulbench.whitenoise"
-    public static let urlScheme = "hushdrift"
+    public static let urlScheme = "stillhum"
 
     // StoreKit 2 Product IDs (must match App/Configuration.storekit)
     public static let lifetimeProductID = "pro_lifetime_v1"
@@ -42,8 +42,8 @@ public enum AppConstants {
     // External URLs
     public static let appleSubscriptionsManageURL = URL(string: "https://apps.apple.com/account/subscriptions")!
     public static let appleStandardEULAURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
-    public static let privacyPolicyURL = URL(string: "https://helpfulbench.com/apps/hushdrift/privacy")!
-    public static let supportURL = URL(string: "https://helpfulbench.com/apps/hushdrift/support")!
+    public static let privacyPolicyURL = URL(string: "https://helpfulbench.com/apps/stillhum/privacy")!
+    public static let supportURL = URL(string: "https://helpfulbench.com/apps/stillhum/support")!
     public static let supportEmail = "support@helpfulbench.com"
 
     // Deep Links

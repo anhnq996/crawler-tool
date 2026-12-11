@@ -137,7 +137,7 @@ public struct SleepTimerSessionBackupDTO: Codable, Hashable, Identifiable, Senda
     }
 }
 
-public struct HushDriftBackupArchive: Codable, Hashable, Sendable {
+public struct StillHumBackupArchive: Codable, Hashable, Sendable {
     public let schemaVersion: Int
     public let exportedAt: Date
     public let mixCount: Int
@@ -183,7 +183,7 @@ public enum SoundBackupError: Error, LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .invalidBackupFormat:
-            return L10n.tr("The selected file is not a valid HushDrift JSON backup.")
+            return L10n.tr("The selected file is not a valid StillHum JSON backup.")
         case .nothingToExport:
             return L10n.tr("There are no saved mixes or sleep sessions available to export.")
         }
@@ -259,7 +259,7 @@ public enum SoundBackupService {
         }
         let csv = makeSleepLogCSVString(sessions: sessions, locale: locale)
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("HushDrift-SleepLog-\(fileDateStamp()).csv")
+            .appendingPathComponent("StillHum-SleepLog-\(fileDateStamp()).csv")
         try csv.write(to: url, atomically: true, encoding: .utf8)
         return url
     }
@@ -273,7 +273,7 @@ public enum SoundBackupService {
         let sortedMixes = mixes.sorted { $0.createdAt > $1.createdAt }
         let sortedSessions = sleepSessions.sorted { $0.startedAt > $1.startedAt }
 
-        let archive = HushDriftBackupArchive(
+        let archive = StillHumBackupArchive(
             mixes: sortedMixes.map(SavedSoundMixBackupDTO.init(from:)),
             sleepSessions: sortedSessions.map(SleepTimerSessionBackupDTO.init(from:))
         )
@@ -293,7 +293,7 @@ public enum SoundBackupService {
         }
         let data = try makeJSONData(mixes: mixes, sleepSessions: sleepSessions)
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("HushDrift-Backup-\(fileDateStamp()).json")
+            .appendingPathComponent("StillHum-Backup-\(fileDateStamp()).json")
         try data.write(to: url, options: .atomic)
         return url
     }
@@ -302,7 +302,7 @@ public enum SoundBackupService {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
 
-        guard let archive = try? decoder.decode(HushDriftBackupArchive.self, from: data) else {
+        guard let archive = try? decoder.decode(StillHumBackupArchive.self, from: data) else {
             throw SoundBackupError.invalidBackupFormat
         }
 

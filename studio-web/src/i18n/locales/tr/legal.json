@@ -55,7 +55,7 @@
       "tagline": "Büyük iPhone videolarını Apple AVFoundation ile çevrimdışı ve sıfır bulut yüklemesiyle küçültün.",
       "description": "Tekli klipleri veya toplu videoları iPhone'unuzda yerel olarak sıkıştırın, tahmini çıktı boyutlarını önizleyin ve sıkıştırılmış kopyaları Fotoğraflar'a kaydedin."
     },
-    "hushdrift": {
+    "stillhum": {
       "category": "Sağlık",
       "short": "Prosedürel beyaz gürültü ve uyku sesleri",
       "tagline": "Hiçbir izin gerektirmeden, gerçek zamanlı olarak cihazda kesintisiz uyku ses ortamları sentezleyin.",
@@ -489,7 +489,7 @@
         }
       ]
     },
-    "hushdrift": {
+    "stillhum": {
       "updated": "10 Aralık 2026",
       "summary": [
         "Hiçbir donanım izni gerekmez",
@@ -501,15 +501,15 @@
           "id": "data-collection",
           "title": "1. Yerel veri depolama ve sıfır izleme",
           "body": [
-            "HushDrift hesap, oturum açma veya internet bağlantısı gerektirmez. Asla reklam SDK'ları, analitik izleyicileri veya uzak telemetri gömmeyiz ve asla veri satmayız.",
-            "Özel ses ortamı karışımları ve uyku zamanlayıcısı geçmişi iPhone'unuzda SwiftData içinde yerel olarak kaydedilir. Hızlı ön ayar araç takımı durumu ve uygulama dil tercihleri yalnızca cihazınızda Apple UserDefaults ve HushDrift'in App Group kapsayıcısında (group.com.helpfulbench.whitenoise) kalır."
+            "StillHum hesap, oturum açma veya internet bağlantısı gerektirmez. Asla reklam SDK'ları, analitik izleyicileri veya uzak telemetri gömmeyiz ve asla veri satmayız.",
+            "Özel ses ortamı karışımları ve uyku zamanlayıcısı geçmişi iPhone'unuzda SwiftData içinde yerel olarak kaydedilir. Hızlı ön ayar araç takımı durumu ve uygulama dil tercihleri yalnızca cihazınızda Apple UserDefaults ve StillHum'ın App Group kapsayıcısında (group.com.helpfulbench.whitenoise) kalır."
           ]
         },
         {
           "id": "permissions",
           "title": "2. Sıfır donanım veya izleme izni",
           "body": [
-            "HushDrift hiçbir hassas donanım veya kişisel veri izni istemez — Mikrofon, Kamera, Konum, Kişiler, HealthKit veya Fotoğraf Arşivi erişimi yoktur.",
+            "StillHum hiçbir hassas donanım veya kişisel veri izni istemez — Mikrofon, Kamera, Konum, Kişiler, HealthKit veya Fotoğraf Arşivi erişimi yoktur.",
             "Tüm gürültü renkleri (White, Pink, Brown, Green) ve ortam katmanları, ekranınız kilitliyken ses ortamlarının çalmaya devam etmesi için standart iOS arka plan ses oynatmasıyla birlikte AVAudioEngine ve AVAudioSourceNode kullanılarak cihaz belleği içinde gerçek zamanlı olarak matematiksel biçimde sentezlenir."
           ]
         },
@@ -517,7 +517,7 @@
           "id": "purchases",
           "title": "3. StoreKit 2 satın alımları, yedekler ve silme",
           "body": [
-            "HushDrift Pro (Family Sharing destekli Ömür Boyu veya otomatik yenilenen Yıllık abonelik) yalnızca Apple StoreKit 2 tarafından yürütülür. Yıllık planlar, Apple ID Hesap Ayarları'nda yenilemeden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir.",
+            "StillHum Pro (Family Sharing destekli Ömür Boyu veya otomatik yenilenen Yıllık abonelik) yalnızca Apple StoreKit 2 tarafından yürütülür. Yıllık planlar, Apple ID Hesap Ayarları'nda yenilemeden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir.",
             "İsteğe bağlı CSV uyku günlükleri ve JSON karışım yedekleri iOS Paylaşım Sayfası aracılığıyla yerel olarak oluşturulur. Karışımları veya geçmişi istediğiniz zaman Ayarlar içinden veya uygulamayı kaldırarak silebilirsiniz."
           ]
         },
@@ -525,7 +525,7 @@
           "id": "contact",
           "title": "4. İletişim",
           "body": [
-            "HushDrift gizliliği hakkında sorularınız mı var? support@helpfulbench.com adresine e-posta gönderin; 2 iş günü içinde yanıt veririz."
+            "StillHum gizliliği hakkında sorularınız mı var? support@helpfulbench.com adresine e-posta gönderin; 2 iş günü içinde yanıt veririz."
           ]
         }
       ]
@@ -1001,19 +1001,19 @@
         }
       ]
     },
-    "hushdrift": {
+    "stillhum": {
       "intro": "Prosedürel ses üreteçleri, çok katmanlı karışımlar, uyku zamanlayıcıları, arka plan sesi ve Pro konusunda yardım.",
       "groups": [
         {
           "title": "Prosedürel Ses ve Uyku Zamanlayıcısı",
           "items": [
             {
-              "q": "HushDrift'te neden hiç duyulabilir döngü eki yok?",
-              "a": "Kısa MP3 kliplerini döngüye almak yerine HushDrift; White, Pink, Brown, Green gürültü ile Fan, Yağmur, Okyanus, Kabin ve Kalp Atışı seslerini canlı olarak RAM'de sentezler."
+              "q": "StillHum'da neden hiç duyulabilir döngü eki yok?",
+              "a": "Kısa MP3 kliplerini döngüye almak yerine StillHum; White, Pink, Brown, Green gürültü ile Fan, Yağmur, Okyanus, Kabin ve Kalp Atışı seslerini canlı olarak RAM'de sentezler."
             },
             {
               "q": "iPhone'umu kilitlediğimde ses çalmaya devam edecek mi?",
-              "a": "Evet. HushDrift, iOS arka plan sesini kullanır ve yumuşak kısılmalı uyku zamanlayıcılarıyla birlikte Kilit Ekranı medya kontrollerini destekler."
+              "a": "Evet. StillHum, iOS arka plan sesini kullanır ve yumuşak kısılmalı uyku zamanlayıcılarıyla birlikte Kilit Ekranı medya kontrollerini destekler."
             }
           ]
         },
@@ -1021,11 +1021,11 @@
           "title": "Gizlilik, Diller ve Satın Alımlar",
           "items": [
             {
-              "q": "HushDrift Mikrofon veya herhangi bir donanım izni gerektirir mi?",
-              "a": "Hayır. HushDrift sıfır donanım veya izleme izni ister ve %100 çevrimdışı çalışır."
+              "q": "StillHum Mikrofon veya herhangi bir donanım izni gerektirir mi?",
+              "a": "Hayır. StillHum sıfır donanım veya izleme izni ister ve %100 çevrimdışı çalışır."
             },
             {
-              "q": "Dilleri nasıl değiştiririm veya HushDrift Pro'yu nasıl geri yüklerim?",
+              "q": "Dilleri nasıl değiştiririm veya StillHum Pro'yu nasıl geri yüklerim?",
               "a": "Ayarlar → Dil'i (System Default + 23 dil) açın veya satın alan Apple ID'nizle \"Satın Alımları Geri Yükle\"ye dokunun."
             }
           ]

@@ -58,7 +58,7 @@ public final class HDStoreManager {
     }
 
     private enum Keys {
-        static let cachedProStatus = "hushdrift.iap.cachedProStatus"
+        static let cachedProStatus = "stillhum.iap.cachedProStatus"
     }
 
     public var maxActiveLayers: Int {

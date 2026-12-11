@@ -55,7 +55,7 @@
       "tagline": "Zmenšete velká videa z iPhonu offline pomocí Apple AVFoundation a bez nahrávání do cloudu.",
       "description": "Komprimujte jednotlivé klipy nebo celé dávky lokálně v iPhonu, prohlédněte si odhadovanou výslednou velikost a uložte zmenšené kopie do Fotek."
     },
-    "hushdrift": {
+    "stillhum": {
       "category": "Zdraví",
       "short": "Procedurální bílý šum a zvuky na spaní",
       "tagline": "Syntetizujte plynulé zvukové kulisy pro spánek lokálně v reálném čase bez jakýchkoli oprávnění.",
@@ -489,7 +489,7 @@
         }
       ]
     },
-    "hushdrift": {
+    "stillhum": {
       "updated": "10. prosince 2026",
       "summary": [
         "Nevyžaduje žádná hardwarová oprávnění",
@@ -501,15 +501,15 @@
           "id": "data-collection",
           "title": "1. Lokální ukládání dat a nulové sledování",
           "body": [
-            "HushDrift nevyžaduje účet, přihlášení ani připojení k internetu. Nikdy nevkládáme reklamní SDK, analytické trackery ani vzdálenou telemetrii a nikdy neprodáváme data.",
-            "Vlastní zvukové mixy a historie časovače spánku se ukládají lokálně ve vašem iPhonu ve SwiftData. Stav widgetu rychlých předvoleb a jazykové předvolby aplikace zůstávají výhradně v zařízení v Apple UserDefaults a v kontejneru App Group aplikace HushDrift (group.com.helpfulbench.whitenoise)."
+            "StillHum nevyžaduje účet, přihlášení ani připojení k internetu. Nikdy nevkládáme reklamní SDK, analytické trackery ani vzdálenou telemetrii a nikdy neprodáváme data.",
+            "Vlastní zvukové mixy a historie časovače spánku se ukládají lokálně ve vašem iPhonu ve SwiftData. Stav widgetu rychlých předvoleb a jazykové předvolby aplikace zůstávají výhradně v zařízení v Apple UserDefaults a v kontejneru App Group aplikace StillHum (group.com.helpfulbench.whitenoise)."
           ]
         },
         {
           "id": "permissions",
           "title": "2. Nulová hardwarová ani sledovací oprávnění",
           "body": [
-            "HushDrift nevyžaduje žádná citlivá hardwarová oprávnění ani přístup k osobním údajům — žádný Mikrofon, Fotoaparát, Poloha, Kontakty, HealthKit ani Knihovna fotek.",
+            "StillHum nevyžaduje žádná citlivá hardwarová oprávnění ani přístup k osobním údajům — žádný Mikrofon, Fotoaparát, Poloha, Kontakty, HealthKit ani Knihovna fotek.",
             "Všechny barvy šumu (bílý, růžový, hnědý, zelený) i okolní zvukové vrstvy jsou matematicky syntetizovány v reálném čase přímo v paměti zařízení pomocí AVAudioEngine a AVAudioSourceNode se standardním přehráváním na pozadí v iOS, takže zvukové kulisy hrají i při zamčené obrazovce."
           ]
         },
@@ -517,7 +517,7 @@
           "id": "purchases",
           "title": "3. Nákupy StoreKit 2, zálohy a mazání",
           "body": [
-            "HushDrift Pro (doživotní s funkcí Family Sharing nebo roční automaticky obnovované předplatné) zajišťuje výhradně Apple StoreKit 2. Roční plány se automaticky obnovují, pokud je nezrušíte alespoň 24 hodin před obnovením v Nastavení účtu Apple ID.",
+            "StillHum Pro (doživotní s funkcí Family Sharing nebo roční automaticky obnovované předplatné) zajišťuje výhradně Apple StoreKit 2. Roční plány se automaticky obnovují, pokud je nezrušíte alespoň 24 hodin před obnovením v Nastavení účtu Apple ID.",
             "Volitelné záznamy spánku CSV a zálohy mixů JSON vznikají lokálně přes systémovou nabídku sdílení iOS. Mixy nebo historii můžete kdykoli smazat v Nastavení nebo odinstalováním aplikace."
           ]
         },
@@ -525,7 +525,7 @@
           "id": "contact",
           "title": "4. Kontakt",
           "body": [
-            "Máte dotazy k soukromí v HushDrift? Napište na support@helpfulbench.com a odpovíme vám do 2 pracovních dnů."
+            "Máte dotazy k soukromí v StillHum? Napište na support@helpfulbench.com a odpovíme vám do 2 pracovních dnů."
           ]
         }
       ]
@@ -1001,19 +1001,19 @@
         }
       ]
     },
-    "hushdrift": {
+    "stillhum": {
       "intro": "Nápověda k procedurálním generátorům zvuku, vícevrstvým mixům, časovačům spánku, přehrávání na pozadí a Pro.",
       "groups": [
         {
           "title": "Procedurální zvuk a časovač spánku",
           "items": [
             {
-              "q": "Proč nemá HushDrift žádné slyšitelné přechody smyček?",
-              "a": "Místo přehrávání krátkých MP3 souborů ve smyčce syntetizuje HushDrift bílý, růžový, hnědý a zelený šum i zvuky ventilátoru, deště, oceánu, kabiny a srdečního tepu živě v paměti RAM."
+              "q": "Proč nemá StillHum žádné slyšitelné přechody smyček?",
+              "a": "Místo přehrávání krátkých MP3 souborů ve smyčce syntetizuje StillHum bílý, růžový, hnědý a zelený šum i zvuky ventilátoru, deště, oceánu, kabiny a srdečního tepu živě v paměti RAM."
             },
             {
               "q": "Bude zvuk hrát dál, když iPhone zamknu?",
-              "a": "Ano. HushDrift využívá přehrávání zvuku na pozadí v iOS a podporuje ovládací prvky médií na zamčené obrazovce i časovače spánku s plynulým ztlumením."
+              "a": "Ano. StillHum využívá přehrávání zvuku na pozadí v iOS a podporuje ovládací prvky médií na zamčené obrazovce i časovače spánku s plynulým ztlumením."
             }
           ]
         },
@@ -1021,11 +1021,11 @@
           "title": "Soukromí, jazyky a nákupy",
           "items": [
             {
-              "q": "Vyžaduje HushDrift mikrofon nebo jakákoli hardwarová oprávnění?",
-              "a": "Ne. HushDrift nežádá o žádná hardwarová ani sledovací oprávnění a funguje ze 100 % offline."
+              "q": "Vyžaduje StillHum mikrofon nebo jakákoli hardwarová oprávnění?",
+              "a": "Ne. StillHum nežádá o žádná hardwarová ani sledovací oprávnění a funguje ze 100 % offline."
             },
             {
-              "q": "Jak změním jazyk nebo obnovím HushDrift Pro?",
+              "q": "Jak změním jazyk nebo obnovím StillHum Pro?",
               "a": "Otevřete Nastavení → Jazyk (System Default + 23 jazyků) nebo klepněte na „Obnovit nákupy“ pod svým nákupním Apple ID."
             }
           ]

@@ -55,7 +55,7 @@
       "tagline": "Perkecil video iPhone berukuran besar secara offline dengan Apple AVFoundation tanpa unggahan cloud.",
       "description": "Kompres klip tunggal atau massal secara lokal di iPhone Anda, pratinjau perkiraan ukuran output, dan simpan salinan terkompresi ke Foto."
     },
-    "hushdrift": {
+    "stillhum": {
       "category": "Kesehatan",
       "short": "White noise prosedural & suara tidur",
       "tagline": "Sintesis lanskap suara tidur yang mulus secara lokal waktu nyata tanpa izin perangkat apa pun.",
@@ -489,7 +489,7 @@
         }
       ]
     },
-    "hushdrift": {
+    "stillhum": {
       "updated": "10 Desember 2026",
       "summary": [
         "Nol izin perangkat keras diperlukan",
@@ -501,15 +501,15 @@
           "id": "data-collection",
           "title": "1. Penyimpanan data lokal & nol pelacakan",
           "body": [
-            "HushDrift tidak memerlukan akun, login, atau koneksi internet. Kami tidak pernah menyematkan SDK iklan, pelacak analitik, atau telemetri jarak jauh, dan kami tidak pernah menjual data.",
-            "Paduan lanskap suara khusus dan riwayat pengatur waktu tidur disimpan secara lokal di iPhone Anda dalam SwiftData. Status widget preset cepat dan preferensi bahasa aplikasi tetap tersimpan di perangkat dalam Apple UserDefaults serta wadah App Group HushDrift (group.com.helpfulbench.whitenoise)."
+            "StillHum tidak memerlukan akun, login, atau koneksi internet. Kami tidak pernah menyematkan SDK iklan, pelacak analitik, atau telemetri jarak jauh, dan kami tidak pernah menjual data.",
+            "Paduan lanskap suara khusus dan riwayat pengatur waktu tidur disimpan secara lokal di iPhone Anda dalam SwiftData. Status widget preset cepat dan preferensi bahasa aplikasi tetap tersimpan di perangkat dalam Apple UserDefaults serta wadah App Group StillHum (group.com.helpfulbench.whitenoise)."
           ]
         },
         {
           "id": "permissions",
           "title": "2. Nol izin perangkat keras atau pelacakan",
           "body": [
-            "HushDrift tidak meminta izin perangkat keras atau data pribadi sensitif apa pun — tanpa akses Mikrofon, Kamera, Lokasi, Kontak, HealthKit, atau Perpustakaan Foto.",
+            "StillHum tidak meminta izin perangkat keras atau data pribadi sensitif apa pun — tanpa akses Mikrofon, Kamera, Lokasi, Kontak, HealthKit, atau Perpustakaan Foto.",
             "Semua warna noise (White, Pink, Brown, Green) dan lapisan suara ambien disintesis secara matematis waktu nyata di dalam memori perangkat menggunakan AVAudioEngine dan AVAudioSourceNode, dengan pemutaran audio latar belakang standar iOS agar suara tetap diputar saat layar terkunci."
           ]
         },
@@ -517,7 +517,7 @@
           "id": "purchases",
           "title": "3. Pembelian StoreKit 2, cadangan & penghapusan",
           "body": [
-            "HushDrift Pro (Seumur Hidup dengan Family Sharing atau langganan Tahunan yang diperpanjang otomatis) ditangani secara eksklusif oleh Apple StoreKit 2. Paket tahunan diperpanjang otomatis kecuali dibatalkan setidaknya 24 jam sebelum perpanjangan di Pengaturan Akun Apple ID.",
+            "StillHum Pro (Seumur Hidup dengan Family Sharing atau langganan Tahunan yang diperpanjang otomatis) ditangani secara eksklusif oleh Apple StoreKit 2. Paket tahunan diperpanjang otomatis kecuali dibatalkan setidaknya 24 jam sebelum perpanjangan di Pengaturan Akun Apple ID.",
             "Log tidur CSV opsional dan cadangan paduan JSON dibuat secara lokal melalui iOS Share Sheet. Hapus paduan atau riwayat kapan saja di dalam Pengaturan atau dengan menghapus instalasi aplikasi."
           ]
         },
@@ -525,7 +525,7 @@
           "id": "contact",
           "title": "4. Kontak",
           "body": [
-            "Ada pertanyaan tentang privasi HushDrift? Kirim email ke support@helpfulbench.com dan kami akan membalas dalam 2 hari kerja."
+            "Ada pertanyaan tentang privasi StillHum? Kirim email ke support@helpfulbench.com dan kami akan membalas dalam 2 hari kerja."
           ]
         }
       ]
@@ -1001,19 +1001,19 @@
         }
       ]
     },
-    "hushdrift": {
+    "stillhum": {
       "intro": "Bantuan untuk generator suara prosedural, paduan multi-lapisan, pengatur waktu tidur, audio latar belakang, dan Pro.",
       "groups": [
         {
           "title": "Audio Prosedural & Pengatur Waktu Tidur",
           "items": [
             {
-              "q": "Mengapa HushDrift sama sekali tidak memiliki sambungan pengulangan yang terdengar?",
-              "a": "Alih-alih mengulang klip MP3 pendek, HushDrift mensintesis audio noise White, Pink, Brown, Green, Kipas, Hujan, Ombak, Kabin, dan Detak Jantung secara langsung di RAM."
+              "q": "Mengapa StillHum sama sekali tidak memiliki sambungan pengulangan yang terdengar?",
+              "a": "Alih-alih mengulang klip MP3 pendek, StillHum mensintesis audio noise White, Pink, Brown, Green, Kipas, Hujan, Ombak, Kabin, dan Detak Jantung secara langsung di RAM."
             },
             {
               "q": "Apakah audio tetap diputar saat saya mengunci iPhone?",
-              "a": "Ya. HushDrift menggunakan audio latar belakang iOS dan mendukung kontrol media Layar Terkunci beserta pengatur waktu tidur dengan efek pudar halus."
+              "a": "Ya. StillHum menggunakan audio latar belakang iOS dan mendukung kontrol media Layar Terkunci beserta pengatur waktu tidur dengan efek pudar halus."
             }
           ]
         },
@@ -1021,11 +1021,11 @@
           "title": "Privasi, Bahasa & Pembelian",
           "items": [
             {
-              "q": "Apakah HushDrift memerlukan Mikrofon atau izin perangkat keras apa pun?",
-              "a": "Tidak. HushDrift tidak meminta izin perangkat keras atau pelacakan apa pun dan bekerja 100% secara offline."
+              "q": "Apakah StillHum memerlukan Mikrofon atau izin perangkat keras apa pun?",
+              "a": "Tidak. StillHum tidak meminta izin perangkat keras atau pelacakan apa pun dan bekerja 100% secara offline."
             },
             {
-              "q": "Bagaimana cara mengubah bahasa atau memulihkan HushDrift Pro?",
+              "q": "Bagaimana cara mengubah bahasa atau memulihkan StillHum Pro?",
               "a": "Buka Pengaturan → Bahasa (System Default + 23 bahasa) atau ketuk Restore Purchases di bawah Apple ID pembelian Anda."
             }
           ]

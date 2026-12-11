@@ -132,7 +132,7 @@ public struct OnboardingFlowView: View {
                         .multilineTextAlignment(.center)
                         .foregroundStyle(ThemeColors.textPrimary)
 
-                    Text(L10n.tr("HushDrift synthesizes White, Pink, Brown, Green, Fan, Rain, Surf, Cabin, and Womb audio in real time via AVAudioEngine — zero audio gaps, zero ads, and zero servers.", locale: locale))
+                    Text(L10n.tr("StillHum synthesizes White, Pink, Brown, Green, Fan, Rain, Surf, Cabin, and Womb audio in real time via AVAudioEngine — zero audio gaps, zero ads, and zero servers.", locale: locale))
                         .font(AppTypography.body)
                         .multilineTextAlignment(.center)
                         .foregroundStyle(ThemeColors.textSecondary)

@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// Searchable in-app language picker supporting System Default + all 23 HushDrift locales.
+/// Searchable in-app language picker supporting System Default + all 23 StillHum locales.
 /// Selecting a language persists immediately and re-renders all views, StoreKit copy,
 /// built-in presets, Now Playing metadata, and Home/Lock Screen widgets live.
 public struct LanguagePickerView: View {
@@ -75,7 +75,7 @@ public struct LanguagePickerView: View {
                 Section {
                     languageRow(systemOption)
                 } footer: {
-                    Text(L10n.tr("Changes apply immediately across HushDrift—no restart required.", locale: locale))
+                    Text(L10n.tr("Changes apply immediately across StillHum—no restart required.", locale: locale))
                 }
 
                 Section {

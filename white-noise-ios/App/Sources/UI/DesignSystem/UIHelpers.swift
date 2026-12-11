@@ -182,13 +182,13 @@ public struct LocalAudioPrivacySheetView: View {
                 VStack(alignment: .leading, spacing: 14) {
                     Text(L10n.tr("100% Procedural Offline Synthesis", locale: locale))
                         .font(AppTypography.sectionHeader)
-                    Text(L10n.tr("HushDrift generates every noise color, fan, rain, ocean, cabin, and heartbeat sound mathematically on your device via AVAudioSourceNode. Zero audio tracks are downloaded or streamed, and zero network requests are ever made for playback or license verification.", locale: locale))
+                    Text(L10n.tr("StillHum generates every noise color, fan, rain, ocean, cabin, and heartbeat sound mathematically on your device via AVAudioSourceNode. Zero audio tracks are downloaded or streamed, and zero network requests are ever made for playback or license verification.", locale: locale))
                         .font(AppTypography.body)
                         .foregroundStyle(ThemeColors.textSecondary)
 
                     Text(L10n.tr("Zero Ads & Zero Trackers", locale: locale))
                         .font(AppTypography.sectionHeader)
-                    Text(L10n.tr("HushDrift contains zero advertising SDKs, zero analytics trackers, and zero pop-up ads that could wake you up at night.", locale: locale))
+                    Text(L10n.tr("StillHum contains zero advertising SDKs, zero analytics trackers, and zero pop-up ads that could wake you up at night.", locale: locale))
                         .font(AppTypography.body)
                         .foregroundStyle(ThemeColors.textSecondary)
 

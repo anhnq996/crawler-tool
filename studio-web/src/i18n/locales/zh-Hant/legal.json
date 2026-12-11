@@ -55,7 +55,7 @@
       "tagline": "透過 Apple AVFoundation 離線縮減大型 iPhone 影片檔案，零雲端上傳。",
       "description": "在您的 iPhone 本機壓縮單支或批次影片，預覽預估輸出檔案大小，並將壓縮後的副本儲存至「照片」。"
     },
-    "hushdrift": {
+    "stillhum": {
       "category": "健康",
       "short": "程式即時合成白噪音與助眠音效",
       "tagline": "無須任何權限要求，在裝置端即時合成無接縫的助眠聲景。",
@@ -489,7 +489,7 @@
         }
       ]
     },
-    "hushdrift": {
+    "stillhum": {
       "updated": "2026 年 12 月 10 日",
       "summary": [
         "無須任何硬體權限",
@@ -501,15 +501,15 @@
           "id": "data-collection",
           "title": "1. 本機資料儲存與零追蹤",
           "body": [
-            "HushDrift 不需要帳號、登入或網際網路連線。我們絕不嵌入任何廣告 SDK、分析追蹤器或遠端遙測，也絕不販售資料。",
-            "自訂聲景混音與睡眠計時器紀錄皆本機儲存在您 iPhone 的 SwiftData 中。快速預設集小工具狀態與 App 語言偏好嚴格留於裝置端的 Apple UserDefaults 與 HushDrift 的 App Group 容器（group.com.helpfulbench.whitenoise）。"
+            "StillHum 不需要帳號、登入或網際網路連線。我們絕不嵌入任何廣告 SDK、分析追蹤器或遠端遙測，也絕不販售資料。",
+            "自訂聲景混音與睡眠計時器紀錄皆本機儲存在您 iPhone 的 SwiftData 中。快速預設集小工具狀態與 App 語言偏好嚴格留於裝置端的 Apple UserDefaults 與 StillHum 的 App Group 容器（group.com.helpfulbench.whitenoise）。"
           ]
         },
         {
           "id": "permissions",
           "title": "2. 零硬體或追蹤權限",
           "body": [
-            "HushDrift 不會要求任何敏感硬體或個人資料權限——無須麥克風、相機、位置、聯絡人、HealthKit 或照片圖庫存取權。",
+            "StillHum 不會要求任何敏感硬體或個人資料權限——無須麥克風、相機、位置、聯絡人、HealthKit 或照片圖庫存取權。",
             "所有噪音類型（白噪音、粉紅噪音、棕噪音、綠噪音）與環境音層皆透過 AVAudioEngine 與 AVAudioSourceNode 在裝置記憶體中即時進行數學合成，並支援標準 iOS 背景音訊播放，讓您在鎖定螢幕時聲景仍持續播放。"
           ]
         },
@@ -517,7 +517,7 @@
           "id": "purchases",
           "title": "3. StoreKit 2 購買項目、備份與刪除",
           "body": [
-            "HushDrift Pro（支援 Family Sharing 的終身版或自動續訂年訂閱方案）完全由 Apple StoreKit 2 處理。除非您在續訂前至少 24 小時於 Apple ID 帳號設定中取消，否則年訂閱方案將自動續訂。",
+            "StillHum Pro（支援 Family Sharing 的終身版或自動續訂年訂閱方案）完全由 Apple StoreKit 2 處理。除非您在續訂前至少 24 小時於 Apple ID 帳號設定中取消，否則年訂閱方案將自動續訂。",
             "可選的 CSV 睡眠日誌與 JSON 混音備份透過 iOS 分享表單於本機建立。您可隨時在「設定」內刪除混音或紀錄，或透過解除安裝 App 移除。"
           ]
         },
@@ -525,7 +525,7 @@
           "id": "contact",
           "title": "4. 聯絡方式",
           "body": [
-            "對 HushDrift 的隱私權有疑問嗎？請寄信至 support@helpfulbench.com，我們將在 2 個工作天內回覆。"
+            "對 StillHum 的隱私權有疑問嗎？請寄信至 support@helpfulbench.com，我們將在 2 個工作天內回覆。"
           ]
         }
       ]
@@ -1001,19 +1001,19 @@
         }
       ]
     },
-    "hushdrift": {
+    "stillhum": {
       "intro": "協助您了解程式合成音源、多層混音、睡眠計時器、背景音訊與 Pro 版功能。",
       "groups": [
         {
           "title": "程式合成音訊與睡眠計時器",
           "items": [
             {
-              "q": "為什麼 HushDrift 完全聽不出任何循環接縫？",
-              "a": "HushDrift 並非循環播放簡短的 MP3 音檔，而是在 RAM 中即時合成白噪音、粉紅噪音、棕噪音、綠噪音，以及風扇、雨聲、海浪、機艙與心跳音效。"
+              "q": "為什麼 StillHum 完全聽不出任何循環接縫？",
+              "a": "StillHum 並非循環播放簡短的 MP3 音檔，而是在 RAM 中即時合成白噪音、粉紅噪音、棕噪音、綠噪音，以及風扇、雨聲、海浪、機艙與心跳音效。"
             },
             {
               "q": "鎖定 iPhone 螢幕後聲音還會繼續播放嗎？",
-              "a": "會。HushDrift 採用 iOS 背景音訊播放，並支援鎖定畫面媒體控制以及柔順淡出的睡眠計時器。"
+              "a": "會。StillHum 採用 iOS 背景音訊播放，並支援鎖定畫面媒體控制以及柔順淡出的睡眠計時器。"
             }
           ]
         },
@@ -1021,11 +1021,11 @@
           "title": "隱私、語言與購買項目",
           "items": [
             {
-              "q": "HushDrift 需要麥克風或任何硬體權限嗎？",
-              "a": "不需要。HushDrift 不要求任何硬體或追蹤權限，且 100% 離線運作。"
+              "q": "StillHum 需要麥克風或任何硬體權限嗎？",
+              "a": "不需要。StillHum 不要求任何硬體或追蹤權限，且 100% 離線運作。"
             },
             {
-              "q": "如何變更語言或回復 HushDrift Pro？",
+              "q": "如何變更語言或回復 StillHum Pro？",
               "a": "開啟「設定」→「語言」（系統預設值 + 23 種語言），或在購買時使用的 Apple ID 下輕點「回復購買」。"
             }
           ]

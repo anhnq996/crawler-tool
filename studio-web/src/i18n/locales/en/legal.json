@@ -55,7 +55,7 @@
       "tagline": "Shrink large iPhone videos offline with Apple AVFoundation and zero cloud uploads.",
       "description": "Compress single clips or batches locally on your iPhone, preview estimated output sizes, and save compressed copies to Photos."
     },
-    "hushdrift": {
+    "stillhum": {
       "category": "Health",
       "short": "Procedural white noise & sleep sounds",
       "tagline": "Synthesize seamless sleep soundscapes locally in real time with zero permissions required.",
@@ -489,7 +489,7 @@
         }
       ]
     },
-    "hushdrift": {
+    "stillhum": {
       "updated": "December 10, 2026",
       "summary": [
         "Zero hardware permissions needed",
@@ -501,15 +501,15 @@
           "id": "data-collection",
           "title": "1. Local data storage & zero tracking",
           "body": [
-            "HushDrift requires no account, login, or internet connection. We never embed advertising SDKs, analytics trackers, or remote telemetry, and we never sell data.",
-            "Custom soundscape mixes and sleep timer history are saved locally on your iPhone in SwiftData. Quick-preset widget state and app language preferences stay strictly on-device in Apple UserDefaults and HushDrift's App Group container (group.com.helpfulbench.whitenoise)."
+            "StillHum requires no account, login, or internet connection. We never embed advertising SDKs, analytics trackers, or remote telemetry, and we never sell data.",
+            "Custom soundscape mixes and sleep timer history are saved locally on your iPhone in SwiftData. Quick-preset widget state and app language preferences stay strictly on-device in Apple UserDefaults and StillHum's App Group container (group.com.helpfulbench.whitenoise)."
           ]
         },
         {
           "id": "permissions",
           "title": "2. Zero hardware or tracking permissions",
           "body": [
-            "HushDrift requests zero sensitive hardware or personal data permissions — no Microphone, Camera, Location, Contacts, HealthKit, or Photo Library access.",
+            "StillHum requests zero sensitive hardware or personal data permissions — no Microphone, Camera, Location, Contacts, HealthKit, or Photo Library access.",
             "All noise colors (White, Pink, Brown, Green) and ambient layers are synthesized mathematically in real time inside device memory using AVAudioEngine and AVAudioSourceNode, with standard iOS background audio playback so soundscapes keep playing with your screen locked."
           ]
         },
@@ -517,7 +517,7 @@
           "id": "purchases",
           "title": "3. StoreKit 2 purchases, backups & deletion",
           "body": [
-            "HushDrift Pro (Lifetime with Family Sharing or Annual auto-renewing subscription) is handled exclusively by Apple StoreKit 2. Annual plans renew automatically unless canceled at least 24 hours before renewal in Apple ID Account Settings.",
+            "StillHum Pro (Lifetime with Family Sharing or Annual auto-renewing subscription) is handled exclusively by Apple StoreKit 2. Annual plans renew automatically unless canceled at least 24 hours before renewal in Apple ID Account Settings.",
             "Optional CSV sleep logs and JSON mix backups are created locally via the iOS Share Sheet. Delete mixes or history anytime inside Settings or by uninstalling the app."
           ]
         },
@@ -525,7 +525,7 @@
           "id": "contact",
           "title": "4. Contact",
           "body": [
-            "Questions about HushDrift privacy? Email support@helpfulbench.com and we will respond within 2 business days."
+            "Questions about StillHum privacy? Email support@helpfulbench.com and we will respond within 2 business days."
           ]
         }
       ]
@@ -1001,19 +1001,19 @@
         }
       ]
     },
-    "hushdrift": {
+    "stillhum": {
       "intro": "Help with procedural sound generators, multi-layer mixes, sleep timers, background audio, and Pro.",
       "groups": [
         {
           "title": "Procedural Audio & Sleep Timer",
           "items": [
             {
-              "q": "Why does HushDrift have zero audible loop seams?",
-              "a": "Instead of looping short MP3 clips, HushDrift synthesizes White, Pink, Brown, Green noise, Fan, Rain, Ocean, Cabin, and Heartbeat audio live in RAM."
+              "q": "Why does StillHum have zero audible loop seams?",
+              "a": "Instead of looping short MP3 clips, StillHum synthesizes White, Pink, Brown, Green noise, Fan, Rain, Ocean, Cabin, and Heartbeat audio live in RAM."
             },
             {
               "q": "Will audio keep playing when I lock my iPhone?",
-              "a": "Yes. HushDrift uses iOS background audio and supports Lock Screen media controls along with smooth fade-out sleep timers."
+              "a": "Yes. StillHum uses iOS background audio and supports Lock Screen media controls along with smooth fade-out sleep timers."
             }
           ]
         },
@@ -1021,11 +1021,11 @@
           "title": "Privacy, Languages & Purchases",
           "items": [
             {
-              "q": "Does HushDrift require Microphone or any hardware permissions?",
-              "a": "No. HushDrift requests zero hardware or tracking permissions and works 100% offline."
+              "q": "Does StillHum require Microphone or any hardware permissions?",
+              "a": "No. StillHum requests zero hardware or tracking permissions and works 100% offline."
             },
             {
-              "q": "How do I change languages or restore HushDrift Pro?",
+              "q": "How do I change languages or restore StillHum Pro?",
               "a": "Open Settings → Language (System Default + 23 languages) or tap Restore Purchases under your purchasing Apple ID."
             }
           ]

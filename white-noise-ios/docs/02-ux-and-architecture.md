@@ -1,4 +1,4 @@
-# HushDrift — UX & Technical Architecture (`02-ux-and-architecture.md`)
+# StillHum — UX & Technical Architecture (`02-ux-and-architecture.md`)
 
 ---
 

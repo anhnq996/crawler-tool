@@ -206,8 +206,8 @@ export const LEGAL_APPS: AppInfo[] = [
     appStoreUrl: '#',
   },
   {
-    slug: 'hushdrift',
-    name: 'HushDrift',
+    slug: 'stillhum',
+    name: 'StillHum',
     category: 'Health',
     short: 'Procedural white noise & sleep sounds',
     tagline: 'Synthesize seamless sleep soundscapes locally in real time with zero permissions required.',
@@ -220,7 +220,7 @@ export const LEGAL_APPS: AppInfo[] = [
     accent: '#334155',
     accentSoft: '#E2E8F0',
     glyph: 'wave',
-    href: '/apps/hushdrift/privacy',
+    href: '/apps/stillhum/privacy',
     appStoreUrl: '#',
   },
   {
