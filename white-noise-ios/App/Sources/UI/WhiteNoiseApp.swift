@@ -170,7 +170,7 @@ private struct RootContainerView: View {
                 OnboardingFlowView()
             }
         }
-        .tint(ThemeColors.brandPrimary)
+        .tint(ThemeColors.brandTint)
         .task {
             wireEngineSessionLogging()
             await applyLaunchConfigurationIfNeeded()

@@ -6,9 +6,51 @@ public enum ThemeColors {
     public static let brandAccent = Color(red: 0.220, green: 0.741, blue: 0.973)   // #38BDF8 Moonlight Cyan
     public static let brandLavender = Color(red: 0.506, green: 0.549, blue: 0.973) // #818CF8 Soft Lavender
 
-    public static let statusActive = Color(red: 0.063, green: 0.725, blue: 0.506)  // #10B981 Sage Emerald
-    public static let statusWarning = Color(red: 0.961, green: 0.620, blue: 0.043) // #F59E0B Warm Amber
-    public static let statusDanger = Color(red: 0.937, green: 0.267, blue: 0.267)  // #EF4444 Rose Crimson
+    /// High-contrast indigo for text, icons, and tint accents on `appBackground` / `cardBackground`.
+    public static var brandTint: Color {
+        Color(uiColor: UIColor { traits in
+            let highContrast = traits.accessibilityContrast == .high || UIAccessibility.isDarkerSystemColorsEnabled
+            if traits.userInterfaceStyle == .dark {
+                return highContrast
+                    ? UIColor(red: 0.647, green: 0.706, blue: 0.988, alpha: 1.0) // #A5B4FC
+                    : UIColor(red: 0.506, green: 0.549, blue: 0.973, alpha: 1.0) // #818CF8
+            }
+            return highContrast
+                ? UIColor(red: 0.263, green: 0.220, blue: 0.792, alpha: 1.0) // #4338CA
+                : UIColor(red: 0.357, green: 0.373, blue: 0.937, alpha: 1.0) // #5B5FEF
+        })
+    }
+
+    /// Adaptive emerald for text, icons, and badges with >= 4.5:1 contrast in both Light and Dark modes.
+    public static var statusActive: Color {
+        Color(uiColor: UIColor { traits in
+            if traits.userInterfaceStyle == .dark {
+                return UIColor(red: 0.204, green: 0.827, blue: 0.600, alpha: 1.0) // #34D399
+            }
+            return UIColor(red: 0.016, green: 0.471, blue: 0.341, alpha: 1.0) // #047857
+        })
+    }
+
+    /// Rich emerald fill for solid buttons carrying white foreground labels.
+    public static let statusActiveButton = Color(red: 0.020, green: 0.588, blue: 0.412) // #059669
+
+    public static var statusWarning: Color {
+        Color(uiColor: UIColor { traits in
+            if traits.userInterfaceStyle == .dark {
+                return UIColor(red: 0.984, green: 0.749, blue: 0.141, alpha: 1.0) // #FBBF24
+            }
+            return UIColor(red: 0.706, green: 0.325, blue: 0.035, alpha: 1.0) // #B45309
+        })
+    }
+
+    public static var statusDanger: Color {
+        Color(uiColor: UIColor { traits in
+            if traits.userInterfaceStyle == .dark {
+                return UIColor(red: 0.973, green: 0.443, blue: 0.443, alpha: 1.0) // #F87171
+            }
+            return UIColor(red: 0.863, green: 0.149, blue: 0.149, alpha: 1.0) // #DC2626
+        })
+    }
 
     public static var appBackground: Color {
         Color(uiColor: UIColor { traits in
@@ -78,5 +120,25 @@ public enum ThemeColors {
 
     public static func color(for soundType: ProceduralSoundType) -> Color {
         fromHex(soundType.accentColorHex, fallback: brandPrimary)
+    }
+
+    /// Adaptive tint for text labels on `cardBackground` so light pastel sound accents stay legible in Light Mode.
+    public static func readableColor(for soundType: ProceduralSoundType) -> Color {
+        Color(uiColor: UIColor { traits in
+            if traits.userInterfaceStyle == .dark {
+                return UIColor(color(for: soundType))
+            }
+            switch soundType {
+            case .whiteNoise: return UIColor(red: 0.278, green: 0.333, blue: 0.412, alpha: 1.0) // #475569
+            case .pinkNoise: return UIColor(red: 0.745, green: 0.094, blue: 0.365, alpha: 1.0)  // #BE185D
+            case .brownNoise: return UIColor(red: 0.706, green: 0.325, blue: 0.035, alpha: 1.0) // #B45309
+            case .greenNoise: return UIColor(red: 0.016, green: 0.471, blue: 0.341, alpha: 1.0) // #047857
+            case .boxFan: return UIColor(red: 0.012, green: 0.412, blue: 0.631, alpha: 1.0)     // #0369A1
+            case .rain: return UIColor(red: 0.114, green: 0.306, blue: 0.847, alpha: 1.0)       // #1D4ED8
+            case .oceanSurf: return UIColor(red: 0.055, green: 0.455, blue: 0.565, alpha: 1.0)  // #0E7490
+            case .cabinDrone: return UIColor(red: 0.263, green: 0.220, blue: 0.792, alpha: 1.0) // #4338CA
+            case .wombHeartbeat: return UIColor(red: 0.745, green: 0.071, blue: 0.235, alpha: 1.0) // #BE123C
+            }
+        })
     }
 }

@@ -17,6 +17,7 @@ final class SoundBackupServiceTests: XCTestCase {
             completedNaturally: true,
             notes: "  @FormulaNote"
         )
+        session.notes = "  @FormulaNote"
 
         let csv = SoundBackupService.makeSleepLogCSVString(sessions: [session], locale: Locale(identifier: "en_US"))
         XCTAssertTrue(csv.hasPrefix("ID,Started At,Ended At,Mix Title,Category,Layers,Layer Summary"))

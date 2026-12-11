@@ -279,7 +279,7 @@ scheme_xml = <<~XML
         <Testables>
            <TestableReference
               skipped = "NO"
-              parallelizable = "YES">
+              parallelizable = "NO">
               <BuildableReference
                  BuildableIdentifier = "primary"
                  BlueprintIdentifier = "#{test_target.uuid}"

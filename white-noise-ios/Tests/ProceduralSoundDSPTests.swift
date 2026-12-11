@@ -1,3 +1,4 @@
+import AVFoundation
 import XCTest
 @testable import WhiteNoise
 
@@ -142,6 +143,39 @@ final class ProceduralSoundDSPTests: XCTestCase {
 
         let telemetry = controller.readTelemetry()
         XCTAssertEqual(telemetry.completedFadeStopEpoch, stopEpoch)
+    }
+
+    func testMuteAndUnmuteRampSmoothlyWithoutStepClicks() {
+        let controller = AudioRenderController()
+        var layer = SoundLayerConfig(soundType: .pinkNoise, volume: 0.9)
+        controller.updateMixer(layers: [layer], masterVolume: 0.85, isPlaying: true)
+        _ = controller.scheduleFade(from: 1.0, to: 1.0, durationSeconds: 0.0, curve: .linear, stopPlaybackAtEnd: false)
+
+        // Warm up past initial anti-click ramp
+        let warm = controller.renderOfflineStereo(frameCount: 2_048, sampleRate: 44_100.0)
+        XCTAssertGreaterThan(rms(of: Array(warm.suffix(512))), 0.02)
+
+        // Mute smoothly ramps down to silence within ~35ms (~1,550 frames @ 44.1 kHz)
+        layer.isMuted = true
+        controller.updateMixer(layers: [layer], masterVolume: 0.85, isPlaying: true)
+        let muted = controller.renderOfflineStereo(frameCount: 4_096, sampleRate: 44_100.0)
+        XCTAssertTrue(muted.allSatisfy { $0.isFinite && abs($0) <= 1.0 })
+        XCTAssertGreaterThan(rms(of: Array(muted.prefix(128))), 0.005)
+        XCTAssertLessThan(rms(of: Array(muted.suffix(512))), 0.0005)
+
+        // Unmute smoothly ramps back up
+        layer.isMuted = false
+        controller.updateMixer(layers: [layer], masterVolume: 0.85, isPlaying: true)
+        let unmuted = controller.renderOfflineStereo(frameCount: 4_096, sampleRate: 44_100.0)
+        XCTAssertTrue(unmuted.allSatisfy { $0.isFinite && abs($0) <= 1.0 })
+        XCTAssertGreaterThan(rms(of: Array(unmuted.suffix(512))), rms(of: Array(unmuted.prefix(64))) * 2.0)
+    }
+
+    func testMakeAudioSourceNodeSupportsStandardStereoFormat() throws {
+        let controller = AudioRenderController()
+        let format = try XCTUnwrap(AVAudioFormat(standardFormatWithSampleRate: 44_100.0, channels: 2))
+        let node = controller.makeAudioSourceNode(format: format)
+        XCTAssertEqual(node.outputFormat(forBus: 0).channelCount, 2)
     }
 
     private func rms(of samples: [Float]) -> Double {

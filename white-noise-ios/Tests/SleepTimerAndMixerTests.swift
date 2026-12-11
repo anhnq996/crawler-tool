@@ -99,4 +99,49 @@ final class SleepTimerAndMixerTests: XCTestCase {
         XCTAssertEqual(fetched.count, 1)
         XCTAssertTrue(fetched.first?.completedNaturally == true)
     }
+
+    func testLoadAllNightMixClearsTimerAndStopImmediatelyPreservesRemainingTime() async {
+        let suiteName = "hushdrift.tests.allnight.\(UUID().uuidString)"
+        let testDefaults = UserDefaults(suiteName: suiteName)!
+        defer { testDefaults.removePersistentDomain(forName: suiteName) }
+
+        let store = HDStoreManager(defaults: testDefaults)
+        store.applyUITestProOverride(false)
+        await store.refreshEntitlements()
+        XCTAssertFalse(store.isPro)
+
+        store.applyUITestProOverride(true)
+        await store.refreshEntitlements()
+        XCTAssertTrue(store.isPro)
+
+        let prefs = AppPreferences(defaults: testDefaults)
+        let engine = SleepAudioEngine(
+            renderController: AudioRenderController(),
+            storeManager: store,
+            preferences: prefs
+        )
+
+        engine.setSleepTimer(seconds: 600.0)
+        engine.play()
+        XCTAssertTrue(engine.isPlaying)
+        XCTAssertNotNil(engine.timerEndDate)
+
+        engine.stopImmediately(recordSession: false)
+        XCTAssertFalse(engine.isPlaying)
+        XCTAssertNil(engine.timerEndDate)
+        XCTAssertGreaterThan(engine.timerRemainingSeconds ?? 0, 590.0)
+        XCTAssertLessThanOrEqual(engine.timerRemainingSeconds ?? 0, 600.0)
+
+        let allNightMix = SavedSoundMix(
+            title: "All Night Rain",
+            category: .sleep,
+            masterVolume: 0.7,
+            defaultTimerMinutes: 0,
+            layers: [SoundLayerConfig(soundType: .rain)]
+        )
+        XCTAssertTrue(engine.loadMix(allNightMix, startPlayback: false))
+        XCTAssertNil(engine.timerTotalSeconds)
+        XCTAssertNil(engine.timerRemainingSeconds)
+        XCTAssertNil(engine.timerEndDate)
+    }
 }

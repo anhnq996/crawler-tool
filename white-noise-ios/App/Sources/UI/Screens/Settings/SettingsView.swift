@@ -62,6 +62,7 @@ public struct SettingsView: View {
                                 router.showPaywall = true
                             }
                             .buttonStyle(.borderedProminent)
+                            .fixedSize(horizontal: true, vertical: false)
                         }
                     }
 
@@ -125,7 +126,7 @@ public struct SettingsView: View {
                         )
                         HDSyncService.syncAll(engine: audioEngine, isPro: storeManager.isPro, modelContext: modelContext)
                         statusAlertMessage = inserted > 0
-                            ? L10n.tr("Loaded %lld sample sleep sessions.", locale: locale, arguments: [inserted])
+                            ? L10n.tr("Loaded %lld sample sleep sessions.", locale: locale, arguments: [Int64(inserted)])
                             : L10n.tr("Sample sleep sessions are already present.", locale: locale)
                     }
 
@@ -177,7 +178,7 @@ public struct SettingsView: View {
 
                     HStack {
                         Text(L10n.tr("Version", locale: locale))
-                            .foregroundStyle(ThemeColors.textSecondary)
+                            .foregroundStyle(ThemeColors.textPrimary)
                         Spacer()
                         Text(appVersionString)
                             .monospacedDigit()
@@ -291,7 +292,7 @@ public struct SettingsView: View {
                 statusAlertMessage = L10n.tr(
                     "Imported %lld mix(es) and %lld sleep session(s).",
                     locale: locale,
-                    arguments: [counts.mixesInserted, counts.sessionsInserted]
+                    arguments: [Int64(counts.mixesInserted), Int64(counts.sessionsInserted)]
                 )
             } catch {
                 statusAlertMessage = error.localizedDescription

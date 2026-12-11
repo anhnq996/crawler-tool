@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import os
 import StoreKit
 
 public struct HDPaywallPackage: Identifiable, Hashable, Sendable {
@@ -46,8 +47,15 @@ public final class HDStoreManager {
 
     private let defaults: UserDefaults
     private var productsByID: [String: Product] = [:]
-    private var transactionListenerTask: Task<Void, Never>?
-    private var uiTestOverrideEnabled = false
+    private let transactionListenerLock = OSAllocatedUnfairLock<Task<Void, Never>?>(initialState: nil)
+    private var uiTestOverrideState: Bool? = nil
+
+    deinit {
+        transactionListenerLock.withLock { task in
+            task?.cancel()
+            task = nil
+        }
+    }
 
     private enum Keys {
         static let cachedProStatus = "hushdrift.iap.cachedProStatus"
@@ -95,8 +103,9 @@ public final class HDStoreManager {
     }
 
     public func startListeningForTransactions() {
-        guard transactionListenerTask == nil else { return }
-        transactionListenerTask = Task { [weak self] in
+        let alreadyListening = transactionListenerLock.withLock { $0 != nil }
+        guard !alreadyListening else { return }
+        let task = Task { [weak self] in
             for await verificationResult in Transaction.updates {
                 guard let self else { return }
                 if case .verified(let transaction) = verificationResult {
@@ -105,6 +114,7 @@ public final class HDStoreManager {
                 }
             }
         }
+        transactionListenerLock.withLock { $0 = task }
     }
 
     public func loadProducts() async {
@@ -187,6 +197,12 @@ public final class HDStoreManager {
                         await refreshEntitlements()
                         return false
                     }
+                    if let expirationDate = transaction.expirationDate, expirationDate < Date() {
+                        await transaction.finish()
+                        errorMessage = L10n.tr("This purchase is no longer active.")
+                        await refreshEntitlements()
+                        return false
+                    }
                     await transaction.finish()
                     setProStatus(true)
                     return true
@@ -228,8 +244,8 @@ public final class HDStoreManager {
     }
 
     public func refreshEntitlements() async {
-        if uiTestOverrideEnabled {
-            setProStatus(true)
+        if let override = uiTestOverrideState {
+            setProStatus(override)
             return
         }
 
@@ -250,7 +266,7 @@ public final class HDStoreManager {
     }
 
     public func applyUITestProOverride(_ enabled: Bool) {
-        uiTestOverrideEnabled = enabled
+        uiTestOverrideState = enabled
         setProStatus(enabled)
     }
 

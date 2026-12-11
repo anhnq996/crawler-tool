@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 public struct SleepTimerView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(AppPreferences.self) private var preferences
@@ -74,6 +75,8 @@ public struct SleepTimerView: View {
                         Text(SleepTimeFormatting.countdownString(seconds: audioEngine.timerRemainingSeconds))
                             .font(AppTypography.timerHero)
                             .foregroundStyle(ThemeColors.textPrimary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
 
                         Text(
                             audioEngine.isFadingOut
@@ -84,7 +87,10 @@ public struct SleepTimerView: View {
                         )
                         .font(AppTypography.caption)
                         .foregroundStyle(audioEngine.isFadingOut ? ThemeColors.statusWarning : ThemeColors.textSecondary)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.center)
                     }
+                    .padding(.horizontal, 18)
                 }
 
                 HStack(spacing: 10) {
@@ -93,16 +99,25 @@ public struct SleepTimerView: View {
                         audioEngine.togglePlayPause()
                         HDSyncService.syncAll(engine: audioEngine, isPro: storeManager.isPro, modelContext: modelContext)
                     } label: {
-                        Label(
-                            audioEngine.isPlaying ? L10n.tr("Pause", locale: locale) : L10n.tr("Start Timer", locale: locale),
-                            systemImage: audioEngine.isPlaying ? "pause.fill" : "play.fill"
-                        )
+                        Label {
+                            Text(audioEngine.isPlaying ? L10n.tr("Pause", locale: locale) : L10n.tr("Start Timer", locale: locale))
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.85)
+                        } icon: {
+                            Image(systemName: audioEngine.isPlaying ? "pause.fill" : "play.fill")
+                                .contentTransition(.symbolEffect(.replace))
+                        }
                         .font(AppTypography.sectionHeader)
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 13)
-                        .background(ThemeColors.brandPrimary, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .background(
+                            audioEngine.isPlaying ? ThemeColors.statusActiveButton : ThemeColors.brandPrimary,
+                            in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        )
+                        .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: audioEngine.isPlaying)
                     }
+                    .buttonStyle(PressScaleButtonStyle())
 
                     if audioEngine.timerRemainingSeconds != nil {
                         Button {
@@ -112,11 +127,14 @@ public struct SleepTimerView: View {
                         } label: {
                             Text(L10n.tr("+15 min", locale: locale))
                                 .font(AppTypography.cardTitle)
-                                .foregroundStyle(ThemeColors.brandPrimary)
+                                .foregroundStyle(ThemeColors.brandTint)
+                                .lineLimit(1)
                                 .padding(.horizontal, 16)
                                 .padding(.vertical, 13)
                                 .background(ThemeColors.brandPrimary.opacity(0.14), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                         }
+                        .buttonStyle(PressScaleButtonStyle())
+                        .fixedSize(horizontal: true, vertical: false)
                     }
                 }
             }
@@ -129,7 +147,7 @@ public struct SleepTimerView: View {
                 Text(L10n.tr("Timer Duration", locale: locale))
                     .font(AppTypography.sectionHeader)
 
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 84), spacing: 8)], spacing: 8) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 8)], spacing: 8) {
                     ForEach(SleepTimerPreset.allCases) { preset in
                         let isSelected = isPresetSelected(preset)
                         Button {
@@ -146,7 +164,10 @@ public struct SleepTimerView: View {
                             Text(preset.localizedTitle(locale: locale))
                                 .font(AppTypography.captionBold)
                                 .foregroundStyle(isSelected ? .white : ThemeColors.textPrimary)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.78)
                                 .frame(maxWidth: .infinity)
+                                .padding(.horizontal, 6)
                                 .padding(.vertical, 10)
                                 .background(
                                     isSelected ? ThemeColors.brandPrimary : ThemeColors.elevatedSurface,
@@ -165,9 +186,10 @@ public struct SleepTimerView: View {
                             .font(AppTypography.captionBold)
                             .foregroundStyle(ThemeColors.textSecondary)
                         Spacer()
-                        Text(L10n.tr("%lld min", locale: locale, arguments: [Int(customMinutes.rounded())]))
+                        Text(L10n.tr("%lld min", locale: locale, arguments: [Int64(customMinutes.rounded())]))
                             .font(AppTypography.monoDigit)
-                            .foregroundStyle(ThemeColors.brandPrimary)
+                            .foregroundStyle(ThemeColors.brandTint)
+                            .monospacedDigit()
                     }
 
                     Slider(
@@ -203,7 +225,7 @@ public struct SleepTimerView: View {
                         Spacer()
                         Text(SleepTimeFormatting.fadeDurationLabel(seconds: preferences.defaultFadeInSeconds, locale: locale))
                             .font(AppTypography.monoDigit)
-                            .foregroundStyle(ThemeColors.brandPrimary)
+                            .foregroundStyle(ThemeColors.brandTint)
                     }
                     Slider(
                         value: prefs.defaultFadeInSeconds,
@@ -221,7 +243,7 @@ public struct SleepTimerView: View {
                         Spacer()
                         Text(SleepTimeFormatting.fadeDurationLabel(seconds: preferences.defaultFadeOutSeconds, locale: locale))
                             .font(AppTypography.monoDigit)
-                            .foregroundStyle(ThemeColors.brandPrimary)
+                            .foregroundStyle(ThemeColors.brandTint)
                     }
                     Slider(
                         value: prefs.defaultFadeOutSeconds,
@@ -231,12 +253,18 @@ public struct SleepTimerView: View {
                     .tint(ThemeColors.brandPrimary)
                 }
 
-                Picker(L10n.tr("Fade Curve", locale: locale), selection: prefs.fadeCurve) {
-                    ForEach(SleepFadeCurve.allCases) { curve in
-                        Text(curve.localizedTitle(locale: locale)).tag(curve)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(L10n.tr("Fade Curve", locale: locale))
+                        .font(AppTypography.captionBold)
+                        .foregroundStyle(ThemeColors.textSecondary)
+
+                    Picker(L10n.tr("Fade Curve", locale: locale), selection: prefs.fadeCurve) {
+                        ForEach(SleepFadeCurve.allCases) { curve in
+                            Text(curve.localizedTitle(locale: locale)).tag(curve)
+                        }
                     }
+                    .pickerStyle(.segmented)
                 }
-                .pickerStyle(.segmented)
             }
         }
     }
@@ -266,7 +294,7 @@ public struct SleepTimerView: View {
                                 Text(session.mixTitle)
                                     .font(AppTypography.cardTitle)
                                     .foregroundStyle(ThemeColors.textPrimary)
-                                    .lineLimit(1)
+                                    .lineLimit(2)
 
                                 Text(session.layerSummary.isEmpty ? session.category.localizedTitle(locale: locale) : session.layerSummary)
                                     .font(AppTypography.caption)
@@ -278,12 +306,12 @@ public struct SleepTimerView: View {
                                     .foregroundStyle(ThemeColors.textSecondary)
                             }
 
-                            Spacer()
+                            Spacer(minLength: 8)
 
-                            VStack(alignment: .trailing, spacing: 4) {
+                            VStack(alignment: .trailing, spacing: 6) {
                                 Text(session.formattedActualDuration(locale: locale))
                                     .font(AppTypography.monoDigit)
-                                    .foregroundStyle(ThemeColors.brandPrimary)
+                                    .foregroundStyle(ThemeColors.brandTint)
 
                                 Button(role: .destructive) {
                                     modelContext.delete(session)
@@ -293,10 +321,13 @@ public struct SleepTimerView: View {
                                     Image(systemName: "trash")
                                         .font(.caption)
                                         .foregroundStyle(ThemeColors.textSecondary)
+                                        .frame(width: 28, height: 28)
+                                        .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityLabel(L10n.tr("Delete sleep session", locale: locale))
                             }
+                            .fixedSize(horizontal: true, vertical: false)
                         }
                     }
                 }

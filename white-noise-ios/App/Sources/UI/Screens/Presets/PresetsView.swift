@@ -122,6 +122,7 @@ public struct PresetsView: View {
         )
         let isCurrentlyLoaded = audioEngine.activeMixID == mix.id && audioEngine.isPlaying
         let accent = ThemeColors.color(for: mix.primarySound)
+        let readableAccent = ThemeColors.readableColor(for: mix.primarySound)
 
         return CardSurface(
             padding: 15,
@@ -144,20 +145,23 @@ public struct PresetsView: View {
                             Text(mix.title)
                                 .font(AppTypography.sectionHeader)
                                 .foregroundStyle(ThemeColors.textPrimary)
-                                .lineLimit(1)
+                                .lineLimit(2)
+                                .fixedSize(horizontal: false, vertical: true)
 
                             if !isAllowed {
                                 ProBadgePill()
+                                    .fixedSize(horizontal: true, vertical: false)
                             }
                         }
 
                         Text(mix.layerSummaryText(locale: locale))
                             .font(AppTypography.captionBold)
-                            .foregroundStyle(accent)
-                            .lineLimit(1)
+                            .foregroundStyle(readableAccent)
+                            .lineLimit(2)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
 
-                    Spacer()
+                    Spacer(minLength: 4)
 
                     Button {
                         HapticEngine.selection()
@@ -167,6 +171,8 @@ public struct PresetsView: View {
                     } label: {
                         Image(systemName: mix.isFavorite ? "star.fill" : "star")
                             .foregroundStyle(mix.isFavorite ? ThemeColors.statusWarning : ThemeColors.textSecondary)
+                            .frame(width: 32, height: 32)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(
@@ -183,67 +189,85 @@ public struct PresetsView: View {
                         .lineLimit(2)
                 }
 
-                HStack(spacing: 8) {
-                    Label(mix.category.localizedTitle(locale: locale), systemImage: mix.category.sfSymbol)
+                HStack(alignment: .center, spacing: 10) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Label(mix.category.localizedTitle(locale: locale), systemImage: mix.category.sfSymbol)
+                            .font(AppTypography.badge)
+                            .foregroundStyle(ThemeColors.textSecondary)
+                            .lineLimit(1)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(ThemeColors.elevatedSurface, in: Capsule())
+
+                        Text(
+                            L10n.tr(
+                                "%lld layers · %lld min",
+                                locale: locale,
+                                arguments: [Int64(mix.layerCount), Int64(mix.defaultTimerMinutes)]
+                            )
+                        )
                         .font(AppTypography.badge)
                         .foregroundStyle(ThemeColors.textSecondary)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(ThemeColors.elevatedSurface, in: Capsule())
+                        .lineLimit(1)
+                    }
 
-                    Text(
-                        L10n.tr(
-                            "%lld layers · %lld min",
-                            locale: locale,
-                            arguments: [mix.layerCount, mix.defaultTimerMinutes]
-                        )
-                    )
-                    .font(AppTypography.badge)
-                    .foregroundStyle(ThemeColors.textSecondary)
+                    Spacer(minLength: 4)
 
-                    Spacer()
-
-                    if !mix.isBuiltInPreset {
-                        Button(role: .destructive) {
-                            HapticEngine.impact(.light)
-                            if audioEngine.activeMixID == mix.id {
-                                audioEngine.activeMixID = nil
+                    HStack(spacing: 8) {
+                        if !mix.isBuiltInPreset {
+                            Button(role: .destructive) {
+                                HapticEngine.impact(.light)
+                                if audioEngine.activeMixID == mix.id {
+                                    audioEngine.activeMixID = nil
+                                }
+                                modelContext.delete(mix)
+                                try? modelContext.save()
+                                HDSyncService.syncAll(engine: audioEngine, isPro: storeManager.isPro, modelContext: modelContext)
+                            } label: {
+                                Image(systemName: "trash")
+                                    .font(.caption)
+                                    .foregroundStyle(ThemeColors.statusDanger)
+                                    .frame(width: 32, height: 32)
+                                    .background(ThemeColors.statusDanger.opacity(0.12), in: Circle())
+                                    .contentShape(Circle())
                             }
-                            modelContext.delete(mix)
-                            try? modelContext.save()
-                            HDSyncService.syncAll(engine: audioEngine, isPro: storeManager.isPro, modelContext: modelContext)
-                        } label: {
-                            Image(systemName: "trash")
-                                .font(.caption)
-                                .foregroundStyle(ThemeColors.statusDanger)
-                                .padding(7)
-                                .background(ThemeColors.statusDanger.opacity(0.12), in: Circle())
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(L10n.tr("Delete %@", locale: locale, arguments: [mix.title]))
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(L10n.tr("Delete %@", locale: locale, arguments: [mix.title]))
-                    }
 
-                    Button {
-                        HapticEngine.impact(.medium)
-                        if audioEngine.loadMix(mix, startPlayback: true) {
-                            try? modelContext.save()
-                            HDSyncService.syncAll(engine: audioEngine, isPro: storeManager.isPro, modelContext: modelContext)
-                            router.selectedTab = .mixer
-                        } else {
-                            router.presentPaywallSafely()
+                        Button {
+                            HapticEngine.impact(.medium)
+                            if audioEngine.loadMix(mix, startPlayback: true) {
+                                try? modelContext.save()
+                                HDSyncService.syncAll(engine: audioEngine, isPro: storeManager.isPro, modelContext: modelContext)
+                                router.selectedTab = .mixer
+                            } else {
+                                router.presentPaywallSafely()
+                            }
+                        } label: {
+                            Label(
+                                isCurrentlyLoaded ? L10n.tr("Playing", locale: locale) : L10n.tr("Play Mix", locale: locale),
+                                systemImage: isCurrentlyLoaded ? "waveform" : (isAllowed ? "play.fill" : "lock.fill")
+                            )
+                            .font(AppTypography.captionBold)
+                            .foregroundStyle(isAllowed ? .white : ThemeColors.textPrimary)
+                            .lineLimit(1)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 8)
+                            .background(
+                                isCurrentlyLoaded
+                                    ? ThemeColors.statusActiveButton
+                                    : (isAllowed ? ThemeColors.brandPrimary : ThemeColors.elevatedSurface),
+                                in: Capsule()
+                            )
+                            .overlay(
+                                Capsule()
+                                    .strokeBorder(isAllowed ? .clear : ThemeColors.subtleBorder, lineWidth: 1)
+                            )
                         }
-                    } label: {
-                        Label(
-                            isCurrentlyLoaded ? L10n.tr("Playing", locale: locale) : L10n.tr("Play Mix", locale: locale),
-                            systemImage: isCurrentlyLoaded ? "waveform" : (isAllowed ? "play.fill" : "lock.fill")
-                        )
-                        .font(AppTypography.captionBold)
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 7)
-                        .background(isAllowed ? ThemeColors.brandPrimary : ThemeColors.textSecondary, in: Capsule())
+                        .buttonStyle(PressScaleButtonStyle())
+                        .fixedSize(horizontal: true, vertical: false)
                     }
-                    .buttonStyle(.plain)
                 }
             }
         }
@@ -254,7 +278,7 @@ public struct PresetsView: View {
             VStack(spacing: 10) {
                 Image(systemName: "moon.zzz")
                     .font(.largeTitle)
-                    .foregroundStyle(ThemeColors.brandPrimary)
+                    .foregroundStyle(ThemeColors.brandTint)
                 Text(L10n.tr("No Matching Presets", locale: locale))
                     .font(AppTypography.sectionHeader)
                 Text(L10n.tr("Try another category filter or save your current mixer layers as a custom preset.", locale: locale))

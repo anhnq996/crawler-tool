@@ -52,13 +52,15 @@ public final class SleepAudioEngine {
 
     public init(
         renderController: AudioRenderController = AudioRenderController(),
-        storeManager: HDStoreManager = .shared,
-        preferences: AppPreferences = .shared
+        storeManager: HDStoreManager? = nil,
+        preferences: AppPreferences? = nil
     ) {
         self.renderController = renderController
-        self.storeManager = storeManager
-        self.preferences = preferences
-        syncFromPreferences(preferences)
+        let resolvedStore = storeManager ?? .shared
+        let resolvedPrefs = preferences ?? .shared
+        self.storeManager = resolvedStore
+        self.preferences = resolvedPrefs
+        syncFromPreferences(resolvedPrefs)
         syncRenderConfiguration()
     }
 
@@ -210,6 +212,8 @@ public final class SleepAudioEngine {
         if mix.defaultTimerMinutes > 0 {
             let secs = TimeInterval(mix.defaultTimerMinutes * 60)
             setSleepTimer(seconds: secs)
+        } else {
+            setSleepTimer(seconds: nil)
         }
 
         mix.lastPlayedAt = Date()
@@ -324,6 +328,9 @@ public final class SleepAudioEngine {
             activeSessionStartDate = nil
         }
 
+        if let endDate = timerEndDate {
+            timerRemainingSeconds = max(0.0, endDate.timeIntervalSinceNow)
+        }
         isPlaying = false
         isFadingOut = false
         pendingFadeStopEpoch = 0
@@ -452,6 +459,9 @@ public final class SleepAudioEngine {
             activeSessionStartDate = nil
         }
 
+        if let endDate = timerEndDate {
+            timerRemainingSeconds = max(0.0, endDate.timeIntervalSinceNow)
+        }
         isPlaying = false
         isFadingOut = false
         pendingFadeStopEpoch = 0
@@ -601,6 +611,8 @@ public final class SleepAudioEngine {
         if let existingNode = sourceNode, let engine = audioEngine {
             engine.stop()
             engine.detach(existingNode)
+        } else {
+            audioEngine?.stop()
         }
         sourceNode = nil
         audioEngine = nil
@@ -749,9 +761,15 @@ public final class SleepAudioEngine {
             MPMediaItemPropertyTitle: activeMixTitle,
             MPMediaItemPropertyArtist: AppConstants.appName,
             MPNowPlayingInfoPropertyPlaybackRate: isPlaying ? 1.0 : 0.0,
+            MPNowPlayingInfoPropertyDefaultPlaybackRate: 1.0,
             MPNowPlayingInfoPropertyIsLiveStream: timerTotalSeconds == nil
         ]
-        if let total = timerTotalSeconds, let remaining = timerRemainingSeconds {
+        let liveRemaining: TimeInterval? = if isPlaying, let endDate = timerEndDate {
+            max(0.0, endDate.timeIntervalSinceNow)
+        } else {
+            timerRemainingSeconds
+        }
+        if let total = timerTotalSeconds, let remaining = liveRemaining {
             info[MPMediaItemPropertyPlaybackDuration] = total
             info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = max(0, total - remaining)
         }

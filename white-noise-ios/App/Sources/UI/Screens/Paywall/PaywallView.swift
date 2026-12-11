@@ -9,6 +9,7 @@ public struct PaywallView: View {
     @Environment(HDStoreManager.self) private var storeManager
     @Environment(SleepAudioEngine.self) private var audioEngine
 
+    @ScaledMetric(relativeTo: .caption) private var tierColumnWidth: CGFloat = 54
     @State private var selectedProductID: String = AppConstants.lifetimeProductID
     @State private var activeSafariURL: URL? = nil
     @State private var showPrivacySheet = false
@@ -76,7 +77,7 @@ public struct PaywallView: View {
                     .frame(width: 72, height: 72)
                 Image(systemName: "moon.stars.fill")
                     .font(.largeTitle.weight(.bold))
-                    .foregroundStyle(ThemeColors.brandPrimary)
+                    .foregroundStyle(ThemeColors.brandTint)
             }
 
             Text(L10n.tr("Pay Once. Sleep Deeper. Zero Ads.", locale: locale))
@@ -97,13 +98,17 @@ public struct PaywallView: View {
                     Text(L10n.tr("Included Features", locale: locale))
                         .font(AppTypography.cardTitle)
                         .foregroundStyle(ThemeColors.textPrimary)
-                    Spacer()
-                    HStack(spacing: 22) {
+                    Spacer(minLength: 8)
+                    HStack(spacing: 14) {
                         Text(L10n.tr("Free", locale: locale))
-                            .frame(width: 38)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.75)
+                            .frame(width: tierColumnWidth)
                         Text(L10n.tr("Pro", locale: locale))
-                            .foregroundStyle(ThemeColors.brandPrimary)
-                            .frame(width: 38)
+                            .foregroundStyle(ThemeColors.brandTint)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.75)
+                            .frame(width: tierColumnWidth)
                     }
                     .font(AppTypography.badge)
                     .foregroundStyle(ThemeColors.textSecondary)
@@ -131,14 +136,15 @@ public struct PaywallView: View {
             Text(feature)
                 .font(AppTypography.caption)
                 .foregroundStyle(ThemeColors.textPrimary)
-            Spacer()
-            HStack(spacing: 22) {
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 8)
+            HStack(spacing: 14) {
                 Image(systemName: free ? "checkmark.circle.fill" : "minus")
                     .foregroundStyle(free ? ThemeColors.statusActive : ThemeColors.textSecondary.opacity(0.45))
-                    .frame(width: 38)
+                    .frame(width: tierColumnWidth)
                 Image(systemName: pro ? "checkmark.circle.fill" : "minus")
-                    .foregroundStyle(ThemeColors.brandPrimary)
-                    .frame(width: 38)
+                    .foregroundStyle(ThemeColors.brandTint)
+                    .frame(width: tierColumnWidth)
             }
             .font(.subheadline)
         }
@@ -156,32 +162,35 @@ public struct PaywallView: View {
                     HStack(spacing: 12) {
                         Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                             .font(.title3)
-                            .foregroundStyle(isSelected ? ThemeColors.brandPrimary : ThemeColors.textSecondary)
+                            .foregroundStyle(isSelected ? ThemeColors.brandTint : ThemeColors.textSecondary)
 
                         VStack(alignment: .leading, spacing: 4) {
-                            HStack(spacing: 8) {
-                                Text(pkg.localizedTitle)
-                                    .font(AppTypography.sectionHeader)
-                                    .foregroundStyle(ThemeColors.textPrimary)
-                                if let badge = pkg.badgeText {
-                                    Text(badge)
-                                        .font(AppTypography.badge)
-                                        .padding(.horizontal, 8)
-                                        .padding(.vertical, 3)
-                                        .background(ThemeColors.brandPrimary.opacity(0.18), in: Capsule())
-                                        .foregroundStyle(ThemeColors.brandPrimary)
-                                }
+                            if let badge = pkg.badgeText {
+                                Text(badge)
+                                    .font(AppTypography.badge)
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 3)
+                                    .background(ThemeColors.brandPrimary.opacity(0.16), in: Capsule())
+                                    .foregroundStyle(ThemeColors.brandTint)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.85)
                             }
+                            Text(pkg.localizedTitle)
+                                .font(AppTypography.sectionHeader)
+                                .foregroundStyle(ThemeColors.textPrimary)
+                                .lineLimit(2)
                             Text(pkg.localizedSubtitle)
                                 .font(AppTypography.caption)
                                 .foregroundStyle(ThemeColors.textSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
 
-                        Spacer()
+                        Spacer(minLength: 8)
 
                         Text(pkg.localizedPriceString)
                             .font(.system(.title3, design: .rounded).weight(.bold))
                             .foregroundStyle(ThemeColors.textPrimary)
+                            .fixedSize(horizontal: true, vertical: false)
                     }
                     .padding(16)
                     .background(
@@ -243,6 +252,7 @@ public struct PaywallView: View {
                 .padding(.vertical, 16)
                 .background(ThemeColors.brandPrimary, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
+            .buttonStyle(PressScaleButtonStyle())
             .disabled(storeManager.isLoading)
 
             Button {
@@ -262,7 +272,7 @@ public struct PaywallView: View {
             } label: {
                 Label(L10n.tr("Restore Purchases", locale: locale), systemImage: "arrow.clockwise.circle")
                     .font(AppTypography.cardTitle)
-                    .foregroundStyle(ThemeColors.brandPrimary)
+                    .foregroundStyle(ThemeColors.brandTint)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
                     .background(ThemeColors.cardBackground, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -293,20 +303,30 @@ public struct PaywallView: View {
             .foregroundStyle(ThemeColors.textSecondary)
             .multilineTextAlignment(.center)
 
-            HStack(spacing: 16) {
-                Button(L10n.tr("Privacy Policy", locale: locale)) {
-                    showPrivacySheet = true
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 16) {
+                    legalLinksContent
                 }
-                Button(L10n.tr("Terms (EULA)", locale: locale)) {
-                    activeSafariURL = AppConstants.appleStandardEULAURL
-                }
-                Button(L10n.tr("Manage Subscriptions", locale: locale)) {
-                    openURL(AppConstants.appleSubscriptionsManageURL)
+                VStack(spacing: 8) {
+                    legalLinksContent
                 }
             }
             .font(.caption)
             .foregroundStyle(ThemeColors.textSecondary)
         }
         .padding(.top, 4)
+    }
+
+    @ViewBuilder
+    private var legalLinksContent: some View {
+        Button(L10n.tr("Privacy Policy", locale: locale)) {
+            showPrivacySheet = true
+        }
+        Button(L10n.tr("Terms (EULA)", locale: locale)) {
+            activeSafariURL = AppConstants.appleStandardEULAURL
+        }
+        Button(L10n.tr("Manage Subscriptions", locale: locale)) {
+            openURL(AppConstants.appleSubscriptionsManageURL)
+        }
     }
 }

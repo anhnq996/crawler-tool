@@ -30,16 +30,29 @@ public struct MixerView: View {
                 ThemeColors.appBackground
                     .ignoresSafeArea()
 
-                ScrollView {
-                    VStack(spacing: 18) {
-                        nowPlayingHeroCard
-                        activeLayersSection
-                        soundPaletteSection
+                ScrollViewReader { scrollProxy in
+                    ScrollView {
+                        VStack(spacing: 18) {
+                            nowPlayingHeroCard
+                            activeLayersSection
+                            soundPaletteSection
+                                .id("soundPaletteSection")
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 12)
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
+                    .scrollIndicators(.hidden)
+                    .onChange(of: stackLayerMode) { _, isAdding in
+                        guard isAdding else { return }
+                        if reduceMotion {
+                            scrollProxy.scrollTo("soundPaletteSection", anchor: .top)
+                        } else {
+                            withAnimation(.easeInOut(duration: 0.25)) {
+                                scrollProxy.scrollTo("soundPaletteSection", anchor: .top)
+                            }
+                        }
+                    }
                 }
-                .scrollIndicators(.hidden)
             }
             .navigationTitle(AppConstants.appName)
             .navigationBarTitleDisplayMode(.inline)
@@ -56,10 +69,18 @@ public struct MixerView: View {
                                 .font(AppTypography.captionBold)
                                 .monospacedDigit()
                         }
+                        .foregroundStyle(ThemeColors.brandTint)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
                         .background(ThemeColors.elevatedSurface, in: Capsule())
                     }
+                    .accessibilityLabel(
+                        L10n.tr("Sleep Timer", locale: locale) + ": " + (
+                            audioEngine.timerRemainingSeconds == nil
+                                ? L10n.tr("All Night", locale: locale)
+                                : SleepTimeFormatting.countdownString(seconds: audioEngine.timerRemainingSeconds)
+                        )
+                    )
                 }
 
                 ToolbarItem(placement: .topBarTrailing) {
@@ -114,33 +135,42 @@ public struct MixerView: View {
                                     ? L10n.tr("Synthesizing Live", locale: locale)
                                     : L10n.tr("Ready to Drift", locale: locale)))
                                 .font(AppTypography.badge)
-                                .foregroundStyle(audioEngine.isPlaying ? ThemeColors.statusActive : ThemeColors.textSecondary)
+                                .foregroundStyle(
+                                    audioEngine.isFadingOut
+                                        ? ThemeColors.statusWarning
+                                        : (audioEngine.isPlaying ? ThemeColors.statusActive : ThemeColors.textSecondary)
+                                )
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
 
-                            Spacer()
+                            Spacer(minLength: 4)
 
                             Text(
                                 L10n.tr(
                                     "%lld/%lld ch",
                                     locale: locale,
-                                    arguments: [audioEngine.layers.count, audioEngine.maxAllowedLayers]
+                                    arguments: [Int64(audioEngine.layers.count), Int64(audioEngine.maxAllowedLayers)]
                                 )
                             )
                             .font(AppTypography.badge)
-                            .foregroundStyle(ThemeColors.brandPrimary)
+                            .foregroundStyle(ThemeColors.brandTint)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 3)
                             .background(ThemeColors.brandPrimary.opacity(0.14), in: Capsule())
+                            .fixedSize(horizontal: true, vertical: false)
                         }
 
                         Text(audioEngine.activeMixTitle)
                             .font(AppTypography.screenTitle)
                             .foregroundStyle(ThemeColors.textPrimary)
                             .lineLimit(2)
+                            .fixedSize(horizontal: false, vertical: true)
 
                         Text(L10n.tr("100% procedural DSP · Zero loop seams · Offline", locale: locale))
                             .font(AppTypography.caption)
                             .foregroundStyle(ThemeColors.textSecondary)
-                            .lineLimit(1)
+                            .lineLimit(2)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
 
@@ -160,7 +190,8 @@ public struct MixerView: View {
                         Spacer()
                         Text("\(Int((audioEngine.masterVolume * 100).rounded()))%")
                             .font(AppTypography.monoDigit)
-                            .foregroundStyle(ThemeColors.brandPrimary)
+                            .foregroundStyle(ThemeColors.brandTint)
+                            .monospacedDigit()
                     }
 
                     Slider(
@@ -182,17 +213,22 @@ public struct MixerView: View {
                     } label: {
                         HStack(spacing: 8) {
                             Image(systemName: audioEngine.isPlaying ? "pause.fill" : "play.fill")
+                                .contentTransition(.symbolEffect(.replace))
                             Text(audioEngine.isPlaying ? L10n.tr("Pause", locale: locale) : L10n.tr("Play Soundscape", locale: locale))
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.85)
                         }
                         .font(AppTypography.sectionHeader)
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 14)
                         .background(
-                            audioEngine.isPlaying ? ThemeColors.statusActive : ThemeColors.brandPrimary,
+                            audioEngine.isPlaying ? ThemeColors.statusActiveButton : ThemeColors.brandPrimary,
                             in: RoundedRectangle(cornerRadius: 16, style: .continuous)
                         )
+                        .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: audioEngine.isPlaying)
                     }
+                    .buttonStyle(PressScaleButtonStyle())
 
                     if audioEngine.isPlaying {
                         Button {
@@ -204,12 +240,15 @@ public struct MixerView: View {
                                     .font(.subheadline)
                                 Text(L10n.tr("Fade Out", locale: locale))
                                     .font(AppTypography.badge)
+                                    .lineLimit(1)
                             }
                             .foregroundStyle(ThemeColors.textPrimary)
                             .padding(.horizontal, 14)
                             .padding(.vertical, 9)
                             .background(ThemeColors.elevatedSurface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            .opacity(audioEngine.isFadingOut ? 0.55 : 1.0)
                         }
+                        .buttonStyle(PressScaleButtonStyle())
                         .disabled(audioEngine.isFadingOut)
                     }
                 }
@@ -239,7 +278,7 @@ public struct MixerView: View {
                                 systemImage: stackLayerMode ? "checkmark.circle.fill" : "plus.circle.fill"
                             )
                             .font(AppTypography.captionBold)
-                            .foregroundStyle(ThemeColors.brandPrimary)
+                            .foregroundStyle(ThemeColors.brandTint)
                         }
                     }
                 } else {
@@ -252,7 +291,7 @@ public struct MixerView: View {
                             Text(L10n.tr("Mix Up to 6 Layers", locale: locale))
                         }
                         .font(AppTypography.captionBold)
-                        .foregroundStyle(ThemeColors.brandPrimary)
+                        .foregroundStyle(ThemeColors.brandTint)
                     }
                 }
             }
@@ -309,18 +348,33 @@ public struct MixerView: View {
 
     private var soundPaletteSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text(L10n.tr("Procedural Generators", locale: locale))
-                    .font(AppTypography.sectionHeader)
-                    .foregroundStyle(ThemeColors.textPrimary)
-                Spacer()
-                Text(
-                    storeManager.isPro
-                        ? L10n.tr("Tap to layer (up to 6)", locale: locale)
-                        : L10n.tr("Tap to switch sound", locale: locale)
-                )
-                .font(AppTypography.caption)
-                .foregroundStyle(ThemeColors.textSecondary)
+            ViewThatFits(in: .horizontal) {
+                HStack {
+                    Text(L10n.tr("Procedural Generators", locale: locale))
+                        .font(AppTypography.sectionHeader)
+                        .foregroundStyle(ThemeColors.textPrimary)
+                    Spacer(minLength: 8)
+                    Text(
+                        storeManager.isPro
+                            ? L10n.tr("Tap to layer (up to 6)", locale: locale)
+                            : L10n.tr("Tap to switch sound", locale: locale)
+                    )
+                    .font(AppTypography.caption)
+                    .foregroundStyle(ThemeColors.textSecondary)
+                }
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(L10n.tr("Procedural Generators", locale: locale))
+                        .font(AppTypography.sectionHeader)
+                        .foregroundStyle(ThemeColors.textPrimary)
+                    Text(
+                        storeManager.isPro
+                            ? L10n.tr("Tap to layer (up to 6)", locale: locale)
+                            : L10n.tr("Tap to switch sound", locale: locale)
+                    )
+                    .font(AppTypography.caption)
+                    .foregroundStyle(ThemeColors.textSecondary)
+                }
             }
 
             ScrollView(.horizontal, showsIndicators: false) {
@@ -370,6 +424,15 @@ public struct MixerView: View {
                                         .foregroundStyle(tint)
                                         .padding(6)
                                         .background(tint.opacity(0.15), in: Circle())
+                                } else if storeManager.isPro {
+                                    Image(systemName: "plus")
+                                        .font(.caption.weight(.semibold))
+                                        .foregroundStyle(stackLayerMode ? ThemeColors.brandTint : ThemeColors.textSecondary)
+                                        .padding(6)
+                                        .background(
+                                            (stackLayerMode ? ThemeColors.brandPrimary.opacity(0.14) : ThemeColors.elevatedSurface),
+                                            in: Circle()
+                                        )
                                 }
                             }
 
@@ -377,16 +440,19 @@ public struct MixerView: View {
                                 Text(sound.localizedTitle(locale: locale))
                                     .font(AppTypography.cardTitle)
                                     .foregroundStyle(ThemeColors.textPrimary)
-                                    .lineLimit(1)
+                                    .lineLimit(2)
+                                    .minimumScaleFactor(0.85)
+                                    .fixedSize(horizontal: false, vertical: true)
 
                                 Text(sound.spectralTag(locale: locale))
                                     .font(AppTypography.badge)
                                     .foregroundStyle(ThemeColors.textSecondary)
-                                    .lineLimit(1)
+                                    .lineLimit(2)
+                                    .minimumScaleFactor(0.85)
                             }
                         }
                         .padding(12)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                         .background(
                             RoundedRectangle(cornerRadius: 16, style: .continuous)
                                 .fill(isActive ? tint.opacity(0.10) : ThemeColors.cardBackground)
@@ -395,8 +461,9 @@ public struct MixerView: View {
                             RoundedRectangle(cornerRadius: 16, style: .continuous)
                                 .strokeBorder(isActive ? tint : ThemeColors.subtleBorder, lineWidth: isActive ? 1.5 : 1)
                         )
+                        .animation(reduceMotion ? nil : .easeInOut(duration: 0.18), value: isActive)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(PressScaleButtonStyle())
                 }
             }
         }
@@ -479,6 +546,8 @@ private struct DriftSanctuaryOrb: View {
 }
 
 private struct ActiveLayerCard: View {
+    @ScaledMetric(relativeTo: .subheadline) private var percentColumnWidth: CGFloat = 48
+
     let layer: SoundLayerConfig
     let canRemove: Bool
     let isEQExpanded: Bool
@@ -497,50 +566,57 @@ private struct ActiveLayerCard: View {
 
         CardSurface(padding: 14, cornerRadius: 18) {
             VStack(spacing: 10) {
-                HStack(spacing: 10) {
+                HStack(spacing: 8) {
                     Image(systemName: layer.soundType.sfSymbol)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(tint)
-                        .frame(width: 30, height: 30)
+                        .frame(width: 32, height: 32)
                         .background(tint.opacity(0.14), in: Circle())
 
                     VStack(alignment: .leading, spacing: 2) {
                         Text(layer.soundType.localizedTitle(locale: locale))
                             .font(AppTypography.cardTitle)
                             .foregroundStyle(layer.isMuted ? ThemeColors.textSecondary : ThemeColors.textPrimary)
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.85)
                         Text(layer.soundType.spectralTag(locale: locale))
                             .font(AppTypography.badge)
                             .foregroundStyle(ThemeColors.textSecondary)
+                            .lineLimit(1)
                     }
+                    .layoutPriority(1)
 
-                    Spacer()
+                    Spacer(minLength: 4)
 
                     Button(action: onToggleEQ) {
                         HStack(spacing: 4) {
                             Image(systemName: "slider.horizontal.3")
                             Text(L10n.tr("EQ", locale: locale))
+                                .lineLimit(1)
                             if !isPro {
                                 Image(systemName: "lock.fill")
                                     .font(.caption2)
                             }
                         }
                         .font(AppTypography.badge)
-                        .foregroundStyle(isEQExpanded ? .white : ThemeColors.brandPrimary)
+                        .foregroundStyle(isEQExpanded ? .white : ThemeColors.brandTint)
                         .padding(.horizontal, 9)
-                        .padding(.vertical, 5)
+                        .padding(.vertical, 6)
                         .background(
                             isEQExpanded ? ThemeColors.brandPrimary : ThemeColors.brandPrimary.opacity(0.14),
                             in: Capsule()
                         )
                     }
                     .buttonStyle(.plain)
+                    .fixedSize(horizontal: true, vertical: false)
 
                     Button(action: onToggleMute) {
                         Image(systemName: layer.isMuted ? "speaker.slash.fill" : "speaker.wave.1.fill")
                             .font(.subheadline)
                             .foregroundStyle(layer.isMuted ? ThemeColors.statusWarning : ThemeColors.textSecondary)
-                            .padding(7)
+                            .frame(width: 32, height: 32)
                             .background(ThemeColors.elevatedSurface, in: Circle())
+                            .contentShape(Circle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(
@@ -554,8 +630,9 @@ private struct ActiveLayerCard: View {
                             Image(systemName: "xmark")
                                 .font(.caption.weight(.bold))
                                 .foregroundStyle(ThemeColors.textSecondary)
-                                .padding(7)
+                                .frame(width: 32, height: 32)
                                 .background(ThemeColors.elevatedSurface, in: Circle())
+                                .contentShape(Circle())
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel(
@@ -578,7 +655,8 @@ private struct ActiveLayerCard: View {
                     Text("\(Int((layer.volume * 100).rounded()))%")
                         .font(AppTypography.monoDigit)
                         .foregroundStyle(ThemeColors.textSecondary)
-                        .frame(width: 44, alignment: .trailing)
+                        .monospacedDigit()
+                        .frame(minWidth: percentColumnWidth, alignment: .trailing)
                 }
 
                 if isEQExpanded && isPro {
@@ -630,15 +708,17 @@ private struct ActiveLayerCard: View {
     }
 
     private func eqBandSlider(label: String, value: Double, onChange: @escaping (Double) -> Void) -> some View {
-        VStack(spacing: 2) {
+        let displayValue = abs(value) < 0.05 ? 0.0 : value
+        return VStack(spacing: 2) {
             HStack {
                 Text(label)
                     .font(AppTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
                 Spacer()
-                Text(String(format: "%+.1f dB", locale: locale, value))
+                Text(String(format: "%+.1f dB", locale: locale, displayValue))
                     .font(AppTypography.monoDigit)
-                    .foregroundStyle(ThemeColors.brandPrimary)
+                    .foregroundStyle(ThemeColors.brandTint)
+                    .monospacedDigit()
             }
             Slider(
                 value: Binding(get: { value }, set: { onChange($0) }),

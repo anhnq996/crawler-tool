@@ -140,12 +140,13 @@ public struct LanguagePickerView: View {
                 if isSelected {
                     Image(systemName: "checkmark.circle.fill")
                         .font(.title3)
-                        .foregroundStyle(ThemeColors.brandPrimary)
+                        .foregroundStyle(ThemeColors.brandTint)
                 }
             }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .listRowBackground(ThemeColors.cardBackground)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? [.isSelected] : [])
     }

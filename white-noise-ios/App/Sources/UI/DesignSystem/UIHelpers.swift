@@ -77,6 +77,12 @@ public struct ShareSheet: UIViewControllerRepresentable {
         let controller = UIActivityViewController(activityItems: items, applicationActivities: nil)
         if let popover = controller.popoverPresentationController {
             popover.permittedArrowDirections = []
+            if popover.sourceView == nil,
+               let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+               let rootView = windowScene.windows.first(where: \.isKeyWindow)?.rootViewController?.view {
+                popover.sourceView = rootView
+                popover.sourceRect = CGRect(x: rootView.bounds.midX, y: rootView.bounds.midY, width: 0, height: 0)
+            }
         }
         return controller
     }
@@ -132,7 +138,20 @@ public enum SleepTimeFormatting {
         if rounded == 0 {
             return L10n.tr("Instant", locale: locale)
         }
-        return L10n.tr("%lld s", locale: locale, arguments: [rounded])
+        return L10n.tr("%lld s", locale: locale, arguments: [Int64(rounded)])
+    }
+}
+
+public struct PressScaleButtonStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    public init() {}
+
+    public func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.97 : 1.0)
+            .opacity(configuration.isPressed ? 0.92 : 1.0)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.14), value: configuration.isPressed)
     }
 }
 

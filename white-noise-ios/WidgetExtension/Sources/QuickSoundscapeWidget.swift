@@ -28,9 +28,30 @@ public struct QuickSoundscapeTimelineProvider: TimelineProvider {
     public func getTimeline(in context: Context, completion: @escaping (Timeline<QuickSoundscapeTimelineEntry>) -> Void) {
         let loaded = WidgetSnapshotStore.load() ?? .empty(locale: L10n.activeLocale)
         let now = Date()
-        let entry = QuickSoundscapeTimelineEntry(date: now, snapshot: loaded)
-        let nextRefresh = Calendar.current.date(byAdding: .minute, value: 15, to: now) ?? now.addingTimeInterval(900)
-        completion(Timeline(entries: [entry], policy: .after(nextRefresh)))
+        var entries = [QuickSoundscapeTimelineEntry(date: now, snapshot: loaded)]
+        var nextRefresh = Calendar.current.date(byAdding: .minute, value: 15, to: now) ?? now.addingTimeInterval(900)
+
+        if loaded.isPlaying, let endDate = loaded.timerEndDate, endDate > now {
+            let standbySnapshot = WidgetSnapshot(
+                isPlaying: false,
+                activeMixTitle: loaded.activeMixTitle,
+                activeLayers: loaded.activeLayers,
+                timerRemainingSeconds: loaded.timerTotalSeconds,
+                timerTotalSeconds: loaded.timerTotalSeconds,
+                timerEndDate: nil,
+                quickPresets: loaded.quickPresets,
+                savedMixCount: loaded.savedMixCount,
+                totalSleepMinutesThisWeek: loaded.totalSleepMinutesThisWeek,
+                isPro: loaded.isPro,
+                updatedAt: endDate
+            )
+            entries.append(QuickSoundscapeTimelineEntry(date: endDate, snapshot: standbySnapshot))
+            if endDate < nextRefresh {
+                nextRefresh = endDate.addingTimeInterval(1)
+            }
+        }
+
+        completion(Timeline(entries: entries, policy: .after(nextRefresh)))
     }
 }
 
@@ -81,7 +102,7 @@ private struct QuickSoundscapeWidgetEntryView: View {
                 accessoryCircularView
             case .accessoryRectangular:
                 accessoryRectangularView
-            @unknown default:
+            default:
                 smallView
             }
         }
@@ -281,7 +302,12 @@ private struct QuickSoundscapeWidgetEntryView: View {
         ZStack {
             AccessoryWidgetBackground()
             if snapshot.isPro {
-                if snapshot.isPlaying, let remaining = snapshot.timerRemainingSeconds {
+                let liveRemaining: TimeInterval? = if snapshot.isPlaying, let endDate = snapshot.timerEndDate, endDate > entry.date {
+                    endDate.timeIntervalSince(entry.date)
+                } else {
+                    snapshot.timerRemainingSeconds
+                }
+                if snapshot.isPlaying, let remaining = liveRemaining {
                     VStack(spacing: 0) {
                         Text("\(max(1, Int((remaining / 60.0).rounded())))")
                             .font(.callout.weight(.bold))

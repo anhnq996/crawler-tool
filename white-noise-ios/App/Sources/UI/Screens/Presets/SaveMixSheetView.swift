@@ -45,7 +45,9 @@ public struct SaveMixSheetView: View {
 
                 Section(L10n.tr("Mix Details", locale: locale)) {
                     TextField(L10n.tr("Mix Name (e.g. Cozy Rain & Fan)", locale: locale), text: $title)
+                        .submitLabel(.done)
                     TextField(L10n.tr("Optional note", locale: locale), text: $subtitle)
+                        .submitLabel(.done)
 
                     Picker(L10n.tr("Category", locale: locale), selection: $category) {
                         ForEach(PresetCategory.allCases) { item in
@@ -54,7 +56,7 @@ public struct SaveMixSheetView: View {
                     }
 
                     Stepper(
-                        L10n.tr("Default Timer: %lld min", locale: locale, arguments: [defaultTimerMinutes]),
+                        L10n.tr("Default Timer: %lld min", locale: locale, arguments: [Int64(defaultTimerMinutes)]),
                         value: $defaultTimerMinutes,
                         in: 5...480,
                         step: 5
@@ -63,7 +65,7 @@ public struct SaveMixSheetView: View {
                     Toggle(L10n.tr("Pin to Favorites", locale: locale), isOn: $markFavorite)
                 }
 
-                Section(L10n.tr("Active Channels (%lld)", locale: locale, arguments: [audioEngine.layers.count])) {
+                Section(L10n.tr("Active Channels (%lld)", locale: locale, arguments: [Int64(audioEngine.layers.count)])) {
                     ForEach(audioEngine.layers) { layer in
                         HStack {
                             Label(layer.soundType.localizedTitle(locale: locale), systemImage: layer.soundType.sfSymbol)
@@ -75,6 +77,7 @@ public struct SaveMixSheetView: View {
                     }
                 }
             }
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle(L10n.tr("Save Custom Mix", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

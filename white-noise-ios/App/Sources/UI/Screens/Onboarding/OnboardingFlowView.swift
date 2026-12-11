@@ -30,7 +30,7 @@ public struct OnboardingFlowView: View {
                         }
                     }
                     .font(AppTypography.cardTitle)
-                    .foregroundStyle(ThemeColors.brandPrimary)
+                    .foregroundStyle(ThemeColors.brandTint)
                     .disabled(isStarting)
                 }
                 .padding(.horizontal, 24)
@@ -42,6 +42,7 @@ public struct OnboardingFlowView: View {
                     reliabilityPage.tag(2)
                 }
                 .tabViewStyle(.page(indexDisplayMode: .always))
+                .indexViewStyle(.page(backgroundDisplayMode: .always))
 
                 VStack(spacing: 12) {
                     if currentPage < 2 {
@@ -70,12 +71,19 @@ public struct OnboardingFlowView: View {
                                 await completeOnboarding(startPlayback: true)
                             }
                         } label: {
-                            Label(L10n.tr("Start Playing Pink Noise", locale: locale), systemImage: "play.fill")
-                                .font(AppTypography.sectionHeader)
-                                .foregroundStyle(.white)
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 16)
-                                .background(ThemeColors.brandPrimary, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            HStack(spacing: 8) {
+                                if isStarting {
+                                    ProgressView()
+                                        .tint(.white)
+                                } else {
+                                    Label(L10n.tr("Start Playing Pink Noise", locale: locale), systemImage: "play.fill")
+                                }
+                            }
+                            .font(AppTypography.sectionHeader)
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 16)
+                            .background(ThemeColors.brandPrimary, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                         }
                         .disabled(isStarting)
 
@@ -106,105 +114,115 @@ public struct OnboardingFlowView: View {
     }
 
     private var welcomePage: some View {
-        VStack(spacing: 24) {
-            Spacer()
-            ZStack {
-                Circle()
-                    .fill(ThemeColors.brandPrimary.opacity(0.18))
-                    .frame(width: 120, height: 120)
-                Image(systemName: "moon.stars.fill")
-                    .font(.largeTitle.weight(.semibold))
-                    .imageScale(.large)
-                    .foregroundStyle(ThemeColors.brandPrimary)
-            }
+        ScrollView {
+            VStack(spacing: 24) {
+                ZStack {
+                    Circle()
+                        .fill(ThemeColors.brandPrimary.opacity(0.18))
+                        .frame(width: 120, height: 120)
+                    Image(systemName: "moon.stars.fill")
+                        .font(.largeTitle.weight(.semibold))
+                        .imageScale(.large)
+                        .foregroundStyle(ThemeColors.brandTint)
+                }
 
-            VStack(spacing: 12) {
-                Text(L10n.tr("Pure Procedural Sleep Audio. Zero Loops.", locale: locale))
-                    .font(.system(.title, design: .rounded).weight(.bold))
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(ThemeColors.textPrimary)
+                VStack(spacing: 12) {
+                    Text(L10n.tr("Pure Procedural Sleep Audio. Zero Loops.", locale: locale))
+                        .font(.system(.title, design: .rounded).weight(.bold))
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(ThemeColors.textPrimary)
 
-                Text(L10n.tr("HushDrift synthesizes White, Pink, Brown, Green, Fan, Rain, Surf, Cabin, and Womb audio in real time via AVAudioEngine — zero audio gaps, zero ads, and zero servers.", locale: locale))
-                    .font(AppTypography.body)
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(ThemeColors.textSecondary)
-                    .padding(.horizontal, 8)
+                    Text(L10n.tr("HushDrift synthesizes White, Pink, Brown, Green, Fan, Rain, Surf, Cabin, and Womb audio in real time via AVAudioEngine — zero audio gaps, zero ads, and zero servers.", locale: locale))
+                        .font(AppTypography.body)
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(ThemeColors.textSecondary)
+                        .padding(.horizontal, 8)
+                }
             }
-            Spacer()
+            .padding(24)
+            .frame(maxWidth: .infinity)
+            .containerRelativeFrame(.vertical, alignment: .center)
         }
-        .padding(24)
+        .scrollIndicators(.hidden)
     }
 
     private var featuresPage: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            Spacer()
-            Text(L10n.tr("Designed for Deep Sleep & Fair Pricing", locale: locale))
-                .font(.system(.title2, design: .rounded).weight(.bold))
-                .foregroundStyle(ThemeColors.textPrimary)
-
-            onboardingRow(
-                icon: "waveform.path",
-                color: ThemeColors.statusActive,
-                title: L10n.tr("Free Generator + Full Timer Forever", locale: locale),
-                detail: L10n.tr("Play any of the 9 real-time procedural generators with smooth fade-in/fade-out sleep timer and 0 ads forever.", locale: locale)
-            )
-            onboardingRow(
-                icon: "slider.horizontal.3",
-                color: ThemeColors.brandPrimary,
-                title: L10n.tr("6-Layer Mixer & Biquad Tone EQ", locale: locale),
-                detail: L10n.tr("Upgrade once to blend up to 6 simultaneous channels with per-layer volume, 3-band EQ, and Baby & Tinnitus presets.", locale: locale)
-            )
-            onboardingRow(
-                icon: "checkmark.seal.fill",
-                color: ThemeColors.statusWarning,
-                title: L10n.tr("Pay Once. Never Lose Your Unlock.", locale: locale),
-                detail: L10n.tr(
-                    "Optional %@ Lifetime unlock (or %@/yr) verified natively via StoreKit 2 with zero server license checks.",
-                    locale: locale,
-                    arguments: [storeManager.lifetimePriceDisplay, storeManager.annualPriceDisplay]
-                )
-            )
-            Spacer()
-        }
-        .padding(24)
-    }
-
-    private var reliabilityPage: some View {
-        VStack(spacing: 22) {
-            Spacer()
-            ZStack {
-                Circle()
-                    .fill(ThemeColors.statusActive.opacity(0.16))
-                    .frame(width: 112, height: 112)
-                Image(systemName: "airplane.circle.fill")
-                    .font(.largeTitle.weight(.semibold))
-                    .imageScale(.large)
-                    .foregroundStyle(ThemeColors.statusActive)
-            }
-
-            VStack(spacing: 12) {
-                Text(L10n.tr("100% Offline & Bedside Reliable", locale: locale))
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text(L10n.tr("Designed for Deep Sleep & Fair Pricing", locale: locale))
                     .font(.system(.title2, design: .rounded).weight(.bold))
                     .foregroundStyle(ThemeColors.textPrimary)
 
-                Text(L10n.tr("Runs through the night in the background with Lock Screen controls, automatic headphone-unplug pause, and instant startup on flights or off-grid trips.", locale: locale))
-                    .font(AppTypography.body)
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(ThemeColors.textSecondary)
+                onboardingRow(
+                    icon: "waveform.path",
+                    color: ThemeColors.statusActive,
+                    title: L10n.tr("Free Generator + Full Timer Forever", locale: locale),
+                    detail: L10n.tr("Play any of the 9 real-time procedural generators with smooth fade-in/fade-out sleep timer and 0 ads forever.", locale: locale)
+                )
+                onboardingRow(
+                    icon: "slider.horizontal.3",
+                    color: ThemeColors.brandTint,
+                    title: L10n.tr("6-Layer Mixer & Biquad Tone EQ", locale: locale),
+                    detail: L10n.tr("Upgrade once to blend up to 6 simultaneous channels with per-layer volume, 3-band EQ, and Baby & Tinnitus presets.", locale: locale)
+                )
+                onboardingRow(
+                    icon: "checkmark.seal.fill",
+                    color: ThemeColors.statusWarning,
+                    title: L10n.tr("Pay Once. Never Lose Your Unlock.", locale: locale),
+                    detail: L10n.tr(
+                        "Optional %@ Lifetime unlock (or %@/yr) verified natively via StoreKit 2 with zero server license checks.",
+                        locale: locale,
+                        arguments: [storeManager.lifetimePriceDisplay, storeManager.annualPriceDisplay]
+                    )
+                )
             }
+            .padding(24)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .containerRelativeFrame(.vertical, alignment: .center)
+        }
+        .scrollIndicators(.hidden)
+    }
 
-            CardSurface {
-                HStack(spacing: 12) {
-                    Image(systemName: "lock.shield.fill")
-                        .foregroundStyle(ThemeColors.brandPrimary)
-                    Text(L10n.tr("Zero account sign-in, zero tracking SDKs, and full local JSON backup for your custom sound mixes.", locale: locale))
-                        .font(AppTypography.caption)
+    private var reliabilityPage: some View {
+        ScrollView {
+            VStack(spacing: 22) {
+                ZStack {
+                    Circle()
+                        .fill(ThemeColors.statusActive.opacity(0.16))
+                        .frame(width: 112, height: 112)
+                    Image(systemName: "airplane.circle.fill")
+                        .font(.largeTitle.weight(.semibold))
+                        .imageScale(.large)
+                        .foregroundStyle(ThemeColors.statusActive)
+                }
+
+                VStack(spacing: 12) {
+                    Text(L10n.tr("100% Offline & Bedside Reliable", locale: locale))
+                        .font(.system(.title2, design: .rounded).weight(.bold))
+                        .foregroundStyle(ThemeColors.textPrimary)
+                        .multilineTextAlignment(.center)
+
+                    Text(L10n.tr("Runs through the night in the background with Lock Screen controls, automatic headphone-unplug pause, and instant startup on flights or off-grid trips.", locale: locale))
+                        .font(AppTypography.body)
+                        .multilineTextAlignment(.center)
                         .foregroundStyle(ThemeColors.textSecondary)
                 }
+
+                CardSurface {
+                    HStack(spacing: 12) {
+                        Image(systemName: "lock.shield.fill")
+                            .foregroundStyle(ThemeColors.brandTint)
+                        Text(L10n.tr("Zero account sign-in, zero tracking SDKs, and full local JSON backup for your custom sound mixes.", locale: locale))
+                            .font(AppTypography.caption)
+                            .foregroundStyle(ThemeColors.textSecondary)
+                    }
+                }
             }
-            Spacer()
+            .padding(24)
+            .frame(maxWidth: .infinity)
+            .containerRelativeFrame(.vertical, alignment: .center)
         }
-        .padding(24)
+        .scrollIndicators(.hidden)
     }
 
     private func onboardingRow(icon: String, color: Color, title: String, detail: String) -> some View {

@@ -1,5 +1,6 @@
 import AVFoundation
 import Foundation
+import os
 
 // MARK: - Zero-Allocation Fixed 6-Slot Container (Real-Time Audio Thread Safe)
 
@@ -370,10 +371,12 @@ public struct ProceduralGeneratorState: Sendable {
     private var eqMidStateR = BiquadState()
     private var eqHighStateR = BiquadState()
 
-    // Click-free slot ramp
+    // Click-free slot ramp & gain smoothing
     public var slotID: UUID = UUID()
     private var antiClickRampSamplesRemaining: Int = 0
     private var antiClickRampTotal: Int = 1
+    private var smoothedLayerGain: Double = 0.0
+    private var hasInitializedLayerGain: Bool = false
 
     public init(slotIndex: Int) {
         let baseSeed = UInt64(0x6A09_E667_F3BC_C909) &+ UInt64(slotIndex + 1) &* 0x9E37_79B9_7F4A_7C15
@@ -410,6 +413,8 @@ public struct ProceduralGeneratorState: Sendable {
         surfToneR = 0.0
         cabinLPL.reset()
         cabinLPR.reset()
+        heartBeatClock = 0.0
+        heartPhase = 0.0
         wombLPL.reset()
         wombLPR.reset()
         eqLowStateL.reset()
@@ -422,18 +427,37 @@ public struct ProceduralGeneratorState: Sendable {
         let ramp = max(64, Int((0.015 * max(8_000.0, sampleRate)).rounded()))
         antiClickRampTotal = ramp
         antiClickRampSamplesRemaining = ramp
+        smoothedLayerGain = 0.0
+        hasInitializedLayerGain = false
         ensureVoiceCoefficients(sampleRate: sampleRate)
+    }
+
+    @inline(__always)
+    public mutating func stepLayerGain(targetGain: Double, smoothingAlpha: Double) -> Double {
+        let clamped = min(1.0, max(0.0, targetGain))
+        if !hasInitializedLayerGain {
+            smoothedLayerGain = clamped
+            hasInitializedLayerGain = true
+            return clamped
+        }
+        smoothedLayerGain += smoothingAlpha * (clamped - smoothedLayerGain)
+        if abs(clamped - smoothedLayerGain) < 1e-6 {
+            smoothedLayerGain = clamped
+        }
+        return smoothedLayerGain
     }
 
     public mutating func updateEQ(lowDB: Double, midDB: Double, highDB: Double, sampleRate: Double) {
         let sr = max(8_000.0, sampleRate)
-        if abs(sr - cachedSampleRate) > 1.0 {
+        let srChanged = abs(sr - cachedSampleRate) > 1.0
+        if srChanged {
             ensureVoiceCoefficients(sampleRate: sr)
         }
         let eqChanged = abs(lowDB - eqLowGainDB) >= 0.05
             || abs(midDB - eqMidGainDB) >= 0.05
             || abs(highDB - eqHighGainDB) >= 0.05
-        if eqChanged || abs(sr - cachedSampleRate) > 1.0 {
+        if eqChanged || srChanged {
+            let wasActive = eqActive
             eqLowGainDB = lowDB
             eqMidGainDB = midDB
             eqHighGainDB = highDB
@@ -441,6 +465,14 @@ public struct ProceduralGeneratorState: Sendable {
             eqMidCoeff = BiquadFilterCoefficients.peakingEQ(sampleRate: sr, frequency: AppConstants.midEQFrequencyHz, gainDB: midDB, q: 0.9)
             eqHighCoeff = BiquadFilterCoefficients.highShelf(sampleRate: sr, frequency: AppConstants.highEQFrequencyHz, gainDB: highDB)
             eqActive = abs(lowDB) >= 0.05 || abs(midDB) >= 0.05 || abs(highDB) >= 0.05
+            if wasActive && !eqActive {
+                eqLowStateL.reset()
+                eqMidStateL.reset()
+                eqHighStateL.reset()
+                eqLowStateR.reset()
+                eqMidStateR.reset()
+                eqHighStateR.reset()
+            }
         }
     }
 
@@ -710,6 +742,10 @@ private struct AudioThreadDSPBank: Sendable {
     var fadeCurve: SleepFadeCurve = .smoothCosine
     var stopAtEndOfFade: Bool = false
     var currentEnvelopeGain: Double = 0.0
+    var lastControlSnapshot = RenderControlSnapshot()
+    var smoothedMasterVolume: Double = 0.75
+    var hasInitializedMasterVolume: Bool = false
+    var wasActiveLastBuffer: Bool = false
 
     init() {
         channels.s0 = ProceduralGeneratorState(slotIndex: 0)
@@ -721,15 +757,12 @@ private struct AudioThreadDSPBank: Sendable {
     }
 }
 
-/// Thread-safe bridge between `@MainActor` `SleepAudioEngine` and the real-time `AVAudioSourceNode` render thread.
-/// Never dispatches to `@MainActor` or allocates Swift objects inside `renderFrames(...)`.
-public final class AudioRenderController: @unchecked Sendable {
-    private let controlLock = NSLock()
-    private let dspLock = NSLock()
-
-    private var controlSnapshot = RenderControlSnapshot()
-    private var telemetry = RenderTelemetry()
-    private var dspBank = AudioThreadDSPBank()
+/// Thread-safe, zero-allocation bridge between `@MainActor` `SleepAudioEngine` and the real-time `AVAudioSourceNode` render thread.
+/// Never dispatches to `@MainActor`, allocates Swift objects, or blocks on `NSLock` inside `AVAudioSourceNode` callbacks.
+public final class AudioRenderController: Sendable {
+    private let controlLock = OSAllocatedUnfairLock(initialState: RenderControlSnapshot())
+    private let telemetryLock = OSAllocatedUnfairLock(initialState: RenderTelemetry())
+    private let dspLock = OSAllocatedUnfairLock(initialState: AudioThreadDSPBank())
 
     public init() {}
 
@@ -739,11 +772,13 @@ public final class AudioRenderController: @unchecked Sendable {
             fixed[idx] = RenderLayerControl(from: layer)
         }
 
-        controlLock.lock()
-        controlSnapshot.layers = fixed
-        controlSnapshot.masterVolume = min(1.0, max(0.0, masterVolume))
-        controlSnapshot.isPlaying = isPlaying
-        controlLock.unlock()
+        let fixedSnapshot = fixed
+        let clampedMaster = min(1.0, max(0.0, masterVolume))
+        controlLock.withLock { snapshot in
+            snapshot.layers = fixedSnapshot
+            snapshot.masterVolume = clampedMaster
+            snapshot.isPlaying = isPlaying
+        }
     }
 
     @discardableResult
@@ -754,45 +789,44 @@ public final class AudioRenderController: @unchecked Sendable {
         curve: SleepFadeCurve,
         stopPlaybackAtEnd: Bool
     ) -> UInt64 {
-        controlLock.lock()
-        let nextEpoch = controlSnapshot.fade.epoch &+ 1
-        controlSnapshot.fade = FadeRampControl(
-            epoch: nextEpoch,
-            startFromCurrent: explicitStart == nil,
-            startGain: min(1.0, max(0.0, explicitStart ?? 0.0)),
-            endGain: min(1.0, max(0.0, endGain)),
-            durationSeconds: max(0.0, durationSeconds),
-            curve: curve,
-            stopPlaybackAtEnd: stopPlaybackAtEnd
-        )
-        controlSnapshot.isPlaying = true
-        controlLock.unlock()
-        return nextEpoch
+        controlLock.withLock { snapshot in
+            let nextEpoch = snapshot.fade.epoch &+ 1
+            snapshot.fade = FadeRampControl(
+                epoch: nextEpoch,
+                startFromCurrent: explicitStart == nil,
+                startGain: min(1.0, max(0.0, explicitStart ?? 0.0)),
+                endGain: min(1.0, max(0.0, endGain)),
+                durationSeconds: max(0.0, durationSeconds),
+                curve: curve,
+                stopPlaybackAtEnd: stopPlaybackAtEnd
+            )
+            snapshot.isPlaying = true
+            return nextEpoch
+        }
     }
 
     public func stopImmediate() {
-        controlLock.lock()
-        controlSnapshot.isPlaying = false
-        let nextEpoch = controlSnapshot.fade.epoch &+ 1
-        controlSnapshot.fade = FadeRampControl(
-            epoch: nextEpoch,
-            startFromCurrent: false,
-            startGain: 0.0,
-            endGain: 0.0,
-            durationSeconds: 0.0,
-            curve: .linear,
-            stopPlaybackAtEnd: true
-        )
-        telemetry.rmsLevel = 0.0
-        telemetry.currentEnvelopeGain = 0.0
-        controlLock.unlock()
+        controlLock.withLock { snapshot in
+            snapshot.isPlaying = false
+            let nextEpoch = snapshot.fade.epoch &+ 1
+            snapshot.fade = FadeRampControl(
+                epoch: nextEpoch,
+                startFromCurrent: false,
+                startGain: 0.0,
+                endGain: 0.0,
+                durationSeconds: 0.0,
+                curve: .linear,
+                stopPlaybackAtEnd: true
+            )
+        }
+        telemetryLock.withLock { telemetry in
+            telemetry.rmsLevel = 0.0
+            telemetry.currentEnvelopeGain = 0.0
+        }
     }
 
     public func readTelemetry() -> RenderTelemetry {
-        controlLock.lock()
-        let copy = telemetry
-        controlLock.unlock()
-        return copy
+        telemetryLock.withLock { $0 }
     }
 
     public func makeAudioSourceNode(format: AVAudioFormat) -> AVAudioSourceNode {
@@ -816,7 +850,8 @@ public final class AudioRenderController: @unchecked Sendable {
                     left: leftPtr,
                     right: rightPtr,
                     frameCount: frames,
-                    sampleRate: sampleRate
+                    sampleRate: sampleRate,
+                    isRealtime: true
                 )
                 isSilence.pointee = ObjCBool(!hadAudio)
                 return noErr
@@ -829,14 +864,16 @@ public final class AudioRenderController: @unchecked Sendable {
                         interleaved: ptr,
                         frameCount: frames,
                         channelCount: channelCount,
-                        sampleRate: sampleRate
+                        sampleRate: sampleRate,
+                        isRealtime: true
                     )
                     isSilence.pointee = ObjCBool(!hadAudio)
                 } else {
                     let hadAudio = self.renderMonoBuffer(
                         mono: ptr,
                         frameCount: frames,
-                        sampleRate: sampleRate
+                        sampleRate: sampleRate,
+                        isRealtime: true
                     )
                     isSilence.pointee = ObjCBool(!hadAudio)
                 }
@@ -851,24 +888,17 @@ public final class AudioRenderController: @unchecked Sendable {
     /// Deterministic offline render path for XCTest verification (returns interleaved stereo `[L, R, L, R, ...]`).
     public func renderOfflineStereo(frameCount: Int, sampleRate: Double) -> [Float] {
         guard frameCount > 0 else { return [] }
-        var left = [Float](repeating: 0, count: frameCount)
-        var right = [Float](repeating: 0, count: frameCount)
-        left.withUnsafeMutableBufferPointer { lBuf in
-            right.withUnsafeMutableBufferPointer { rBuf in
-                if let lBase = lBuf.baseAddress, let rBase = rBuf.baseAddress {
-                    _ = renderStereoBuffers(
-                        left: lBase,
-                        right: rBase,
-                        frameCount: frameCount,
-                        sampleRate: sampleRate
-                    )
-                }
-            }
-        }
         var interleaved = [Float](repeating: 0, count: frameCount * 2)
-        for i in 0..<frameCount {
-            interleaved[i * 2] = left[i]
-            interleaved[i * 2 + 1] = right[i]
+        interleaved.withUnsafeMutableBufferPointer { buf in
+            if let base = buf.baseAddress {
+                _ = renderInterleavedStereoBuffer(
+                    interleaved: base,
+                    frameCount: frameCount,
+                    channelCount: 2,
+                    sampleRate: sampleRate,
+                    isRealtime: false
+                )
+            }
         }
         return interleaved
     }
@@ -878,55 +908,162 @@ public final class AudioRenderController: @unchecked Sendable {
         left: UnsafeMutablePointer<Float>,
         right: UnsafeMutablePointer<Float>,
         frameCount: Int,
-        sampleRate: Double
+        sampleRate: Double,
+        isRealtime: Bool
     ) -> Bool {
-        controlLock.lock()
-        let control = controlSnapshot
-        controlLock.unlock()
+        renderFrames(frameCount: frameCount, sampleRate: sampleRate, isRealtime: isRealtime) { i, outL, outR in
+            left[i] = outL
+            right[i] = outR
+        }
+    }
 
-        dspLock.lock()
-        defer { dspLock.unlock() }
+    @inline(__always)
+    private func renderInterleavedStereoBuffer(
+        interleaved: UnsafeMutablePointer<Float>,
+        frameCount: Int,
+        channelCount: Int,
+        sampleRate: Double,
+        isRealtime: Bool
+    ) -> Bool {
+        renderFrames(frameCount: frameCount, sampleRate: sampleRate, isRealtime: isRealtime) { i, outL, outR in
+            let base = i * channelCount
+            interleaved[base] = outL
+            interleaved[base + 1] = outR
+            if channelCount > 2 {
+                for ch in 2..<channelCount {
+                    interleaved[base + ch] = 0.0
+                }
+            }
+        }
+    }
 
-        let fadeCompletedEpoch = syncFadeAndLayers(control: control, sampleRate: sampleRate)
+    @inline(__always)
+    private func renderMonoBuffer(
+        mono: UnsafeMutablePointer<Float>,
+        frameCount: Int,
+        sampleRate: Double,
+        isRealtime: Bool
+    ) -> Bool {
+        renderFrames(frameCount: frameCount, sampleRate: sampleRate, isRealtime: isRealtime) { i, outL, outR in
+            mono[i] = (outL + outR) * 0.5
+        }
+    }
+
+    @inline(__always)
+    private func renderFrames(
+        frameCount: Int,
+        sampleRate: Double,
+        isRealtime: Bool,
+        writeSample: (Int, Float, Float) -> Void
+    ) -> Bool {
+        if isRealtime {
+            if let result = dspLock.withLockIfAvailable({ dspBank in
+                renderFramesBody(
+                    dspBank: &dspBank,
+                    frameCount: frameCount,
+                    sampleRate: sampleRate,
+                    isRealtime: true,
+                    writeSample: writeSample
+                )
+            }) {
+                return result
+            }
+            for i in 0..<frameCount {
+                writeSample(i, 0.0, 0.0)
+            }
+            return false
+        } else {
+            return dspLock.withLock { dspBank in
+                renderFramesBody(
+                    dspBank: &dspBank,
+                    frameCount: frameCount,
+                    sampleRate: sampleRate,
+                    isRealtime: false,
+                    writeSample: writeSample
+                )
+            }
+        }
+    }
+
+    @inline(__always)
+    private func renderFramesBody(
+        dspBank: inout AudioThreadDSPBank,
+        frameCount: Int,
+        sampleRate: Double,
+        isRealtime: Bool,
+        writeSample: (Int, Float, Float) -> Void
+    ) -> Bool {
+        if isRealtime {
+            if let latest = controlLock.withLockIfAvailable({ $0 }) {
+                dspBank.lastControlSnapshot = latest
+            }
+        } else {
+            dspBank.lastControlSnapshot = controlLock.withLock { $0 }
+        }
+
+        let control = dspBank.lastControlSnapshot
+        let fadeCompletedEpoch = Self.syncFadeAndLayers(dspBank: &dspBank, control: control, sampleRate: sampleRate)
 
         let activeCount = min(AppConstants.proMaxActiveLayers, control.layers.count)
-        let shouldPlay = control.isPlaying && activeCount > 0
+        let alreadyHalted = dspBank.stopAtEndOfFade && !dspBank.fadeActive && dspBank.currentEnvelopeGain <= 0.0001
+        let shouldPlay = control.isPlaying && activeCount > 0 && !alreadyHalted
 
         if !shouldPlay {
+            dspBank.wasActiveLastBuffer = false
             for i in 0..<frameCount {
-                left[i] = 0.0
-                right[i] = 0.0
+                writeSample(i, 0.0, 0.0)
             }
-            controlLock.lock()
-            telemetry.rmsLevel = 0.0
-            telemetry.currentEnvelopeGain = dspBank.currentEnvelopeGain
-            if fadeCompletedEpoch > telemetry.completedFadeStopEpoch {
-                telemetry.completedFadeStopEpoch = fadeCompletedEpoch
-            }
-            controlLock.unlock()
+            let envNow = dspBank.currentEnvelopeGain
+            let completedEpoch = max(fadeCompletedEpoch, alreadyHalted ? dspBank.lastFadeEpoch : 0)
+            Self.publishTelemetry(
+                telemetryLock: telemetryLock,
+                isRealtime: isRealtime,
+                rms: 0.0,
+                envelopeGain: envNow,
+                completedFadeStopEpoch: completedEpoch
+            )
             return false
         }
 
+        let sr = max(8_000.0, sampleRate)
+        let gainSmoothAlpha = 1.0 - exp(-1.0 / (0.006 * sr))
+        if !dspBank.wasActiveLastBuffer || !dspBank.hasInitializedMasterVolume {
+            dspBank.smoothedMasterVolume = control.masterVolume
+            dspBank.hasInitializedMasterVolume = true
+        }
+        dspBank.wasActiveLastBuffer = true
+
         var sumSq = 0.0
         var latestCompletedFade = fadeCompletedEpoch
+        let targetMaster = control.masterVolume
 
         for i in 0..<frameCount {
-            let envGain = advanceEnvelopeSample()
+            let envGain = Self.advanceEnvelopeSample(dspBank: &dspBank)
             if dspBank.stopAtEndOfFade && !dspBank.fadeActive && envGain <= 0.0001 {
                 latestCompletedFade = max(latestCompletedFade, dspBank.lastFadeEpoch)
             }
 
-            let gain = control.masterVolume * envGain
+            dspBank.smoothedMasterVolume += gainSmoothAlpha * (targetMaster - dspBank.smoothedMasterVolume)
+            if abs(targetMaster - dspBank.smoothedMasterVolume) < 1e-6 {
+                dspBank.smoothedMasterVolume = targetMaster
+            }
+
+            let gain = dspBank.smoothedMasterVolume * envGain
             var mixL = 0.0
             var mixR = 0.0
 
             if gain > 0.00001 {
                 for slot in 0..<activeCount {
                     let layer = control.layers[slot]
-                    guard !layer.isMuted, layer.volume > 0.0001 else { continue }
-                    let sample = dspBank.channels[slot].nextStereoSample(sampleRate: sampleRate)
-                    mixL += sample.left * layer.volume
-                    mixR += sample.right * layer.volume
+                    let targetLayerGain = layer.isMuted ? 0.0 : layer.volume
+                    let layerGain = dspBank.channels[slot].stepLayerGain(
+                        targetGain: targetLayerGain,
+                        smoothingAlpha: gainSmoothAlpha
+                    )
+                    guard layerGain > 0.00001 else { continue }
+                    let sample = dspBank.channels[slot].nextStereoSample(sampleRate: sr)
+                    mixL += sample.left * layerGain
+                    mixR += sample.right * layerGain
                 }
                 mixL = tanh(mixL * gain * 0.90) * 0.95
                 mixR = tanh(mixR * gain * 0.90) * 0.95
@@ -937,75 +1074,51 @@ public final class AudioRenderController: @unchecked Sendable {
 
             let outL = Float(mixL)
             let outR = Float(mixR)
-            left[i] = outL
-            right[i] = outR
+            writeSample(i, outL, outR)
             sumSq += Double(outL * outL + outR * outR) * 0.5
         }
 
         let rms = sqrt(sumSq / Double(max(1, frameCount)))
-
-        controlLock.lock()
-        telemetry.rmsLevel = rms
-        telemetry.currentEnvelopeGain = dspBank.currentEnvelopeGain
-        if latestCompletedFade > telemetry.completedFadeStopEpoch {
-            telemetry.completedFadeStopEpoch = latestCompletedFade
-        }
-        if latestCompletedFade > 0 && latestCompletedFade == controlSnapshot.fade.epoch && dspBank.stopAtEndOfFade {
-            controlSnapshot.isPlaying = false
-        }
-        controlLock.unlock()
+        let envNow = dspBank.currentEnvelopeGain
+        Self.publishTelemetry(
+            telemetryLock: telemetryLock,
+            isRealtime: isRealtime,
+            rms: rms,
+            envelopeGain: envNow,
+            completedFadeStopEpoch: latestCompletedFade
+        )
 
         return true
     }
 
-    private func renderInterleavedStereoBuffer(
-        interleaved: UnsafeMutablePointer<Float>,
-        frameCount: Int,
-        channelCount: Int,
-        sampleRate: Double
-    ) -> Bool {
-        var tempL = [Float](repeating: 0, count: frameCount)
-        var tempR = [Float](repeating: 0, count: frameCount)
-        let hasAudio = tempL.withUnsafeMutableBufferPointer { lBuf in
-            tempR.withUnsafeMutableBufferPointer { rBuf in
-                guard let lPtr = lBuf.baseAddress, let rPtr = rBuf.baseAddress else { return false }
-                return renderStereoBuffers(left: lPtr, right: rPtr, frameCount: frameCount, sampleRate: sampleRate)
+    @inline(__always)
+    private static func publishTelemetry(
+        telemetryLock: OSAllocatedUnfairLock<RenderTelemetry>,
+        isRealtime: Bool,
+        rms: Double,
+        envelopeGain: Double,
+        completedFadeStopEpoch: UInt64
+    ) {
+        let update: @Sendable (inout RenderTelemetry) -> Void = { telemetry in
+            telemetry.rmsLevel = rms
+            telemetry.currentEnvelopeGain = envelopeGain
+            if completedFadeStopEpoch > telemetry.completedFadeStopEpoch {
+                telemetry.completedFadeStopEpoch = completedFadeStopEpoch
             }
         }
-        for i in 0..<frameCount {
-            let base = i * channelCount
-            interleaved[base] = tempL[i]
-            interleaved[base + 1] = tempR[i]
-            if channelCount > 2 {
-                for ch in 2..<channelCount {
-                    interleaved[base + ch] = 0.0
-                }
-            }
+        if isRealtime {
+            _ = telemetryLock.withLockIfAvailable(update)
+        } else {
+            telemetryLock.withLock(update)
         }
-        return hasAudio
-    }
-
-    private func renderMonoBuffer(
-        mono: UnsafeMutablePointer<Float>,
-        frameCount: Int,
-        sampleRate: Double
-    ) -> Bool {
-        var tempL = [Float](repeating: 0, count: frameCount)
-        var tempR = [Float](repeating: 0, count: frameCount)
-        let hasAudio = tempL.withUnsafeMutableBufferPointer { lBuf in
-            tempR.withUnsafeMutableBufferPointer { rBuf in
-                guard let lPtr = lBuf.baseAddress, let rPtr = rBuf.baseAddress else { return false }
-                return renderStereoBuffers(left: lPtr, right: rPtr, frameCount: frameCount, sampleRate: sampleRate)
-            }
-        }
-        for i in 0..<frameCount {
-            mono[i] = (tempL[i] + tempR[i]) * 0.5
-        }
-        return hasAudio
     }
 
     @inline(__always)
-    private func syncFadeAndLayers(control: RenderControlSnapshot, sampleRate: Double) -> UInt64 {
+    private static func syncFadeAndLayers(
+        dspBank: inout AudioThreadDSPBank,
+        control: RenderControlSnapshot,
+        sampleRate: Double
+    ) -> UInt64 {
         let count = min(AppConstants.proMaxActiveLayers, control.layers.count)
         dspBank.activeCount = count
 
@@ -1053,7 +1166,7 @@ public final class AudioRenderController: @unchecked Sendable {
     }
 
     @inline(__always)
-    private func advanceEnvelopeSample() -> Double {
+    private static func advanceEnvelopeSample(dspBank: inout AudioThreadDSPBank) -> Double {
         guard dspBank.fadeActive else {
             return dspBank.currentEnvelopeGain
         }
