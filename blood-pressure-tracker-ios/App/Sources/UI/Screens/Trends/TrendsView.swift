@@ -15,9 +15,25 @@ struct TrendsView: View {
     @Query(sort: \BPReading.measuredAt, order: .reverse) private var allReadings: [BPReading]
 
     @State private var selectedRange: BPTimeRange = .thirtyDays
+    @State private var selectedChartDate: Date? = nil
 
     private var activeProfile: BPProfile? {
         ActiveProfileResolver.resolve(profiles: profiles, preferences: preferences)
+    }
+
+    private var targetSystolic: Int {
+        activeProfile?.targetSystolic ?? 120
+    }
+
+    private var targetDiastolic: Int {
+        activeProfile?.targetDiastolic ?? 80
+    }
+
+    private var selectedDailyPoint: BPDailyPoint? {
+        guard let selectedChartDate, !summary.dailyPoints.isEmpty else { return nil }
+        return summary.dailyPoints.min {
+            abs($0.date.timeIntervalSince(selectedChartDate)) < abs($1.date.timeIntervalSince(selectedChartDate))
+        }
     }
 
     private var profileReadings: [BPReading] {
@@ -72,6 +88,10 @@ struct TrendsView: View {
             .background(ThemeColors.bgPrimary.ignoresSafeArea())
             .navigationTitle(L10n.tr("Trends", locale: locale))
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    ProfileSwitcherToolbarMenu(profiles: profiles, activeProfile: activeProfile)
+                }
+
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         HapticEngine.impact(.light)
@@ -83,6 +103,12 @@ struct TrendsView: View {
                     }
                     .accessibilityLabel(L10n.tr("Log Reading", locale: locale))
                 }
+            }
+            .onChange(of: selectedRange) { _, _ in
+                selectedChartDate = nil
+            }
+            .onChange(of: preferences.selectedProfileIDString) { _, _ in
+                selectedChartDate = nil
             }
         }
     }
@@ -142,8 +168,9 @@ struct TrendsView: View {
                     Text(L10n.tr("Chart", locale: locale))
                         .font(PulseTypography.cardTitle)
                         .foregroundStyle(ThemeColors.textPrimary)
-                    Text(L10n.tr(effectiveRange.localizedTitleKey, locale: locale))
+                    Text("\(L10n.tr(effectiveRange.localizedTitleKey, locale: locale)) · \(L10n.tr("Target BP", locale: locale)): \(BPFormatting.formatReading(systolic: targetSystolic, diastolic: targetDiastolic))")
                         .font(.caption)
+                        .monospacedDigit()
                         .foregroundStyle(ThemeColors.textSecondary)
                 }
                 Spacer()
@@ -151,6 +178,10 @@ struct TrendsView: View {
                     legendItem(color: ThemeColors.brandPrimary, label: L10n.tr("SYS", locale: locale))
                     legendItem(color: ThemeColors.diastolicTeal, label: L10n.tr("DIA", locale: locale))
                 }
+            }
+
+            if let inspected = selectedDailyPoint {
+                chartInspectionStrip(inspected)
             }
 
             if summary.dailyPoints.isEmpty {
@@ -168,14 +199,20 @@ struct TrendsView: View {
             } else {
                 let yDomain = chartYDomain(points: summary.dailyPoints)
                 Chart {
-                    // Clinical normal reference guidelines (120 / 80 mmHg)
-                    RuleMark(y: .value("SYS 120", 120.0))
-                        .foregroundStyle(ThemeColors.bpNormal.opacity(0.35))
+                    // Profile Target BP reference guidelines
+                    RuleMark(y: .value("SYS Target", Double(targetSystolic)))
+                        .foregroundStyle(ThemeColors.bpNormal.opacity(0.38))
                         .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
 
-                    RuleMark(y: .value("DIA 80", 80.0))
-                        .foregroundStyle(ThemeColors.diastolicTeal.opacity(0.35))
+                    RuleMark(y: .value("DIA Target", Double(targetDiastolic)))
+                        .foregroundStyle(ThemeColors.diastolicTeal.opacity(0.38))
                         .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
+
+                    if let inspected = selectedDailyPoint {
+                        RuleMark(x: .value("Selected", inspected.date))
+                            .foregroundStyle(ThemeColors.textTertiary.opacity(0.55))
+                            .lineStyle(StrokeStyle(lineWidth: 1.2, dash: [3, 3]))
+                    }
 
                     ForEach(summary.dailyPoints) { point in
                         LineMark(
@@ -192,7 +229,7 @@ struct TrendsView: View {
                             y: .value("Systolic", point.avgSystolic)
                         )
                         .foregroundStyle(ThemeColors.brandPrimary)
-                        .symbolSize(34)
+                        .symbolSize(selectedDailyPoint?.id == point.id ? 64 : 34)
 
                         LineMark(
                             x: .value("Date", point.date),
@@ -208,11 +245,12 @@ struct TrendsView: View {
                             y: .value("Diastolic", point.avgDiastolic)
                         )
                         .foregroundStyle(ThemeColors.diastolicTeal)
-                        .symbolSize(34)
+                        .symbolSize(selectedDailyPoint?.id == point.id ? 64 : 34)
                     }
                 }
                 .chartYScale(domain: yDomain)
                 .chartLegend(.hidden)
+                .chartXSelection(value: $selectedChartDate)
                 .chartXAxis {
                     AxisMarks(values: .automatic(desiredCount: 4)) { _ in
                         AxisGridLine().foregroundStyle(ThemeColors.hairlineBorder)
@@ -235,6 +273,52 @@ struct TrendsView: View {
         .pulseCard(padding: 16, cornerRadius: 18)
     }
 
+    private func chartInspectionStrip(_ point: BPDailyPoint) -> some View {
+        HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(BPFormatting.formatShortDate(point.date, locale: locale))
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(ThemeColors.textPrimary)
+                Text(L10n.tr("%lld readings logged", locale: locale, arguments: [Int64(point.readingCount)]))
+                    .font(.caption2)
+                    .foregroundStyle(ThemeColors.textSecondary)
+            }
+
+            Spacer(minLength: 6)
+
+            HStack(spacing: 10) {
+                Text(
+                    BPFormatting.formatReadingWithUnit(
+                        systolic: Int(point.avgSystolic.rounded()),
+                        diastolic: Int(point.avgDiastolic.rounded()),
+                        locale: locale
+                    )
+                )
+                .font(.subheadline.weight(.bold))
+                .monospacedDigit()
+                .foregroundStyle(ThemeColors.foreground(for: point.category))
+
+                if let pulse = point.avgPulse {
+                    HStack(spacing: 3) {
+                        Image(systemName: "heart.fill")
+                            .font(.caption2)
+                            .foregroundStyle(ThemeColors.pulseRose)
+                        Text(BPFormatting.formatPulse(Int(pulse.rounded()), locale: locale))
+                            .font(.caption.weight(.semibold))
+                            .monospacedDigit()
+                            .foregroundStyle(ThemeColors.textSecondary)
+                    }
+                }
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(
+            RoundedRectangle(cornerRadius: 11, style: .continuous)
+                .fill(ThemeColors.bgSubtle)
+        )
+    }
+
     private func legendItem(color: Color, label: String) -> some View {
         HStack(spacing: 5) {
             Circle()
@@ -247,8 +331,8 @@ struct TrendsView: View {
     }
 
     private func chartYDomain(points: [BPDailyPoint]) -> ClosedRange<Double> {
-        let minDia = points.map(\.avgDiastolic).min() ?? 60
-        let maxSys = points.map(\.avgSystolic).max() ?? 140
+        let minDia = min(points.map(\.avgDiastolic).min() ?? 60, Double(targetDiastolic))
+        let maxSys = max(points.map(\.avgSystolic).max() ?? 140, Double(targetSystolic))
         let lower = max(40, floor((min(minDia, 75) - 10) / 10) * 10)
         let upper = min(260, ceil((max(maxSys, 130) + 12) / 10) * 10)
         return lower...max(lower + 40, upper)

@@ -14,7 +14,6 @@ struct DashboardView: View {
     @Query(sort: \BPReading.measuredAt, order: .reverse) private var allReadings: [BPReading]
 
     @State private var readingPendingDelete: BPReading? = nil
-    @State private var showAddProfileSheet = false
 
     private var activeProfile: BPProfile? {
         ActiveProfileResolver.resolve(profiles: profiles, preferences: preferences)
@@ -68,7 +67,7 @@ struct DashboardView: View {
             .navigationTitle(L10n.tr("Today", locale: locale))
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    profileSwitcherMenu
+                    ProfileSwitcherToolbarMenu(profiles: profiles, activeProfile: activeProfile)
                 }
 
                 ToolbarItem(placement: .topBarTrailing) {
@@ -86,20 +85,6 @@ struct DashboardView: View {
                     }
                     .accessibilityLabel(L10n.tr("Log Reading", locale: locale))
                 }
-            }
-            .sheet(isPresented: $showAddProfileSheet) {
-                ProfileEditorSheet(
-                    existingProfile: nil,
-                    onSave: { created in
-                        preferences.selectedProfileID = created.id
-                        BPSyncService.syncAll(
-                            preferences: preferences,
-                            isPro: storeManager.isPro,
-                            modelContext: modelContext
-                        )
-                    }
-                )
-                .environment(\.locale, locale)
             }
             .confirmationDialog(
                 L10n.tr("Delete Reading?", locale: locale),
@@ -122,70 +107,6 @@ struct DashboardView: View {
                 Text(L10n.tr("This reading will be permanently removed from this device.", locale: locale))
             }
         }
-    }
-
-    // MARK: - Profile Switcher
-
-    private var profileSwitcherMenu: some View {
-        Menu {
-            ForEach(profiles) { profile in
-                Button {
-                    HapticEngine.selection()
-                    preferences.selectedProfileID = profile.id
-                } label: {
-                    HStack {
-                        Text(profile.displayTitle)
-                        if profile.id == activeProfile?.id {
-                            Image(systemName: "checkmark")
-                        }
-                    }
-                }
-            }
-
-            Divider()
-
-            Button {
-                HapticEngine.selection()
-                if storeManager.canAddProfile(currentCount: profiles.count) {
-                    showAddProfileSheet = true
-                } else {
-                    router.showPaywall = true
-                }
-            } label: {
-                Label(
-                    storeManager.canAddProfile(currentCount: profiles.count)
-                        ? L10n.tr("Add Profile", locale: locale)
-                        : "\(L10n.tr("Add Profile", locale: locale)) (\(L10n.tr("Pro", locale: locale)))",
-                    systemImage: "person.badge.plus"
-                )
-            }
-        } label: {
-            HStack(spacing: 7) {
-                BPProfileAvatar(
-                    initials: activeProfile?.initials ?? "ME",
-                    accentHex: activeProfile?.accentColorHex ?? ProfileAvatarColor.blue.hex,
-                    size: 26
-                )
-                Text(activeProfile?.displayTitle ?? L10n.tr("Me", locale: locale))
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ThemeColors.textPrimary)
-                    .lineLimit(1)
-                Image(systemName: "chevron.down")
-                    .font(.caption2.weight(.bold))
-                    .foregroundStyle(ThemeColors.textTertiary)
-            }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 5)
-            .background(
-                Capsule(style: .continuous)
-                    .fill(ThemeColors.bgElevated)
-                    .overlay(
-                        Capsule(style: .continuous)
-                            .strokeBorder(ThemeColors.hairlineBorder, lineWidth: 1)
-                    )
-            )
-        }
-        .accessibilityLabel(L10n.tr("Switch Profile", locale: locale))
     }
 
     // MARK: - Latest Reading Hero Card
@@ -457,36 +378,30 @@ struct DashboardView: View {
         }
     }
 
+    private func trendBadgePresentation(for delta: BPTrendDelta) -> (label: String, color: Color, symbol: String) {
+        if delta.isImproving {
+            return (L10n.tr("Improving", locale: locale), ThemeColors.bpNormal, "arrow.down.right")
+        } else if delta.isRising {
+            return (L10n.tr("Rising", locale: locale), ThemeColors.bpStage1, "arrow.up.right")
+        } else {
+            return (L10n.tr("Steady", locale: locale), ThemeColors.brandPrimary, "arrow.right")
+        }
+    }
+
     @ViewBuilder
     private func trendBadge(for delta: BPTrendDelta?) -> some View {
         if let delta {
-            let label: String
-            let color: Color
-            let symbol: String
-            if delta.isImproving {
-                label = L10n.tr("Improving", locale: locale)
-                color = ThemeColors.bpNormal
-                symbol = "arrow.down.right"
-            } else if delta.isRising {
-                label = L10n.tr("Rising", locale: locale)
-                color = ThemeColors.bpStage1
-                symbol = "arrow.up.right"
-            } else {
-                label = L10n.tr("Steady", locale: locale)
-                color = ThemeColors.brandPrimary
-                symbol = "arrow.right"
-            }
-
+            let presentation = trendBadgePresentation(for: delta)
             HStack(spacing: 4) {
-                Image(systemName: symbol)
+                Image(systemName: presentation.symbol)
                     .font(.caption2.weight(.bold))
-                Text("\(label) \(BPFormatting.formatDelta(delta.systolicDelta, locale: locale))")
+                Text("\(presentation.label) \(BPFormatting.formatDelta(delta.systolicDelta, locale: locale))")
                     .font(.caption2.weight(.bold))
                     .monospacedDigit()
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
-            .foregroundStyle(color)
+            .foregroundStyle(presentation.color)
         } else {
             Text(L10n.tr("%lld readings logged", locale: locale, arguments: [Int64(sevenDaySummary.readingsCount)]))
                 .font(.caption2.weight(.medium))

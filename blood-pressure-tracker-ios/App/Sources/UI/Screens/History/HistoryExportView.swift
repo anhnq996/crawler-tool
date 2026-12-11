@@ -167,6 +167,10 @@ struct HistoryExportView: View {
             )
             .navigationTitle(L10n.tr("History", locale: locale))
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    ProfileSwitcherToolbarMenu(profiles: profiles, activeProfile: activeProfile)
+                }
+
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
                         Button {
@@ -223,8 +227,21 @@ struct HistoryExportView: View {
                 }
             }
             .sheet(item: $pdfPreviewFile) { file in
-                DoctorPDFPreviewSheet(fileURL: file.url)
-                    .environment(\.locale, locale)
+                let targetReadings = filteredReadings.isEmpty ? accessibleReadings : filteredReadings
+                let categoryLabel = (selectedCategory != nil && !filteredReadings.isEmpty)
+                    ? L10n.tr(selectedCategory!.localizedShortTitleKey, locale: locale)
+                    : nil
+                DoctorPDFPreviewSheet(
+                    fileURL: file.url,
+                    readings: targetReadings,
+                    profileName: activeProfile?.displayTitle ?? L10n.tr("Me", locale: locale),
+                    targetSystolic: activeProfile?.targetSystolic ?? 120,
+                    targetDiastolic: activeProfile?.targetDiastolic ?? 80,
+                    isPro: storeManager.isPro,
+                    initialRange: .allTime,
+                    categoryFilterLabel: categoryLabel
+                )
+                .environment(\.locale, locale)
             }
             .sheet(item: $exportedShareFile) { file in
                 ActivityShareSheet(items: [file.url])
@@ -388,6 +405,8 @@ struct HistoryExportView: View {
                 readings: targetReadings,
                 profileName: activeProfile?.displayTitle ?? L10n.tr("Me", locale: locale),
                 rangeTitle: rangeTitle,
+                targetSystolic: activeProfile?.targetSystolic ?? 120,
+                targetDiastolic: activeProfile?.targetDiastolic ?? 80,
                 locale: locale
             )
             HapticEngine.success()

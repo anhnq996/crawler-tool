@@ -123,4 +123,24 @@ final class BPAnalyticsTests: XCTestCase {
         XCTAssertEqual(snapshot.totalReadings7d, 2)
         XCTAssertEqual(snapshot.totalReadingsAll, 4)
     }
+
+    func testMultiReadingCuffSampleAverager() {
+        XCTAssertNil(BPAnalytics.averageSamples([BPCuffSample]()))
+        XCTAssertNil(BPAnalytics.averageSamples([(systolic: 80, diastolic: 120, pulse: 70)]))
+
+        let single = BPAnalytics.averageSamples([BPCuffSample(systolic: 126, diastolic: 82, pulse: 72)])
+        XCTAssertEqual(single?.systolic, 126)
+        XCTAssertEqual(single?.diastolic, 82)
+        XCTAssertEqual(single?.pulse, 72)
+
+        // 3 sequential cuff readings with one missing pulse -> rounds cleanly
+        let three = BPAnalytics.averageSamples([
+            BPCuffSample(systolic: 125, diastolic: 81, pulse: 70),
+            BPCuffSample(systolic: 121, diastolic: 79, pulse: nil),
+            BPCuffSample(systolic: 119, diastolic: 77, pulse: 67)
+        ])
+        XCTAssertEqual(three?.systolic, 122) // 365 / 3 = 121.66 -> 122
+        XCTAssertEqual(three?.diastolic, 79) // 237 / 3 = 79
+        XCTAssertEqual(three?.pulse, 69) // (70 + 67) / 2 = 68.5 -> 69
+    }
 }

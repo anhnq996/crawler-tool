@@ -549,8 +549,19 @@ struct SettingsView: View {
                     .ignoresSafeArea()
             }
             .sheet(item: $pdfPreviewFile) { file in
-                DoctorPDFPreviewSheet(fileURL: file.url)
-                    .environment(\.locale, locale)
+                let readingsForProfile = activeProfile.map { profile in
+                    allReadings.filter { $0.profileID == profile.id }
+                } ?? allReadings
+                DoctorPDFPreviewSheet(
+                    fileURL: file.url,
+                    readings: readingsForProfile,
+                    profileName: activeProfile?.displayTitle ?? L10n.tr("Me", locale: locale),
+                    targetSystolic: activeProfile?.targetSystolic ?? 120,
+                    targetDiastolic: activeProfile?.targetDiastolic ?? 80,
+                    isPro: storeManager.isPro,
+                    initialRange: .allTime
+                )
+                .environment(\.locale, locale)
             }
             .sheet(item: $exportedShareFile) { file in
                 ActivityShareSheet(items: [file.url])
@@ -796,7 +807,7 @@ struct SettingsView: View {
             return
         }
         let granted = await healthKit.requestAuthorization()
-        guard granted && healthKit.isAuthorized else {
+        guard granted || healthKit.isAuthorized || healthKit.hasCompletedAuthorizationPrompt else {
             presentAlert(
                 title: L10n.tr("Apple Health", locale: locale),
                 message: healthKit.lastErrorMessage
@@ -808,28 +819,56 @@ struct SettingsView: View {
 
         let targetProfile = activeProfile ?? DemoDataSeeder.ensurePrimaryProfile(in: modelContext, locale: locale)
         do {
+            let targetProfileID = targetProfile.id
+            var exportedCount = 0
+            if healthKit.isAuthorized {
+                let currentProfileReadings = ((try? modelContext.fetch(FetchDescriptor<BPReading>())) ?? allReadings)
+                    .filter { $0.profileID == targetProfileID && $0.healthKitSampleID == nil }
+                let exportResult = await healthKit.exportUnsyncedReadings(currentProfileReadings)
+                exportedCount = exportResult.exportedCount
+                if exportedCount > 0 {
+                    try? modelContext.save()
+                }
+            }
+
             let freshReadings = (try? modelContext.fetch(FetchDescriptor<BPReading>())) ?? allReadings
             let imported = try await healthKit.importNewReadings(
                 existingReadings: freshReadings,
-                profileID: targetProfile.id
+                profileID: targetProfileID
             )
             for item in imported {
                 modelContext.insert(item)
             }
             if !imported.isEmpty {
                 try? modelContext.save()
+            }
+            if exportedCount > 0 || !imported.isEmpty {
                 resyncAll()
             }
             HapticEngine.success()
-            if imported.isEmpty {
+            if exportedCount == 0 && imported.isEmpty {
                 presentAlert(
                     title: L10n.tr("Health Sync Complete", locale: locale),
                     message: L10n.tr("No new readings found in Apple Health.", locale: locale)
                 )
-            } else {
+            } else if exportedCount > 0 && imported.isEmpty {
+                presentAlert(
+                    title: L10n.tr("Health Sync Complete", locale: locale),
+                    message: L10n.tr("Exported %lld readings to Apple Health.", locale: locale, arguments: [Int64(exportedCount)])
+                )
+            } else if exportedCount == 0 && !imported.isEmpty {
                 presentAlert(
                     title: L10n.tr("Health Sync Complete", locale: locale),
                     message: L10n.tr("Imported %lld readings from Apple Health.", locale: locale, arguments: [Int64(imported.count)])
+                )
+            } else {
+                presentAlert(
+                    title: L10n.tr("Health Sync Complete", locale: locale),
+                    message: L10n.tr(
+                        "Exported %lld readings and imported %lld readings with Apple Health.",
+                        locale: locale,
+                        arguments: [Int64(exportedCount), Int64(imported.count)]
+                    )
                 )
             }
         } catch {
@@ -853,6 +892,8 @@ struct SettingsView: View {
                 readings: readingsForProfile,
                 profileName: activeProfile?.displayTitle ?? L10n.tr("Me", locale: locale),
                 rangeTitle: L10n.tr("All Time", locale: locale),
+                targetSystolic: activeProfile?.targetSystolic ?? 120,
+                targetDiastolic: activeProfile?.targetDiastolic ?? 80,
                 locale: locale
             )
             HapticEngine.success()

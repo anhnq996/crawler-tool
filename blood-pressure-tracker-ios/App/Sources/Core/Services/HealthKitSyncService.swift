@@ -54,6 +54,7 @@ public final class HealthKitSyncService {
 
     public let isAvailable: Bool
     public var isAuthorized: Bool = false
+    public var hasCompletedAuthorizationPrompt: Bool = false
     public var isSyncing: Bool = false
     public var lastSyncedAt: Date? = nil
     public var lastErrorMessage: String? = nil
@@ -118,6 +119,9 @@ public final class HealthKitSyncService {
                         continuation.resume(returning: success)
                     }
                 }
+            }
+            if granted {
+                hasCompletedAuthorizationPrompt = true
             }
             refreshAuthorizationState()
             if !granted || !isAuthorized {
@@ -206,6 +210,41 @@ public final class HealthKitSyncService {
         try await saveObjects(objectsToSave, store: healthStore)
         recordSyncTimestamp()
         return correlation.uuid.uuidString
+    }
+
+    /// Exports local readings that have not yet been written to Apple Health (`healthKitSampleID == nil`)
+    /// and updates `healthKitSampleID` on each successfully saved `BPReading`.
+    public func exportUnsyncedReadings(_ readings: [BPReading]) async -> (exportedCount: Int, firstError: String?) {
+        let unsynced = readings.filter { $0.healthKitSampleID == nil }
+        guard !unsynced.isEmpty else {
+            return (0, nil)
+        }
+        guard isAvailable else {
+            return (0, HealthKitSyncError.unavailable.localizedDescription)
+        }
+        refreshAuthorizationState()
+        guard isAuthorized else {
+            return (0, HealthKitSyncError.notAuthorized.localizedDescription)
+        }
+
+        isSyncing = true
+        defer { isSyncing = false }
+
+        var exportedCount = 0
+        var firstError: String? = nil
+        for reading in unsynced {
+            do {
+                let sampleID = try await saveReading(reading)
+                reading.healthKitSampleID = sampleID
+                reading.updatedAt = Date()
+                exportedCount += 1
+            } catch {
+                if firstError == nil {
+                    firstError = error.localizedDescription
+                }
+            }
+        }
+        return (exportedCount, firstError)
     }
 
     public func fetchRecentReadings(

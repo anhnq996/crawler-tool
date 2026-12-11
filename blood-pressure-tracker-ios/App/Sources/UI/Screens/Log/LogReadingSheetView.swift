@@ -56,6 +56,14 @@ struct LogReadingSheetView: View {
     @State private var showCameraDeniedAlert = false
     @State private var showPaywallSheet = false
 
+    // AHA Rest Timer & Multi-Reading Averager
+    @State private var showAHATools = false
+    @State private var restDurationSeconds: Int = 300
+    @State private var restRemainingSeconds: Int = 300
+    @State private var isRestTimerRunning = false
+    @State private var restTimerTask: Task<Void, Never>? = nil
+    @State private var capturedSamples: [BPCuffSample] = []
+
     @FocusState private var focusedField: VitalField?
 
     private var isEditing: Bool {
@@ -127,6 +135,10 @@ struct LogReadingSheetView: View {
                             liveCategoryPreviewCard(category: category)
                         }
 
+                        if !isEditing {
+                            ahaToolsCard
+                        }
+
                         measurementContextCard
                         tagsCard
                         notesCard
@@ -176,6 +188,9 @@ struct LogReadingSheetView: View {
             }
             .onAppear {
                 populateInitialState()
+            }
+            .onDisappear {
+                stopRestTimer()
             }
             .onChange(of: selectedPhotoItem) { _, newItem in
                 guard let newItem else { return }
@@ -451,9 +466,10 @@ struct LogReadingSheetView: View {
                     Image(systemName: hasConfirmedOCR ? "checkmark.square.fill" : "square")
                         .font(.title3)
                         .foregroundStyle(hasConfirmedOCR ? ThemeColors.bpNormal : ThemeColors.brandPrimary)
-                    Text(L10n.tr("Verify Scanned Numbers", locale: locale))
+                    Text(L10n.tr("I confirm these numbers match my monitor", locale: locale))
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(ThemeColors.textPrimary)
+                        .multilineTextAlignment(.leading)
                     Spacer()
                 }
                 .padding(.vertical, 6)
@@ -549,12 +565,15 @@ struct LogReadingSheetView: View {
                                 )
                         )
                 )
-                .onChange(of: text.wrappedValue) { _, newValue in
+                .onChange(of: text.wrappedValue) { oldValue, newValue in
                     let digitsOnly = String(newValue.filter { $0.isASCII && $0.isNumber }.prefix(3))
                     if digitsOnly != newValue {
                         text.wrappedValue = digitsOnly
                     }
                     validationMessage = nil
+                    if field == .systolic && oldValue.count == 2 && digitsOnly.count == 3 {
+                        focusedField = .diastolic
+                    }
                 }
 
             Text(subtitle)
@@ -622,6 +641,271 @@ struct LogReadingSheetView: View {
             border: ThemeColors.foreground(for: category).opacity(0.28),
             showsShadow: false
         )
+    }
+
+    // MARK: - AHA Rest Timer & Multi-Reading Averager
+
+    private var canAddCurrentSample: Bool {
+        guard let sys = parsedSystolic,
+              let dia = parsedDiastolic,
+              BPFormatting.isValidBloodPressure(systolic: sys, diastolic: dia) else {
+            return false
+        }
+        let trimmedPulse = pulseText.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmedPulse.isEmpty { return true }
+        guard let p = BPFormatting.parseStrictPositiveInt(trimmedPulse) else { return false }
+        return BPFormatting.isValidPulse(p)
+    }
+
+    private var averagedSampleResult: BPCuffSample? {
+        BPAnalytics.averageSamples(capturedSamples)
+    }
+
+    private var ahaToolsCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button {
+                HapticEngine.selection()
+                if reduceMotion {
+                    showAHATools.toggle()
+                } else {
+                    withAnimation(.spring(response: 0.28, dampingFraction: 0.85)) {
+                        showAHATools.toggle()
+                    }
+                }
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "timer")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(ThemeColors.brandPrimary)
+                    Text(L10n.tr("AHA Guide & Multi-Reading Average", locale: locale))
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(ThemeColors.textPrimary)
+                        .multilineTextAlignment(.leading)
+                    Spacer(minLength: 6)
+                    if isRestTimerRunning {
+                        Text(formattedCountdown(restRemainingSeconds))
+                            .font(.caption.weight(.bold))
+                            .monospacedDigit()
+                            .foregroundStyle(ThemeColors.bpNormal)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(Capsule().fill(ThemeColors.bpNormalBg))
+                    } else if !capturedSamples.isEmpty {
+                        Text("\(capturedSamples.count)")
+                            .font(.caption2.weight(.bold))
+                            .foregroundStyle(ThemeColors.brandPrimary)
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 3)
+                            .background(Capsule().fill(ThemeColors.brandTint))
+                    }
+                    Image(systemName: showAHATools ? "chevron.up" : "chevron.down")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(ThemeColors.textTertiary)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+
+            if showAHATools {
+                Divider().overlay(ThemeColors.hairlineBorder)
+
+                // Rest Timer Section
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack {
+                        Text(L10n.tr("Rest Timer", locale: locale))
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(ThemeColors.textSecondary)
+                        Spacer()
+                        HStack(spacing: 6) {
+                            restPresetChip(seconds: 60, title: L10n.tr("1 min", locale: locale))
+                            restPresetChip(seconds: 300, title: L10n.tr("5 min", locale: locale))
+                        }
+                    }
+
+                    HStack(spacing: 12) {
+                        Text(formattedCountdown(restRemainingSeconds))
+                            .font(.system(.title2, design: .rounded).weight(.bold))
+                            .monospacedDigit()
+                            .foregroundStyle(restRemainingSeconds == 0 ? ThemeColors.bpNormal : ThemeColors.textPrimary)
+
+                        Spacer()
+
+                        Button {
+                            HapticEngine.impact(.light)
+                            if isRestTimerRunning {
+                                stopRestTimer()
+                            } else {
+                                startRestTimer()
+                            }
+                        } label: {
+                            Label(
+                                isRestTimerRunning ? L10n.tr("Stop", locale: locale) : L10n.tr("Start", locale: locale),
+                                systemImage: isRestTimerRunning ? "pause.fill" : "play.fill"
+                            )
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 8)
+                            .background(
+                                Capsule().fill(isRestTimerRunning ? ThemeColors.bpStage1 : ThemeColors.brandPrimary)
+                            )
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+
+                Divider().overlay(ThemeColors.hairlineBorder)
+
+                // Multi-Reading Averager Section
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack {
+                        Text(L10n.tr("Multi-Reading Average", locale: locale))
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(ThemeColors.textSecondary)
+                        Spacer()
+                        if !capturedSamples.isEmpty {
+                            Button(L10n.tr("Clear", locale: locale)) {
+                                HapticEngine.selection()
+                                capturedSamples.removeAll()
+                            }
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(ThemeColors.textSecondary)
+                        }
+                    }
+
+                    if !capturedSamples.isEmpty {
+                        TagFlowLayout(horizontalSpacing: 6, verticalSpacing: 6) {
+                            ForEach(Array(capturedSamples.enumerated()), id: \.element.id) { idx, sample in
+                                Button {
+                                    HapticEngine.selection()
+                                    capturedSamples.removeAll { $0.id == sample.id }
+                                } label: {
+                                    HStack(spacing: 4) {
+                                        Text("#\(idx + 1) \(BPFormatting.formatReading(systolic: sample.systolic, diastolic: sample.diastolic))")
+                                            .font(.caption.weight(.semibold))
+                                            .monospacedDigit()
+                                        Image(systemName: "xmark.circle.fill")
+                                            .font(.caption2)
+                                    }
+                                    .foregroundStyle(ThemeColors.brandPrimary)
+                                    .padding(.horizontal, 9)
+                                    .padding(.vertical, 5)
+                                    .background(Capsule().fill(ThemeColors.brandTint))
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+
+                    HStack(spacing: 8) {
+                        Button {
+                            addCurrentReadingToSamples()
+                        } label: {
+                            Label(L10n.tr("Add to Average", locale: locale), systemImage: "plus")
+                                .font(.caption.weight(.semibold))
+                        }
+                        .buttonStyle(PulseSecondaryButtonStyle())
+                        .disabled(!canAddCurrentSample || capturedSamples.count >= 5)
+
+                        if capturedSamples.count >= 2, let avg = averagedSampleResult {
+                            Button {
+                                applyAveragedSample(avg)
+                            } label: {
+                                Text("\(L10n.tr("Apply Average", locale: locale)) (\(BPFormatting.formatReading(systolic: avg.systolic, diastolic: avg.diastolic)))")
+                                    .font(.caption.weight(.semibold))
+                            }
+                            .buttonStyle(PulseSecondaryButtonStyle(tint: ThemeColors.bpNormal, background: ThemeColors.bpNormalBg))
+                        }
+                    }
+                }
+            }
+        }
+        .pulseCard(padding: 15, cornerRadius: 18)
+    }
+
+    private func restPresetChip(seconds: Int, title: String) -> some View {
+        let isSelected = restDurationSeconds == seconds
+        return Button {
+            HapticEngine.selection()
+            stopRestTimer()
+            restDurationSeconds = seconds
+            restRemainingSeconds = seconds
+        } label: {
+            Text(title)
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(isSelected ? .white : ThemeColors.textSecondary)
+                .padding(.horizontal, 9)
+                .padding(.vertical, 4)
+                .background(
+                    Capsule().fill(isSelected ? ThemeColors.brandPrimary : ThemeColors.bgSubtle)
+                )
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func formattedCountdown(_ totalSeconds: Int) -> String {
+        let mins = max(0, totalSeconds) / 60
+        let secs = max(0, totalSeconds) % 60
+        return String(format: "%d:%02d", mins, secs)
+    }
+
+    private func startRestTimer() {
+        stopRestTimer()
+        if restRemainingSeconds <= 0 {
+            restRemainingSeconds = restDurationSeconds
+        }
+        isRestTimerRunning = true
+        restTimerTask = Task { @MainActor in
+            while !Task.isCancelled && restRemainingSeconds > 0 {
+                try? await Task.sleep(for: .seconds(1))
+                if Task.isCancelled { break }
+                restRemainingSeconds = max(0, restRemainingSeconds - 1)
+                if restRemainingSeconds == 0 {
+                    isRestTimerRunning = false
+                    HapticEngine.success()
+                    break
+                }
+            }
+        }
+    }
+
+    private func stopRestTimer() {
+        restTimerTask?.cancel()
+        restTimerTask = nil
+        isRestTimerRunning = false
+    }
+
+    private func addCurrentReadingToSamples() {
+        guard let sys = parsedSystolic,
+              let dia = parsedDiastolic,
+              BPFormatting.isValidBloodPressure(systolic: sys, diastolic: dia) else {
+            return
+        }
+        let trimmedPulse = pulseText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let validPulse: Int?
+        if trimmedPulse.isEmpty {
+            validPulse = nil
+        } else if let p = BPFormatting.parseStrictPositiveInt(trimmedPulse), BPFormatting.isValidPulse(p) {
+            validPulse = p
+        } else {
+            return
+        }
+
+        HapticEngine.selection()
+        capturedSamples.append(BPCuffSample(systolic: sys, diastolic: dia, pulse: validPulse))
+        systolicText = ""
+        diastolicText = ""
+        pulseText = ""
+        focusedField = .systolic
+    }
+
+    private func applyAveragedSample(_ avg: BPCuffSample) {
+        HapticEngine.success()
+        systolicText = "\(avg.systolic)"
+        diastolicText = "\(avg.diastolic)"
+        pulseText = avg.pulse.map(String.init) ?? ""
+        validationMessage = nil
+        focusedField = nil
     }
 
     // MARK: - Date, Arm & Posture
@@ -840,6 +1124,21 @@ struct LogReadingSheetView: View {
             existing.notes = notes.trimmingCharacters(in: .whitespacesAndNewlines)
             existing.updatedAt = Date()
             try? modelContext.save()
+
+            if existing.healthKitSampleID == nil
+                && preferences.healthKitAutoSyncEnabled
+                && storeManager.canUseHealthKitSync()
+                && healthKit.isAuthorized {
+                let savedReading = existing
+                let hkService = healthKit
+                let ctx = modelContext
+                Task { @MainActor in
+                    if let sampleID = try? await hkService.saveReading(savedReading) {
+                        savedReading.healthKitSampleID = sampleID
+                        try? ctx.save()
+                    }
+                }
+            }
         } else {
             let targetProfile = activeProfile ?? DemoDataSeeder.ensurePrimaryProfile(in: modelContext, locale: locale)
             if preferences.selectedProfileID == nil {

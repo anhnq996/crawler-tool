@@ -163,7 +163,63 @@ public struct BPPeriodSummary: Hashable, Sendable {
     }
 }
 
+public struct BPCuffSample: Identifiable, Hashable, Sendable {
+    public let id: UUID
+    public let systolic: Int
+    public let diastolic: Int
+    public let pulse: Int?
+
+    public init(
+        id: UUID = UUID(),
+        systolic: Int,
+        diastolic: Int,
+        pulse: Int? = nil
+    ) {
+        self.id = id
+        self.systolic = systolic
+        self.diastolic = diastolic
+        self.pulse = pulse
+    }
+}
+
 public enum BPAnalytics {
+    /// Averages multiple sequential cuff readings (e.g. 2–3 AHA consecutive checks),
+    /// validating physiological bounds and enforcing `systolic > diastolic`.
+    public static func averageSamples(
+        _ samples: [(systolic: Int, diastolic: Int, pulse: Int?)]
+    ) -> (systolic: Int, diastolic: Int, pulse: Int?)? {
+        let valid = samples.filter {
+            BPFormatting.isValidBloodPressure(systolic: $0.systolic, diastolic: $0.diastolic)
+        }
+        guard !valid.isEmpty else { return nil }
+
+        let count = Double(valid.count)
+        let avgSys = Int((Double(valid.reduce(0) { $0 + $1.systolic }) / count).rounded())
+        let avgDia = Int((Double(valid.reduce(0) { $0 + $1.diastolic }) / count).rounded())
+
+        let validPulses = valid.compactMap(\.pulse).filter { BPFormatting.isValidPulse($0) }
+        let avgPulse: Int? = validPulses.isEmpty
+            ? nil
+            : Int((Double(validPulses.reduce(0, +)) / Double(validPulses.count)).rounded())
+
+        let clampedSys = BPFormatting.clampSystolic(avgSys)
+        var clampedDia = BPFormatting.clampDiastolic(avgDia)
+        if clampedSys <= clampedDia {
+            clampedDia = max(AppConstants.minDiastolic, clampedSys - 10)
+        }
+        return (clampedSys, clampedDia, avgPulse.map(BPFormatting.clampPulse))
+    }
+
+    public static func averageSamples(_ samples: [BPCuffSample]) -> BPCuffSample? {
+        guard let result = averageSamples(samples.map { ($0.systolic, $0.diastolic, $0.pulse) }) else {
+            return nil
+        }
+        return BPCuffSample(
+            systolic: result.systolic,
+            diastolic: result.diastolic,
+            pulse: result.pulse
+        )
+    }
     public static func filter(
         readings: [BPReading],
         profileID: UUID? = nil,

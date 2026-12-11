@@ -137,11 +137,16 @@ final class BPExportServiceTests: XCTestCase {
             readings: Array(readings.prefix(5)),
             profileName: "Nguyen Van A",
             rangeTitle: "Last 7 Days",
+            targetSystolic: 130,
+            targetDiastolic: 85,
             locale: Locale(identifier: "en_US")
         )
         XCTAssertEqual(fileURL.pathExtension, "pdf")
         let diskData = try Data(contentsOf: fileURL)
         let diskDoc = try XCTUnwrap(PDFDocument(data: diskData))
         XCTAssertGreaterThanOrEqual(diskDoc.pageCount, 1)
+        let diskText = diskDoc.string ?? ""
+        XCTAssertTrue(diskText.contains("130/85"))
+        XCTAssertTrue(diskText.contains("Trends"))
     }
 }

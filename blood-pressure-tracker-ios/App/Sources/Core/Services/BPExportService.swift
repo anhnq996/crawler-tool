@@ -370,6 +370,8 @@ public enum BPExportService {
         readings: [BPReading],
         profileName: String,
         rangeTitle: String,
+        targetSystolic: Int = 120,
+        targetDiastolic: Int = 80,
         locale: Locale = L10n.activeLocale
     ) -> Data {
         #if canImport(UIKit)
@@ -377,11 +379,14 @@ public enum BPExportService {
         let overall = BPAnalytics.metrics(for: sorted)
         let split = BPAnalytics.morningEveningSplit(for: sorted)
         let breakdown = BPAnalytics.categoryBreakdown(for: sorted)
+        let dailyPoints = BPAnalytics.dailyAverages(for: sorted)
 
         let generatedDateText = BPFormatting.formatShortDate(Date(), locale: locale)
         let safeProfileName = profileName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             ? L10n.tr("Me", locale: locale)
             : profileName
+        let safeTargetSys = min(160, max(90, targetSystolic))
+        let safeTargetDia = min(110, max(60, min(targetDiastolic, safeTargetSys - 10)))
 
         // US Letter (612 × 792 pt)
         let pageRect = CGRect(x: 0, y: 0, width: 612, height: 792)
@@ -393,6 +398,8 @@ public enum BPExportService {
         // Clinical Calm Palette
         let navy = UIColor(red: 23 / 255, green: 58 / 255, blue: 122 / 255, alpha: 1)
         let navySoft = UIColor(red: 239 / 255, green: 246 / 255, blue: 255 / 255, alpha: 1)
+        let teal = UIColor(red: 15 / 255, green: 118 / 255, blue: 110 / 255, alpha: 1)
+        let targetGreen = UIColor(red: 21 / 255, green: 128 / 255, blue: 61 / 255, alpha: 0.65)
         let slatePrimary = UIColor(red: 15 / 255, green: 23 / 255, blue: 42 / 255, alpha: 1)
         let slateSecondary = UIColor(red: 71 / 255, green: 85 / 255, blue: 105 / 255, alpha: 1)
         let slateTertiary = UIColor(red: 100 / 255, green: 116 / 255, blue: 139 / 255, alpha: 1)
@@ -458,7 +465,7 @@ public enum BPExportService {
                     withAttributes: noticeAttrs
                 )
 
-                let pageText = L10n.tr("Page %lld", locale: locale, arguments: [pageNumber])
+                let pageText = L10n.tr("Page %lld", locale: locale, arguments: [Int64(pageNumber)])
                 let pageAttrs: [NSAttributedString.Key: Any] = [
                     .font: UIFont.monospacedDigitSystemFont(ofSize: 8.5, weight: .medium),
                     .foregroundColor: slateTertiary,
@@ -613,9 +620,15 @@ public enum BPExportService {
                 withAttributes: metaAttrs
             )
 
-            let countLine = L10n.tr("%lld readings logged", locale: locale, arguments: [sorted.count])
+            let countLine = L10n.tr("%lld readings logged", locale: locale, arguments: [Int64(sorted.count)])
             countLine.draw(
                 in: CGRect(x: margin + contentWidth - 196, y: cursorY + 38, width: 178, height: 15),
+                withAttributes: metaAttrs
+            )
+
+            let targetLine = "\(L10n.tr("Target BP", locale: locale)): \(BPFormatting.formatReadingWithUnit(systolic: safeTargetSys, diastolic: safeTargetDia, locale: locale))"
+            targetLine.draw(
+                in: CGRect(x: margin + contentWidth - 216, y: cursorY + 58, width: 198, height: 14),
                 withAttributes: metaAttrs
             )
 
@@ -679,7 +692,7 @@ public enum BPExportService {
                 )
             } ?? "—"
             let morningSub = split.morning.map {
-                L10n.tr("%lld readings · 04:00–11:59", locale: locale, arguments: [$0.count])
+                L10n.tr("%lld readings · 04:00–11:59", locale: locale, arguments: [Int64($0.count)])
             } ?? L10n.tr("No morning readings", locale: locale)
 
             let eveningVal = split.evening.map {
@@ -690,7 +703,7 @@ public enum BPExportService {
                 )
             } ?? "—"
             let eveningSub = split.evening.map {
-                L10n.tr("%lld readings · 17:00–03:59", locale: locale, arguments: [$0.count])
+                L10n.tr("%lld readings · 17:00–03:59", locale: locale, arguments: [Int64($0.count)])
             } ?? L10n.tr("No evening readings", locale: locale)
 
             drawKPICard(
@@ -709,7 +722,172 @@ public enum BPExportService {
                 valueColor: split.evening.map { color(for: $0.category) } ?? slatePrimary
             )
 
-            cursorY += splitHeight + 16
+            cursorY += splitHeight + 14
+
+            // 3.5. Blood Pressure Trend Chart (when >= 2 days of readings exist)
+            if dailyPoints.count >= 2 {
+                let chartBoxHeight: CGFloat = 128
+                ensureSpace(chartBoxHeight + 14)
+
+                let chartCardRect = CGRect(x: margin, y: cursorY, width: contentWidth, height: chartBoxHeight)
+                let chartCardPath = UIBezierPath(roundedRect: chartCardRect, cornerRadius: 10)
+                cardSurface.setFill()
+                chartCardPath.fill()
+                borderGray.setStroke()
+                chartCardPath.lineWidth = 0.8
+                chartCardPath.stroke()
+
+                let chartTitleAttrs: [NSAttributedString.Key: Any] = [
+                    .font: UIFont.systemFont(ofSize: 10.5, weight: .bold),
+                    .foregroundColor: slatePrimary,
+                    .paragraphStyle: leftStyle
+                ]
+                L10n.tr("Trends", locale: locale).draw(
+                    in: CGRect(x: chartCardRect.minX + 12, y: chartCardRect.minY + 8, width: 160, height: 14),
+                    withAttributes: chartTitleAttrs
+                )
+
+                // Legend (SYS / DIA / Target)
+                let legendAttrs: [NSAttributedString.Key: Any] = [
+                    .font: UIFont.systemFont(ofSize: 8, weight: .semibold),
+                    .foregroundColor: slateSecondary,
+                    .paragraphStyle: leftStyle
+                ]
+                let legendItems: [(UIColor, String)] = [
+                    (navy, L10n.tr("SYS", locale: locale)),
+                    (teal, L10n.tr("DIA", locale: locale)),
+                    (targetGreen, "\(L10n.tr("Target BP", locale: locale)) (\(safeTargetSys)/\(safeTargetDia))")
+                ]
+                var legendX = chartCardRect.maxX - 224
+                for (dotColor, labelText) in legendItems {
+                    let dotRect = CGRect(x: legendX, y: chartCardRect.minY + 12, width: 6, height: 6)
+                    dotColor.setFill()
+                    UIBezierPath(ovalIn: dotRect).fill()
+                    labelText.draw(
+                        in: CGRect(x: legendX + 9, y: chartCardRect.minY + 9, width: 92, height: 12),
+                        withAttributes: legendAttrs
+                    )
+                    legendX += labelText.count > 6 ? 105 : 44
+                }
+
+                let plotRect = CGRect(
+                    x: chartCardRect.minX + 36,
+                    y: chartCardRect.minY + 28,
+                    width: chartCardRect.width - 50,
+                    height: chartBoxHeight - 50
+                )
+
+                let minDiaVal = min(dailyPoints.map(\.avgDiastolic).min() ?? 60, Double(safeTargetDia))
+                let maxSysVal = max(dailyPoints.map(\.avgSystolic).max() ?? 140, Double(safeTargetSys))
+                let yMin = max(40.0, floor((minDiaVal - 10.0) / 10.0) * 10.0)
+                let yMax = min(260.0, max(yMin + 40.0, ceil((maxSysVal + 12.0) / 10.0) * 10.0))
+
+                func yPos(for value: Double) -> CGFloat {
+                    let ratio = (value - yMin) / (yMax - yMin)
+                    return plotRect.maxY - CGFloat(min(1.0, max(0.0, ratio))) * plotRect.height
+                }
+
+                func xPos(for index: Int) -> CGFloat {
+                    guard dailyPoints.count > 1 else { return plotRect.midX }
+                    let ratio = CGFloat(index) / CGFloat(dailyPoints.count - 1)
+                    return plotRect.minX + ratio * plotRect.width
+                }
+
+                let cg = context.cgContext
+                cg.saveGState()
+
+                // Horizontal Y-axis gridlines (min, mid, max)
+                let yTicks = [yMin, (yMin + yMax) / 2.0, yMax]
+                let tickAttrs: [NSAttributedString.Key: Any] = [
+                    .font: UIFont.monospacedDigitSystemFont(ofSize: 7.5, weight: .regular),
+                    .foregroundColor: slateTertiary,
+                    .paragraphStyle: rightStyle
+                ]
+                for tick in yTicks {
+                    let py = yPos(for: tick)
+                    cg.setStrokeColor(borderGray.cgColor)
+                    cg.setLineWidth(0.6)
+                    cg.setLineDash(phase: 0, lengths: [])
+                    cg.move(to: CGPoint(x: plotRect.minX, y: py))
+                    cg.addLine(to: CGPoint(x: plotRect.maxX, y: py))
+                    cg.strokePath()
+
+                    "\(Int(tick.rounded()))".draw(
+                        in: CGRect(x: chartCardRect.minX + 6, y: py - 5, width: 26, height: 10),
+                        withAttributes: tickAttrs
+                    )
+                }
+
+                // Target reference dashed lines
+                for targetValue in [Double(safeTargetSys), Double(safeTargetDia)] {
+                    let py = yPos(for: targetValue)
+                    cg.setStrokeColor(targetGreen.cgColor)
+                    cg.setLineWidth(0.8)
+                    cg.setLineDash(phase: 0, lengths: [3, 3])
+                    cg.move(to: CGPoint(x: plotRect.minX, y: py))
+                    cg.addLine(to: CGPoint(x: plotRect.maxX, y: py))
+                    cg.strokePath()
+                }
+                cg.setLineDash(phase: 0, lengths: [])
+
+                // Systolic & Diastolic Lines
+                func strokeSeries(color: UIColor, values: [Double]) {
+                    guard values.count >= 2 else { return }
+                    let linePath = UIBezierPath()
+                    for (idx, val) in values.enumerated() {
+                        let pt = CGPoint(x: xPos(for: idx), y: yPos(for: val))
+                        if idx == 0 {
+                            linePath.move(to: pt)
+                        } else {
+                            linePath.addLine(to: pt)
+                        }
+                    }
+                    color.setStroke()
+                    linePath.lineWidth = 1.8
+                    linePath.lineJoinStyle = .round
+                    linePath.lineCapStyle = .round
+                    linePath.stroke()
+
+                    color.setFill()
+                    for (idx, val) in values.enumerated() {
+                        let pt = CGPoint(x: xPos(for: idx), y: yPos(for: val))
+                        let marker = UIBezierPath(ovalIn: CGRect(x: pt.x - 2.3, y: pt.y - 2.3, width: 4.6, height: 4.6))
+                        marker.fill()
+                    }
+                }
+
+                strokeSeries(color: navy, values: dailyPoints.map(\.avgSystolic))
+                strokeSeries(color: teal, values: dailyPoints.map(\.avgDiastolic))
+                cg.restoreGState()
+
+                // X-axis first & last date labels
+                let xLabelAttrs: [NSAttributedString.Key: Any] = [
+                    .font: UIFont.systemFont(ofSize: 7.5, weight: .medium),
+                    .foregroundColor: slateTertiary,
+                    .paragraphStyle: leftStyle
+                ]
+                let xLabelRightAttrs: [NSAttributedString.Key: Any] = [
+                    .font: UIFont.systemFont(ofSize: 7.5, weight: .medium),
+                    .foregroundColor: slateTertiary,
+                    .paragraphStyle: rightStyle
+                ]
+                if let firstDay = dailyPoints.first?.date {
+                    BPFormatting.formatShortDate(firstDay, locale: locale).draw(
+                        in: CGRect(x: plotRect.minX, y: plotRect.maxY + 5, width: 120, height: 11),
+                        withAttributes: xLabelAttrs
+                    )
+                }
+                if let lastDay = dailyPoints.last?.date {
+                    BPFormatting.formatShortDate(lastDay, locale: locale).draw(
+                        in: CGRect(x: plotRect.maxX - 120, y: plotRect.maxY + 5, width: 120, height: 11),
+                        withAttributes: xLabelRightAttrs
+                    )
+                }
+
+                cursorY += chartBoxHeight + 14
+            } else {
+                cursorY += 2
+            }
 
             // 4. AHA / ACC Category Distribution
             ensureSpace(112)
@@ -949,6 +1127,8 @@ public enum BPExportService {
         readings: [BPReading],
         profileName: String,
         rangeTitle: String,
+        targetSystolic: Int = 120,
+        targetDiastolic: Int = 80,
         locale: Locale = L10n.activeLocale
     ) throws -> URL {
         guard !readings.isEmpty else {
@@ -958,6 +1138,8 @@ public enum BPExportService {
             readings: readings,
             profileName: profileName,
             rangeTitle: rangeTitle,
+            targetSystolic: targetSystolic,
+            targetDiastolic: targetDiastolic,
             locale: locale
         )
         let filename = "PulseLog-Doctor-Report-\(fileDateStamp()).pdf"

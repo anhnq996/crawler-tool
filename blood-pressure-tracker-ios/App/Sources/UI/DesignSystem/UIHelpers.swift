@@ -101,19 +101,62 @@ struct PDFDocumentPreview: UIViewRepresentable {
     }
 }
 
-/// Interactive Doctor PDF Report Preview sheet with 1-tap Share / Print action.
+/// Interactive Doctor PDF Report Preview sheet with live range selector (`7D / 30D / 90D / All`)
+/// and 1-tap Share / Print action.
 struct DoctorPDFPreviewSheet: View {
     let fileURL: URL
+    var readings: [BPReading] = []
+    var profileName: String = ""
+    var targetSystolic: Int = 120
+    var targetDiastolic: Int = 80
+    var isPro: Bool = true
+    var initialRange: BPTimeRange = .allTime
+    var categoryFilterLabel: String? = nil
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
+    @State private var selectedRange: BPTimeRange = .allTime
+    @State private var currentFileURL: URL? = nil
+    @State private var pdfRevision: Int = 0
+    @State private var isEmptyRange = false
     @State private var showShareSheet = false
+    @State private var didInitialize = false
+
+    private var activeURL: URL {
+        currentFileURL ?? fileURL
+    }
+
+    private var supportsDynamicRange: Bool {
+        !readings.isEmpty
+    }
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                PDFDocumentPreview(url: fileURL)
+                if supportsDynamicRange {
+                    rangeSelectorStrip
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                        .background(ThemeColors.bgPrimary)
+                }
+
+                if isEmptyRange {
+                    VStack(spacing: 12) {
+                        Image(systemName: "doc.text.magnifyingglass")
+                            .font(.largeTitle)
+                            .foregroundStyle(ThemeColors.textTertiary)
+                        Text(L10n.tr("No readings recorded for this period.", locale: locale))
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(ThemeColors.textSecondary)
+                            .multilineTextAlignment(.center)
+                    }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .padding(24)
+                } else {
+                    PDFDocumentPreview(url: activeURL)
+                        .id(pdfRevision)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
 
                 GlassChromeBar {
                     Button {
@@ -123,6 +166,7 @@ struct DoctorPDFPreviewSheet: View {
                         Label(L10n.tr("Export Doctor PDF", locale: locale), systemImage: "square.and.arrow.up")
                     }
                     .buttonStyle(PulsePrimaryButtonStyle())
+                    .disabled(isEmptyRange)
                 }
             }
             .background(ThemeColors.bgPrimary.ignoresSafeArea())
@@ -140,12 +184,91 @@ struct DoctorPDFPreviewSheet: View {
                     } label: {
                         Image(systemName: "square.and.arrow.up")
                     }
+                    .disabled(isEmptyRange)
                     .accessibilityLabel(L10n.tr("Export", locale: locale))
                 }
             }
-            .sheet(isPresented: $showShareSheet) {
-                ActivityShareSheet(items: [fileURL])
+            .onAppear {
+                guard !didInitialize else { return }
+                didInitialize = true
+                selectedRange = initialRange
+                currentFileURL = fileURL
             }
+            .onChange(of: selectedRange) { _, newRange in
+                regeneratePDF(for: newRange)
+            }
+            .sheet(isPresented: $showShareSheet) {
+                ActivityShareSheet(items: [activeURL])
+            }
+        }
+    }
+
+    private var rangeSelectorStrip: some View {
+        HStack(spacing: 6) {
+            ForEach(BPTimeRange.allCases) { range in
+                let isSelected = selectedRange == range
+                Button {
+                    HapticEngine.selection()
+                    selectedRange = range
+                } label: {
+                    Text(L10n.tr(range.localizedShortTitleKey, locale: locale))
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(isSelected ? .white : ThemeColors.textPrimary)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 8)
+                        .background(
+                            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                .fill(isSelected ? ThemeColors.brandPrimary : Color.clear)
+                        )
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(4)
+        .background(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .fill(ThemeColors.bgSubtle)
+        )
+    }
+
+    private func regeneratePDF(for range: BPTimeRange) {
+        guard supportsDynamicRange else { return }
+        let accessible = BPAnalytics.accessibleReadings(
+            from: readings,
+            isPro: isPro,
+            referenceDate: Date(),
+            calendar: .current
+        )
+        let scoped = BPAnalytics.filter(
+            readings: accessible,
+            profileID: nil,
+            range: range,
+            referenceDate: Date(),
+            calendar: .current
+        )
+        guard !scoped.isEmpty else {
+            isEmptyRange = true
+            return
+        }
+        isEmptyRange = false
+        let baseRangeTitle = L10n.tr(range.localizedTitleKey, locale: locale)
+        let fullRangeTitle: String
+        if let categoryFilterLabel, !categoryFilterLabel.isEmpty {
+            fullRangeTitle = "\(baseRangeTitle) · \(categoryFilterLabel)"
+        } else {
+            fullRangeTitle = baseRangeTitle
+        }
+        if let updatedURL = try? BPExportService.writeDoctorPDFFile(
+            readings: scoped,
+            profileName: profileName,
+            rangeTitle: fullRangeTitle,
+            targetSystolic: targetSystolic,
+            targetDiastolic: targetDiastolic,
+            locale: locale
+        ) {
+            currentFileURL = updatedURL
+            pdfRevision += 1
         }
     }
 }
@@ -419,6 +542,98 @@ final class AppRouter {
             }
         default:
             break
+        }
+    }
+}
+
+// MARK: - Shared Toolbar Profile Switcher
+
+/// Shared capsule profile switcher menu used across Today, Trends, and History tabs.
+struct ProfileSwitcherToolbarMenu: View {
+    let profiles: [BPProfile]
+    let activeProfile: BPProfile?
+
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.locale) private var locale
+    @Environment(AppPreferences.self) private var preferences
+    @Environment(AppRouter.self) private var router
+    @Environment(BPStoreManager.self) private var storeManager
+
+    @State private var showAddProfileSheet = false
+
+    var body: some View {
+        Menu {
+            ForEach(profiles) { profile in
+                Button {
+                    HapticEngine.selection()
+                    preferences.selectedProfileID = profile.id
+                } label: {
+                    HStack {
+                        Text(profile.displayTitle)
+                        if profile.id == activeProfile?.id {
+                            Image(systemName: "checkmark")
+                        }
+                    }
+                }
+            }
+
+            Divider()
+
+            Button {
+                HapticEngine.selection()
+                if storeManager.canAddProfile(currentCount: profiles.count) {
+                    showAddProfileSheet = true
+                } else {
+                    router.showPaywall = true
+                }
+            } label: {
+                Label(
+                    storeManager.canAddProfile(currentCount: profiles.count)
+                        ? L10n.tr("Add Profile", locale: locale)
+                        : "\(L10n.tr("Add Profile", locale: locale)) (\(L10n.tr("Pro", locale: locale)))",
+                    systemImage: "person.badge.plus"
+                )
+            }
+        } label: {
+            HStack(spacing: 7) {
+                BPProfileAvatar(
+                    initials: activeProfile?.initials ?? "ME",
+                    accentHex: activeProfile?.accentColorHex ?? ProfileAvatarColor.blue.hex,
+                    size: 26
+                )
+                Text(activeProfile?.displayTitle ?? L10n.tr("Me", locale: locale))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(ThemeColors.textPrimary)
+                    .lineLimit(1)
+                Image(systemName: "chevron.down")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(ThemeColors.textTertiary)
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .background(
+                Capsule(style: .continuous)
+                    .fill(ThemeColors.bgElevated)
+                    .overlay(
+                        Capsule(style: .continuous)
+                            .strokeBorder(ThemeColors.hairlineBorder, lineWidth: 1)
+                    )
+            )
+        }
+        .accessibilityLabel(L10n.tr("Switch Profile", locale: locale))
+        .sheet(isPresented: $showAddProfileSheet) {
+            ProfileEditorSheet(
+                existingProfile: nil,
+                onSave: { created in
+                    preferences.selectedProfileID = created.id
+                    BPSyncService.syncAll(
+                        preferences: preferences,
+                        isPro: storeManager.isPro,
+                        modelContext: modelContext
+                    )
+                }
+            )
+            .environment(\.locale, locale)
         }
     }
 }

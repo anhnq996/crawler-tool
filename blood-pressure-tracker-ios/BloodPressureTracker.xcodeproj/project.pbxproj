@@ -1,0 +1,1015 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		060864F8971BD87F367980E2 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFDDCDDD13AC46D73A72D830 /* AppConstants.swift */; };
+		0B2CB8C3391F649DD024B456 /* UIHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FF552E9D525E5424416FAD1 /* UIHelpers.swift */; };
+		1745CAC00F06FFC01A470BF1 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82F9F235E523D30026006D63 /* WidgetSnapshot.swift */; };
+		1A8D229546033A2C515AAFAC /* LanguagePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01D6C2659315430D5C206FC8 /* LanguagePickerView.swift */; };
+		1AAB835422B5AD855D9A4561 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82F9F235E523D30026006D63 /* WidgetSnapshot.swift */; };
+		1BBBB07D221D1F028AEC8377 /* BPStoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8C4306091745467E8A9FE0F /* BPStoreManager.swift */; };
+		290846379F8F1A2468F50B3B /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DEBA4111A2ABB12077D53A1 /* DashboardView.swift */; };
+		307D5B97B0C22DD646CEED92 /* L10nTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0445C53D9D0AC689CAF2FD0 /* L10nTests.swift */; };
+		30E4BA56B6D15357C9C7CA73 /* BPAnalytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2554612BEF15C21D90A2715 /* BPAnalytics.swift */; };
+		3AFAB8CC388D11B4E690310F /* LogReadingSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76624C78F7B43D1F100ED605 /* LogReadingSheetView.swift */; };
+		42A9DB92F08CA34D59477181 /* BPReadingParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3761BF254318EC756828FD6A /* BPReadingParser.swift */; };
+		46DD3A373549CC5EDA85D689 /* BPNotificationScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A31E860146A9EB4EC66238 /* BPNotificationScheduler.swift */; };
+		4FC213B0E4EEDEA550861300 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFDDCDDD13AC46D73A72D830 /* AppConstants.swift */; };
+		5067EC43A161BFAB05179ED4 /* BPCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EA4E94700A9C8BAF18B7161 /* BPCategory.swift */; };
+		5D1FB2F71E313B3AF5BD75D8 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7071EFFF966C16DAAD4E9BC5 /* Foundation.framework */; };
+		63DC309D5C65EDCB002EB072 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 225A6BA0D3FD909196176658 /* L10n.swift */; };
+		6874316DA7D8D86AD08A22D6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 98EA329101C1F68554735FB8 /* PrivacyInfo.xcprivacy */; };
+		6C6393CD639E211B93A3C605 /* BPExportServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8A634E842ACA55E633D414E /* BPExportServiceTests.swift */; };
+		6C6C96CCCBA71C887E3C19C4 /* BPEnums.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15A277AFA632B7F9D3A8CAC2 /* BPEnums.swift */; };
+		700E2473EA5D925E179FA0DC /* BPNotificationSchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EA50CC9AF1AF738BA21CDD2 /* BPNotificationSchedulerTests.swift */; };
+		780B3FBC03225C97C9332CCE /* DemoDataSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6906C55E13FD8EAB7B318DF /* DemoDataSeeder.swift */; };
+		79A1673B4DE1C95C0F965D77 /* BPMonitorOCRService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CF02B95374DF2514F6908DB /* BPMonitorOCRService.swift */; };
+		7E6980D58B91AF145F779171 /* BPProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD6F94B16574DD15367CCA36 /* BPProfile.swift */; };
+		7FC9C78CFC78E49678B4EDD0 /* OnboardingFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30D07B84587748537CE2852 /* OnboardingFlowView.swift */; };
+		876387C29381493B827DCB50 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 28965DC9F5ABBC0CAD5C80A8 /* Localizable.xcstrings */; };
+		8C6444F8E703817901870EFF /* HapticEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 045734B0E42AFEC71AC111CC /* HapticEngine.swift */; };
+		97103DC0CC8E4A89ED67DE1D /* BPCategoryBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 862DE0903AFADD1E455C65B0 /* BPCategoryBadge.swift */; };
+		988AE904B6BBF0CEF7C0D9EC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8680CE63F338F93F6EB4C91D /* PrivacyInfo.xcprivacy */; };
+		999B91E08946F14E085BA309 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7071EFFF966C16DAAD4E9BC5 /* Foundation.framework */; };
+		99C93008B77ED48865B25505 /* HistoryExportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E0A28AFFC58F6302B581486 /* HistoryExportView.swift */; };
+		9A620D827B85D4E2795BC6C7 /* PulseLogApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA766FB81262A0E440AF3F98 /* PulseLogApp.swift */; };
+		9BB320D0FF3C2C434CFEBA75 /* PulseLogWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654F04E4CE992548E1F638EA /* PulseLogWidgetBundle.swift */; };
+		A0D3256536761C59BD07CCEA /* CardSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = F346A07E3CE97D52DFF8EC11 /* CardSurface.swift */; };
+		A53A260D6BC04586EA19B34D /* BPExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8F49A1E4CDD33BA5BC00E70 /* BPExportService.swift */; };
+		A7ED16542C02DF5B30D4680F /* BPFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 839DA797ACE25EF216D09FD3 /* BPFormatting.swift */; };
+		A95C454B4544E45C5E266885 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 225A6BA0D3FD909196176658 /* L10n.swift */; };
+		A9ED92158DFA8BD20B7A53A5 /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCFD9B0FCFE87EF7C3EC08D2 /* Typography.swift */; };
+		AB5C9811C3125BB33799B519 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0713461334DE02943D77F95E /* Assets.xcassets */; };
+		ACDD7A0B227F4737A8EE4FF6 /* BPAnalyticsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3060F4C08BE65195B341701E /* BPAnalyticsTests.swift */; };
+		B37EFBF25AF492329CD49F1F /* BPFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 839DA797ACE25EF216D09FD3 /* BPFormatting.swift */; };
+		B54410FDE0A4C639A80C9C4A /* TrendsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4A2E354360EC52592075DF9 /* TrendsView.swift */; };
+		B822FA9BA09A13E17E06E891 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 28965DC9F5ABBC0CAD5C80A8 /* Localizable.xcstrings */; };
+		C1AD05BDC578DF9E7BE080D5 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 6FCC53A0C2F0EE2D6FE5314A /* InfoPlist.xcstrings */; };
+		C3C20BDEDE4C9D80B13CF554 /* LatestReadingWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FBF4274DE0386B6893BA3FA /* LatestReadingWidget.swift */; };
+		C870198D2F208636CAC363FF /* BPReadingParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54B97C455772A6C119DF63B2 /* BPReadingParserTests.swift */; };
+		CA08AA948BBA5A3A37F00694 /* HealthKitSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F37B847E3FDB5DA21BF95203 /* HealthKitSyncService.swift */; };
+		D2236B646B5C1F8A82E439FD /* BloodPressureTrackerWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2CC8BCC6427047FD2D1C6B58 /* BloodPressureTrackerWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D5C89C1E4B6080670ACED041 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38C0B98B6ED75C8DECF2CAFD /* PaywallView.swift */; };
+		D9CA695215DBAF946EFDCBA4 /* ThemeColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2DA6A8DE4D56C1D0B00FE0 /* ThemeColors.swift */; };
+		E3EB5D1BB1CAA4EAD2B797B7 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1C360C7F6629540E36540F9 /* SettingsView.swift */; };
+		EB1CEA0F00ACCD24DC1C4B1B /* AppPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BF0536D841D812B10A0C892 /* AppPreferences.swift */; };
+		EBC332725D18DA19A17B77E6 /* BPCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EA4E94700A9C8BAF18B7161 /* BPCategory.swift */; };
+		EED669422FF8F7F1B6F3AA6E /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7071EFFF966C16DAAD4E9BC5 /* Foundation.framework */; };
+		F027A02E1B34D06ABBFA2F0D /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FA82ECE9F79B78EAA8F195 /* MainTabView.swift */; };
+		F471C1000C877047231C6D4E /* BPReading.swift in Sources */ = {isa = PBXBuildFile; fileRef = A49EB355A3C72E3E611BE9B6 /* BPReading.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		10D84B0D99D26547BD8B3E7B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B90C73FFE7184C0CB2C90F61 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4C3C0C29F6439D3F116B9DB5;
+			remoteInfo = BloodPressureTrackerWidget;
+		};
+		AD7336C5B162AE4AA9C49931 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B90C73FFE7184C0CB2C90F61 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA50565252BF5707ED1F0BF2;
+			remoteInfo = BloodPressureTracker;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		41DBE2088D825CAF76EAEEA9 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D2236B646B5C1F8A82E439FD /* BloodPressureTrackerWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		01D6C2659315430D5C206FC8 /* LanguagePickerView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LanguagePickerView.swift; sourceTree = "<group>"; };
+		045734B0E42AFEC71AC111CC /* HapticEngine.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HapticEngine.swift; sourceTree = "<group>"; };
+		0713461334DE02943D77F95E /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0B2DA6A8DE4D56C1D0B00FE0 /* ThemeColors.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ThemeColors.swift; sourceTree = "<group>"; };
+		0EA50CC9AF1AF738BA21CDD2 /* BPNotificationSchedulerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BPNotificationSchedulerTests.swift; sourceTree = "<group>"; };
+		15A277AFA632B7F9D3A8CAC2 /* BPEnums.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BPEnums.swift; sourceTree = "<group>"; };
+		1F78C7980502F58127815753 /* BloodPressureTracker.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = BloodPressureTracker.entitlements; sourceTree = "<group>"; };
+		225A6BA0D3FD909196176658 /* L10n.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		28965DC9F5ABBC0CAD5C80A8 /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		2CC8BCC6427047FD2D1C6B58 /* BloodPressureTrackerWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BloodPressureTrackerWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		3060F4C08BE65195B341701E /* BPAnalyticsTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BPAnalyticsTests.swift; sourceTree = "<group>"; };
+		36F0B7027A0E723ECD9654CD /* BloodPressureTrackerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BloodPressureTrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3761BF254318EC756828FD6A /* BPReadingParser.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BPReadingParser.swift; sourceTree = "<group>"; };
+		38C0B98B6ED75C8DECF2CAFD /* PaywallView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		39A3282293E4B5730DBEF65A /* WidgetExtension.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = WidgetExtension.entitlements; sourceTree = "<group>"; };
+		3CF02B95374DF2514F6908DB /* BPMonitorOCRService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BPMonitorOCRService.swift; sourceTree = "<group>"; };
+		4DEBA4111A2ABB12077D53A1 /* DashboardView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		4FBF4274DE0386B6893BA3FA /* LatestReadingWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LatestReadingWidget.swift; sourceTree = "<group>"; };
+		54B97C455772A6C119DF63B2 /* BPReadingParserTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BPReadingParserTests.swift; sourceTree = "<group>"; };
+		654F04E4CE992548E1F638EA /* PulseLogWidgetBundle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PulseLogWidgetBundle.swift; sourceTree = "<group>"; };
+		6E0A28AFFC58F6302B581486 /* HistoryExportView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HistoryExportView.swift; sourceTree = "<group>"; };
+		6FCC53A0C2F0EE2D6FE5314A /* InfoPlist.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		7071EFFF966C16DAAD4E9BC5 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		76624C78F7B43D1F100ED605 /* LogReadingSheetView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LogReadingSheetView.swift; sourceTree = "<group>"; };
+		7BF0536D841D812B10A0C892 /* AppPreferences.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppPreferences.swift; sourceTree = "<group>"; };
+		7EA4E94700A9C8BAF18B7161 /* BPCategory.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BPCategory.swift; sourceTree = "<group>"; };
+		7FF552E9D525E5424416FAD1 /* UIHelpers.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UIHelpers.swift; sourceTree = "<group>"; };
+		82F9F235E523D30026006D63 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
+		8359FF9AE8617FB355653C22 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		839DA797ACE25EF216D09FD3 /* BPFormatting.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BPFormatting.swift; sourceTree = "<group>"; };
+		862DE0903AFADD1E455C65B0 /* BPCategoryBadge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BPCategoryBadge.swift; sourceTree = "<group>"; };
+		8680CE63F338F93F6EB4C91D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		86BDA4029338323C5C0D5DE8 /* Configuration.storekit */ = {isa = PBXFileReference; includeInIndex = 1; path = Configuration.storekit; sourceTree = "<group>"; };
+		98EA329101C1F68554735FB8 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A30D07B84587748537CE2852 /* OnboardingFlowView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OnboardingFlowView.swift; sourceTree = "<group>"; };
+		A49EB355A3C72E3E611BE9B6 /* BPReading.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BPReading.swift; sourceTree = "<group>"; };
+		AFDDCDDD13AC46D73A72D830 /* AppConstants.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppConstants.swift; sourceTree = "<group>"; };
+		B0445C53D9D0AC689CAF2FD0 /* L10nTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = L10nTests.swift; sourceTree = "<group>"; };
+		B8C4306091745467E8A9FE0F /* BPStoreManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BPStoreManager.swift; sourceTree = "<group>"; };
+		BD6F94B16574DD15367CCA36 /* BPProfile.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BPProfile.swift; sourceTree = "<group>"; };
+		C4A31E860146A9EB4EC66238 /* BPNotificationScheduler.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BPNotificationScheduler.swift; sourceTree = "<group>"; };
+		C6906C55E13FD8EAB7B318DF /* DemoDataSeeder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DemoDataSeeder.swift; sourceTree = "<group>"; };
+		CA766FB81262A0E440AF3F98 /* PulseLogApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PulseLogApp.swift; sourceTree = "<group>"; };
+		CB1932CA715FE5B629BBE388 /* BloodPressureTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BloodPressureTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CCFD9B0FCFE87EF7C3EC08D2 /* Typography.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
+		D4A2E354360EC52592075DF9 /* TrendsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrendsView.swift; sourceTree = "<group>"; };
+		D78E2AAF565CC37A5674AB82 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D8A634E842ACA55E633D414E /* BPExportServiceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BPExportServiceTests.swift; sourceTree = "<group>"; };
+		E2554612BEF15C21D90A2715 /* BPAnalytics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BPAnalytics.swift; sourceTree = "<group>"; };
+		F1C360C7F6629540E36540F9 /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F346A07E3CE97D52DFF8EC11 /* CardSurface.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CardSurface.swift; sourceTree = "<group>"; };
+		F37B847E3FDB5DA21BF95203 /* HealthKitSyncService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HealthKitSyncService.swift; sourceTree = "<group>"; };
+		F6FA82ECE9F79B78EAA8F195 /* MainTabView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		F8F49A1E4CDD33BA5BC00E70 /* BPExportService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BPExportService.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4B00894ABB9B2D74F8F98F98 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5D1FB2F71E313B3AF5BD75D8 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5354BD7DC3C183C0507189FC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				999B91E08946F14E085BA309 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A88B392687FBFA25CAB34E23 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EED669422FF8F7F1B6F3AA6E /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		008385F13BA5C75BF6F7A48A /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				0D41A2C793A4D23932CC5E56 /* Core */,
+				81DF9D2A7A002DBFB0860793 /* UI */,
+			);
+			name = Sources;
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		0493D33E432EC2DEB89536E0 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				0713461334DE02943D77F95E /* Assets.xcassets */,
+				28965DC9F5ABBC0CAD5C80A8 /* Localizable.xcstrings */,
+				6FCC53A0C2F0EE2D6FE5314A /* InfoPlist.xcstrings */,
+				8680CE63F338F93F6EB4C91D /* PrivacyInfo.xcprivacy */,
+			);
+			name = Resources;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		06E69E934FCD171A863238FA /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				4FBF4274DE0386B6893BA3FA /* LatestReadingWidget.swift */,
+				654F04E4CE992548E1F638EA /* PulseLogWidgetBundle.swift */,
+			);
+			name = Sources;
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		0D41A2C793A4D23932CC5E56 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				214094D2A95B785100D05E0F /* Models */,
+				2687FA91431D067FCB4F9E9F /* Services */,
+				33B00FA2011E1895BBFD7492 /* State */,
+			);
+			name = Core;
+			path = Core;
+			sourceTree = "<group>";
+		};
+		14E0950E6AF8D7D324E60919 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				4DEBA4111A2ABB12077D53A1 /* DashboardView.swift */,
+			);
+			name = Dashboard;
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		214094D2A95B785100D05E0F /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				15A277AFA632B7F9D3A8CAC2 /* BPEnums.swift */,
+				BD6F94B16574DD15367CCA36 /* BPProfile.swift */,
+				A49EB355A3C72E3E611BE9B6 /* BPReading.swift */,
+			);
+			name = Models;
+			path = Models;
+			sourceTree = "<group>";
+		};
+		2687FA91431D067FCB4F9E9F /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				E2554612BEF15C21D90A2715 /* BPAnalytics.swift */,
+				F8F49A1E4CDD33BA5BC00E70 /* BPExportService.swift */,
+				3CF02B95374DF2514F6908DB /* BPMonitorOCRService.swift */,
+				C4A31E860146A9EB4EC66238 /* BPNotificationScheduler.swift */,
+				3761BF254318EC756828FD6A /* BPReadingParser.swift */,
+				B8C4306091745467E8A9FE0F /* BPStoreManager.swift */,
+				C6906C55E13FD8EAB7B318DF /* DemoDataSeeder.swift */,
+				F37B847E3FDB5DA21BF95203 /* HealthKitSyncService.swift */,
+			);
+			name = Services;
+			path = Services;
+			sourceTree = "<group>";
+		};
+		33B00FA2011E1895BBFD7492 /* State */ = {
+			isa = PBXGroup;
+			children = (
+				7BF0536D841D812B10A0C892 /* AppPreferences.swift */,
+			);
+			name = State;
+			path = State;
+			sourceTree = "<group>";
+		};
+		4A44A4C5F3110BF217B68C25 /* History */ = {
+			isa = PBXGroup;
+			children = (
+				6E0A28AFFC58F6302B581486 /* HistoryExportView.swift */,
+			);
+			name = History;
+			path = History;
+			sourceTree = "<group>";
+		};
+		53E4845546D4B6666523FDB5 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				862DE0903AFADD1E455C65B0 /* BPCategoryBadge.swift */,
+				F346A07E3CE97D52DFF8EC11 /* CardSurface.swift */,
+				045734B0E42AFEC71AC111CC /* HapticEngine.swift */,
+				0B2DA6A8DE4D56C1D0B00FE0 /* ThemeColors.swift */,
+				CCFD9B0FCFE87EF7C3EC08D2 /* Typography.swift */,
+				7FF552E9D525E5424416FAD1 /* UIHelpers.swift */,
+			);
+			name = DesignSystem;
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		572108AC720D4C63DE1523A3 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				008385F13BA5C75BF6F7A48A /* Sources */,
+				0493D33E432EC2DEB89536E0 /* Resources */,
+				8359FF9AE8617FB355653C22 /* Info.plist */,
+				1F78C7980502F58127815753 /* BloodPressureTracker.entitlements */,
+				86BDA4029338323C5C0D5DE8 /* Configuration.storekit */,
+			);
+			name = App;
+			path = App;
+			sourceTree = "<group>";
+		};
+		69A78499369B17068181E7E9 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				3060F4C08BE65195B341701E /* BPAnalyticsTests.swift */,
+				D8A634E842ACA55E633D414E /* BPExportServiceTests.swift */,
+				0EA50CC9AF1AF738BA21CDD2 /* BPNotificationSchedulerTests.swift */,
+				54B97C455772A6C119DF63B2 /* BPReadingParserTests.swift */,
+				B0445C53D9D0AC689CAF2FD0 /* L10nTests.swift */,
+			);
+			name = Tests;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		6F67D67C8A249814F3102BA9 /* WidgetExtension */ = {
+			isa = PBXGroup;
+			children = (
+				06E69E934FCD171A863238FA /* Sources */,
+				98EA329101C1F68554735FB8 /* PrivacyInfo.xcprivacy */,
+				D78E2AAF565CC37A5674AB82 /* Info.plist */,
+				39A3282293E4B5730DBEF65A /* WidgetExtension.entitlements */,
+			);
+			name = WidgetExtension;
+			path = WidgetExtension;
+			sourceTree = "<group>";
+		};
+		70A5C2AD70840644E9F1FE1D /* Paywall */ = {
+			isa = PBXGroup;
+			children = (
+				38C0B98B6ED75C8DECF2CAFD /* PaywallView.swift */,
+			);
+			name = Paywall;
+			path = Paywall;
+			sourceTree = "<group>";
+		};
+		81DF9D2A7A002DBFB0860793 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				53E4845546D4B6666523FDB5 /* DesignSystem */,
+				CA766FB81262A0E440AF3F98 /* PulseLogApp.swift */,
+				FD4C9A48DF6739CFD3D79D20 /* Screens */,
+			);
+			name = UI;
+			path = UI;
+			sourceTree = "<group>";
+		};
+		82A52E14AB1A605DFE8A8A91 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				AFDDCDDD13AC46D73A72D830 /* AppConstants.swift */,
+				7EA4E94700A9C8BAF18B7161 /* BPCategory.swift */,
+				839DA797ACE25EF216D09FD3 /* BPFormatting.swift */,
+				225A6BA0D3FD909196176658 /* L10n.swift */,
+				82F9F235E523D30026006D63 /* WidgetSnapshot.swift */,
+			);
+			name = Shared;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		85E5AF71784409473F94071E /* Trends */ = {
+			isa = PBXGroup;
+			children = (
+				D4A2E354360EC52592075DF9 /* TrendsView.swift */,
+			);
+			name = Trends;
+			path = Trends;
+			sourceTree = "<group>";
+		};
+		8EF68DDCC9F3849A2C89F57C /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				BA1F4C10B0336F449887E0AA /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		929468B77F6FEFF311EB0C00 /* Log */ = {
+			isa = PBXGroup;
+			children = (
+				76624C78F7B43D1F100ED605 /* LogReadingSheetView.swift */,
+			);
+			name = Log;
+			path = Log;
+			sourceTree = "<group>";
+		};
+		ACD843A1AE9878B523228330 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				A30D07B84587748537CE2852 /* OnboardingFlowView.swift */,
+			);
+			name = Onboarding;
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		B31223DDC16178DD48E527B8 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				01D6C2659315430D5C206FC8 /* LanguagePickerView.swift */,
+				F1C360C7F6629540E36540F9 /* SettingsView.swift */,
+			);
+			name = Settings;
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		BA1F4C10B0336F449887E0AA /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				7071EFFF966C16DAAD4E9BC5 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		DE60FD01A0561136DD85B0BD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CB1932CA715FE5B629BBE388 /* BloodPressureTracker.app */,
+				2CC8BCC6427047FD2D1C6B58 /* BloodPressureTrackerWidget.appex */,
+				36F0B7027A0E723ECD9654CD /* BloodPressureTrackerTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EC13D42B5F0FEAD0D83B475F = {
+			isa = PBXGroup;
+			children = (
+				DE60FD01A0561136DD85B0BD /* Products */,
+				8EF68DDCC9F3849A2C89F57C /* Frameworks */,
+				82A52E14AB1A605DFE8A8A91 /* Shared */,
+				572108AC720D4C63DE1523A3 /* App */,
+				6F67D67C8A249814F3102BA9 /* WidgetExtension */,
+				69A78499369B17068181E7E9 /* Tests */,
+			);
+			sourceTree = "<group>";
+		};
+		FD4C9A48DF6739CFD3D79D20 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				14E0950E6AF8D7D324E60919 /* Dashboard */,
+				4A44A4C5F3110BF217B68C25 /* History */,
+				929468B77F6FEFF311EB0C00 /* Log */,
+				F6FA82ECE9F79B78EAA8F195 /* MainTabView.swift */,
+				ACD843A1AE9878B523228330 /* Onboarding */,
+				70A5C2AD70840644E9F1FE1D /* Paywall */,
+				B31223DDC16178DD48E527B8 /* Settings */,
+				85E5AF71784409473F94071E /* Trends */,
+			);
+			name = Screens;
+			path = Screens;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4C3C0C29F6439D3F116B9DB5 /* BloodPressureTrackerWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 91DFDCEF5B3D11563E0805C5 /* Build configuration list for PBXNativeTarget "BloodPressureTrackerWidget" */;
+			buildPhases = (
+				E71F06E292E6EBF93ABCA6FD /* Sources */,
+				4B00894ABB9B2D74F8F98F98 /* Frameworks */,
+				D603F1F36B783BB8A28598CE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BloodPressureTrackerWidget;
+			productName = BloodPressureTrackerWidget;
+			productReference = 2CC8BCC6427047FD2D1C6B58 /* BloodPressureTrackerWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		AA50565252BF5707ED1F0BF2 /* BloodPressureTracker */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2179716A204098D9442B35F9 /* Build configuration list for PBXNativeTarget "BloodPressureTracker" */;
+			buildPhases = (
+				6E5CCB064EAFED54BD35C9F8 /* Sources */,
+				A88B392687FBFA25CAB34E23 /* Frameworks */,
+				6B9B49344DF409C705502658 /* Resources */,
+				41DBE2088D825CAF76EAEEA9 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A013638DE15879F4F3A1C3B9 /* PBXTargetDependency */,
+			);
+			name = BloodPressureTracker;
+			productName = BloodPressureTracker;
+			productReference = CB1932CA715FE5B629BBE388 /* BloodPressureTracker.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B00A93502DDD1E9973F8C6B1 /* BloodPressureTrackerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BCAE6895ACC77336273D61B2 /* Build configuration list for PBXNativeTarget "BloodPressureTrackerTests" */;
+			buildPhases = (
+				F1363542B682A88C0DC10CD9 /* Sources */,
+				5354BD7DC3C183C0507189FC /* Frameworks */,
+				34EF0ACCFD9B2A70A7DE01BE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6524EE6F5A5235C859AB1319 /* PBXTargetDependency */,
+			);
+			name = BloodPressureTrackerTests;
+			productName = BloodPressureTrackerTests;
+			productReference = 36F0B7027A0E723ECD9654CD /* BloodPressureTrackerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B90C73FFE7184C0CB2C90F61 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					4C3C0C29F6439D3F116B9DB5 = {
+						DevelopmentTeam = 9S62582432;
+						ProvisioningStyle = Automatic;
+						SystemCapabilities = {
+							com.apple.ApplicationGroups.iOS = {
+								enabled = 1;
+							};
+						};
+					};
+					AA50565252BF5707ED1F0BF2 = {
+						DevelopmentTeam = 9S62582432;
+						ProvisioningStyle = Automatic;
+						SystemCapabilities = {
+							com.apple.ApplicationGroups.iOS = {
+								enabled = 1;
+							};
+							com.apple.HealthKit = {
+								enabled = 1;
+							};
+						};
+					};
+					B00A93502DDD1E9973F8C6B1 = {
+						DevelopmentTeam = 9S62582432;
+						ProvisioningStyle = Automatic;
+						TestTargetID = AA50565252BF5707ED1F0BF2;
+					};
+				};
+			};
+			buildConfigurationList = E553F31549FD0C74A58806F4 /* Build configuration list for PBXProject "BloodPressureTracker" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				"en-GB",
+				vi,
+				ja,
+				ko,
+				de,
+				fr,
+				es,
+				it,
+				"pt-BR",
+				"pt-PT",
+				nl,
+				pl,
+				sv,
+				da,
+				nb,
+				fi,
+				cs,
+				tr,
+				"zh-Hans",
+				"zh-Hant",
+				th,
+				id,
+			);
+			mainGroup = EC13D42B5F0FEAD0D83B475F;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DE60FD01A0561136DD85B0BD /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA50565252BF5707ED1F0BF2 /* BloodPressureTracker */,
+				4C3C0C29F6439D3F116B9DB5 /* BloodPressureTrackerWidget */,
+				B00A93502DDD1E9973F8C6B1 /* BloodPressureTrackerTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		34EF0ACCFD9B2A70A7DE01BE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6B9B49344DF409C705502658 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AB5C9811C3125BB33799B519 /* Assets.xcassets in Resources */,
+				B822FA9BA09A13E17E06E891 /* Localizable.xcstrings in Resources */,
+				C1AD05BDC578DF9E7BE080D5 /* InfoPlist.xcstrings in Resources */,
+				988AE904B6BBF0CEF7C0D9EC /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D603F1F36B783BB8A28598CE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				876387C29381493B827DCB50 /* Localizable.xcstrings in Resources */,
+				6874316DA7D8D86AD08A22D6 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6E5CCB064EAFED54BD35C9F8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4FC213B0E4EEDEA550861300 /* AppConstants.swift in Sources */,
+				EBC332725D18DA19A17B77E6 /* BPCategory.swift in Sources */,
+				A7ED16542C02DF5B30D4680F /* BPFormatting.swift in Sources */,
+				63DC309D5C65EDCB002EB072 /* L10n.swift in Sources */,
+				1745CAC00F06FFC01A470BF1 /* WidgetSnapshot.swift in Sources */,
+				6C6C96CCCBA71C887E3C19C4 /* BPEnums.swift in Sources */,
+				7E6980D58B91AF145F779171 /* BPProfile.swift in Sources */,
+				F471C1000C877047231C6D4E /* BPReading.swift in Sources */,
+				30E4BA56B6D15357C9C7CA73 /* BPAnalytics.swift in Sources */,
+				A53A260D6BC04586EA19B34D /* BPExportService.swift in Sources */,
+				79A1673B4DE1C95C0F965D77 /* BPMonitorOCRService.swift in Sources */,
+				46DD3A373549CC5EDA85D689 /* BPNotificationScheduler.swift in Sources */,
+				42A9DB92F08CA34D59477181 /* BPReadingParser.swift in Sources */,
+				1BBBB07D221D1F028AEC8377 /* BPStoreManager.swift in Sources */,
+				780B3FBC03225C97C9332CCE /* DemoDataSeeder.swift in Sources */,
+				CA08AA948BBA5A3A37F00694 /* HealthKitSyncService.swift in Sources */,
+				EB1CEA0F00ACCD24DC1C4B1B /* AppPreferences.swift in Sources */,
+				97103DC0CC8E4A89ED67DE1D /* BPCategoryBadge.swift in Sources */,
+				A0D3256536761C59BD07CCEA /* CardSurface.swift in Sources */,
+				8C6444F8E703817901870EFF /* HapticEngine.swift in Sources */,
+				D9CA695215DBAF946EFDCBA4 /* ThemeColors.swift in Sources */,
+				A9ED92158DFA8BD20B7A53A5 /* Typography.swift in Sources */,
+				0B2CB8C3391F649DD024B456 /* UIHelpers.swift in Sources */,
+				9A620D827B85D4E2795BC6C7 /* PulseLogApp.swift in Sources */,
+				290846379F8F1A2468F50B3B /* DashboardView.swift in Sources */,
+				99C93008B77ED48865B25505 /* HistoryExportView.swift in Sources */,
+				3AFAB8CC388D11B4E690310F /* LogReadingSheetView.swift in Sources */,
+				F027A02E1B34D06ABBFA2F0D /* MainTabView.swift in Sources */,
+				7FC9C78CFC78E49678B4EDD0 /* OnboardingFlowView.swift in Sources */,
+				D5C89C1E4B6080670ACED041 /* PaywallView.swift in Sources */,
+				1A8D229546033A2C515AAFAC /* LanguagePickerView.swift in Sources */,
+				E3EB5D1BB1CAA4EAD2B797B7 /* SettingsView.swift in Sources */,
+				B54410FDE0A4C639A80C9C4A /* TrendsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E71F06E292E6EBF93ABCA6FD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				060864F8971BD87F367980E2 /* AppConstants.swift in Sources */,
+				5067EC43A161BFAB05179ED4 /* BPCategory.swift in Sources */,
+				B37EFBF25AF492329CD49F1F /* BPFormatting.swift in Sources */,
+				A95C454B4544E45C5E266885 /* L10n.swift in Sources */,
+				1AAB835422B5AD855D9A4561 /* WidgetSnapshot.swift in Sources */,
+				C3C20BDEDE4C9D80B13CF554 /* LatestReadingWidget.swift in Sources */,
+				9BB320D0FF3C2C434CFEBA75 /* PulseLogWidgetBundle.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1363542B682A88C0DC10CD9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ACDD7A0B227F4737A8EE4FF6 /* BPAnalyticsTests.swift in Sources */,
+				6C6393CD639E211B93A3C605 /* BPExportServiceTests.swift in Sources */,
+				700E2473EA5D925E179FA0DC /* BPNotificationSchedulerTests.swift in Sources */,
+				C870198D2F208636CAC363FF /* BPReadingParserTests.swift in Sources */,
+				307D5B97B0C22DD646CEED92 /* L10nTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6524EE6F5A5235C859AB1319 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = BloodPressureTracker;
+			target = AA50565252BF5707ED1F0BF2 /* BloodPressureTracker */;
+			targetProxy = AD7336C5B162AE4AA9C49931 /* PBXContainerItemProxy */;
+		};
+		A013638DE15879F4F3A1C3B9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = BloodPressureTrackerWidget;
+			target = 4C3C0C29F6439D3F116B9DB5 /* BloodPressureTrackerWidget */;
+			targetProxy = 10D84B0D99D26547BD8B3E7B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1194D91F736F93537E6A32F2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = App/BloodPressureTracker.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9S62582432;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helpfulbench.bptracker;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3D750CC83742401010A6FED1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		6CB4D6A0BC0A9D555A3AEB50 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = App/BloodPressureTracker.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9S62582432;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helpfulbench.bptracker;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		82DAFE34F00099B1C9C7F31C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9S62582432;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helpfulbench.bptracker.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BloodPressureTracker.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BloodPressureTracker";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		BDC856977351B8B8EE0F48FE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = WidgetExtension/WidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9S62582432;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = WidgetExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helpfulbench.bptracker.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C585CF5F5E3D94EAF8BD457A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9S62582432;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helpfulbench.bptracker.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BloodPressureTracker.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BloodPressureTracker";
+			};
+			name = Debug;
+		};
+		CC50D0260FF17C57DC8AF5CB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F890AD690E355BFEDAE72D8F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = WidgetExtension/WidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9S62582432;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = WidgetExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helpfulbench.bptracker.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2179716A204098D9442B35F9 /* Build configuration list for PBXNativeTarget "BloodPressureTracker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6CB4D6A0BC0A9D555A3AEB50 /* Release */,
+				1194D91F736F93537E6A32F2 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		91DFDCEF5B3D11563E0805C5 /* Build configuration list for PBXNativeTarget "BloodPressureTrackerWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F890AD690E355BFEDAE72D8F /* Release */,
+				BDC856977351B8B8EE0F48FE /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BCAE6895ACC77336273D61B2 /* Build configuration list for PBXNativeTarget "BloodPressureTrackerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				82DAFE34F00099B1C9C7F31C /* Release */,
+				C585CF5F5E3D94EAF8BD457A /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E553F31549FD0C74A58806F4 /* Build configuration list for PBXProject "BloodPressureTracker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CC50D0260FF17C57DC8AF5CB /* Debug */,
+				3D750CC83742401010A6FED1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B90C73FFE7184C0CB2C90F61 /* Project object */;
+}
