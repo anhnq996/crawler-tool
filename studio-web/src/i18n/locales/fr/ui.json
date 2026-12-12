@@ -2,7 +2,7 @@
   "meta": {
     "defaultTitle": "HelpfulBench — Apps iOS calmes et privées, payées une seule fois",
     "titleTemplate": "%s | HelpfulBench",
-    "description": "HelpfulBench conçoit des apps iPhone calmes et respectueuses de votre vie privée : PulseLog, ClosetCraft et Kanso. Sans pub, sans compte, vos données restent sur votre appareil et vous payez une seule fois."
+    "description": "HelpfulBench conçoit des apps iPhone calmes et respectueuses de votre vie privée : PulseLog, StillHum et SubWard. Sans pub, sans compte, vos données restent sur votre appareil et vous payez une seule fois."
   },
   "nav": {
     "apps": "Apps",
@@ -104,10 +104,9 @@
     "accentLabel": "Couleur d’accent {accent}",
     "categoryLabels": {
       "Health": "Santé",
-      "Lifestyle": "Style de vie",
       "Finance": "Finances",
       "Money": "Argent",
-      "Style": "Style"
+      "Sleep": "Sommeil"
     }
   },
   "footer": {
@@ -121,9 +120,9 @@
     "allTools": "Tous les outils",
     "allComparisons": "Tous les comparatifs",
     "compareLinks": {
-      "kanso": "Alternative à Bobby et Rocket Money",
+      "subward": "Alternative à Bobby et Rocket Money",
       "pulselog": "PulseLog vs apps santé dans le cloud",
-      "closetcraft": "ClosetCraft vs apps de dressing par abonnement"
+      "stillhum": "StillHum vs. subscription white noise apps"
     },
     "copyright": "© 2026 HelpfulBench. Indépendant et autofinancé.",
     "noTrackers": "Ce site n’utilise aucun traceur ni cookie tiers."
@@ -153,18 +152,18 @@
       "tagline": "Notez votre tension en quelques secondes et visualisez des tendances lisibles par votre médecin.",
       "description": "Enregistrez vos mesures, ajoutez des notes et exportez un PDF clair pour vos rendez-vous. Tout reste stocké sur votre iPhone, jamais sur un serveur."
     },
-    "closetcraft": {
-      "category": "Style de vie",
-      "short": "Dressing numérique et tenues",
-      "tagline": "Transformez les vêtements que vous possédez déjà en tenues que vous porterez vraiment.",
-      "description": "Cataloguez votre garde-robe, composez des looks et redécouvrez des pièces oubliées. Votre dressing reste strictement privé."
-    },
-    "kanso": {
+    "subward": {
       "category": "Finances",
       "short": "Suivi d’abonnements et d’essais",
       "tagline": "Repérez chaque renouvellement et chaque essai gratuit avant d’être débité.",
       "description": "Ajoutez vos abonnements à la main, recevez un rappel avant chaque échéance et suivez vos économies après résiliation. Sans connexion bancaire.",
       "highlightLabel": "Suit vos économies"
+    },
+    "stillhum": {
+      "category": "Santé",
+      "short": "Bruit blanc procédural et sons pour dormir",
+      "tagline": "Synthétisez en temps réel des paysages sonores continus sur votre appareil sans aucune autorisation requise.",
+      "description": "Mixez en RAM des générateurs procéduraux de bruits blanc, rose, brun et vert, de pluie, d’océan et de ventilateur avec des minuteurs d’endormissement en fondu doux."
     }
   },
   "toolsMeta": {
@@ -180,15 +179,15 @@
       "title": "Calculateur de fin d’essai gratuit",
       "body": "Trouvez la date exacte de conversion d’un essai gratuit et le bon moment pour résilier."
     },
-    "cost-per-wear-calculator": {
-      "title": "Calculateur de coût par utilisation",
-      "body": "Découvrez quels vêtements méritent vraiment leur place dans votre garde-robe."
+    "white-noise-mixer": {
+      "title": "White, pink & brown noise generator",
+      "body": "Compare real-time procedural noise colors in your browser with a sleep fade timer."
     }
   },
   "home": {
     "seo": {
       "title": "HelpfulBench : des apps iOS calmes et privées, payées une seule fois",
-      "description": "HelpfulBench conçoit des apps iPhone calmes et respectueuses de votre vie privée : PulseLog, ClosetCraft et Kanso. Sans pub, sans compte, vos données restent sur votre appareil et vous payez une seule fois."
+      "description": "HelpfulBench conçoit des apps iPhone calmes et respectueuses de votre vie privée : PulseLog, StillHum et SubWard. Sans pub, sans compte, vos données restent sur votre appareil et vous payez une seule fois."
     },
     "heroBadge": "Un studio iOS indépendant",
     "heroTitle": "Des apps calmes et privées qui vous respectent",
@@ -209,17 +208,29 @@
         {
           "title": "Privées par conception",
           "body": "Vos saisies restent sur votre iPhone. Aucun compte à créer, et aucun de nos serveurs ne voit jamais vos données.",
-          "points": ["Sans inscription ni e-mail", "Sans analytique ni traceur", "Verrouillage Face ID en option"]
+          "points": [
+            "Sans inscription ni e-mail",
+            "Sans analytique ni traceur",
+            "Verrouillage Face ID en option"
+          ]
         },
         {
           "title": "Paiement unique",
           "body": "Un prix clair sur l’App Store. Toutes les mises à jour sont incluses, avec une version gratuite généreuse et une option Pro à vie.",
-          "points": ["Family Sharing inclus", "Mises à jour gratuites à vie", "Aucun abonnement imposé"]
+          "points": [
+            "Family Sharing inclus",
+            "Mises à jour gratuites à vie",
+            "Aucun abonnement imposé"
+          ]
         },
         {
           "title": "Pensées pour de vrais besoins",
           "body": "Chaque app part d’un irritant du quotidien repéré dans des milliers d’avis d’utilisateurs, puis reste focalisée sur cette unique solution.",
-          "points": ["Saisie en quelques secondes", "Fonctionne 100 % hors ligne", "Exportez vos données à tout moment"]
+          "points": [
+            "Saisie en quelques secondes",
+            "Fonctionne 100 % hors ligne",
+            "Exportez vos données à tout moment"
+          ]
         }
       ]
     },
@@ -237,8 +248,8 @@
   },
   "appsPage": {
     "seo": {
-      "title": "Nos apps iPhone — PulseLog, ClosetCraft et Kanso",
-      "description": "Découvrez les apps iPhone calmes et privées de HelpfulBench : PulseLog pour la tension artérielle, ClosetCraft pour le dressing numérique et Kanso pour le suivi d’abonnements."
+      "title": "Nos apps iPhone — PulseLog, StillHum et SubWard",
+      "description": "Découvrez les apps iPhone calmes et privées de HelpfulBench : PulseLog pour la tension artérielle, StillHum pour le dressing numérique et SubWard pour le suivi d’abonnements."
     },
     "eyebrow": "Apps iPhone",
     "title": "Trois apps ciblées, conçues sans pub ni compte",
@@ -257,7 +268,11 @@
     "eyebrow": "Outils gratuits",
     "title": "Des calculateurs pratiques directement dans votre navigateur",
     "intro": "Sans inscription, sans e-mail requis, et rien de ce que vous saisissez n’est enregistré ni envoyé à un serveur.",
-    "badges": ["100 % gratuit", "Sans inscription", "Fonctionne hors ligne dans votre navigateur"],
+    "badges": [
+      "100 % gratuit",
+      "Sans inscription",
+      "Fonctionne hors ligne dans votre navigateur"
+    ],
     "ctaTitle": "Envie d’avoir ces outils dans votre poche ?",
     "ctaBody": "Nos apps iPhone ajoutent des rappels, un suivi hors ligne et des exports soignés, toujours sans pub ni compte.",
     "ctaSecondary": "Voir toutes les apps"
@@ -265,7 +280,7 @@
   "comparePage": {
     "seo": {
       "title": "Comparatifs d’apps — Guides honnêtes et sans affiliation",
-      "description": "Comparatifs détaillés de PulseLog, ClosetCraft et Kanso face aux apps santé dans le cloud, aux dressings par abonnement et aux traceurs reliés aux banques."
+      "description": "Comparatifs détaillés de PulseLog, StillHum et SubWard face aux apps santé dans le cloud, aux dressings par abonnement et aux traceurs reliés aux banques."
     },
     "eyebrow": "Comparer",
     "title": "Des comparatifs honnêtes, même quand ce n’est pas nous qu’il faut choisir",
@@ -348,10 +363,10 @@
     },
     "eyebrow": "Kit presse",
     "title": "Ressources presse et médias",
-    "introPrefix": "Tout ce dont les journalistes, newsletters et testeurs ont besoin pour présenter PulseLog, ClosetCraft et Kanso. Écrivez à",
+    "introPrefix": "Tout ce dont les journalistes, newsletters et testeurs ont besoin pour présenter PulseLog, StillHum et SubWard. Écrivez à",
     "introSuffix": "pour obtenir des codes promo App Store ou des captures d’écran.",
     "boilerplateTitle": "Présentation du studio",
-    "boilerplateBody": "HelpfulBench est un studio iOS indépendant et autofinancé qui conçoit des utilitaires du quotidien apaisés, sans publicité, sans compte obligatoire et avec un stockage 100 % local sur l’appareil. Son catalogue comprend PulseLog (carnet de tension artérielle), ClosetCraft (dressing numérique privé et planificateur de tenues) et Kanso (suivi d’abonnements et d’essais gratuits). Chaque app propose une version gratuite complète ainsi qu’une mise à niveau Pro à vie en paiement unique avec Family Sharing.",
+    "boilerplateBody": "HelpfulBench est un studio iOS indépendant et autofinancé qui conçoit des utilitaires du quotidien apaisés, sans publicité, sans compte obligatoire et avec un stockage 100 % local sur l’appareil. Son catalogue comprend PulseLog (carnet de tension artérielle), StillHum (dressing numérique privé et planificateur de tenues) et SubWard (suivi d’abonnements et d’essais gratuits). Chaque app propose une version gratuite complète ainsi qu’une mise à niveau Pro à vie en paiement unique avec Family Sharing.",
     "factsTitle": "Fiche technique des apps",
     "tableHeaders": {
       "app": "App",
@@ -373,7 +388,11 @@
     "eyebrow": "Confidentialité",
     "title": "Politique de confidentialité de HelpfulBench",
     "intro": "Notre modèle économique est simple : nous vendons des apps iOS claires et utiles, jamais vos données personnelles ni d’espaces publicitaires.",
-    "badges": ["Aucun SDK publicitaire", "Aucun cookie de suivi sur ce site", "Vos données restent sur votre iPhone"],
+    "badges": [
+      "Aucun SDK publicitaire",
+      "Aucun cookie de suivi sur ce site",
+      "Vos données restent sur votre iPhone"
+    ],
     "sections": [
       {
         "title": "Ce site web et les outils en ligne",
@@ -399,11 +418,36 @@
   "toolWidgets": {
     "bloodPressure": {
       "cats": {
-        "normal": { "label": "Normale", "sys": "Moins de 120", "join": "et", "dia": "Moins de 80" },
-        "elevated": { "label": "Élevée", "sys": "120–129", "join": "et", "dia": "Moins de 80" },
-        "stage1": { "label": "Hypertension : stade 1", "sys": "130–139", "join": "ou", "dia": "80–89" },
-        "stage2": { "label": "Hypertension : stade 2", "sys": "140 ou plus", "join": "ou", "dia": "90 ou plus" },
-        "crisis": { "label": "Sévère (crise)", "sys": "Plus de 180", "join": "et/ou", "dia": "Plus de 120" }
+        "normal": {
+          "label": "Normale",
+          "sys": "Moins de 120",
+          "join": "et",
+          "dia": "Moins de 80"
+        },
+        "elevated": {
+          "label": "Élevée",
+          "sys": "120–129",
+          "join": "et",
+          "dia": "Moins de 80"
+        },
+        "stage1": {
+          "label": "Hypertension : stade 1",
+          "sys": "130–139",
+          "join": "ou",
+          "dia": "80–89"
+        },
+        "stage2": {
+          "label": "Hypertension : stade 2",
+          "sys": "140 ou plus",
+          "join": "ou",
+          "dia": "90 ou plus"
+        },
+        "crisis": {
+          "label": "Sévère (crise)",
+          "sys": "Plus de 180",
+          "join": "et/ou",
+          "dia": "Plus de 120"
+        }
       },
       "chartAria": "Graphique situant {sys}/{dia} mmHg par rapport aux catégories de tension artérielle",
       "chartAriaDefault": "Graphique des catégories de tension artérielle",
@@ -440,8 +484,24 @@
         "quarterly": "Tous les 3 mois",
         "yearly": "Annuel"
       },
-      "quickAdd": ["Streaming vidéo", "Musique", "Stockage cloud", "Presse", "Fitness", "VPN", "Jeux vidéo", "Panier-repas"],
-      "examples": ["Streaming vidéo", "Musique", "Stockage cloud", "App d’actualités", "App de fitness", "Éditeur photo"],
+      "quickAdd": [
+        "Streaming vidéo",
+        "Musique",
+        "Stockage cloud",
+        "Presse",
+        "Fitness",
+        "VPN",
+        "Jeux vidéo",
+        "Panier-repas"
+      ],
+      "examples": [
+        "Streaming vidéo",
+        "Musique",
+        "Stockage cloud",
+        "App d’actualités",
+        "App de fitness",
+        "Éditeur photo"
+      ],
       "colService": "Service",
       "colPrice": "Prix",
       "colBilled": "Fréquence",
@@ -537,44 +597,6 @@
       "insightIphoneKeep": "Sur iPhone, résilier un essai gratuit immédiatement conserve généralement l’accès jusqu’à la date de fin prévue — vérifiez toutefois l’écran de confirmation.",
       "insightAvoidCharge": "Résilier avant le {cancelBy} évite un prélèvement automatique de {amount}.",
       "insightEnterPrice": "Indiquez le tarif après l’essai ci-dessus pour voir ce que coûterait un oubli."
-    },
-    "costPerWear": {
-      "examples": ["Manteau en laine", "Haut de soirée", "Baskets du quotidien"],
-      "colItem": "Article",
-      "colPricePaid": "Prix payé",
-      "colWearsMonth": "Ports / mois",
-      "colYearsKept": "Années gardées",
-      "itemFallback": "Article {index}",
-      "itemNameAria": "Nom de l’article {index}",
-      "itemPlaceholder": "ex. Veste en jean",
-      "removeAria": "Supprimer {name}",
-      "priceAria": "Prix payé pour {name}",
-      "wearsAria": "Ports par mois pour {name}",
-      "yearsAria": "Années de conservation pour {name}",
-      "mobileHint": "Prix · ports par mois · années gardées",
-      "addButton": "Ajouter un article",
-      "resetExample": "Rétablir l’exemple",
-      "tip": "Astuce : ajoutez plusieurs pièces pour les comparer. Sélectionnez une ligne pour afficher son détail.",
-      "thisItem": "Cet article",
-      "itemCosts": "{name} revient à",
-      "perWearUnit": "par utilisation",
-      "wearsSummarySingle": "{wears} ports sur {years} an pour {price}",
-      "wearsSummaryPlural": "{wears} ports sur {years} ans pour {price}",
-      "comparedLabel": "Comparatif, du coût par utilisation le plus bas au plus élevé",
-      "unnamed": "Sans nom",
-      "emptyLabel": "Coût par utilisation",
-      "emptyHint": "Saisissez un prix et votre fréquence de port.",
-      "mobileSummary": "{name} : {cpw} par utilisation",
-      "mobileItemFallback": "Article",
-      "headlineEmpty": "Ajoutez un vêtement ci-dessus pour calculer son coût par utilisation.",
-      "headlineResult": "Votre {name} vous revient à {cpw} à chaque fois que vous le portez.",
-      "headlineItemFallback": "article",
-      "insightDropBelow1Single": "Portez-le encore {count} fois pour descendre sous la barre de $1 par utilisation.",
-      "insightDropBelow1Plural": "Portez-le encore {count} fois pour descendre sous la barre de $1 par utilisation.",
-      "insightMatchBest": "Pour égaler {bestName} à {bestCpw} par utilisation, il faudrait porter cette pièce {need} fois au total.",
-      "insightBestFallback": "votre pièce la plus rentable",
-      "insightDoubleYears": "La garder {yearsDouble} ans au lieu de {years} réduirait le coût de moitié, à {halfCpw} par utilisation.",
-      "insightIgnoreCare": "Le coût par utilisation exclut l’entretien et les retouches. Ajoutez-les au prix d’achat pour une estimation plus juste."
     }
   }
 }

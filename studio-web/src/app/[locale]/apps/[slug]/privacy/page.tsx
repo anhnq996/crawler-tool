@@ -3,11 +3,12 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import WebPageSchema from '@/components/WebPageSchema'
 import Breadcrumb from '@/components/Breadcrumb'
 import AppIcon from '@/components/AppIcon'
 import { CheckIcon } from '@/components/Icons'
 import { LANDING_CONTENT, PRIVACY_DOCS } from '@/content'
-import { buildAlternates, interpolate, isValidLocale, localePath } from '@/i18n/config'
+import { buildPageMetadata, interpolate, isValidLocale, localePath } from '@/i18n/config'
 import { getLocalizedPrivacyDoc } from '@/i18n/builders'
 
 export function generateStaticParams() {
@@ -23,11 +24,12 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {}
   const data = await getLocalizedPrivacyDoc(slug, locale)
   if (!data) return {}
-  return {
+  return buildPageMetadata({
     title: interpolate(data.ui.common.appPrivacyPolicy, { name: data.doc.app.name }),
     description: `${interpolate(data.ui.common.appPrivacyPolicy, { name: data.doc.app.name })}: ${data.doc.summary.join(', ')}.`,
-    alternates: buildAlternates(`/apps/${slug}/privacy`, locale),
-  }
+    barePath: `/apps/${slug}/privacy`,
+    locale,
+  })
 }
 
 export default async function AppPrivacyPage({
@@ -57,6 +59,12 @@ export default async function AppPrivacyPage({
 
   return (
     <div className="@container flex min-h-screen flex-col bg-canvas">
+      <WebPageSchema
+        title={interpolate(ui.common.appPrivacyPolicy, { name: doc.app.name })}
+        description={`${interpolate(ui.common.appPrivacyPolicy, { name: doc.app.name })}: ${doc.summary.join(', ')}.`}
+        barePath={`/apps/${slug}/privacy`}
+        locale={locale}
+      />
       <Header current="Apps" />
 
       <main className="mx-auto w-full max-w-[1200px] px-5 pt-6 pb-24 @3xl:px-10 @3xl:pt-8 @3xl:pb-32">
@@ -106,7 +114,7 @@ export default async function AppPrivacyPage({
           <article className="space-y-10">
             {doc.sections.map((s) => (
               <section key={s.id} id={s.id} className="scroll-mt-28">
-                <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-ink">{s.title}</h2>
+                <h2 id={`${s.id}-heading`} className="text-[22px] font-semibold tracking-[-0.02em] text-ink">{s.title}</h2>
                 {s.body.map((p) => (
                   <p key={p} className="mt-3 text-[17px] leading-[1.7] text-ink-soft">
                     {p}

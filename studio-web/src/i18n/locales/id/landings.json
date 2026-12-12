@@ -7,7 +7,11 @@
     "hero": {
       "title": "Pelacak & Catatan Tekanan Darah untuk iPhone",
       "subtitle": "Catat hasil ukur dalam hitungan detik, pindai monitor manset Anda, bagikan PDF siap baca dokter. Tanpa iklan, tanpa akun.",
-      "trust": ["Gratis diunduh", "Pro $12.99 sekali bayar", "Data tetap di iPhone Anda"]
+      "trust": [
+        "Gratis diunduh",
+        "Pro $12.99 sekali bayar",
+        "Data tetap di iPhone Anda"
+      ]
     },
     "pain": {
       "eyebrow": "Mengapa PulseLog",
@@ -96,12 +100,30 @@
       "title": "Melihat PulseLog lebih dekat",
       "intro": "Layar yang tenang, angka besar, dan tidak ada yang harus dicari-cari.",
       "items": [
-        { "title": "Hari Ini", "caption": "Hasil ukur terbaru dan rentang mingguan Anda sekilas." },
-        { "title": "Pindai", "caption": "Ambil hasil ukur langsung dari monitor Anda." },
-        { "title": "Tren", "caption": "Rata-rata pagi dan malam, berdampingan." },
-        { "title": "Laporan", "caption": "PDF siap baca dokter untuk rentang tanggal mana saja." },
-        { "title": "Keluarga", "caption": "Profil terpisah dalam satu iPhone." },
-        { "title": "Apple Health", "caption": "Sinkronisasi dua arah opsional yang Anda kendalikan." }
+        {
+          "title": "Hari Ini",
+          "caption": "Hasil ukur terbaru dan rentang mingguan Anda sekilas."
+        },
+        {
+          "title": "Pindai",
+          "caption": "Ambil hasil ukur langsung dari monitor Anda."
+        },
+        {
+          "title": "Tren",
+          "caption": "Rata-rata pagi dan malam, berdampingan."
+        },
+        {
+          "title": "Laporan",
+          "caption": "PDF siap baca dokter untuk rentang tanggal mana saja."
+        },
+        {
+          "title": "Keluarga",
+          "caption": "Profil terpisah dalam satu iPhone."
+        },
+        {
+          "title": "Apple Health",
+          "caption": "Sinkronisasi dua arah opsional yang Anda kendalikan."
+        }
       ]
     },
     "pricing": {
@@ -150,13 +172,43 @@
       "intro": "Bagaimana PulseLog dibandingkan dengan pelacak berbasis iklan dan langganan di App Store.",
       "caption": "Perbandingan PulseLog dengan aplikasi pelacak tekanan darah pada umumnya",
       "linkLabel": "Baca perbandingan lengkap",
-      "columnNames": ["PulseLog", "Aplikasi TD umum"],
-      "columnNotes": ["", "Didukung iklan atau langganan"],
+      "columnNames": [
+        "PulseLog",
+        "Aplikasi TD umum"
+      ],
+      "columnNotes": [
+        "",
+        "Didukung iklan atau langganan"
+      ],
       "rows": [
-        { "label": "Iklan", "cells": ["Tidak ada, selamanya", "Umum di paket gratis"] },
-        { "label": "Perlu akun", "cells": ["Tanpa akun", "Biasanya wajib"] },
-        { "label": "Laporan PDF dokter", "cells": ["Termasuk di Pro", "Sering khusus langganan"] },
-        { "label": "Harga", "cells": ["Gratis, atau $12.99 sekali bayar", "$3–10 per bulan"] }
+        {
+          "label": "Iklan",
+          "cells": [
+            "Tidak ada, selamanya",
+            "Umum di paket gratis"
+          ]
+        },
+        {
+          "label": "Perlu akun",
+          "cells": [
+            "Tanpa akun",
+            "Biasanya wajib"
+          ]
+        },
+        {
+          "label": "Laporan PDF dokter",
+          "cells": [
+            "Termasuk di Pro",
+            "Sering khusus langganan"
+          ]
+        },
+        {
+          "label": "Harga",
+          "cells": [
+            "Gratis, atau $12.99 sekali bayar",
+            "$3–10 per bulan"
+          ]
+        }
       ]
     },
     "faq": {
@@ -196,214 +248,25 @@
     },
     "schemaDescription": "Pelacak dan catatan tekanan darah privat untuk iPhone."
   },
-  "closetcraft": {
+  "subward": {
     "seo": {
-      "title": "Lemari Digital & Perencana Padu Padan untuk iPhone — Privat, Tanpa Iklan | ClosetCraft",
-      "description": "Atur lemari pakaian Anda dengan hapus latar belakang gratis di perangkat, saran padu padan cerdas, kalender pemakaian, dan daftar bawaan perjalanan. Tanpa feed sosial, tanpa iklan."
-    },
-    "hero": {
-      "title": "Lemari Digital & Perencana Padu Padan — privat, tanpa iklan",
-      "subtitle": "Foto pakaian Anda, dapatkan potongan rapi gratis di iPhone, susun padu padan, dan berkemas untuk perjalanan. Tanpa feed sosial, tanpa akun.",
-      "trust": ["Hapus latar belakang gratis", "Tanpa feed sosial", "Pro $19.99 sekali bayar"]
-    },
-    "pain": {
-      "eyebrow": "Mengapa ClosetCraft",
-      "title": "Aplikasi lemari seharusnya tidak terasa seperti media sosial",
-      "intro": "Lemari pakaian Anda bersifat pribadi. Berpakaian semestinya tenang, cepat, serta bebas dari feed atau batas kredit.",
-      "fixLabel": "Dengan ClosetCraft",
-      "items": [
-        {
-          "pain": "Aplikasi lemari lain mengunci fitur hapus latar belakang di balik kredit atau langganan bulanan.",
-          "fix": "Hapus latar belakang di perangkat tanpa batas gratis selamanya di iPhone Anda."
-        },
-        {
-          "pain": "Banyak aplikasi lemari mendorong feed influencer, tautan belanja, dan notifikasi bising.",
-          "fix": "Nol feed sosial, nol iklan, dan nol akun. Hanya pakaian yang sudah Anda miliki."
-        },
-        {
-          "pain": "Mudah sekali terus memakai 10 baju yang sama sementara separuh lemari hanya berdebu.",
-          "fix": "Pelacakan biaya per pemakaian dan pengingat pakaian yang belum dipakai membantu Anda memutar dan menemukan kembali koleksi yang terlupakan."
-        }
-      ]
-    },
-    "features": {
-      "eyebrow": "Fitur",
-      "title": "Semua yang Anda butuhkan untuk memakai lebih banyak pakaian yang Anda miliki",
-      "intro": "Lima alat tenang yang dibangun di sekitar isi lemari Anda yang sebenarnya.",
-      "items": [
-        {
-          "eyebrow": "AI di perangkat",
-          "tag": "",
-          "title": "Hapus latar belakang gratis",
-          "body": "Foto pakaian apa saja di atas tempat tidur atau gantungan baju. ClosetCraft menghapus latar belakang langsung di iPhone Anda dan mendeteksi warna dominannya secara otomatis.",
-          "points": [
-            "Potongan tanpa batas di paket gratis",
-            "Nol unggahan cloud atau kredit AI",
-            "Berfungsi sepenuhnya offline"
-          ]
-        },
-        {
-          "eyebrow": "Ide padu padan",
-          "tag": "",
-          "title": "Saran padu padan cerdas dengan aksesori",
-          "body": "Pilih musim dan acara, sematkan satu item yang ingin dipakai, dan acak kombinasi dari pakaian bersih Anda — termasuk tas, sepatu, dan perhiasan.",
-          "points": [
-            "Sematkan pakaian apa saja lalu acak di sekitarnya",
-            "Melewati item yang ditandai sedang dicuci",
-            "Aktifkan atau nonaktifkan aksesori sesuai kebutuhan"
-          ]
-        },
-        {
-          "eyebrow": "Lookbook",
-          "tag": "",
-          "title": "Kanvas padu padan bebas",
-          "body": "Susun potongan pakaian dengan bebas seperti tata letak majalah digital. Geser, cubit untuk mengubah ukuran, putar, dan atur urutan lapisan tanpa terpental kembali.",
-          "points": [
-            "Pengaturan lapisan dan rotasi yang mulus",
-            "Simpan tampilan berdasarkan acara dan musim",
-            "Gunakan kembali padu padan tersimpan di kalender Anda"
-          ]
-        },
-        {
-          "eyebrow": "Kalender & perjalanan",
-          "tag": "Pro untuk Perjalanan",
-          "title": "Kalender pemakaian dan daftar bawaan perjalanan",
-          "body": "Catat padu padan pagi, siang, malam, atau olahraga di kalender. Untuk perjalanan, pilih padu padan Anda dan dapatkan daftar bawaan tanpa item ganda secara otomatis.",
-          "points": [
-            "Beberapa padu padan per hari",
-            "Pemakaian terhitung otomatis untuk setiap item",
-            "Menampilkan berapa banyak padu padan yang ditopang tiap item"
-          ]
-        },
-        {
-          "eyebrow": "Hitungan lemari",
-          "tag": "Pro",
-          "title": "Biaya per pemakaian & pengingat item tak terpakai",
-          "body": "Lihat nilai total lemari, item paling sepadan, dan pakaian yang tidak tersentuh selama 90 hari agar Anda tahu apa yang perlu dipakai berikutnya — atau dilepas.",
-          "points": [
-            "Papan peringkat biaya per pemakaian",
-            "Rincian kategori dan palet warna",
-            "Snapshot lokal otomatis & cadangan JSON"
-          ]
-        }
-      ]
-    },
-    "screenshots": {
-      "eyebrow": "Tangkapan layar",
-      "title": "Melihat ke dalam ClosetCraft",
-      "intro": "Layar hangat dan tenang yang dirancang untuk menonjolkan pakaian Anda.",
-      "items": [
-        { "title": "Lemari", "caption": "Jelajahi potongan rapi menurut kategori, musim, atau status cucian." },
-        { "title": "Potongan", "caption": "Hapus latar belakang di perangkat tanpa unggahan sama sekali." },
-        { "title": "Saran", "caption": "Sematkan item favorit dan acak ide padu padan." },
-        { "title": "Kanvas", "caption": "Tumpuk, putar, dan ubah ukuran padu padan secara alami." },
-        { "title": "Daftar bawaan", "caption": "Daftar periksa tanpa item ganda yang dibuat langsung dari padu padan Anda." },
-        { "title": "Wawasan", "caption": "Lacak biaya per pemakaian dan temukan pakaian yang terabaikan." }
-      ]
-    },
-    "pricing": {
-      "eyebrow": "Harga",
-      "title": "Paket gratis yang leluasa. Bayar sekali untuk Pro.",
-      "intro": "Mulai katalogkan lemari Anda secara gratis. Upgrade sekali jika Anda butuh item tanpa batas dan daftar bawaan perjalanan.",
-      "note": "Pro Seumur Hidup adalah pembelian dalam aplikasi satu kali dengan Family Sharing. Semua pembaruan mendatang sudah termasuk.",
-      "plans": [
-        {
-          "name": "Gratis",
-          "price": "$0",
-          "cadence": "selamanya",
-          "description": "Semua yang dibutuhkan untuk mendigitalkan lemari kapsul atau lemari harian.",
-          "featuresLabel": "",
-          "tag": "",
-          "ctaNote": "Unduh dan langsung foto koleksi pertama Anda.",
-          "features": [
-            "Hingga 60 item pakaian & 25 padu padan",
-            "Hapus latar belakang gratis tanpa batas",
-            "Saran padu padan cerdas & kanvas",
-            "Kalender pemakaian & ekspor CSV",
-            "Tanpa iklan, tanpa akun"
-          ]
-        },
-        {
-          "name": "Pro",
-          "price": "$19.99",
-          "cadence": "sekali bayar, seumur hidup",
-          "description": "Dibuat untuk lemari pakaian lengkap dan pelancong rutin.",
-          "featuresLabel": "Semua di paket Gratis, ditambah:",
-          "tag": "Seumur Hidup",
-          "ctaNote": "Atau $9.99/tahun jika Anda lebih suka. Family Sharing termasuk di paket Seumur Hidup.",
-          "features": [
-            "Item pakaian & padu padan tanpa batas",
-            "Daftar bawaan perjalanan cerdas",
-            "Wawasan lengkap biaya per pemakaian & item tak terpakai",
-            "Widget Layar Utama",
-            "Cadangan & pemulihan JSON penuh"
-          ]
-        }
-      ]
-    },
-    "compare": {
-      "eyebrow": "Bandingkan",
-      "title": "ClosetCraft vs aplikasi lemari berlangganan",
-      "intro": "Mengapa kami meniadakan feed sosial, ketergantungan cloud, dan dinding kredit.",
-      "caption": "Perbandingan ClosetCraft dengan aplikasi lemari berlangganan dan sosial pada umumnya",
-      "linkLabel": "Baca perbandingan lengkap",
-      "columnNames": ["ClosetCraft", "Aplikasi lemari umum"],
-      "columnNotes": ["", "Sosial atau berlangganan"],
-      "rows": [
-        { "label": "Hapus latar belakang", "cells": ["Gratis & tanpa batas di perangkat", "Kredit atau paket Pro"] },
-        { "label": "Feed sosial / iklan", "cells": ["Tidak ada, selamanya", "Feed, tautan toko, atau iklan"] },
-        { "label": "Perlu akun", "cells": ["Tanpa akun", "Biasanya wajib"] },
-        { "label": "Harga", "cells": ["Gratis, atau $19.99 sekali bayar", "$5–15 per bulan"] }
-      ]
-    },
-    "faq": {
-      "title": "Pertanyaan tentang ClosetCraft, terjawab",
-      "intro": "Jawaban lugas tentang privasi, hapus latar belakang, dan harga.",
-      "items": [
-        {
-          "q": "Apakah foto pakaian saya diunggah ke server?",
-          "a": "Tidak. Penghapusan latar belakang berjalan langsung di iPhone Anda menggunakan Apple Vision. Foto dan rencana padu padan Anda tetap di perangkat Anda dan tidak pernah menyentuh server kami."
-        },
-        {
-          "q": "Seberapa bagus fitur hapus latar belakang gratisnya?",
-          "a": "Fitur ini menggunakan mesin isolasi subjek bawaan iOS, sehingga sweter, kemeja, sepatu, dan tas terpotong rapi dalam sekitar satu detik tanpa kredit cloud atau tanda air. Anda selalu bisa menyimpan foto aslinya jika lebih suka."
-        },
-        {
-          "q": "Apa saja yang termasuk dalam versi gratis vs Pro?",
-          "a": "Versi gratis memberi Anda hingga 60 item pakaian, 25 padu padan tersimpan, hapus latar belakang di perangkat tanpa batas, pencatatan kalender pemakaian, dan ekspor CSV. ClosetCraft Pro ($19.99 sekali bayar atau $9.99/tahun) membuka item dan padu padan tanpa batas, daftar bawaan perjalanan, wawasan biaya per pemakaian lengkap, widget, dan cadangan JSON."
-        },
-        {
-          "q": "Bisakah saya menambahkan tas, sepatu, dan aksesori?",
-          "a": "Ya. Aksesori memiliki 8 jenis khusus (tas, perhiasan, topi, ikat pinggang, kaus kaki, kacamata, syal, dan lainnya), dan Anda dapat memilih apakah aksesori disertakan saat membuat padu padan."
-        },
-        {
-          "q": "Apakah ada feed sosial atau pasar influencer?",
-          "a": "Tidak. ClosetCraft tidak memiliki profil publik, pengikut, maupun tautan pakaian bersponsor. Aplikasi ini dibangun murni sebagai alat privat untuk lemari Anda sendiri."
-        }
-      ]
-    },
-    "cta": {
-      "title": "Jatuh cinta lagi dengan isi lemari Anda",
-      "body": "Gratis hingga 60 item dengan hapus latar belakang di perangkat tanpa batas. Upgrade sekali seharga $19.99 kapan saja.",
-      "secondaryLabel": "Lihat harga"
-    },
-    "schemaDescription": "Lemari digital privat dan perencana padu padan dengan hapus latar belakang gratis di perangkat untuk iPhone."
-  },
-  "kanso": {
-    "seo": {
-      "title": "Pelacak Langganan & Uji Coba Gratis, Tanpa Login Bank | Kanso",
+      "title": "Pelacak Langganan & Uji Coba Gratis, Tanpa Login Bank | SubWard",
       "description": "Pantau setiap langganan dan uji coba gratis dalam satu layar tenang. Pengingat sebelum uji coba menagih Anda, pemindaian struk di perangkat, dan panduan batal 1 ketukan. Tanpa login bank, bayar sekali."
     },
     "hero": {
       "title": "Pelacak Langganan & Uji Coba Gratis — tanpa login bank",
       "subtitle": "Setiap langganan dan uji coba gratis dalam satu layar yang tenang. Dapatkan peringatan sebelum uji coba berubah berbayar, dan batalkan dalam satu ketukan.",
-      "trust": ["Tanpa login bank", "Gratis hingga 5 item aktif", "Pro $14.99 sekali bayar"]
+      "trust": [
+        "Tanpa login bank",
+        "Gratis hingga 5 item aktif",
+        "Pro $14.99 sekali bayar"
+      ]
     },
     "pain": {
-      "eyebrow": "Mengapa Kanso",
+      "eyebrow": "Mengapa SubWard",
       "title": "Uji coba gratis memang dirancang agar terlupakan",
-      "intro": "Menangkap satu saja uji coba tahunan yang terlupakan sudah menutup biaya Kanso berkali-kali lipat.",
-      "fixLabel": "Dengan Kanso",
+      "intro": "Menangkap satu saja uji coba tahunan yang terlupakan sudah menutup biaya SubWard berkali-kali lipat.",
+      "fixLabel": "Dengan SubWard",
       "items": [
         {
           "pain": "Anda mendaftar uji coba 7 hari, lupa membatalkan 24 jam lebih awal, lalu langsung ditagih satu tahun penuh.",
@@ -427,8 +290,8 @@
         {
           "eyebrow": "Input cepat",
           "tag": "",
-          "title": "55+ templat layanan & pindai di perangkat",
-          "body": "Pilih dari layanan global dan regional populer — atau foto struk maupun tangkapan layar App Store. Kanso mengekstrak harga, siklus, dan tanggal perpanjangan secara lokal di iPhone Anda.",
+          "title": "60+ templat layanan & pindai di perangkat",
+          "body": "Pilih dari layanan global dan regional populer — atau foto struk maupun tangkapan layar App Store. SubWard mengekstrak harga, siklus, dan tanggal perpanjangan secara lokal di iPhone Anda.",
           "points": [
             "Tautan batal dan ikon sudah terisi otomatis",
             "OCR Apple Vision berjalan 100% offline",
@@ -476,22 +339,40 @@
           "points": [
             "Widget Layar Utama Kecil & Sedang",
             "Pengukur hitung mundur Layar Terkunci",
-            "Mendukung 20+ mata uang"
+            "Mendukung 30+ mata uang"
           ]
         }
       ]
     },
     "screenshots": {
       "eyebrow": "Tangkapan layar",
-      "title": "Melihat Kanso lebih dekat",
+      "title": "Melihat SubWard lebih dekat",
       "intro": "Angka yang tenang, peringatan uji coba yang jelas, dan tidak ada yang berantakan.",
       "items": [
-        { "title": "Radar", "caption": "Pengeluaran bulanan, uji coba mendesak, dan tagihan mendatang." },
-        { "title": "Pindai struk", "caption": "Ekstrak harga dan tanggal langsung dari tangkapan layar." },
-        { "title": "Panduan batal", "caption": "Instruksi langkah demi langkah dengan tautan langsung." },
-        { "title": "Kalender", "caption": "Kenali minggu-minggu tagihan padat sebelum terjadi." },
-        { "title": "Wawasan", "caption": "Rincian kategori dan penghematan uji coba yang dibatalkan." },
-        { "title": "Widget", "caption": "Hitung mundur di Layar Utama dan Layar Terkunci Anda." }
+        {
+          "title": "Radar",
+          "caption": "Pengeluaran bulanan, uji coba mendesak, dan tagihan mendatang."
+        },
+        {
+          "title": "Pindai struk",
+          "caption": "Ekstrak harga dan tanggal langsung dari tangkapan layar."
+        },
+        {
+          "title": "Panduan batal",
+          "caption": "Instruksi langkah demi langkah dengan tautan langsung."
+        },
+        {
+          "title": "Kalender",
+          "caption": "Kenali minggu-minggu tagihan padat sebelum terjadi."
+        },
+        {
+          "title": "Wawasan",
+          "caption": "Rincian kategori dan penghematan uji coba yang dibatalkan."
+        },
+        {
+          "title": "Widget",
+          "caption": "Hitung mundur di Layar Utama dan Layar Terkunci Anda."
+        }
       ]
     },
     "pricing": {
@@ -513,7 +394,7 @@
             "Item yang dibatalkan tidak mengurangi 5 slot Anda",
             "Peringatan uji coba 3 tahap penuh (3h, 24j, 2j)",
             "Semua panduan batal 1 ketukan terverifikasi",
-            "20+ mata uang & ekspor CSV"
+            "30+ mata uang & ekspor CSV"
           ]
         },
         {
@@ -523,7 +404,7 @@
           "description": "Untuk melacak setiap layanan, struk, dan mata uang tanpa batas.",
           "featuresLabel": "Semua di paket Gratis, ditambah:",
           "tag": "Seumur Hidup",
-          "ctaNote": "Atau $7.99/tahun jika Anda lebih suka. Family Sharing termasuk di paket Seumur Hidup.",
+          "ctaNote": "Atau $10.00/tahun jika Anda lebih suka. Family Sharing termasuk di paket Seumur Hidup.",
           "features": [
             "Langganan & uji coba gratis tanpa batas",
             "Pemindaian struk & tangkapan layar di perangkat tanpa batas",
@@ -536,42 +417,72 @@
     },
     "compare": {
       "eyebrow": "Bandingkan",
-      "title": "Kanso vs pelacak langganan terhubung bank",
-      "intro": "Perbandingan Kanso dengan Rocket Money dan pelacak manual seperti Bobby.",
-      "caption": "Perbandingan Kanso dengan aplikasi langganan terhubung bank dan manual",
+      "title": "SubWard vs pelacak langganan terhubung bank",
+      "intro": "Perbandingan SubWard dengan Rocket Money dan pelacak manual seperti Bobby.",
+      "caption": "Perbandingan SubWard dengan aplikasi langganan terhubung bank dan manual",
       "linkLabel": "Baca perbandingan lengkap",
-      "columnNames": ["Kanso", "Aplikasi terhubung bank"],
-      "columnNotes": ["", "mis. Rocket Money"],
+      "columnNames": [
+        "SubWard",
+        "Aplikasi terhubung bank"
+      ],
+      "columnNotes": [
+        "",
+        "mis. Rocket Money"
+      ],
       "rows": [
-        { "label": "Perlu login bank", "cells": ["Tidak pernah diminta", "Inti cara kerjanya"] },
-        { "label": "Peringatan uji coba gratis", "cells": ["3h, 24j & 2j sebelum batas", "Umumnya peringatan setelah ditagih"] },
-        { "label": "Perlu akun", "cells": ["Tanpa akun", "Wajib"] },
-        { "label": "Harga", "cells": ["Gratis, atau $14.99 sekali bayar", "Langganan bulanan"] }
+        {
+          "label": "Perlu login bank",
+          "cells": [
+            "Tidak pernah diminta",
+            "Inti cara kerjanya"
+          ]
+        },
+        {
+          "label": "Peringatan uji coba gratis",
+          "cells": [
+            "3h, 24j & 2j sebelum batas",
+            "Umumnya peringatan setelah ditagih"
+          ]
+        },
+        {
+          "label": "Perlu akun",
+          "cells": [
+            "Tanpa akun",
+            "Wajib"
+          ]
+        },
+        {
+          "label": "Harga",
+          "cells": [
+            "Gratis, atau $14.99 sekali bayar",
+            "Langganan bulanan"
+          ]
+        }
       ]
     },
     "faq": {
-      "title": "Pertanyaan tentang Kanso, terjawab",
+      "title": "Pertanyaan tentang SubWard, terjawab",
       "intro": "Jawaban jujur tentang privasi, peringatan uji coba, dan pembatalan.",
       "items": [
         {
-          "q": "Apakah Kanso terhubung ke rekening bank saya?",
-          "a": "Tidak. Kanso tidak pernah meminta login bank, nomor kartu, atau kredensial Plaid. Anda menambahkan langganan dalam hitungan detik dari katalog bawaan atau dengan memindai tangkapan layar struk di iPhone Anda."
+          "q": "Apakah SubWard terhubung ke rekening bank saya?",
+          "a": "Tidak. SubWard tidak pernah meminta login bank, nomor kartu, atau kredensial Plaid. Anda menambahkan langganan dalam hitungan detik dari katalog bawaan atau dengan memindai tangkapan layar struk di iPhone Anda."
         },
         {
           "q": "Bagaimana cara kerja peringatan uji coba gratis?",
-          "a": "Apple dan sebagian besar layanan mewajibkan pembatalan setidaknya 24 jam sebelum uji coba berakhir. Kanso menjadwalkan notifikasi lokal pada 3 hari, 24 jam, dan 2 jam sebelum batas waktu agar Anda punya banyak waktu untuk memutuskan."
+          "a": "Apple dan sebagian besar layanan mewajibkan pembatalan setidaknya 24 jam sebelum uji coba berakhir. SubWard menjadwalkan notifikasi lokal pada 3 hari, 24 jam, dan 2 jam sebelum batas waktu agar Anda punya banyak waktu untuk memutuskan."
         },
         {
-          "q": "Bisakah Kanso membatalkan langganan secara otomatis untuk saya?",
-          "a": "Tidak — dan aplikasi privat mana pun yang tidak memegang Apple ID atau kata sandi bank Anda tidak dapat membatalkan secara sah atas nama Anda. Sebagai gantinya, Kanso memberi Anda panduan batal 1 ketukan terverifikasi yang langsung membuka Langganan Apple atau halaman pembatalan layanan."
+          "q": "Bisakah SubWard membatalkan langganan secara otomatis untuk saya?",
+          "a": "Tidak — dan aplikasi privat mana pun yang tidak memegang Apple ID atau kata sandi bank Anda tidak dapat membatalkan secara sah atas nama Anda. Sebagai gantinya, SubWard memberi Anda panduan batal 1 ketukan terverifikasi yang langsung membuka Langganan Apple atau halaman pembatalan layanan."
         },
         {
           "q": "Apa saja yang termasuk di paket Gratis vs Pro?",
-          "a": "Versi gratis mencakup hingga 5 langganan atau uji coba gratis aktif (item yang sudah dibatalkan tidak dihitung dalam batas), peringatan uji coba 3 tahap penuh, semua panduan batal, dan ekspor CSV. Pro ($14.99 sekali bayar atau $7.99/tahun) membuka item tanpa batas, pemindaian struk tanpa batas, widget, wawasan lengkap, dan cadangan JSON."
+          "a": "Versi gratis mencakup hingga 5 langganan atau uji coba gratis aktif (item yang sudah dibatalkan tidak dihitung dalam batas), peringatan uji coba 3 tahap penuh, semua panduan batal, dan ekspor CSV. Pro ($14.99 sekali bayar atau $10.00/tahun) membuka item tanpa batas, pemindaian struk tanpa batas, widget, wawasan lengkap, dan cadangan JSON."
         },
         {
-          "q": "Mata uang apa saja yang didukung Kanso?",
-          "a": "Kanso mendukung 20+ mata uang termasuk USD, EUR, GBP, JPY, KRW, dan VND, serta mengonversi totalnya ke mata uang utama pilihan Anda secara otomatis."
+          "q": "Mata uang apa saja yang didukung SubWard?",
+          "a": "SubWard mendukung 30+ mata uang termasuk USD, EUR, GBP, JPY, KRW, dan VND, serta mengonversi totalnya ke mata uang utama pilihan Anda secara otomatis."
         }
       ]
     },
@@ -581,5 +492,250 @@
       "secondaryLabel": "Lihat harga"
     },
     "schemaDescription": "Pelacak langganan dan uji coba gratis privat untuk iPhone tanpa login bank dan dengan Pro bayar sekali."
+  },
+  "stillhum": {
+    "seo": {
+      "title": "StillHum: Offline White Noise & Sleep Mixer",
+      "description": "Blend 25 offline sleep sounds (6 procedural DSP + 19 stereo recordings) on iPhone. Zero ads, 3-band EQ, smooth fade sleep timer, and $14.99 Lifetime Pro."
+    },
+    "hero": {
+      "title": "StillHum: Offline White Noise & Sleep Soundscape Mixer",
+      "subtitle": "Combine 6 pure procedural noise generators and 19 bundled stereo field recordings. Zero mid-night ads, zero streaming, and a pay-once Lifetime option.",
+      "trust": [
+        "25 offline sounds",
+        "9 core sounds at $0",
+        "Lifetime Pro $14.99"
+      ]
+    },
+    "pain": {
+      "eyebrow": "Why StillHum",
+      "title": "Sleep apps should never wake you up",
+      "intro": "Built from real listener frustrations with ad-filled and subscription-locked white noise apps.",
+      "fixLabel": "With StillHum",
+      "items": [
+        {
+          "pain": "Ad-supported sleep apps blast loud pop-ups or stop playing when your screen locks.",
+          "fix": "Zero ads in every tier, native background audio, and smooth S-curve fade sleep timers."
+        },
+        {
+          "pain": "Short looped recordings click or repeat every 10 seconds, keeping light sleepers awake.",
+          "fix": "Real-time procedural DSP synthesis plus 100ms equal-power stereo crossfade buffers."
+        },
+        {
+          "pain": "Big sleep apps demand $50–$70/year subscriptions and an internet connection just to play rain.",
+          "fix": "100% offline on flights. Start with 9 core sounds at $0, or own all 25 sounds forever for $14.99."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "25 hybrid sounds tuned for uninterrupted rest",
+      "intro": "Real-time DSP math meets curated field acoustics, all inside one calm nocturnal studio.",
+      "items": [
+        {
+          "eyebrow": "Hybrid engine",
+          "tag": "",
+          "title": "6 procedural DSP + 19 bundled stereo recordings",
+          "body": "Synthesize pure White, Voss-McCartney Pink, Brown, Green, Box Fan, and Womb & Heartbeat audio in real time — or layer 19 bundled CC0/Public Domain field recordings completely offline.",
+          "points": [
+            "9 core sounds unlocked at $0 forever",
+            "15-second live Pro previews directly inside your mix",
+            "Works in Airplane Mode with zero downloads"
+          ]
+        },
+        {
+          "eyebrow": "Multi-layer mixer",
+          "tag": "Pro",
+          "title": "Blend up to 6 simultaneous channels",
+          "body": "Combine soft pink noise with distant rain on a roof and a quiet box fan. Save unlimited custom mixes for bedtime, deep focus, travel, or baby naps.",
+          "points": [
+            "Independent volume sliders per layer",
+            "4 single-layer presets included at $0",
+            "12 curated presets including Baby Nursery & Tinnitus Relief"
+          ]
+        },
+        {
+          "eyebrow": "Acoustic shaping",
+          "tag": "Pro",
+          "title": "Per-channel 3-band RBJ Biquad EQ",
+          "body": "Roll off harsh high frequencies or boost warm lows on every individual layer so your soundscape fits your ears and speaker.",
+          "points": [
+            "Low, Mid, and High tone sculpting per channel",
+            "Ideal for sensitive ears and tinnitus masking",
+            "Zero latency native Apple AVAudioEngine processing"
+          ]
+        },
+        {
+          "eyebrow": "Sleep reliability",
+          "tag": "",
+          "title": "Smooth fade timers & interruption safety",
+          "body": "Drift off with gentle S-curve or linear fade-in and fade-out envelopes. StillHum recovers automatically after phone calls and pauses safely if headphones unplug.",
+          "points": [
+            "Full sleep timer & fade curves included at $0",
+            "Lock Screen Now Playing & remote controls",
+            "Sleep session history log on-device"
+          ]
+        },
+        {
+          "eyebrow": "Quick access",
+          "tag": "Pro",
+          "title": "Home & Lock Screen Widgets + open backups",
+          "body": "Launch your favorite bedtime mix from your Home or Lock Screen in one tap, and back up your custom mixes anytime via portable JSON/CSV.",
+          "points": [
+            "Small & Medium Home widgets",
+            "Lock Screen circular & rectangular controls",
+            "Available in 23 languages with zero account required"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Screenshots",
+      "title": "Inside StillHum",
+      "intro": "Dark, eye-friendly screens designed for bedside use without glare.",
+      "items": [
+        {
+          "title": "Mixer",
+          "caption": "Layer up to 6 sounds with live waveform feedback."
+        },
+        {
+          "title": "25 Sounds",
+          "caption": "6 pure DSP generators and 19 offline field recordings."
+        },
+        {
+          "title": "3-Band EQ",
+          "caption": "Warm up harsh hiss per channel in real time."
+        },
+        {
+          "title": "Sleep Timer",
+          "caption": "Smooth S-curve fade-out and call recovery."
+        },
+        {
+          "title": "Presets",
+          "caption": "12 presets for deep sleep, focus, baby, and tinnitus."
+        },
+        {
+          "title": "Widgets",
+          "caption": "Start your bedtime mix from the Lock Screen."
+        }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "Calm sleep without a $70/year subscription",
+      "intro": "Start with 9 core sounds and smooth sleep timers at $0. Unlock everything once for $14.99.",
+      "note": "StillHum Pro Lifetime is a single in-app purchase with Family Sharing. Every sound works 100% offline forever.",
+      "plans": [
+        {
+          "name": "Starter",
+          "price": "$0",
+          "cadence": "forever",
+          "description": "Everything you need for calm, ad-free nightly sleep.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Open and press play — no sign-up required.",
+          "features": [
+            "9 core sounds (White, Pink, Brown, Rain, Fan & more)",
+            "15-second live previews of all Pro sounds",
+            "4 built-in presets & smooth fade-in/fade-out sleep timer",
+            "100% offline background audio playback",
+            "Zero ads, zero accounts, zero tracking"
+          ]
+        },
+        {
+          "name": "StillHum Pro",
+          "price": "$14.99",
+          "cadence": "one time, lifetime",
+          "description": "The complete 25-sound offline studio you own for good.",
+          "featuresLabel": "Everything in Starter, plus:",
+          "tag": "Lifetime",
+          "ctaNote": "Or $8.99/year (with 7-day free trial). Family Sharing included on Lifetime.",
+          "features": [
+            "All 25 sounds (6 pure DSP + 19 CC0 field recordings)",
+            "Mix up to 6 simultaneous channels",
+            "Per-channel 3-band RBJ Biquad Tone EQ",
+            "All 12 presets (Baby Nursery & Tinnitus Relief) & unlimited mixes",
+            "JSON/CSV backup & Home/Lock Screen Widgets"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Compare",
+      "title": "StillHum vs subscription sleep apps",
+      "intro": "Why we skipped accounts, streaming DRM, mid-night ads, and $70/year renewals.",
+      "caption": "StillHum compared with typical subscription and ad-supported white noise apps",
+      "linkLabel": "Read the full comparison",
+      "columnNames": [
+        "StillHum",
+        "Subscription sleep apps"
+      ],
+      "columnNotes": [
+        "",
+        "e.g. Calm, BetterSleep"
+      ],
+      "rows": [
+        {
+          "label": "Works 100% offline",
+          "cells": [
+            "All 25 sounds bundled",
+            "Requires downloads or login"
+          ]
+        },
+        {
+          "label": "Ads or audio interruptions",
+          "cells": [
+            "None, ever",
+            "Ads in free tiers / upsells"
+          ]
+        },
+        {
+          "label": "Account required",
+          "cells": [
+            "No account",
+            "Usually required"
+          ]
+        },
+        {
+          "label": "Price",
+          "cells": [
+            "$0 starter, $14.99 once ($8.99/yr)",
+            "$40–$70 per year"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "title": "StillHum questions, answered",
+      "intro": "Straight answers about offline audio, DSP synthesis, and pricing.",
+      "items": [
+        {
+          "q": "Does StillHum work 100% offline on flights?",
+          "a": "Yes. All 25 sounds — 6 real-time procedural DSP generators and 19 bundled stereo field recordings — live directly inside the app with zero streaming, zero cloud license checks, and zero accounts."
+        },
+        {
+          "q": "Will StillHum ever play mid-night ads or audio interruptions?",
+          "a": "Never. StillHum has zero ads in both the Starter and Pro versions, and handles background playback, phone-call recovery, and headphone-unplug safety pause cleanly."
+        },
+        {
+          "q": "What is included in Starter vs StillHum Pro?",
+          "a": "Starter ($0 forever) includes 9 core sounds, 15-second live Pro previews, 4 built-in presets, and smooth sleep timers. StillHum Pro ($14.99 Lifetime with Family Sharing, or $8.99/year with 7-day trial) unlocks all 25 sounds, 6-channel mixing, 3-band EQ, all 12 presets, unlimited custom mixes, backup, and Widgets."
+        },
+        {
+          "q": "Are there audible loop seams in the rain or ocean tracks?",
+          "a": "No. Procedural sounds are synthesized continuously in real time via AVAudioSourceNode, and all 19 CC0/Public Domain field recordings use 100ms equal-power stereo crossfade buffers."
+        },
+        {
+          "q": "Does StillHum collect audio, microphone, or personal data?",
+          "a": "No. StillHum requests zero microphone, camera, or location permissions and runs with zero third-party analytics SDKs."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Sleep through the night with zero ads",
+      "body": "Start with 9 offline sounds at $0, audition Pro sounds live for 15 seconds, or unlock all 25 sounds once for $14.99.",
+      "secondaryLabel": "See pricing"
+    },
+    "schemaDescription": "100% offline hybrid white noise and sleep soundscape mixer for iPhone with 25 sounds, 3-band EQ, and pay-once Lifetime Pro."
   }
 }

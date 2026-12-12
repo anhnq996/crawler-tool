@@ -293,6 +293,133 @@ public struct VossMcCartneyPinkNoise: Sendable {
     }
 }
 
+// MARK: - Immutable Pre-Decoded Stereo Loop Buffer (Zero-Allocation Playback)
+
+/// Immutable, pre-decoded stereo PCM loop buffer loaded from bundled `.m4a` field recordings.
+/// Reads strictly via atomic index math on the CoreAudio render thread; callers retain instances
+/// across swaps so deallocation never occurs on the real-time audio thread.
+public final class StereoLoopBuffer: @unchecked Sendable {
+    public let samples: ContiguousArray<Int16>
+    public let frameCount: Int
+    public let sampleRate: Double
+
+    public init(interleavedPCM: ContiguousArray<Int16>, sampleRate: Double) {
+        self.sampleRate = max(8_000.0, sampleRate)
+        if interleavedPCM.count >= 2 {
+            let validEvenCount = interleavedPCM.count - (interleavedPCM.count & 1)
+            self.samples = ContiguousArray(interleavedPCM.prefix(validEvenCount))
+            self.frameCount = validEvenCount / 2
+        } else {
+            self.samples = [0, 0]
+            self.frameCount = 1
+        }
+    }
+
+    public static func loadFromBundle(resourceName: String, bundle: Bundle = .main) -> StereoLoopBuffer? {
+        let fileURL = bundle.url(forResource: resourceName, withExtension: "m4a", subdirectory: "Sounds")
+            ?? bundle.url(forResource: resourceName, withExtension: "m4a")
+        guard let url = fileURL else { return nil }
+
+        guard let audioFile = try? AVAudioFile(forReading: url) else { return nil }
+        let format = audioFile.processingFormat
+        let sampleRate = format.sampleRate
+        let channelCount = Int(format.channelCount)
+        let totalFileFrames = Int(max(0, audioFile.length))
+        guard sampleRate > 0, channelCount >= 1, totalFileFrames > 0 else { return nil }
+
+        var leftChannel: [Float] = []
+        var rightChannel: [Float] = []
+        leftChannel.reserveCapacity(totalFileFrames)
+        rightChannel.reserveCapacity(totalFileFrames)
+
+        let chunkCapacity: AVAudioFrameCount = 65_536
+        guard let readBuffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: chunkCapacity) else {
+            return nil
+        }
+
+        while true {
+            do {
+                try audioFile.read(into: readBuffer)
+            } catch {
+                return nil
+            }
+            let framesRead = Int(readBuffer.frameLength)
+            if framesRead == 0 {
+                break
+            }
+            guard let floatData = readBuffer.floatChannelData else { break }
+            let ch0 = floatData[0]
+            let ch1 = channelCount >= 2 ? floatData[1] : ch0
+            for i in 0..<framesRead {
+                leftChannel.append(ch0[i])
+                rightChannel.append(ch1[i])
+            }
+        }
+
+        let rawFrames = leftChannel.count
+        guard rawFrames > 64 else { return nil }
+
+        // Trim ~44ms encoder priming/padding on files longer than 4s, then apply a 100ms wrap crossfade.
+        let minTrimSamples = Int((4.0 * sampleRate).rounded())
+        let trimEdge = rawFrames > minTrimSamples ? Int((0.044 * sampleRate).rounded()) : 0
+        let startIndex = min(rawFrames / 8, trimEdge)
+        let endIndex = max(startIndex + 64, rawFrames - min(rawFrames / 8, trimEdge))
+        let trimmedCount = endIndex - startIndex
+
+        let targetFade = Int((0.100 * sampleRate).rounded())
+        let fadeFrames = min(trimmedCount / 4, max(0, targetFade))
+        let effectiveFrames = max(32, trimmedCount - fadeFrames)
+
+        var pcm = ContiguousArray<Int16>()
+        pcm.reserveCapacity(effectiveFrames * 2)
+
+        for i in 0..<effectiveFrames {
+            var sL = leftChannel[startIndex + i]
+            var sR = rightChannel[startIndex + i]
+
+            if i < fadeFrames && fadeFrames > 0 {
+                let progress = Double(i) / Double(fadeFrames)
+                let fadeIn = Float(sin(progress * Double.pi * 0.5))
+                let fadeOut = Float(cos(progress * Double.pi * 0.5))
+                let tailIndex = startIndex + effectiveFrames + i
+                sL = sL * fadeIn + leftChannel[tailIndex] * fadeOut
+                sR = sR * fadeIn + rightChannel[tailIndex] * fadeOut
+            }
+
+            let clampedL = min(1.0, max(-1.0, sL.isFinite ? sL : 0.0))
+            let clampedR = min(1.0, max(-1.0, sR.isFinite ? sR : 0.0))
+            pcm.append(Int16((clampedL * 32_767.0).rounded()))
+            pcm.append(Int16((clampedR * 32_767.0).rounded()))
+        }
+
+        return StereoLoopBuffer(interleavedPCM: pcm, sampleRate: sampleRate)
+    }
+
+    @inline(__always)
+    public func sampleLinear(atFrame position: Double) -> (left: Double, right: Double) {
+        guard frameCount > 0 else { return (0.0, 0.0) }
+        let countD = Double(frameCount)
+        var wrapped = position.truncatingRemainder(dividingBy: countD)
+        if wrapped < 0.0 {
+            wrapped += countD
+        }
+
+        let idx0 = Int(wrapped) % frameCount
+        let idx1 = (idx0 + 1) % frameCount
+        let frac = wrapped - floor(wrapped)
+        let scale = 1.0 / 32_767.0
+
+        let base0 = idx0 &* 2
+        let base1 = idx1 &* 2
+        let l0 = Double(samples[base0]) * scale
+        let l1 = Double(samples[base1]) * scale
+        let r0 = Double(samples[base0 &+ 1]) * scale
+        let r1 = Double(samples[base1 &+ 1]) * scale
+
+        return (l0 + (l1 - l0) * frac, r0 + (r1 - r0) * frac)
+    }
+}
+
 // MARK: - Procedural Stereo Sound Generator + 3-Band Tone EQ
 
 public struct ProceduralGeneratorState: Sendable {
@@ -371,6 +498,9 @@ public struct ProceduralGeneratorState: Sendable {
     private var eqMidStateR = BiquadState()
     private var eqHighStateR = BiquadState()
 
+    // Playback cursor for bundled stereo sample buffers
+    private var samplePlayhead: Double = 0.0
+
     // Click-free slot ramp & gain smoothing
     public var slotID: UUID = UUID()
     private var antiClickRampSamplesRemaining: Int = 0
@@ -387,6 +517,7 @@ public struct ProceduralGeneratorState: Sendable {
     public mutating func resetForLayer(id: UUID, soundType: ProceduralSoundType, sampleRate: Double) {
         self.slotID = id
         self.soundType = soundType
+        samplePlayhead = 0.0
         pinkLeft.reset()
         pinkRight.reset()
         brownLeft = 0.0
@@ -515,121 +646,170 @@ public struct ProceduralGeneratorState: Sendable {
     }
 
     @inline(__always)
-    public mutating func nextStereoSample(sampleRate: Double) -> (left: Double, right: Double) {
+    private mutating func nextRainFallback(sampleRate sr: Double, dropletDensity: Double, bedLevel: Double) -> (left: Double, right: Double) {
+        let bedL = rainBedLPL.process(pinkLeft.nextSample(using: &prngLeft) * bedLevel, coefficients: rainBedLPCoeff)
+        let bedR = rainBedLPR.process(pinkRight.nextSample(using: &prngRight) * bedLevel, coefficients: rainBedLPCoeff)
+
+        if prngLeft.nextUnitDouble() < (dropletDensity / sr) {
+            dropletEnvL = 0.25 + prngLeft.nextUnitDouble() * 0.35
+        }
+        if prngRight.nextUnitDouble() < (dropletDensity / sr) {
+            dropletEnvR = 0.25 + prngRight.nextUnitDouble() * 0.35
+        }
+        dropletEnvL *= 0.992
+        dropletEnvR *= 0.992
+
+        let dropL = dropletBandL.process(prngLeft.nextBipolarDouble() * dropletEnvL, coefficients: dropletBandCoeff)
+        let dropR = dropletBandR.process(prngRight.nextBipolarDouble() * dropletEnvR, coefficients: dropletBandCoeff)
+        return (bedL + dropL * 0.95, bedR + dropR * 0.95)
+    }
+
+    @inline(__always)
+    private mutating func nextOceanFallback(sampleRate sr: Double) -> (left: Double, right: Double) {
+        let dt = 1.0 / sr
+        surfPhaseA += 2.0 * Double.pi * 0.085 * dt
+        if surfPhaseA > 2.0 * Double.pi { surfPhaseA -= 2.0 * Double.pi }
+        surfPhaseB += 2.0 * Double.pi * 0.052 * dt
+        if surfPhaseB > 2.0 * Double.pi { surfPhaseB -= 2.0 * Double.pi }
+
+        let swellL = 0.30 + 0.70 * pow(0.5 + 0.5 * sin(surfPhaseA), 1.6)
+        let swellR = 0.30 + 0.70 * pow(0.5 + 0.5 * sin(surfPhaseA + 0.35), 1.6)
+        let secondary = 0.75 + 0.25 * sin(surfPhaseB)
+
+        let rawL = pinkLeft.nextSample(using: &prngLeft) * 0.75 + nextBrownSample(isLeft: true) * 0.35
+        let rawR = pinkRight.nextSample(using: &prngRight) * 0.75 + nextBrownSample(isLeft: false) * 0.35
+
+        let cutoffAlphaL = min(0.45, 0.02 + swellL * 0.22)
+        let cutoffAlphaR = min(0.45, 0.02 + swellR * 0.22)
+        surfToneL += cutoffAlphaL * (rawL - surfToneL)
+        surfToneR += cutoffAlphaR * (rawR - surfToneR)
+
+        return (surfToneL * swellL * secondary * 0.92, surfToneR * swellR * secondary * 0.92)
+    }
+
+    @inline(__always)
+    private mutating func nextCabinFallback(sampleRate sr: Double) -> (left: Double, right: Double) {
+        let dt = 1.0 / sr
+        cabinPhase1 += 2.0 * Double.pi * 92.0 * dt
+        if cabinPhase1 > 2.0 * Double.pi { cabinPhase1 -= 2.0 * Double.pi }
+        cabinPhase2 += 2.0 * Double.pi * 138.0 * dt
+        if cabinPhase2 > 2.0 * Double.pi { cabinPhase2 -= 2.0 * Double.pi }
+
+        let turbine = sin(cabinPhase1) * 0.05 + sin(cabinPhase2) * 0.03
+        let rumbleL = cabinLPL.process(nextBrownSample(isLeft: true) * 0.70 + pinkLeft.nextSample(using: &prngLeft) * 0.35, coefficients: cabinLPCoeff)
+        let rumbleR = cabinLPR.process(nextBrownSample(isLeft: false) * 0.70 + pinkRight.nextSample(using: &prngRight) * 0.35, coefficients: cabinLPCoeff)
+        return (rumbleL + turbine, rumbleR + turbine * 0.96)
+    }
+
+    @inline(__always)
+    public mutating func nextStereoSample(sampleRate: Double, sampleBuffer: StereoLoopBuffer? = nil) -> (left: Double, right: Double) {
         let sr = max(8_000.0, sampleRate)
         ensureVoiceCoefficients(sampleRate: sr)
 
         var left = 0.0
         var right = 0.0
 
-        switch soundType {
-        case .whiteNoise:
-            let wL = prngLeft.nextBipolarDouble() * 0.38
-            let wR = prngRight.nextBipolarDouble() * 0.38
-            left = whiteLPL.process(wL, coefficients: whiteLPCoeff)
-            right = whiteLPR.process(wR, coefficients: whiteLPCoeff)
+        if let sampleBuffer {
+            let sample = sampleBuffer.sampleLinear(atFrame: samplePlayhead)
+            let step = max(0.1, sampleBuffer.sampleRate / sr)
+            let nextPos = samplePlayhead + step
+            let limit = Double(max(1, sampleBuffer.frameCount))
+            samplePlayhead = nextPos >= limit ? nextPos.truncatingRemainder(dividingBy: limit) : nextPos
+            left = sample.left
+            right = sample.right
+        } else {
+            switch soundType {
+            case .whiteNoise:
+                let wL = prngLeft.nextBipolarDouble() * 0.38
+                let wR = prngRight.nextBipolarDouble() * 0.38
+                left = whiteLPL.process(wL, coefficients: whiteLPCoeff)
+                right = whiteLPR.process(wR, coefficients: whiteLPCoeff)
 
-        case .pinkNoise:
-            left = pinkLeft.nextSample(using: &prngLeft) * 0.82
-            right = pinkRight.nextSample(using: &prngRight) * 0.82
+            case .pinkNoise:
+                left = pinkLeft.nextSample(using: &prngLeft) * 0.82
+                right = pinkRight.nextSample(using: &prngRight) * 0.82
 
-        case .brownNoise:
-            left = nextBrownSample(isLeft: true) * 0.72
-            right = nextBrownSample(isLeft: false) * 0.72
+            case .brownNoise:
+                left = nextBrownSample(isLeft: true) * 0.72
+                right = nextBrownSample(isLeft: false) * 0.72
 
-        case .greenNoise:
-            let pL = pinkLeft.nextSample(using: &prngLeft) * 1.15
-            let pR = pinkRight.nextSample(using: &prngRight) * 1.15
-            left = greenLPL.process(greenHPL.process(pL, coefficients: greenHPCoeff), coefficients: greenLPCoeff)
-            right = greenTPR.process(greenHPR.process(pR, coefficients: greenHPCoeff), coefficients: greenLPCoeff)
+            case .greenNoise:
+                let pL = pinkLeft.nextSample(using: &prngLeft) * 1.15
+                let pR = pinkRight.nextSample(using: &prngRight) * 1.15
+                left = greenLPL.process(greenHPL.process(pL, coefficients: greenHPCoeff), coefficients: greenLPCoeff)
+                right = greenTPR.process(greenHPR.process(pR, coefficients: greenHPCoeff), coefficients: greenLPCoeff)
 
-        case .boxFan:
-            let dt = 1.0 / sr
-            fanPhase += 2.0 * Double.pi * 58.0 * dt
-            if fanPhase > 2.0 * Double.pi { fanPhase -= 2.0 * Double.pi }
-            fanLfoPhase += 2.0 * Double.pi * 0.85 * dt
-            if fanLfoPhase > 2.0 * Double.pi { fanLfoPhase -= 2.0 * Double.pi }
+            case .boxFan:
+                let dt = 1.0 / sr
+                fanPhase += 2.0 * Double.pi * 58.0 * dt
+                if fanPhase > 2.0 * Double.pi { fanPhase -= 2.0 * Double.pi }
+                fanLfoPhase += 2.0 * Double.pi * 0.85 * dt
+                if fanLfoPhase > 2.0 * Double.pi { fanLfoPhase -= 2.0 * Double.pi }
 
-            let hum = sin(fanPhase) * 0.065 + sin(fanPhase * 2.0) * 0.032 + sin(fanPhase * 3.0) * 0.015
-            let mod = 0.84 + 0.16 * sin(fanLfoPhase)
-            let airL = fanLPL.process(pinkLeft.nextSample(using: &prngLeft) * 0.90, coefficients: fanLPCoeff)
-            let airR = fanLPR.process(pinkRight.nextSample(using: &prngRight) * 0.90, coefficients: fanLPCoeff)
-            left = (airL * mod) + hum
-            right = (airR * (0.84 + 0.16 * cos(fanLfoPhase * 0.97))) + hum * 0.96
+                let hum = sin(fanPhase) * 0.065 + sin(fanPhase * 2.0) * 0.032 + sin(fanPhase * 3.0) * 0.015
+                let mod = 0.84 + 0.16 * sin(fanLfoPhase)
+                let airL = fanLPL.process(pinkLeft.nextSample(using: &prngLeft) * 0.90, coefficients: fanLPCoeff)
+                let airR = fanLPR.process(pinkRight.nextSample(using: &prngRight) * 0.90, coefficients: fanLPCoeff)
+                left = (airL * mod) + hum
+                right = (airR * (0.84 + 0.16 * cos(fanLfoPhase * 0.97))) + hum * 0.96
 
-        case .rain:
-            let bedL = rainBedLPL.process(pinkLeft.nextSample(using: &prngLeft) * 0.68, coefficients: rainBedLPCoeff)
-            let bedR = rainBedLPR.process(pinkRight.nextSample(using: &prngRight) * 0.68, coefficients: rainBedLPCoeff)
+            case .wombHeartbeat:
+                let dt = 1.0 / sr
+                let cycleSeconds = 60.0 / 64.0
+                heartBeatClock += dt
+                if heartBeatClock >= cycleSeconds {
+                    heartBeatClock -= cycleSeconds
+                }
+                heartPhase += 2.0 * Double.pi * 56.0 * dt
+                if heartPhase > 2.0 * Double.pi { heartPhase -= 2.0 * Double.pi }
 
-            if prngLeft.nextUnitDouble() < (38.0 / sr) {
-                dropletEnvL = 0.25 + prngLeft.nextUnitDouble() * 0.35
+                let lubEnv = exp(-pow((heartBeatClock - 0.09) / 0.042, 2.0))
+                let dubEnv = exp(-pow((heartBeatClock - 0.30) / 0.046, 2.0)) * 0.72
+                let pulse = sin(heartPhase) * (lubEnv + dubEnv) * 0.26
+
+                let flowL = wombLPL.process(nextBrownSample(isLeft: true) * 0.85, coefficients: wombLPCoeff)
+                let flowR = wombLPR.process(nextBrownSample(isLeft: false) * 0.85, coefficients: wombLPCoeff)
+                let flowMod = 0.82 + 0.22 * (lubEnv + dubEnv)
+                left = flowL * flowMod + pulse
+                right = flowR * flowMod + pulse
+
+            // Procedural fallback voices for the 19 field-recording types when bundle buffers are not loaded (e.g. unit tests / async decode gap)
+            case .rain, .rainOnWindow, .rainOnPorchRoof:
+                let sample = nextRainFallback(sampleRate: sr, dropletDensity: 38.0, bedLevel: 0.68)
+                left = sample.left
+                right = sample.right
+
+            case .heavyRain:
+                let sample = nextRainFallback(sampleRate: sr, dropletDensity: 72.0, bedLevel: 0.85)
+                left = sample.left
+                right = sample.right
+
+            case .oceanSurf, .forestStream:
+                let sample = nextOceanFallback(sampleRate: sr)
+                left = sample.left
+                right = sample.right
+
+            case .distantThunder, .cabinDrone, .nightTrain, .airConditioner, .clothesDryer:
+                let sample = nextCabinFallback(sampleRate: sr)
+                left = sample.left
+                right = sample.right
+
+            case .pineForestBreeze, .nightCrickets, .morningBirds, .cozyFireplace, .coffeeShop, .purringCat:
+                let pL = pinkLeft.nextSample(using: &prngLeft) * 0.75
+                let pR = pinkRight.nextSample(using: &prngRight) * 0.75
+                left = rainBedLPL.process(pL, coefficients: rainBedLPCoeff)
+                right = rainBedLPR.process(pR, coefficients: rainBedLPCoeff)
+
+            case .warmPiano, .deepSleepDrone:
+                let dt = 1.0 / sr
+                cabinPhase1 += 2.0 * Double.pi * 110.0 * dt
+                if cabinPhase1 > 2.0 * Double.pi { cabinPhase1 -= 2.0 * Double.pi }
+                let pad = sin(cabinPhase1) * 0.08 + sin(cabinPhase1 * 1.5) * 0.04
+                let warmL = wombLPL.process(pinkLeft.nextSample(using: &prngLeft) * 0.35, coefficients: cabinLPCoeff)
+                let warmR = wombLPR.process(pinkRight.nextSample(using: &prngRight) * 0.35, coefficients: cabinLPCoeff)
+                left = warmL + pad
+                right = warmR + pad * 0.96
             }
-            if prngRight.nextUnitDouble() < (38.0 / sr) {
-                dropletEnvR = 0.25 + prngRight.nextUnitDouble() * 0.35
-            }
-            dropletEnvL *= 0.992
-            dropletEnvR *= 0.992
-
-            let dropL = dropletBandL.process(prngLeft.nextBipolarDouble() * dropletEnvL, coefficients: dropletBandCoeff)
-            let dropR = dropletBandR.process(prngRight.nextBipolarDouble() * dropletEnvR, coefficients: dropletBandCoeff)
-            left = bedL + dropL * 0.95
-            right = bedR + dropR * 0.95
-
-        case .oceanSurf:
-            let dt = 1.0 / sr
-            surfPhaseA += 2.0 * Double.pi * 0.085 * dt
-            if surfPhaseA > 2.0 * Double.pi { surfPhaseA -= 2.0 * Double.pi }
-            surfPhaseB += 2.0 * Double.pi * 0.052 * dt
-            if surfPhaseB > 2.0 * Double.pi { surfPhaseB -= 2.0 * Double.pi }
-
-            let swellL = 0.30 + 0.70 * pow(0.5 + 0.5 * sin(surfPhaseA), 1.6)
-            let swellR = 0.30 + 0.70 * pow(0.5 + 0.5 * sin(surfPhaseA + 0.35), 1.6)
-            let secondary = 0.75 + 0.25 * sin(surfPhaseB)
-
-            let rawL = pinkLeft.nextSample(using: &prngLeft) * 0.75 + nextBrownSample(isLeft: true) * 0.35
-            let rawR = pinkRight.nextSample(using: &prngRight) * 0.75 + nextBrownSample(isLeft: false) * 0.35
-
-            // Dynamic 1-pole cutoff sweep tracks wave crest brightness smoothly
-            let cutoffAlphaL = min(0.45, 0.02 + swellL * 0.22)
-            let cutoffAlphaR = min(0.45, 0.02 + swellR * 0.22)
-            surfToneL += cutoffAlphaL * (rawL - surfToneL)
-            surfToneR += cutoffAlphaR * (rawR - surfToneR)
-
-            left = surfToneL * swellL * secondary * 0.92
-            right = surfToneR * swellR * secondary * 0.92
-
-        case .cabinDrone:
-            let dt = 1.0 / sr
-            cabinPhase1 += 2.0 * Double.pi * 92.0 * dt
-            if cabinPhase1 > 2.0 * Double.pi { cabinPhase1 -= 2.0 * Double.pi }
-            cabinPhase2 += 2.0 * Double.pi * 138.0 * dt
-            if cabinPhase2 > 2.0 * Double.pi { cabinPhase2 -= 2.0 * Double.pi }
-
-            let turbine = sin(cabinPhase1) * 0.05 + sin(cabinPhase2) * 0.03
-            let rumbleL = cabinLPL.process(nextBrownSample(isLeft: true) * 0.70 + pinkLeft.nextSample(using: &prngLeft) * 0.35, coefficients: cabinLPCoeff)
-            let rumbleR = cabinLPR.process(nextBrownSample(isLeft: false) * 0.70 + pinkRight.nextSample(using: &prngRight) * 0.35, coefficients: cabinLPCoeff)
-            left = rumbleL + turbine
-            right = rumbleR + turbine * 0.96
-
-        case .wombHeartbeat:
-            let dt = 1.0 / sr
-            let cycleSeconds = 60.0 / 64.0 // 64 BPM soothing rhythm
-            heartBeatClock += dt
-            if heartBeatClock >= cycleSeconds {
-                heartBeatClock -= cycleSeconds
-            }
-            heartPhase += 2.0 * Double.pi * 56.0 * dt
-            if heartPhase > 2.0 * Double.pi { heartPhase -= 2.0 * Double.pi }
-
-            let lubEnv = exp(-pow((heartBeatClock - 0.09) / 0.042, 2.0))
-            let dubEnv = exp(-pow((heartBeatClock - 0.30) / 0.046, 2.0)) * 0.72
-            let pulse = sin(heartPhase) * (lubEnv + dubEnv) * 0.26
-
-            let flowL = wombLPL.process(nextBrownSample(isLeft: true) * 0.85, coefficients: wombLPCoeff)
-            let flowR = wombLPR.process(nextBrownSample(isLeft: false) * 0.85, coefficients: wombLPCoeff)
-            let flowMod = 0.82 + 0.22 * (lubEnv + dubEnv)
-            left = flowL * flowMod + pulse
-            right = flowR * flowMod + pulse
         }
 
         if eqActive {
@@ -730,8 +910,21 @@ public struct RenderTelemetry: Equatable, Sendable {
     public var completedFadeStopEpoch: UInt64 = 0
 }
 
+public struct SampleBufferSlot: Sendable {
+    public var soundType: ProceduralSoundType
+    public var buffer: StereoLoopBuffer?
+
+    public static let empty = SampleBufferSlot(soundType: .pinkNoise, buffer: nil)
+
+    public init(soundType: ProceduralSoundType, buffer: StereoLoopBuffer?) {
+        self.soundType = soundType
+        self.buffer = buffer
+    }
+}
+
 private struct AudioThreadDSPBank: Sendable {
     var channels = FixedSixLayers<ProceduralGeneratorState>(repeating: ProceduralGeneratorState(slotIndex: 0), count: 6)
+    var activeSampleBuffers = FixedSixLayers<SampleBufferSlot>(repeating: .empty, count: 6)
     var activeCount: Int = 0
     var lastFadeEpoch: UInt64 = 0
     var fadeActive: Bool = false
@@ -761,10 +954,32 @@ private struct AudioThreadDSPBank: Sendable {
 /// Never dispatches to `@MainActor`, allocates Swift objects, or blocks on `NSLock` inside `AVAudioSourceNode` callbacks.
 public final class AudioRenderController: Sendable {
     private let controlLock = OSAllocatedUnfairLock(initialState: RenderControlSnapshot())
+    private let bufferLock = OSAllocatedUnfairLock(initialState: FixedSixLayers<SampleBufferSlot>(repeating: .empty, count: 6))
+    private let retainedBufferHistoryLock = OSAllocatedUnfairLock<[(addedAt: Date, buffers: FixedSixLayers<SampleBufferSlot>)]>(initialState: [])
     private let telemetryLock = OSAllocatedUnfairLock(initialState: RenderTelemetry())
     private let dspLock = OSAllocatedUnfairLock(initialState: AudioThreadDSPBank())
 
     public init() {}
+
+    public func updateSampleBuffers(_ buffers: FixedSixLayers<SampleBufferSlot>) {
+        bufferLock.withLock { slotStorage in
+            slotStorage = buffers
+        }
+        retainedBufferHistoryLock.withLock { history in
+            history.append((addedAt: Date(), buffers: buffers))
+        }
+    }
+
+    public func drainRetiredBuffers(now: Date = Date()) {
+        retainedBufferHistoryLock.withLock { history in
+            guard history.count > 1 else { return }
+            let cutoff = now.addingTimeInterval(-0.6)
+            let latest = history.last!
+            var kept = history.dropLast().filter { $0.addedAt > cutoff }
+            kept.append(latest)
+            history = kept
+        }
+    }
 
     public func updateMixer(layers: [SoundLayerConfig], masterVolume: Double, isPlaying: Bool) {
         var fixed = FixedSixLayers<RenderLayerControl>(repeating: .empty, count: min(AppConstants.proMaxActiveLayers, layers.count))
@@ -997,8 +1212,12 @@ public final class AudioRenderController: Sendable {
             if let latest = controlLock.withLockIfAvailable({ $0 }) {
                 dspBank.lastControlSnapshot = latest
             }
+            if let latestBuffers = bufferLock.withLockIfAvailable({ $0 }) {
+                dspBank.activeSampleBuffers = latestBuffers
+            }
         } else {
             dspBank.lastControlSnapshot = controlLock.withLock { $0 }
+            dspBank.activeSampleBuffers = bufferLock.withLock { $0 }
         }
 
         let control = dspBank.lastControlSnapshot
@@ -1061,7 +1280,9 @@ public final class AudioRenderController: Sendable {
                         smoothingAlpha: gainSmoothAlpha
                     )
                     guard layerGain > 0.00001 else { continue }
-                    let sample = dspBank.channels[slot].nextStereoSample(sampleRate: sr)
+                    let slotBuf = dspBank.activeSampleBuffers[slot]
+                    let matchingBuffer = (slotBuf.soundType == layer.soundType) ? slotBuf.buffer : nil
+                    let sample = dspBank.channels[slot].nextStereoSample(sampleRate: sr, sampleBuffer: matchingBuffer)
                     mixL += sample.left * layerGain
                     mixR += sample.right * layerGain
                 }

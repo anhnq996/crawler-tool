@@ -8,10 +8,20 @@ import AppIcon from '@/components/AppIcon'
 import SectionHeader from '@/components/SectionHeader'
 import ToolCard from '@/components/ToolCard'
 import PostCard from '@/components/PostCard'
+import FaqAccordion from '@/components/FaqAccordion'
 import { HomeHeroPhones, Reveal, StaggerGroup, StaggerItem } from '@/components/MotionPrimitives'
 import { ArrowRightIcon, CheckIcon, ShieldIcon, TagIcon, TargetIcon } from '@/components/Icons'
 import { getAllPosts } from '@/lib/posts'
-import { SITE_URL, buildAlternates, getLanguageOption, isValidLocale, localePath } from '@/i18n/config'
+import {
+  LANGUAGES,
+  SITE_LAST_MODIFIED,
+  SITE_URL,
+  buildPageMetadata,
+  fullCanonicalUrl,
+  getLanguageOption,
+  isValidLocale,
+  localePath,
+} from '@/i18n/config'
 import { getUi } from '@/i18n/loader'
 import { getLocalizedApps, getLocalizedTools } from '@/i18n/builders'
 
@@ -23,11 +33,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   if (!isValidLocale(locale)) return {}
   const ui = await getUi(locale)
-  return {
+  return buildPageMetadata({
     title: ui.home.seo.title,
     description: ui.home.seo.description,
-    alternates: buildAlternates('/', locale),
-  }
+    barePath: '/',
+    locale,
+  })
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -38,10 +49,26 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const langOpt = getLanguageOption(locale)
   const apps = getLocalizedApps(ui, locale)
   const tools = getLocalizedTools(ui, locale)
-  const pulse = apps.find((a) => a.slug === 'pulselog')!
-  const closet = apps.find((a) => a.slug === 'closetcraft')!
-  const kanso = apps.find((a) => a.slug === 'kanso')!
+  const pulse = apps.find((a) => a.slug === 'pulselog') ?? apps[0]
+  const subward = apps.find((a) => a.slug === 'subward') ?? apps[1]
+  const stillhum = apps.find((a) => a.slug === 'stillhum') ?? apps[2]
   const posts = getAllPosts(locale).slice(0, 3)
+  const canonical = fullCanonicalUrl('/', locale)
+
+  const homeFaq = [
+    {
+      q: 'What iOS apps does HelpfulBench make?',
+      a: 'HelpfulBench builds three local-first iPhone apps in 23 languages: PulseLog (blood pressure diary), SubWard (subscription & trial tracker with no bank login), and StillHum (25-sound offline white noise & sleep mixer).',
+    },
+    {
+      q: 'Do HelpfulBench apps require an account or display ads?',
+      a: 'No. Every HelpfulBench app opens immediately without sign-up, contains zero ads and zero third-party analytics SDKs, and keeps all personal data privately on your iPhone.',
+    },
+    {
+      q: 'How does HelpfulBench pricing work?',
+      a: 'Each app ships with a practical $0 starter tier and an optional pay-once Lifetime Pro unlock with Apple Family Sharing ($12.99 for PulseLog, $14.99 for SubWard, and $14.99 for StillHum).',
+    },
+  ]
 
   const orgSchema = {
     '@context': 'https://schema.org',
@@ -51,13 +78,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         '@id': `${SITE_URL}/#organization`,
         name: 'HelpfulBench',
         url: SITE_URL,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${SITE_URL}/favicon.png`,
+        },
         email: 'support@helpfulbench.com',
+        foundingDate: '2025',
+        sameAs: ['https://apps.apple.com', 'https://github.com/helpfulbench'],
         description:
-          'Independent iOS app studio making calm, private, local-first utility apps with zero ads, zero mandatory accounts, and pay-once Lifetime Pro options.',
+          'HelpfulBench is an independent iOS app studio making calm, private, local-first utility apps (PulseLog, SubWard, StillHum) with zero ads, zero mandatory accounts, and pay-once Lifetime Pro options.',
         knowsAbout: [
           'Blood pressure tracking',
-          'Digital wardrobe & outfit planning',
-          'Subscription & free trial tracking',
+          'Subscription & trial tracking',
+          'Offline white noise & sleep soundscapes',
           'Local-first iOS apps',
           'Privacy-focused utility software',
         ],
@@ -66,7 +99,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             '@type': 'ContactPoint',
             contactType: 'customer support',
             email: 'support@helpfulbench.com',
-            availableLanguage: ['English', 'Vietnamese'],
+            availableLanguage: LANGUAGES.map((l) => l.englishName),
           },
         ],
       },
@@ -77,11 +110,29 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         name: 'HelpfulBench',
         publisher: { '@id': `${SITE_URL}/#organization` },
         inLanguage: langOpt.hreflang,
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: `${SITE_URL}/blog?q={search_term_string}`,
+          'query-input': 'required name=search_term_string',
+        },
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${canonical}#webpage`,
+        url: canonical,
+        name: ui.home.seo.title,
+        description: ui.home.seo.description,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: { '@id': `${SITE_URL}/#organization` },
+        author: { '@id': `${SITE_URL}/#organization` },
+        datePublished: '2026-12-01',
+        dateModified: SITE_LAST_MODIFIED,
+        inLanguage: langOpt.hreflang,
       },
       {
         '@type': 'ItemList',
         '@id': `${SITE_URL}/#apps-list`,
-        name: 'HelpfulBench iOS Apps & Free Browser Tools',
+        name: 'HelpfulBench iOS Apps & Browser Utilities',
         itemListElement: [
           ...apps.map((a, idx) => ({
             '@type': 'ListItem',
@@ -137,14 +188,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <Reveal immediate delay={0.07} y={20} duration={0.64}>
               <h1
                 id="hero-title"
-                className="mt-7 text-[44px] leading-[1.03] font-semibold tracking-[-0.045em] text-balance text-ink @3xl:mt-8 @3xl:text-[80px] @3xl:leading-[0.98]"
+                className="mt-7 text-[44px] leading-[1.03] font-semibold tracking-[-0.045em] text-balance text-ink @3xl:mt-8 @3xl:text-[76px] @3xl:leading-[0.98]"
               >
                 {ui.home.heroTitle}
               </h1>
             </Reveal>
 
             <Reveal immediate delay={0.14} y={16} duration={0.58}>
-              <p className="mt-5 text-[19px] leading-relaxed text-ink-soft @3xl:mt-7 @3xl:text-[22px]">{ui.home.heroSubtitle}</p>
+              <p className="mt-5 max-w-[680px] text-[19px] leading-relaxed text-ink-soft @3xl:mt-7 @3xl:text-[21px]">
+                {ui.home.heroSubtitle}
+              </p>
             </Reveal>
 
             <Reveal immediate delay={0.2} y={16} duration={0.58}>
@@ -167,8 +220,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
           <div className="mt-12 @3xl:mt-20">
             <HomeHeroPhones
-              closet={{ accent: closet.accent, accentSoft: closet.accentSoft }}
-              kanso={{ accent: kanso.accent, accentSoft: kanso.accentSoft }}
+              stillhum={{ accent: stillhum.accent, accentSoft: stillhum.accentSoft }}
+              subward={{ accent: subward.accent, accentSoft: subward.accentSoft }}
               pulse={{ accent: pulse.accent, accentSoft: pulse.accentSoft }}
             />
           </div>
@@ -215,7 +268,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                         0{i + 1}
                       </span>
                     </div>
-                    <h3 className="mt-7 text-[22px] font-semibold tracking-[-0.02em] text-ink">{pillar.title}</h3>
+                    <h3 id={`pillar-${i + 1}`} className="mt-7 text-[22px] font-semibold tracking-[-0.02em] text-ink">
+                      {pillar.title}
+                    </h3>
                     <p className="mt-3 text-[16px] leading-relaxed text-ink-soft">{pillar.body}</p>
                     <ul className="mt-6 space-y-2.5">
                       {pillar.points.map((p) => (
@@ -232,7 +287,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        {/* Free tools */}
+        {/* Browser tools */}
         <section aria-labelledby="tools-title" className="mx-auto max-w-[1200px] px-5 py-20 @3xl:px-10 @3xl:py-32">
           <SectionHeader
             id="tools-title"
@@ -251,7 +306,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </section>
 
         {/* Blog */}
-        <section aria-labelledby="blog-title" className="mx-auto max-w-[1200px] px-5 pb-24 @3xl:px-10 @3xl:pb-36">
+        <section aria-labelledby="blog-title" className="mx-auto max-w-[1200px] px-5 pb-20 @3xl:px-10 @3xl:pb-28">
           <SectionHeader
             id="blog-title"
             eyebrow={ui.home.blogSection.eyebrow}
@@ -266,6 +321,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             ))}
           </StaggerGroup>
         </section>
+
+        {/* Studio FAQ */}
+        <div className="border-t border-line bg-white">
+          <FaqAccordion id="studio-faq" title="HelpfulBench questions, answered" items={homeFaq} />
+        </div>
       </main>
 
       <Footer locale={locale} ui={ui} />

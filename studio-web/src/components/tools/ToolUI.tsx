@@ -35,7 +35,7 @@ export function ToolPanel({ inputs, result }: { inputs: ReactNode; result: React
     <div className="@container overflow-hidden rounded-[28px] bg-white shadow-[0_0_0_1px_var(--color-line),0_30px_60px_-40px_rgba(15,23,42,0.25)]">
       <div className="grid @4xl:grid-cols-[minmax(0,1fr)_380px]">
         <div className="p-5 @xl:p-8">{inputs}</div>
-        <div aria-live="polite" className="border-t border-line bg-(--accent-soft)/45 p-5 @xl:p-8 @4xl:border-t-0 @4xl:border-l">
+        <div role="status" aria-live="polite" className="border-t border-line bg-(--accent-soft)/45 p-5 @xl:p-8 @4xl:border-t-0 @4xl:border-l">
           {result}
         </div>
       </div>

@@ -1,49 +1,135 @@
 {
   "bobby-rocket-money-alternative": {
     "seo": {
-      "title": "Bobby・Rocket Moneyの最適な代替アプリ（2026年版）：広告なし・買い切り | Kanso",
-      "description": "サブスクや無料トライアル管理におけるKanso、Bobby、Rocket Moneyの正直な比較。価格、銀行ログイン、広告、オフライン対応、それぞれに向いている方をまとめました。"
+      "title": "Bobby・Rocket Moneyの最適な代替アプリ（2026年版）：広告なし・買い切り | SubWard",
+      "description": "サブスクや無料トライアル管理におけるSubWard、Bobby、Rocket Moneyの正直な比較。価格、銀行ログイン、広告、オフライン対応、それぞれに向いている方をまとめました。"
     },
     "breadcrumbLabel": "Bobby・Rocket Moneyの代替アプリ",
-    "competitorNames": ["Bobby", "Rocket Money"],
-    "competitorMakers": ["手動入力型サブスク管理", "銀行連携型マネーアプリ"],
+    "competitorNames": [
+      "Bobby",
+      "Rocket Money"
+    ],
+    "competitorMakers": [
+      "手動入力型サブスク管理",
+      "銀行連携型マネーアプリ"
+    ],
     "hero": {
       "eyebrow": "比較ガイド",
       "title": "2026年版 Bobby・Rocket Moneyの代替アプリ — 広告なし・買い切り",
-      "intro": "Kanso、Bobby、Rocket Moneyはいずれも定期支払いの把握に役立つアプリですが、仕組みは大きく異なります。他のアプリの方が向いているケースも含めて、率直に比較しました。",
-      "byline": "HelpfulBenchチーム（Kansoの開発元）による記事",
+      "intro": "SubWard、Bobby、Rocket Moneyはいずれも定期支払いの把握に役立つアプリですが、仕組みは大きく異なります。他のアプリの方が向いているケースも含めて、率直に比較しました。",
+      "byline": "HelpfulBenchチーム（SubWardの開発元）による記事",
       "updatedLabel": "2026年1月15日"
     },
     "verdict": {
-      "summary": "銀行ログイン不要・広告なし・一度きりの買い切り価格で、プライベートにサブスクや無料トライアルを管理したいならKansoが適しています。契約中のサブスクを自動で検出してほしい場合や、解約代行・請求額の交渉サポートを求める場合は、Kansoにはない機能を持つRocket Moneyが向いています。Bobbyは堅実な手動管理アプリですので、すでに満足して使えているなら乗り換える理由はほとんどありません。",
+      "summary": "銀行ログイン不要・広告なし・一度きりの買い切り価格で、プライベートにサブスクや無料トライアルを管理したいならSubWardが適しています。契約中のサブスクを自動で検出してほしい場合や、解約代行・請求額の交渉サポートを求める場合は、SubWardにはない機能を持つRocket Moneyが向いています。Bobbyは堅実な手動管理アプリですので、すでに満足して使えているなら乗り換える理由はほとんどありません。",
       "picks": [
-        { "label": "Kansoが向いている方", "body": "無料トライアルの事前通知とプライバシーを重視し、買い切りで済ませたい方。" },
-        { "label": "Bobbyが向いている方", "body": "シンプルな手動リストを求め、現在の使い勝手に満足している方。" },
-        { "label": "Rocket Moneyが向いている方", "body": "銀行口座との連携に抵抗がなく、自動検出や解約サポートを使いたい方。" }
+        {
+          "label": "SubWardが向いている方",
+          "body": "無料トライアルの事前通知とプライバシーを重視し、買い切りで済ませたい方。"
+        },
+        {
+          "label": "Bobbyが向いている方",
+          "body": "シンプルな手動リストを求め、現在の使い勝手に満足している方。"
+        },
+        {
+          "label": "Rocket Moneyが向いている方",
+          "body": "銀行口座との連携に抵抗がなく、自動検出や解約サポートを使いたい方。"
+        }
       ]
     },
     "table": {
-      "title": "Kanso・Bobby・Rocket Moneyの比較一覧",
-      "caption": "Kanso、Bobby、Rocket Moneyの機能・プライバシー・価格の比較",
-      "columnNames": ["Kanso", "Bobby", "Rocket Money"],
-      "columnNotes": ["HelpfulBench", "手動管理", "銀行連携"],
+      "title": "SubWard・Bobby・Rocket Moneyの比較一覧",
+      "caption": "SubWard、Bobby、Rocket Moneyの機能・プライバシー・価格の比較",
+      "columnNames": [
+        "SubWard",
+        "Bobby",
+        "Rocket Money"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "手動管理",
+        "銀行連携"
+      ],
       "rows": [
-        { "label": "サブスクの登録方法", "cells": ["カタログ選択・手入力・レシート読取", "手入力", "連携口座から自動検出"] },
-        { "label": "無料トライアル終了通知", "cells": ["期限の3日前・24時間前・2時間前", "更新リマインダー", "請求発生時のアラート"] },
-        { "label": "銀行ログイン", "cells": ["不要", "不要", "必須（仕組みの中心）"] },
-        { "label": "アカウント作成", "cells": ["不要", "不要", "必須"] },
-        { "label": "広告", "cells": ["なし", "なし", "バナー広告なし（Premium案内あり）"] },
-        { "label": "オフライン動作", "cells": ["対応", "対応", "ネット接続が必要"] },
-        { "label": "解約サポート", "cells": ["1タップ解約ガイド", "なし", "コンシェルジュ代行＆請求交渉"] },
-        { "label": "対応プラットフォーム", "cells": ["iPhone", "iPhone", "iOS、Android、Web"] },
-        { "label": "価格", "cells": ["無料（有効5件）、または$14.99買い切り", "無料枠あり、買い切りアップグレード", "無料枠あり、Premiumは月額課金"] }
+        {
+          "label": "サブスクの登録方法",
+          "cells": [
+            "カタログ選択・手入力・レシート読取",
+            "手入力",
+            "連携口座から自動検出"
+          ]
+        },
+        {
+          "label": "無料トライアル終了通知",
+          "cells": [
+            "期限の3日前・24時間前・2時間前",
+            "更新リマインダー",
+            "請求発生時のアラート"
+          ]
+        },
+        {
+          "label": "銀行ログイン",
+          "cells": [
+            "不要",
+            "不要",
+            "必須（仕組みの中心）"
+          ]
+        },
+        {
+          "label": "アカウント作成",
+          "cells": [
+            "不要",
+            "不要",
+            "必須"
+          ]
+        },
+        {
+          "label": "広告",
+          "cells": [
+            "なし",
+            "なし",
+            "バナー広告なし（Premium案内あり）"
+          ]
+        },
+        {
+          "label": "オフライン動作",
+          "cells": [
+            "対応",
+            "対応",
+            "ネット接続が必要"
+          ]
+        },
+        {
+          "label": "解約サポート",
+          "cells": [
+            "1タップ解約ガイド",
+            "なし",
+            "コンシェルジュ代行＆請求交渉"
+          ]
+        },
+        {
+          "label": "対応プラットフォーム",
+          "cells": [
+            "iPhone",
+            "iPhone",
+            "iOS、Android、Web"
+          ]
+        },
+        {
+          "label": "価格",
+          "cells": [
+            "無料（有効5件）、または$14.99買い切り",
+            "無料枠あり、買い切りアップグレード",
+            "無料枠あり、Premiumは月額課金"
+          ]
+        }
       ],
       "footnote": "価格は2026年1月時点の米ドル表示であり、地域によって異なる場合があります。Rocket Money Premiumは月額の任意設定価格（pay-what-you-choose）を採用しており、請求額交渉サービスでは削減できた金額の一定割合が手数料としてかかります。最新情報は各アプリのApp Storeページをご確認ください。"
     },
     "whoShouldSwitch": {
       "title": "乗り換えが向いている方・向いていない方",
-      "intro": "乗り換えに意味があるのは、いま使っているアプリの不満をKansoが解消できる場合だけです。",
-      "switchTitle": "こんな方にはKansoがおすすめです",
+      "intro": "乗り換えに意味があるのは、いま使っているアプリの不満をSubWardが解消できる場合だけです。",
+      "switchTitle": "こんな方にはSubWardがおすすめです",
       "switchItems": [
         "第三者のサービスに銀行のログイン情報を預けたくない",
         "主に無料トライアルが有料移行する前にしっかり止めたい",
@@ -52,17 +138,29 @@
       ],
       "stayTitle": "今のまま別のアプリを使い続けた方がよい方",
       "stayItems": [
-        { "text": "契約中のサブスクを自動で見つけ出してほしい", "who": "Rocket Money" },
-        { "text": "本人に代わって解約手続きや料金交渉をしてほしい", "who": "Rocket Money" },
-        { "text": "Android端末やWebブラウザからも管理したい", "who": "Rocket Money" },
-        { "text": "すでに整えているシンプルな手動リストに満足している", "who": "Bobby" }
+        {
+          "text": "契約中のサブスクを自動で見つけ出してほしい",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "本人に代わって解約手続きや料金交渉をしてほしい",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "Android端末やWebブラウザからも管理したい",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "すでに整えているシンプルな手動リストに満足している",
+          "who": "Bobby"
+        }
       ]
     },
     "prosCons": {
       "title": "各アプリのメリット・デメリット",
       "entries": [
         {
-          "name": "Kanso",
+          "name": "SubWard",
           "maker": "",
           "bestFor": "プライバシー重視のトライアル・更新管理",
           "pros": [
@@ -113,33 +211,45 @@
       ]
     },
     "migration": {
-      "title": "Kansoへの移行手順",
+      "title": "SubWardへの移行手順",
       "intro": "自動インポート機能はありませんので、数分の簡単な手動設定を行います。多くの方は管理項目が数十件以下で収まります。",
       "steps": [
         {
           "title": "現在支払っているサブスクを書き出す",
           "body": "各サブスクの金額、請求サイクル、次回更新日を控えます。見落としがないよう、直近2か月分の銀行やカード明細も確認しておくと確実です。",
           "notes": [
-            { "label": "Bobbyから移行する場合", "body": "サブスク一覧画面を開き、登録内容を1つずつ控えながら転記します。" },
-            { "label": "Rocket Moneyから移行する場合", "body": "定期支払い（Recurring charges）またはサブスク画面を開いて各項目をメモします。" }
+            {
+              "label": "Bobbyから移行する場合",
+              "body": "サブスク一覧画面を開き、登録内容を1つずつ控えながら転記します。"
+            },
+            {
+              "label": "Rocket Moneyから移行する場合",
+              "body": "定期支払い（Recurring charges）またはサブスク画面を開いて各項目をメモします。"
+            }
           ]
         },
         {
-          "title": "Kansoへ登録する",
-          "body": "各サブスクの金額、請求サイクル、次回更新日を入力します。Kansoが更新前にリマインダーを自動で設定します。",
+          "title": "SubWardへ登録する",
+          "body": "各サブスクの金額、請求サイクル、次回更新日を入力します。SubWardが更新前にリマインダーを自動で設定します。",
           "notes": []
         },
         {
           "title": "利用中の無料トライアルを追加する",
-          "body": "トライアルごとに終了日を設定しておくと、有料プランへ切り替わる前にKansoがお知らせします。",
+          "body": "トライアルごとに終了日を設定しておくと、有料プランへ切り替わる前にSubWardがお知らせします。",
           "notes": []
         },
         {
           "title": "元のアプリを整理する",
-          "body": "すべてKansoへ登録し終えたら、これまで使っていたアプリの後片付けを行います。",
+          "body": "すべてSubWardへ登録し終えたら、これまで使っていたアプリの後片付けを行います。",
           "notes": [
-            { "label": "Bobby", "body": "データは端末内に保存されているため、アプリを削除すると消去されます。必要であれば事前に控えを残してください。" },
-            { "label": "Rocket Money", "body": "登録したストア等でPremiumプランを解約し、銀行口座の連携を解除したうえで、アプリ設定からアカウントを削除してください。" }
+            {
+              "label": "Bobby",
+              "body": "データは端末内に保存されているため、アプリを削除すると消去されます。必要であれば事前に控えを残してください。"
+            },
+            {
+              "label": "Rocket Money",
+              "body": "登録したストア等でPremiumプランを解約し、銀行口座の連携を解除したうえで、アプリ設定からアカウントを削除してください。"
+            }
           ]
         }
       ]
@@ -147,7 +257,7 @@
     "methodology": {
       "reviewed": "2026年1月15日",
       "method": "各アプリのApp Store掲載情報、公式サイト、公開価格をもとに、料金、プライバシー、基本的なサブスク管理機能を比較しました。請求額交渉サービスの実地検証は行っていません。",
-      "disclosure": "HelpfulBenchはKansoの開発元です。公平な視点を心がけ、他社アプリの方が多機能な点についても明確に記載しています。",
+      "disclosure": "HelpfulBenchはSubWardの開発元です。公平な視点を心がけ、他社アプリの方が多機能な点についても明確に記載しています。",
       "sourceLabels": [
         "Bobby（App Store）",
         "Rocket Money（App Store）",
@@ -159,31 +269,31 @@
       "title": "よくある質問",
       "items": [
         {
-          "q": "KansoはRocket Moneyの代替になりますか？",
-          "a": "Rocket Moneyに何を求めるかによって異なります。銀行連携による自動検出や解約代行、料金交渉機能をお使いならRocket Moneyの方が多機能です。一方、銀行連携や月額課金なしでサブスクと無料トライアルを管理したいだけであれば、Kansoで十分にカバーできます。"
+          "q": "SubWardはRocket Moneyの代替になりますか？",
+          "a": "Rocket Moneyに何を求めるかによって異なります。銀行連携による自動検出や解約代行、料金交渉機能をお使いならRocket Moneyの方が多機能です。一方、銀行連携や月額課金なしでサブスクと無料トライアルを管理したいだけであれば、SubWardで十分にカバーできます。"
         },
         {
-          "q": "Kansoを使うには銀行口座へのアクセスが必要ですか？",
-          "a": "いいえ。ご自身でサブスクを追加する仕組みのため、Kansoが銀行に接続することは一切なく、アカウント登録も不要です。"
+          "q": "SubWardを使うには銀行口座へのアクセスが必要ですか？",
+          "a": "いいえ。ご自身でサブスクを追加する仕組みのため、SubWardが銀行に接続することは一切なく、アカウント登録も不要です。"
         },
         {
-          "q": "Kansoが自動でサブスクを解約してくれますか？",
-          "a": "いいえ。Kansoは更新日やトライアル終了日の前にリマインダーでお知らせするアプリです。実際の解約手続きは各サービス提供元で直接行うか、App Store経由の購入であればiPhoneの「設定」→ご自身の名前→「サブスクリプション」から行ってください。"
+          "q": "SubWardが自動でサブスクを解約してくれますか？",
+          "a": "いいえ。SubWardは更新日やトライアル終了日の前にリマインダーでお知らせするアプリです。実際の解約手続きは各サービス提供元で直接行うか、App Store経由の購入であればiPhoneの「設定」→ご自身の名前→「サブスクリプション」から行ってください。"
         },
         {
           "q": "BobbyやRocket Moneyからデータをインポートできますか？",
           "a": "自動インポートには対応していません。数分ほどで手入力できる分量ですので、上記の手順に沿って登録してください。"
         },
         {
-          "q": "Kansoに無料版はありますか？",
-          "a": "はい。有効なサブスクまたは無料トライアル5件まで無料（解約済みはカウントされません）で、充実したトライアル通知と解約ガイドを使えます。ProはFamily Sharing対応の$14.99買い切り（または年額$7.99）です。"
+          "q": "SubWardに無料版はありますか？",
+          "a": "はい。有効なサブスクまたは無料トライアル5件まで無料（解約済みはカウントされません）で、充実したトライアル通知と解約ガイドを使えます。ProはFamily Sharing対応の$14.99買い切り（または年額$10.00）です。"
         }
       ]
     },
     "cta": {
       "title": "銀行ログイン情報を渡さずにサブスクを管理しよう",
       "body": "有効5件まで無料。$14.99の買い切りでアップグレード — 広告も、アカウントも、銀行連携も一切ありません。",
-      "secondaryLabel": "Kansoについて詳しく見る"
+      "secondaryLabel": "SubWardについて詳しく見る"
     },
     "trademarkNote": "BobbyおよびRocket Moneyは各所有者の商標です。HelpfulBenchはこれらの企業・サービスと提携しておらず、推奨を受けているものでもありません。掲載情報は比較のためにまとめたものであり変更される可能性があります。最新情報は各提供元の案内をご確認ください。"
   },
@@ -193,8 +303,14 @@
       "description": "PulseLogと、クラウドアカウント必須・広告表示ありの血圧記録アプリを比較。プライバシー、広告、血圧計のカメラ読み取り、医師向けPDFレポート、家族プロフィール、買い切り価格の違いを解説します。"
     },
     "breadcrumbLabel": "PulseLog vs クラウド型血圧アプリ",
-    "competitorNames": ["広告付き記録アプリ", "クラウド型健康アプリ"],
-    "competitorMakers": ["バナー広告ありの無料記録アプリ", "アカウント登録型の健康ポータル"],
+    "competitorNames": [
+      "広告付き記録アプリ",
+      "クラウド型健康アプリ"
+    ],
+    "competitorMakers": [
+      "バナー広告ありの無料記録アプリ",
+      "アカウント登録型の健康ポータル"
+    ],
     "hero": {
       "eyebrow": "比較ガイド",
       "title": "2026年版 クラウド型・広告付き血圧アプリの代替アプリ — 広告なし・買い切り",
@@ -205,24 +321,90 @@
     "verdict": {
       "summary": "広告ゼロ、アカウント作成不要、端末内での血圧計OCR読み取り、見やすい医師向けPDFレポートがそろったシニア世代にも読みやすい血圧日記を$12.99の買い切りで使いたいなら、PulseLogをお選びください。スマート血圧計からBluetoothで自動転送したい場合は、Omron ConnectやWithingsなどの機器メーカー公式クラウドアプリが適しています。",
       "picks": [
-        { "label": "PulseLogが向いている方", "body": "プライバシー、広告なし、家族向けの管理プロフィール、買い切り型Proを求める方。" },
-        { "label": "広告付き無料アプリが向いている方", "body": "バナー広告を気にせず、最低限の無料記録だけできればよい方。" },
-        { "label": "機器メーカー製アプリが向いている方", "body": "Bluetooth対応血圧計をお持ちで、バックグラウンド自動転送を使いたい方。" }
+        {
+          "label": "PulseLogが向いている方",
+          "body": "プライバシー、広告なし、家族向けの管理プロフィール、買い切り型Proを求める方。"
+        },
+        {
+          "label": "広告付き無料アプリが向いている方",
+          "body": "バナー広告を気にせず、最低限の無料記録だけできればよい方。"
+        },
+        {
+          "label": "機器メーカー製アプリが向いている方",
+          "body": "Bluetooth対応血圧計をお持ちで、バックグラウンド自動転送を使いたい方。"
+        }
       ]
     },
     "table": {
       "title": "PulseLogとクラウド型・広告付き血圧アプリの比較",
       "caption": "血圧記録アプリの機能、プライバシー、価格の比較",
-      "columnNames": ["PulseLog", "広告付き無料アプリ", "クラウド型健康アプリ"],
-      "columnNotes": ["HelpfulBench", "バナー・全画面広告", "アカウント＋サブスク"],
+      "columnNames": [
+        "PulseLog",
+        "広告付き無料アプリ",
+        "クラウド型健康アプリ"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "バナー・全画面広告",
+        "アカウント＋サブスク"
+      ],
       "rows": [
-        { "label": "アカウント／ログイン", "cells": ["不要", "任意の場合が多い", "必須"] },
-        { "label": "アプリ内広告", "cells": ["一切なし", "バナー＆ポップアップ広告", "プロモーション＆課金案内"] },
-        { "label": "血圧計のカメラOCR", "cells": ["端末内Vision OCR（Pro）", "まれ", "対応機器のBluetooth連携のみ"] },
-        { "label": "医師向けPDFレポート", "cells": ["複数ページの診療向けPDF", "簡易CSVまたは透かし入り", "通常はサブスク課金が必要"] },
-        { "label": "家族プロフィール", "cells": ["1台のiPhoneで自分・母・父を管理", "1人分のみ", "人数分の別アカウントが必要"] },
-        { "label": "Apple Health同期", "cells": ["任意の双方向同期", "書き込みのみが多い", "おおむね対応"] },
-        { "label": "価格", "cells": ["無料、または$12.99買い切り", "広告付き無料 / 月額$4〜8", "月額$5〜12"] }
+        {
+          "label": "アカウント／ログイン",
+          "cells": [
+            "不要",
+            "任意の場合が多い",
+            "必須"
+          ]
+        },
+        {
+          "label": "アプリ内広告",
+          "cells": [
+            "一切なし",
+            "バナー＆ポップアップ広告",
+            "プロモーション＆課金案内"
+          ]
+        },
+        {
+          "label": "血圧計のカメラOCR",
+          "cells": [
+            "端末内Vision OCR（Pro）",
+            "まれ",
+            "対応機器のBluetooth連携のみ"
+          ]
+        },
+        {
+          "label": "医師向けPDFレポート",
+          "cells": [
+            "複数ページの診療向けPDF",
+            "簡易CSVまたは透かし入り",
+            "通常はサブスク課金が必要"
+          ]
+        },
+        {
+          "label": "家族プロフィール",
+          "cells": [
+            "1台のiPhoneで自分・母・父を管理",
+            "1人分のみ",
+            "人数分の別アカウントが必要"
+          ]
+        },
+        {
+          "label": "Apple Health同期",
+          "cells": [
+            "任意の双方向同期",
+            "書き込みのみが多い",
+            "おおむね対応"
+          ]
+        },
+        {
+          "label": "価格",
+          "cells": [
+            "無料、または$12.99買い切り",
+            "広告付き無料 / 月額$4〜8",
+            "月額$5〜12"
+          ]
+        }
       ],
       "footnote": "一般的な競合アプリの傾向は、2026年に確認したApp Store上の主要な血圧記録アプリに基づきます。ハードウェア付属アプリ（Omron、Withings）は対象機器の購入者向けに無料で提供されています。"
     },
@@ -238,9 +420,18 @@
       ],
       "stayTitle": "ほかの選択肢の方が合っている可能性がある方",
       "stayItems": [
-        { "text": "OmronやWithings製血圧計からのBluetooth自動同期に頼っている", "who": "メーカー公式アプリ" },
-        { "text": "クリニック向けにAndroidとWebポータル両方の同期が必要", "who": "クラウド型健康アプリ" },
-        { "text": "キッチンの引き出しにしまえる紙の血圧手帳の方が落ち着く", "who": "紙の手帳" }
+        {
+          "text": "OmronやWithings製血圧計からのBluetooth自動同期に頼っている",
+          "who": "メーカー公式アプリ"
+        },
+        {
+          "text": "クリニック向けにAndroidとWebポータル両方の同期が必要",
+          "who": "クラウド型健康アプリ"
+        },
+        {
+          "text": "キッチンの引き出しにしまえる紙の血圧手帳の方が落ち着く",
+          "who": "紙の手帳"
+        }
       ]
     },
     "prosCons": {
@@ -331,147 +522,229 @@
     },
     "trademarkNote": ""
   },
-  "closetcraft-vs-subscription-closet-apps": {
+  "stillhum-vs-subscription-white-noise-apps": {
     "seo": {
-      "title": "ClosetCraft vs サブスク型・SNS型クローゼットアプリ（2026年版）",
-      "description": "ClosetCraftと人気のデジタルクローゼットアプリを比較。端末内完結の無料背景切り抜き、SNSフィードなし、旅行パッキング、着用コスト分析、買い切り価格の違いを紹介します。"
+      "title": "StillHum vs Subscription White Noise Apps (2026)",
+      "description": "Compare StillHum with subscription and ad-supported white noise apps: offline playback, loop seams, 3-band EQ, zero ads, and pay-once Lifetime pricing."
     },
-    "breadcrumbLabel": "ClosetCraft vs サブスク型クローゼットアプリ",
-    "competitorNames": ["Indyx / Whering", "クレジット課金型アプリ"],
-    "competitorMakers": ["SNS・スタイリスト連携クローゼット", "切り抜き枚数課金のAIクローゼット"],
+    "breadcrumbLabel": "StillHum vs. subscription sleep apps",
+    "competitorNames": [
+      "Subscription Sleep Apps",
+      "Ad-Supported Noise Apps"
+    ],
+    "competitorMakers": [
+      "e.g. Calm, BetterSleep",
+      "Banner & pop-up white noise"
+    ],
     "hero": {
-      "eyebrow": "比較ガイド",
-      "title": "2026年版 サブスク型・SNS型クローゼットアプリの代替 — 広告なし・買い切り",
-      "intro": "デジタルクローゼットアプリの多くは、背景切り抜きにAIクレジット課金を求めたり、あなたのクローゼットをもう1つのSNSタイムラインに変えたりします。ClosetCraftとの違いを見てみましょう。",
-      "byline": "HelpfulBenchチーム（ClosetCraftの開発元）による記事",
-      "updatedLabel": "2026年12月1日"
+      "eyebrow": "Comparison",
+      "title": "Best Subscription & Ad-Filled Sleep Apps Alternative in 2026 — No Ads, Pay Once",
+      "intro": "Most white noise apps either interrupt your sleep with loud ads or lock basic rain and fan sounds behind $50–$70/year accounts. Here is how StillHum compares.",
+      "byline": "By the HelpfulBench team. We make StillHum.",
+      "updatedLabel": "December 11, 2026"
     },
     "verdict": {
-      "summary": "無制限の無料背景切り抜き、自由なコーデキャンバス、旅行パッキング機能を備えた完全プライベートなiPhoneクローゼットを$19.99の買い切りProで使いたいなら、ClosetCraftをおすすめします。他のユーザーとのコーデ共有フィードや人間のスタイリストへの相談、Android対応を重視する場合は、IndyxやWheringのようなSNS型ワードローブサービスが向いています。",
+      "summary": "Choose StillHum if you want a 100% offline, zero-ad hybrid white noise mixer with 25 bundled sounds (6 pure DSP + 19 stereo recordings), per-channel 3-band EQ, and a $14.99 Lifetime option. Choose Calm or BetterSleep if you primarily want celebrity bedtime stories or guided meditations.",
       "picks": [
-        { "label": "ClosetCraftが向いている方", "body": "端末内での無料切り抜き、SNSの騒がしさゼロ、買い切りによる所有感を求める方。" },
-        { "label": "Indyx / Wheringが向いている方", "body": "コミュニティのルックブック、スタイリストからの助言、マルチプラットフォームのWeb閲覧を楽しみたい方。" },
-        { "label": "クレジット課金型アプリが向いている方", "body": "クラウドAIによるバーチャル試着アバターが必要で、継続課金が気にならない方。" }
+        {
+          "label": "Choose StillHum if",
+          "body": "you want pure offline soundscapes, zero ads, 3-band EQ, and pay-once ownership."
+        },
+        {
+          "label": "Choose Subscription Sleep Apps if",
+          "body": "you want narrated sleep stories, guided meditations, and video content."
+        },
+        {
+          "label": "Avoid Ad-Supported Noise Apps if",
+          "body": "sudden banner audio or mid-night pop-ups wake you or your baby."
+        }
       ]
     },
     "table": {
-      "title": "ClosetCraftとSNS型・サブスク型クローゼットアプリの比較",
-      "caption": "デジタルクローゼットアプリの機能・プライバシー・価格の比較",
-      "columnNames": ["ClosetCraft", "SNS型ワードローブアプリ", "クレジット課金型AIクローゼット"],
-      "columnNotes": ["HelpfulBench", "Indyx、Whering型", "月額サブスクリプション"],
+      "title": "StillHum vs subscription and ad-supported noise apps",
+      "caption": "Feature, offline reliability, and pricing comparison for iPhone white noise apps",
+      "columnNames": [
+        "StillHum",
+        "Subscription Sleep Apps",
+        "Ad-Supported Noise Apps"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "e.g. Calm, BetterSleep",
+        "Free with ads"
+      ],
       "rows": [
-        { "label": "背景切り抜き", "cells": ["端末内で無料・無制限", "クラウド処理", "クレジット上限または有料プラン"] },
-        { "label": "SNSフィード＆広告", "cells": ["なし", "投稿フィード＆ブランドリンク", "課金案内＆ショッピング宣伝"] },
-        { "label": "アカウント作成", "cells": ["不要", "必須", "必須"] },
-        { "label": "オフライン動作", "cells": ["100%オフライン", "クラウド同期前提", "クラウド依存"] },
-        { "label": "コーデからの旅行パッキング", "cells": ["重複を自動整理（Pro）", "持ち物リスト機能", "有料アドオンの場合が多い"] },
-        { "label": "価格", "cells": ["無料（60点）、または$19.99買い切り", "無料 + 有料スタイリスト / Pro", "月額$6〜15"] }
-      ],
-      "footnote": ""
-    },
-    "whoShouldSwitch": {
-      "title": "ClosetCraftへの切り替えがおすすめな方",
-      "intro": "ClosetCraftは、動作が重いクラウド型クローゼットや背景切り抜きの課金制限に対する何百件もの不満の声をもとに設計されました。",
-      "switchTitle": "こんな方にはClosetCraftがぴったりです",
-      "switchItems": [
-        "寝室で撮った写真を外部にアップロードせず、すばやく無制限に背景切り抜きしたい",
-        "フォロワーや公開プロフィール、ショッピング誘導には興味がない",
-        "カレンダーでコーデを計画し、旅行予定をそのまま持ち物チェックリストにしたい",
-        "毎月払い続けるのではなく、一度$19.99を支払って自分の道具として所有したい"
-      ],
-      "stayTitle": "ほかのアプリの方が合っている可能性がある方",
-      "stayItems": [
-        { "text": "プロのスタイリストに依頼してコーデを組んでもらいたい", "who": "Indyx" },
-        { "text": "友だちとコーデを共有したり、他の人の公開クローゼットを眺めたりしたい", "who": "Whering" },
-        { "text": "Androidスマートフォンを使っており、パソコンのWeb画面でも編集したい", "who": "クロスプラットフォーム対応アプリ" }
-      ]
-    },
-    "prosCons": {
-      "title": "メリット・デメリット",
-      "entries": [
         {
-          "name": "ClosetCraft",
-          "maker": "",
-          "bestFor": "プライベートな衣類整理と穏やかなコーデ計画",
-          "pros": [
-            "Apple Visionによる無料・無制限の端末内切り抜き",
-            "小物込みのコーデ提案機能＋自由配置キャンバス",
-            "1日複数コーデ記録＆重複を自動で省く旅行パッキング",
-            "Family Sharing対応の$19.99買い切りPro"
-          ],
-          "cons": [
-            "iPhone専用（Android版・Web版なし）",
-            "コミュニティ機能やバーチャル試着アバターはなし"
+          "label": "Works 100% offline",
+          "cells": [
+            "All 25 sounds bundled",
+            "Selective downloads, login check",
+            "Needs network for ads"
           ]
         },
         {
-          "name": "SNS・スタイリスト連携アプリ",
-          "maker": "クラウド型ワードローブサービス",
-          "bestFor": "コミュニティからの刺激とスタイリスト相談",
+          "label": "Mid-night ads / pop-ups",
+          "cells": [
+            "Zero ads, ever",
+            "Upgrade prompts",
+            "Banners & loud interstitials"
+          ]
+        },
+        {
+          "label": "Audio engine",
+          "cells": [
+            "6 real-time DSP + 19 CC0 stereo",
+            "Streamed loops & voice tracks",
+            "Short MP3 loops"
+          ]
+        },
+        {
+          "label": "Per-channel 3-band EQ",
+          "cells": [
+            "RBJ Biquad EQ (Pro)",
+            "Rare",
+            "None"
+          ]
+        },
+        {
+          "label": "Pro sound previews",
+          "cells": [
+            "15s live preview inside mix",
+            "Trial requires card",
+            "Locked or ad-gated"
+          ]
+        },
+        {
+          "label": "Account required",
+          "cells": [
+            "No account",
+            "Required",
+            "Tracking IDs common"
+          ]
+        },
+        {
+          "label": "Price",
+          "cells": [
+            "$0 (9 sounds), $14.99 once ($8.99/yr)",
+            "$40–$70 per year",
+            "Ads or $4–$10/mo"
+          ]
+        }
+      ],
+      "footnote": "Comparisons reflect typical App Store sleep and white noise apps reviewed in December 2026."
+    },
+    "whoShouldSwitch": {
+      "title": "Who should switch to StillHum",
+      "intro": "StillHum is focused strictly on acoustic quality, offline reliability, and zero distractions.",
+      "switchTitle": "StillHum fits best if you…",
+      "switchItems": [
+        "fly often or sleep in Airplane Mode and need 100% offline audio",
+        "notice audible loop clicks in short MP3 rain tracks",
+        "want per-channel EQ to tame high-frequency hiss for tinnitus or baby sleep",
+        "prefer owning your sleep sound machine once for $14.99 instead of paying $70/year"
+      ],
+      "stayTitle": "You may prefer another app if you…",
+      "stayItems": [
+        {
+          "text": "fall asleep to narrated bedtime stories or guided mindfulness sessions",
+          "who": "Calm / Headspace"
+        },
+        {
+          "text": "want sleep-stage tracking from an Apple Watch or bedside radar",
+          "who": "Sleep Tracker App"
+        },
+        {
+          "text": "prefer a physical fan or mechanical white noise machine",
+          "who": "Hardware Machine"
+        }
+      ]
+    },
+    "prosCons": {
+      "title": "Pros and cons",
+      "entries": [
+        {
+          "name": "StillHum",
+          "maker": "HelpfulBench",
+          "bestFor": "Pure offline soundscapes with zero ads and pay-once Pro",
           "pros": [
-            "Android、iOS、Web間でのデータ同期",
-            "プロのスタイリストや公開ルックブックへのアクセス"
+            "9 core sounds + 15s live Pro previews + sleep timer at $0",
+            "All 25 sounds (6 DSP + 19 CC0 stereo) bundled offline",
+            "6-channel mixer + per-channel 3-band EQ + 12 curated presets",
+            "$14.99 Lifetime Pro (Family Sharing) or $8.99/yr with 7-day trial"
           ],
           "cons": [
-            "アカウント登録と服写真のクラウドアップロードが必須",
-            "購買促進や継続的なProサブスク課金がある"
+            "No narrated sleep stories or guided meditations",
+            "iPhone & iPad (iOS 17+) only"
+          ]
+        },
+        {
+          "name": "Subscription Sleep Apps",
+          "maker": "Calm / BetterSleep category",
+          "bestFor": "Guided meditations and narrated sleep stories",
+          "pros": [
+            "Large library of spoken stories and meditation courses",
+            "Cross-platform accounts"
+          ],
+          "cons": [
+            "Expensive $40–$70/year recurring subscriptions",
+            "Account login and cloud streaming required"
           ]
         }
       ]
     },
     "migration": {
-      "title": "ClosetCraftをすっきり始めるコツ",
-      "intro": "初日にタンスや引き出しの服をすべて撮影する必要はありません。",
+      "title": "How to set up your bedtime mix in StillHum",
+      "intro": "No account creation needed — your first custom mix takes under 30 seconds.",
       "steps": [
         {
-          "title": "まずは今週着た15〜20着から始める",
-          "body": "カメラロールの写真を使うか、ハンガーに掛けたまま撮影します。端末内の背景切り抜き機能で1着あたり約1秒できれいに切り抜けます。",
+          "title": "Pick a base noise color or field recording",
+          "body": "Start with Voss-McCartney Pink Noise, Brown Noise, Rain, or Box Fan from the 9 starter sounds — or audition any of the 25 sounds live for 15 seconds.",
           "notes": []
         },
         {
-          "title": "季節やアクセサリーをタグ付けする",
-          "body": "靴、バッグ、アウターも登録しておくと、スマート提案機能が頭から足元まで揃ったコーデを組んでくれます。",
+          "title": "Dial in warmth and volume",
+          "body": "In StillHum Pro, layer up to 6 sounds and use the 3-band Tone EQ to soften sharp treble for sensitive ears or nurseries.",
           "notes": []
         },
         {
-          "title": "着替えたついでにコーデを記録する",
-          "body": "着用カレンダーでワンタップするだけで着用回数と1回あたりコストが自動更新されるため、面倒なスプレッドシート管理は不要です。",
+          "title": "Set your S-curve sleep timer & widget",
+          "body": "Choose a gentle fade-out timer and add the Lock Screen widget so bedtime playback is always one tap away.",
           "notes": []
         }
       ]
     },
     "methodology": {
-      "reviewed": "2026年12月1日",
-      "method": "主要なワードローブ管理アプリについて、App Storeの公開情報、背景切り抜きの制限、プライバシーポリシー、サブスクリプション料金体系を比較しました。",
-      "disclosure": "HelpfulBenchはClosetCraftの開発元です。SNS型・スタイリスト型プラットフォームが異なる強みを持つ部分については正直に評価しています。",
+      "reviewed": "December 11, 2026",
+      "method": "We compared popular App Store white noise and sleep apps on offline Airplane Mode playback, ad interruptions, loop seam quality, EQ controls, privacy labels, and annual vs lifetime pricing.",
+      "disclosure": "HelpfulBench builds StillHum. We note clearly where story-led apps like Calm remain a better choice.",
       "sourceLabels": [
-        "ClosetCraft プライバシーポリシー",
-        "1回あたり着用コスト計算機"
+        "American Academy of Pediatrics: Safe Nursery Sound Levels",
+        "StillHum Privacy Policy"
       ],
-      "correctionsLabel": "修正依頼を送る"
+      "correctionsLabel": "Send us a correction"
     },
     "faq": {
-      "title": "よくある質問",
+      "title": "Frequently asked questions",
       "items": [
         {
-          "q": "他社がクレジット課金する背景切り抜きを、なぜClosetCraftは無料で提供できるのですか？",
-          "a": "画像1枚ごとにクラウドGPUのサーバー費用を発生させるのではなく、Apple Visionを使って100%あなたのiPhone上で処理しているためです。"
+          "q": "Does StillHum work on flights in Airplane Mode?",
+          "a": "Yes. All 25 sounds (6 procedural DSP + 19 stereo field recordings) are bundled inside the app with zero network or license checks."
         },
         {
-          "q": "課金せずにClosetCraftを試せますか？",
-          "a": "はい。無料版でも衣類60点、コーデ25組、無制限の無料背景切り抜き、CSVエクスポートをご利用いただけます。"
+          "q": "Why does StillHum combine procedural DSP with field recordings?",
+          "a": "Procedural DSP gives infinitely seamless mathematical White, Pink, Brown, Green, Fan, and Womb audio with zero loop patterns, while 19 CC0 stereo recordings add authentic natural rain, ocean, forest, and fireplace texture."
         },
         {
-          "q": "すべて端末内保存の場合、クローゼットのバックアップはどうなりますか？",
-          "a": "ClosetCraftは端末内で世代管理されたローカルスナップショットを自動保存しており、iCloud Driveや「ファイル」アプリへの完全なJSONバックアップ＆復元にも対応しています。"
+          "q": "How much does StillHum Pro cost?",
+          "a": "StillHum Pro is $14.99 once for Lifetime ownership (with Apple Family Sharing), or $8.99/year with a 7-day free trial."
         }
       ]
     },
     "cta": {
-      "title": "プライバシーを守れる、広告なしのクローゼット",
-      "body": "無制限の端末内切り抜き付きで60点まで無料。いつでも$19.99の買い切りで無制限Proを解放できます。",
-      "secondaryLabel": "ClosetCraftについて詳しく見る"
+      "title": "Own your offline sleep sound machine",
+      "body": "Start with 9 core sounds and smooth fade timers at $0. Unlock all 25 sounds, 6-layer mixing, and 3-band EQ once for $14.99.",
+      "secondaryLabel": "Learn about StillHum"
     },
-    "trademarkNote": ""
+    "trademarkNote": "Calm, BetterSleep, and Headspace are trademarks of their respective owners. HelpfulBench is not affiliated with or endorsed by them."
   }
 }

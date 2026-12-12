@@ -1,49 +1,135 @@
 {
   "bobby-rocket-money-alternative": {
     "seo": {
-      "title": "Migliore alternativa a Bobby e Rocket Money (2026): niente pubblicità, paghi una volta | Kanso",
-      "description": "Un confronto onesto tra Kanso, Bobby e Rocket Money per monitorare abbonamenti e prove gratuite: prezzo, accesso bancario, pubblicità, uso offline e a chi si adatta meglio ciascuna app."
+      "title": "Migliore alternativa a Bobby e Rocket Money (2026): niente pubblicità, paghi una volta | SubWard",
+      "description": "Un confronto onesto tra SubWard, Bobby e Rocket Money per monitorare abbonamenti e prove gratuite: prezzo, accesso bancario, pubblicità, uso offline e a chi si adatta meglio ciascuna app."
     },
     "breadcrumbLabel": "Alternativa a Bobby e Rocket Money",
-    "competitorNames": ["Bobby", "Rocket Money"],
-    "competitorMakers": ["Tracker manuale per abbonamenti", "App finanziaria collegata alla banca"],
+    "competitorNames": [
+      "Bobby",
+      "Rocket Money"
+    ],
+    "competitorMakers": [
+      "Tracker manuale per abbonamenti",
+      "App finanziaria collegata alla banca"
+    ],
     "hero": {
       "eyebrow": "Confronto",
       "title": "Migliore alternativa a Bobby e Rocket Money nel 2026 — Niente pubblicità, paghi una volta",
-      "intro": "Kanso, Bobby e Rocket Money ti aiutano tutte a tenere d’occhio gli addebiti ricorrenti, ma funzionano in modi molto diversi. Ecco un confronto diretto, inclusi i casi in cui le altre app sono la scelta migliore.",
-      "byline": "Dal team HelpfulBench. Siamo i creatori di Kanso.",
+      "intro": "SubWard, Bobby e Rocket Money ti aiutano tutte a tenere d’occhio gli addebiti ricorrenti, ma funzionano in modi molto diversi. Ecco un confronto diretto, inclusi i casi in cui le altre app sono la scelta migliore.",
+      "byline": "Dal team HelpfulBench. Siamo i creatori di SubWard.",
       "updatedLabel": "15 gennaio 2026"
     },
     "verdict": {
-      "summary": "Se cerchi un tracker privato per abbonamenti e prove gratuite senza accesso bancario, senza pubblicità e con un prezzo unico, Kanso è una scelta adatta. Se vuoi che gli abbonamenti vengano individuati automaticamente, oppure aiuto per disdire e negoziare le bollette, Rocket Money fa cose che Kanso non fa. Bobby è un valido tracker manuale e, se funziona già bene per te, c’è poca ragione per cambiare.",
+      "summary": "Se cerchi un tracker privato per abbonamenti e prove gratuite senza accesso bancario, senza pubblicità e con un prezzo unico, SubWard è una scelta adatta. Se vuoi che gli abbonamenti vengano individuati automaticamente, oppure aiuto per disdire e negoziare le bollette, Rocket Money fa cose che SubWard non fa. Bobby è un valido tracker manuale e, se funziona già bene per te, c’è poca ragione per cambiare.",
       "picks": [
-        { "label": "Scegli Kanso se", "body": "vuoi promemoria per le prove gratuite e privacy, e preferisci pagare una volta sola." },
-        { "label": "Scegli Bobby se", "body": "vuoi una semplice lista manuale e sei già soddisfatto di come funziona oggi." },
-        { "label": "Scegli Rocket Money se", "body": "non hai problemi a collegare la banca e cerchi rilevamento automatico e supporto nella disdetta." }
+        {
+          "label": "Scegli SubWard se",
+          "body": "vuoi promemoria per le prove gratuite e privacy, e preferisci pagare una volta sola."
+        },
+        {
+          "label": "Scegli Bobby se",
+          "body": "vuoi una semplice lista manuale e sei già soddisfatto di come funziona oggi."
+        },
+        {
+          "label": "Scegli Rocket Money se",
+          "body": "non hai problemi a collegare la banca e cerchi rilevamento automatico e supporto nella disdetta."
+        }
       ]
     },
     "table": {
-      "title": "Kanso vs Bobby vs Rocket Money in sintesi",
-      "caption": "Confronto di funzionalità, privacy e prezzi tra Kanso, Bobby e Rocket Money",
-      "columnNames": ["Kanso", "Bobby", "Rocket Money"],
-      "columnNotes": ["HelpfulBench", "Tracker manuale", "Collegata alla banca"],
+      "title": "SubWard vs Bobby vs Rocket Money in sintesi",
+      "caption": "Confronto di funzionalità, privacy e prezzi tra SubWard, Bobby e Rocket Money",
+      "columnNames": [
+        "SubWard",
+        "Bobby",
+        "Rocket Money"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "Tracker manuale",
+        "Collegata alla banca"
+      ],
       "rows": [
-        { "label": "Come si aggiungono gli abbonamenti", "cells": ["Catalogo, inserimento manuale o scansione ricevuta", "Li inserisci tu", "Rilevati dai conti collegati"] },
-        { "label": "Promemoria scadenza prova gratuita", "cells": ["Avvisi a 3g, 24h e 2h dalla scadenza", "Promemoria di rinnovo", "Avvisi sugli addebiti"] },
-        { "label": "Accesso bancario richiesto", "cells": ["No", "No", "Sì, alla base del funzionamento"] },
-        { "label": "Account richiesto", "cells": ["No", "No", "Sì"] },
-        { "label": "Pubblicità", "cells": ["Nessuna", "Nessuna", "Nessun banner; proposte Premium"] },
-        { "label": "Funziona offline", "cells": ["Sì", "Sì", "Richiede connessione"] },
-        { "label": "Supporto alla disdetta", "cells": ["Guide alla disdetta in 1 tocco", "No", "Servizio concierge e negoziazione bollette"] },
-        { "label": "Piattaforme", "cells": ["iPhone", "iPhone", "iOS, Android, web"] },
-        { "label": "Prezzo", "cells": ["Gratis (5 attivi), oppure $14.99 una tantum", "Piano gratuito, upgrade una tantum", "Piano gratuito, Premium mensile"] }
+        {
+          "label": "Come si aggiungono gli abbonamenti",
+          "cells": [
+            "Catalogo, inserimento manuale o scansione ricevuta",
+            "Li inserisci tu",
+            "Rilevati dai conti collegati"
+          ]
+        },
+        {
+          "label": "Promemoria scadenza prova gratuita",
+          "cells": [
+            "Avvisi a 3g, 24h e 2h dalla scadenza",
+            "Promemoria di rinnovo",
+            "Avvisi sugli addebiti"
+          ]
+        },
+        {
+          "label": "Accesso bancario richiesto",
+          "cells": [
+            "No",
+            "No",
+            "Sì, alla base del funzionamento"
+          ]
+        },
+        {
+          "label": "Account richiesto",
+          "cells": [
+            "No",
+            "No",
+            "Sì"
+          ]
+        },
+        {
+          "label": "Pubblicità",
+          "cells": [
+            "Nessuna",
+            "Nessuna",
+            "Nessun banner; proposte Premium"
+          ]
+        },
+        {
+          "label": "Funziona offline",
+          "cells": [
+            "Sì",
+            "Sì",
+            "Richiede connessione"
+          ]
+        },
+        {
+          "label": "Supporto alla disdetta",
+          "cells": [
+            "Guide alla disdetta in 1 tocco",
+            "No",
+            "Servizio concierge e negoziazione bollette"
+          ]
+        },
+        {
+          "label": "Piattaforme",
+          "cells": [
+            "iPhone",
+            "iPhone",
+            "iOS, Android, web"
+          ]
+        },
+        {
+          "label": "Prezzo",
+          "cells": [
+            "Gratis (5 attivi), oppure $14.99 una tantum",
+            "Piano gratuito, upgrade una tantum",
+            "Piano gratuito, Premium mensile"
+          ]
+        }
       ],
       "footnote": "Prezzi in USD rilevati a gennaio 2026, soggetti a variazioni per area geografica. Rocket Money Premium adotta un prezzo mensile a scelta libera e il servizio di negoziazione delle bollette trattiene una quota del risparmio ottenuto. Verifica i dettagli aggiornati sulla scheda App Store di ciascuna app."
     },
     "whoShouldSwitch": {
-      "title": "A chi conviene passare a Kanso",
-      "intro": "Cambiare ha senso solo se Kanso risolve qualcosa che ti infastidisce nella tua app attuale.",
-      "switchTitle": "Kanso è adatta a te se…",
+      "title": "A chi conviene passare a SubWard",
+      "intro": "Cambiare ha senso solo se SubWard risolve qualcosa che ti infastidisce nella tua app attuale.",
+      "switchTitle": "SubWard è adatta a te se…",
       "switchItems": [
         "preferisci non condividere le credenziali bancarie con servizi di terze parti",
         "vuoi soprattutto intercettare le prove gratuite prima che passino a pagamento",
@@ -52,17 +138,29 @@
       ],
       "stayTitle": "Potrebbe convenirti restare dove sei se…",
       "stayItems": [
-        { "text": "vuoi che gli abbonamenti vengano trovati automaticamente", "who": "Rocket Money" },
-        { "text": "vuoi un’app che disdica o negozi le tariffe al posto tuo", "who": "Rocket Money" },
-        { "text": "usi Android o ti serve l’accesso da web", "who": "Rocket Money" },
-        { "text": "ti trovi già bene con una lista manuale semplice che usi da tempo", "who": "Bobby" }
+        {
+          "text": "vuoi che gli abbonamenti vengano trovati automaticamente",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "vuoi un’app che disdica o negozi le tariffe al posto tuo",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "usi Android o ti serve l’accesso da web",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "ti trovi già bene con una lista manuale semplice che usi da tempo",
+          "who": "Bobby"
+        }
       ]
     },
     "prosCons": {
       "title": "Pro e contro di ciascuna app",
       "entries": [
         {
-          "name": "Kanso",
+          "name": "SubWard",
           "maker": "",
           "bestFor": "Monitoraggio privato di prove gratuite e rinnovi",
           "pros": [
@@ -113,33 +211,45 @@
       ]
     },
     "migration": {
-      "title": "Come passare a Kanso",
+      "title": "Come passare a SubWard",
       "intro": "Non è prevista un’importazione automatica, quindi metti in conto una breve configurazione manuale. La maggior parte delle persone traccia qualche decina di voci o meno.",
       "steps": [
         {
           "title": "Elenca ciò che paghi attualmente",
           "body": "Annota ogni abbonamento con prezzo, ciclo di fatturazione e prossima data di rinnovo. Controlla gli ultimi due mesi di estratti conto bancari per non dimenticare nulla.",
           "notes": [
-            { "label": "Da Bobby", "body": "Apri la tua lista di abbonamenti e copia ciascuna voce." },
-            { "label": "Da Rocket Money", "body": "Apri la vista degli addebiti ricorrenti o degli abbonamenti e annota ogni voce." }
+            {
+              "label": "Da Bobby",
+              "body": "Apri la tua lista di abbonamenti e copia ciascuna voce."
+            },
+            {
+              "label": "Da Rocket Money",
+              "body": "Apri la vista degli addebiti ricorrenti o degli abbonamenti e annota ogni voce."
+            }
           ]
         },
         {
-          "title": "Aggiungili in Kanso",
-          "body": "Inserisci ogni abbonamento con prezzo, frequenza e data del prossimo rinnovo. Kanso programma un promemoria prima di ciascun rinnovo.",
+          "title": "Aggiungili in SubWard",
+          "body": "Inserisci ogni abbonamento con prezzo, frequenza e data del prossimo rinnovo. SubWard programma un promemoria prima di ciascun rinnovo.",
           "notes": []
         },
         {
           "title": "Aggiungi le prove gratuite attive",
-          "body": "Per ogni prova, inserisci la data di scadenza così Kanso può avvisarti prima che si converta in un piano a pagamento.",
+          "body": "Per ogni prova, inserisci la data di scadenza così SubWard può avvisarti prima che si converta in un piano a pagamento.",
           "notes": []
         },
         {
           "title": "Chiudi la vecchia app",
-          "body": "Una volta che tutto è dentro Kanso, sistema l’app che stai lasciando.",
+          "body": "Una volta che tutto è dentro SubWard, sistema l’app che stai lasciando.",
           "notes": [
-            { "label": "Bobby", "body": "I dati sono salvati sul tuo dispositivo, quindi eliminando l’app vengono rimossi. Salva prima una copia se vuoi conservarla." },
-            { "label": "Rocket Money", "body": "Disdici l’eventuale piano Premium da dove lo hai attivato, scollega i conti bancari, poi elimina il tuo account dalle impostazioni dell’app." }
+            {
+              "label": "Bobby",
+              "body": "I dati sono salvati sul tuo dispositivo, quindi eliminando l’app vengono rimossi. Salva prima una copia se vuoi conservarla."
+            },
+            {
+              "label": "Rocket Money",
+              "body": "Disdici l’eventuale piano Premium da dove lo hai attivato, scollega i conti bancari, poi elimina il tuo account dalle impostazioni dell’app."
+            }
           ]
         }
       ]
@@ -147,7 +257,7 @@
     "methodology": {
       "reviewed": "15 gennaio 2026",
       "method": "Abbiamo confrontato le schede App Store attuali, i siti ufficiali e i listini pubblici di ciascuna app, concentrandoci su prezzi, privacy e funzioni principali di monitoraggio degli abbonamenti. Non abbiamo testato la negoziazione delle bollette.",
-      "disclosure": "HelpfulBench sviluppa Kanso. Abbiamo cercato di essere imparziali e di indicare con chiarezza dove le altre app offrono di più.",
+      "disclosure": "HelpfulBench sviluppa SubWard. Abbiamo cercato di essere imparziali e di indicare con chiarezza dove le altre app offrono di più.",
       "sourceLabels": [
         "Bobby su App Store",
         "Rocket Money su App Store",
@@ -159,31 +269,31 @@
       "title": "Domande frequenti",
       "items": [
         {
-          "q": "Kanso è una buona alternativa a Rocket Money?",
-          "a": "Dipende da cosa usi di Rocket Money. Se ti affidi al rilevamento automatico, all’assistenza per la disdetta o alla negoziazione delle bollette, Rocket Money fa di più. Se vuoi principalmente tenere sotto controllo abbonamenti e prove gratuite senza collegare la banca o pagare ogni mese, Kanso fa esattamente questo."
+          "q": "SubWard è una buona alternativa a Rocket Money?",
+          "a": "Dipende da cosa usi di Rocket Money. Se ti affidi al rilevamento automatico, all’assistenza per la disdetta o alla negoziazione delle bollette, Rocket Money fa di più. Se vuoi principalmente tenere sotto controllo abbonamenti e prove gratuite senza collegare la banca o pagare ogni mese, SubWard fa esattamente questo."
         },
         {
-          "q": "Kanso richiede l’accesso al mio conto bancario?",
-          "a": "No. Gli abbonamenti li aggiungi tu. Kanso non si collega mai alla tua banca e non richiede alcun account."
+          "q": "SubWard richiede l’accesso al mio conto bancario?",
+          "a": "No. Gli abbonamenti li aggiungi tu. SubWard non si collega mai alla tua banca e non richiede alcun account."
         },
         {
-          "q": "Kanso può disdire gli abbonamenti al posto mio?",
-          "a": "No. Kanso ti avvisa prima dei rinnovi e delle scadenze delle prove. La disdetta va fatta direttamente presso il fornitore oppure, per gli acquisti su App Store, in Impostazioni dell’iPhone sotto il tuo nome, poi Abbonamenti."
+          "q": "SubWard può disdire gli abbonamenti al posto mio?",
+          "a": "No. SubWard ti avvisa prima dei rinnovi e delle scadenze delle prove. La disdetta va fatta direttamente presso il fornitore oppure, per gli acquisti su App Store, in Impostazioni dell’iPhone sotto il tuo nome, poi Abbonamenti."
         },
         {
           "q": "Posso importare i miei abbonamenti da Bobby o Rocket Money?",
           "a": "Non automaticamente. Si aggiungono a mano, operazione che in genere richiede pochi minuti. Vedi i passaggi qui sopra."
         },
         {
-          "q": "Esiste una versione gratuita di Kanso?",
-          "a": "Sì. Kanso è gratuita fino a 5 abbonamenti o prove gratuite attive (le voci disdette non contano), con promemoria completi per le prove e guide alla disdetta. Pro è un acquisto una tantum da $14.99 con Family Sharing (oppure $7.99/anno)."
+          "q": "Esiste una versione gratuita di SubWard?",
+          "a": "Sì. SubWard è gratuita fino a 5 abbonamenti o prove gratuite attive (le voci disdette non contano), con promemoria completi per le prove e guide alla disdetta. Pro è un acquisto una tantum da $14.99 con Family Sharing (oppure $10.00/anno)."
         }
       ]
     },
     "cta": {
       "title": "Monitora gli abbonamenti senza consegnare le credenziali bancarie",
       "body": "Gratis fino a 5 voci attive. Passa a Pro una volta sola per $14.99 — niente pubblicità, nessun account, nessun collegamento bancario.",
-      "secondaryLabel": "Scopri Kanso"
+      "secondaryLabel": "Scopri SubWard"
     },
     "trademarkNote": "Bobby e Rocket Money sono marchi dei rispettivi proprietari. HelpfulBench non è affiliata né sponsorizzata da essi. Le informazioni sono fornite a scopo comparativo e possono variare; verifica i dettagli aggiornati presso ciascun fornitore."
   },
@@ -193,8 +303,14 @@
       "description": "Confronta PulseLog con le app per la pressione basate su account cloud e pubblicità: privacy, annunci, scansione del misuratore via fotocamera, referti PDF per il medico, profili familiari e prezzo una tantum."
     },
     "breadcrumbLabel": "PulseLog vs app salute su cloud",
-    "competitorNames": ["Tracker con pubblicità", "App salute su cloud"],
-    "competitorMakers": ["Diari gratuiti con banner", "Portali sanitari con account"],
+    "competitorNames": [
+      "Tracker con pubblicità",
+      "App salute su cloud"
+    ],
+    "competitorMakers": [
+      "Diari gratuiti con banner",
+      "Portali sanitari con account"
+    ],
     "hero": {
       "eyebrow": "Confronto",
       "title": "Migliore alternativa alle app pressione su cloud e piene di annunci nel 2026 — Niente pubblicità, paghi una volta",
@@ -205,24 +321,90 @@
     "verdict": {
       "summary": "Scegli PulseLog se vuoi un diario della pressione ben leggibile anche per gli anziani, con zero pubblicità, nessun account obbligatorio, OCR del misuratore sul dispositivo e referti PDF puliti per il medico con un upgrade una tantum da $12.99. Scegli l’app cloud di un produttore hardware (come Omron Connect o Withings) se preferisci la sincronizzazione Bluetooth automatica diretta dal loro misuratore smart.",
       "picks": [
-        { "label": "Scegli PulseLog se", "body": "vuoi privacy, zero pubblicità, profili familiari per chi assiste i propri cari e Pro una tantum." },
-        { "label": "Scegli i diari con pubblicità se", "body": "non ti danno fastidio i banner e cerchi solo un registro gratuito di base." },
-        { "label": "Scegli le app cloud dei produttori se", "body": "possiedi un misuratore Bluetooth e vuoi il trasferimento automatico in background." }
+        {
+          "label": "Scegli PulseLog se",
+          "body": "vuoi privacy, zero pubblicità, profili familiari per chi assiste i propri cari e Pro una tantum."
+        },
+        {
+          "label": "Scegli i diari con pubblicità se",
+          "body": "non ti danno fastidio i banner e cerchi solo un registro gratuito di base."
+        },
+        {
+          "label": "Scegli le app cloud dei produttori se",
+          "body": "possiedi un misuratore Bluetooth e vuoi il trasferimento automatico in background."
+        }
       ]
     },
     "table": {
       "title": "PulseLog vs app pressione su cloud e con pubblicità",
       "caption": "Confronto di funzionalità, privacy e prezzi per le app di monitoraggio della pressione",
-      "columnNames": ["PulseLog", "Diari con pubblicità", "App salute su cloud"],
-      "columnNotes": ["HelpfulBench", "Banner e annunci a tutto schermo", "Account + abbonamento"],
+      "columnNames": [
+        "PulseLog",
+        "Diari con pubblicità",
+        "App salute su cloud"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "Banner e annunci a tutto schermo",
+        "Account + abbonamento"
+      ],
       "rows": [
-        { "label": "Account / login richiesto", "cells": ["Nessuno", "Spesso facoltativo", "Obbligatorio"] },
-        { "label": "Pubblicità nell’app", "cells": ["Zero pubblicità, mai", "Banner e pop-up", "Promozioni e offerte a pagamento"] },
-        { "label": "OCR fotocamera del misuratore", "cells": ["Vision OCR sul dispositivo (Pro)", "Raro", "Solo Bluetooth su modelli selezionati"] },
-        { "label": "Referto PDF per il medico", "cells": ["PDF clinico multipagina", "CSV base o con filigrana", "Di solito riservato all’abbonamento"] },
-        { "label": "Profili familiari", "cells": ["Io, Mamma, Papà su 1 iPhone", "Profilo singolo", "Servono account separati"] },
-        { "label": "Sincronizzazione Apple Health", "cells": ["Bidirezionale facoltativa", "Spesso solo in scrittura", "Di solito supportata"] },
-        { "label": "Prezzo", "cells": ["Gratis, oppure $12.99 una tantum", "Gratis con annunci / $4–8 mese", "$5–12 al mese"] }
+        {
+          "label": "Account / login richiesto",
+          "cells": [
+            "Nessuno",
+            "Spesso facoltativo",
+            "Obbligatorio"
+          ]
+        },
+        {
+          "label": "Pubblicità nell’app",
+          "cells": [
+            "Zero pubblicità, mai",
+            "Banner e pop-up",
+            "Promozioni e offerte a pagamento"
+          ]
+        },
+        {
+          "label": "OCR fotocamera del misuratore",
+          "cells": [
+            "Vision OCR sul dispositivo (Pro)",
+            "Raro",
+            "Solo Bluetooth su modelli selezionati"
+          ]
+        },
+        {
+          "label": "Referto PDF per il medico",
+          "cells": [
+            "PDF clinico multipagina",
+            "CSV base o con filigrana",
+            "Di solito riservato all’abbonamento"
+          ]
+        },
+        {
+          "label": "Profili familiari",
+          "cells": [
+            "Io, Mamma, Papà su 1 iPhone",
+            "Profilo singolo",
+            "Servono account separati"
+          ]
+        },
+        {
+          "label": "Sincronizzazione Apple Health",
+          "cells": [
+            "Bidirezionale facoltativa",
+            "Spesso solo in scrittura",
+            "Di solito supportata"
+          ]
+        },
+        {
+          "label": "Prezzo",
+          "cells": [
+            "Gratis, oppure $12.99 una tantum",
+            "Gratis con annunci / $4–8 mese",
+            "$5–12 al mese"
+          ]
+        }
       ],
       "footnote": "I comportamenti tipici dei concorrenti riflettono i comuni diari della pressione su App Store analizzati nel 2026. Le app ufficiali dei produttori hardware (Omron, Withings) sono gratuite con i rispettivi dispositivi."
     },
@@ -238,9 +420,18 @@
       ],
       "stayTitle": "Potresti preferire un’altra app se…",
       "stayItems": [
-        { "text": "ti affidi alla sincronizzazione Bluetooth automatica da un misuratore Omron o Withings", "who": "App del produttore" },
-        { "text": "ti serve accesso multipiattaforma Android + portale web per un ambulatorio", "who": "App salute su cloud" },
-        { "text": "preferisci un semplice quaderno di carta nel cassetto della cucina", "who": "Diario cartaceo" }
+        {
+          "text": "ti affidi alla sincronizzazione Bluetooth automatica da un misuratore Omron o Withings",
+          "who": "App del produttore"
+        },
+        {
+          "text": "ti serve accesso multipiattaforma Android + portale web per un ambulatorio",
+          "who": "App salute su cloud"
+        },
+        {
+          "text": "preferisci un semplice quaderno di carta nel cassetto della cucina",
+          "who": "Diario cartaceo"
+        }
       ]
     },
     "prosCons": {
@@ -331,147 +522,229 @@
     },
     "trademarkNote": ""
   },
-  "closetcraft-vs-subscription-closet-apps": {
+  "stillhum-vs-subscription-white-noise-apps": {
     "seo": {
-      "title": "ClosetCraft vs app guardaroba social e in abbonamento (2026)",
-      "description": "Confronta ClosetCraft con le app più diffuse per il guardaroba digitale: scontorno gratuito sul dispositivo, nessun feed social, liste valigia, costo per utilizzo e prezzo una tantum."
+      "title": "StillHum vs Subscription White Noise Apps (2026)",
+      "description": "Compare StillHum with subscription and ad-supported white noise apps: offline playback, loop seams, 3-band EQ, zero ads, and pay-once Lifetime pricing."
     },
-    "breadcrumbLabel": "ClosetCraft vs app guardaroba in abbonamento",
-    "competitorNames": ["Indyx / Whering", "App a crediti"],
-    "competitorMakers": ["App guardaroba social e con stylist", "Armadi IA con scontorno a pagamento"],
+    "breadcrumbLabel": "StillHum vs. subscription sleep apps",
+    "competitorNames": [
+      "Subscription Sleep Apps",
+      "Ad-Supported Noise Apps"
+    ],
+    "competitorMakers": [
+      "e.g. Calm, BetterSleep",
+      "Banner & pop-up white noise"
+    ],
     "hero": {
-      "eyebrow": "Confronto",
-      "title": "Migliore alternativa alle app guardaroba social e in abbonamento nel 2026 — Niente pubblicità, paghi una volta",
-      "intro": "Le app di guardaroba digitale spesso richiedono crediti IA per rimuovere lo sfondo o trasformano il tuo armadio nell’ennesimo feed social. Ecco come si confronta ClosetCraft.",
-      "byline": "Dal team HelpfulBench. Siamo i creatori di ClosetCraft.",
-      "updatedLabel": "1 dicembre 2026"
+      "eyebrow": "Comparison",
+      "title": "Best Subscription & Ad-Filled Sleep Apps Alternative in 2026 — No Ads, Pay Once",
+      "intro": "Most white noise apps either interrupt your sleep with loud ads or lock basic rain and fan sounds behind $50–$70/year accounts. Here is how StillHum compares.",
+      "byline": "By the HelpfulBench team. We make StillHum.",
+      "updatedLabel": "December 11, 2026"
     },
     "verdict": {
-      "summary": "Scegli ClosetCraft se vuoi un guardaroba iPhone completamente privato con rimozione dello sfondo gratuita e illimitata, una tela pulita per gli outfit, liste valigia e un upgrade Pro una tantum da $19.99. Scegli piattaforme social come Indyx o Whering se cerchi feed della community, consulenze con stylist umani o supporto Android.",
+      "summary": "Choose StillHum if you want a 100% offline, zero-ad hybrid white noise mixer with 25 bundled sounds (6 pure DSP + 19 stereo recordings), per-channel 3-band EQ, and a $14.99 Lifetime option. Choose Calm or BetterSleep if you primarily want celebrity bedtime stories or guided meditations.",
       "picks": [
-        { "label": "Scegli ClosetCraft se", "body": "vuoi scontorni gratuiti sul dispositivo, zero rumore social e possesso con pagamento unico." },
-        { "label": "Scegli Indyx / Whering se", "body": "ami i lookbook della community, i feedback degli stylist o l’accesso web multipiattaforma." },
-        { "label": "Scegli le app a crediti se", "body": "ti servono avatar IA per la prova virtuale su cloud e non ti pesano i crediti ricorrenti." }
+        {
+          "label": "Choose StillHum if",
+          "body": "you want pure offline soundscapes, zero ads, 3-band EQ, and pay-once ownership."
+        },
+        {
+          "label": "Choose Subscription Sleep Apps if",
+          "body": "you want narrated sleep stories, guided meditations, and video content."
+        },
+        {
+          "label": "Avoid Ad-Supported Noise Apps if",
+          "body": "sudden banner audio or mid-night pop-ups wake you or your baby."
+        }
       ]
     },
     "table": {
-      "title": "ClosetCraft vs app guardaroba social e in abbonamento",
-      "caption": "Confronto di funzionalità, privacy e prezzi tra app per il guardaroba digitale",
-      "columnNames": ["ClosetCraft", "App guardaroba social", "Armadi IA a crediti"],
-      "columnNotes": ["HelpfulBench", "Stile Indyx, Whering", "Abbonamenti mensili"],
+      "title": "StillHum vs subscription and ad-supported noise apps",
+      "caption": "Feature, offline reliability, and pricing comparison for iPhone white noise apps",
+      "columnNames": [
+        "StillHum",
+        "Subscription Sleep Apps",
+        "Ad-Supported Noise Apps"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "e.g. Calm, BetterSleep",
+        "Free with ads"
+      ],
       "rows": [
-        { "label": "Rimozione dello sfondo", "cells": ["Gratuita e illimitata sul dispositivo", "Elaborazione su cloud", "Limiti a crediti o piano a pagamento"] },
-        { "label": "Feed social e pubblicità", "cells": ["Nessuno", "Feed social e link a brand", "Offerte a pagamento e promo shopping"] },
-        { "label": "Account richiesto", "cells": ["No", "Richiesto", "Richiesto"] },
-        { "label": "Funziona offline", "cells": ["100% offline", "Sincronizzato su cloud", "Dipende dal cloud"] },
-        { "label": "Lista valigia dagli outfit", "cells": ["Senza duplicati automatici (Pro)", "Liste bagaglio", "Di solito extra a pagamento"] },
-        { "label": "Prezzo", "cells": ["Gratis (60 capi), oppure $19.99 una tantum", "Gratis + stylist a pagamento / Pro", "$6–15 al mese"] }
-      ],
-      "footnote": ""
-    },
-    "whoShouldSwitch": {
-      "title": "Chi dovrebbe passare a ClosetCraft",
-      "intro": "ClosetCraft è nata dopo aver letto centinaia di lamentele su armadi cloud lenti e rimozione dello sfondo a pagamento.",
-      "switchTitle": "ClosetCraft è l’ideale se…",
-      "switchItems": [
-        "vuoi uno scontorno rapido e illimitato senza caricare foto della tua camera da letto",
-        "non ti interessano follower, profili pubblici o feed di acquisti",
-        "vuoi pianificare gli outfit sul calendario e trasformare i viaggi in una lista valigia",
-        "preferisci possedere il tuo strumento con un pagamento unico da $19.99 invece di pagare per sempre"
-      ],
-      "stayTitle": "Potresti preferire un’altra app se…",
-      "stayItems": [
-        { "text": "vuoi assumere uno stylist umano che crei gli outfit per te", "who": "Indyx" },
-        { "text": "ami condividere gli outfit con gli amici ed esplorare armadi pubblici", "who": "Whering" },
-        { "text": "usi uno smartphone Android o vuoi modificare dal web desktop", "who": "App multipiattaforma" }
-      ]
-    },
-    "prosCons": {
-      "title": "Pro e contro",
-      "entries": [
         {
-          "name": "ClosetCraft",
-          "maker": "",
-          "bestFor": "Organizzazione privata dell’armadio e pianificazione serena degli outfit",
-          "pros": [
-            "Scontorni gratuiti e illimitati sul dispositivo tramite Apple Vision",
-            "Generatore di outfit attento agli accessori + tela a mano libera",
-            "Più outfit al giorno e lista valigia senza duplicati automatici",
-            "Pro una tantum a $19.99 con Family Sharing"
-          ],
-          "cons": [
-            "Solo per iPhone (nessuna app Android o web)",
-            "Nessuno styling della community né avatar di prova virtuale"
+          "label": "Works 100% offline",
+          "cells": [
+            "All 25 sounds bundled",
+            "Selective downloads, login check",
+            "Needs network for ads"
           ]
         },
         {
-          "name": "App guardaroba social e con stylist",
-          "maker": "Piattaforme guardaroba su cloud",
-          "bestFor": "Ispirazione dalla community e consulenze con stylist",
+          "label": "Mid-night ads / pop-ups",
+          "cells": [
+            "Zero ads, ever",
+            "Upgrade prompts",
+            "Banners & loud interstitials"
+          ]
+        },
+        {
+          "label": "Audio engine",
+          "cells": [
+            "6 real-time DSP + 19 CC0 stereo",
+            "Streamed loops & voice tracks",
+            "Short MP3 loops"
+          ]
+        },
+        {
+          "label": "Per-channel 3-band EQ",
+          "cells": [
+            "RBJ Biquad EQ (Pro)",
+            "Rare",
+            "None"
+          ]
+        },
+        {
+          "label": "Pro sound previews",
+          "cells": [
+            "15s live preview inside mix",
+            "Trial requires card",
+            "Locked or ad-gated"
+          ]
+        },
+        {
+          "label": "Account required",
+          "cells": [
+            "No account",
+            "Required",
+            "Tracking IDs common"
+          ]
+        },
+        {
+          "label": "Price",
+          "cells": [
+            "$0 (9 sounds), $14.99 once ($8.99/yr)",
+            "$40–$70 per year",
+            "Ads or $4–$10/mo"
+          ]
+        }
+      ],
+      "footnote": "Comparisons reflect typical App Store sleep and white noise apps reviewed in December 2026."
+    },
+    "whoShouldSwitch": {
+      "title": "Who should switch to StillHum",
+      "intro": "StillHum is focused strictly on acoustic quality, offline reliability, and zero distractions.",
+      "switchTitle": "StillHum fits best if you…",
+      "switchItems": [
+        "fly often or sleep in Airplane Mode and need 100% offline audio",
+        "notice audible loop clicks in short MP3 rain tracks",
+        "want per-channel EQ to tame high-frequency hiss for tinnitus or baby sleep",
+        "prefer owning your sleep sound machine once for $14.99 instead of paying $70/year"
+      ],
+      "stayTitle": "You may prefer another app if you…",
+      "stayItems": [
+        {
+          "text": "fall asleep to narrated bedtime stories or guided mindfulness sessions",
+          "who": "Calm / Headspace"
+        },
+        {
+          "text": "want sleep-stage tracking from an Apple Watch or bedside radar",
+          "who": "Sleep Tracker App"
+        },
+        {
+          "text": "prefer a physical fan or mechanical white noise machine",
+          "who": "Hardware Machine"
+        }
+      ]
+    },
+    "prosCons": {
+      "title": "Pros and cons",
+      "entries": [
+        {
+          "name": "StillHum",
+          "maker": "HelpfulBench",
+          "bestFor": "Pure offline soundscapes with zero ads and pay-once Pro",
           "pros": [
-            "Sincronizzazione tra Android, iOS e web su più dispositivi",
-            "Accesso a stylist umani e lookbook della community"
+            "9 core sounds + 15s live Pro previews + sleep timer at $0",
+            "All 25 sounds (6 DSP + 19 CC0 stereo) bundled offline",
+            "6-channel mixer + per-channel 3-band EQ + 12 curated presets",
+            "$14.99 Lifetime Pro (Family Sharing) or $8.99/yr with 7-day trial"
           ],
           "cons": [
-            "Richiede un account e caricamento delle foto su cloud",
-            "Inviti allo shopping e abbonamenti Pro ricorrenti"
+            "No narrated sleep stories or guided meditations",
+            "iPhone & iPad (iOS 17+) only"
+          ]
+        },
+        {
+          "name": "Subscription Sleep Apps",
+          "maker": "Calm / BetterSleep category",
+          "bestFor": "Guided meditations and narrated sleep stories",
+          "pros": [
+            "Large library of spoken stories and meditation courses",
+            "Cross-platform accounts"
+          ],
+          "cons": [
+            "Expensive $40–$70/year recurring subscriptions",
+            "Account login and cloud streaming required"
           ]
         }
       ]
     },
     "migration": {
-      "title": "Come iniziare in modo ordinato con ClosetCraft",
-      "intro": "Non serve fotografare ogni singolo cassetto il primo giorno.",
+      "title": "How to set up your bedtime mix in StillHum",
+      "intro": "No account creation needed — your first custom mix takes under 30 seconds.",
       "steps": [
         {
-          "title": "Inizia con i 15–20 capi che hai indossato questa settimana",
-          "body": "Scatta o importa dal rullino, anche su una gruccia. La rimozione dello sfondo sul dispositivo scontorna ogni capo in circa un secondo.",
+          "title": "Pick a base noise color or field recording",
+          "body": "Start with Voss-McCartney Pink Noise, Brown Noise, Rain, or Box Fan from the 9 starter sounds — or audition any of the 25 sounds live for 15 seconds.",
           "notes": []
         },
         {
-          "title": "Aggiungi stagioni e accessori",
-          "body": "Inserisci scarpe, borse e capispalla così il Suggeritore intelligente può creare outfit completi da testa a piedi.",
+          "title": "Dial in warmth and volume",
+          "body": "In StillHum Pro, layer up to 6 sounds and use the 3-band Tone EQ to soften sharp treble for sensitive ears or nurseries.",
           "notes": []
         },
         {
-          "title": "Registra gli outfit mentre ti vesti",
-          "body": "Un tocco sul Calendario utilizzi aggiorna automaticamente conteggi e costo per utilizzo senza noiosi fogli di calcolo.",
+          "title": "Set your S-curve sleep timer & widget",
+          "body": "Choose a gentle fade-out timer and add the Lock Screen widget so bedtime playback is always one tap away.",
           "notes": []
         }
       ]
     },
     "methodology": {
-      "reviewed": "1 dicembre 2026",
-      "method": "Abbiamo confrontato le schede pubbliche su App Store, i limiti di rimozione dello sfondo, le informative sulla privacy e i piani di abbonamento delle principali app per il guardaroba.",
-      "disclosure": "HelpfulBench sviluppa ClosetCraft. Riconosciamo onestamente il valore delle piattaforme social e con stylist laddove le funzioni differiscono.",
+      "reviewed": "December 11, 2026",
+      "method": "We compared popular App Store white noise and sleep apps on offline Airplane Mode playback, ad interruptions, loop seam quality, EQ controls, privacy labels, and annual vs lifetime pricing.",
+      "disclosure": "HelpfulBench builds StillHum. We note clearly where story-led apps like Calm remain a better choice.",
       "sourceLabels": [
-        "Informativa sulla privacy di ClosetCraft",
-        "Calcolatore costo per utilizzo"
+        "American Academy of Pediatrics: Safe Nursery Sound Levels",
+        "StillHum Privacy Policy"
       ],
-      "correctionsLabel": "Segnala una correzione"
+      "correctionsLabel": "Send us a correction"
     },
     "faq": {
-      "title": "Domande frequenti",
+      "title": "Frequently asked questions",
       "items": [
         {
-          "q": "Perché la rimozione dello sfondo è gratuita in ClosetCraft mentre altri fanno pagare crediti?",
-          "a": "Perché viene eseguita al 100% sul tuo iPhone tramite Apple Vision, invece di costarci risorse GPU su cloud per ogni immagine."
+          "q": "Does StillHum work on flights in Airplane Mode?",
+          "a": "Yes. All 25 sounds (6 procedural DSP + 19 stereo field recordings) are bundled inside the app with zero network or license checks."
         },
         {
-          "q": "Posso provare ClosetCraft senza pagare?",
-          "a": "Sì. Il piano gratuito include fino a 60 capi, 25 outfit, rimozione illimitata dello sfondo ed esportazione CSV."
+          "q": "Why does StillHum combine procedural DSP with field recordings?",
+          "a": "Procedural DSP gives infinitely seamless mathematical White, Pink, Brown, Green, Fan, and Womb audio with zero loop patterns, while 19 CC0 stereo recordings add authentic natural rain, ocean, forest, and fireplace texture."
         },
         {
-          "q": "Come faccio il backup del guardaroba se è tutto in locale?",
-          "a": "ClosetCraft conserva istantanee locali automatiche a rotazione e supporta backup e ripristino completi in JSON su iCloud Drive o File."
+          "q": "How much does StillHum Pro cost?",
+          "a": "StillHum Pro is $14.99 once for Lifetime ownership (with Apple Family Sharing), or $8.99/year with a 7-day free trial."
         }
       ]
     },
     "cta": {
-      "title": "Il tuo armadio, privato e senza pubblicità",
-      "body": "Inizia gratis fino a 60 capi con scontorni illimitati sul dispositivo, oppure sblocca Pro illimitato una volta sola per $19.99.",
-      "secondaryLabel": "Scopri ClosetCraft"
+      "title": "Own your offline sleep sound machine",
+      "body": "Start with 9 core sounds and smooth fade timers at $0. Unlock all 25 sounds, 6-layer mixing, and 3-band EQ once for $14.99.",
+      "secondaryLabel": "Learn about StillHum"
     },
-    "trademarkNote": ""
+    "trademarkNote": "Calm, BetterSleep, and Headspace are trademarks of their respective owners. HelpfulBench is not affiliated with or endorsed by them."
   }
 }

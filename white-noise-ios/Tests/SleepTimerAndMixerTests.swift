@@ -18,35 +18,47 @@ final class SleepTimerAndMixerTests: XCTestCase {
             preferences: prefs
         )
 
+        let freeCount = ProceduralSoundType.allCases.filter { !$0.isProOnly }.count
+        let proCount = ProceduralSoundType.allCases.filter(\.isProOnly).count
+        XCTAssertEqual(freeCount, 9)
+        XCTAssertEqual(proCount, 16)
+
         XCTAssertEqual(engine.maxAllowedLayers, 1)
+        XCTAssertTrue(store.canUseSound(.rain))
+        XCTAssertFalse(store.canUseSound(.cozyFireplace))
         XCTAssertFalse(store.canUseToneEQ())
+        XCTAssertFalse(store.canSaveCustomMix())
+        XCTAssertFalse(store.canExportBackup())
         XCTAssertFalse(store.canUseWidgets())
-        XCTAssertTrue(store.canUseSound(.whiteNoise))
-        XCTAssertTrue(store.canUseSound(.boxFan))
-        XCTAssertFalse(store.canUseSound(.rain))
-        XCTAssertFalse(store.canUseSound(.wombHeartbeat))
-        XCTAssertTrue(store.canSaveCustomMix(currentCustomCount: 0))
-        XCTAssertFalse(store.canSaveCustomMix(currentCustomCount: 1))
-        XCTAssertEqual(store.lifetimePriceDisplay, "$14.99")
-        XCTAssertEqual(store.annualPriceDisplay, "$9.99")
 
-        // In free tier, Pro-only sounds (like .rain) are gated, while switching core free sounds stays at 1 slot
-        XCTAssertFalse(engine.toggleSound(.rain, allowStacking: true))
-        XCTAssertTrue(engine.toggleSound(.greenNoise, allowStacking: true))
+        // Fallback packages default Annual Pro ($8.99 w/ 7-day trial) first, Lifetime Pro ($14.99) second
+        let fallbackPackages = HDStoreManager.deterministicFallbackPackages(locale: Locale(identifier: "en_US"))
+        XCTAssertEqual(fallbackPackages.count, 2)
+        XCTAssertEqual(fallbackPackages.first?.productID, AppConstants.annualProductID)
+        XCTAssertEqual(fallbackPackages.first?.localizedPriceString, "$8.99")
+        XCTAssertEqual(fallbackPackages.first?.hasFreeTrial, true)
+        XCTAssertEqual(fallbackPackages.last?.productID, AppConstants.lifetimeProductID)
+        XCTAssertEqual(fallbackPackages.last?.localizedPriceString, "$14.99")
+
+        // In free tier, stacking a second Free sound switches the 1 active slot instead of growing past 1
+        XCTAssertTrue(engine.toggleSound(.rain, allowStacking: true))
         XCTAssertEqual(engine.layers.count, 1)
-        XCTAssertEqual(engine.layers.first?.soundType, .greenNoise)
+        XCTAssertEqual(engine.layers.first?.soundType, .rain)
 
-        // Direct addLayer returns false when at free limit
+        // Direct addLayer returns false when at free limit or for Pro sound
         XCTAssertFalse(engine.addLayer(.brownNoise))
+        XCTAssertFalse(engine.addLayer(.cozyFireplace))
 
-        // Pro unlocks all 9 sounds, up to 6 layers, unlimited custom mixes, and biquad Tone EQ
+        // Pro unlocks all 25 sounds, up to 6 layers, custom mixes, backup, Widgets, and biquad Tone EQ
         store.applyUITestProOverride(true)
         XCTAssertEqual(engine.maxAllowedLayers, 6)
+        XCTAssertTrue(store.canUseSound(.cozyFireplace))
         XCTAssertTrue(store.canUseToneEQ())
-        XCTAssertTrue(store.canUseSound(.rain))
-        XCTAssertTrue(store.canSaveCustomMix(currentCustomCount: 5))
+        XCTAssertTrue(store.canSaveCustomMix())
+        XCTAssertTrue(store.canExportBackup())
+        XCTAssertTrue(store.canUseWidgets())
 
-        for sound in [ProceduralSoundType.pinkNoise, .brownNoise, .rain, .boxFan, .oceanSurf] {
+        for sound in [ProceduralSoundType.pinkNoise, .brownNoise, .greenNoise, .cozyFireplace, .oceanSurf] {
             XCTAssertTrue(engine.addLayer(sound))
         }
         XCTAssertEqual(engine.layers.count, 6)
@@ -57,6 +69,67 @@ final class SleepTimerAndMixerTests: XCTestCase {
             XCTAssertEqual(engine.layers.first?.lowGainDB, 3.5)
             XCTAssertEqual(engine.layers.first?.highGainDB, -5.5)
         }
+    }
+
+    func testProSoundPreviewRuns15SecondsThenRestoresPreviousFreeLayerAndPromotesOnUpgrade() {
+        let suiteName = "stillhum.tests.preview.\(UUID().uuidString)"
+        let testDefaults = UserDefaults(suiteName: suiteName)!
+        defer { testDefaults.removePersistentDomain(forName: suiteName) }
+
+        let store = HDStoreManager(defaults: testDefaults)
+        store.applyUITestProOverride(false)
+        let prefs = AppPreferences(defaults: testDefaults)
+        prefs.defaultFadeInSeconds = 0.0
+
+        let engine = SleepAudioEngine(
+            renderController: AudioRenderController(),
+            storeManager: store,
+            preferences: prefs
+        )
+
+        var sessionCount = 0
+        engine.onSessionCompleted = { _ in
+            sessionCount += 1
+        }
+
+        // Start on a Free sound
+        XCTAssertTrue(engine.toggleSound(.brownNoise, allowStacking: false))
+        XCTAssertEqual(engine.layers.first?.soundType, .brownNoise)
+
+        // Tapping a Pro sound starts a 15-second live preview
+        let start = Date()
+        engine.startProSoundPreview(.cozyFireplace, now: start)
+        XCTAssertEqual(engine.previewingProSound, .cozyFireplace)
+        XCTAssertEqual(engine.layers.first?.soundType, .cozyFireplace)
+        XCTAssertEqual(engine.previewRemainingSeconds, 15.0, accuracy: 0.1)
+        XCTAssertTrue(engine.isPlaying)
+        XCTAssertNil(engine.timerEndDate)
+
+        // Advance to 14s -> enters smooth fade-out
+        engine.advanceTimerTick(now: start.addingTimeInterval(14.0))
+        XCTAssertTrue(engine.isFadingOut)
+        XCTAssertEqual(engine.previewRemainingSeconds, 1.0, accuracy: 0.1)
+
+        // Finish fade-out -> stops playback, sets ended banner, restores .brownNoise, records 0 sleep sessions
+        _ = engine.renderController.renderOfflineStereo(frameCount: 88_200, sampleRate: 44_100.0)
+        engine.advanceTimerTick(now: start.addingTimeInterval(16.0))
+        XCTAssertFalse(engine.isPlaying)
+        XCTAssertNil(engine.previewingProSound)
+        XCTAssertEqual(engine.lastPreviewedProSound, .cozyFireplace)
+        XCTAssertTrue(engine.showProPreviewEndedBanner)
+        XCTAssertEqual(engine.layers.first?.soundType, .brownNoise)
+        XCTAssertEqual(sessionCount, 0)
+
+        // Start another preview and upgrade to Pro mid-preview -> promotes seamlessly
+        let secondStart = Date()
+        engine.startProSoundPreview(.warmPiano, now: secondStart)
+        XCTAssertEqual(engine.previewingProSound, .warmPiano)
+        store.applyUITestProOverride(true)
+        engine.enforceEntitlementTierLimits()
+        XCTAssertNil(engine.previewingProSound)
+        XCTAssertFalse(engine.showProPreviewEndedBanner)
+        XCTAssertEqual(engine.layers.first?.soundType, .warmPiano)
+        XCTAssertTrue(engine.isPlaying)
     }
 
     func testSleepTimerAutomaticFadeOutRecordsSessionToNamedContainer() throws {

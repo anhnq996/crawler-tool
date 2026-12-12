@@ -133,11 +133,22 @@ public enum ThemeColors {
             case .pinkNoise: return UIColor(red: 0.745, green: 0.094, blue: 0.365, alpha: 1.0)  // #BE185D
             case .brownNoise: return UIColor(red: 0.706, green: 0.325, blue: 0.035, alpha: 1.0) // #B45309
             case .greenNoise: return UIColor(red: 0.016, green: 0.471, blue: 0.341, alpha: 1.0) // #047857
-            case .boxFan: return UIColor(red: 0.012, green: 0.412, blue: 0.631, alpha: 1.0)     // #0369A1
-            case .rain: return UIColor(red: 0.114, green: 0.306, blue: 0.847, alpha: 1.0)       // #1D4ED8
-            case .oceanSurf: return UIColor(red: 0.055, green: 0.455, blue: 0.565, alpha: 1.0)  // #0E7490
-            case .cabinDrone: return UIColor(red: 0.263, green: 0.220, blue: 0.792, alpha: 1.0) // #4338CA
-            case .wombHeartbeat: return UIColor(red: 0.745, green: 0.071, blue: 0.235, alpha: 1.0) // #BE123C
+            case .rain, .rainOnWindow, .heavyRain, .rainOnPorchRoof:
+                return UIColor(red: 0.114, green: 0.306, blue: 0.847, alpha: 1.0)               // #1D4ED8
+            case .distantThunder, .cabinDrone, .nightTrain, .deepSleepDrone:
+                return UIColor(red: 0.263, green: 0.220, blue: 0.792, alpha: 1.0)               // #4338CA
+            case .oceanSurf, .forestStream:
+                return UIColor(red: 0.055, green: 0.455, blue: 0.565, alpha: 1.0)               // #0E7490
+            case .pineForestBreeze, .morningBirds:
+                return UIColor(red: 0.016, green: 0.471, blue: 0.341, alpha: 1.0)               // #047857
+            case .nightCrickets:
+                return UIColor(red: 0.427, green: 0.157, blue: 0.851, alpha: 1.0)               // #6D28D9
+            case .cozyFireplace, .coffeeShop, .purringCat:
+                return UIColor(red: 0.761, green: 0.255, blue: 0.047, alpha: 1.0)               // #C2410C
+            case .boxFan, .airConditioner, .clothesDryer:
+                return UIColor(red: 0.012, green: 0.412, blue: 0.631, alpha: 1.0)               // #0369A1
+            case .wombHeartbeat, .warmPiano:
+                return UIColor(red: 0.745, green: 0.071, blue: 0.235, alpha: 1.0)               // #BE123C
             }
         })
     }

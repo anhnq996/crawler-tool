@@ -28,9 +28,9 @@ public struct SaveMixSheetView: View {
                 if !canSave {
                     Section {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text(L10n.tr("Free Saved Mix Limit Reached", locale: locale))
+                            Text(L10n.tr("Pro Custom Mixes & Presets", locale: locale))
                                 .font(AppTypography.sectionHeader)
-                            Text(L10n.tr("Free includes 1 favorite single-sound preset alongside 5 core sounds and the sleep timer. Unlock StillHum Pro once for unlimited custom mixes.", locale: locale))
+                            Text(L10n.tr("Free includes 9 core sounds, 4 single-layer presets, 15s Pro previews, and the full sleep timer. Unlock StillHum Pro to save unlimited custom mixes and backup JSON/CSV.", locale: locale))
                                 .font(AppTypography.caption)
                                 .foregroundStyle(ThemeColors.textSecondary)
 

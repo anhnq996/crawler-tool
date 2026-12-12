@@ -1,4 +1,7 @@
+import type { Metadata } from 'next'
+
 export const SITE_URL = 'https://helpfulbench.com'
+export const SITE_LAST_MODIFIED = '2026-12-11'
 
 export const DEFAULT_LOCALE = 'en' as const
 
@@ -86,19 +89,81 @@ export function localePath(path: string, locale: Locale): string {
   return barePath === '/' ? `/${locale}` : `/${locale}${barePath}`
 }
 
+export function fullCanonicalUrl(barePath: string, locale: Locale): string {
+  const localized = localePath(barePath, locale)
+  return localized === '/' ? SITE_URL : `${SITE_URL}${localized}`
+}
+
 export function buildSitemapLanguages(barePath: string): Record<string, string> {
   const cleanBare = barePath === '' || barePath === '/' ? '/' : barePath.startsWith('/') ? barePath : `/${barePath}`
-  const entries = LANGUAGES.map((l) => [l.hreflang, `${SITE_URL}${localePath(cleanBare, l.code)}`] as const)
+  const entries = LANGUAGES.map((l) => [l.hreflang, fullCanonicalUrl(cleanBare, l.code)] as const)
   return {
     ...Object.fromEntries(entries),
-    'x-default': `${SITE_URL}${cleanBare}`,
+    'x-default': fullCanonicalUrl(cleanBare, DEFAULT_LOCALE),
   }
 }
 
 export function buildAlternates(barePath: string, locale: Locale) {
   return {
-    canonical: localePath(barePath, locale),
+    canonical: fullCanonicalUrl(barePath, locale),
     languages: buildSitemapLanguages(barePath),
+  }
+}
+
+export function buildPageMetadata({
+  title,
+  description,
+  barePath,
+  locale,
+  type = 'website',
+  image,
+  imageAlt,
+  publishedTime,
+  modifiedTime = `${SITE_LAST_MODIFIED}T00:00:00Z`,
+}: {
+  title: string
+  description: string
+  barePath: string
+  locale: Locale
+  type?: 'website' | 'article'
+  image?: string
+  imageAlt?: string
+  publishedTime?: string
+  modifiedTime?: string
+}): Metadata {
+  const lang = getLanguageOption(locale)
+  const url = fullCanonicalUrl(barePath, locale)
+  const ogImages = image
+    ? [{ url: image, alt: imageAlt ?? title }]
+    : [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'HelpfulBench' }]
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title,
+    description,
+    authors: [{ name: 'HelpfulBench', url: SITE_URL }],
+    alternates: buildAlternates(barePath, locale),
+    openGraph: {
+      type,
+      url,
+      title,
+      description,
+      siteName: 'HelpfulBench',
+      locale: lang.ogLocale,
+      images: ogImages,
+      ...(type === 'article' && publishedTime ? { publishedTime } : {}),
+      ...(type === 'article' && modifiedTime ? { modifiedTime } : {}),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [image ?? '/opengraph-image'],
+    },
+    other: {
+      'article:modified_time': modifiedTime,
+      ...(publishedTime ? { 'article:published_time': publishedTime } : {}),
+    },
   }
 }
 

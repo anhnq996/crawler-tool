@@ -2,12 +2,13 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import WebPageSchema from '@/components/WebPageSchema'
 import Breadcrumb from '@/components/Breadcrumb'
 import ToolCard from '@/components/ToolCard'
 import CtaBand from '@/components/CtaBand'
 import { CheckIcon } from '@/components/Icons'
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/MotionPrimitives'
-import { buildAlternates, isValidLocale, localePath } from '@/i18n/config'
+import { buildPageMetadata, isValidLocale, localePath } from '@/i18n/config'
 import { getUi } from '@/i18n/loader'
 import { getLocalizedTools } from '@/i18n/builders'
 
@@ -15,11 +16,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   if (!isValidLocale(locale)) return {}
   const ui = await getUi(locale)
-  return {
+  return buildPageMetadata({
     title: ui.toolsPage.seo.title,
     description: ui.toolsPage.seo.description,
-    alternates: buildAlternates('/tools', locale),
-  }
+    barePath: '/tools',
+    locale,
+  })
 }
 
 export default async function ToolsIndexPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -31,6 +33,7 @@ export default async function ToolsIndexPage({ params }: { params: Promise<{ loc
 
   return (
     <div className="@container flex min-h-screen flex-col bg-canvas">
+      <WebPageSchema title={ui.toolsPage.seo.title} description={ui.toolsPage.seo.description} barePath="/tools" locale={locale} />
       <Header current="Free Tools" />
 
       <main>

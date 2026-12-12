@@ -3,9 +3,10 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import WebPageSchema from '@/components/WebPageSchema'
 import Breadcrumb from '@/components/Breadcrumb'
 import AppIcon from '@/components/AppIcon'
-import { buildAlternates, interpolate, isValidLocale, localePath } from '@/i18n/config'
+import { buildPageMetadata, interpolate, isValidLocale, localePath } from '@/i18n/config'
 import { getUi } from '@/i18n/loader'
 import { getLocalizedApps } from '@/i18n/builders'
 
@@ -13,11 +14,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   if (!isValidLocale(locale)) return {}
   const ui = await getUi(locale)
-  return {
+  return buildPageMetadata({
     title: ui.contactPage.seo.title,
     description: ui.contactPage.seo.description,
-    alternates: buildAlternates('/contact', locale),
-  }
+    barePath: '/contact',
+    locale,
+  })
 }
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -29,6 +31,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
   return (
     <div className="@container flex min-h-screen flex-col bg-canvas">
+      <WebPageSchema title={ui.contactPage.seo.title} description={ui.contactPage.seo.description} barePath="/contact" locale={locale} />
       <Header />
 
       <main className="mx-auto w-full max-w-[1200px] px-5 pt-6 pb-24 @3xl:px-10 @3xl:pt-8 @3xl:pb-32">
@@ -52,7 +55,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
         <div className="mt-12 grid gap-6 @3xl:grid-cols-2">
           <section className="rounded-[24px] bg-white p-7 ring-1 ring-line @3xl:p-8">
-            <h2 className="text-[20px] font-semibold text-ink">{ui.contactPage.supportCard.title}</h2>
+            <h2 id="contact-support" className="text-[20px] font-semibold text-ink">{ui.contactPage.supportCard.title}</h2>
             <p className="mt-2.5 text-[15px] leading-relaxed text-ink-soft">
               {ui.contactPage.supportCard.body}
             </p>
@@ -65,7 +68,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           </section>
 
           <section className="rounded-[24px] bg-white p-7 ring-1 ring-line @3xl:p-8">
-            <h2 className="text-[20px] font-semibold text-ink">{ui.contactPage.pressCard.title}</h2>
+            <h2 id="contact-press" className="text-[20px] font-semibold text-ink">{ui.contactPage.pressCard.title}</h2>
             <p className="mt-2.5 text-[15px] leading-relaxed text-ink-soft">
               {ui.contactPage.pressCard.body}
             </p>
@@ -79,7 +82,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         </div>
 
         <section className="mt-14">
-          <h2 className="text-[20px] font-semibold text-ink">{ui.contactPage.selfServiceTitle}</h2>
+          <h2 id="contact-self-service" className="text-[20px] font-semibold text-ink">{ui.contactPage.selfServiceTitle}</h2>
           <ul className="mt-5 grid gap-4 @3xl:grid-cols-3">
             {apps.map((a) => (
               <li key={a.slug}>

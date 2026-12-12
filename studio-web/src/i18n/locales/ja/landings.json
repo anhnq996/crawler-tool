@@ -7,7 +7,11 @@
     "hero": {
       "title": "iPhone用 血圧記録・管理アプリ",
       "subtitle": "数秒で測定値を記録し、血圧計の画面をスキャン。診察でそのまま使えるPDFを出力できます。広告なし、アカウント登録も不要です。",
-      "trust": ["ダウンロード無料", "Proは$12.99の買い切り", "データはiPhone内に保存"]
+      "trust": [
+        "ダウンロード無料",
+        "Proは$12.99の買い切り",
+        "データはiPhone内に保存"
+      ]
     },
     "pain": {
       "eyebrow": "選ばれる理由",
@@ -96,12 +100,30 @@
       "title": "PulseLogの画面を見る",
       "intro": "落ち着いた配色と大きな数字で、探したい情報にすぐたどり着けます。",
       "items": [
-        { "title": "今日", "caption": "最新の測定値と1週間の範囲をひと目で確認。" },
-        { "title": "スキャン", "caption": "血圧計の画面から直接数値を読み取り。" },
-        { "title": "傾向", "caption": "朝と夜の平均値を並べて比較。" },
-        { "title": "レポート", "caption": "指定した期間で医師向けのPDFを作成。" },
-        { "title": "家族管理", "caption": "1台のiPhoneで家族それぞれの記録を管理。" },
-        { "title": "Apple Health", "caption": "必要に応じてオン・オフできる双方向同期。" }
+        {
+          "title": "今日",
+          "caption": "最新の測定値と1週間の範囲をひと目で確認。"
+        },
+        {
+          "title": "スキャン",
+          "caption": "血圧計の画面から直接数値を読み取り。"
+        },
+        {
+          "title": "傾向",
+          "caption": "朝と夜の平均値を並べて比較。"
+        },
+        {
+          "title": "レポート",
+          "caption": "指定した期間で医師向けのPDFを作成。"
+        },
+        {
+          "title": "家族管理",
+          "caption": "1台のiPhoneで家族それぞれの記録を管理。"
+        },
+        {
+          "title": "Apple Health",
+          "caption": "必要に応じてオン・オフできる双方向同期。"
+        }
       ]
     },
     "pricing": {
@@ -150,13 +172,43 @@
       "intro": "App Storeでよくある広告付き・サブスク型の血圧記録アプリとの違いをまとめました。",
       "caption": "PulseLogと一般的な血圧記録アプリの比較",
       "linkLabel": "詳しい比較記事を読む",
-      "columnNames": ["PulseLog", "一般的な血圧アプリ"],
-      "columnNotes": ["", "広告表示またはサブスク課金"],
+      "columnNames": [
+        "PulseLog",
+        "一般的な血圧アプリ"
+      ],
+      "columnNotes": [
+        "",
+        "広告表示またはサブスク課金"
+      ],
       "rows": [
-        { "label": "広告", "cells": ["一切なし", "無料版では表示されることが多い"] },
-        { "label": "アカウント登録", "cells": ["不要", "必須の場合が多い"] },
-        { "label": "医師向けPDFレポート", "cells": ["Proに含まれる", "月額サブスク限定が多い"] },
-        { "label": "価格", "cells": ["無料、または$12.99買い切り", "月額$3〜10"] }
+        {
+          "label": "広告",
+          "cells": [
+            "一切なし",
+            "無料版では表示されることが多い"
+          ]
+        },
+        {
+          "label": "アカウント登録",
+          "cells": [
+            "不要",
+            "必須の場合が多い"
+          ]
+        },
+        {
+          "label": "医師向けPDFレポート",
+          "cells": [
+            "Proに含まれる",
+            "月額サブスク限定が多い"
+          ]
+        },
+        {
+          "label": "価格",
+          "cells": [
+            "無料、または$12.99買い切り",
+            "月額$3〜10"
+          ]
+        }
       ]
     },
     "faq": {
@@ -196,214 +248,25 @@
     },
     "schemaDescription": "iPhone向けのプライベートな血圧記録・管理アプリ。"
   },
-  "closetcraft": {
+  "subward": {
     "seo": {
-      "title": "iPhone用 デジタルクローゼット＆コーデ管理 — プライベート・広告なし | ClosetCraft",
-      "description": "端末内完結の無料背景切り抜き、スマートなコーデ提案、着用カレンダー、旅行の持ち物リストで手持ちの服を整理。SNS機能なし、広告なし。"
-    },
-    "hero": {
-      "title": "デジタルクローゼット＆コーデ管理 — プライベートで広告なし",
-      "subtitle": "服を撮るだけでiPhone上で背景をきれいに無料切り抜き。手持ち服でコーデを組み、旅行のパッキングまで。SNSフィードもアカウントも不要です。",
-      "trust": ["背景切り抜き無料", "SNSフィードなし", "Proは$19.99の買い切り"]
-    },
-    "pain": {
-      "eyebrow": "選ばれる理由",
-      "title": "クローゼットアプリにSNSのような騒がしさは要りません",
-      "intro": "毎日の服選びは個人的なもの。タイムラインやクレジット制限に振り回されず、落ち着いて手早く決められるべきです。",
-      "fixLabel": "ClosetCraftなら",
-      "items": [
-        {
-          "pain": "他のクローゼットアプリでは、背景切り抜きにクレジット課金や月額サブスクが必要です。",
-          "fix": "iPhoneの端末内で完結する無制限の背景切り抜きを、ずっと無料で使えます。"
-        },
-        {
-          "pain": "多くのワードローブアプリは、インフルエンサーの投稿や購買リンク、煩わしい通知ばかり表示します。",
-          "fix": "SNSフィードも、広告も、アカウントも一切なし。あるのはあなたがすでに持っている服だけです。"
-        },
-        {
-          "pain": "つい同じ10着ばかりを着回してしまい、クローゼットの半分が眠ったままになりがちです。",
-          "fix": "1回あたり着用コストの記録と未着用アラートで、手持ちの服をまんべんなく着回せるようになります。"
-        }
-      ]
-    },
-    "features": {
-      "eyebrow": "主な機能",
-      "title": "持っている服をもっと活かすためのすべて",
-      "intro": "実際のクローゼットに合わせて作られた、5つの静かなツール。",
-      "items": [
-        {
-          "eyebrow": "端末内AI",
-          "tag": "",
-          "title": "無料の背景切り抜き",
-          "body": "ベッドの上やハンガーに掛けた服を撮影するだけ。ClosetCraftがiPhone上で背景をきれいに取り除き、メインカラーも自動で判定します。",
-          "points": [
-            "無料版でも切り抜き回数無制限",
-            "クラウド送信やAIクレジット消費なし",
-            "完全オフラインで動作"
-          ]
-        },
-        {
-          "eyebrow": "コーデのアイデア",
-          "tag": "",
-          "title": "小物も合わせたスマート提案",
-          "body": "季節とシーンを選び、今日着たい1着をピン留めすると、洗濯中でない清潔な服とバッグ・靴・アクセサリーから組み合わせを提案します。",
-          "points": [
-            "お気に入りの1着を固定してシャッフル",
-            "洗濯中のアイテムを自動で除外",
-            "アクセサリーのオン・オフ切り替え"
-          ]
-        },
-        {
-          "eyebrow": "ルックブック",
-          "tag": "",
-          "title": "自由配置のコーデキャンバス",
-          "body": "デジタル雑誌のレイアウトのように、切り抜き画像を自由に配置できます。ドラッグ、ピンチ拡大縮小、回転、重ね順の調整がスムーズに行えます。",
-          "points": [
-            "なめらかなレイヤー調整と回転",
-            "シーン別・季節別にコーデを保存",
-            "保存したコーデをカレンダーで再利用"
-          ]
-        },
-        {
-          "eyebrow": "カレンダー＆旅行",
-          "tag": "旅行機能はPro",
-          "title": "着用カレンダーと旅行パッキング",
-          "body": "朝・日中・夜・ワークアウトのコーデをカレンダーに記録できます。旅行の際は着たいコーデを選ぶだけで、重複を省いた持ち物チェックリストが自動作成されます。",
-          "points": [
-            "1日に複数のコーデを記録可能",
-            "すべてのアイテムの着用回数を自動カウント",
-            "各アイテムが何日分のコーデをカバーするか表示"
-          ]
-        },
-        {
-          "eyebrow": "ワードローブ分析",
-          "tag": "Pro",
-          "title": "1回あたり着用コスト＆未着用アラート",
-          "body": "クローゼットの総額、最もコスパの良い一着、90日間袖を通していない服がひと目でわかり、次に着るべき服や手放す服を判断しやすくなります。",
-          "points": [
-            "1回あたり着用コストのランキング",
-            "カテゴリ別・カラー別の内訳",
-            "自動ローカルスナップショットとJSONバックアップ"
-          ]
-        }
-      ]
-    },
-    "screenshots": {
-      "eyebrow": "スクリーンショット",
-      "title": "ClosetCraftの画面",
-      "intro": "お持ちの服が主役になるよう設計された、温かみのある落ち着いた画面です。",
-      "items": [
-        { "title": "クローゼット", "caption": "カテゴリ、季節、洗濯状況ごとにきれいな切り抜きを閲覧。" },
-        { "title": "切り抜き", "caption": "サーバー送信なしの端末内背景除去。" },
-        { "title": "コーデ提案", "caption": "お気に入りの1着を固定して組み合わせをシャッフル。" },
-        { "title": "キャンバス", "caption": "自然な操作感でアイテムを重ね、回転し、サイズ調整。" },
-        { "title": "旅行パッキング", "caption": "選んだコーデから重複なしの持ち物リストを自動生成。" },
-        { "title": "インサイト", "caption": "着用コストの推移や出番の少ない服を把握。" }
-      ]
-    },
-    "pricing": {
-      "eyebrow": "料金",
-      "title": "充実した無料版。Proは安心の買い切り。",
-      "intro": "まずは無料でクローゼットの登録を始めてみましょう。登録数無制限や旅行パッキングが必要になったときだけ、一度の購入でアップグレードできます。",
-      "note": "永久版ProはFamily Sharing対応のアプリ内買い切り購入です。今後のアップデートもすべて含まれます。",
-      "plans": [
-        {
-          "name": "無料",
-          "price": "$0",
-          "cadence": "ずっと無料",
-          "description": "ミニマルなワードローブや普段使いのクローゼットをデジタル化するのに十分な機能です。",
-          "featuresLabel": "",
-          "tag": "",
-          "ctaNote": "ダウンロードして、最初の服をすぐに撮影できます。",
-          "features": [
-            "衣類60点・コーデ25組まで登録可能",
-            "無制限の無料背景切り抜き",
-            "スマートコーデ提案＆キャンバス",
-            "着用カレンダー＆CSVエクスポート",
-            "広告なし・アカウント不要"
-          ]
-        },
-        {
-          "name": "Pro",
-          "price": "$19.99",
-          "cadence": "買い切り・永久版",
-          "description": "すべての持ち服を管理したい方や、旅行の機会が多い方に最適です。",
-          "featuresLabel": "無料版の全機能に加えて:",
-          "tag": "永久版",
-          "ctaNote": "ご希望の場合は年額$9.99プランも選択できます。永久版はFamily Sharingに対応しています。",
-          "features": [
-            "衣類・コーデの登録数無制限",
-            "スマート旅行パッキングリスト",
-            "1回あたり着用コストと未着用アイテムの全分析",
-            "ホーム画面ウィジェット",
-            "完全なJSONバックアップ＆復元"
-          ]
-        }
-      ]
-    },
-    "compare": {
-      "eyebrow": "比較",
-      "title": "ClosetCraftとサブスク型クローゼットアプリの比較",
-      "intro": "私たちがSNS機能、クラウドへの囲い込み、クレジット課金をあえて排除した理由です。",
-      "caption": "ClosetCraftと一般的なサブスク型・SNS型クローゼットアプリの比較",
-      "linkLabel": "詳しい比較記事を読む",
-      "columnNames": ["ClosetCraft", "一般的なクローゼットアプリ"],
-      "columnNotes": ["", "SNS型またはサブスク型"],
-      "rows": [
-        { "label": "背景切り抜き", "cells": ["端末内で無料・無制限", "クレジット制または有料プラン"] },
-        { "label": "SNSフィード／広告", "cells": ["一切なし", "投稿フィード、購買リンク、広告あり"] },
-        { "label": "アカウント登録", "cells": ["不要", "必須の場合が多い"] },
-        { "label": "価格", "cells": ["無料、または$19.99買い切り", "月額$5〜15"] }
-      ]
-    },
-    "faq": {
-      "title": "ClosetCraftに関するよくある質問",
-      "intro": "プライバシー、背景切り抜き、料金についての率直な回答です。",
-      "items": [
-        {
-          "q": "服の写真はサーバーにアップロードされますか？",
-          "a": "いいえ。背景切り抜きはApple Visionを使ってiPhone上で直接処理されます。写真やコーディネート案が端末の外に出たり、私たちのサーバーに触れたりすることは一切ありません。"
-        },
-        {
-          "q": "無料の背景切り抜きの精度はどの程度ですか？",
-          "a": "iOS標準の被写体切り抜きエンジンを使用しているため、セーター、シャツ、靴、バッグなどを約1秒できれいに切り抜けます。クラウドクレジットや透かし（ウォーターマーク）もありません。お好みで元の写真をそのまま使うこともできます。"
-        },
-        {
-          "q": "無料版とPro版の違いは何ですか？",
-          "a": "無料版では衣類60点まで、保存コーデ25組まで、端末内での無制限の背景切り抜き、着用カレンダー記録、CSVエクスポートが使えます。ClosetCraft Pro（買い切り$19.99または年額$9.99）では、登録数無制限、旅行パッキングリスト、着用コストの詳細分析、ウィジェット、JSONバックアップが解放されます。"
-        },
-        {
-          "q": "バッグ、靴、アクセサリーも登録できますか？",
-          "a": "はい。小物類は8つの専用カテゴリ（バッグ、ジュエリー、帽子、ベルト、靴下、アイウェア、スカーフ、その他）に分かれており、コーデ提案時に小物を含めるかどうかも切り替えられます。"
-        },
-        {
-          "q": "SNSフィードやショップへの誘導リンクはありますか？",
-          "a": "ありません。ClosetCraftには公開プロフィールも、フォロワー機能も、広告付きの商品リンクもありません。あなた自身のクローゼットを管理するための純粋なプライベートツールとして作られています。"
-        }
-      ]
-    },
-    "cta": {
-      "title": "手持ちのクローゼットを、もう一度好きになろう",
-      "body": "無制限の端末内背景切り抜き付きで60点まで無料。いつでも$19.99の買い切りでProへアップグレードできます。",
-      "secondaryLabel": "料金を見る"
-    },
-    "schemaDescription": "端末内完結の無料背景切り抜きを備えた、iPhone向けプライベートデジタルクローゼット＆コーデ管理アプリ。"
-  },
-  "kanso": {
-    "seo": {
-      "title": "銀行ログイン不要のサブスク＆無料トライアル管理アプリ | Kanso",
+      "title": "銀行ログイン不要のサブスク＆無料トライアル管理アプリ | SubWard",
       "description": "すべてのサブスクと無料トライアルを1つの静かな画面で管理。課金前の事前アラート、端末内での領収書スキャン、1タップ解約ガイド付き。銀行連携なし、買い切り。"
     },
     "hero": {
       "title": "サブスク＆無料トライアル管理 — 銀行ログイン不要",
       "subtitle": "すべてのサブスクと無料トライアルを1つの落ち着いた画面に。有料プランへ切り替わる前に通知を受け取り、1タップで解約画面を開けます。",
-      "trust": ["銀行ログイン不要", "有効5件まで無料", "Proは$14.99の買い切り"]
+      "trust": [
+        "銀行ログイン不要",
+        "有効5件まで無料",
+        "Proは$14.99の買い切り"
+      ]
     },
     "pain": {
       "eyebrow": "選ばれる理由",
       "title": "無料トライアルは、そもそも忘れられやすい仕組みになっています",
-      "intro": "忘れたまま更新されそうだった年額トライアルを1つ止めるだけで、Kansoの価格の何倍もの元が取れます。",
-      "fixLabel": "Kansoなら",
+      "intro": "忘れたまま更新されそうだった年額トライアルを1つ止めるだけで、SubWardの価格の何倍もの元が取れます。",
+      "fixLabel": "SubWardなら",
       "items": [
         {
           "pain": "7日間の無料トライアルに登録し、24時間前までの解約を忘れて1年分の料金が請求されてしまう。",
@@ -428,7 +291,7 @@
           "eyebrow": "かんたん登録",
           "tag": "",
           "title": "55以上のテンプレート＆端末内スキャン",
-          "body": "国内外の人気サービスから選ぶだけ。または領収書やApp Storeのスクリーンショットを撮れば、KansoがiPhone上で価格・請求サイクル・更新日を自動で読み取ります。",
+          "body": "国内外の人気サービスから選ぶだけ。または領収書やApp Storeのスクリーンショットを撮れば、SubWardがiPhone上で価格・請求サイクル・更新日を自動で読み取ります。",
           "points": [
             "解約リンクとアイコンを事前収録",
             "Apple Vision OCRが100%オフラインで動作",
@@ -483,15 +346,33 @@
     },
     "screenshots": {
       "eyebrow": "スクリーンショット",
-      "title": "Kansoの画面を見る",
+      "title": "SubWardの画面を見る",
       "intro": "落ち着いた数値表示と明確なトライアル警告。余計な情報はありません。",
       "items": [
-        { "title": "レーダー", "caption": "毎月の支出、期限間近のトライアル、今後の請求。" },
-        { "title": "レシート読取", "caption": "スクリーンショットから金額と日付を直接抽出。" },
-        { "title": "解約ガイド", "caption": "ダイレクトリンク付きのステップ別手順。" },
-        { "title": "カレンダー", "caption": "請求が重なる週を事前に把握。" },
-        { "title": "インサイト", "caption": "カテゴリ別内訳とトライアル解約による節約額。" },
-        { "title": "ウィジェット", "caption": "ホーム画面やロック画面で残り日数をカウントダウン。" }
+        {
+          "title": "レーダー",
+          "caption": "毎月の支出、期限間近のトライアル、今後の請求。"
+        },
+        {
+          "title": "レシート読取",
+          "caption": "スクリーンショットから金額と日付を直接抽出。"
+        },
+        {
+          "title": "解約ガイド",
+          "caption": "ダイレクトリンク付きのステップ別手順。"
+        },
+        {
+          "title": "カレンダー",
+          "caption": "請求が重なる週を事前に把握。"
+        },
+        {
+          "title": "インサイト",
+          "caption": "カテゴリ別内訳とトライアル解約による節約額。"
+        },
+        {
+          "title": "ウィジェット",
+          "caption": "ホーム画面やロック画面で残り日数をカウントダウン。"
+        }
       ]
     },
     "pricing": {
@@ -523,7 +404,7 @@
           "description": "すべてのサービス、レシート読み取り、通貨を制限なく管理したい方に。",
           "featuresLabel": "無料版の全機能に加えて:",
           "tag": "永久版",
-          "ctaNote": "ご希望の場合は年額$7.99プランも選択できます。永久版はFamily Sharingに対応しています。",
+          "ctaNote": "ご希望の場合は年額$10.00プランも選択できます。永久版はFamily Sharingに対応しています。",
           "features": [
             "サブスク・無料トライアル登録数無制限",
             "端末内でのレシート＆スクショ読み取り無制限",
@@ -536,42 +417,72 @@
     },
     "compare": {
       "eyebrow": "比較",
-      "title": "Kansoと銀行連携型サブスク管理アプリの比較",
+      "title": "SubWardと銀行連携型サブスク管理アプリの比較",
       "intro": "Rocket Moneyや、Bobbyのような手動管理アプリとの違いをまとめました。",
-      "caption": "Kansoと銀行連携型・手動入力型サブスク管理アプリの比較",
+      "caption": "SubWardと銀行連携型・手動入力型サブスク管理アプリの比較",
       "linkLabel": "詳しい比較記事を読む",
-      "columnNames": ["Kanso", "銀行連携型アプリ"],
-      "columnNotes": ["", "例：Rocket Money"],
+      "columnNames": [
+        "SubWard",
+        "銀行連携型アプリ"
+      ],
+      "columnNotes": [
+        "",
+        "例：Rocket Money"
+      ],
       "rows": [
-        { "label": "銀行ログイン", "cells": ["一切不要", "仕組み上、連携が前提"] },
-        { "label": "無料トライアル通知", "cells": ["期限の3日前・24時間前・2時間前", "課金後の通知が中心"] },
-        { "label": "アカウント登録", "cells": ["不要", "必須"] },
-        { "label": "価格", "cells": ["無料、または$14.99買い切り", "月額サブスクリプション"] }
+        {
+          "label": "銀行ログイン",
+          "cells": [
+            "一切不要",
+            "仕組み上、連携が前提"
+          ]
+        },
+        {
+          "label": "無料トライアル通知",
+          "cells": [
+            "期限の3日前・24時間前・2時間前",
+            "課金後の通知が中心"
+          ]
+        },
+        {
+          "label": "アカウント登録",
+          "cells": [
+            "不要",
+            "必須"
+          ]
+        },
+        {
+          "label": "価格",
+          "cells": [
+            "無料、または$14.99買い切り",
+            "月額サブスクリプション"
+          ]
+        }
       ]
     },
     "faq": {
-      "title": "Kansoに関するよくある質問",
+      "title": "SubWardに関するよくある質問",
       "intro": "プライバシー、トライアル通知、解約手順についての率直な回答です。",
       "items": [
         {
-          "q": "Kansoは銀行口座に接続しますか？",
-          "a": "いいえ。Kansoが銀行のログイン情報やカード番号、Plaidの認証情報を求めることは決してありません。内蔵カタログから選ぶか、iPhone上で領収書のスクリーンショットをスキャンするだけで数秒で登録できます。"
+          "q": "SubWardは銀行口座に接続しますか？",
+          "a": "いいえ。SubWardが銀行のログイン情報やカード番号、Plaidの認証情報を求めることは決してありません。内蔵カタログから選ぶか、iPhone上で領収書のスクリーンショットをスキャンするだけで数秒で登録できます。"
         },
         {
           "q": "無料トライアルの通知はどのように届きますか？",
-          "a": "Appleや多くのサービスでは、トライアル終了の少なくとも24時間前までに解約する必要があります。Kansoは期限の3日前・24時間前・2時間前に端末内からローカル通知を送るため、余裕を持って判断できます。"
+          "a": "Appleや多くのサービスでは、トライアル終了の少なくとも24時間前までに解約する必要があります。SubWardは期限の3日前・24時間前・2時間前に端末内からローカル通知を送るため、余裕を持って判断できます。"
         },
         {
-          "q": "Kansoが自動で解約手続きをしてくれますか？",
-          "a": "いいえ。あなたのApple IDや銀行パスワードを預からないプライベートなアプリが、本人に代わって解約を実行することは正当な仕組み上できません。その代わりKansoでは、Appleのサブスクリプション設定やサービスの解約ページを直接開ける確認済みの1タップ解約ガイドをご用意しています。"
+          "q": "SubWardが自動で解約手続きをしてくれますか？",
+          "a": "いいえ。あなたのApple IDや銀行パスワードを預からないプライベートなアプリが、本人に代わって解約を実行することは正当な仕組み上できません。その代わりSubWardでは、Appleのサブスクリプション設定やサービスの解約ページを直接開ける確認済みの1タップ解約ガイドをご用意しています。"
         },
         {
           "q": "無料版とPro版の違いは何ですか？",
-          "a": "無料版では有効なサブスク・無料トライアル5件まで（解約済みはカウント外）、3段階のトライアル通知、すべての解約ガイド、CSVエクスポートが使えます。Pro（買い切り$14.99または年額$7.99）では、登録数無制限、レシートスキャン無制限、ウィジェット、全分析機能、JSONバックアップが解放されます。"
+          "a": "無料版では有効なサブスク・無料トライアル5件まで（解約済みはカウント外）、3段階のトライアル通知、すべての解約ガイド、CSVエクスポートが使えます。Pro（買い切り$14.99または年額$10.00）では、登録数無制限、レシートスキャン無制限、ウィジェット、全分析機能、JSONバックアップが解放されます。"
         },
         {
           "q": "どの通貨に対応していますか？",
-          "a": "KansoはUSD、EUR、GBP、JPY、KRW、VNDなど20種類以上の通貨に対応しており、設定した基準通貨へ合計額を自動換算します。"
+          "a": "SubWardはUSD、EUR、GBP、JPY、KRW、VNDなど20種類以上の通貨に対応しており、設定した基準通貨へ合計額を自動換算します。"
         }
       ]
     },
@@ -581,5 +492,250 @@
       "secondaryLabel": "料金を見る"
     },
     "schemaDescription": "銀行ログイン不要・Pro買い切りで使える、iPhone向けのプライベートサブスク＆無料トライアル管理アプリ。"
+  },
+  "stillhum": {
+    "seo": {
+      "title": "StillHum: Offline White Noise & Sleep Mixer",
+      "description": "Blend 25 offline sleep sounds (6 procedural DSP + 19 stereo recordings) on iPhone. Zero ads, 3-band EQ, smooth fade sleep timer, and $14.99 Lifetime Pro."
+    },
+    "hero": {
+      "title": "StillHum: Offline White Noise & Sleep Soundscape Mixer",
+      "subtitle": "Combine 6 pure procedural noise generators and 19 bundled stereo field recordings. Zero mid-night ads, zero streaming, and a pay-once Lifetime option.",
+      "trust": [
+        "25 offline sounds",
+        "9 core sounds at $0",
+        "Lifetime Pro $14.99"
+      ]
+    },
+    "pain": {
+      "eyebrow": "Why StillHum",
+      "title": "Sleep apps should never wake you up",
+      "intro": "Built from real listener frustrations with ad-filled and subscription-locked white noise apps.",
+      "fixLabel": "With StillHum",
+      "items": [
+        {
+          "pain": "Ad-supported sleep apps blast loud pop-ups or stop playing when your screen locks.",
+          "fix": "Zero ads in every tier, native background audio, and smooth S-curve fade sleep timers."
+        },
+        {
+          "pain": "Short looped recordings click or repeat every 10 seconds, keeping light sleepers awake.",
+          "fix": "Real-time procedural DSP synthesis plus 100ms equal-power stereo crossfade buffers."
+        },
+        {
+          "pain": "Big sleep apps demand $50–$70/year subscriptions and an internet connection just to play rain.",
+          "fix": "100% offline on flights. Start with 9 core sounds at $0, or own all 25 sounds forever for $14.99."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "25 hybrid sounds tuned for uninterrupted rest",
+      "intro": "Real-time DSP math meets curated field acoustics, all inside one calm nocturnal studio.",
+      "items": [
+        {
+          "eyebrow": "Hybrid engine",
+          "tag": "",
+          "title": "6 procedural DSP + 19 bundled stereo recordings",
+          "body": "Synthesize pure White, Voss-McCartney Pink, Brown, Green, Box Fan, and Womb & Heartbeat audio in real time — or layer 19 bundled CC0/Public Domain field recordings completely offline.",
+          "points": [
+            "9 core sounds unlocked at $0 forever",
+            "15-second live Pro previews directly inside your mix",
+            "Works in Airplane Mode with zero downloads"
+          ]
+        },
+        {
+          "eyebrow": "Multi-layer mixer",
+          "tag": "Pro",
+          "title": "Blend up to 6 simultaneous channels",
+          "body": "Combine soft pink noise with distant rain on a roof and a quiet box fan. Save unlimited custom mixes for bedtime, deep focus, travel, or baby naps.",
+          "points": [
+            "Independent volume sliders per layer",
+            "4 single-layer presets included at $0",
+            "12 curated presets including Baby Nursery & Tinnitus Relief"
+          ]
+        },
+        {
+          "eyebrow": "Acoustic shaping",
+          "tag": "Pro",
+          "title": "Per-channel 3-band RBJ Biquad EQ",
+          "body": "Roll off harsh high frequencies or boost warm lows on every individual layer so your soundscape fits your ears and speaker.",
+          "points": [
+            "Low, Mid, and High tone sculpting per channel",
+            "Ideal for sensitive ears and tinnitus masking",
+            "Zero latency native Apple AVAudioEngine processing"
+          ]
+        },
+        {
+          "eyebrow": "Sleep reliability",
+          "tag": "",
+          "title": "Smooth fade timers & interruption safety",
+          "body": "Drift off with gentle S-curve or linear fade-in and fade-out envelopes. StillHum recovers automatically after phone calls and pauses safely if headphones unplug.",
+          "points": [
+            "Full sleep timer & fade curves included at $0",
+            "Lock Screen Now Playing & remote controls",
+            "Sleep session history log on-device"
+          ]
+        },
+        {
+          "eyebrow": "Quick access",
+          "tag": "Pro",
+          "title": "Home & Lock Screen Widgets + open backups",
+          "body": "Launch your favorite bedtime mix from your Home or Lock Screen in one tap, and back up your custom mixes anytime via portable JSON/CSV.",
+          "points": [
+            "Small & Medium Home widgets",
+            "Lock Screen circular & rectangular controls",
+            "Available in 23 languages with zero account required"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Screenshots",
+      "title": "Inside StillHum",
+      "intro": "Dark, eye-friendly screens designed for bedside use without glare.",
+      "items": [
+        {
+          "title": "Mixer",
+          "caption": "Layer up to 6 sounds with live waveform feedback."
+        },
+        {
+          "title": "25 Sounds",
+          "caption": "6 pure DSP generators and 19 offline field recordings."
+        },
+        {
+          "title": "3-Band EQ",
+          "caption": "Warm up harsh hiss per channel in real time."
+        },
+        {
+          "title": "Sleep Timer",
+          "caption": "Smooth S-curve fade-out and call recovery."
+        },
+        {
+          "title": "Presets",
+          "caption": "12 presets for deep sleep, focus, baby, and tinnitus."
+        },
+        {
+          "title": "Widgets",
+          "caption": "Start your bedtime mix from the Lock Screen."
+        }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "Calm sleep without a $70/year subscription",
+      "intro": "Start with 9 core sounds and smooth sleep timers at $0. Unlock everything once for $14.99.",
+      "note": "StillHum Pro Lifetime is a single in-app purchase with Family Sharing. Every sound works 100% offline forever.",
+      "plans": [
+        {
+          "name": "Starter",
+          "price": "$0",
+          "cadence": "forever",
+          "description": "Everything you need for calm, ad-free nightly sleep.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Open and press play — no sign-up required.",
+          "features": [
+            "9 core sounds (White, Pink, Brown, Rain, Fan & more)",
+            "15-second live previews of all Pro sounds",
+            "4 built-in presets & smooth fade-in/fade-out sleep timer",
+            "100% offline background audio playback",
+            "Zero ads, zero accounts, zero tracking"
+          ]
+        },
+        {
+          "name": "StillHum Pro",
+          "price": "$14.99",
+          "cadence": "one time, lifetime",
+          "description": "The complete 25-sound offline studio you own for good.",
+          "featuresLabel": "Everything in Starter, plus:",
+          "tag": "Lifetime",
+          "ctaNote": "Or $8.99/year (with 7-day free trial). Family Sharing included on Lifetime.",
+          "features": [
+            "All 25 sounds (6 pure DSP + 19 CC0 field recordings)",
+            "Mix up to 6 simultaneous channels",
+            "Per-channel 3-band RBJ Biquad Tone EQ",
+            "All 12 presets (Baby Nursery & Tinnitus Relief) & unlimited mixes",
+            "JSON/CSV backup & Home/Lock Screen Widgets"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Compare",
+      "title": "StillHum vs subscription sleep apps",
+      "intro": "Why we skipped accounts, streaming DRM, mid-night ads, and $70/year renewals.",
+      "caption": "StillHum compared with typical subscription and ad-supported white noise apps",
+      "linkLabel": "Read the full comparison",
+      "columnNames": [
+        "StillHum",
+        "Subscription sleep apps"
+      ],
+      "columnNotes": [
+        "",
+        "e.g. Calm, BetterSleep"
+      ],
+      "rows": [
+        {
+          "label": "Works 100% offline",
+          "cells": [
+            "All 25 sounds bundled",
+            "Requires downloads or login"
+          ]
+        },
+        {
+          "label": "Ads or audio interruptions",
+          "cells": [
+            "None, ever",
+            "Ads in free tiers / upsells"
+          ]
+        },
+        {
+          "label": "Account required",
+          "cells": [
+            "No account",
+            "Usually required"
+          ]
+        },
+        {
+          "label": "Price",
+          "cells": [
+            "$0 starter, $14.99 once ($8.99/yr)",
+            "$40–$70 per year"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "title": "StillHum questions, answered",
+      "intro": "Straight answers about offline audio, DSP synthesis, and pricing.",
+      "items": [
+        {
+          "q": "Does StillHum work 100% offline on flights?",
+          "a": "Yes. All 25 sounds — 6 real-time procedural DSP generators and 19 bundled stereo field recordings — live directly inside the app with zero streaming, zero cloud license checks, and zero accounts."
+        },
+        {
+          "q": "Will StillHum ever play mid-night ads or audio interruptions?",
+          "a": "Never. StillHum has zero ads in both the Starter and Pro versions, and handles background playback, phone-call recovery, and headphone-unplug safety pause cleanly."
+        },
+        {
+          "q": "What is included in Starter vs StillHum Pro?",
+          "a": "Starter ($0 forever) includes 9 core sounds, 15-second live Pro previews, 4 built-in presets, and smooth sleep timers. StillHum Pro ($14.99 Lifetime with Family Sharing, or $8.99/year with 7-day trial) unlocks all 25 sounds, 6-channel mixing, 3-band EQ, all 12 presets, unlimited custom mixes, backup, and Widgets."
+        },
+        {
+          "q": "Are there audible loop seams in the rain or ocean tracks?",
+          "a": "No. Procedural sounds are synthesized continuously in real time via AVAudioSourceNode, and all 19 CC0/Public Domain field recordings use 100ms equal-power stereo crossfade buffers."
+        },
+        {
+          "q": "Does StillHum collect audio, microphone, or personal data?",
+          "a": "No. StillHum requests zero microphone, camera, or location permissions and runs with zero third-party analytics SDKs."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Sleep through the night with zero ads",
+      "body": "Start with 9 offline sounds at $0, audition Pro sounds live for 15 seconds, or unlock all 25 sounds once for $14.99.",
+      "secondaryLabel": "See pricing"
+    },
+    "schemaDescription": "100% offline hybrid white noise and sleep soundscape mixer for iPhone with 25 sounds, 3-band EQ, and pay-once Lifetime Pro."
   }
 }

@@ -10,7 +10,7 @@ import FaqAccordion from '@/components/FaqAccordion'
 import PostCard from '@/components/PostCard'
 import { ArrowRightIcon } from '@/components/Icons'
 import { getAllPosts, getAllPostSlugs, getPostBySlug } from '@/lib/posts'
-import { SITE_URL, buildAlternates, getLanguageOption, interpolate, isValidLocale, localePath, type Locale } from '@/i18n/config'
+import { SITE_URL, buildPageMetadata, getLanguageOption, interpolate, isValidLocale, localePath, type Locale } from '@/i18n/config'
 import { getUi, type UiMessages } from '@/i18n/loader'
 
 export const dynamicParams = true
@@ -29,26 +29,17 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {}
   const article = getPostBySlug(slug, locale)
   if (!article) return {}
-  const cover = article.post.coverImage
-  return {
+  return buildPageMetadata({
     title: article.seo.title,
     description: article.seo.description,
-    alternates: buildAlternates(`/blog/${slug}`, locale),
-    openGraph: {
-      title: article.seo.title,
-      description: article.seo.description,
-      type: 'article',
-      ...(cover ? { images: [{ url: cover, alt: article.post.coverAlt ?? article.post.title }] } : {}),
-    },
-    ...(cover
-      ? {
-          twitter: {
-            card: 'summary_large_image',
-            images: [cover],
-          },
-        }
-      : {}),
-  }
+    barePath: `/blog/${slug}`,
+    locale,
+    type: 'article',
+    image: article.post.coverImage,
+    imageAlt: article.post.coverAlt ?? article.post.title,
+    publishedTime: `${article.post.date}T00:00:00Z`,
+    modifiedTime: `${article.post.date}T00:00:00Z`,
+  })
 }
 
 const fmtDate = (d: string, locale: Locale) =>
@@ -201,7 +192,7 @@ export default async function BlogArticlePage({
                       <p className="text-[12px] font-semibold tracking-[0.08em] uppercase" style={{ color: app.accent }}>
                         {interpolate(ui.common.appForIphone, { name: app.name })}
                       </p>
-                      <h2 className="mt-1 text-[20px] font-semibold text-ink">{article.inlineCta.title}</h2>
+                      <h2 id="inline-app-cta" className="mt-1 text-[20px] font-semibold text-ink">{article.inlineCta.title}</h2>
                       <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">{article.inlineCta.body}</p>
                     </div>
                     <AppStoreBadge href={app.appStoreUrl} appName={app.name} ui={ui} />

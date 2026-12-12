@@ -1,49 +1,135 @@
 {
   "bobby-rocket-money-alternative": {
     "seo": {
-      "title": "En İyi Bobby ve Rocket Money Alternatifi (2026): Reklamsız, Tek Ödeme | Kanso",
-      "description": "Abonelikleri ve ücretsiz denemeleri takip etmek için Kanso, Bobby ve Rocket Money'nin dürüst karşılaştırması: fiyat, banka girişi, reklamlar, çevrimdışı kullanım ve her uygulamanın kime daha uygun olduğu."
+      "title": "En İyi Bobby ve Rocket Money Alternatifi (2026): Reklamsız, Tek Ödeme | SubWard",
+      "description": "Abonelikleri ve ücretsiz denemeleri takip etmek için SubWard, Bobby ve Rocket Money'nin dürüst karşılaştırması: fiyat, banka girişi, reklamlar, çevrimdışı kullanım ve her uygulamanın kime daha uygun olduğu."
     },
     "breadcrumbLabel": "Bobby ve Rocket Money alternatifi",
-    "competitorNames": ["Bobby", "Rocket Money"],
-    "competitorMakers": ["Manuel abonelik takipçisi", "Banka bağlantılı finans uygulaması"],
+    "competitorNames": [
+      "Bobby",
+      "Rocket Money"
+    ],
+    "competitorMakers": [
+      "Manuel abonelik takipçisi",
+      "Banka bağlantılı finans uygulaması"
+    ],
     "hero": {
       "eyebrow": "Karşılaştırma",
       "title": "2026'da En İyi Bobby ve Rocket Money Alternatifi — Reklamsız, Tek Ödeme",
-      "intro": "Kanso, Bobby ve Rocket Money tekrarlayan ödemelerinizi takip etmenize yardımcı olur; ancak çalışma şekilleri çok farklıdır. İşte diğer uygulamaların nerede daha iyi seçenek olduğu dahil sade bir karşılaştırma.",
-      "byline": "HelpfulBench ekibi tarafından. Kanso'nun geliştiricisiyiz.",
+      "intro": "SubWard, Bobby ve Rocket Money tekrarlayan ödemelerinizi takip etmenize yardımcı olur; ancak çalışma şekilleri çok farklıdır. İşte diğer uygulamaların nerede daha iyi seçenek olduğu dahil sade bir karşılaştırma.",
+      "byline": "HelpfulBench ekibi tarafından. SubWard'nun geliştiricisiyiz.",
       "updatedLabel": "15 Ocak 2026"
     },
     "verdict": {
-      "summary": "Banka girişi olmayan, reklamsız ve tek fiyatlı gizlilik odaklı bir abonelik ve ücretsiz deneme takipçisi istiyorsanız Kanso iyi bir seçimdir. Aboneliklerin otomatik bulunmasını veya fatura iptal ve pazarlık yardımı istiyorsanız Rocket Money, Kanso'nun yapmadığı şeyleri yapar. Bobby ise sağlam bir manuel takipçidir ve şu anda işinizi görüyorsa değiştirmeniz için pek bir neden yoktur.",
+      "summary": "Banka girişi olmayan, reklamsız ve tek fiyatlı gizlilik odaklı bir abonelik ve ücretsiz deneme takipçisi istiyorsanız SubWard iyi bir seçimdir. Aboneliklerin otomatik bulunmasını veya fatura iptal ve pazarlık yardımı istiyorsanız Rocket Money, SubWard'nun yapmadığı şeyleri yapar. Bobby ise sağlam bir manuel takipçidir ve şu anda işinizi görüyorsa değiştirmeniz için pek bir neden yoktur.",
       "picks": [
-        { "label": "Kanso'yu seçin, eğer", "body": "ücretsiz deneme hatırlatıcıları ve gizlilik istiyor, tek sefer ödemeyi tercih ediyorsanız." },
-        { "label": "Bobby'yi seçin, eğer", "body": "basit bir manuel liste istiyor ve bugünkü çalışma şeklinden memnunsanız." },
-        { "label": "Rocket Money'yi seçin, eğer", "body": "banka hesabınızı bağlamakta sakınca görmüyor ve otomatik algılama ile iptal yardımı istiyorsanız." }
+        {
+          "label": "SubWard'yu seçin, eğer",
+          "body": "ücretsiz deneme hatırlatıcıları ve gizlilik istiyor, tek sefer ödemeyi tercih ediyorsanız."
+        },
+        {
+          "label": "Bobby'yi seçin, eğer",
+          "body": "basit bir manuel liste istiyor ve bugünkü çalışma şeklinden memnunsanız."
+        },
+        {
+          "label": "Rocket Money'yi seçin, eğer",
+          "body": "banka hesabınızı bağlamakta sakınca görmüyor ve otomatik algılama ile iptal yardımı istiyorsanız."
+        }
       ]
     },
     "table": {
-      "title": "Bir bakışta Kanso, Bobby ve Rocket Money",
-      "caption": "Kanso, Bobby ve Rocket Money için özellik, gizlilik ve fiyat karşılaştırması",
-      "columnNames": ["Kanso", "Bobby", "Rocket Money"],
-      "columnNotes": ["HelpfulBench", "Manuel takipçi", "Banka bağlantılı"],
+      "title": "Bir bakışta SubWard, Bobby ve Rocket Money",
+      "caption": "SubWard, Bobby ve Rocket Money için özellik, gizlilik ve fiyat karşılaştırması",
+      "columnNames": [
+        "SubWard",
+        "Bobby",
+        "Rocket Money"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "Manuel takipçi",
+        "Banka bağlantılı"
+      ],
       "rows": [
-        { "label": "Abonelik ekleme yöntemi", "cells": ["Katalog, manuel veya fiş tarama", "Kendiniz girersiniz", "Bağlı hesaplardan algılanır"] },
-        { "label": "Ücretsiz deneme bitiş hatırlatıcıları", "cells": ["3g, 24s ve 2s son tarih uyarıları", "Yenileme hatırlatıcıları", "Ücret çekim uyarıları"] },
-        { "label": "Banka girişi zorunluluğu", "cells": ["Hayır", "Hayır", "Evet, çalışma mantığının temeli"] },
-        { "label": "Hesap zorunluluğu", "cells": ["Hayır", "Hayır", "Evet"] },
-        { "label": "Reklamlar", "cells": ["Yok", "Yok", "Banner yok; Premium yönlendirmeleri"] },
-        { "label": "Çevrimdışı çalışma", "cells": ["Evet", "Evet", "İnternet bağlantısı gerekir"] },
-        { "label": "İptal desteği", "cells": ["Tek dokunuşla iptal rehberleri", "Hayır", "Danışman ve fatura pazarlığı"] },
-        { "label": "Platformlar", "cells": ["iPhone", "iPhone", "iOS, Android, web"] },
-        { "label": "Fiyat", "cells": ["Ücretsiz (5 aktif) veya tek sefer $14.99", "Ücretsiz sürüm, tek seferlik yükseltme", "Ücretsiz sürüm, aylık Premium"] }
+        {
+          "label": "Abonelik ekleme yöntemi",
+          "cells": [
+            "Katalog, manuel veya fiş tarama",
+            "Kendiniz girersiniz",
+            "Bağlı hesaplardan algılanır"
+          ]
+        },
+        {
+          "label": "Ücretsiz deneme bitiş hatırlatıcıları",
+          "cells": [
+            "3g, 24s ve 2s son tarih uyarıları",
+            "Yenileme hatırlatıcıları",
+            "Ücret çekim uyarıları"
+          ]
+        },
+        {
+          "label": "Banka girişi zorunluluğu",
+          "cells": [
+            "Hayır",
+            "Hayır",
+            "Evet, çalışma mantığının temeli"
+          ]
+        },
+        {
+          "label": "Hesap zorunluluğu",
+          "cells": [
+            "Hayır",
+            "Hayır",
+            "Evet"
+          ]
+        },
+        {
+          "label": "Reklamlar",
+          "cells": [
+            "Yok",
+            "Yok",
+            "Banner yok; Premium yönlendirmeleri"
+          ]
+        },
+        {
+          "label": "Çevrimdışı çalışma",
+          "cells": [
+            "Evet",
+            "Evet",
+            "İnternet bağlantısı gerekir"
+          ]
+        },
+        {
+          "label": "İptal desteği",
+          "cells": [
+            "Tek dokunuşla iptal rehberleri",
+            "Hayır",
+            "Danışman ve fatura pazarlığı"
+          ]
+        },
+        {
+          "label": "Platformlar",
+          "cells": [
+            "iPhone",
+            "iPhone",
+            "iOS, Android, web"
+          ]
+        },
+        {
+          "label": "Fiyat",
+          "cells": [
+            "Ücretsiz (5 aktif) veya tek sefer $14.99",
+            "Ücretsiz sürüm, tek seferlik yükseltme",
+            "Ücretsiz sürüm, aylık Premium"
+          ]
+        }
       ],
       "footnote": "Fiyatlar Ocak 2026 itibarıyla USD cinsindendir ve bölgeye göre değişebilir. Rocket Money Premium seçtiğiniz tutarı ödeyin modelinde aylık fiyatlandırma kullanır ve fatura pazarlığı hizmeti elde edilen tasarruftan pay alır. Güncel ayrıntılar için her uygulamanın App Store sayfasını kontrol edin."
     },
     "whoShouldSwitch": {
       "title": "Kimler geçiş yapmalı",
-      "intro": "Geçiş yapmak yalnızca Kanso mevcut uygulamanızda sizi rahatsız eden bir şeyi çözüyorsa mantıklıdır.",
-      "switchTitle": "Kanso sizin için iyi bir seçimdir, eğer…",
+      "intro": "Geçiş yapmak yalnızca SubWard mevcut uygulamanızda sizi rahatsız eden bir şeyi çözüyorsa mantıklıdır.",
+      "switchTitle": "SubWard sizin için iyi bir seçimdir, eğer…",
       "switchItems": [
         "banka giriş bilgilerinizi üçüncü bir tarafla paylaşmamayı tercih ediyorsanız",
         "ağırlıklı olarak ücretsiz denemeleri ücretliye dönmeden önce yakalamak istiyorsanız",
@@ -52,17 +138,29 @@
       ],
       "stayTitle": "Mevcut uygulamanızda kalmanız daha iyi olabilir, eğer…",
       "stayItems": [
-        { "text": "aboneliklerinizin sizin için otomatik olarak bulunmasını istiyorsanız", "who": "Rocket Money" },
-        { "text": "sizin adınıza faturaları iptal eden veya pazarlık yapan bir uygulama istiyorsanız", "who": "Rocket Money" },
-        { "text": "Android kullanıyorsanız veya web üzerinden erişime ihtiyacınız varsa", "who": "Rocket Money" },
-        { "text": "zaten sahip olduğunuz basit bir manuel listeden memnunsanız", "who": "Bobby" }
+        {
+          "text": "aboneliklerinizin sizin için otomatik olarak bulunmasını istiyorsanız",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "sizin adınıza faturaları iptal eden veya pazarlık yapan bir uygulama istiyorsanız",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "Android kullanıyorsanız veya web üzerinden erişime ihtiyacınız varsa",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "zaten sahip olduğunuz basit bir manuel listeden memnunsanız",
+          "who": "Bobby"
+        }
       ]
     },
     "prosCons": {
       "title": "Her uygulamanın artıları ve eksileri",
       "entries": [
         {
-          "name": "Kanso",
+          "name": "SubWard",
           "maker": "",
           "bestFor": "Gizlilik odaklı deneme ve yenileme takibi",
           "pros": [
@@ -113,33 +211,45 @@
       ]
     },
     "migration": {
-      "title": "Kanso'ya nasıl geçilir",
+      "title": "SubWard'ya nasıl geçilir",
       "intro": "Otomatik içe aktarma yoktur; bu yüzden kısa bir manuel kurulum planlayın. Çoğu kişi birkaç düzine veya daha az öğeyi takip eder.",
       "steps": [
         {
           "title": "Şu anda ödediklerinizi listeleyin",
           "body": "Her aboneliği fiyatı, fatura döngüsü ve bir sonraki yenileme tarihiyle not edin. Eksik bir şey kalmaması için son iki aylık banka ekstrelerinizi kontrol edin.",
           "notes": [
-            { "label": "Bobby'den", "body": "Abonelik listenizi açın ve her kaydı kopyalayın." },
-            { "label": "Rocket Money'den", "body": "Tekrarlayan ödemeler veya abonelikler görünümünü açın ve her öğeyi not alın." }
+            {
+              "label": "Bobby'den",
+              "body": "Abonelik listenizi açın ve her kaydı kopyalayın."
+            },
+            {
+              "label": "Rocket Money'den",
+              "body": "Tekrarlayan ödemeler veya abonelikler görünümünü açın ve her öğeyi not alın."
+            }
           ]
         },
         {
-          "title": "Bunları Kanso'ya ekleyin",
-          "body": "Her aboneliği fiyatı, döngüsü ve bir sonraki yenileme tarihiyle girin. Kanso her yenilemeden önce bir hatırlatıcı planlar.",
+          "title": "Bunları SubWard'ya ekleyin",
+          "body": "Her aboneliği fiyatı, döngüsü ve bir sonraki yenileme tarihiyle girin. SubWard her yenilemeden önce bir hatırlatıcı planlar.",
           "notes": []
         },
         {
           "title": "Aktif ücretsiz denemeleri ekleyin",
-          "body": "Her deneme için bitiş tarihini ekleyin; böylece Kanso ücretli plana geçmeden önce sizi uyarsın.",
+          "body": "Her deneme için bitiş tarihini ekleyin; böylece SubWard ücretli plana geçmeden önce sizi uyarsın.",
           "notes": []
         },
         {
           "title": "Eski uygulamanızı kapatın",
-          "body": "Her şey Kanso'ya geçtikten sonra bıraktığınız uygulamayı temizleyin.",
+          "body": "Her şey SubWard'ya geçtikten sonra bıraktığınız uygulamayı temizleyin.",
           "notes": [
-            { "label": "Bobby", "body": "Veriler cihazınızda saklanır, bu yüzden uygulamayı silmek verileri kaldırır. İsterseniz önce bir kopya saklayın." },
-            { "label": "Rocket Money", "body": "Premium planını başlattığınız yerden iptal edin, banka hesaplarınızın bağlantısını kaldırın ve ardından uygulamanın ayarlarından hesabınızı silin." }
+            {
+              "label": "Bobby",
+              "body": "Veriler cihazınızda saklanır, bu yüzden uygulamayı silmek verileri kaldırır. İsterseniz önce bir kopya saklayın."
+            },
+            {
+              "label": "Rocket Money",
+              "body": "Premium planını başlattığınız yerden iptal edin, banka hesaplarınızın bağlantısını kaldırın ve ardından uygulamanın ayarlarından hesabınızı silin."
+            }
           ]
         }
       ]
@@ -147,7 +257,7 @@
     "methodology": {
       "reviewed": "15 Ocak 2026",
       "method": "Fiyat, gizlilik ve temel abonelik takip özelliklerine odaklanarak her uygulamanın güncel App Store sayfasını, resmi web sitesini ve yayınlanan fiyatlandırmasını karşılaştırdık. Fatura pazarlığını test etmedik.",
-      "disclosure": "HelpfulBench, Kanso'nun geliştiricisidir. Adil olmaya ve diğer uygulamaların nerede daha fazlasını sunduğunu açıkça belirtmeye özen gösterdik.",
+      "disclosure": "HelpfulBench, SubWard'nun geliştiricisidir. Adil olmaya ve diğer uygulamaların nerede daha fazlasını sunduğunu açıkça belirtmeye özen gösterdik.",
       "sourceLabels": [
         "App Store'da Bobby",
         "App Store'da Rocket Money",
@@ -159,31 +269,31 @@
       "title": "Sıkça sorulan sorular",
       "items": [
         {
-          "q": "Kanso, Rocket Money için iyi bir alternatif mi?",
-          "a": "Rocket Money'yi ne için kullandığınıza bağlıdır. Otomatik algılama, iptal yardımı veya fatura pazarlığına güveniyorsanız Rocket Money daha fazlasını yapar. Ağırlıklı olarak bankanızı bağlamadan veya aylık ödeme yapmadan abonelikleri ve ücretsiz denemeleri takip etmek istiyorsanız Kanso bunu karşılar."
+          "q": "SubWard, Rocket Money için iyi bir alternatif mi?",
+          "a": "Rocket Money'yi ne için kullandığınıza bağlıdır. Otomatik algılama, iptal yardımı veya fatura pazarlığına güveniyorsanız Rocket Money daha fazlasını yapar. Ağırlıklı olarak bankanızı bağlamadan veya aylık ödeme yapmadan abonelikleri ve ücretsiz denemeleri takip etmek istiyorsanız SubWard bunu karşılar."
         },
         {
-          "q": "Kanso banka hesabıma erişim gerektirir mi?",
-          "a": "Hayır. Abonelikleri kendiniz eklersiniz. Kanso asla bankanıza bağlanmaz ve hesap gerektirmez."
+          "q": "SubWard banka hesabıma erişim gerektirir mi?",
+          "a": "Hayır. Abonelikleri kendiniz eklersiniz. SubWard asla bankanıza bağlanmaz ve hesap gerektirmez."
         },
         {
-          "q": "Kanso benim yerime abonelikleri iptal edebilir mi?",
-          "a": "Hayır. Kanso yenilemelerden ve deneme bitiş tarihlerinden önce sizi uyarır. Doğrudan sağlayıcı üzerinden veya App Store satın alımları için iPhone Ayarlar'da adınızın altındaki Abonelikler bölümünden iptal edersiniz."
+          "q": "SubWard benim yerime abonelikleri iptal edebilir mi?",
+          "a": "Hayır. SubWard yenilemelerden ve deneme bitiş tarihlerinden önce sizi uyarır. Doğrudan sağlayıcı üzerinden veya App Store satın alımları için iPhone Ayarlar'da adınızın altındaki Abonelikler bölümünden iptal edersiniz."
         },
         {
           "q": "Aboneliklerimi Bobby veya Rocket Money'den içe aktarabilir miyim?",
           "a": "Otomatik olarak aktaramazsınız. Bunları elle eklersiniz ve genellikle birkaç dakika sürer. Yukarıdaki adımlara bakın."
         },
         {
-          "q": "Kanso'nun ücretsiz bir sürümü var mı?",
-          "a": "Evet. Kanso tam deneme hatırlatıcıları ve iptal rehberleriyle 5 adede kadar aktif abonelik veya ücretsiz deneme için ücretsizdir (iptal edilenler sayılmaz). Pro ise Family Sharing destekli tek seferlik $14.99'lık (veya yıllık $7.99) bir satın alımdır."
+          "q": "SubWard'nun ücretsiz bir sürümü var mı?",
+          "a": "Evet. SubWard tam deneme hatırlatıcıları ve iptal rehberleriyle 5 adede kadar aktif abonelik veya ücretsiz deneme için ücretsizdir (iptal edilenler sayılmaz). Pro ise Family Sharing destekli tek seferlik $14.99'lık (veya yıllık $10.00) bir satın alımdır."
         }
       ]
     },
     "cta": {
       "title": "Banka giriş bilgilerinizi vermeden abonelikleri takip edin",
       "body": "5 aktif öğeye kadar ücretsiz. $14.99'a bir kez yükseltin — reklam yok, hesap yok, banka bağlantısı yok.",
-      "secondaryLabel": "Kanso hakkında bilgi alın"
+      "secondaryLabel": "SubWard hakkında bilgi alın"
     },
     "trademarkNote": "Bobby ve Rocket Money ilgili sahiplerinin ticari markalarıdır. HelpfulBench bunlarla ilişkili değildir veya bunlar tarafından desteklenmez. Bilgiler karşılaştırma amacıyla sunulmuştur ve değişebilir; güncel ayrıntılar için ilgili sağlayıcıyı kontrol edin."
   },
@@ -193,8 +303,14 @@
       "description": "PulseLog'u bulut hesaplı ve reklam destekli tansiyon uygulamalarıyla karşılaştırın: gizlilik, reklamlar, cihaz kamerası tarama, doktor PDF raporları, aile profilleri ve tek seferlik ödeme."
     },
     "breadcrumbLabel": "PulseLog vs. bulut sağlık uygulamaları",
-    "competitorNames": ["Reklam Destekli Takipçiler", "Bulut Sağlık Uygulamaları"],
-    "competitorMakers": ["Ücretsiz banner reklamlı tansiyon günlükleri", "Hesap tabanlı sağlık portalları"],
+    "competitorNames": [
+      "Reklam Destekli Takipçiler",
+      "Bulut Sağlık Uygulamaları"
+    ],
+    "competitorMakers": [
+      "Ücretsiz banner reklamlı tansiyon günlükleri",
+      "Hesap tabanlı sağlık portalları"
+    ],
     "hero": {
       "eyebrow": "Karşılaştırma",
       "title": "2026'da En İyi Bulut ve Reklam Dolu Tansiyon Uygulamaları Alternatifi — Reklamsız, Tek Ödeme",
@@ -205,24 +321,90 @@
     "verdict": {
       "summary": "Sıfır reklam, hesap duvarı olmayan yapı, cihaz içi ekran OCR taraması ve tek seferlik $12.99 yükseltmeyle temiz doktor PDF raporları sunan, yaşlılar tarafından da rahat okunabilir bir tansiyon günlüğü istiyorsanız PulseLog'u seçin. Akıllı manşonlarından doğrudan otomatik Bluetooth eşzamanlama tercih ediyorsanız (Omron Connect veya Withings gibi) bir donanım üreticisinin bulut uygulamasını seçin.",
       "picks": [
-        { "label": "PulseLog'u seçin, eğer", "body": "gizlilik, sıfır reklam, aile bakım profilleri ve tek seferlik Pro istiyorsanız." },
-        { "label": "Reklam Destekli Günlükleri seçin, eğer", "body": "banner reklamları sorun etmiyor ve yalnızca temel bir ücretsiz günlük istiyorsanız." },
-        { "label": "Cihaz Üreticisi Bulut Uygulamalarını seçin, eğer", "body": "Bluetooth'lu bir tansiyon aletiniz varsa ve arka planda otomatik aktarım istiyorsanız." }
+        {
+          "label": "PulseLog'u seçin, eğer",
+          "body": "gizlilik, sıfır reklam, aile bakım profilleri ve tek seferlik Pro istiyorsanız."
+        },
+        {
+          "label": "Reklam Destekli Günlükleri seçin, eğer",
+          "body": "banner reklamları sorun etmiyor ve yalnızca temel bir ücretsiz günlük istiyorsanız."
+        },
+        {
+          "label": "Cihaz Üreticisi Bulut Uygulamalarını seçin, eğer",
+          "body": "Bluetooth'lu bir tansiyon aletiniz varsa ve arka planda otomatik aktarım istiyorsanız."
+        }
       ]
     },
     "table": {
       "title": "PulseLog vs bulut ve reklam destekli tansiyon uygulamaları",
       "caption": "Tansiyon kayıt uygulamaları için özellik, gizlilik ve fiyatlandırma karşılaştırması",
-      "columnNames": ["PulseLog", "Reklam Destekli Günlükler", "Bulut Sağlık Uygulamaları"],
-      "columnNotes": ["HelpfulBench", "Banner ve geçiş reklamları", "Hesap + abonelik"],
+      "columnNames": [
+        "PulseLog",
+        "Reklam Destekli Günlükler",
+        "Bulut Sağlık Uygulamaları"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "Banner ve geçiş reklamları",
+        "Hesap + abonelik"
+      ],
       "rows": [
-        { "label": "Hesap / giriş zorunluluğu", "cells": ["Yok", "Çoğunlukla isteğe bağlı", "Zorunlu"] },
-        { "label": "Uygulama içi reklamlar", "cells": ["Asla reklam yok", "Banner ve açılır pencereler", "Tanıtımlar ve ek satışlar"] },
-        { "label": "Cihaz kamerası OCR", "cells": ["Cihaz içi Vision OCR (Pro)", "Nadir", "Seçili cihazlarda yalnızca Bluetooth"] },
-        { "label": "Doktor PDF raporu", "cells": ["Çok sayfalı klinik PDF", "Temel CSV veya filigranlı", "Genellikle aboneliğe bağlı"] },
-        { "label": "Aile profilleri", "cells": ["1 iPhone'da Ben, Annem, Babam", "Tek profil", "Ayrı hesaplar gerekir"] },
-        { "label": "Apple Sağlık eşzamanlama", "cells": ["İsteğe bağlı çift yönlü eşzamanlama", "Genellikle yalnızca yazma", "Genellikle desteklenir"] },
-        { "label": "Fiyat", "cells": ["Ücretsiz veya tek sefer $12.99", "Reklamlı ücretsiz / aylık $4–8", "Aylık $5–12"] }
+        {
+          "label": "Hesap / giriş zorunluluğu",
+          "cells": [
+            "Yok",
+            "Çoğunlukla isteğe bağlı",
+            "Zorunlu"
+          ]
+        },
+        {
+          "label": "Uygulama içi reklamlar",
+          "cells": [
+            "Asla reklam yok",
+            "Banner ve açılır pencereler",
+            "Tanıtımlar ve ek satışlar"
+          ]
+        },
+        {
+          "label": "Cihaz kamerası OCR",
+          "cells": [
+            "Cihaz içi Vision OCR (Pro)",
+            "Nadir",
+            "Seçili cihazlarda yalnızca Bluetooth"
+          ]
+        },
+        {
+          "label": "Doktor PDF raporu",
+          "cells": [
+            "Çok sayfalı klinik PDF",
+            "Temel CSV veya filigranlı",
+            "Genellikle aboneliğe bağlı"
+          ]
+        },
+        {
+          "label": "Aile profilleri",
+          "cells": [
+            "1 iPhone'da Ben, Annem, Babam",
+            "Tek profil",
+            "Ayrı hesaplar gerekir"
+          ]
+        },
+        {
+          "label": "Apple Sağlık eşzamanlama",
+          "cells": [
+            "İsteğe bağlı çift yönlü eşzamanlama",
+            "Genellikle yalnızca yazma",
+            "Genellikle desteklenir"
+          ]
+        },
+        {
+          "label": "Fiyat",
+          "cells": [
+            "Ücretsiz veya tek sefer $12.99",
+            "Reklamlı ücretsiz / aylık $4–8",
+            "Aylık $5–12"
+          ]
+        }
       ],
       "footnote": "Tipik rakip davranışları 2026 yılında incelenen yaygın App Store tansiyon günlüklerini yansıtır. Donanım eşlik uygulamaları (Omron, Withings) kendi cihazlarıyla birlikte ücretsizdir."
     },
@@ -238,9 +420,18 @@
       ],
       "stayTitle": "Başka bir uygulamayı tercih edebilirsiniz, eğer…",
       "stayItems": [
-        { "text": "bir Omron veya Withings cihazından otomatik Bluetooth eşzamanlamasına güveniyorsanız", "who": "Cihaz Üreticisi Uygulaması" },
-        { "text": "bir klinik için cihazlar arası Android + web portalı erişimine ihtiyacınız varsa", "who": "Bulut Sağlık Uygulaması" },
-        { "text": "mutfak çekmecenizdeki basit bir kağıt defteri tercih ediyorsanız", "who": "Kağıt Defter" }
+        {
+          "text": "bir Omron veya Withings cihazından otomatik Bluetooth eşzamanlamasına güveniyorsanız",
+          "who": "Cihaz Üreticisi Uygulaması"
+        },
+        {
+          "text": "bir klinik için cihazlar arası Android + web portalı erişimine ihtiyacınız varsa",
+          "who": "Bulut Sağlık Uygulaması"
+        },
+        {
+          "text": "mutfak çekmecenizdeki basit bir kağıt defteri tercih ediyorsanız",
+          "who": "Kağıt Defter"
+        }
       ]
     },
     "prosCons": {
@@ -331,147 +522,229 @@
     },
     "trademarkNote": ""
   },
-  "closetcraft-vs-subscription-closet-apps": {
+  "stillhum-vs-subscription-white-noise-apps": {
     "seo": {
-      "title": "ClosetCraft vs Abonelikli ve Sosyal Dolap Uygulamaları (2026)",
-      "description": "ClosetCraft'ı popüler dijital dolap uygulamalarıyla karşılaştırın: ücretsiz cihaz içi arka plan kaldırma, sosyal akış yok, seyahat valizi, giyme başına maliyet ve tek seferlik ödeme."
+      "title": "StillHum vs Subscription White Noise Apps (2026)",
+      "description": "Compare StillHum with subscription and ad-supported white noise apps: offline playback, loop seams, 3-band EQ, zero ads, and pay-once Lifetime pricing."
     },
-    "breadcrumbLabel": "ClosetCraft vs. abonelikli dolap uygulamaları",
-    "competitorNames": ["Indyx / Whering", "Kredi Tabanlı Uygulamalar"],
-    "competitorMakers": ["Sosyal ve stilist gardırop uygulamaları", "Kesim başına ödemeli yapay zeka dolapları"],
+    "breadcrumbLabel": "StillHum vs. subscription sleep apps",
+    "competitorNames": [
+      "Subscription Sleep Apps",
+      "Ad-Supported Noise Apps"
+    ],
+    "competitorMakers": [
+      "e.g. Calm, BetterSleep",
+      "Banner & pop-up white noise"
+    ],
     "hero": {
-      "eyebrow": "Karşılaştırma",
-      "title": "2026'da En İyi Abonelikli ve Sosyal Dolap Uygulamaları Alternatifi — Reklamsız, Tek Ödeme",
-      "intro": "Dijital gardırop uygulamaları genellikle arka plan kaldırma için yapay zeka kredisi ister veya dolabınızı başka bir sosyal akışa çevirir. İşte ClosetCraft'ın karşılaştırması.",
-      "byline": "HelpfulBench ekibi tarafından. ClosetCraft'ın geliştiricisiyiz.",
-      "updatedLabel": "1 Aralık 2026"
+      "eyebrow": "Comparison",
+      "title": "Best Subscription & Ad-Filled Sleep Apps Alternative in 2026 — No Ads, Pay Once",
+      "intro": "Most white noise apps either interrupt your sleep with loud ads or lock basic rain and fan sounds behind $50–$70/year accounts. Here is how StillHum compares.",
+      "byline": "By the HelpfulBench team. We make StillHum.",
+      "updatedLabel": "December 11, 2026"
     },
     "verdict": {
-      "summary": "Sınırsız ücretsiz arka plan kaldırma, temiz bir kombin tuvali, seyahat valizi hazırlama ve tek seferlik $19.99 Pro yükseltmesiyle tamamen gizli bir iPhone gardırobu istiyorsanız ClosetCraft'ı seçin. Topluluk stil akışları, gerçek stilist randevuları veya Android desteği istiyorsanız Indyx veya Whering gibi sosyal gardırop platformlarını seçin.",
+      "summary": "Choose StillHum if you want a 100% offline, zero-ad hybrid white noise mixer with 25 bundled sounds (6 pure DSP + 19 stereo recordings), per-channel 3-band EQ, and a $14.99 Lifetime option. Choose Calm or BetterSleep if you primarily want celebrity bedtime stories or guided meditations.",
       "picks": [
-        { "label": "ClosetCraft'ı seçin, eğer", "body": "cihaz üzerinde ücretsiz kesimler, sıfır sosyal gürültü ve tek seferlik sahiplik istiyorsanız." },
-        { "label": "Indyx / Whering'i seçin, eğer", "body": "topluluk kombin defterlerinden, stilist geri bildiriminden veya platformlar arası web erişiminden hoşlanıyorsanız." },
-        { "label": "Kredi Tabanlı Uygulamaları seçin, eğer", "body": "bulut yapay zeka sanal deneme avatarlarına ihtiyacınız varsa ve yinelenen kredileri sorun etmiyorsanız." }
+        {
+          "label": "Choose StillHum if",
+          "body": "you want pure offline soundscapes, zero ads, 3-band EQ, and pay-once ownership."
+        },
+        {
+          "label": "Choose Subscription Sleep Apps if",
+          "body": "you want narrated sleep stories, guided meditations, and video content."
+        },
+        {
+          "label": "Avoid Ad-Supported Noise Apps if",
+          "body": "sudden banner audio or mid-night pop-ups wake you or your baby."
+        }
       ]
     },
     "table": {
-      "title": "ClosetCraft vs sosyal ve abonelikli dolap uygulamaları",
-      "caption": "Dijital dolap uygulamalarının özellik, gizlilik ve fiyatlandırma karşılaştırması",
-      "columnNames": ["ClosetCraft", "Sosyal Gardırop Uygulamaları", "Kredi Tabanlı Yapay Zeka Dolapları"],
-      "columnNotes": ["HelpfulBench", "Indyx, Whering tarzı", "Aylık abonelikler"],
+      "title": "StillHum vs subscription and ad-supported noise apps",
+      "caption": "Feature, offline reliability, and pricing comparison for iPhone white noise apps",
+      "columnNames": [
+        "StillHum",
+        "Subscription Sleep Apps",
+        "Ad-Supported Noise Apps"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "e.g. Calm, BetterSleep",
+        "Free with ads"
+      ],
       "rows": [
-        { "label": "Arka plan kaldırma", "cells": ["Cihazda ücretsiz ve sınırsız", "Bulutta işlenir", "Kredi limitleri veya ücretli sürüm"] },
-        { "label": "Sosyal akış ve reklamlar", "cells": ["Yok", "Sosyal akış ve marka bağlantıları", "Ek satışlar ve alışveriş tanıtımları"] },
-        { "label": "Hesap zorunluluğu", "cells": ["Hayır", "Zorunlu", "Zorunlu"] },
-        { "label": "Çevrimdışı çalışma", "cells": ["%100 çevrimdışı", "Bulut eşzamanlamalı", "Buluta bağımlı"] },
-        { "label": "Kombinlerden seyahat valizi", "cells": ["Otomatik tekilleştirilmiş (Pro)", "Valiz listeleri", "Genellikle ücretli eklenti"] },
-        { "label": "Fiyat", "cells": ["Ücretsiz (60 parça) veya tek sefer $19.99", "Ücretsiz + ücretli stilist / Pro", "Aylık $6–15"] }
-      ],
-      "footnote": ""
-    },
-    "whoShouldSwitch": {
-      "title": "Kimler ClosetCraft'a geçmeli",
-      "intro": "ClosetCraft, yavaş bulut dolapları ve ödeme duvarlı arka plan kaldırma hakkında yüzlerce şikayeti okuduktan sonra tasarlandı.",
-      "switchTitle": "ClosetCraft size en iyi uyar, eğer…",
-      "switchItems": [
-        "yatak odanızın fotoğraflarını yüklemeden hızlı ve sınırsız arka plan kaldırma istiyorsanız",
-        "takipçiler, herkese açık profiller veya alışveriş akışlarıyla ilgilenmiyorsanız",
-        "takvimde kombin planlamak ve seyahatleri bir valiz listesine dönüştürmek istiyorsanız",
-        "sonsuza kadar ödeme yapmak yerine aracınıza tek bir $19.99 ödemeyle sahip olmayı tercih ediyorsanız"
-      ],
-      "stayTitle": "Başka bir uygulamayı tercih edebilirsiniz, eğer…",
-      "stayItems": [
-        { "text": "sizin için kombinler oluşturacak gerçek bir stilist tutmak istiyorsanız", "who": "Indyx" },
-        { "text": "arkadaşlarınızla kombin paylaşmayı ve herkese açık dolaplara göz atmayı seviyorsanız", "who": "Whering" },
-        { "text": "Android telefon kullanıyorsanız veya masaüstü web düzenlemesi istiyorsanız", "who": "Platformlar arası uygulamalar" }
-      ]
-    },
-    "prosCons": {
-      "title": "Artılar ve eksiler",
-      "entries": [
         {
-          "name": "ClosetCraft",
-          "maker": "",
-          "bestFor": "Gizli gardırop düzenleme ve sakin kombin planlama",
-          "pros": [
-            "Apple Vision ile ücretsiz sınırsız cihaz içi kesimler",
-            "Aksesuar öncelikli kombin oluşturucu + serbest tuval",
-            "Günde birden fazla kombin ve otomatik tekilleştirilmiş seyahat valizi",
-            "Family Sharing ile tek seferlik $19.99 Pro"
-          ],
-          "cons": [
-            "Yalnızca iPhone (Android veya web uygulaması yok)",
-            "Topluluk stil önerisi veya sanal deneme avatarları yok"
+          "label": "Works 100% offline",
+          "cells": [
+            "All 25 sounds bundled",
+            "Selective downloads, login check",
+            "Needs network for ads"
           ]
         },
         {
-          "name": "Sosyal ve Stilist Dolap Uygulamaları",
-          "maker": "Bulut gardırop platformları",
-          "bestFor": "Topluluk ilhamı ve stilist danışmanlığı",
+          "label": "Mid-night ads / pop-ups",
+          "cells": [
+            "Zero ads, ever",
+            "Upgrade prompts",
+            "Banners & loud interstitials"
+          ]
+        },
+        {
+          "label": "Audio engine",
+          "cells": [
+            "6 real-time DSP + 19 CC0 stereo",
+            "Streamed loops & voice tracks",
+            "Short MP3 loops"
+          ]
+        },
+        {
+          "label": "Per-channel 3-band EQ",
+          "cells": [
+            "RBJ Biquad EQ (Pro)",
+            "Rare",
+            "None"
+          ]
+        },
+        {
+          "label": "Pro sound previews",
+          "cells": [
+            "15s live preview inside mix",
+            "Trial requires card",
+            "Locked or ad-gated"
+          ]
+        },
+        {
+          "label": "Account required",
+          "cells": [
+            "No account",
+            "Required",
+            "Tracking IDs common"
+          ]
+        },
+        {
+          "label": "Price",
+          "cells": [
+            "$0 (9 sounds), $14.99 once ($8.99/yr)",
+            "$40–$70 per year",
+            "Ads or $4–$10/mo"
+          ]
+        }
+      ],
+      "footnote": "Comparisons reflect typical App Store sleep and white noise apps reviewed in December 2026."
+    },
+    "whoShouldSwitch": {
+      "title": "Who should switch to StillHum",
+      "intro": "StillHum is focused strictly on acoustic quality, offline reliability, and zero distractions.",
+      "switchTitle": "StillHum fits best if you…",
+      "switchItems": [
+        "fly often or sleep in Airplane Mode and need 100% offline audio",
+        "notice audible loop clicks in short MP3 rain tracks",
+        "want per-channel EQ to tame high-frequency hiss for tinnitus or baby sleep",
+        "prefer owning your sleep sound machine once for $14.99 instead of paying $70/year"
+      ],
+      "stayTitle": "You may prefer another app if you…",
+      "stayItems": [
+        {
+          "text": "fall asleep to narrated bedtime stories or guided mindfulness sessions",
+          "who": "Calm / Headspace"
+        },
+        {
+          "text": "want sleep-stage tracking from an Apple Watch or bedside radar",
+          "who": "Sleep Tracker App"
+        },
+        {
+          "text": "prefer a physical fan or mechanical white noise machine",
+          "who": "Hardware Machine"
+        }
+      ]
+    },
+    "prosCons": {
+      "title": "Pros and cons",
+      "entries": [
+        {
+          "name": "StillHum",
+          "maker": "HelpfulBench",
+          "bestFor": "Pure offline soundscapes with zero ads and pay-once Pro",
           "pros": [
-            "Cihazlar arası Android, iOS ve web eşzamanlama",
-            "Gerçek stilistlere ve sosyal kombin defterlerine erişim"
+            "9 core sounds + 15s live Pro previews + sleep timer at $0",
+            "All 25 sounds (6 DSP + 19 CC0 stereo) bundled offline",
+            "6-channel mixer + per-channel 3-band EQ + 12 curated presets",
+            "$14.99 Lifetime Pro (Family Sharing) or $8.99/yr with 7-day trial"
           ],
           "cons": [
-            "Hesap ve bulut fotoğraf yüklemeleri gerektirir",
-            "Alışveriş yönlendirmeleri ve tekrarlayan Pro abonelikleri"
+            "No narrated sleep stories or guided meditations",
+            "iPhone & iPad (iOS 17+) only"
+          ]
+        },
+        {
+          "name": "Subscription Sleep Apps",
+          "maker": "Calm / BetterSleep category",
+          "bestFor": "Guided meditations and narrated sleep stories",
+          "pros": [
+            "Large library of spoken stories and meditation courses",
+            "Cross-platform accounts"
+          ],
+          "cons": [
+            "Expensive $40–$70/year recurring subscriptions",
+            "Account login and cloud streaming required"
           ]
         }
       ]
     },
     "migration": {
-      "title": "ClosetCraft'ta temiz bir başlangıç nasıl yapılır",
-      "intro": "İlk gün her çekmecenin fotoğrafını çekmenize gerek yok.",
+      "title": "How to set up your bedtime mix in StillHum",
+      "intro": "No account creation needed — your first custom mix takes under 30 seconds.",
       "steps": [
         {
-          "title": "Bu hafta giydiğiniz 15–20 parçayla başlayın",
-          "body": "Film rulonuzdan fotoğraf seçin veya doğrudan askıda çekin. Cihaz içi arka plan kaldırma her parçayı yaklaşık bir saniyede temizce keser.",
+          "title": "Pick a base noise color or field recording",
+          "body": "Start with Voss-McCartney Pink Noise, Brown Noise, Rain, or Box Fan from the 9 starter sounds — or audition any of the 25 sounds live for 15 seconds.",
           "notes": []
         },
         {
-          "title": "Mevsimleri ve aksesuarları etiketleyin",
-          "body": "Akıllı Önericinin tepeden tırnağa eksiksiz kombinler oluşturması için ayakkabıları, çantaları ve dış giyimi ekleyin.",
+          "title": "Dial in warmth and volume",
+          "body": "In StillHum Pro, layer up to 6 sounds and use the 3-band Tone EQ to soften sharp treble for sensitive ears or nurseries.",
           "notes": []
         },
         {
-          "title": "Giyindikçe kombinleri kaydedin",
-          "body": "Giyim Takvimi üzerindeki tek bir dokunuş, sıkıcı manuel tablolar olmadan giyme sayılarını ve giyme başına maliyeti otomatik günceller.",
+          "title": "Set your S-curve sleep timer & widget",
+          "body": "Choose a gentle fade-out timer and add the Lock Screen widget so bedtime playback is always one tap away.",
           "notes": []
         }
       ]
     },
     "methodology": {
-      "reviewed": "1 Aralık 2026",
-      "method": "Önde gelen gardırop düzenleyici uygulamaların herkese açık App Store sayfalarını, arka plan kaldırma limitlerini, gizlilik politikalarını ve abonelik kademelerini karşılaştırdık.",
-      "disclosure": "HelpfulBench, ClosetCraft'ı geliştirir. Özelliklerinin farklılaştığı noktalarda sosyal ve stilist platformların hakkını dürüstçe veriyoruz.",
+      "reviewed": "December 11, 2026",
+      "method": "We compared popular App Store white noise and sleep apps on offline Airplane Mode playback, ad interruptions, loop seam quality, EQ controls, privacy labels, and annual vs lifetime pricing.",
+      "disclosure": "HelpfulBench builds StillHum. We note clearly where story-led apps like Calm remain a better choice.",
       "sourceLabels": [
-        "ClosetCraft Gizlilik Politikası",
-        "Giyme Başına Maliyet Hesaplayıcı"
+        "American Academy of Pediatrics: Safe Nursery Sound Levels",
+        "StillHum Privacy Policy"
       ],
-      "correctionsLabel": "Bize düzeltme gönderin"
+      "correctionsLabel": "Send us a correction"
     },
     "faq": {
-      "title": "Sıkça sorulan sorular",
+      "title": "Frequently asked questions",
       "items": [
         {
-          "q": "Başkaları kredi isterken ClosetCraft'ta arka plan kaldırma neden ücretsiz?",
-          "a": "Çünkü görsel başına bize bulut GPU ücreti çıkarmak yerine Apple Vision kullanılarak %100 iPhone'unuzda çalışır."
+          "q": "Does StillHum work on flights in Airplane Mode?",
+          "a": "Yes. All 25 sounds (6 procedural DSP + 19 stereo field recordings) are bundled inside the app with zero network or license checks."
         },
         {
-          "q": "ClosetCraft'ı ödeme yapmadan deneyebilir miyim?",
-          "a": "Evet. Ücretsiz sürüm 60 adede kadar kıyafet, 25 kombin, sınırsız ücretsiz arka plan kaldırma ve CSV dışa aktarım içerir."
+          "q": "Why does StillHum combine procedural DSP with field recordings?",
+          "a": "Procedural DSP gives infinitely seamless mathematical White, Pink, Brown, Green, Fan, and Womb audio with zero loop patterns, while 19 CC0 stereo recordings add authentic natural rain, ocean, forest, and fireplace texture."
         },
         {
-          "q": "Her şey yerelse dolabımı nasıl yedeklerim?",
-          "a": "ClosetCraft otomatik dönüşümlü yerel anlık görüntüler tutar ve iCloud Drive veya Dosyalar'a tam JSON yedekleme ve geri yüklemeyi destekler."
+          "q": "How much does StillHum Pro cost?",
+          "a": "StillHum Pro is $14.99 once for Lifetime ownership (with Apple Family Sharing), or $8.99/year with a 7-day free trial."
         }
       ]
     },
     "cta": {
-      "title": "Dolabınız gizli ve reklamsız",
-      "body": "Cihazda sınırsız kesimlerle 60 parçaya kadar ücretsiz başlayın veya sınırsız Pro'yu $19.99'a bir kez açın.",
-      "secondaryLabel": "ClosetCraft hakkında bilgi alın"
+      "title": "Own your offline sleep sound machine",
+      "body": "Start with 9 core sounds and smooth fade timers at $0. Unlock all 25 sounds, 6-layer mixing, and 3-band EQ once for $14.99.",
+      "secondaryLabel": "Learn about StillHum"
     },
-    "trademarkNote": ""
+    "trademarkNote": "Calm, BetterSleep, and Headspace are trademarks of their respective owners. HelpfulBench is not affiliated with or endorsed by them."
   }
 }

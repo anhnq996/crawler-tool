@@ -2,7 +2,7 @@
   "meta": {
     "defaultTitle": "HelpfulBench — Klidné, soukromé iOS aplikace na jedno zaplacení",
     "titleTemplate": "%s | HelpfulBench",
-    "description": "HelpfulBench vytváří klidné, soukromé aplikace pro iPhone: PulseLog, ClosetCraft a Kanso. Žádné reklamy, žádné účty, data zůstávají v zařízení a platíte jen jednou."
+    "description": "HelpfulBench vytváří klidné, soukromé aplikace pro iPhone: PulseLog, StillHum a SubWard. Žádné reklamy, žádné účty, data zůstávají v zařízení a platíte jen jednou."
   },
   "nav": {
     "apps": "Aplikace",
@@ -104,10 +104,9 @@
     "accentLabel": "Akcent {accent}",
     "categoryLabels": {
       "Health": "Zdraví",
-      "Lifestyle": "Životní styl",
       "Finance": "Finance",
       "Money": "Peníze",
-      "Style": "Styl"
+      "Sleep": "Spánek"
     }
   },
   "footer": {
@@ -121,9 +120,9 @@
     "allTools": "Všechny nástroje",
     "allComparisons": "Všechna porovnání",
     "compareLinks": {
-      "kanso": "Alternativa k Bobby a Rocket Money",
+      "subward": "Alternativa k Bobby a Rocket Money",
       "pulselog": "PulseLog vs. cloudové zdravotní aplikace",
-      "closetcraft": "ClosetCraft vs. šatníkové aplikace s předplatným"
+      "stillhum": "StillHum vs. subscription white noise apps"
     },
     "copyright": "© 2026 HelpfulBench. Nezávislé a samofinancované studio.",
     "noTrackers": "Tento web nepoužívá žádné sledovací nástroje ani soubory cookie třetích stran."
@@ -153,18 +152,18 @@
       "tagline": "Zapište krevní tlak během vteřin a sledujte trendy, které váš lékař snadno přečte.",
       "description": "Ukládejte měření, přidávejte poznámky a exportujte přehledné PDF na kontrolu k lékaři. Vše zůstává ve vašem iPhonu, nikdy na serveru."
     },
-    "closetcraft": {
-      "category": "Životní styl",
-      "short": "Digitální šatník a plánovač outfitů",
-      "tagline": "Proměňte oblečení, které už máte, v outfity, které budete skutečně nosit.",
-      "description": "Katalogizujte svůj šatník, sestavujte kombinace a znovu objevte kousky, na které jste zapomněli. Váš šatník zůstává soukromý."
-    },
-    "kanso": {
+    "subward": {
       "category": "Finance",
       "short": "Sledování předplatných a zkušebních verzí",
       "tagline": "Zachyťte každé obnovení a bezplatnou zkušební verzi dřív, než vám strhnou peníze.",
       "description": "Přidejte si předplatná ručně, získejte připomínku před každým obnovením a sledujte, kolik zrušením ušetříte. Bez přihlášení do banky.",
       "highlightLabel": "Sleduje úspory"
+    },
+    "stillhum": {
+      "category": "Zdraví",
+      "short": "Procedurální bílý šum a zvuky na spaní",
+      "tagline": "Syntetizujte plynulé zvukové kulisy pro spánek lokálně v reálném čase bez jakýchkoli oprávnění.",
+      "description": "Kombinujte procedurální bílý, růžový, hnědý a zelený šum s generátory deště, oceánu a ventilátoru v paměti RAM s plynulým ztlumením časovače."
     }
   },
   "toolsMeta": {
@@ -180,15 +179,15 @@
       "title": "Kalkulačka konce zkušební verze",
       "body": "Zjistěte přesný den převodu zkušební verze na placenou a kdy ji zrušit."
     },
-    "cost-per-wear-calculator": {
-      "title": "Kalkulačka ceny za nošení",
-      "body": "Spočítejte si, které oblečení si ve vašem šatníku skutečně zaslouží své místo."
+    "white-noise-mixer": {
+      "title": "White, pink & brown noise generator",
+      "body": "Compare real-time procedural noise colors in your browser with a sleep fade timer."
     }
   },
   "home": {
     "seo": {
       "title": "HelpfulBench: klidné, soukromé iOS aplikace na jedno zaplacení",
-      "description": "HelpfulBench vytváří klidné, soukromé aplikace pro iPhone: PulseLog, ClosetCraft a Kanso. Žádné reklamy, žádné účty, data zůstávají v zařízení a platíte jen jednou."
+      "description": "HelpfulBench vytváří klidné, soukromé aplikace pro iPhone: PulseLog, StillHum a SubWard. Žádné reklamy, žádné účty, data zůstávají v zařízení a platíte jen jednou."
     },
     "heroBadge": "Nezávislé iOS studio",
     "heroTitle": "Klidné, soukromé aplikace, které vás respektují",
@@ -209,17 +208,29 @@
         {
           "title": "Soukromí od základu",
           "body": "Vaše záznamy zůstávají ve vašem iPhonu. Žádný účet si zakládat nemusíte a žádný náš server vaše data nikdy neuvidí.",
-          "points": ["Bez registrace či e-mailu", "Bez analytiky a trackerů", "Volitelný zámek Face ID"]
+          "points": [
+            "Bez registrace či e-mailu",
+            "Bez analytiky a trackerů",
+            "Volitelný zámek Face ID"
+          ]
         },
         {
           "title": "Zaplaťte jednou",
           "body": "Jedna férová cena v App Store. Všechny aktualizace jsou v ceně, s bezplatnou základní verzí a doživotní možností Pro.",
-          "points": ["Včetně Family Sharing", "Doživotní aktualizace zdarma", "Žádné vynucené předplatné"]
+          "points": [
+            "Včetně Family Sharing",
+            "Doživotní aktualizace zdarma",
+            "Žádné vynucené předplatné"
+          ]
         },
         {
           "title": "Navrženo pro skutečné problémy",
           "body": "Každá aplikace vzniká na základě reálných potíží z tisíců uživatelských recenzí a soustředí se čistě na jejich vyřešení.",
-          "points": ["Záznam během vteřin", "Funguje kompletně offline", "Export dat kdykoli"]
+          "points": [
+            "Záznam během vteřin",
+            "Funguje kompletně offline",
+            "Export dat kdykoli"
+          ]
         }
       ]
     },
@@ -237,8 +248,8 @@
   },
   "appsPage": {
     "seo": {
-      "title": "Naše aplikace pro iPhone — PulseLog, ClosetCraft a Kanso",
-      "description": "Prozkoumejte všechny klidné, soukromé aplikace pro iPhone od HelpfulBench: deník krevního tlaku PulseLog, digitální šatník ClosetCraft a správce předplatných Kanso."
+      "title": "Naše aplikace pro iPhone — PulseLog, StillHum a SubWard",
+      "description": "Prozkoumejte všechny klidné, soukromé aplikace pro iPhone od HelpfulBench: deník krevního tlaku PulseLog, digitální šatník StillHum a správce předplatných SubWard."
     },
     "eyebrow": "Aplikace pro iPhone",
     "title": "Tři zaměřené aplikace bez reklam a účtů",
@@ -257,7 +268,11 @@
     "eyebrow": "Nástroje zdarma",
     "title": "Praktické kalkulačky přímo ve vašem prohlížeči",
     "intro": "Bez registrace, bez zadávání e-mailu a nic z toho, co zadáte, se neukládá ani neodesílá na žádný server.",
-    "badges": ["100% zdarma", "Bez registrace", "Běží offline v prohlížeči"],
+    "badges": [
+      "100% zdarma",
+      "Bez registrace",
+      "Běží offline v prohlížeči"
+    ],
     "ctaTitle": "Chcete mít tyto nástroje v kapse?",
     "ctaBody": "Naše aplikace pro iPhone přinášejí připomínky, offline záznamy a přehledné exporty bez jediné reklamy a bez účtu.",
     "ctaSecondary": "Zobrazit všechny aplikace"
@@ -265,7 +280,7 @@
   "comparePage": {
     "seo": {
       "title": "Porovnání aplikací — upřímné průvodce bez affiliate zaujatosti",
-      "description": "Přímá srovnání aplikací PulseLog, ClosetCraft a Kanso s cloudovými zdravotními aplikacemi, šatníky s předplatným a sledovači napojenými na banku."
+      "description": "Přímá srovnání aplikací PulseLog, StillHum a SubWard s cloudovými zdravotními aplikacemi, šatníky s předplatným a sledovači napojenými na banku."
     },
     "eyebrow": "Porovnání",
     "title": "Upřímná srovnání, včetně toho, kdy si nás nevybrat",
@@ -348,10 +363,10 @@
     },
     "eyebrow": "Pro média",
     "title": "Zdroje pro tisk a média",
-    "introPrefix": "Vše, co novináři, autoři newsletterů a recenzenti potřebují pro pokrytí aplikací PulseLog, ClosetCraft a Kanso. Napište na",
+    "introPrefix": "Vše, co novináři, autoři newsletterů a recenzenti potřebují pro pokrytí aplikací PulseLog, StillHum a SubWard. Napište na",
     "introSuffix": "pro promo kódy do App Store nebo snímky obrazovky.",
     "boilerplateTitle": "Popis studia",
-    "boilerplateBody": "HelpfulBench je nezávislé, samofinancované iOS studio tvořící klidné každodenní nástroje bez reklam, bez povinných účtů a se 100% lokálním ukládáním dat v zařízení. Do jeho portfolia patří PulseLog (deník krevního tlaku), ClosetCraft (soukromý digitální šatník a plánovač outfitů) a Kanso (sledovač předplatných a zkušebních verzí). Každá aplikace nabízí praktickou verzi zdarma spolu s jednorázovým upgradem na doživotní Pro s funkcí Family Sharing.",
+    "boilerplateBody": "HelpfulBench je nezávislé, samofinancované iOS studio tvořící klidné každodenní nástroje bez reklam, bez povinných účtů a se 100% lokálním ukládáním dat v zařízení. Do jeho portfolia patří PulseLog (deník krevního tlaku), StillHum (soukromý digitální šatník a plánovač outfitů) a SubWard (sledovač předplatných a zkušebních verzí). Každá aplikace nabízí praktickou verzi zdarma spolu s jednorázovým upgradem na doživotní Pro s funkcí Family Sharing.",
     "factsTitle": "Přehled faktů o aplikacích",
     "tableHeaders": {
       "app": "Aplikace",
@@ -373,7 +388,11 @@
     "eyebrow": "Soukromí",
     "title": "Zásady ochrany soukromí HelpfulBench",
     "intro": "Náš obchodní model je jednoduchý: prodáváme přímočaré iOS aplikace, nikoli osobní data nebo zobrazení reklam.",
-    "badges": ["Žádné reklamní SDK", "Žádné sledovací cookies na webu", "Záznamy z aplikací zůstávají v iPhonu"],
+    "badges": [
+      "Žádné reklamní SDK",
+      "Žádné sledovací cookies na webu",
+      "Záznamy z aplikací zůstávají v iPhonu"
+    ],
     "sections": [
       {
         "title": "Tento web a nástroje v prohlížeči",
@@ -399,11 +418,36 @@
   "toolWidgets": {
     "bloodPressure": {
       "cats": {
-        "normal": { "label": "Normální", "sys": "Méně než 120", "join": "a", "dia": "Méně než 80" },
-        "elevated": { "label": "Zvýšený", "sys": "120–129", "join": "a", "dia": "Méně než 80" },
-        "stage1": { "label": "Vysoký: 1. stupeň", "sys": "130–139", "join": "nebo", "dia": "80–89" },
-        "stage2": { "label": "Vysoký: 2. stupeň", "sys": "140 a více", "join": "nebo", "dia": "90 a více" },
-        "crisis": { "label": "Závažný (hypertenzní krize)", "sys": "Více než 180", "join": "a/nebo", "dia": "Více než 120" }
+        "normal": {
+          "label": "Normální",
+          "sys": "Méně než 120",
+          "join": "a",
+          "dia": "Méně než 80"
+        },
+        "elevated": {
+          "label": "Zvýšený",
+          "sys": "120–129",
+          "join": "a",
+          "dia": "Méně než 80"
+        },
+        "stage1": {
+          "label": "Vysoký: 1. stupeň",
+          "sys": "130–139",
+          "join": "nebo",
+          "dia": "80–89"
+        },
+        "stage2": {
+          "label": "Vysoký: 2. stupeň",
+          "sys": "140 a více",
+          "join": "nebo",
+          "dia": "90 a více"
+        },
+        "crisis": {
+          "label": "Závažný (hypertenzní krize)",
+          "sys": "Více než 180",
+          "join": "a/nebo",
+          "dia": "Více než 120"
+        }
       },
       "chartAria": "Graf zobrazující hodnotu {sys}/{dia} mmHg v kategoriích krevního tlaku",
       "chartAriaDefault": "Graf kategorií krevního tlaku",
@@ -440,8 +484,24 @@
         "quarterly": "Každé 3 měsíce",
         "yearly": "Ročně"
       },
-      "quickAdd": ["Streamování videa", "Hudba", "Cloudové úložiště", "Zprávy", "Fitness", "VPN", "Hry", "Krabičková strava"],
-      "examples": ["Streamování videa", "Hudba", "Cloudové úložiště", "Zpravodajská aplikace", "Fitness aplikace", "Editor fotek"],
+      "quickAdd": [
+        "Streamování videa",
+        "Hudba",
+        "Cloudové úložiště",
+        "Zprávy",
+        "Fitness",
+        "VPN",
+        "Hry",
+        "Krabičková strava"
+      ],
+      "examples": [
+        "Streamování videa",
+        "Hudba",
+        "Cloudové úložiště",
+        "Zpravodajská aplikace",
+        "Fitness aplikace",
+        "Editor fotek"
+      ],
       "colService": "Služba",
       "colPrice": "Cena",
       "colBilled": "Účtováno",
@@ -537,44 +597,6 @@
       "insightIphoneKeep": "Na iPhonu při okamžitém zrušení zkušební verze většinou zůstane přístup aktivní až do konce zkušebního období — zkontrolujte potvrzovací obrazovku.",
       "insightAvoidCharge": "Zrušením před {cancelBy} se vyhnete automatickému stržení částky {amount}.",
       "insightEnterPrice": "Zadejte výše cenu po zkušební době, abyste viděli, kolik by vás stálo zapomenutí."
-    },
-    "costPerWear": {
-      "examples": ["Vlněný kabát", "Párty top", "Tenisky na každý den"],
-      "colItem": "Položka",
-      "colPricePaid": "Zaplacená cena",
-      "colWearsMonth": "Nošení / měsíc",
-      "colYearsKept": "Let ve skříni",
-      "itemFallback": "Položka {index}",
-      "itemNameAria": "Název položky {index}",
-      "itemPlaceholder": "např. Džínová bunda",
-      "removeAria": "Odstranit {name}",
-      "priceAria": "Zaplacená cena za {name}",
-      "wearsAria": "Počet nošení za měsíc pro {name}",
-      "yearsAria": "Počet let vlastnictví pro {name}",
-      "mobileHint": "Cena · nošení za měsíc · let ve skříni",
-      "addButton": "Přidat položku",
-      "resetExample": "Obnovit ukázku",
-      "tip": "Tip: přidejte více kousků pro porovnání. Výběrem řádku zobrazíte výsledek.",
-      "thisItem": "Tento kousek",
-      "itemCosts": "{name} vychází na",
-      "perWearUnit": "za nošení",
-      "wearsSummarySingle": "{wears} nošení za {years} rok při ceně {price}",
-      "wearsSummaryPlural": "{wears} nošení během {years} let za {price}",
-      "comparedLabel": "Porovnáno, nejnižší cena za nošení nahoře",
-      "unnamed": "Bez názvu",
-      "emptyLabel": "Cena za nošení",
-      "emptyHint": "Zadejte cenu a jak často kousek nosíte.",
-      "mobileSummary": "{name}: {cpw} za nošení",
-      "mobileItemFallback": "Položka",
-      "headlineEmpty": "Přidejte výše kus oblečení a uvidíte jeho cenu za jedno nošení.",
-      "headlineResult": "Položka {name} vás vychází na {cpw} při každém nošení.",
-      "headlineItemFallback": "položka",
-      "insightDropBelow1Single": "Oblečte si tento kousek ještě {count}× a cena klesne pod $1 za nošení.",
-      "insightDropBelow1Plural": "Oblečte si tento kousek ještě {count}× a cena klesne pod $1 za nošení.",
-      "insightMatchBest": "Aby tento kousek dorovnal položku {bestName} ({bestCpw} za nošení), museli byste ho obléknout celkem {need}×.",
-      "insightBestFallback": "váš nejvýhodnější kousek",
-      "insightDoubleYears": "Kdybyste si ho nechali po dobu {yearsDouble} let místo {years}, snížila by se cena na polovinu – na {halfCpw} za nošení.",
-      "insightIgnoreCare": "Cena za nošení nezahrnuje údržbu a opravy. Pro přesnější výsledek je přičtěte k pořizovací ceně."
     }
   }
 }

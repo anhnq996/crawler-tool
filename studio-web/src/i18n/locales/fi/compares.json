@@ -1,49 +1,135 @@
 {
   "bobby-rocket-money-alternative": {
     "seo": {
-      "title": "Paras Bobby- ja Rocket Money -vaihtoehto (2026): Ei mainoksia, maksa kerran | Kanso",
+      "title": "Paras Bobby- ja Rocket Money -vaihtoehto (2026): Ei mainoksia, maksa kerran | SubWard",
       "description": "Rehellinen vertailu Kansosta, Bobbysta ja Rocket Moneysta tilausten ja ilmaisten kokeilujen seurantaan: hinta, pankkitunnukset, mainokset, offline-käyttö ja kenelle kukin sopii parhaiten."
     },
     "breadcrumbLabel": "Bobby & Rocket Money -vaihtoehto",
-    "competitorNames": ["Bobby", "Rocket Money"],
-    "competitorMakers": ["Manuaalinen tilausseuranta", "Pankkiin kytketty rahasovellus"],
+    "competitorNames": [
+      "Bobby",
+      "Rocket Money"
+    ],
+    "competitorMakers": [
+      "Manuaalinen tilausseuranta",
+      "Pankkiin kytketty rahasovellus"
+    ],
     "hero": {
       "eyebrow": "Vertailu",
       "title": "Paras Bobby- ja Rocket Money -vaihtoehto vuonna 2026 — Ei mainoksia, maksa kerran",
-      "intro": "Kanso, Bobby ja Rocket Money auttavat kaikki pitämään toistuvat veloitukset hallinnassa, mutta ne toimivat hyvin eri tavoin. Tässä selkeä vertailu, mukaan lukien tilanteet joissa muut sovellukset ovat parempi valinta.",
+      "intro": "SubWard, Bobby ja Rocket Money auttavat kaikki pitämään toistuvat veloitukset hallinnassa, mutta ne toimivat hyvin eri tavoin. Tässä selkeä vertailu, mukaan lukien tilanteet joissa muut sovellukset ovat parempi valinta.",
       "byline": "Tekijä: HelpfulBench-tiimi. Me teemme Kanson.",
       "updatedLabel": "15. tammikuuta 2026"
     },
     "verdict": {
-      "summary": "Jos haluat yksityisen tilausten ja ilmaisten kokeilujen seurannan ilman pankkitunnuksia, ilman mainoksia ja yhdellä kertamaksulla, Kanso on hyvä valinta. Jos haluat, että tilaukset löytyvät automaattisesti tai haluat apua laskujen neuvotteluun ja peruuttamiseen, Rocket Money tekee asioita joita Kanso ei tee. Bobby on toimiva manuaalinen seuranta, ja jos se jo toimii sinulle, vaihtamiseen ei juuri ole syytä.",
+      "summary": "Jos haluat yksityisen tilausten ja ilmaisten kokeilujen seurannan ilman pankkitunnuksia, ilman mainoksia ja yhdellä kertamaksulla, SubWard on hyvä valinta. Jos haluat, että tilaukset löytyvät automaattisesti tai haluat apua laskujen neuvotteluun ja peruuttamiseen, Rocket Money tekee asioita joita SubWard ei tee. Bobby on toimiva manuaalinen seuranta, ja jos se jo toimii sinulle, vaihtamiseen ei juuri ole syytä.",
       "picks": [
-        { "label": "Valitse Kanso, jos", "body": "haluat muistutukset ilmaisista kokeiluista ja yksityisyyttä, ja maksat mieluummin kerran." },
-        { "label": "Valitse Bobby, jos", "body": "haluat yksinkertaisen manuaalisen listan ja olet tyytyväinen siihen, miten se toimii tänään." },
-        { "label": "Valitse Rocket Money, jos", "body": "voit luottavaisin mielin yhdistää pankkisi ja haluat automaattisen tunnistuksen sekä peruutusavun." }
+        {
+          "label": "Valitse SubWard, jos",
+          "body": "haluat muistutukset ilmaisista kokeiluista ja yksityisyyttä, ja maksat mieluummin kerran."
+        },
+        {
+          "label": "Valitse Bobby, jos",
+          "body": "haluat yksinkertaisen manuaalisen listan ja olet tyytyväinen siihen, miten se toimii tänään."
+        },
+        {
+          "label": "Valitse Rocket Money, jos",
+          "body": "voit luottavaisin mielin yhdistää pankkisi ja haluat automaattisen tunnistuksen sekä peruutusavun."
+        }
       ]
     },
     "table": {
-      "title": "Kanso vs. Bobby vs. Rocket Money yhdellä silmäyksellä",
+      "title": "SubWard vs. Bobby vs. Rocket Money yhdellä silmäyksellä",
       "caption": "Kanson, Bobbyn ja Rocket Moneyn ominaisuus-, tietosuoja- ja hintavertailu",
-      "columnNames": ["Kanso", "Bobby", "Rocket Money"],
-      "columnNotes": ["HelpfulBench", "Manuaalinen seuranta", "Pankkiin kytketty"],
+      "columnNames": [
+        "SubWard",
+        "Bobby",
+        "Rocket Money"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "Manuaalinen seuranta",
+        "Pankkiin kytketty"
+      ],
       "rows": [
-        { "label": "Miten tilaukset lisätään", "cells": ["Luettelo, käsin tai kuittiskannaus", "Syötät itse", "Tunnistetaan yhdistetyiltä tileiltä"] },
-        { "label": "Ilmaisten kokeilujen muistutukset", "cells": ["Hälytykset 3 pv, 24 h & 2 h ennen takarajaa", "Uusimismuistutukset", "Ilmoitukset veloituksista"] },
-        { "label": "Pankkitunnukset vaaditaan", "cells": ["Ei", "Ei", "Kyllä, toiminnan ydin"] },
-        { "label": "Tili vaaditaan", "cells": ["Ei", "Ei", "Kyllä"] },
-        { "label": "Mainokset", "cells": ["Ei", "Ei", "Ei bannereita; Premium-lisämyyntiä"] },
-        { "label": "Toimii offline-tilassa", "cells": ["Kyllä", "Kyllä", "Vaatii verkkoyhteyden"] },
-        { "label": "Peruutustuki", "cells": ["1 napautuksen peruutusoppaat", "Ei", "Asiakaspalvelu & laskujen neuvottelu"] },
-        { "label": "Alustat", "cells": ["iPhone", "iPhone", "iOS, Android, verkko"] },
-        { "label": "Hinta", "cells": ["Ilmainen (5 aktiivista) tai $14.99 kerran", "Ilmaisversio, kertapäivitys", "Ilmaisversio, Premium kuukausimaksulla"] }
+        {
+          "label": "Miten tilaukset lisätään",
+          "cells": [
+            "Luettelo, käsin tai kuittiskannaus",
+            "Syötät itse",
+            "Tunnistetaan yhdistetyiltä tileiltä"
+          ]
+        },
+        {
+          "label": "Ilmaisten kokeilujen muistutukset",
+          "cells": [
+            "Hälytykset 3 pv, 24 h & 2 h ennen takarajaa",
+            "Uusimismuistutukset",
+            "Ilmoitukset veloituksista"
+          ]
+        },
+        {
+          "label": "Pankkitunnukset vaaditaan",
+          "cells": [
+            "Ei",
+            "Ei",
+            "Kyllä, toiminnan ydin"
+          ]
+        },
+        {
+          "label": "Tili vaaditaan",
+          "cells": [
+            "Ei",
+            "Ei",
+            "Kyllä"
+          ]
+        },
+        {
+          "label": "Mainokset",
+          "cells": [
+            "Ei",
+            "Ei",
+            "Ei bannereita; Premium-lisämyyntiä"
+          ]
+        },
+        {
+          "label": "Toimii offline-tilassa",
+          "cells": [
+            "Kyllä",
+            "Kyllä",
+            "Vaatii verkkoyhteyden"
+          ]
+        },
+        {
+          "label": "Peruutustuki",
+          "cells": [
+            "1 napautuksen peruutusoppaat",
+            "Ei",
+            "Asiakaspalvelu & laskujen neuvottelu"
+          ]
+        },
+        {
+          "label": "Alustat",
+          "cells": [
+            "iPhone",
+            "iPhone",
+            "iOS, Android, verkko"
+          ]
+        },
+        {
+          "label": "Hinta",
+          "cells": [
+            "Ilmainen (5 aktiivista) tai $14.99 kerran",
+            "Ilmaisversio, kertapäivitys",
+            "Ilmaisversio, Premium kuukausimaksulla"
+          ]
+        }
       ],
       "footnote": "Hinnat Yhdysvaltain dollareissa tammikuun 2026 tietojen mukaan ja voivat vaihdella alueittain. Rocket Money Premium käyttää maksa-mitä-haluat-kuukausihinnoittelua, ja sen laskuneuvottelupalvelu veloittaa osuuden säästöistä. Tarkista ajantasaiset tiedot kunkin sovelluksen App Store -sivulta."
     },
     "whoShouldSwitch": {
       "title": "Kenen kannattaa vaihtaa",
-      "intro": "Vaihtaminen on järkevää vain, jos Kanso korjaa jonkin sinua nykyisessä sovelluksessa häiritsevän asian.",
-      "switchTitle": "Kanso sopii sinulle hyvin, jos…",
+      "intro": "Vaihtaminen on järkevää vain, jos SubWard korjaa jonkin sinua nykyisessä sovelluksessa häiritsevän asian.",
+      "switchTitle": "SubWard sopii sinulle hyvin, jos…",
       "switchItems": [
         "et halua jakaa pankkitunnuksiasi kolmannelle osapuolelle",
         "haluat ensisijaisesti napata ilmaiset kokeilut ennen kuin ne muuttuvat maksullisiksi",
@@ -52,17 +138,29 @@
       ],
       "stayTitle": "Sinun kannattaa ehkä pysyä nykyisessä, jos…",
       "stayItems": [
-        { "text": "haluat tilaukset löydettävän puolestasi automaattisesti", "who": "Rocket Money" },
-        { "text": "haluat sovelluksen peruuttavan tilauksia tai neuvottelevan laskuja puolestasi", "who": "Rocket Money" },
-        { "text": "käytät Androidia tai tarvitset pääsyn verkkoselaimella", "who": "Rocket Money" },
-        { "text": "olet tyytyväinen yksinkertaiseen manuaaliseen listaan, joka sinulla jo on", "who": "Bobby" }
+        {
+          "text": "haluat tilaukset löydettävän puolestasi automaattisesti",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "haluat sovelluksen peruuttavan tilauksia tai neuvottelevan laskuja puolestasi",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "käytät Androidia tai tarvitset pääsyn verkkoselaimella",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "olet tyytyväinen yksinkertaiseen manuaaliseen listaan, joka sinulla jo on",
+          "who": "Bobby"
+        }
       ]
     },
     "prosCons": {
       "title": "Kunkin sovelluksen plussat ja miinukset",
       "entries": [
         {
-          "name": "Kanso",
+          "name": "SubWard",
           "maker": "",
           "bestFor": "Yksityiseen kokeilujen ja uusimisten seurantaan",
           "pros": [
@@ -120,26 +218,38 @@
           "title": "Listaa mitä maksat tällä hetkellä",
           "body": "Kirjoita ylös kunkin tilauksen hinta, laskutusväli ja seuraava uusimispäivä. Tarkista kahden viime kuukauden tiliotteet, ettei mitään jää puuttumaan.",
           "notes": [
-            { "label": "Bobbysta", "body": "Avaa tilauslistasi ja kopioi jokainen merkintä." },
-            { "label": "Rocket Moneysta", "body": "Avaa toistuvien veloitusten tai tilausten näkymä ja merkitse kukin kohde muistiin." }
+            {
+              "label": "Bobbysta",
+              "body": "Avaa tilauslistasi ja kopioi jokainen merkintä."
+            },
+            {
+              "label": "Rocket Moneysta",
+              "body": "Avaa toistuvien veloitusten tai tilausten näkymä ja merkitse kukin kohde muistiin."
+            }
           ]
         },
         {
           "title": "Lisää ne Kansoon",
-          "body": "Syötä kunkin tilauksen hinta, laskutusväli ja seuraava uusimispäivä. Kanso ajastaa muistutuksen ennen jokaista uusimista.",
+          "body": "Syötä kunkin tilauksen hinta, laskutusväli ja seuraava uusimispäivä. SubWard ajastaa muistutuksen ennen jokaista uusimista.",
           "notes": []
         },
         {
           "title": "Lisää aktiiviset ilmaiset kokeilut",
-          "body": "Lisää kunkin kokeilun päättymispäivä, jotta Kanso voi muistuttaa sinua ennen kuin se muuttuu maksulliseksi.",
+          "body": "Lisää kunkin kokeilun päättymispäivä, jotta SubWard voi muistuttaa sinua ennen kuin se muuttuu maksulliseksi.",
           "notes": []
         },
         {
           "title": "Siivoa vanha sovelluksesi",
           "body": "Kun kaikki on Kansossa, päätä vanhan sovelluksen käyttö siististi.",
           "notes": [
-            { "label": "Bobby", "body": "Tiedot säilytetään laitteellasi, joten sovelluksen poistaminen poistaa ne. Ota halutessasi kopio ensin." },
-            { "label": "Rocket Money", "body": "Peruuta mahdollinen Premium-tilaus siellä missä aloitit sen, irrota pankkitilisi ja poista tilisi sovelluksen asetuksista." }
+            {
+              "label": "Bobby",
+              "body": "Tiedot säilytetään laitteellasi, joten sovelluksen poistaminen poistaa ne. Ota halutessasi kopio ensin."
+            },
+            {
+              "label": "Rocket Money",
+              "body": "Peruuta mahdollinen Premium-tilaus siellä missä aloitit sen, irrota pankkitilisi ja poista tilisi sovelluksen asetuksista."
+            }
           ]
         }
       ]
@@ -159,16 +269,16 @@
       "title": "Usein kysytyt kysymykset",
       "items": [
         {
-          "q": "Onko Kanso hyvä vaihtoehto Rocket Moneylle?",
-          "a": "Se riippuu siitä, mihin käytät Rocket Moneyta. Jos luotat automaattiseen tunnistukseen, peruutusapuun tai laskujen neuvotteluun, Rocket Money tarjoaa enemmän. Jos haluat lähinnä seurata tilauksia ja ilmaisia kokeiluja yhdistämättä pankkiasi tai maksamatta kuukausittain, Kanso kattaa sen."
+          "q": "Onko SubWard hyvä vaihtoehto Rocket Moneylle?",
+          "a": "Se riippuu siitä, mihin käytät Rocket Moneyta. Jos luotat automaattiseen tunnistukseen, peruutusapuun tai laskujen neuvotteluun, Rocket Money tarjoaa enemmän. Jos haluat lähinnä seurata tilauksia ja ilmaisia kokeiluja yhdistämättä pankkiasi tai maksamatta kuukausittain, SubWard kattaa sen."
         },
         {
-          "q": "Tarvitseeko Kanso pääsyn pankkitililleni?",
-          "a": "Ei. Lisäät tilaukset itse. Kanso ei koskaan yhdisty pankkiisi eikä vaadi tiliä."
+          "q": "Tarvitseeko SubWard pääsyn pankkitililleni?",
+          "a": "Ei. Lisäät tilaukset itse. SubWard ei koskaan yhdisty pankkiisi eikä vaadi tiliä."
         },
         {
-          "q": "Voiko Kanso peruuttaa tilaukset puolestani?",
-          "a": "Ei. Kanso muistuttaa sinua ennen uusimisia ja kokeilujen päättymispäiviä. Peruutat suoraan palveluntarjoajalla tai App Store -ostojen kohdalla iPhonen polussa Asetukset → oma nimesi → Tilaukset."
+          "q": "Voiko SubWard peruuttaa tilaukset puolestani?",
+          "a": "Ei. SubWard muistuttaa sinua ennen uusimisia ja kokeilujen päättymispäiviä. Peruutat suoraan palveluntarjoajalla tai App Store -ostojen kohdalla iPhonen polussa Asetukset → oma nimesi → Tilaukset."
         },
         {
           "q": "Voinko tuoda tilaukseni Bobbysta tai Rocket Moneysta?",
@@ -176,7 +286,7 @@
         },
         {
           "q": "Onko Kansosta ilmaisversiota?",
-          "a": "Kyllä. Kanso on ilmainen enintään 5 aktiiviselle tilaukselle tai ilmaiselle kokeilulle (peruutetut kohteet eivät kuluta rajaa) täysillä kokeilumuistutuksilla ja peruutusoppailla. Pro on $14.99 kertaostos Family Sharing -tuella (tai $7.99/vuosi)."
+          "a": "Kyllä. SubWard on ilmainen enintään 5 aktiiviselle tilaukselle tai ilmaiselle kokeilulle (peruutetut kohteet eivät kuluta rajaa) täysillä kokeilumuistutuksilla ja peruutusoppailla. Pro on $14.99 kertaostos Family Sharing -tuella (tai $10.00/vuosi)."
         }
       ]
     },
@@ -193,8 +303,14 @@
       "description": "Vertaa PulseLogia pilvitiliä ja mainoksia käyttäviin verenpainesovelluksiin: tietosuoja, mainokset, mittarin kameraskannaus, PDF-raportit lääkärille, perheprofiilit ja kertamaksullinen hinnoittelu."
     },
     "breadcrumbLabel": "PulseLog vs. pilvipohjaiset terveyssovellukset",
-    "competitorNames": ["Mainosrahoitteiset seurannat", "Pilvipohjaiset terveyssovellukset"],
-    "competitorMakers": ["Ilmaiset bannerimainoksilla varustetut lokit", "Tilipohjaiset terveysportaalit"],
+    "competitorNames": [
+      "Mainosrahoitteiset seurannat",
+      "Pilvipohjaiset terveyssovellukset"
+    ],
+    "competitorMakers": [
+      "Ilmaiset bannerimainoksilla varustetut lokit",
+      "Tilipohjaiset terveysportaalit"
+    ],
     "hero": {
       "eyebrow": "Vertailu",
       "title": "Paras vaihtoehto pilvi- ja mainosverenpainesovelluksille 2026 — Ei mainoksia, maksa kerran",
@@ -205,24 +321,90 @@
     "verdict": {
       "summary": "Valitse PulseLog, jos haluat ikäihmisillekin selkeän verenpainepäiväkirjan ilman mainoksia, ilman tilimuuria, laitteella toimivalla mittarin tekstintunnistuksella ja siisteillä lääkärin PDF-raporteilla kertamaksullisella $12.99 päivityksellä. Valitse laitevalmistajan pilvisovellus (kuten Omron Connect tai Withings), jos haluat automaattisen Bluetooth-synkronoinnin suoraan heidän älymansetistaan.",
       "picks": [
-        { "label": "Valitse PulseLog, jos", "body": "haluat yksityisyyttä, nolla mainosta, perheen omaishoitajaprofiilit ja kertamaksullisen Pron." },
-        { "label": "Valitse mainosrahoitteiset lokit, jos", "body": "bannerimainokset eivät haittaa ja haluat vain perusilmaislokin." },
-        { "label": "Valitse mittarivalmistajan pilvisovellus, jos", "body": "omistat Bluetooth-mittarin ja haluat automaattisen taustasiirron." }
+        {
+          "label": "Valitse PulseLog, jos",
+          "body": "haluat yksityisyyttä, nolla mainosta, perheen omaishoitajaprofiilit ja kertamaksullisen Pron."
+        },
+        {
+          "label": "Valitse mainosrahoitteiset lokit, jos",
+          "body": "bannerimainokset eivät haittaa ja haluat vain perusilmaislokin."
+        },
+        {
+          "label": "Valitse mittarivalmistajan pilvisovellus, jos",
+          "body": "omistat Bluetooth-mittarin ja haluat automaattisen taustasiirron."
+        }
       ]
     },
     "table": {
       "title": "PulseLog vs. pilvi- ja mainosrahoitteiset verenpainesovellukset",
       "caption": "Verenpaineseurantasovellusten ominaisuus-, tietosuoja- ja hintavertailu",
-      "columnNames": ["PulseLog", "Mainosrahoitteiset lokit", "Pilvipohjaiset terveyssovellukset"],
-      "columnNotes": ["HelpfulBench", "Banneri- ja välisivumainokset", "Tili + tilaus"],
+      "columnNames": [
+        "PulseLog",
+        "Mainosrahoitteiset lokit",
+        "Pilvipohjaiset terveyssovellukset"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "Banneri- ja välisivumainokset",
+        "Tili + tilaus"
+      ],
       "rows": [
-        { "label": "Tili / kirjautuminen vaaditaan", "cells": ["Ei", "Usein valinnainen", "Vaaditaan"] },
-        { "label": "Mainokset sovelluksessa", "cells": ["Ei koskaan mainoksia", "Bannereita & ponnahdusikkunoita", "Tarjouksia & lisämyyntiä"] },
-        { "label": "Mittarin kameratunnistus (OCR)", "cells": ["Laitteella toimiva Vision OCR (Pro)", "Harvinainen", "Vain Bluetooth tietyillä mittareilla"] },
-        { "label": "PDF-raportti lääkärille", "cells": ["Monisivuinen kliininen PDF", "Perus-CSV tai vesileimattu", "Yleensä tilauksen takana"] },
-        { "label": "Perheprofiilit", "cells": ["Minä, Äiti, Isä yhdellä iPhonella", "Yksi profiili", "Erilliset tilit tarvitaan"] },
-        { "label": "Apple Health -synkronointi", "cells": ["Valinnainen kaksisuuntainen synkronointi", "Usein vain kirjoitus", "Yleensä tuettu"] },
-        { "label": "Hinta", "cells": ["Ilmainen tai $12.99 kerran", "Ilmainen mainoksilla / $4–8 kk", "$5–12 kuukaudessa"] }
+        {
+          "label": "Tili / kirjautuminen vaaditaan",
+          "cells": [
+            "Ei",
+            "Usein valinnainen",
+            "Vaaditaan"
+          ]
+        },
+        {
+          "label": "Mainokset sovelluksessa",
+          "cells": [
+            "Ei koskaan mainoksia",
+            "Bannereita & ponnahdusikkunoita",
+            "Tarjouksia & lisämyyntiä"
+          ]
+        },
+        {
+          "label": "Mittarin kameratunnistus (OCR)",
+          "cells": [
+            "Laitteella toimiva Vision OCR (Pro)",
+            "Harvinainen",
+            "Vain Bluetooth tietyillä mittareilla"
+          ]
+        },
+        {
+          "label": "PDF-raportti lääkärille",
+          "cells": [
+            "Monisivuinen kliininen PDF",
+            "Perus-CSV tai vesileimattu",
+            "Yleensä tilauksen takana"
+          ]
+        },
+        {
+          "label": "Perheprofiilit",
+          "cells": [
+            "Minä, Äiti, Isä yhdellä iPhonella",
+            "Yksi profiili",
+            "Erilliset tilit tarvitaan"
+          ]
+        },
+        {
+          "label": "Apple Health -synkronointi",
+          "cells": [
+            "Valinnainen kaksisuuntainen synkronointi",
+            "Usein vain kirjoitus",
+            "Yleensä tuettu"
+          ]
+        },
+        {
+          "label": "Hinta",
+          "cells": [
+            "Ilmainen tai $12.99 kerran",
+            "Ilmainen mainoksilla / $4–8 kk",
+            "$5–12 kuukaudessa"
+          ]
+        }
       ],
       "footnote": "Kilpailijoiden tyypillinen toiminta perustuu vuonna 2026 tarkasteltuihin yleisiin App Storen verenpainesovelluksiin. Laitevalmistajien kumppanisovellukset (Omron, Withings) ovat ilmaisia niiden omien laitteiden kanssa."
     },
@@ -238,9 +420,18 @@
       ],
       "stayTitle": "Toinen sovellus voi sopia paremmin, jos…",
       "stayItems": [
-        { "text": "luotat automaattiseen Bluetooth-synkronointiin Omron- tai Withings-mittarista", "who": "Mittarivalmistajan sovellus" },
-        { "text": "tarvitset laiterajat ylittävän Android- ja verkkoportaalikäytön klinikkaa varten", "who": "Pilviterveyssovellus" },
-        { "text": "pidät mieluummin yksinkertaista paperivihkoa keittiön laatikossa", "who": "Paperiloki" }
+        {
+          "text": "luotat automaattiseen Bluetooth-synkronointiin Omron- tai Withings-mittarista",
+          "who": "Mittarivalmistajan sovellus"
+        },
+        {
+          "text": "tarvitset laiterajat ylittävän Android- ja verkkoportaalikäytön klinikkaa varten",
+          "who": "Pilviterveyssovellus"
+        },
+        {
+          "text": "pidät mieluummin yksinkertaista paperivihkoa keittiön laatikossa",
+          "who": "Paperiloki"
+        }
       ]
     },
     "prosCons": {
@@ -331,147 +522,229 @@
     },
     "trademarkNote": ""
   },
-  "closetcraft-vs-subscription-closet-apps": {
+  "stillhum-vs-subscription-white-noise-apps": {
     "seo": {
-      "title": "ClosetCraft vs. tilaus- ja somepohjaiset vaatekaappisovellukset (2026)",
-      "description": "Vertaa ClosetCraftia suosittuihin digitaalisiin vaatekaappisovelluksiin: ilmainen laitteella tapahtuva taustan poisto, ei somesyötettä, matkapakkaus, käyttökertahinta ja kertamaksullinen hinnoittelu."
+      "title": "StillHum vs Subscription White Noise Apps (2026)",
+      "description": "Compare StillHum with subscription and ad-supported white noise apps: offline playback, loop seams, 3-band EQ, zero ads, and pay-once Lifetime pricing."
     },
-    "breadcrumbLabel": "ClosetCraft vs. tilauspohjaiset vaatekaappisovellukset",
-    "competitorNames": ["Indyx / Whering", "Krediittipohjaiset sovellukset"],
-    "competitorMakers": ["Some- ja stylisti-vaatekaappisovellukset", "Kuvakohtaiset tekoälykaapit"],
+    "breadcrumbLabel": "StillHum vs. subscription sleep apps",
+    "competitorNames": [
+      "Subscription Sleep Apps",
+      "Ad-Supported Noise Apps"
+    ],
+    "competitorMakers": [
+      "e.g. Calm, BetterSleep",
+      "Banner & pop-up white noise"
+    ],
     "hero": {
-      "eyebrow": "Vertailu",
-      "title": "Paras vaihtoehto tilaus- ja somevaatekaappisovelluksille 2026 — Ei mainoksia, maksa kerran",
-      "intro": "Digitaaliset vaatekaappisovellukset veloittavat usein tekoälykrediittejä taustan poistosta tai muuttavat kaappisi uudeksi somesyötteeksi. Näin ClosetCraft vertautuu niihin.",
-      "byline": "Tekijä: HelpfulBench-tiimi. Me teemme ClosetCraftin.",
-      "updatedLabel": "1. joulukuuta 2026"
+      "eyebrow": "Comparison",
+      "title": "Best Subscription & Ad-Filled Sleep Apps Alternative in 2026 — No Ads, Pay Once",
+      "intro": "Most white noise apps either interrupt your sleep with loud ads or lock basic rain and fan sounds behind $50–$70/year accounts. Here is how StillHum compares.",
+      "byline": "By the HelpfulBench team. We make StillHum.",
+      "updatedLabel": "December 11, 2026"
     },
     "verdict": {
-      "summary": "Valitse ClosetCraft, jos haluat täysin yksityisen iPhone-vaatekaapin rajattomalla ilmaisella taustan poistolla, selkeällä asupohjalla, matkapakkauksella ja $19.99 kertamaksullisella Pro-päivityksellä. Valitse Indyxin tai Wheringin kaltaiset somevaatekaappialustat, jos kaipaat yhteisön stailaussyötteitä, oikean stylistin varauksia tai Android-tukea.",
+      "summary": "Choose StillHum if you want a 100% offline, zero-ad hybrid white noise mixer with 25 bundled sounds (6 pure DSP + 19 stereo recordings), per-channel 3-band EQ, and a $14.99 Lifetime option. Choose Calm or BetterSleep if you primarily want celebrity bedtime stories or guided meditations.",
       "picks": [
-        { "label": "Valitse ClosetCraft, jos", "body": "haluat ilmaiset laitteella tehdyt leikkeet, nolla somehälyä ja kertamaksullisen omistuksen." },
-        { "label": "Valitse Indyx / Whering, jos", "body": "nautit yhteisön lookbookeista, stylistipalautteesta tai monialustaisesta selainkäytöstä." },
-        { "label": "Valitse krediittipohjaiset sovellukset, jos", "body": "tarvitset pilvitekoälyn sovitusavatareja eivätkä toistuvat krediitit haittaa." }
+        {
+          "label": "Choose StillHum if",
+          "body": "you want pure offline soundscapes, zero ads, 3-band EQ, and pay-once ownership."
+        },
+        {
+          "label": "Choose Subscription Sleep Apps if",
+          "body": "you want narrated sleep stories, guided meditations, and video content."
+        },
+        {
+          "label": "Avoid Ad-Supported Noise Apps if",
+          "body": "sudden banner audio or mid-night pop-ups wake you or your baby."
+        }
       ]
     },
     "table": {
-      "title": "ClosetCraft vs. some- ja tilauspohjaiset vaatekaappisovellukset",
-      "caption": "Digitaalisten vaatekaappisovellusten ominaisuus-, tietosuoja- ja hintavertailu",
-      "columnNames": ["ClosetCraft", "Somevaatekaappisovellukset", "Krediittipohjaiset AI-kaapit"],
-      "columnNotes": ["HelpfulBench", "Indyx, Whering -tyyliset", "Kuukausitilaukset"],
+      "title": "StillHum vs subscription and ad-supported noise apps",
+      "caption": "Feature, offline reliability, and pricing comparison for iPhone white noise apps",
+      "columnNames": [
+        "StillHum",
+        "Subscription Sleep Apps",
+        "Ad-Supported Noise Apps"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "e.g. Calm, BetterSleep",
+        "Free with ads"
+      ],
       "rows": [
-        { "label": "Taustan poisto", "cells": ["Ilmainen ja rajaton laitteella", "Pilvikäsitelty", "Krediittirajat tai maksullinen taso"] },
-        { "label": "Somesyöte ja mainokset", "cells": ["Ei", "Somesyöte & brändilinkit", "Lisämyyntiä & ostoskampanjoita"] },
-        { "label": "Tili vaaditaan", "cells": ["Ei", "Vaaditaan", "Vaaditaan"] },
-        { "label": "Toimii offline-tilassa", "cells": ["100 % offline", "Pilvisynkronoitu", "Riippuvainen pilvestä"] },
-        { "label": "Matkapakkaus asuista", "cells": ["Automaattisesti karsittu (Pro)", "Pakkauslistat", "Yleensä maksullinen lisäosa"] },
-        { "label": "Hinta", "cells": ["Ilmainen (60 vaatetta) tai $19.99 kerran", "Ilmainen + maksullinen stylisti / Pro", "$6–15 kuukaudessa"] }
-      ],
-      "footnote": ""
-    },
-    "whoShouldSwitch": {
-      "title": "Kenen kannattaa vaihtaa ClosetCraftiin",
-      "intro": "ClosetCraft suunniteltiin, kun olimme lukeneet satoja valituksia hitaista pilvikaapeista ja maksumuurin takana olevasta taustan poistosta.",
-      "switchTitle": "ClosetCraft sopii parhaiten, jos…",
-      "switchItems": [
-        "haluat nopean, rajattoman taustan poiston lataamatta kuvia makuuhuoneestasi",
-        "et ole kiinnostunut seuraajista, julkisista profiileista tai ostossyötteistä",
-        "haluat suunnitella asut kalenteriin ja muuntaa matkat pakkauslistaksi",
-        "omistat työkalusi mieluummin yhdellä $19.99 maksulla sen sijaan, että maksaisit ikuisesti"
-      ],
-      "stayTitle": "Toinen sovellus voi sopia paremmin, jos…",
-      "stayItems": [
-        { "text": "haluat palkata ihmisen stylistiksi kokoamaan asuja puolestasi", "who": "Indyx" },
-        { "text": "rakastat asujen jakamista ystäville ja julkisten kaappien selailua", "who": "Whering" },
-        { "text": "käytät Android-puhelinta tai haluat muokata tietokoneen selaimella", "who": "Monialustaiset sovellukset" }
-      ]
-    },
-    "prosCons": {
-      "title": "Plussat ja miinukset",
-      "entries": [
         {
-          "name": "ClosetCraft",
-          "maker": "",
-          "bestFor": "Yksityiseen vaatekaapin järjestykseen ja rauhalliseen asusuunnitteluun",
-          "pros": [
-            "Ilmaiset rajattomat laitekohtaiset leikkeet Apple Visionilla",
-            "Asusteet huomioiva asugeneraattori + vapaamuotoinen asupohja",
-            "Useita asuja päivässä & automaattisesti karsittu matkapakkaus",
-            "Kertamaksullinen $19.99 Pro Family Sharing -tuella"
-          ],
-          "cons": [
-            "Vain iPhonelle (ei Android- tai verkkosovellusta)",
-            "Ei yhteisöstailausta tai virtuaalisia sovitusavatareja"
+          "label": "Works 100% offline",
+          "cells": [
+            "All 25 sounds bundled",
+            "Selective downloads, login check",
+            "Needs network for ads"
           ]
         },
         {
-          "name": "Some- ja stylisti-vaatekaappisovellukset",
-          "maker": "Pilvipohjaiset vaatekaappialustat",
-          "bestFor": "Yhteisöinspiraatioon ja stylistitapaamisiin",
+          "label": "Mid-night ads / pop-ups",
+          "cells": [
+            "Zero ads, ever",
+            "Upgrade prompts",
+            "Banners & loud interstitials"
+          ]
+        },
+        {
+          "label": "Audio engine",
+          "cells": [
+            "6 real-time DSP + 19 CC0 stereo",
+            "Streamed loops & voice tracks",
+            "Short MP3 loops"
+          ]
+        },
+        {
+          "label": "Per-channel 3-band EQ",
+          "cells": [
+            "RBJ Biquad EQ (Pro)",
+            "Rare",
+            "None"
+          ]
+        },
+        {
+          "label": "Pro sound previews",
+          "cells": [
+            "15s live preview inside mix",
+            "Trial requires card",
+            "Locked or ad-gated"
+          ]
+        },
+        {
+          "label": "Account required",
+          "cells": [
+            "No account",
+            "Required",
+            "Tracking IDs common"
+          ]
+        },
+        {
+          "label": "Price",
+          "cells": [
+            "$0 (9 sounds), $14.99 once ($8.99/yr)",
+            "$40–$70 per year",
+            "Ads or $4–$10/mo"
+          ]
+        }
+      ],
+      "footnote": "Comparisons reflect typical App Store sleep and white noise apps reviewed in December 2026."
+    },
+    "whoShouldSwitch": {
+      "title": "Who should switch to StillHum",
+      "intro": "StillHum is focused strictly on acoustic quality, offline reliability, and zero distractions.",
+      "switchTitle": "StillHum fits best if you…",
+      "switchItems": [
+        "fly often or sleep in Airplane Mode and need 100% offline audio",
+        "notice audible loop clicks in short MP3 rain tracks",
+        "want per-channel EQ to tame high-frequency hiss for tinnitus or baby sleep",
+        "prefer owning your sleep sound machine once for $14.99 instead of paying $70/year"
+      ],
+      "stayTitle": "You may prefer another app if you…",
+      "stayItems": [
+        {
+          "text": "fall asleep to narrated bedtime stories or guided mindfulness sessions",
+          "who": "Calm / Headspace"
+        },
+        {
+          "text": "want sleep-stage tracking from an Apple Watch or bedside radar",
+          "who": "Sleep Tracker App"
+        },
+        {
+          "text": "prefer a physical fan or mechanical white noise machine",
+          "who": "Hardware Machine"
+        }
+      ]
+    },
+    "prosCons": {
+      "title": "Pros and cons",
+      "entries": [
+        {
+          "name": "StillHum",
+          "maker": "HelpfulBench",
+          "bestFor": "Pure offline soundscapes with zero ads and pay-once Pro",
           "pros": [
-            "Android-, iOS- ja verkkosynkronointi laitteiden välillä",
-            "Pääsy ihmisstylisteille ja sosiaalisiin lookbookeihin"
+            "9 core sounds + 15s live Pro previews + sleep timer at $0",
+            "All 25 sounds (6 DSP + 19 CC0 stereo) bundled offline",
+            "6-channel mixer + per-channel 3-band EQ + 12 curated presets",
+            "$14.99 Lifetime Pro (Family Sharing) or $8.99/yr with 7-day trial"
           ],
           "cons": [
-            "Vaatii tilin ja kuvien lataamisen pilveen",
-            "Ostoskehotuksia ja toistuvia Pro-tilauksia"
+            "No narrated sleep stories or guided meditations",
+            "iPhone & iPad (iOS 17+) only"
+          ]
+        },
+        {
+          "name": "Subscription Sleep Apps",
+          "maker": "Calm / BetterSleep category",
+          "bestFor": "Guided meditations and narrated sleep stories",
+          "pros": [
+            "Large library of spoken stories and meditation courses",
+            "Cross-platform accounts"
+          ],
+          "cons": [
+            "Expensive $40–$70/year recurring subscriptions",
+            "Account login and cloud streaming required"
           ]
         }
       ]
     },
     "migration": {
-      "title": "Näin aloitat siististi ClosetCraftissa",
-      "intro": "Sinun ei tarvitse kuvata jokaista laatikkoa ensimmäisenä päivänä.",
+      "title": "How to set up your bedtime mix in StillHum",
+      "intro": "No account creation needed — your first custom mix takes under 30 seconds.",
       "steps": [
         {
-          "title": "Aloita 15–20 vaatteella, joita käytit tällä viikolla",
-          "body": "Nappaa kuvat kameran rullasta tai suoraan henkarilta. Laitteella toimiva taustan poisto leikkaa jokaisen vaatteen siististi noin sekunnissa.",
+          "title": "Pick a base noise color or field recording",
+          "body": "Start with Voss-McCartney Pink Noise, Brown Noise, Rain, or Box Fan from the 9 starter sounds — or audition any of the 25 sounds live for 15 seconds.",
           "notes": []
         },
         {
-          "title": "Merkitse vuodenajat ja asusteet",
-          "body": "Lisää kengät, laukut ja päällysvaatteet, jotta älykäs ehdottaja rakentaa kokonaisia asuja päästä varpaisiin.",
+          "title": "Dial in warmth and volume",
+          "body": "In StillHum Pro, layer up to 6 sounds and use the 3-band Tone EQ to soften sharp treble for sensitive ears or nurseries.",
           "notes": []
         },
         {
-          "title": "Kirjaa asut pukeutuessasi",
-          "body": "Yksi napautus käyttökalenterissa päivittää käyttökerrat ja käyttökertahinnan automaattisesti ilman työlästä taulukkolaskentaa.",
+          "title": "Set your S-curve sleep timer & widget",
+          "body": "Choose a gentle fade-out timer and add the Lock Screen widget so bedtime playback is always one tap away.",
           "notes": []
         }
       ]
     },
     "methodology": {
-      "reviewed": "1. joulukuuta 2026",
-      "method": "Vertasimme julkisia App Store -listauksia, taustan poiston rajoituksia, tietosuojakäytäntöjä ja tilaustasoja johtavien vaatekaappisovellusten välillä.",
-      "disclosure": "HelpfulBench tekee ClosetCraftin. Annamme some- ja stylistialustoille reilusti tunnustusta siellä, missä niiden ominaisuudet eroavat.",
+      "reviewed": "December 11, 2026",
+      "method": "We compared popular App Store white noise and sleep apps on offline Airplane Mode playback, ad interruptions, loop seam quality, EQ controls, privacy labels, and annual vs lifetime pricing.",
+      "disclosure": "HelpfulBench builds StillHum. We note clearly where story-led apps like Calm remain a better choice.",
       "sourceLabels": [
-        "ClosetCraftin tietosuojakäytäntö",
-        "Käyttökertahinnan laskuri"
+        "American Academy of Pediatrics: Safe Nursery Sound Levels",
+        "StillHum Privacy Policy"
       ],
-      "correctionsLabel": "Lähetä meille korjaus"
+      "correctionsLabel": "Send us a correction"
     },
     "faq": {
-      "title": "Usein kysytyt kysymykset",
+      "title": "Frequently asked questions",
       "items": [
         {
-          "q": "Miksi taustan poisto on ilmainen ClosetCraftissa, kun muut veloittavat krediittejä?",
-          "a": "Koska se toimii 100 % iPhonessasi Apple Visionin avulla sen sijaan, että se maksaisi meille pilvi-GPU-kuluja kuvaa kohden."
+          "q": "Does StillHum work on flights in Airplane Mode?",
+          "a": "Yes. All 25 sounds (6 procedural DSP + 19 stereo field recordings) are bundled inside the app with zero network or license checks."
         },
         {
-          "q": "Voinko kokeilla ClosetCraftia maksamatta?",
-          "a": "Kyllä. Ilmaisversio sisältää jopa 60 vaatetta, 25 asua, rajattoman ilmaisen taustan poiston ja CSV-viennin."
+          "q": "Why does StillHum combine procedural DSP with field recordings?",
+          "a": "Procedural DSP gives infinitely seamless mathematical White, Pink, Brown, Green, Fan, and Womb audio with zero loop patterns, while 19 CC0 stereo recordings add authentic natural rain, ocean, forest, and fireplace texture."
         },
         {
-          "q": "Miten varmuuskopioin vaatekaappini, kun kaikki on paikallista?",
-          "a": "ClosetCraft ylläpitää automaattisia kiertäviä paikallisia vedoksia ja tukee täyttä JSON-varmuuskopiointia ja -palautusta iCloud Driveen tai Tiedostoihin."
+          "q": "How much does StillHum Pro cost?",
+          "a": "StillHum Pro is $14.99 once for Lifetime ownership (with Apple Family Sharing), or $8.99/year with a 7-day free trial."
         }
       ]
     },
     "cta": {
-      "title": "Vaatekaappisi, yksityisesti ja ilman mainoksia",
-      "body": "Aloita ilmaiseksi jopa 60 vaatteella ja rajattomilla laitteella tehdyillä leikkeillä, tai avaa rajaton Pro kerran hintaan $19.99.",
-      "secondaryLabel": "Tutustu ClosetCraftiin"
+      "title": "Own your offline sleep sound machine",
+      "body": "Start with 9 core sounds and smooth fade timers at $0. Unlock all 25 sounds, 6-layer mixing, and 3-band EQ once for $14.99.",
+      "secondaryLabel": "Learn about StillHum"
     },
-    "trademarkNote": ""
+    "trademarkNote": "Calm, BetterSleep, and Headspace are trademarks of their respective owners. HelpfulBench is not affiliated with or endorsed by them."
   }
 }

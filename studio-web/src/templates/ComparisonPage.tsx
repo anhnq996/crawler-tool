@@ -13,7 +13,7 @@ import ProsCons, { type ProsConsEntry } from '../components/compare/ProsCons'
 import MigrationSteps, { type MigrationStep } from '../components/compare/MigrationSteps'
 import Methodology, { type MethodologyContent } from '../components/compare/Methodology'
 import type { Competitor } from '../components/compare/Contender'
-import { DEFAULT_LOCALE, getLanguageOption, type Locale } from '@/i18n/config'
+import { DEFAULT_LOCALE, SITE_LAST_MODIFIED, SITE_URL, getLanguageOption, type Locale } from '@/i18n/config'
 import type { UiMessages } from '@/i18n/I18nProvider'
 import enUi from '@/i18n/locales/en/ui.json'
 
@@ -71,26 +71,31 @@ export default function ComparisonPage({
 
   const langOpt = getLanguageOption(locale)
 
-  const schema = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Article',
-      headline: c.hero.title,
-      description: c.seo.description,
-      dateModified: c.hero.updated.iso,
-      inLanguage: langOpt.hreflang,
-      author: { '@type': 'Organization', name: 'HelpfulBench' },
-      publisher: { '@type': 'Organization', name: 'HelpfulBench' },
-      mainEntityOfPage: c.seo.canonical,
-    },
-    c.migration && {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      name: c.migration.title,
-      inLanguage: langOpt.hreflang,
-      step: c.migration.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.body })),
-    },
-  ].filter(Boolean)
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: c.hero.title,
+        description: c.seo.description,
+        datePublished: c.hero.updated.iso,
+        dateModified: SITE_LAST_MODIFIED,
+        inLanguage: langOpt.hreflang,
+        author: { '@type': 'Organization', name: 'HelpfulBench', url: SITE_URL },
+        publisher: { '@type': 'Organization', name: 'HelpfulBench', url: SITE_URL },
+        mainEntityOfPage: c.seo.canonical,
+      },
+      {
+        '@type': 'WebPage',
+        name: c.hero.title,
+        url: c.seo.canonical,
+        description: c.seo.description,
+        inLanguage: langOpt.hreflang,
+        datePublished: c.hero.updated.iso,
+        dateModified: SITE_LAST_MODIFIED,
+      },
+    ],
+  }
 
   const TocLinks = () => (
     <ol className="space-y-0.5">

@@ -34,6 +34,9 @@ public struct MixerView: View {
                     ScrollView {
                         VStack(spacing: 18) {
                             nowPlayingHeroCard
+                            if audioEngine.showProPreviewEndedBanner && !storeManager.isPro {
+                                previewEndedBannerCard
+                            }
                             activeLayersSection
                             soundPaletteSection
                                 .id("soundPaletteSection")
@@ -129,14 +132,16 @@ public struct MixerView: View {
 
                     VStack(alignment: .leading, spacing: 5) {
                         HStack(spacing: 6) {
-                            Text(audioEngine.isFadingOut
-                                 ? L10n.tr("Fading Out Gently", locale: locale)
-                                 : (audioEngine.isPlaying
-                                    ? L10n.tr("Synthesizing Live", locale: locale)
-                                    : L10n.tr("Ready to Drift", locale: locale)))
+                            Text(audioEngine.previewingProSound != nil
+                                 ? L10n.tr("15s Pro Preview", locale: locale)
+                                 : (audioEngine.isFadingOut
+                                    ? L10n.tr("Fading Out Gently", locale: locale)
+                                    : (audioEngine.isPlaying
+                                       ? L10n.tr("Playing Live", locale: locale)
+                                       : L10n.tr("Ready to Drift", locale: locale))))
                                 .font(AppTypography.badge)
                                 .foregroundStyle(
-                                    audioEngine.isFadingOut
+                                    audioEngine.previewingProSound != nil || audioEngine.isFadingOut
                                         ? ThemeColors.statusWarning
                                         : (audioEngine.isPlaying ? ThemeColors.statusActive : ThemeColors.textSecondary)
                                 )
@@ -166,12 +171,16 @@ public struct MixerView: View {
                             .lineLimit(2)
                             .fixedSize(horizontal: false, vertical: true)
 
-                        Text(L10n.tr("100% procedural DSP · Zero loop seams · Offline", locale: locale))
+                        Text(L10n.tr("25 sounds (6 DSP + 19 real recordings) · 100% offline", locale: locale))
                             .font(AppTypography.caption)
                             .foregroundStyle(ThemeColors.textSecondary)
                             .lineLimit(2)
                             .fixedSize(horizontal: false, vertical: true)
                     }
+                }
+
+                if let previewSound = audioEngine.previewingProSound, !storeManager.isPro {
+                    livePreviewBanner(sound: previewSound)
                 }
 
                 if let error = audioEngine.lastErrorMessage {
@@ -252,6 +261,99 @@ public struct MixerView: View {
                         .disabled(audioEngine.isFadingOut)
                     }
                 }
+            }
+        }
+    }
+
+    // MARK: - Pro Preview Banners
+
+    private func livePreviewBanner(sound: ProceduralSoundType) -> some View {
+        let secsLeft = Int64(max(1, Int(ceil(audioEngine.previewRemainingSeconds))))
+        return VStack(spacing: 8) {
+            HStack(spacing: 8) {
+                Image(systemName: "clock.badge.checkmark")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(ThemeColors.statusWarning)
+                Text(
+                    L10n.tr(
+                        "Previewing %@ · %llds left",
+                        locale: locale,
+                        arguments: [sound.localizedTitle(locale: locale), secsLeft]
+                    )
+                )
+                .font(AppTypography.captionBold)
+                .foregroundStyle(ThemeColors.textPrimary)
+                .lineLimit(2)
+                .minimumScaleFactor(0.85)
+                Spacer(minLength: 6)
+                Button {
+                    HapticEngine.impact(.light)
+                    router.presentPaywallSafely()
+                } label: {
+                    Text(L10n.tr("Unlock Pro", locale: locale))
+                        .font(AppTypography.badge)
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(ThemeColors.brandPrimary, in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .fixedSize(horizontal: true, vertical: false)
+            }
+
+            ProgressView(
+                value: min(AppConstants.proPreviewDurationSeconds, max(0.0, audioEngine.previewRemainingSeconds)),
+                total: AppConstants.proPreviewDurationSeconds
+            )
+            .tint(ThemeColors.statusWarning)
+        }
+        .padding(10)
+        .background(ThemeColors.statusWarning.opacity(0.10), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .strokeBorder(ThemeColors.statusWarning.opacity(0.35), lineWidth: 1)
+        )
+    }
+
+    private var previewEndedBannerCard: some View {
+        CardSurface(padding: 14, cornerRadius: 18, borderColor: ThemeColors.brandPrimary.opacity(0.45)) {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(spacing: 8) {
+                    Image(systemName: "sparkles")
+                        .foregroundStyle(ThemeColors.brandTint)
+                    Text(L10n.tr("15s preview ended", locale: locale))
+                        .font(AppTypography.cardTitle)
+                        .foregroundStyle(ThemeColors.textPrimary)
+                    Spacer()
+                    Button {
+                        audioEngine.dismissProPreviewEndedBanner()
+                    } label: {
+                        Image(systemName: "xmark")
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(ThemeColors.textSecondary)
+                            .frame(width: 28, height: 28)
+                            .background(ThemeColors.elevatedSurface, in: Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(L10n.tr("Dismiss preview notice", locale: locale))
+                }
+
+                Text(L10n.tr("Start your 7-day free trial or unlock Lifetime Pro to listen to all 25 sounds all night.", locale: locale))
+                    .font(AppTypography.caption)
+                    .foregroundStyle(ThemeColors.textSecondary)
+
+                Button {
+                    HapticEngine.impact(.medium)
+                    router.presentPaywallSafely()
+                } label: {
+                    Text(L10n.tr("Start 7-Day Free Trial", locale: locale))
+                        .font(AppTypography.captionBold)
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                        .background(ThemeColors.brandPrimary, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                }
+                .buttonStyle(PressScaleButtonStyle())
             }
         }
     }
@@ -344,33 +446,33 @@ public struct MixerView: View {
         }
     }
 
-    // MARK: - Procedural Sound Palette
+    // MARK: - Sound Library Palette
 
     private var soundPaletteSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             ViewThatFits(in: .horizontal) {
                 HStack {
-                    Text(L10n.tr("Procedural Generators", locale: locale))
+                    Text(L10n.tr("Sound Library", locale: locale))
                         .font(AppTypography.sectionHeader)
                         .foregroundStyle(ThemeColors.textPrimary)
                     Spacer(minLength: 8)
                     Text(
                         storeManager.isPro
                             ? L10n.tr("Tap to layer (up to 6)", locale: locale)
-                            : L10n.tr("Tap to switch sound", locale: locale)
+                            : L10n.tr("9 free · Tap locked sounds for 15s preview", locale: locale)
                     )
                     .font(AppTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
                 }
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(L10n.tr("Procedural Generators", locale: locale))
+                    Text(L10n.tr("Sound Library", locale: locale))
                         .font(AppTypography.sectionHeader)
                         .foregroundStyle(ThemeColors.textPrimary)
                     Text(
                         storeManager.isPro
                             ? L10n.tr("Tap to layer (up to 6)", locale: locale)
-                            : L10n.tr("Tap to switch sound", locale: locale)
+                            : L10n.tr("9 free · Tap locked sounds for 15s preview", locale: locale)
                     )
                     .font(AppTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
@@ -388,16 +490,14 @@ public struct MixerView: View {
 
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
                 ForEach(filteredSounds) { sound in
+                    let isLocked = sound.isProOnly && !storeManager.isPro
+                    let isPreviewing = isLocked && audioEngine.previewingProSound == sound && (audioEngine.isPlaying || audioEngine.isFadingOut)
                     let isActive = audioEngine.isSoundActive(sound)
-                    let isLocked = !storeManager.canUseSound(sound)
                     let tint = ThemeColors.color(for: sound)
+                    let activeTint = isPreviewing ? ThemeColors.statusWarning : tint
 
                     Button {
                         HapticEngine.impact(.light)
-                        if isLocked {
-                            router.presentPaywallSafely()
-                            return
-                        }
                         let shouldStack = storeManager.isPro && (stackLayerMode || audioEngine.layers.count >= 1)
                         let addedOrToggled = audioEngine.toggleSound(sound, allowStacking: shouldStack)
                         if !addedOrToggled {
@@ -414,27 +514,46 @@ public struct MixerView: View {
                             HStack {
                                 ZStack {
                                     Circle()
-                                        .fill(tint.opacity(isActive ? 0.28 : 0.14))
+                                        .fill(activeTint.opacity(isActive ? 0.28 : 0.14))
                                         .frame(width: 36, height: 36)
                                     Image(systemName: sound.sfSymbol)
                                         .font(.subheadline.weight(.semibold))
-                                        .foregroundStyle(tint)
+                                        .foregroundStyle(activeTint)
                                 }
 
                                 Spacer()
 
-                                if isActive {
+                                if isPreviewing {
+                                    Text(
+                                        L10n.tr(
+                                            "%llds",
+                                            locale: locale,
+                                            arguments: [Int64(max(1, Int(ceil(audioEngine.previewRemainingSeconds))))]
+                                        )
+                                    )
+                                    .font(AppTypography.badge)
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal, 7)
+                                    .padding(.vertical, 3)
+                                    .background(ThemeColors.statusWarning, in: Capsule())
+                                    .monospacedDigit()
+                                } else if isActive {
                                     Image(systemName: "waveform")
                                         .font(.caption.weight(.bold))
                                         .foregroundStyle(tint)
                                         .padding(6)
                                         .background(tint.opacity(0.15), in: Circle())
                                 } else if isLocked {
-                                    Image(systemName: "lock.fill")
-                                        .font(.caption.weight(.semibold))
-                                        .foregroundStyle(ThemeColors.brandTint)
-                                        .padding(6)
-                                        .background(ThemeColors.brandPrimary.opacity(0.14), in: Circle())
+                                    HStack(spacing: 3) {
+                                        Image(systemName: "lock.fill")
+                                            .font(.caption2)
+                                        Text(L10n.tr("15s", locale: locale))
+                                            .font(AppTypography.badge)
+                                    }
+                                    .foregroundStyle(ThemeColors.textSecondary)
+                                    .padding(.horizontal, 7)
+                                    .padding(.vertical, 4)
+                                    .background(ThemeColors.elevatedSurface, in: Capsule())
                                 } else if storeManager.isPro {
                                     Image(systemName: "plus")
                                         .font(.caption.weight(.semibold))
@@ -466,11 +585,11 @@ public struct MixerView: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                         .background(
                             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                .fill(isActive ? tint.opacity(0.10) : ThemeColors.cardBackground)
+                                .fill(isActive ? activeTint.opacity(0.10) : ThemeColors.cardBackground)
                         )
                         .overlay(
                             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                .strokeBorder(isActive ? tint : ThemeColors.subtleBorder, lineWidth: isActive ? 1.5 : 1)
+                                .strokeBorder(isActive ? activeTint : ThemeColors.subtleBorder, lineWidth: isActive ? 1.5 : 1)
                         )
                         .animation(reduceMotion ? nil : .easeInOut(duration: 0.18), value: isActive)
                     }

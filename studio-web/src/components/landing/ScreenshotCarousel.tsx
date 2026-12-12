@@ -123,7 +123,7 @@ export default function ScreenshotCarousel({ content, accentSoft }: { content: S
       </ul>
 
       {content.items.length > 1 && (
-        <div className="mt-6 flex items-center justify-center gap-2" aria-label={ui.common.screenshotPosition}>
+        <div className="mt-6 flex items-center justify-center gap-1" aria-label={ui.common.screenshotPosition}>
           {content.items.map((item, i) => {
             const active = i === activeIndex
             return (
@@ -132,10 +132,15 @@ export default function ScreenshotCarousel({ content, accentSoft }: { content: S
                 type="button"
                 onClick={() => scrollToIndex(i)}
                 aria-label={interpolate(ui.common.goToScreenshot, { index: i + 1, title: item.title })}
-                className={`h-2 cursor-pointer rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  active ? 'w-7 bg-ink' : 'w-2 bg-line-strong hover:bg-ink-muted'
-                }`}
-              />
+                className="flex h-7 min-w-7 cursor-pointer items-center justify-center rounded-full"
+              >
+                <span
+                  aria-hidden
+                  className={`block h-2 rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    active ? 'w-7 bg-ink' : 'w-2 bg-line-strong hover:bg-ink-muted'
+                  }`}
+                />
+              </button>
             )
           })}
         </div>

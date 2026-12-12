@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { useId } from 'react'
 import Logo from './Logo'
 import AppIcon from './AppIcon'
-import { DEFAULT_LOCALE, localePath, type Locale } from '@/i18n/config'
+import { DEFAULT_LOCALE, SITE_LAST_MODIFIED, localePath, type Locale } from '@/i18n/config'
 import { getLocalizedApps, getLocalizedTools } from '@/i18n/shared'
 import type { UiMessages } from '@/i18n/I18nProvider'
 import enUi from '@/i18n/locales/en/ui.json'
@@ -31,9 +31,9 @@ export default function Footer({
       idKey: 'compare',
       title: ui.footer.columns.compare,
       links: [
-        { label: ui.footer.compareLinks.kanso, href: localePath('/compare/bobby-rocket-money-alternative', locale) },
+        { label: ui.footer.compareLinks.subward, href: localePath('/compare/bobby-rocket-money-alternative', locale) },
         { label: ui.footer.compareLinks.pulselog, href: localePath('/compare/pulselog-vs-cloud-health-apps', locale) },
-        { label: ui.footer.compareLinks.closetcraft, href: localePath('/compare/closetcraft-vs-subscription-closet-apps', locale) },
+        { label: ui.footer.compareLinks.stillhum, href: localePath('/compare/stillhum-vs-subscription-white-noise-apps', locale) },
         { label: ui.footer.allComparisons, href: localePath('/compare', locale) },
       ],
     },
@@ -112,8 +112,31 @@ export default function Footer({
           </aside>
         )}
         <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 text-[13px] text-ink-muted @3xl:flex-row @3xl:items-center @3xl:justify-between">
-          <p>{ui.footer.copyright}</p>
-          <p>{ui.footer.noTrackers}</p>
+          <p>
+            {ui.footer.copyright} &middot;{' '}
+            <time dateTime={SITE_LAST_MODIFIED}>{SITE_LAST_MODIFIED}</time>
+          </p>
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>{ui.footer.noTrackers}</span>
+            <span aria-hidden>&middot;</span>
+            <a
+              href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+              rel="noopener noreferrer"
+              target="_blank"
+              className="underline decoration-line-strong underline-offset-4 hover:text-ink"
+            >
+              Apple Standard EULA
+            </a>
+            <span aria-hidden>&middot;</span>
+            <a
+              href="https://www.heart.org/en/health-topics/high-blood-pressure"
+              rel="noopener noreferrer"
+              target="_blank"
+              className="underline decoration-line-strong underline-offset-4 hover:text-ink"
+            >
+              ACC/AHA Reference
+            </a>
+          </p>
         </div>
       </div>
     </footer>

@@ -3,10 +3,11 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import WebPageSchema from '@/components/WebPageSchema'
 import Breadcrumb from '@/components/Breadcrumb'
 import AppIcon from '@/components/AppIcon'
 import { CheckIcon } from '@/components/Icons'
-import { buildAlternates, interpolate, isValidLocale, localePath } from '@/i18n/config'
+import { buildPageMetadata, interpolate, isValidLocale, localePath } from '@/i18n/config'
 import { getLegalContent, getUi } from '@/i18n/loader'
 import { getLocalizedLegalApps } from '@/i18n/builders'
 
@@ -14,11 +15,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   if (!isValidLocale(locale)) return {}
   const ui = await getUi(locale)
-  return {
+  return buildPageMetadata({
     title: ui.privacyPage.seo.title,
     description: ui.privacyPage.seo.description,
-    alternates: buildAlternates('/privacy', locale),
-  }
+    barePath: '/privacy',
+    locale,
+  })
 }
 
 export default async function StudioPrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -31,6 +33,7 @@ export default async function StudioPrivacyPage({ params }: { params: Promise<{ 
 
   return (
     <div className="@container flex min-h-screen flex-col bg-canvas">
+      <WebPageSchema title={ui.privacyPage.seo.title} description={ui.privacyPage.seo.description} barePath="/privacy" locale={locale} />
       <Header />
 
       <main className="mx-auto w-full max-w-[1200px] px-5 pt-6 pb-24 @3xl:px-10 @3xl:pt-8 @3xl:pb-32">
@@ -65,17 +68,17 @@ export default async function StudioPrivacyPage({ params }: { params: Promise<{ 
 
         <article className="mt-12 max-w-[720px] space-y-8">
           <section>
-            <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-ink">{secWeb.title}</h2>
+            <h2 id="website-privacy" className="text-[22px] font-semibold tracking-[-0.02em] text-ink">{secWeb.title}</h2>
             <p className="mt-3 text-[17px] leading-[1.7] text-ink-soft">{secWeb.body}</p>
           </section>
 
           <section>
-            <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-ink">{secEmail.title}</h2>
+            <h2 id="email-privacy" className="text-[22px] font-semibold tracking-[-0.02em] text-ink">{secEmail.title}</h2>
             <p className="mt-3 text-[17px] leading-[1.7] text-ink-soft">{secEmail.body}</p>
           </section>
 
           <section>
-            <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-ink">{secApps.title}</h2>
+            <h2 id="app-privacy" className="text-[22px] font-semibold tracking-[-0.02em] text-ink">{secApps.title}</h2>
             <p className="mt-3 text-[17px] leading-[1.7] text-ink-soft">{secApps.body}</p>
             <ul className="mt-5 grid gap-3">
               {apps.map((a) => (

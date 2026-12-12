@@ -7,7 +7,11 @@
     "hero": {
       "title": "Blodtryksdagbog og log til iPhone",
       "subtitle": "Log målinger på få sekunder, scan skærmen på din manchet-måler, og del en lægeklar PDF. Ingen reklamer, ingen konto.",
-      "trust": ["Gratis at hente", "Pro koster $12.99 én gang", "Data bliver på din iPhone"]
+      "trust": [
+        "Gratis at hente",
+        "Pro koster $12.99 én gang",
+        "Data bliver på din iPhone"
+      ]
     },
     "pain": {
       "eyebrow": "Hvorfor PulseLog",
@@ -96,12 +100,30 @@
       "title": "Et nærmere kig på PulseLog",
       "intro": "Rolige skærme, store tal og intet, du skal lede længe efter.",
       "items": [
-        { "title": "I dag", "caption": "Din seneste måling og ugens spænd ved første øjekast." },
-        { "title": "Scan", "caption": "Aflæs en måling direkte fra din blodtryksmåler." },
-        { "title": "Tendenser", "caption": "Morgen- og aftengennemsnit side om side." },
-        { "title": "Rapport", "caption": "En lægeklar PDF for ethvert datointerval." },
-        { "title": "Familie", "caption": "Separate profiler på én iPhone." },
-        { "title": "Apple Sundhed", "caption": "Valgfri tovejssynkronisering under din kontrol." }
+        {
+          "title": "I dag",
+          "caption": "Din seneste måling og ugens spænd ved første øjekast."
+        },
+        {
+          "title": "Scan",
+          "caption": "Aflæs en måling direkte fra din blodtryksmåler."
+        },
+        {
+          "title": "Tendenser",
+          "caption": "Morgen- og aftengennemsnit side om side."
+        },
+        {
+          "title": "Rapport",
+          "caption": "En lægeklar PDF for ethvert datointerval."
+        },
+        {
+          "title": "Familie",
+          "caption": "Separate profiler på én iPhone."
+        },
+        {
+          "title": "Apple Sundhed",
+          "caption": "Valgfri tovejssynkronisering under din kontrol."
+        }
       ]
     },
     "pricing": {
@@ -150,13 +172,43 @@
       "intro": "Sådan klarer PulseLog sig mod reklamefinansierede og abonnementsbaserede apps i App Store.",
       "caption": "PulseLog sammenlignet med typiske apps til blodtrykslogning",
       "linkLabel": "Læs hele sammenligningen",
-      "columnNames": ["PulseLog", "Typiske BT-apps"],
-      "columnNotes": ["", "Reklamefinansieret eller abonnement"],
+      "columnNames": [
+        "PulseLog",
+        "Typiske BT-apps"
+      ],
+      "columnNotes": [
+        "",
+        "Reklamefinansieret eller abonnement"
+      ],
       "rows": [
-        { "label": "Reklamer", "cells": ["Aldrig nogensinde", "Almindeligt i gratisversioner"] },
-        { "label": "Konto påkrævet", "cells": ["Ingen konto", "Som regel påkrævet"] },
-        { "label": "Læge-PDF-rapport", "cells": ["Inkluderet i Pro", "Ofte kun med abonnement"] },
-        { "label": "Pris", "cells": ["Gratis, eller $12.99 én gang", "$3–10 pr. måned"] }
+        {
+          "label": "Reklamer",
+          "cells": [
+            "Aldrig nogensinde",
+            "Almindeligt i gratisversioner"
+          ]
+        },
+        {
+          "label": "Konto påkrævet",
+          "cells": [
+            "Ingen konto",
+            "Som regel påkrævet"
+          ]
+        },
+        {
+          "label": "Læge-PDF-rapport",
+          "cells": [
+            "Inkluderet i Pro",
+            "Ofte kun med abonnement"
+          ]
+        },
+        {
+          "label": "Pris",
+          "cells": [
+            "Gratis, eller $12.99 én gang",
+            "$3–10 pr. måned"
+          ]
+        }
       ]
     },
     "faq": {
@@ -196,214 +248,25 @@
     },
     "schemaDescription": "Privat blodtryksdagbog og log til iPhone."
   },
-  "closetcraft": {
+  "subward": {
     "seo": {
-      "title": "Digital garderobe og outfitplanlægger til iPhone — Privat, ingen reklamer | ClosetCraft",
-      "description": "Organiser din garderobe med gratis lokal baggrundsfjernelse, smarte outfitforslag, brugskalender og pakkelister til rejser. Intet socialt feed, ingen reklamer."
-    },
-    "hero": {
-      "title": "Digital garderobe og outfitplanlægger — privat, uden reklamer",
-      "subtitle": "Tag billeder af dit tøj, få skarpe fritlægninger gratis på din iPhone, byg outfits og pak til rejser. Intet socialt feed, ingen konto.",
-      "trust": ["Gratis baggrundsfjernelse", "Intet socialt feed", "Pro koster $19.99 én gang"]
-    },
-    "pain": {
-      "eyebrow": "Hvorfor ClosetCraft",
-      "title": "Garderobeapps bør ikke føles som sociale medier",
-      "intro": "Din garderobe er personlig. At vælge tøj bør være roligt, hurtigt og frit for feeds eller kreditgrænser.",
-      "fixLabel": "Med ClosetCraft",
-      "items": [
-        {
-          "pain": "Andre garderobeapps låser baggrundsfjernelse bag credits eller månedlige abonnementer.",
-          "fix": "Ubegrænset baggrundsfjernelse på enheden er gratis for altid på din iPhone."
-        },
-        {
-          "pain": "Mange tøjapps presser influencer-feeds, shoppinglinks og larmende notifikationer igennem.",
-          "fix": "Intet socialt feed, ingen reklamer og ingen konti. Kun det tøj, du allerede ejer."
-        },
-        {
-          "pain": "Man ender nemt med at gå i de samme 10 stykker tøj, mens halvdelen af skabet samler støv.",
-          "fix": "Beregning af pris pr. brug og påmindelser om ubrugt tøj hjælper dig med at rotere og genopdage glemte favoritter."
-        }
-      ]
-    },
-    "features": {
-      "eyebrow": "Funktioner",
-      "title": "Alt, hvad du behøver for at bruge mere af det, du ejer",
-      "intro": "Fem rolige værktøjer bygget op omkring din virkelige garderobe.",
-      "items": [
-        {
-          "eyebrow": "AI på enheden",
-          "tag": "",
-          "title": "Gratis baggrundsfjernelse",
-          "body": "Tag et billede af et stykke tøj på sengen eller en bøjle. ClosetCraft fjerner baggrunden direkte på din iPhone og registrerer automatisk den dominerende farve.",
-          "points": [
-            "Ubegrænsede fritlægninger i gratisversionen",
-            "Ingen cloud-uploads eller AI-credits",
-            "Virker helt offline"
-          ]
-        },
-        {
-          "eyebrow": "Outfitidéer",
-          "tag": "",
-          "title": "Smart forslagsgiver med accessories",
-          "body": "Vælg årstid og anledning, fastgør ét stykke tøj, du vil have på, og bland kombinationer fra dit rene tøj — inklusive tasker, sko og smykker.",
-          "points": [
-            "Fastgør et stykke tøj, og byg sæt omkring det",
-            "Springer tøj markeret til vask over",
-            "Slå accessories til eller fra"
-          ]
-        },
-        {
-          "eyebrow": "Lookbook",
-          "tag": "",
-          "title": "Frit outfitlærred",
-          "body": "Placer fritlægninger frit som i et digitalt magasinlayout. Træk, knib for at skalere, roter og juster lagrækkefølgen uden modstand.",
-          "points": [
-            "Blød lagdeling og rotation",
-            "Gem sæt efter anledning og årstid",
-            "Genbrug gemte outfits i din kalender"
-          ]
-        },
-        {
-          "eyebrow": "Kalender og rejse",
-          "tag": "Pro til rejser",
-          "title": "Brugskalender og rejsepakning",
-          "body": "Log morgen-, dags-, aften- eller træningsoutfits i kalenderen. Til rejser vælger du dine outfits og får automatisk en samlet pakkeliste uden dubletter.",
-          "points": [
-            "Flere outfits pr. dag",
-            "Tæller automatisk brug for hvert stykke tøj",
-            "Viser, hvor mange outfits hver del indgår i"
-          ]
-        },
-        {
-          "eyebrow": "Garderobetal",
-          "tag": "Pro",
-          "title": "Pris pr. brug og ubrugt tøj",
-          "body": "Se garderobens samlede værdi, dine bedste køb og tøj, der har ligget urørt i 90 dage, så du ved, hvad du bør tage på næste gang — eller give videre.",
-          "points": [
-            "Rangliste over pris pr. brug",
-            "Fordeling efter kategori og farvepalette",
-            "Automatiske lokale snapshots og JSON-backup"
-          ]
-        }
-      ]
-    },
-    "screenshots": {
-      "eyebrow": "Skærmbilleder",
-      "title": "Inde i ClosetCraft",
-      "intro": "Varme, rolige skærme designet til at sætte dit tøj i fokus.",
-      "items": [
-        { "title": "Garderobe", "caption": "Gennemse rene fritlægninger efter kategori, årstid eller vasketøjsstatus." },
-        { "title": "Fritlægning", "caption": "Baggrundsfjernelse på enheden uden uploads." },
-        { "title": "Forslag", "caption": "Fastgør en favorit, og få blandede outfitidéer." },
-        { "title": "Lærred", "caption": "Sammensæt, roter og skaler outfits helt naturligt." },
-        { "title": "Rejsepakning", "caption": "Pakkelister uden dubletter bygget direkte ud fra dine outfits." },
-        { "title": "Indsigt", "caption": "Følg pris pr. brug, og opdag overset tøj." }
-      ]
-    },
-    "pricing": {
-      "eyebrow": "Priser",
-      "title": "Generøs gratisversion. Betal én gang for Pro.",
-      "intro": "Start med at katalogisere din garderobe gratis. Opgrader én gang, hvis du vil have ubegrænset tøj og rejsepakning.",
-      "note": "Livstids-Pro er ét engangskøb i appen med Family Sharing. Alle fremtidige opdateringer er inkluderet.",
-      "plans": [
-        {
-          "name": "Gratis",
-          "price": "$0",
-          "cadence": "for altid",
-          "description": "Alt, hvad du skal bruge for at digitalisere en kapsel- eller hverdagsgarderobe.",
-          "featuresLabel": "",
-          "tag": "",
-          "ctaNote": "Hent appen, og fotografer dine første dele med det samme.",
-          "features": [
-            "Op til 60 stykker tøj og 25 outfits",
-            "Ubegrænset gratis baggrundsfjernelse",
-            "Smart outfitforslag og lærred",
-            "Brugskalender og CSV-eksport",
-            "Ingen reklamer, ingen konto"
-          ]
-        },
-        {
-          "name": "Pro",
-          "price": "$19.99",
-          "cadence": "én gang, for livstid",
-          "description": "Skabt til hele garderober og dem, der rejser ofte.",
-          "featuresLabel": "Alt i Gratis, plus:",
-          "tag": "Livstid",
-          "ctaNote": "Eller $9.99/år, hvis du foretrækker det. Family Sharing er inkluderet i Livstid.",
-          "features": [
-            "Ubegrænset antal tøjdele og outfits",
-            "Smarte pakkelister til rejser",
-            "Fuld indsigt i pris pr. brug og ubrugt tøj",
-            "Widgets på Hjemmeskærmen",
-            "Fuld JSON-backup og gendannelse"
-          ]
-        }
-      ]
-    },
-    "compare": {
-      "eyebrow": "Sammenlign",
-      "title": "ClosetCraft vs. garderobeapps med abonnement",
-      "intro": "Derfor udelod vi sociale feeds, cloud-binding og kreditmure.",
-      "caption": "ClosetCraft sammenlignet med typiske sociale og abonnementsbaserede garderobeapps",
-      "linkLabel": "Læs hele sammenligningen",
-      "columnNames": ["ClosetCraft", "Typiske garderobeapps"],
-      "columnNotes": ["", "Social eller abonnement"],
-      "rows": [
-        { "label": "Baggrundsfjernelse", "cells": ["Gratis og ubegrænset på enheden", "Credits eller Pro-abonnement"] },
-        { "label": "Socialt feed / reklamer", "cells": ["Aldrig nogensinde", "Feeds, shoppingslinks eller reklamer"] },
-        { "label": "Konto påkrævet", "cells": ["Ingen konto", "Som regel påkrævet"] },
-        { "label": "Pris", "cells": ["Gratis, eller $19.99 én gang", "$5–15 pr. måned"] }
-      ]
-    },
-    "faq": {
-      "title": "Spørgsmål om ClosetCraft — besvaret",
-      "intro": "Lige ud ad landevejen-svar om privatliv, baggrundsfjernelse og priser.",
-      "items": [
-        {
-          "q": "Bliver billederne af mit tøj uploadet til en server?",
-          "a": "Nej. Baggrundsfjernelse kører direkte på din iPhone med Apple Vision. Dine billeder og outfitplaner bliver på din enhed og rører aldrig vores servere."
-        },
-        {
-          "q": "Hvor god er den gratis baggrundsfjernelse?",
-          "a": "Den bruger den indbyggede motivisolering i iOS, så trøjer, skjorter, sko og tasker fritlægges rent på cirka et sekund uden cloud-credits eller vandmærker. Du kan altid beholde originalbilledet, hvis du foretrækker det."
-        },
-        {
-          "q": "Hvad er inkluderet i gratisversionen i forhold til Pro?",
-          "a": "Gratisversionen giver dig op til 60 stykker tøj, 25 gemte outfits, ubegrænset baggrundsfjernelse på enheden, brugskalender og CSV-eksport. ClosetCraft Pro ($19.99 én gang eller $9.99/år) låser op for ubegrænsede tøjdele og outfits, rejsepakkelister, fuld indsigt i pris pr. brug, widgets og JSON-backup."
-        },
-        {
-          "q": "Kan jeg tilføje tasker, sko og accessories?",
-          "a": "Ja. Accessories har 8 dedikerede typer (tasker, smykker, hatte, bælter, strømper, briller, tørklæder og andet), og du kan vælge til eller fra, om accessories skal tages med i outfitforslag."
-        },
-        {
-          "q": "Er der et socialt feed eller en markedsplads med influencere?",
-          "a": "Nej. ClosetCraft har ingen offentlige profiler, ingen følgere og ingen sponsorerede tøjlinks. Appen er bygget udelukkende som et privat værktøj til din egen garderobe."
-        }
-      ]
-    },
-    "cta": {
-      "title": "Bliv glad for din garderobe igen",
-      "body": "Gratis op til 60 stykker tøj med ubegrænset lokal baggrundsfjernelse. Opgrader én gang for $19.99, når som helst.",
-      "secondaryLabel": "Se priser"
-    },
-    "schemaDescription": "Privat digital garderobe og outfitplanlægger med gratis lokal baggrundsfjernelse til iPhone."
-  },
-  "kanso": {
-    "seo": {
-      "title": "Sporing af abonnementer og prøveperioder uden banklogin | Kanso",
+      "title": "Sporing af abonnementer og prøveperioder uden banklogin | SubWard",
       "description": "Hold styr på alle abonnementer og gratis prøveperioder på én rolig skærm. Få besked før en prøveperiode opkræver dig, lokal kvitteringsscanning og 1-tryks opsigelsesguides. Uden banklogin, betal én gang."
     },
     "hero": {
       "title": "Overblik over abonnementer og prøveperioder — uden banklogin",
       "subtitle": "Alle abonnementer og gratis prøveperioder på én rolig skærm. Få besked før prøveperioder overgår til betaling, og opsig med ét tryk.",
-      "trust": ["Intet banklogin", "Gratis op til 5 aktive", "Pro koster $14.99 én gang"]
+      "trust": [
+        "Intet banklogin",
+        "Gratis op til 5 aktive",
+        "Pro koster $14.99 én gang"
+      ]
     },
     "pain": {
-      "eyebrow": "Hvorfor Kanso",
+      "eyebrow": "Hvorfor SubWard",
       "title": "Gratis prøveperioder er designet til at blive glemt",
-      "intro": "At fange bare én glemt årlig prøveperiode betaler for Kanso mange gange igen.",
-      "fixLabel": "Med Kanso",
+      "intro": "At fange bare én glemt årlig prøveperiode betaler for SubWard mange gange igen.",
+      "fixLabel": "Med SubWard",
       "items": [
         {
           "pain": "Du starter en 7-dages prøveperiode, glemmer at opsige 24 timer før og bliver trukket for et helt år.",
@@ -427,8 +290,8 @@
         {
           "eyebrow": "Hurtig indtastning",
           "tag": "",
-          "title": "55+ tjenesteskabeloner og lokal scanning",
-          "body": "Vælg blandt populære globale og regionale tjenester — eller tag et billede af en kvittering eller et App Store-skærmbillede. Kanso aflæser pris, interval og fornyelsesdato lokalt på din iPhone.",
+          "title": "60+ tjenesteskabeloner og lokal scanning",
+          "body": "Vælg blandt populære globale og regionale tjenester — eller tag et billede af en kvittering eller et App Store-skærmbillede. SubWard aflæser pris, interval og fornyelsesdato lokalt på din iPhone.",
           "points": [
             "Forudfyldte opsigelseslinks og ikoner",
             "Apple Vision OCR kører 100 % offline",
@@ -476,22 +339,40 @@
           "points": [
             "Små og mellemstore Hjemmeskærm-widgets",
             "Nedtællingsmåler på Låseskærmen",
-            "20+ valutaer understøttet"
+            "30+ valutaer understøttet"
           ]
         }
       ]
     },
     "screenshots": {
       "eyebrow": "Skærmbilleder",
-      "title": "Et nærmere kig på Kanso",
+      "title": "Et nærmere kig på SubWard",
       "intro": "Rolige tal, tydelige prøveadvarsler og intet rod.",
       "items": [
-        { "title": "Radar", "caption": "Månedligt forbrug, hastende prøveperioder og kommende trækninger." },
-        { "title": "Kvitteringsscanning", "caption": "Hent priser og datoer direkte fra skærmbilleder." },
-        { "title": "Opsigelsesguide", "caption": "Trin-for-trin-vejledning med direkte link." },
-        { "title": "Kalender", "caption": "Opdag dyre betalingsuger, før de rammer." },
-        { "title": "Indsigt", "caption": "Kategorifordeling og besparelser på opsagte prøveperioder." },
-        { "title": "Widgets", "caption": "Nedtællinger på din Hjemme- og Låseskærm." }
+        {
+          "title": "Radar",
+          "caption": "Månedligt forbrug, hastende prøveperioder og kommende trækninger."
+        },
+        {
+          "title": "Kvitteringsscanning",
+          "caption": "Hent priser og datoer direkte fra skærmbilleder."
+        },
+        {
+          "title": "Opsigelsesguide",
+          "caption": "Trin-for-trin-vejledning med direkte link."
+        },
+        {
+          "title": "Kalender",
+          "caption": "Opdag dyre betalingsuger, før de rammer."
+        },
+        {
+          "title": "Indsigt",
+          "caption": "Kategorifordeling og besparelser på opsagte prøveperioder."
+        },
+        {
+          "title": "Widgets",
+          "caption": "Nedtællinger på din Hjemme- og Låseskærm."
+        }
       ]
     },
     "pricing": {
@@ -513,7 +394,7 @@
             "Opsagte poster tæller ikke med i dine 5 pladser",
             "Fuld 3-trins prøvevarsling (3 d, 24 t, 2 t)",
             "Alle verificerede 1-tryks opsigelsesguides",
-            "20+ valutaer og CSV-eksport"
+            "30+ valutaer og CSV-eksport"
           ]
         },
         {
@@ -523,7 +404,7 @@
           "description": "Til at holde styr på hver eneste tjeneste, kvittering og valuta uden grænser.",
           "featuresLabel": "Alt i Gratis, plus:",
           "tag": "Livstid",
-          "ctaNote": "Eller $7.99/år, hvis du foretrækker det. Family Sharing er inkluderet i Livstid.",
+          "ctaNote": "Eller $10.00/år, hvis du foretrækker det. Family Sharing er inkluderet i Livstid.",
           "features": [
             "Ubegrænsede abonnementer og gratis prøveperioder",
             "Ubegrænsede lokale scanninger af kvitteringer og skærmbilleder",
@@ -536,42 +417,72 @@
     },
     "compare": {
       "eyebrow": "Sammenlign",
-      "title": "Kanso vs. bankkoblede abonnementsapps",
-      "intro": "Sådan klarer Kanso sig i forhold til Rocket Money og manuelle trackere som Bobby.",
-      "caption": "Kanso sammenlignet med bankkoblede og manuelle abonnementsapps",
+      "title": "SubWard vs. bankkoblede abonnementsapps",
+      "intro": "Sådan klarer SubWard sig i forhold til Rocket Money og manuelle trackere som Bobby.",
+      "caption": "SubWard sammenlignet med bankkoblede og manuelle abonnementsapps",
       "linkLabel": "Læs hele sammenligningen",
-      "columnNames": ["Kanso", "Bankkoblede apps"],
-      "columnNotes": ["", "f.eks. Rocket Money"],
+      "columnNames": [
+        "SubWard",
+        "Bankkoblede apps"
+      ],
+      "columnNotes": [
+        "",
+        "f.eks. Rocket Money"
+      ],
       "rows": [
-        { "label": "Banklogin påkrævet", "cells": ["Spørger aldrig om det", "Kernen i, hvordan de virker"] },
-        { "label": "Påmindelser om prøveperioder", "cells": ["3 d, 24 t og 2 t før frist", "Oftest først efter trækning"] },
-        { "label": "Konto påkrævet", "cells": ["Ingen konto", "Påkrævet"] },
-        { "label": "Pris", "cells": ["Gratis, eller $14.99 én gang", "Månedligt abonnement"] }
+        {
+          "label": "Banklogin påkrævet",
+          "cells": [
+            "Spørger aldrig om det",
+            "Kernen i, hvordan de virker"
+          ]
+        },
+        {
+          "label": "Påmindelser om prøveperioder",
+          "cells": [
+            "3 d, 24 t og 2 t før frist",
+            "Oftest først efter trækning"
+          ]
+        },
+        {
+          "label": "Konto påkrævet",
+          "cells": [
+            "Ingen konto",
+            "Påkrævet"
+          ]
+        },
+        {
+          "label": "Pris",
+          "cells": [
+            "Gratis, eller $14.99 én gang",
+            "Månedligt abonnement"
+          ]
+        }
       ]
     },
     "faq": {
-      "title": "Spørgsmål om Kanso — besvaret",
+      "title": "Spørgsmål om SubWard — besvaret",
       "intro": "Ærlige svar om privatliv, prøvepåmindelser og opsigelse.",
       "items": [
         {
-          "q": "Kobler Kanso sig på min bankkonto?",
-          "a": "Nej. Kanso beder aldrig om banklogin, kortnumre eller Plaid-adgang. Du tilføjer abonnementer på få sekunder fra det indbyggede katalog eller ved at scanne et skærmbillede af en kvittering på din iPhone."
+          "q": "Kobler SubWard sig på min bankkonto?",
+          "a": "Nej. SubWard beder aldrig om banklogin, kortnumre eller Plaid-adgang. Du tilføjer abonnementer på få sekunder fra det indbyggede katalog eller ved at scanne et skærmbillede af en kvittering på din iPhone."
         },
         {
           "q": "Hvordan virker påmindelser om gratis prøveperioder?",
-          "a": "Apple og de fleste tjenester kræver, at du opsiger mindst 24 timer før en prøveperiode slutter. Kanso planlægger lokale notifikationer 3 dage, 24 timer og 2 timer før fristen, så du har god tid til at beslutte dig."
+          "a": "Apple og de fleste tjenester kræver, at du opsiger mindst 24 timer før en prøveperiode slutter. SubWard planlægger lokale notifikationer 3 dage, 24 timer og 2 timer før fristen, så du har god tid til at beslutte dig."
         },
         {
-          "q": "Kan Kanso opsige abonnementer automatisk for mig?",
-          "a": "Nej — og ingen privat app uden dit Apple ID eller bankkodeord kan reelt opsige på dine vegne. I stedet giver Kanso dig en verificeret 1-tryks opsigelsesguide, der åbner Apple Abonnementer eller tjenestens opsigelsesside direkte."
+          "q": "Kan SubWard opsige abonnementer automatisk for mig?",
+          "a": "Nej — og ingen privat app uden dit Apple ID eller bankkodeord kan reelt opsige på dine vegne. I stedet giver SubWard dig en verificeret 1-tryks opsigelsesguide, der åbner Apple Abonnementer eller tjenestens opsigelsesside direkte."
         },
         {
           "q": "Hvad er inkluderet i Gratis sammenlignet med Pro?",
-          "a": "Gratisversionen dækker op til 5 aktive abonnementer eller gratis prøveperioder (opsagte poster tæller ikke med i grænsen), fulde 3-trins prøvepåmindelser, alle opsigelsesguides og CSV-eksport. Pro ($14.99 én gang eller $7.99/år) låser op for ubegrænsede poster, ubegrænsede kvitteringsscanninger, widgets, fuld indsigt og JSON-backup."
+          "a": "Gratisversionen dækker op til 5 aktive abonnementer eller gratis prøveperioder (opsagte poster tæller ikke med i grænsen), fulde 3-trins prøvepåmindelser, alle opsigelsesguides og CSV-eksport. Pro ($14.99 én gang eller $10.00/år) låser op for ubegrænsede poster, ubegrænsede kvitteringsscanninger, widgets, fuld indsigt og JSON-backup."
         },
         {
-          "q": "Hvilke valutaer understøtter Kanso?",
-          "a": "Kanso understøtter over 20 valutaer inklusive USD, EUR, GBP, JPY, KRW og VND og omregner automatisk totaler til din valgte basisvaluta."
+          "q": "Hvilke valutaer understøtter SubWard?",
+          "a": "SubWard understøtter over 20 valutaer inklusive USD, EUR, GBP, JPY, KRW og VND og omregner automatisk totaler til din valgte basisvaluta."
         }
       ]
     },
@@ -581,5 +492,250 @@
       "secondaryLabel": "Se priser"
     },
     "schemaDescription": "Privat sporing af abonnementer og gratis prøveperioder til iPhone uden banklogin og med engangsbetalt Pro."
+  },
+  "stillhum": {
+    "seo": {
+      "title": "StillHum: Offline White Noise & Sleep Mixer",
+      "description": "Blend 25 offline sleep sounds (6 procedural DSP + 19 stereo recordings) on iPhone. Zero ads, 3-band EQ, smooth fade sleep timer, and $14.99 Lifetime Pro."
+    },
+    "hero": {
+      "title": "StillHum: Offline White Noise & Sleep Soundscape Mixer",
+      "subtitle": "Combine 6 pure procedural noise generators and 19 bundled stereo field recordings. Zero mid-night ads, zero streaming, and a pay-once Lifetime option.",
+      "trust": [
+        "25 offline sounds",
+        "9 core sounds at $0",
+        "Lifetime Pro $14.99"
+      ]
+    },
+    "pain": {
+      "eyebrow": "Why StillHum",
+      "title": "Sleep apps should never wake you up",
+      "intro": "Built from real listener frustrations with ad-filled and subscription-locked white noise apps.",
+      "fixLabel": "With StillHum",
+      "items": [
+        {
+          "pain": "Ad-supported sleep apps blast loud pop-ups or stop playing when your screen locks.",
+          "fix": "Zero ads in every tier, native background audio, and smooth S-curve fade sleep timers."
+        },
+        {
+          "pain": "Short looped recordings click or repeat every 10 seconds, keeping light sleepers awake.",
+          "fix": "Real-time procedural DSP synthesis plus 100ms equal-power stereo crossfade buffers."
+        },
+        {
+          "pain": "Big sleep apps demand $50–$70/year subscriptions and an internet connection just to play rain.",
+          "fix": "100% offline on flights. Start with 9 core sounds at $0, or own all 25 sounds forever for $14.99."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "25 hybrid sounds tuned for uninterrupted rest",
+      "intro": "Real-time DSP math meets curated field acoustics, all inside one calm nocturnal studio.",
+      "items": [
+        {
+          "eyebrow": "Hybrid engine",
+          "tag": "",
+          "title": "6 procedural DSP + 19 bundled stereo recordings",
+          "body": "Synthesize pure White, Voss-McCartney Pink, Brown, Green, Box Fan, and Womb & Heartbeat audio in real time — or layer 19 bundled CC0/Public Domain field recordings completely offline.",
+          "points": [
+            "9 core sounds unlocked at $0 forever",
+            "15-second live Pro previews directly inside your mix",
+            "Works in Airplane Mode with zero downloads"
+          ]
+        },
+        {
+          "eyebrow": "Multi-layer mixer",
+          "tag": "Pro",
+          "title": "Blend up to 6 simultaneous channels",
+          "body": "Combine soft pink noise with distant rain on a roof and a quiet box fan. Save unlimited custom mixes for bedtime, deep focus, travel, or baby naps.",
+          "points": [
+            "Independent volume sliders per layer",
+            "4 single-layer presets included at $0",
+            "12 curated presets including Baby Nursery & Tinnitus Relief"
+          ]
+        },
+        {
+          "eyebrow": "Acoustic shaping",
+          "tag": "Pro",
+          "title": "Per-channel 3-band RBJ Biquad EQ",
+          "body": "Roll off harsh high frequencies or boost warm lows on every individual layer so your soundscape fits your ears and speaker.",
+          "points": [
+            "Low, Mid, and High tone sculpting per channel",
+            "Ideal for sensitive ears and tinnitus masking",
+            "Zero latency native Apple AVAudioEngine processing"
+          ]
+        },
+        {
+          "eyebrow": "Sleep reliability",
+          "tag": "",
+          "title": "Smooth fade timers & interruption safety",
+          "body": "Drift off with gentle S-curve or linear fade-in and fade-out envelopes. StillHum recovers automatically after phone calls and pauses safely if headphones unplug.",
+          "points": [
+            "Full sleep timer & fade curves included at $0",
+            "Lock Screen Now Playing & remote controls",
+            "Sleep session history log on-device"
+          ]
+        },
+        {
+          "eyebrow": "Quick access",
+          "tag": "Pro",
+          "title": "Home & Lock Screen Widgets + open backups",
+          "body": "Launch your favorite bedtime mix from your Home or Lock Screen in one tap, and back up your custom mixes anytime via portable JSON/CSV.",
+          "points": [
+            "Small & Medium Home widgets",
+            "Lock Screen circular & rectangular controls",
+            "Available in 23 languages with zero account required"
+          ]
+        }
+      ]
+    },
+    "screenshots": {
+      "eyebrow": "Screenshots",
+      "title": "Inside StillHum",
+      "intro": "Dark, eye-friendly screens designed for bedside use without glare.",
+      "items": [
+        {
+          "title": "Mixer",
+          "caption": "Layer up to 6 sounds with live waveform feedback."
+        },
+        {
+          "title": "25 Sounds",
+          "caption": "6 pure DSP generators and 19 offline field recordings."
+        },
+        {
+          "title": "3-Band EQ",
+          "caption": "Warm up harsh hiss per channel in real time."
+        },
+        {
+          "title": "Sleep Timer",
+          "caption": "Smooth S-curve fade-out and call recovery."
+        },
+        {
+          "title": "Presets",
+          "caption": "12 presets for deep sleep, focus, baby, and tinnitus."
+        },
+        {
+          "title": "Widgets",
+          "caption": "Start your bedtime mix from the Lock Screen."
+        }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "Calm sleep without a $70/year subscription",
+      "intro": "Start with 9 core sounds and smooth sleep timers at $0. Unlock everything once for $14.99.",
+      "note": "StillHum Pro Lifetime is a single in-app purchase with Family Sharing. Every sound works 100% offline forever.",
+      "plans": [
+        {
+          "name": "Starter",
+          "price": "$0",
+          "cadence": "forever",
+          "description": "Everything you need for calm, ad-free nightly sleep.",
+          "featuresLabel": "",
+          "tag": "",
+          "ctaNote": "Open and press play — no sign-up required.",
+          "features": [
+            "9 core sounds (White, Pink, Brown, Rain, Fan & more)",
+            "15-second live previews of all Pro sounds",
+            "4 built-in presets & smooth fade-in/fade-out sleep timer",
+            "100% offline background audio playback",
+            "Zero ads, zero accounts, zero tracking"
+          ]
+        },
+        {
+          "name": "StillHum Pro",
+          "price": "$14.99",
+          "cadence": "one time, lifetime",
+          "description": "The complete 25-sound offline studio you own for good.",
+          "featuresLabel": "Everything in Starter, plus:",
+          "tag": "Lifetime",
+          "ctaNote": "Or $8.99/year (with 7-day free trial). Family Sharing included on Lifetime.",
+          "features": [
+            "All 25 sounds (6 pure DSP + 19 CC0 field recordings)",
+            "Mix up to 6 simultaneous channels",
+            "Per-channel 3-band RBJ Biquad Tone EQ",
+            "All 12 presets (Baby Nursery & Tinnitus Relief) & unlimited mixes",
+            "JSON/CSV backup & Home/Lock Screen Widgets"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Compare",
+      "title": "StillHum vs subscription sleep apps",
+      "intro": "Why we skipped accounts, streaming DRM, mid-night ads, and $70/year renewals.",
+      "caption": "StillHum compared with typical subscription and ad-supported white noise apps",
+      "linkLabel": "Read the full comparison",
+      "columnNames": [
+        "StillHum",
+        "Subscription sleep apps"
+      ],
+      "columnNotes": [
+        "",
+        "e.g. Calm, BetterSleep"
+      ],
+      "rows": [
+        {
+          "label": "Works 100% offline",
+          "cells": [
+            "All 25 sounds bundled",
+            "Requires downloads or login"
+          ]
+        },
+        {
+          "label": "Ads or audio interruptions",
+          "cells": [
+            "None, ever",
+            "Ads in free tiers / upsells"
+          ]
+        },
+        {
+          "label": "Account required",
+          "cells": [
+            "No account",
+            "Usually required"
+          ]
+        },
+        {
+          "label": "Price",
+          "cells": [
+            "$0 starter, $14.99 once ($8.99/yr)",
+            "$40–$70 per year"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "title": "StillHum questions, answered",
+      "intro": "Straight answers about offline audio, DSP synthesis, and pricing.",
+      "items": [
+        {
+          "q": "Does StillHum work 100% offline on flights?",
+          "a": "Yes. All 25 sounds — 6 real-time procedural DSP generators and 19 bundled stereo field recordings — live directly inside the app with zero streaming, zero cloud license checks, and zero accounts."
+        },
+        {
+          "q": "Will StillHum ever play mid-night ads or audio interruptions?",
+          "a": "Never. StillHum has zero ads in both the Starter and Pro versions, and handles background playback, phone-call recovery, and headphone-unplug safety pause cleanly."
+        },
+        {
+          "q": "What is included in Starter vs StillHum Pro?",
+          "a": "Starter ($0 forever) includes 9 core sounds, 15-second live Pro previews, 4 built-in presets, and smooth sleep timers. StillHum Pro ($14.99 Lifetime with Family Sharing, or $8.99/year with 7-day trial) unlocks all 25 sounds, 6-channel mixing, 3-band EQ, all 12 presets, unlimited custom mixes, backup, and Widgets."
+        },
+        {
+          "q": "Are there audible loop seams in the rain or ocean tracks?",
+          "a": "No. Procedural sounds are synthesized continuously in real time via AVAudioSourceNode, and all 19 CC0/Public Domain field recordings use 100ms equal-power stereo crossfade buffers."
+        },
+        {
+          "q": "Does StillHum collect audio, microphone, or personal data?",
+          "a": "No. StillHum requests zero microphone, camera, or location permissions and runs with zero third-party analytics SDKs."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Sleep through the night with zero ads",
+      "body": "Start with 9 offline sounds at $0, audition Pro sounds live for 15 seconds, or unlock all 25 sounds once for $14.99.",
+      "secondaryLabel": "See pricing"
+    },
+    "schemaDescription": "100% offline hybrid white noise and sleep soundscape mixer for iPhone with 25 sounds, 3-band EQ, and pay-once Lifetime Pro."
   }
 }

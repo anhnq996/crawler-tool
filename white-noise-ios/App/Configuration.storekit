@@ -10,7 +10,7 @@
       "internalID" : "WNL00001",
       "localizations" : [
         {
-          "description" : "Unlock all 9 procedural sounds, 6-layer soundscape mixing, per-channel 3-band biquad EQ, Baby & Tinnitus presets, unlimited custom mixes, and Home & Lock Screen Widgets forever.",
+          "description" : "Unlock all 25 sounds (19 real field recordings + 6 pure DSP), 6-layer mixing, per-channel 3-band EQ, Baby & Tinnitus presets, unlimited custom mixes, backup, and Widgets forever.",
           "displayName" : "StillHum Pro Lifetime",
           "locale" : "en_US"
         }
@@ -80,7 +80,7 @@
       "localizations" : [
         {
           "customAppName" : "StillHum",
-          "description" : "6-layer soundscape mixing, biquad tone EQ, Baby & Tinnitus presets, unlimited custom mixes, and Widgets.",
+          "description" : "All 25 sounds, 6-layer soundscape mixing, 3-band EQ, Baby & Tinnitus presets, unlimited custom mixes, backup & Widgets.",
           "displayName" : "Pro",
           "locale" : "en_US"
         }
@@ -94,14 +94,19 @@
           "codeOffers" : [
 
           ],
-          "displayPrice" : "9.99",
+          "displayPrice" : "8.99",
           "familyShareable" : true,
           "groupNumber" : 1,
           "internalID" : "WNL00002",
-          "introductoryOffer" : null,
+          "introductoryOffer" : {
+            "internalID" : "WNL00003",
+            "numberOfPeriods" : 1,
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
           "localizations" : [
             {
-              "description" : "Full access to StillHum Pro billed annually.",
+              "description" : "7-day free trial, then full access to all 25 StillHum sounds, 6-layer mixing, EQ, and Widgets billed annually.",
               "displayName" : "StillHum Pro Annual",
               "locale" : "en_US"
             }

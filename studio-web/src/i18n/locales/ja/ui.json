@@ -2,7 +2,7 @@
   "meta": {
     "defaultTitle": "HelpfulBench — 買い切りで使える、穏やかでプライベートなiOSアプリ",
     "titleTemplate": "%s | HelpfulBench",
-    "description": "HelpfulBenchは、PulseLog、ClosetCraft、Kansoなど、穏やかでプライバシーを重視したiPhoneアプリを開発しています。広告なし、アカウント登録不要、データは端末内に保存、買い切りでご利用いただけます。"
+    "description": "HelpfulBenchは、PulseLog、StillHum、SubWardなど、穏やかでプライバシーを重視したiPhoneアプリを開発しています。広告なし、アカウント登録不要、データは端末内に保存、買い切りでご利用いただけます。"
   },
   "nav": {
     "apps": "アプリ",
@@ -104,10 +104,9 @@
     "accentLabel": "アクセント {accent}",
     "categoryLabels": {
       "Health": "ヘルスケア",
-      "Lifestyle": "ライフスタイル",
       "Finance": "ファイナンス",
       "Money": "お金",
-      "Style": "スタイル"
+      "Sleep": "睡眠"
     }
   },
   "footer": {
@@ -121,9 +120,9 @@
     "allTools": "すべてのツール",
     "allComparisons": "すべての比較",
     "compareLinks": {
-      "kanso": "Bobby・Rocket Moneyの代替アプリ",
+      "subward": "Bobby・Rocket Moneyの代替アプリ",
       "pulselog": "PulseLog vs クラウド型血圧アプリ",
-      "closetcraft": "ClosetCraft vs サブスク型クローゼットアプリ"
+      "stillhum": "StillHum vs. subscription white noise apps"
     },
     "copyright": "© 2026 HelpfulBench. 独立系・自己資金スタジオ。",
     "noTrackers": "当サイトはトラッカーやサードパーティCookieを一切使用しません。"
@@ -153,18 +152,18 @@
       "tagline": "数秒で血圧を記録し、医師が見やすい推移グラフを作成します。",
       "description": "測定値を記録し、メモを添えて、診察時にそのまま渡せるきれいなPDFに出力できます。データはすべてiPhone内に保存され、サーバーには一切送信されません。"
     },
-    "closetcraft": {
-      "category": "ライフスタイル",
-      "short": "デジタルクローゼット＆コーデ管理",
-      "tagline": "手持ちの服を、本当に着たくなるコーディネートに。",
-      "description": "持っている服を整理し、組み合わせを考え、忘れていた一着を再発見できます。あなたのクローゼットは完全にプライベートです。"
-    },
-    "kanso": {
+    "subward": {
       "category": "ファイナンス",
       "short": "サブスク＆無料トライアル管理",
       "tagline": "すべての更新日と無料トライアルを、課金される前にしっかり把握。",
       "description": "手動でサブスクを追加し、更新前にリマインダーを受け取り、解約によっていくら節約できたかを確認できます。銀行ログインは一切不要です。",
       "highlightLabel": "節約額を記録"
+    },
+    "stillhum": {
+      "category": "ヘルスケア",
+      "short": "プロシージャルホワイトノイズ＆睡眠サウンド",
+      "tagline": "権限要求ゼロで、途切れのない睡眠サウンドスケープをリアルタイムに端末内で合成します。",
+      "description": "ホワイト・ピンク・ブラウン・グリーンノイズや雨・波・扇風機の生成音をRAM上でミックスし、滑らかなフェードアウト付きスリープタイマーで再生できます。"
     }
   },
   "toolsMeta": {
@@ -180,15 +179,15 @@
       "title": "無料トライアル終了日計算機",
       "body": "有料プランへ移行する正確な日付と、安全な解約期限を算出します。"
     },
-    "cost-per-wear-calculator": {
-      "title": "1回あたり着用コスト計算機",
-      "body": "どの服がクローゼットの中で元を取れているか計算します。"
+    "white-noise-mixer": {
+      "title": "White, pink & brown noise generator",
+      "body": "Compare real-time procedural noise colors in your browser with a sleep fade timer."
     }
   },
   "home": {
     "seo": {
       "title": "HelpfulBench: 買い切りで使える、穏やかでプライベートなiOSアプリ",
-      "description": "HelpfulBenchは、PulseLog、ClosetCraft、Kansoなど、穏やかでプライバシーを重視したiPhoneアプリを開発しています。広告なし、アカウント不要、データは端末内保存、買い切り価格。"
+      "description": "HelpfulBenchは、PulseLog、StillHum、SubWardなど、穏やかでプライバシーを重視したiPhoneアプリを開発しています。広告なし、アカウント不要、データは端末内保存、買い切り価格。"
     },
     "heroBadge": "独立系iOSアプリスタジオ",
     "heroTitle": "あなたを尊重する、穏やかでプライベートなアプリ",
@@ -209,17 +208,29 @@
         {
           "title": "設計段階からのプライバシー保護",
           "body": "記録はすべてあなたのiPhone内に保存されます。アカウント作成は不要で、私たちのサーバーがあなたのデータを見ることは一度もありません。",
-          "points": ["サインアップ・メール登録不要", "解析ツール・トラッカーなし", "Face IDロックに対応（任意）"]
+          "points": [
+            "サインアップ・メール登録不要",
+            "解析ツール・トラッカーなし",
+            "Face IDロックに対応（任意）"
+          ]
         },
         {
           "title": "安心の買い切り",
           "body": "App Storeでの誠実なワンプライス。今後のアップデートもすべて含まれ、無料版で試してから永久版Proを選べます。",
-          "points": ["Family Sharing対応", "ずっと無料のアップデート", "強制的なサブスクなし"]
+          "points": [
+            "Family Sharing対応",
+            "ずっと無料のアップデート",
+            "強制的なサブスクなし"
+          ]
         },
         {
           "title": "実際の困りごとから開発",
           "body": "どのアプリも、何千件ものユーザーレビューで見つかった日常の小さなストレスを解消することに特化して設計されています。",
-          "points": ["数秒で記録完了", "完全オフラインで動作", "いつでもデータをエクスポート"]
+          "points": [
+            "数秒で記録完了",
+            "完全オフラインで動作",
+            "いつでもデータをエクスポート"
+          ]
         }
       ]
     },
@@ -237,8 +248,8 @@
   },
   "appsPage": {
     "seo": {
-      "title": "iPhoneアプリ一覧 — PulseLog・ClosetCraft・Kanso",
-      "description": "HelpfulBenchによる穏やかでプライベートなiPhoneアプリ一覧：血圧記録のPulseLog、デジタルクローゼットのClosetCraft、サブスク管理のKanso。"
+      "title": "iPhoneアプリ一覧 — PulseLog・StillHum・SubWard",
+      "description": "HelpfulBenchによる穏やかでプライベートなiPhoneアプリ一覧：血圧記録のPulseLog、デジタルクローゼットのStillHum、サブスク管理のSubWard。"
     },
     "eyebrow": "iPhoneアプリ",
     "title": "広告もアカウントもなしで使える、3つの専用アプリ",
@@ -257,7 +268,11 @@
     "eyebrow": "無料ツール",
     "title": "ブラウザですぐに使える便利な計算ツール",
     "intro": "登録もメールアドレスの入力も不要。入力した内容が保存されたり、サーバーに送信されたりすることは一切ありません。",
-    "badges": ["完全無料", "登録不要", "ブラウザ内でオフライン動作"],
+    "badges": [
+      "完全無料",
+      "登録不要",
+      "ブラウザ内でオフライン動作"
+    ],
     "ctaTitle": "これらのツールをポケットに入れて持ち歩きませんか？",
     "ctaBody": "iPhoneアプリなら、リマインダーやオフライン記録、きれいなエクスポート機能が、広告なし・アカウントなしで使えます。",
     "ctaSecondary": "すべてのアプリを見る"
@@ -265,7 +280,7 @@
   "comparePage": {
     "seo": {
       "title": "アプリ比較ガイド — アフィリエイト目的ではない正直な比較",
-      "description": "PulseLog、ClosetCraft、Kansoを、クラウド型健康アプリ、サブスク型クローゼット、銀行連携トラッカーと項目別に比較しました。"
+      "description": "PulseLog、StillHum、SubWardを、クラウド型健康アプリ、サブスク型クローゼット、銀行連携トラッカーと項目別に比較しました。"
     },
     "eyebrow": "比較",
     "title": "他社アプリが合うケースも含めた、正直な比較",
@@ -348,10 +363,10 @@
     },
     "eyebrow": "プレスキット",
     "title": "プレス・メディア向け資料",
-    "introPrefix": "PulseLog、ClosetCraft、Kansoのご紹介・レビューに必要な情報をまとめています。App Storeプロモコードやスクリーンショットが必要な場合は、",
+    "introPrefix": "PulseLog、StillHum、SubWardのご紹介・レビューに必要な情報をまとめています。App Storeプロモコードやスクリーンショットが必要な場合は、",
     "introSuffix": "までメールにてご連絡ください。",
     "boilerplateTitle": "スタジオ紹介文（定型文）",
-    "boilerplateBody": "HelpfulBenchは、広告ゼロ・アカウント登録不要・100%端末内データ保存を徹底し、穏やかな日常ユーティリティを開発する独立系・自己資金のiOSアプリスタジオです。ラインナップはPulseLog（血圧記録ノート）、ClosetCraft（プライベートなデジタルクローゼット＆コーデ管理）、Kanso（サブスク＆無料トライアル管理）の3つ。各アプリとも実用的な無料枠に加え、Family Sharing対応の買い切り型永久版Proを提供しています。",
+    "boilerplateBody": "HelpfulBenchは、広告ゼロ・アカウント登録不要・100%端末内データ保存を徹底し、穏やかな日常ユーティリティを開発する独立系・自己資金のiOSアプリスタジオです。ラインナップはPulseLog（血圧記録ノート）、StillHum（プライベートなデジタルクローゼット＆コーデ管理）、SubWard（サブスク＆無料トライアル管理）の3つ。各アプリとも実用的な無料枠に加え、Family Sharing対応の買い切り型永久版Proを提供しています。",
     "factsTitle": "アプリ基本情報シート",
     "tableHeaders": {
       "app": "アプリ",
@@ -373,7 +388,11 @@
     "eyebrow": "プライバシー",
     "title": "HelpfulBench プライバシーポリシー",
     "intro": "私たちのビジネスモデルはシンプルです。個人データや広告表示ではなく、実直なiOSアプリそのものを販売しています。",
-    "badges": ["広告SDK不使用", "当サイトでの追跡Cookieなし", "アプリ内の記録はiPhone内に保存"],
+    "badges": [
+      "広告SDK不使用",
+      "当サイトでの追跡Cookieなし",
+      "アプリ内の記録はiPhone内に保存"
+    ],
     "sections": [
       {
         "title": "当ウェブサイトとブラウザツールについて",
@@ -399,11 +418,36 @@
   "toolWidgets": {
     "bloodPressure": {
       "cats": {
-        "normal": { "label": "正常", "sys": "120未満", "join": "かつ", "dia": "80未満" },
-        "elevated": { "label": "血圧上昇", "sys": "120–129", "join": "かつ", "dia": "80未満" },
-        "stage1": { "label": "高血圧（ステージ1）", "sys": "130–139", "join": "または", "dia": "80–89" },
-        "stage2": { "label": "高血圧（ステージ2）", "sys": "140以上", "join": "または", "dia": "90以上" },
-        "crisis": { "label": "重度（緊急域）", "sys": "180超", "join": "および／または", "dia": "120超" }
+        "normal": {
+          "label": "正常",
+          "sys": "120未満",
+          "join": "かつ",
+          "dia": "80未満"
+        },
+        "elevated": {
+          "label": "血圧上昇",
+          "sys": "120–129",
+          "join": "かつ",
+          "dia": "80未満"
+        },
+        "stage1": {
+          "label": "高血圧（ステージ1）",
+          "sys": "130–139",
+          "join": "または",
+          "dia": "80–89"
+        },
+        "stage2": {
+          "label": "高血圧（ステージ2）",
+          "sys": "140以上",
+          "join": "または",
+          "dia": "90以上"
+        },
+        "crisis": {
+          "label": "重度（緊急域）",
+          "sys": "180超",
+          "join": "および／または",
+          "dia": "120超"
+        }
       },
       "chartAria": "血圧区分チャート上に {sys}/{dia} mmHg を表示したグラフ",
       "chartAriaDefault": "血圧区分チャート",
@@ -440,8 +484,24 @@
         "quarterly": "3か月ごと",
         "yearly": "毎年"
       },
-      "quickAdd": ["動画配信", "音楽", "クラウド容量", "ニュース", "フィットネス", "VPN", "ゲーム", "ミールキット"],
-      "examples": ["動画配信", "音楽", "クラウド容量", "ニュースアプリ", "フィットネスアプリ", "写真編集"],
+      "quickAdd": [
+        "動画配信",
+        "音楽",
+        "クラウド容量",
+        "ニュース",
+        "フィットネス",
+        "VPN",
+        "ゲーム",
+        "ミールキット"
+      ],
+      "examples": [
+        "動画配信",
+        "音楽",
+        "クラウド容量",
+        "ニュースアプリ",
+        "フィットネスアプリ",
+        "写真編集"
+      ],
       "colService": "サービス",
       "colPrice": "料金",
       "colBilled": "請求サイクル",
@@ -537,44 +597,6 @@
       "insightIphoneKeep": "iPhoneでは、無料トライアルをすぐに解約しても終了日まではそのまま使い続けられるのが一般的です。念のため確認画面の表示をご参照ください。",
       "insightAvoidCharge": "{cancelBy} までに解約すれば、{amount} の自動請求を回避できます。",
       "insightEnterPrice": "上にトライアル後の料金を入力すると、解約を忘れた場合にかかる金額を確認できます。"
-    },
-    "costPerWear": {
-      "examples": ["ウールコート", "お出かけ用トップス", "普段履きスニーカー"],
-      "colItem": "アイテム",
-      "colPricePaid": "購入価格",
-      "colWearsMonth": "着用回数 / 月",
-      "colYearsKept": "着用年数",
-      "itemFallback": "アイテム {index}",
-      "itemNameAria": "アイテム{index}の名前",
-      "itemPlaceholder": "例：デニムジャケット",
-      "removeAria": "{name}を削除",
-      "priceAria": "{name}の購入価格",
-      "wearsAria": "{name}の月間着用回数",
-      "yearsAria": "{name}の着用年数",
-      "mobileHint": "価格 ・ 月の着用回数 ・ 着用年数",
-      "addButton": "アイテムを追加",
-      "resetExample": "入力例をリセット",
-      "tip": "ヒント：複数の服を追加して比較できます。行を選択すると結果が表示されます。",
-      "thisItem": "選択中のアイテム",
-      "itemCosts": "{name} の着用コスト",
-      "perWearUnit": "/ 1回",
-      "wearsSummarySingle": "{price} を {years}年間で {wears}回着用",
-      "wearsSummaryPlural": "{price} を {years}年間で {wears}回着用",
-      "comparedLabel": "比較一覧（1回あたりのコストが低い順）",
-      "unnamed": "名称未設定",
-      "emptyLabel": "1回あたりの着用コスト",
-      "emptyHint": "価格と着用頻度を入力してください。",
-      "mobileSummary": "{name}: 1回あたり {cpw}",
-      "mobileItemFallback": "アイテム",
-      "headlineEmpty": "上に服の情報を追加すると、1回あたりの着用コストが計算されます。",
-      "headlineResult": "「{name}」の1回あたりの着用コストは {cpw} です。",
-      "headlineItemFallback": "アイテム",
-      "insightDropBelow1Single": "あと{count}回着ると、1回あたり$1未満になります。",
-      "insightDropBelow1Plural": "あと{count}回着ると、1回あたり$1未満になります。",
-      "insightMatchBest": "{bestName}（1回あたり {bestCpw}）と同じコスパにするには、合計 {need}回着る必要があります。",
-      "insightBestFallback": "最もコスパの良いアイテム",
-      "insightDoubleYears": "{years}年ではなく {yearsDouble}年間大切に着続ければ、1回あたりのコストは半額の {halfCpw} になります。",
-      "insightIgnoreCare": "この計算にはクリーニング代や修繕費は含まれていません。より正確に計算したい場合は購入価格に合算してください。"
     }
   }
 }

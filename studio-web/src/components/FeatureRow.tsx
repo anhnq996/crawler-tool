@@ -17,6 +17,7 @@ type RowProps = {
   accent?: string
   accentSoft?: string
   headingLevel?: 'h2' | 'h3'
+  headingId?: string
 }
 
 /** Split text + visual row. Alternate `reverse` down a page. */
@@ -31,9 +32,16 @@ export default function FeatureRow({
   accent = '#1D4ED8',
   accentSoft = '#E8EEFC',
   headingLevel = 'h2',
+  headingId,
 }: RowProps) {
   const H = headingLevel
   const vars = { '--accent': accent, '--accent-soft': accentSoft } as CSSProperties
+  const resolvedId =
+    headingId ??
+    `feature-${title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')}`
   return (
     <section style={vars} className="mx-auto max-w-[1200px] px-5 py-14 @3xl:px-10 @3xl:py-24">
       <div className="grid items-center gap-10 @3xl:grid-cols-2 @3xl:gap-20">
@@ -44,7 +52,7 @@ export default function FeatureRow({
               {tag && <span className="rounded-full bg-(--accent-soft) px-2 py-0.5 text-[11px] tracking-[0.04em]">{tag}</span>}
             </p>
           )}
-          <H className="mt-3 text-[28px] leading-[1.15] font-semibold tracking-[-0.025em] text-balance text-ink @3xl:text-[40px]">
+          <H id={resolvedId} className="mt-3 text-[28px] leading-[1.15] font-semibold tracking-[-0.025em] text-balance text-ink @3xl:text-[40px]">
             {title}
           </H>
           <p className="mt-4 max-w-[520px] text-[17px] leading-relaxed text-ink-soft @3xl:text-[18px]">{body}</p>
@@ -178,7 +186,7 @@ export function FeatureGrid({ headingLevel = 'h3', items, ui }: { headingLevel?:
             <span className="grid size-11 place-items-center rounded-xl bg-canvas text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:-rotate-3">
               <Icon width={22} height={22} />
             </span>
-            <H className="mt-5 text-[17px] font-semibold tracking-[-0.01em] text-ink">{v.title}</H>
+            <H id={`value-${v.key}`} className="mt-5 text-[17px] font-semibold tracking-[-0.01em] text-ink">{v.title}</H>
             <p className="mt-1.5 text-[15px] leading-relaxed text-ink-muted">{v.body}</p>
           </StaggerItem>
         )

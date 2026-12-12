@@ -42,16 +42,17 @@ final class PresetCatalogAndLocalizationTests: XCTestCase {
         let context = container.mainContext
 
         let firstInsert = PresetCatalogSeeder.seedBuiltInPresetsIfNeeded(into: context, locale: Locale(identifier: "en_US"))
-        XCTAssertEqual(firstInsert, 8)
+        XCTAssertEqual(firstInsert, 12)
 
         let secondInsert = PresetCatalogSeeder.seedBuiltInPresetsIfNeeded(into: context, locale: Locale(identifier: "en_US"))
         XCTAssertEqual(secondInsert, 0)
 
         let mixes = try context.fetch(FetchDescriptor<SavedSoundMix>())
-        XCTAssertEqual(mixes.count, 8)
+        XCTAssertEqual(mixes.count, 12)
+        XCTAssertEqual(mixes.filter { !$0.isProOnly && $0.layerCount == 1 }.count, 4)
+        XCTAssertEqual(mixes.filter(\.isProOnly).count, 8)
         XCTAssertTrue(mixes.contains(where: { $0.category == .baby && $0.isProOnly }))
         XCTAssertTrue(mixes.contains(where: { $0.category == .tinnitus && $0.isProOnly }))
-        XCTAssertEqual(mixes.filter { !$0.isProOnly && $0.layerCount == 1 }.count, 2)
     }
 
     func testPresetCatalogRefreshLocalizesBuiltInPresetsWithoutModifyingCustomMixes() throws {
@@ -75,7 +76,7 @@ final class PresetCatalogAndLocalizationTests: XCTestCase {
         let fetched = try context.fetch(FetchDescriptor<SavedSoundMix>())
         let builtIn = fetched.filter(\.isBuiltInPreset)
         let custom = fetched.filter { !$0.isBuiltInPreset }
-        XCTAssertEqual(builtIn.count, 8)
+        XCTAssertEqual(builtIn.count, 12)
         XCTAssertEqual(custom.first?.title, "My Custom Fan Mix")
         XCTAssertTrue(builtIn.contains(where: { $0.title == L10n.tr("Pure Pink Drift", locale: Locale(identifier: "ja")) }))
     }

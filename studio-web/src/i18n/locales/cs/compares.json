@@ -1,49 +1,135 @@
 {
   "bobby-rocket-money-alternative": {
     "seo": {
-      "title": "Nejlepší alternativa k Bobby a Rocket Money (2026): bez reklam, jedna platba | Kanso",
-      "description": "Upřímné srovnání aplikací Kanso, Bobby a Rocket Money pro sledování předplatných a zkušebních verzí: cena, bankovní přihlášení, reklamy, offline použití a pro koho se která hodí."
+      "title": "Nejlepší alternativa k Bobby a Rocket Money (2026): bez reklam, jedna platba | SubWard",
+      "description": "Upřímné srovnání aplikací SubWard, Bobby a Rocket Money pro sledování předplatných a zkušebních verzí: cena, bankovní přihlášení, reklamy, offline použití a pro koho se která hodí."
     },
     "breadcrumbLabel": "Alternativa k Bobby a Rocket Money",
-    "competitorNames": ["Bobby", "Rocket Money"],
-    "competitorMakers": ["Ruční sledovač předplatných", "Finanční aplikace napojená na banku"],
+    "competitorNames": [
+      "Bobby",
+      "Rocket Money"
+    ],
+    "competitorMakers": [
+      "Ruční sledovač předplatných",
+      "Finanční aplikace napojená na banku"
+    ],
     "hero": {
       "eyebrow": "Porovnání",
       "title": "Nejlepší alternativa k Bobby a Rocket Money v roce 2026 — bez reklam, jedna platba",
-      "intro": "Kanso, Bobby i Rocket Money pomáhají hlídat opakované platby, ale fungují velmi odlišně. Tady je přehledné srovnání včetně situací, kdy jsou lepší ostatní aplikace.",
-      "byline": "Od týmu HelpfulBench. Tvoříme Kanso.",
+      "intro": "SubWard, Bobby i Rocket Money pomáhají hlídat opakované platby, ale fungují velmi odlišně. Tady je přehledné srovnání včetně situací, kdy jsou lepší ostatní aplikace.",
+      "byline": "Od týmu HelpfulBench. Tvoříme SubWard.",
       "updatedLabel": "15. ledna 2026"
     },
     "verdict": {
-      "summary": "Pokud chcete soukromý sledovač předplatných a bezplatných zkušebních verzí bez bankovního přihlášení, bez reklam a za jednu cenu, Kanso je dobrá volba. Pokud chcete, aby se předplatná hledala automaticky, nebo potřebujete pomoc se zrušením či vyjednáváním účtů, Rocket Money zvládne věci, které Kanso nedělá. Bobby je spolehlivý ruční přehled, a pokud vám už vyhovuje, není velký důvod přecházet.",
+      "summary": "Pokud chcete soukromý sledovač předplatných a bezplatných zkušebních verzí bez bankovního přihlášení, bez reklam a za jednu cenu, SubWard je dobrá volba. Pokud chcete, aby se předplatná hledala automaticky, nebo potřebujete pomoc se zrušením či vyjednáváním účtů, Rocket Money zvládne věci, které SubWard nedělá. Bobby je spolehlivý ruční přehled, a pokud vám už vyhovuje, není velký důvod přecházet.",
       "picks": [
-        { "label": "Vyberte Kanso, pokud", "body": "chcete připomínky konce zkušebních verzí, soukromí a raději zaplatíte jednou." },
-        { "label": "Vyberte Bobby, pokud", "body": "vám stačí jednoduchý ruční seznam a vyhovuje vám, jak funguje dnes." },
-        { "label": "Vyberte Rocket Money, pokud", "body": "vám nevadí propojit bankovní účet a chcete automatické rozpoznání plateb i pomoc se zrušením." }
+        {
+          "label": "Vyberte SubWard, pokud",
+          "body": "chcete připomínky konce zkušebních verzí, soukromí a raději zaplatíte jednou."
+        },
+        {
+          "label": "Vyberte Bobby, pokud",
+          "body": "vám stačí jednoduchý ruční seznam a vyhovuje vám, jak funguje dnes."
+        },
+        {
+          "label": "Vyberte Rocket Money, pokud",
+          "body": "vám nevadí propojit bankovní účet a chcete automatické rozpoznání plateb i pomoc se zrušením."
+        }
       ]
     },
     "table": {
-      "title": "Kanso vs. Bobby vs. Rocket Money na první pohled",
-      "caption": "Porovnání funkcí, soukromí a ceny aplikací Kanso, Bobby a Rocket Money",
-      "columnNames": ["Kanso", "Bobby", "Rocket Money"],
-      "columnNotes": ["HelpfulBench", "Ruční sledovač", "Napojení na banku"],
+      "title": "SubWard vs. Bobby vs. Rocket Money na první pohled",
+      "caption": "Porovnání funkcí, soukromí a ceny aplikací SubWard, Bobby a Rocket Money",
+      "columnNames": [
+        "SubWard",
+        "Bobby",
+        "Rocket Money"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "Ruční sledovač",
+        "Napojení na banku"
+      ],
       "rows": [
-        { "label": "Jak se předplatná přidávají", "cells": ["Katalog, ručně nebo sken účtenky", "Zadáváte je sami", "Rozpoznáno z propojených účtů"] },
-        { "label": "Připomínky konce zkušební verze", "cells": ["Upozornění 3 dny, 24 h a 2 h předem", "Připomínky obnovení", "Upozornění na platby"] },
-        { "label": "Vyžaduje bankovní přihlášení", "cells": ["Ne", "Ne", "Ano, základ fungování"] },
-        { "label": "Nutnost účtu", "cells": ["Ne", "Ne", "Ano"] },
-        { "label": "Reklamy", "cells": ["Žádné", "Žádné", "Bez bannerů; nabídky Premium"] },
-        { "label": "Funguje offline", "cells": ["Ano", "Ano", "Vyžaduje připojení"] },
-        { "label": "Podpora zrušení", "cells": ["Návody ke zrušení na 1 klepnutí", "Ne", "Asistent a vyjednávání účtů"] },
-        { "label": "Platformy", "cells": ["iPhone", "iPhone", "iOS, Android, web"] },
-        { "label": "Cena", "cells": ["Zdarma (5 aktivních), nebo $14.99 jednorázově", "Verze zdarma, jednorázový upgrade", "Verze zdarma, měsíční Premium"] }
+        {
+          "label": "Jak se předplatná přidávají",
+          "cells": [
+            "Katalog, ručně nebo sken účtenky",
+            "Zadáváte je sami",
+            "Rozpoznáno z propojených účtů"
+          ]
+        },
+        {
+          "label": "Připomínky konce zkušební verze",
+          "cells": [
+            "Upozornění 3 dny, 24 h a 2 h předem",
+            "Připomínky obnovení",
+            "Upozornění na platby"
+          ]
+        },
+        {
+          "label": "Vyžaduje bankovní přihlášení",
+          "cells": [
+            "Ne",
+            "Ne",
+            "Ano, základ fungování"
+          ]
+        },
+        {
+          "label": "Nutnost účtu",
+          "cells": [
+            "Ne",
+            "Ne",
+            "Ano"
+          ]
+        },
+        {
+          "label": "Reklamy",
+          "cells": [
+            "Žádné",
+            "Žádné",
+            "Bez bannerů; nabídky Premium"
+          ]
+        },
+        {
+          "label": "Funguje offline",
+          "cells": [
+            "Ano",
+            "Ano",
+            "Vyžaduje připojení"
+          ]
+        },
+        {
+          "label": "Podpora zrušení",
+          "cells": [
+            "Návody ke zrušení na 1 klepnutí",
+            "Ne",
+            "Asistent a vyjednávání účtů"
+          ]
+        },
+        {
+          "label": "Platformy",
+          "cells": [
+            "iPhone",
+            "iPhone",
+            "iOS, Android, web"
+          ]
+        },
+        {
+          "label": "Cena",
+          "cells": [
+            "Zdarma (5 aktivních), nebo $14.99 jednorázově",
+            "Verze zdarma, jednorázový upgrade",
+            "Verze zdarma, měsíční Premium"
+          ]
+        }
       ],
       "footnote": "Ceny v USD odpovídají údajům k lednu 2026 a mohou se lišit podle regionu. Rocket Money Premium používá měsíční cenu podle vlastní volby a jeho služba vyjednávání účtů si účtuje podíl z úspory. Aktuální podrobnosti ověřte v App Store u každé aplikace."
     },
     "whoShouldSwitch": {
       "title": "Pro koho má přechod smysl",
-      "intro": "Přecházet má smysl jen tehdy, pokud Kanso řeší něco, co vám u vaší současné aplikace vadí.",
-      "switchTitle": "Kanso se pro vás hodí, pokud…",
+      "intro": "Přecházet má smysl jen tehdy, pokud SubWard řeší něco, co vám u vaší současné aplikace vadí.",
+      "switchTitle": "SubWard se pro vás hodí, pokud…",
       "switchItems": [
         "nechcete sdílet přihlašovací údaje do banky se třetí stranou",
         "chcete hlavně zachytit bezplatné zkušební verze dřív, než přejdou na placené",
@@ -52,17 +138,29 @@
       ],
       "stayTitle": "Raději zůstaňte u stávající aplikace, pokud…",
       "stayItems": [
-        { "text": "chcete, aby se předplatná vyhledala automaticky", "who": "Rocket Money" },
-        { "text": "chcete, aby za vás aplikace rušila služby nebo vyjednávala ceny", "who": "Rocket Money" },
-        { "text": "používáte Android nebo potřebujete přístup z webu", "who": "Rocket Money" },
-        { "text": "jste spokojeni s jednoduchým ručním seznamem, který už máte", "who": "Bobby" }
+        {
+          "text": "chcete, aby se předplatná vyhledala automaticky",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "chcete, aby za vás aplikace rušila služby nebo vyjednávala ceny",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "používáte Android nebo potřebujete přístup z webu",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "jste spokojeni s jednoduchým ručním seznamem, který už máte",
+          "who": "Bobby"
+        }
       ]
     },
     "prosCons": {
       "title": "Výhody a nevýhody jednotlivých aplikací",
       "entries": [
         {
-          "name": "Kanso",
+          "name": "SubWard",
           "maker": "",
           "bestFor": "Soukromé hlídání zkušebních verzí a obnovení",
           "pros": [
@@ -113,33 +211,45 @@
       ]
     },
     "migration": {
-      "title": "Jak přejít na Kanso",
+      "title": "Jak přejít na SubWard",
       "intro": "Automatický import neexistuje, takže počítejte s krátkým ručním zadáním. Většina lidí sleduje nejvýše pár desítek položek.",
       "steps": [
         {
           "title": "Sepište si, za co aktuálně platíte",
           "body": "Poznamenejte si každé předplatné s jeho cenou, cyklem účtování a datem příštího obnovení. Zkontrolujte poslední dva měsíce bankovních výpisů, aby vám nic neuniklo.",
           "notes": [
-            { "label": "Z aplikace Bobby", "body": "Otevřete svůj seznam předplatných a opište každou položku." },
-            { "label": "Z aplikace Rocket Money", "body": "Otevřete přehled opakovaných plateb nebo předplatných a poznamenejte si každou položku." }
+            {
+              "label": "Z aplikace Bobby",
+              "body": "Otevřete svůj seznam předplatných a opište každou položku."
+            },
+            {
+              "label": "Z aplikace Rocket Money",
+              "body": "Otevřete přehled opakovaných plateb nebo předplatných a poznamenejte si každou položku."
+            }
           ]
         },
         {
-          "title": "Přidejte je do Kanso",
-          "body": "Zadejte každé předplatné s cenou, cyklem a datem příštího obnovení. Kanso naplánuje připomínku před každým obnovením.",
+          "title": "Přidejte je do SubWard",
+          "body": "Zadejte každé předplatné s cenou, cyklem a datem příštího obnovení. SubWard naplánuje připomínku před každým obnovením.",
           "notes": []
         },
         {
           "title": "Přidejte aktivní zkušební verze",
-          "body": "U každé zkušební verze vyplňte datum konce, aby vás Kanso včas upozornilo před převodem na placený tarif.",
+          "body": "U každé zkušební verze vyplňte datum konce, aby vás SubWard včas upozornilo před převodem na placený tarif.",
           "notes": []
         },
         {
           "title": "Uzavřete původní aplikaci",
-          "body": "Jakmile máte vše v Kanso, ukliďte si v aplikaci, ze které odcházíte.",
+          "body": "Jakmile máte vše v SubWard, ukliďte si v aplikaci, ze které odcházíte.",
           "notes": [
-            { "label": "Bobby", "body": "Data jsou uložena v zařízení, takže smazáním aplikace se odstraní. Pokud chcete, nejdřív si udělejte kopii." },
-            { "label": "Rocket Money", "body": "Zrušte případný tarif Premium tam, kde jste ho aktivovali, odpojte své bankovní účty a poté smažte účet v nastavení aplikace." }
+            {
+              "label": "Bobby",
+              "body": "Data jsou uložena v zařízení, takže smazáním aplikace se odstraní. Pokud chcete, nejdřív si udělejte kopii."
+            },
+            {
+              "label": "Rocket Money",
+              "body": "Zrušte případný tarif Premium tam, kde jste ho aktivovali, odpojte své bankovní účty a poté smažte účet v nastavení aplikace."
+            }
           ]
         }
       ]
@@ -147,7 +257,7 @@
     "methodology": {
       "reviewed": "15. ledna 2026",
       "method": "Porovnali jsme aktuální záznam každé aplikace v App Store, oficiální web a zveřejněné ceny se zaměřením na cenu, soukromí a hlavní funkce sledování předplatných. Vyjednávání účtů jsme netestovali.",
-      "disclosure": "HelpfulBench vyvíjí Kanso. Snažili jsme se o férové srovnání a jasně uvádíme, kde jiné aplikace nabízejí víc.",
+      "disclosure": "HelpfulBench vyvíjí SubWard. Snažili jsme se o férové srovnání a jasně uvádíme, kde jiné aplikace nabízejí víc.",
       "sourceLabels": [
         "Bobby v App Store",
         "Rocket Money v App Store",
@@ -159,31 +269,31 @@
       "title": "Často kladené otázky",
       "items": [
         {
-          "q": "Je Kanso dobrá alternativa k Rocket Money?",
-          "a": "Záleží na tom, k čemu Rocket Money používáte. Pokud spoléháte na automatické rozpoznání plateb, asistenci se zrušením nebo vyjednávání účtů, Rocket Money umí víc. Pokud chcete hlavně hlídat předplatná a zkušební verze bez propojení banky a bez měsíčních plateb, Kanso to pokryje."
+          "q": "Je SubWard dobrá alternativa k Rocket Money?",
+          "a": "Záleží na tom, k čemu Rocket Money používáte. Pokud spoléháte na automatické rozpoznání plateb, asistenci se zrušením nebo vyjednávání účtů, Rocket Money umí víc. Pokud chcete hlavně hlídat předplatná a zkušební verze bez propojení banky a bez měsíčních plateb, SubWard to pokryje."
         },
         {
-          "q": "Potřebuje Kanso přístup k mému bankovnímu účtu?",
-          "a": "Ne. Předplatná přidáváte sami. Kanso se k bance nikdy nepřipojuje a nevyžaduje ani založení účtu."
+          "q": "Potřebuje SubWard přístup k mému bankovnímu účtu?",
+          "a": "Ne. Předplatná přidáváte sami. SubWard se k bance nikdy nepřipojuje a nevyžaduje ani založení účtu."
         },
         {
-          "q": "Dokáže za mě Kanso předplatná zrušit?",
-          "a": "Ne. Kanso vás upozorní před obnovením a koncem zkušební verze. Zrušení provedete přímo u poskytovatele, nebo u nákupů z App Store v iPhonu v Nastavení pod vaším jménem v sekci Předplatná."
+          "q": "Dokáže za mě SubWard předplatná zrušit?",
+          "a": "Ne. SubWard vás upozorní před obnovením a koncem zkušební verze. Zrušení provedete přímo u poskytovatele, nebo u nákupů z App Store v iPhonu v Nastavení pod vaším jménem v sekci Předplatná."
         },
         {
           "q": "Mohu importovat předplatná z Bobby nebo Rocket Money?",
           "a": "Ne automaticky. Přidáte je ručně, což obvykle zabere pár minut. Postup najdete výše."
         },
         {
-          "q": "Existuje bezplatná verze Kanso?",
-          "a": "Ano. Kanso je zdarma až pro 5 aktivních předplatných nebo zkušebních verzí (zrušené položky se nepočítají), včetně plných upozornění na zkušební verze a návodů ke zrušení. Pro je jednorázový nákup za $14.99 s Family Sharing (nebo $7.99/rok)."
+          "q": "Existuje bezplatná verze SubWard?",
+          "a": "Ano. SubWard je zdarma až pro 5 aktivních předplatných nebo zkušebních verzí (zrušené položky se nepočítají), včetně plných upozornění na zkušební verze a návodů ke zrušení. Pro je jednorázový nákup za $14.99 s Family Sharing (nebo $10.00/rok)."
         }
       ]
     },
     "cta": {
       "title": "Sledujte předplatná bez předávání přístupů do banky",
       "body": "Zdarma až pro 5 aktivních položek. Upgradujte jednou za $14.99 — žádné reklamy, žádný účet, žádné napojení na banku.",
-      "secondaryLabel": "Více o Kanso"
+      "secondaryLabel": "Více o SubWard"
     },
     "trademarkNote": "Bobby a Rocket Money jsou ochranné známky příslušných vlastníků. HelpfulBench s nimi není nijak spojen ani jimi podporován. Informace slouží k porovnání a mohou se měnit; aktuální údaje si ověřte u jednotlivých poskytovatelů."
   },
@@ -193,8 +303,14 @@
       "description": "Porovnejte PulseLog s cloudovými aplikacemi vyžadujícími účet a aplikacemi s reklamami: soukromí, reklamy, skenování displeje tlakoměru fotoaparátem, PDF zprávy pro lékaře, rodinné profily a jednorázová cena."
     },
     "breadcrumbLabel": "PulseLog vs. cloudové zdravotní aplikace",
-    "competitorNames": ["Sledovače s reklamami", "Cloudové zdravotní aplikace"],
-    "competitorMakers": ["Bezplatné deníky tlaku s reklamními bannery", "Zdravotní portály vyžadující účet"],
+    "competitorNames": [
+      "Sledovače s reklamami",
+      "Cloudové zdravotní aplikace"
+    ],
+    "competitorMakers": [
+      "Bezplatné deníky tlaku s reklamními bannery",
+      "Zdravotní portály vyžadující účet"
+    ],
     "hero": {
       "eyebrow": "Porovnání",
       "title": "Nejlepší alternativa ke cloudovým a reklamním aplikacím na tlak v roce 2026 — bez reklam, jedna platba",
@@ -205,24 +321,90 @@
     "verdict": {
       "summary": "Vyberte PulseLog, pokud chcete přehledný deník krevního tlaku dobře čitelný i pro seniory, bez reklam, bez nuceného účtu, s OCR čtením displeje tlakoměru v zařízení a čistými PDF zprávami pro lékaře za jednorázový upgrade $12.99. Vyberte cloudovou aplikaci výrobce přístroje (např. Omron Connect nebo Withings), pokud dáváte přednost automatickému přenosu přes Bluetooth přímo z jejich chytré manžety.",
       "picks": [
-        { "label": "Vyberte PulseLog, pokud", "body": "chcete soukromí, nulové reklamy, rodinné profily pro blízké a jednorázové Pro." },
-        { "label": "Vyberte deníky s reklamami, pokud", "body": "vám nevadí reklamní bannery a stačí vám základní zápisník zdarma." },
-        { "label": "Vyberte cloudové aplikace výrobců, pokud", "body": "vlastníte tlakoměr s Bluetooth a chcete automatický přenos na pozadí." }
+        {
+          "label": "Vyberte PulseLog, pokud",
+          "body": "chcete soukromí, nulové reklamy, rodinné profily pro blízké a jednorázové Pro."
+        },
+        {
+          "label": "Vyberte deníky s reklamami, pokud",
+          "body": "vám nevadí reklamní bannery a stačí vám základní zápisník zdarma."
+        },
+        {
+          "label": "Vyberte cloudové aplikace výrobců, pokud",
+          "body": "vlastníte tlakoměr s Bluetooth a chcete automatický přenos na pozadí."
+        }
       ]
     },
     "table": {
       "title": "PulseLog vs. cloudové a reklamní aplikace na krevní tlak",
       "caption": "Porovnání funkcí, soukromí a ceny aplikací pro záznam krevního tlaku",
-      "columnNames": ["PulseLog", "Deníky s reklamami", "Cloudové zdravotní aplikace"],
-      "columnNotes": ["HelpfulBench", "Bannery a vyskakovací reklamy", "Účet + předplatné"],
+      "columnNames": [
+        "PulseLog",
+        "Deníky s reklamami",
+        "Cloudové zdravotní aplikace"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "Bannery a vyskakovací reklamy",
+        "Účet + předplatné"
+      ],
       "rows": [
-        { "label": "Vyžaduje účet / přihlášení", "cells": ["Žádný", "Často volitelné", "Vyžadován"] },
-        { "label": "Reklamy v aplikaci", "cells": ["Nikdy žádné reklamy", "Bannery a vyskakovací okna", "Promoakce a nabídky tarifů"] },
-        { "label": "OCR čtení displeje tlakoměru", "cells": ["Vision OCR v zařízení (Pro)", "Výjimečně", "Jen Bluetooth u vybraných tlakoměrů"] },
-        { "label": "PDF zpráva pro lékaře", "cells": ["Vícestránkové klinické PDF", "Základní CSV nebo s vodoznakem", "Obvykle zamčeno v předplatném"] },
-        { "label": "Rodinné profily", "cells": ["Já, máma, táta na 1 iPhonu", "Jeden profil", "Nutné samostatné účty"] },
-        { "label": "Synchronizace s Apple Health", "cells": ["Volitelná obousměrná synchronizace", "Často jen jednosměrný zápis", "Obvykle podporována"] },
-        { "label": "Cena", "cells": ["Zdarma, nebo $12.99 jednorázově", "Zdarma s reklamami / $4–8 měsíčně", "$5–12 měsíčně"] }
+        {
+          "label": "Vyžaduje účet / přihlášení",
+          "cells": [
+            "Žádný",
+            "Často volitelné",
+            "Vyžadován"
+          ]
+        },
+        {
+          "label": "Reklamy v aplikaci",
+          "cells": [
+            "Nikdy žádné reklamy",
+            "Bannery a vyskakovací okna",
+            "Promoakce a nabídky tarifů"
+          ]
+        },
+        {
+          "label": "OCR čtení displeje tlakoměru",
+          "cells": [
+            "Vision OCR v zařízení (Pro)",
+            "Výjimečně",
+            "Jen Bluetooth u vybraných tlakoměrů"
+          ]
+        },
+        {
+          "label": "PDF zpráva pro lékaře",
+          "cells": [
+            "Vícestránkové klinické PDF",
+            "Základní CSV nebo s vodoznakem",
+            "Obvykle zamčeno v předplatném"
+          ]
+        },
+        {
+          "label": "Rodinné profily",
+          "cells": [
+            "Já, máma, táta na 1 iPhonu",
+            "Jeden profil",
+            "Nutné samostatné účty"
+          ]
+        },
+        {
+          "label": "Synchronizace s Apple Health",
+          "cells": [
+            "Volitelná obousměrná synchronizace",
+            "Často jen jednosměrný zápis",
+            "Obvykle podporována"
+          ]
+        },
+        {
+          "label": "Cena",
+          "cells": [
+            "Zdarma, nebo $12.99 jednorázově",
+            "Zdarma s reklamami / $4–8 měsíčně",
+            "$5–12 měsíčně"
+          ]
+        }
       ],
       "footnote": "Chování konkurence odráží běžné aplikace pro záznam krevního tlaku v App Store prověřené v roce 2026. Doprovodné aplikace výrobců přístrojů (Omron, Withings) bývají ke svým zařízením zdarma."
     },
@@ -238,9 +420,18 @@
       ],
       "stayTitle": "Jiná aplikace vám může vyhovovat více, pokud…",
       "stayItems": [
-        { "text": "spoléháte na automatickou synchronizaci přes Bluetooth z tlakoměru Omron nebo Withings", "who": "Aplikace výrobce tlakoměru" },
-        { "text": "potřebujete pro kliniku přístup napříč Androidem a webovým portálem", "who": "Cloudová zdravotní aplikace" },
-        { "text": "dáváte přednost obyčejnému papírovému sešitu v kuchyňské zásuvce", "who": "Papírový deník" }
+        {
+          "text": "spoléháte na automatickou synchronizaci přes Bluetooth z tlakoměru Omron nebo Withings",
+          "who": "Aplikace výrobce tlakoměru"
+        },
+        {
+          "text": "potřebujete pro kliniku přístup napříč Androidem a webovým portálem",
+          "who": "Cloudová zdravotní aplikace"
+        },
+        {
+          "text": "dáváte přednost obyčejnému papírovému sešitu v kuchyňské zásuvce",
+          "who": "Papírový deník"
+        }
       ]
     },
     "prosCons": {
@@ -331,147 +522,229 @@
     },
     "trademarkNote": ""
   },
-  "closetcraft-vs-subscription-closet-apps": {
+  "stillhum-vs-subscription-white-noise-apps": {
     "seo": {
-      "title": "ClosetCraft vs. šatníkové aplikace s předplatným a sociální sítí (2026)",
-      "description": "Porovnejte ClosetCraft s oblíbenými aplikacemi pro digitální šatník: bezplatné odstranění pozadí v zařízení, bez sociálního feedu, balení na cesty, cena za nošení a jednorázová platba."
+      "title": "StillHum vs Subscription White Noise Apps (2026)",
+      "description": "Compare StillHum with subscription and ad-supported white noise apps: offline playback, loop seams, 3-band EQ, zero ads, and pay-once Lifetime pricing."
     },
-    "breadcrumbLabel": "ClosetCraft vs. šatníkové aplikace s předplatným",
-    "competitorNames": ["Indyx / Whering", "Aplikace na kredity"],
-    "competitorMakers": ["Sociální a stylistické šatníkové aplikace", "AI šatníky s platbou za každý výřez"],
+    "breadcrumbLabel": "StillHum vs. subscription sleep apps",
+    "competitorNames": [
+      "Subscription Sleep Apps",
+      "Ad-Supported Noise Apps"
+    ],
+    "competitorMakers": [
+      "e.g. Calm, BetterSleep",
+      "Banner & pop-up white noise"
+    ],
     "hero": {
-      "eyebrow": "Porovnání",
-      "title": "Nejlepší alternativa k šatníkovým aplikacím s předplatným a sociálním feedem v roce 2026 — bez reklam, jedna platba",
-      "intro": "Aplikace pro digitální šatník si často účtují AI kredity za odstranění pozadí nebo proměňují vaši skříň v další sociální síť. Tady je srovnání s ClosetCraft.",
-      "byline": "Od týmu HelpfulBench. Tvoříme ClosetCraft.",
-      "updatedLabel": "1. prosince 2026"
+      "eyebrow": "Comparison",
+      "title": "Best Subscription & Ad-Filled Sleep Apps Alternative in 2026 — No Ads, Pay Once",
+      "intro": "Most white noise apps either interrupt your sleep with loud ads or lock basic rain and fan sounds behind $50–$70/year accounts. Here is how StillHum compares.",
+      "byline": "By the HelpfulBench team. We make StillHum.",
+      "updatedLabel": "December 11, 2026"
     },
     "verdict": {
-      "summary": "Vyberte ClosetCraft, pokud chcete zcela soukromý šatník v iPhonu s neomezeným bezplatným odstraněním pozadí, volným plátnem pro outfity, balením na cesty a jednorázovým upgradem Pro za $19.99. Vyberte sociální platformy jako Indyx nebo Whering, pokud stojíte o komunitní lookbooky, objednávání lidských stylistů nebo podporu Androidu.",
+      "summary": "Choose StillHum if you want a 100% offline, zero-ad hybrid white noise mixer with 25 bundled sounds (6 pure DSP + 19 stereo recordings), per-channel 3-band EQ, and a $14.99 Lifetime option. Choose Calm or BetterSleep if you primarily want celebrity bedtime stories or guided meditations.",
       "picks": [
-        { "label": "Vyberte ClosetCraft, pokud", "body": "chcete bezplatné výřezy v zařízení, nulový sociální šum a jednorázové vlastnictví." },
-        { "label": "Vyberte Indyx / Whering, pokud", "body": "vás baví komunitní lookbooky, zpětná vazba stylistů nebo přístup z webu napříč platformami." },
-        { "label": "Vyberte aplikace na kredity, pokud", "body": "potřebujete cloudové AI avatary pro zkoušení oblečení a nevadí vám dokupování kreditů." }
+        {
+          "label": "Choose StillHum if",
+          "body": "you want pure offline soundscapes, zero ads, 3-band EQ, and pay-once ownership."
+        },
+        {
+          "label": "Choose Subscription Sleep Apps if",
+          "body": "you want narrated sleep stories, guided meditations, and video content."
+        },
+        {
+          "label": "Avoid Ad-Supported Noise Apps if",
+          "body": "sudden banner audio or mid-night pop-ups wake you or your baby."
+        }
       ]
     },
     "table": {
-      "title": "ClosetCraft vs. sociální a předplatné aplikace na šatník",
-      "caption": "Porovnání funkcí, soukromí a cen aplikací pro digitální šatník",
-      "columnNames": ["ClosetCraft", "Sociální šatníkové aplikace", "AI šatníky na kredity"],
-      "columnNotes": ["HelpfulBench", "Styl Indyx, Whering", "Měsíční předplatné"],
+      "title": "StillHum vs subscription and ad-supported noise apps",
+      "caption": "Feature, offline reliability, and pricing comparison for iPhone white noise apps",
+      "columnNames": [
+        "StillHum",
+        "Subscription Sleep Apps",
+        "Ad-Supported Noise Apps"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "e.g. Calm, BetterSleep",
+        "Free with ads"
+      ],
       "rows": [
-        { "label": "Odstranění pozadí", "cells": ["Zdarma a neomezeně v zařízení", "Zpracováno v cloudu", "Limity kreditů nebo placený tarif"] },
-        { "label": "Sociální feed a reklamy", "cells": ["Žádné", "Sociální feed a odkazy na značky", "Nabídky tarifů a nákupní promo"] },
-        { "label": "Nutnost účtu", "cells": ["Ne", "Vyžadován", "Vyžadován"] },
-        { "label": "Funguje offline", "cells": ["100% offline", "Synchronizace v cloudu", "Závislé na cloudu"] },
-        { "label": "Balení na cesty z outfitů", "cells": ["Automaticky bez duplicit (Pro)", "Balicí seznamy", "Obvykle placený doplněk"] },
-        { "label": "Cena", "cells": ["Zdarma (60 položek), nebo $19.99 jednorázově", "Zdarma + placený stylista / Pro", "$6–15 měsíčně"] }
-      ],
-      "footnote": ""
-    },
-    "whoShouldSwitch": {
-      "title": "Pro koho je ClosetCraft skvělá volba",
-      "intro": "ClosetCraft vznikl poté, co jsme přečetli stovky stížností na pomalé cloudové šatníky a zpoplatněné odstraňování pozadí.",
-      "switchTitle": "ClosetCraft vám sedne nejlépe, pokud…",
-      "switchItems": [
-        "chcete rychlé, neomezené odstranění pozadí bez nahrávání fotek vaší ložnice na cizí servery",
-        "nestojíte o sledující, veřejné profily ani nákupní feedy",
-        "chcete plánovat outfity v kalendáři a jedním krokem převádět cesty na balicí seznam",
-        "raději vlastníte nástroj za jednu platbu $19.99, než abyste platili navěky"
-      ],
-      "stayTitle": "Jiná aplikace vám může vyhovovat více, pokud…",
-      "stayItems": [
-        { "text": "si chcete najmout skutečného stylistu, aby vám sestavoval outfity", "who": "Indyx" },
-        { "text": "rádi sdílíte outfity s přáteli a prohlížíte veřejné šatníky ostatních", "who": "Whering" },
-        { "text": "používáte telefon s Androidem nebo chcete šatník upravovat na webu v počítači", "who": "Multiplatformní aplikace" }
-      ]
-    },
-    "prosCons": {
-      "title": "Výhody a nevýhody",
-      "entries": [
         {
-          "name": "ClosetCraft",
-          "maker": "",
-          "bestFor": "Soukromou organizaci šatníku a klidné plánování outfitů",
-          "pros": [
-            "Neomezené výřezy zdarma v zařízení přes Apple Vision",
-            "Generátor outfitů včetně doplňků + volné plátno",
-            "Více outfitů za den a automaticky sloučené balení na cesty",
-            "Jednorázové Pro za $19.99 s Family Sharing"
-          ],
-          "cons": [
-            "Pouze pro iPhone (bez Androidu nebo webové aplikace)",
-            "Žádný komunitní styling ani virtuální AI avataři"
+          "label": "Works 100% offline",
+          "cells": [
+            "All 25 sounds bundled",
+            "Selective downloads, login check",
+            "Needs network for ads"
           ]
         },
         {
-          "name": "Sociální a stylistické šatníkové aplikace",
-          "maker": "Cloudové šatníkové platformy",
-          "bestFor": "Komunitní inspiraci a konzultace se stylisty",
+          "label": "Mid-night ads / pop-ups",
+          "cells": [
+            "Zero ads, ever",
+            "Upgrade prompts",
+            "Banners & loud interstitials"
+          ]
+        },
+        {
+          "label": "Audio engine",
+          "cells": [
+            "6 real-time DSP + 19 CC0 stereo",
+            "Streamed loops & voice tracks",
+            "Short MP3 loops"
+          ]
+        },
+        {
+          "label": "Per-channel 3-band EQ",
+          "cells": [
+            "RBJ Biquad EQ (Pro)",
+            "Rare",
+            "None"
+          ]
+        },
+        {
+          "label": "Pro sound previews",
+          "cells": [
+            "15s live preview inside mix",
+            "Trial requires card",
+            "Locked or ad-gated"
+          ]
+        },
+        {
+          "label": "Account required",
+          "cells": [
+            "No account",
+            "Required",
+            "Tracking IDs common"
+          ]
+        },
+        {
+          "label": "Price",
+          "cells": [
+            "$0 (9 sounds), $14.99 once ($8.99/yr)",
+            "$40–$70 per year",
+            "Ads or $4–$10/mo"
+          ]
+        }
+      ],
+      "footnote": "Comparisons reflect typical App Store sleep and white noise apps reviewed in December 2026."
+    },
+    "whoShouldSwitch": {
+      "title": "Who should switch to StillHum",
+      "intro": "StillHum is focused strictly on acoustic quality, offline reliability, and zero distractions.",
+      "switchTitle": "StillHum fits best if you…",
+      "switchItems": [
+        "fly often or sleep in Airplane Mode and need 100% offline audio",
+        "notice audible loop clicks in short MP3 rain tracks",
+        "want per-channel EQ to tame high-frequency hiss for tinnitus or baby sleep",
+        "prefer owning your sleep sound machine once for $14.99 instead of paying $70/year"
+      ],
+      "stayTitle": "You may prefer another app if you…",
+      "stayItems": [
+        {
+          "text": "fall asleep to narrated bedtime stories or guided mindfulness sessions",
+          "who": "Calm / Headspace"
+        },
+        {
+          "text": "want sleep-stage tracking from an Apple Watch or bedside radar",
+          "who": "Sleep Tracker App"
+        },
+        {
+          "text": "prefer a physical fan or mechanical white noise machine",
+          "who": "Hardware Machine"
+        }
+      ]
+    },
+    "prosCons": {
+      "title": "Pros and cons",
+      "entries": [
+        {
+          "name": "StillHum",
+          "maker": "HelpfulBench",
+          "bestFor": "Pure offline soundscapes with zero ads and pay-once Pro",
           "pros": [
-            "Synchronizace mezi Androidem, iOS a webem",
-            "Přístup ke stylistům a sociálním lookbookům"
+            "9 core sounds + 15s live Pro previews + sleep timer at $0",
+            "All 25 sounds (6 DSP + 19 CC0 stereo) bundled offline",
+            "6-channel mixer + per-channel 3-band EQ + 12 curated presets",
+            "$14.99 Lifetime Pro (Family Sharing) or $8.99/yr with 7-day trial"
           ],
           "cons": [
-            "Vyžadují účet a nahrávání fotografií do cloudu",
-            "Nákupní výzvy a opakované předplatné Pro"
+            "No narrated sleep stories or guided meditations",
+            "iPhone & iPad (iOS 17+) only"
+          ]
+        },
+        {
+          "name": "Subscription Sleep Apps",
+          "maker": "Calm / BetterSleep category",
+          "bestFor": "Guided meditations and narrated sleep stories",
+          "pros": [
+            "Large library of spoken stories and meditation courses",
+            "Cross-platform accounts"
+          ],
+          "cons": [
+            "Expensive $40–$70/year recurring subscriptions",
+            "Account login and cloud streaming required"
           ]
         }
       ]
     },
     "migration": {
-      "title": "Jak v ClosetCraft začít přehledně",
-      "intro": "První den vůbec nemusíte vyfotit každý šuplík ve skříni.",
+      "title": "How to set up your bedtime mix in StillHum",
+      "intro": "No account creation needed — your first custom mix takes under 30 seconds.",
       "steps": [
         {
-          "title": "Začněte s 15–20 kousky, které jste měli na sobě tento týden",
-          "body": "Pořiďte fotky z galerie nebo rovnou na ramínku. Odstranění pozadí přímo v zařízení vyřízne každý kus čistě zhruba za vteřinu.",
+          "title": "Pick a base noise color or field recording",
+          "body": "Start with Voss-McCartney Pink Noise, Brown Noise, Rain, or Box Fan from the 9 starter sounds — or audition any of the 25 sounds live for 15 seconds.",
           "notes": []
         },
         {
-          "title": "Označte sezóny a doplňky",
-          "body": "Přidejte boty, kabelky a svrchní vrstvy, aby chytrý navrhovač sestavil kompletní outfity od hlavy až k patě.",
+          "title": "Dial in warmth and volume",
+          "body": "In StillHum Pro, layer up to 6 sounds and use the 3-band Tone EQ to soften sharp treble for sensitive ears or nurseries.",
           "notes": []
         },
         {
-          "title": "Zapisujte outfity při oblékání",
-          "body": "Jedno klepnutí v kalendáři nošení automaticky aktualizuje počet nošení i cenu za nošení bez zdlouhavých ručních tabulek.",
+          "title": "Set your S-curve sleep timer & widget",
+          "body": "Choose a gentle fade-out timer and add the Lock Screen widget so bedtime playback is always one tap away.",
           "notes": []
         }
       ]
     },
     "methodology": {
-      "reviewed": "1. prosince 2026",
-      "method": "Porovnali jsme veřejné záznamy v App Store, limity odstraňování pozadí, zásady ochrany soukromí a tarify předplatného předních aplikací pro správu šatníku.",
-      "disclosure": "HelpfulBench vyvíjí ClosetCraft. Sociálním a stylistickým platformám férově přiznáváme oblasti, kde se jejich funkce liší.",
+      "reviewed": "December 11, 2026",
+      "method": "We compared popular App Store white noise and sleep apps on offline Airplane Mode playback, ad interruptions, loop seam quality, EQ controls, privacy labels, and annual vs lifetime pricing.",
+      "disclosure": "HelpfulBench builds StillHum. We note clearly where story-led apps like Calm remain a better choice.",
       "sourceLabels": [
-        "Zásady ochrany soukromí ClosetCraft",
-        "Kalkulačka ceny za nošení"
+        "American Academy of Pediatrics: Safe Nursery Sound Levels",
+        "StillHum Privacy Policy"
       ],
-      "correctionsLabel": "Poslat nám opravu"
+      "correctionsLabel": "Send us a correction"
     },
     "faq": {
-      "title": "Často kladené otázky",
+      "title": "Frequently asked questions",
       "items": [
         {
-          "q": "Proč je odstranění pozadí v ClosetCraft zdarma, když jinde účtují kredity?",
-          "a": "Protože běží ze 100 % přímo ve vašem iPhonu přes Apple Vision, takže za jednotlivé obrázky neplatíme poplatky za cloudové GPU."
+          "q": "Does StillHum work on flights in Airplane Mode?",
+          "a": "Yes. All 25 sounds (6 procedural DSP + 19 stereo field recordings) are bundled inside the app with zero network or license checks."
         },
         {
-          "q": "Mohu si ClosetCraft vyzkoušet bez placení?",
-          "a": "Ano. Bezplatná verze zahrnuje až 60 kusů oblečení, 25 outfitů, neomezené odstranění pozadí zdarma a export CSV."
+          "q": "Why does StillHum combine procedural DSP with field recordings?",
+          "a": "Procedural DSP gives infinitely seamless mathematical White, Pink, Brown, Green, Fan, and Womb audio with zero loop patterns, while 19 CC0 stereo recordings add authentic natural rain, ocean, forest, and fireplace texture."
         },
         {
-          "q": "Jak si šatník zazálohuji, když je vše lokálně?",
-          "a": "ClosetCraft udržuje automatické průběžné lokální snímky a podporuje kompletní zálohu a obnovu JSON na iCloud Drive nebo do Souborů."
+          "q": "How much does StillHum Pro cost?",
+          "a": "StillHum Pro is $14.99 once for Lifetime ownership (with Apple Family Sharing), or $8.99/year with a 7-day free trial."
         }
       ]
     },
     "cta": {
-      "title": "Váš šatník v soukromí a bez reklam",
-      "body": "Začněte zdarma až s 60 kousky a neomezenými výřezy v zařízení, nebo kdykoli odemkněte neomezené Pro jednorázově za $19.99.",
-      "secondaryLabel": "Více o ClosetCraft"
+      "title": "Own your offline sleep sound machine",
+      "body": "Start with 9 core sounds and smooth fade timers at $0. Unlock all 25 sounds, 6-layer mixing, and 3-band EQ once for $14.99.",
+      "secondaryLabel": "Learn about StillHum"
     },
-    "trademarkNote": ""
+    "trademarkNote": "Calm, BetterSleep, and Headspace are trademarks of their respective owners. HelpfulBench is not affiliated with or endorsed by them."
   }
 }

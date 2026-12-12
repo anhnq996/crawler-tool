@@ -11,9 +11,9 @@ export const pulselogVsCloudHealthApps: ComparisonContent = {
     { name: 'Cloud Health Apps', monogram: 'CH', maker: 'Account-based health portals' },
   ],
   seo: {
-    title: 'PulseLog vs Cloud & Ad-Supported Blood Pressure Apps (2026)',
+    title: 'PulseLog vs Cloud & Ad-Filled BP Apps (2026)',
     description:
-      'Compare PulseLog with cloud-account and ad-supported blood pressure apps: privacy, ads, monitor camera scanning, doctor PDF reports, family profiles, and pay-once pricing.',
+      'Compare PulseLog with cloud and ad-supported blood pressure apps: privacy, ads, monitor OCR, Doctor PDFs, family profiles, and $12.99 Lifetime Pro.',
     canonical: `https://helpfulbench.com/compare/${SLUG}`,
   },
   breadcrumb: [
@@ -132,8 +132,8 @@ export const pulselogVsCloudHealthApps: ComparisonContent = {
         a: 'Yes. PulseLog generates the PDF directly on your iPhone using iOS rendering, and you share it via Apple Share Sheet (AirDrop, Mail, Print, or Messages).',
       },
       {
-        q: 'Does PulseLog support Vietnamese?',
-        a: 'Yes. PulseLog includes complete English and Vietnamese translations with live switching inside Settings.',
+        q: 'How many languages does PulseLog support?',
+        a: 'PulseLog supports 23 languages — including English, Vietnamese, Japanese, Korean, German, French, Spanish, and more — with live in-app switching.',
       },
     ],
   },

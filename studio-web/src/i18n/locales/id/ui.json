@@ -2,7 +2,7 @@
   "meta": {
     "defaultTitle": "HelpfulBench — Aplikasi iOS Tenang & Privat, Bayar Sekali",
     "titleTemplate": "%s | HelpfulBench",
-    "description": "HelpfulBench membuat aplikasi iPhone yang tenang dan privat: PulseLog, ClosetCraft, dan Kanso. Tanpa iklan, tanpa akun, data tetap di perangkat Anda, dan cukup bayar sekali."
+    "description": "HelpfulBench membuat aplikasi iPhone yang tenang dan privat: PulseLog, StillHum, dan SubWard. Tanpa iklan, tanpa akun, data tetap di perangkat Anda, dan cukup bayar sekali."
   },
   "nav": {
     "apps": "Aplikasi",
@@ -104,10 +104,9 @@
     "accentLabel": "Aksen {accent}",
     "categoryLabels": {
       "Health": "Kesehatan",
-      "Lifestyle": "Gaya Hidup",
       "Finance": "Keuangan",
       "Money": "Uang",
-      "Style": "Gaya"
+      "Sleep": "Tidur"
     }
   },
   "footer": {
@@ -121,9 +120,9 @@
     "allTools": "Semua alat",
     "allComparisons": "Semua perbandingan",
     "compareLinks": {
-      "kanso": "Alternatif Bobby & Rocket Money",
+      "subward": "Alternatif Bobby & Rocket Money",
       "pulselog": "PulseLog vs. aplikasi kesehatan cloud",
-      "closetcraft": "ClosetCraft vs. aplikasi lemari berlangganan"
+      "stillhum": "StillHum vs. subscription white noise apps"
     },
     "copyright": "© 2026 HelpfulBench. Independen dan didanai mandiri.",
     "noTrackers": "Situs ini tidak menggunakan pelacak atau cookie pihak ketiga."
@@ -153,18 +152,18 @@
       "tagline": "Catat tekanan darah dalam hitungan detik dan lihat tren yang mudah dibaca dokter.",
       "description": "Simpan hasil ukur, tambahkan catatan, dan ekspor PDF rapi untuk kunjungan dokter. Semuanya tersimpan di iPhone Anda, tidak pernah di server."
     },
-    "closetcraft": {
-      "category": "Gaya Hidup",
-      "short": "Lemari digital & perencana padu padan",
-      "tagline": "Ubah pakaian yang sudah Anda miliki menjadi padu padan yang benar-benar Anda pakai.",
-      "description": "Katalogkan isi lemari, susun tampilan, dan temukan kembali pakaian yang terlupakan. Lemari Anda tetap privat."
-    },
-    "kanso": {
+    "subward": {
       "category": "Keuangan",
       "short": "Pelacak langganan & uji coba gratis",
       "tagline": "Cegah setiap perpanjangan dan uji coba gratis sebelum menagih Anda.",
       "description": "Tambahkan langganan secara manual, dapatkan pengingat sebelum diperpanjang, dan lihat berapa banyak uang yang Anda hemat dengan berhenti berlangganan. Tanpa login bank.",
       "highlightLabel": "Melacak penghematan"
+    },
+    "stillhum": {
+      "category": "Kesehatan",
+      "short": "White noise prosedural & suara tidur",
+      "tagline": "Sintesis lanskap suara tidur yang mulus secara lokal waktu nyata tanpa izin perangkat apa pun.",
+      "description": "Padukan generator white, pink, brown, dan green noise serta suara hujan, ombak, dan kipas di RAM dengan pengatur waktu tidur pudar halus."
     }
   },
   "toolsMeta": {
@@ -180,15 +179,15 @@
       "title": "Kalkulator tanggal akhir uji coba gratis",
       "body": "Temukan tanggal pasti uji coba berubah berbayar, dan kapan harus membatalkan."
     },
-    "cost-per-wear-calculator": {
-      "title": "Kalkulator biaya per pemakaian",
-      "body": "Hitung pakaian mana yang paling sepadan mengisi lemari Anda."
+    "white-noise-mixer": {
+      "title": "White, pink & brown noise generator",
+      "body": "Compare real-time procedural noise colors in your browser with a sleep fade timer."
     }
   },
   "home": {
     "seo": {
       "title": "HelpfulBench: aplikasi iOS tenang & privat, cukup bayar sekali",
-      "description": "HelpfulBench membuat aplikasi iPhone yang tenang dan privat: PulseLog, ClosetCraft, dan Kanso. Tanpa iklan, tanpa akun, data tetap di perangkat Anda, dan cukup bayar sekali."
+      "description": "HelpfulBench membuat aplikasi iPhone yang tenang dan privat: PulseLog, StillHum, dan SubWard. Tanpa iklan, tanpa akun, data tetap di perangkat Anda, dan cukup bayar sekali."
     },
     "heroBadge": "Studio iOS independen",
     "heroTitle": "Aplikasi tenang dan privat yang menghargai Anda",
@@ -209,17 +208,29 @@
         {
           "title": "Privat sejak awal",
           "body": "Catatan Anda tersimpan di iPhone Anda. Tidak ada akun yang perlu dibuat dan tidak ada server kami yang pernah melihat data Anda.",
-          "points": ["Tanpa daftar atau email", "Tanpa analitik atau pelacak", "Kunci Face ID opsional"]
+          "points": [
+            "Tanpa daftar atau email",
+            "Tanpa analitik atau pelacak",
+            "Kunci Face ID opsional"
+          ]
         },
         {
           "title": "Bayar sekali",
           "body": "Satu harga yang jujur di App Store. Setiap pembaruan sudah termasuk, dengan paket awal gratis dan opsi Pro seumur hidup.",
-          "points": ["Termasuk Family Sharing", "Pembaruan gratis seumur hidup", "Tanpa langganan paksaan"]
+          "points": [
+            "Termasuk Family Sharing",
+            "Pembaruan gratis seumur hidup",
+            "Tanpa langganan paksaan"
+          ]
         },
         {
           "title": "Dibuat untuk masalah nyata",
           "body": "Setiap aplikasi berawal dari keluhan sehari-hari yang kami pelajari di ribuan ulasan pengguna, lalu tetap fokus menyelesaikan masalah itu saja.",
-          "points": ["Catat dalam hitungan detik", "Berfungsi penuh secara offline", "Ekspor data Anda kapan saja"]
+          "points": [
+            "Catat dalam hitungan detik",
+            "Berfungsi penuh secara offline",
+            "Ekspor data Anda kapan saja"
+          ]
         }
       ]
     },
@@ -237,8 +248,8 @@
   },
   "appsPage": {
     "seo": {
-      "title": "Aplikasi iPhone Kami — PulseLog, ClosetCraft & Kanso",
-      "description": "Jelajahi semua aplikasi iPhone yang tenang dan privat dari HelpfulBench: catatan tekanan darah PulseLog, lemari digital ClosetCraft, serta pelacak langganan & uji coba Kanso."
+      "title": "Aplikasi iPhone Kami — PulseLog, StillHum & SubWard",
+      "description": "Jelajahi semua aplikasi iPhone yang tenang dan privat dari HelpfulBench: catatan tekanan darah PulseLog, lemari digital StillHum, serta pelacak langganan & uji coba SubWard."
     },
     "eyebrow": "Aplikasi iPhone",
     "title": "Tiga aplikasi terfokus, dibuat tanpa iklan atau akun",
@@ -257,7 +268,11 @@
     "eyebrow": "Alat Gratis",
     "title": "Kalkulator praktis yang berjalan langsung di browser Anda",
     "intro": "Tanpa daftar, tanpa gerbang email, dan apa pun yang Anda masukkan tidak disimpan atau dikirim ke server mana pun.",
-    "badges": ["100% gratis", "Tanpa daftar", "Berjalan offline di browser Anda"],
+    "badges": [
+      "100% gratis",
+      "Tanpa daftar",
+      "Berjalan offline di browser Anda"
+    ],
     "ctaTitle": "Ingin alat-alat ini selalu ada di saku Anda?",
     "ctaBody": "Aplikasi iPhone kami menghadirkan pengingat, catatan offline, dan ekspor yang rapi tanpa iklan dan tanpa akun.",
     "ctaSecondary": "Lihat semua aplikasi"
@@ -265,7 +280,7 @@
   "comparePage": {
     "seo": {
       "title": "Perbandingan Aplikasi — Panduan Jujur Tanpa Bias Afiliasi",
-      "description": "Perbandingan berdampingan PulseLog, ClosetCraft, dan Kanso melawan aplikasi kesehatan cloud, lemari berlangganan, dan pelacak yang terhubung ke bank."
+      "description": "Perbandingan berdampingan PulseLog, StillHum, dan SubWard melawan aplikasi kesehatan cloud, lemari berlangganan, dan pelacak yang terhubung ke bank."
     },
     "eyebrow": "Bandingkan",
     "title": "Perbandingan jujur, termasuk kapan sebaiknya tidak memilih kami",
@@ -348,10 +363,10 @@
     },
     "eyebrow": "Materi pers",
     "title": "Sumber daya pers & media",
-    "introPrefix": "Semua yang dibutuhkan jurnalis, buletin, dan pengulas untuk meliput PulseLog, ClosetCraft, dan Kanso. Kirim email ke",
+    "introPrefix": "Semua yang dibutuhkan jurnalis, buletin, dan pengulas untuk meliput PulseLog, StillHum, dan SubWard. Kirim email ke",
     "introSuffix": "untuk kode promo App Store atau tangkapan layar.",
     "boilerplateTitle": "Profil singkat studio",
-    "boilerplateBody": "HelpfulBench adalah studio aplikasi iOS independen yang didanai mandiri dan membangun utilitas harian yang tenang tanpa iklan, tanpa akun wajib, serta 100% penyimpanan data di perangkat. Jajarannya mencakup PulseLog (catatan tekanan darah), ClosetCraft (lemari digital privat & perencana padu padan), dan Kanso (pelacak langganan & uji coba gratis). Setiap aplikasi menawarkan paket gratis yang fungsional beserta peningkatan Pro Seumur Hidup bayar sekali dengan Family Sharing.",
+    "boilerplateBody": "HelpfulBench adalah studio aplikasi iOS independen yang didanai mandiri dan membangun utilitas harian yang tenang tanpa iklan, tanpa akun wajib, serta 100% penyimpanan data di perangkat. Jajarannya mencakup PulseLog (catatan tekanan darah), StillHum (lemari digital privat & perencana padu padan), dan SubWard (pelacak langganan & uji coba gratis). Setiap aplikasi menawarkan paket gratis yang fungsional beserta peningkatan Pro Seumur Hidup bayar sekali dengan Family Sharing.",
     "factsTitle": "Lembar fakta aplikasi",
     "tableHeaders": {
       "app": "Aplikasi",
@@ -373,7 +388,11 @@
     "eyebrow": "Privasi",
     "title": "Kebijakan Privasi HelpfulBench",
     "intro": "Model bisnis kami sederhana: kami menjual aplikasi iOS yang jelas dan jujur, bukan data pribadi atau tayangan iklan.",
-    "badges": ["Tanpa SDK iklan", "Tanpa cookie pelacak di situs ini", "Catatan aplikasi tetap di iPhone Anda"],
+    "badges": [
+      "Tanpa SDK iklan",
+      "Tanpa cookie pelacak di situs ini",
+      "Catatan aplikasi tetap di iPhone Anda"
+    ],
     "sections": [
       {
         "title": "Situs web & alat browser ini",
@@ -399,11 +418,36 @@
   "toolWidgets": {
     "bloodPressure": {
       "cats": {
-        "normal": { "label": "Normal", "sys": "Kurang dari 120", "join": "dan", "dia": "Kurang dari 80" },
-        "elevated": { "label": "Meningkat", "sys": "120–129", "join": "dan", "dia": "Kurang dari 80" },
-        "stage1": { "label": "Tinggi: Tahap 1", "sys": "130–139", "join": "atau", "dia": "80–89" },
-        "stage2": { "label": "Tinggi: Tahap 2", "sys": "140 atau lebih", "join": "atau", "dia": "90 atau lebih" },
-        "crisis": { "label": "Kritis (rentang darurat)", "sys": "Lebih dari 180", "join": "dan/atau", "dia": "Lebih dari 120" }
+        "normal": {
+          "label": "Normal",
+          "sys": "Kurang dari 120",
+          "join": "dan",
+          "dia": "Kurang dari 80"
+        },
+        "elevated": {
+          "label": "Meningkat",
+          "sys": "120–129",
+          "join": "dan",
+          "dia": "Kurang dari 80"
+        },
+        "stage1": {
+          "label": "Tinggi: Tahap 1",
+          "sys": "130–139",
+          "join": "atau",
+          "dia": "80–89"
+        },
+        "stage2": {
+          "label": "Tinggi: Tahap 2",
+          "sys": "140 atau lebih",
+          "join": "atau",
+          "dia": "90 atau lebih"
+        },
+        "crisis": {
+          "label": "Kritis (rentang darurat)",
+          "sys": "Lebih dari 180",
+          "join": "dan/atau",
+          "dia": "Lebih dari 120"
+        }
       },
       "chartAria": "Grafik yang menunjukkan {sys}/{dia} mmHg terhadap kategori tekanan darah",
       "chartAriaDefault": "Grafik kategori tekanan darah",
@@ -440,8 +484,24 @@
         "quarterly": "Setiap 3 bulan",
         "yearly": "Tahunan"
       },
-      "quickAdd": ["Streaming video", "Musik", "Penyimpanan cloud", "Berita", "Kebugaran", "VPN", "Game", "Paket bahan masakan"],
-      "examples": ["Streaming video", "Musik", "Penyimpanan cloud", "Aplikasi berita", "Aplikasi kebugaran", "Editor foto"],
+      "quickAdd": [
+        "Streaming video",
+        "Musik",
+        "Penyimpanan cloud",
+        "Berita",
+        "Kebugaran",
+        "VPN",
+        "Game",
+        "Paket bahan masakan"
+      ],
+      "examples": [
+        "Streaming video",
+        "Musik",
+        "Penyimpanan cloud",
+        "Aplikasi berita",
+        "Aplikasi kebugaran",
+        "Editor foto"
+      ],
       "colService": "Layanan",
       "colPrice": "Harga",
       "colBilled": "Ditagih",
@@ -537,44 +597,6 @@
       "insightIphoneKeep": "Di iPhone, langsung membatalkan uji coba gratis biasanya tetap memberi akses hingga tanggal akhir uji coba — periksa layar konfirmasi.",
       "insightAvoidCharge": "Membatalkan sebelum {cancelBy} menghindarkan Anda dari tagihan otomatis sebesar {amount}.",
       "insightEnterPrice": "Masukkan harga setelah uji coba di atas untuk melihat besarnya biaya jika lupa membatalkan."
-    },
-    "costPerWear": {
-      "examples": ["Mantel wol", "Atasan pesta", "Sneakers harian"],
-      "colItem": "Barang",
-      "colPricePaid": "Harga beli",
-      "colWearsMonth": "Pemakaian / bulan",
-      "colYearsKept": "Lama disimpan (tahun)",
-      "itemFallback": "Barang {index}",
-      "itemNameAria": "Nama barang {index}",
-      "itemPlaceholder": "mis. Jaket denim",
-      "removeAria": "Hapus {name}",
-      "priceAria": "Harga beli {name}",
-      "wearsAria": "Pemakaian {name} per bulan",
-      "yearsAria": "Lama {name} disimpan dalam tahun",
-      "mobileHint": "Harga · pakai per bulan · tahun disimpan",
-      "addButton": "Tambah barang",
-      "resetExample": "Atur ulang contoh",
-      "tip": "Tips: tambahkan beberapa pakaian untuk membandingkannya. Pilih satu baris untuk melihat hasilnya.",
-      "thisItem": "Barang ini",
-      "itemCosts": "Biaya {name}",
-      "perWearUnit": "per pemakaian",
-      "wearsSummarySingle": "{wears} kali pakai selama {years} tahun seharga {price}",
-      "wearsSummaryPlural": "{wears} kali pakai selama {years} tahun seharga {price}",
-      "comparedLabel": "Dibandingkan, biaya per pemakaian terendah di urutan atas",
-      "unnamed": "Tanpa nama",
-      "emptyLabel": "Biaya per pemakaian",
-      "emptyHint": "Masukkan harga dan seberapa sering Anda memakainya.",
-      "mobileSummary": "{name}: {cpw} per pemakaian",
-      "mobileItemFallback": "Barang",
-      "headlineEmpty": "Tambahkan satu pakaian di atas untuk melihat biaya per pemakaiannya.",
-      "headlineResult": "{name} Anda jatuhnya {cpw} setiap kali dipakai.",
-      "headlineItemFallback": "barang",
-      "insightDropBelow1Single": "Pakai {count} kali lagi agar biayanya turun di bawah $1 per pemakaian.",
-      "insightDropBelow1Plural": "Pakai {count} kali lagi agar biayanya turun di bawah $1 per pemakaian.",
-      "insightMatchBest": "Untuk menyamai {bestName} di {bestCpw} per pemakaian, Anda perlu memakai ini {need} kali secara total.",
-      "insightBestFallback": "barang paling hemat Anda",
-      "insightDoubleYears": "Menyimpannya selama {yearsDouble} tahun alih-alih {years} tahun akan memotong biaya jadi separuhnya menjadi {halfCpw} per pemakaian.",
-      "insightIgnoreCare": "Biaya per pemakaian tidak menghitung perawatan dan perbaikan. Tambahkan biaya tersebut ke harga untuk gambaran yang lebih lengkap."
     }
   }
 }

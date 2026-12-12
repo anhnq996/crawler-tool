@@ -18,6 +18,12 @@ xcuserdata/
 .DS_Store
 ._*
 
+# Downloaded & mastered CC0 audio libraries (audition locally before bundling)
+AudioAssets/raw/
+AudioAssets/mastered/
+AudioAssets/all_for_listening/
+AudioAssets/selected_19_for_app/
+
 # Local secrets & environment configuration (never commit live keys)
 .env
 .env.local

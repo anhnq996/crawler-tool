@@ -180,9 +180,9 @@ public struct LocalAudioPrivacySheetView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Text(L10n.tr("100% Procedural Offline Synthesis", locale: locale))
+                    Text(L10n.tr("100% Offline Hybrid Audio", locale: locale))
                         .font(AppTypography.sectionHeader)
-                    Text(L10n.tr("StillHum generates every noise color, fan, rain, ocean, cabin, and heartbeat sound mathematically on your device via AVAudioSourceNode. Zero audio tracks are downloaded or streamed, and zero network requests are ever made for playback or license verification.", locale: locale))
+                    Text(L10n.tr("StillHum combines 6 real-time AVAudioSourceNode DSP generators with 19 bundled CC0/Public Domain field recordings stored directly inside the app. Zero audio tracks are streamed from the internet, and zero network checks are made for playback.", locale: locale))
                         .font(AppTypography.body)
                         .foregroundStyle(ThemeColors.textSecondary)
 

@@ -50,7 +50,7 @@ export default function PricingBlock({
               }`}
             >
               <div className="flex items-center justify-between gap-4">
-                <h3 className="text-[20px] font-semibold tracking-[-0.015em] text-ink">{p.name}</h3>
+                <h3 id={`plan-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} className="text-[20px] font-semibold tracking-[-0.015em] text-ink">{p.name}</h3>
                 {p.tag && <span className="rounded-full bg-(--accent) px-3 py-1 text-[12px] font-semibold text-white">{p.tag}</span>}
               </div>
               <p className="mt-5 flex items-baseline gap-2">

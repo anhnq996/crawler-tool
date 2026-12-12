@@ -10,7 +10,7 @@ public struct PaywallView: View {
     @Environment(SleepAudioEngine.self) private var audioEngine
 
     @ScaledMetric(relativeTo: .caption) private var tierColumnWidth: CGFloat = 54
-    @State private var selectedProductID: String = AppConstants.lifetimeProductID
+    @State private var selectedProductID: String = AppConstants.annualProductID
     @State private var activeSafariURL: URL? = nil
     @State private var showPrivacySheet = false
     @State private var statusBanner: String? = nil
@@ -80,11 +80,11 @@ public struct PaywallView: View {
                     .foregroundStyle(ThemeColors.brandTint)
             }
 
-            Text(L10n.tr("Pay Once. Sleep Deeper. Zero Ads.", locale: locale))
+            Text(L10n.tr("Try 7 Days Free, or Pay Once Forever.", locale: locale))
                 .font(.system(.title2, design: .rounded).weight(.bold))
                 .multilineTextAlignment(.center)
 
-            Text(L10n.tr("5 core procedural sounds and the full fade sleep timer stay free forever. Upgrade once to unlock Rain, Ocean, Cabin & Womb sounds, 6-layer mixing, biquad tone EQ, Baby & Tinnitus presets, and Widgets.", locale: locale))
+            Text(L10n.tr("9 core sounds and the sleep timer stay free forever with 0 ads. Unlock all 25 sounds, 6-layer mixing, 3-band EQ, Baby & Tinnitus presets, backup & Widgets.", locale: locale))
                 .font(AppTypography.body)
                 .foregroundStyle(ThemeColors.textSecondary)
                 .multilineTextAlignment(.center)
@@ -114,21 +114,21 @@ public struct PaywallView: View {
                     .foregroundStyle(ThemeColors.textSecondary)
                 }
                 Divider()
-                comparisonRow(feature: L10n.tr("Zero Ads & Offline Playback", locale: locale), free: true, pro: true)
-                Divider()
-                comparisonRow(feature: L10n.tr("5 Core Sounds (1 Active) + 1 Saved Favorite", locale: locale), free: true, pro: true)
+                comparisonRow(feature: L10n.tr("Zero Ads & 100% Offline", locale: locale), free: true, pro: true)
                 Divider()
                 comparisonRow(feature: L10n.tr("Full Smooth Fade Sleep Timer", locale: locale), free: true, pro: true)
                 Divider()
-                comparisonRow(feature: L10n.tr("All 9 Sounds (Rain, Ocean, Cabin, Womb)", locale: locale), free: false, pro: true)
+                comparisonRow(feature: L10n.tr("Sound Library (9 Free vs. All 25)", locale: locale), free: true, pro: true)
+                Divider()
+                comparisonRow(feature: L10n.tr("15s Live Preview for Pro Sounds", locale: locale), free: true, pro: true)
                 Divider()
                 comparisonRow(feature: L10n.tr("Mix Up to 6 Simultaneous Layers", locale: locale), free: false, pro: true)
                 Divider()
-                comparisonRow(feature: L10n.tr("3-Band Biquad Tone-Shaping EQ", locale: locale), free: false, pro: true)
+                comparisonRow(feature: L10n.tr("3-Band Biquad EQ & 5 EQ Presets", locale: locale), free: false, pro: true)
                 Divider()
-                comparisonRow(feature: L10n.tr("Baby Nursery & Tinnitus Presets", locale: locale), free: false, pro: true)
+                comparisonRow(feature: L10n.tr("All Presets, Custom Mixes & Backup", locale: locale), free: false, pro: true)
                 Divider()
-                comparisonRow(feature: L10n.tr("Unlimited Mixes & Home/Lock Widgets", locale: locale), free: false, pro: true)
+                comparisonRow(feature: L10n.tr("Home & Lock Screen Widgets", locale: locale), free: false, pro: true)
             }
         }
     }
@@ -166,7 +166,7 @@ public struct PaywallView: View {
             }
 
             ForEach(storeManager.packages) { pkg in
-                let isSelected = pkg.productID == (selectedPackage?.productID ?? AppConstants.lifetimeProductID)
+                let isSelected = pkg.productID == (selectedPackage?.productID ?? AppConstants.annualProductID)
 
                 Button {
                     HapticEngine.impact(.light)
@@ -262,7 +262,9 @@ public struct PaywallView: View {
                         Text(
                             pkg.isLifetime
                                 ? L10n.tr("Unlock Lifetime Pro — %@", locale: locale, arguments: [pkg.localizedPriceString])
-                                : L10n.tr("Subscribe Annually — %@", locale: locale, arguments: [pkg.localizedPriceString])
+                                : (pkg.hasFreeTrial
+                                   ? L10n.tr("Start 7-Day Free Trial", locale: locale)
+                                   : L10n.tr("Subscribe Annually — %@", locale: locale, arguments: [pkg.localizedPriceString]))
                         )
                     } else {
                         Text(L10n.tr("Continue", locale: locale))
@@ -276,6 +278,19 @@ public struct PaywallView: View {
             }
             .buttonStyle(PressScaleButtonStyle())
             .disabled(storeManager.isLoading)
+
+            if let pkg = selectedPackage, !pkg.isLifetime && pkg.hasFreeTrial {
+                Text(
+                    L10n.tr(
+                        "7 days free, then %@/year · Cancel anytime",
+                        locale: locale,
+                        arguments: [pkg.localizedPriceString]
+                    )
+                )
+                .font(AppTypography.captionBold)
+                .foregroundStyle(ThemeColors.textSecondary)
+                .multilineTextAlignment(.center)
+            }
 
             Button {
                 statusBanner = nil
@@ -316,9 +331,9 @@ public struct PaywallView: View {
         return VStack(spacing: 8) {
             Text(
                 L10n.tr(
-                    "Payment is charged to your Apple Account at confirmation. %@ (%@) is a one-time non-consumable purchase verified via StoreKit 2 with Family Sharing. %@ (1 Year, %@/year) automatically renews unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in your Apple Account Settings.",
+                    "Payment is charged to your Apple Account at confirmation, or after the 7-day free trial ends for %@. %@ (1 Year, %@/year) automatically renews unless canceled at least 24 hours before the end of the trial or current period. %@ (%@) is a one-time purchase with Family Sharing. Manage or cancel anytime in Apple Account Settings.",
                     locale: locale,
-                    arguments: [lifetimeTitle, lifetimePrice, annualTitle, annualPrice]
+                    arguments: [annualTitle, annualTitle, annualPrice, lifetimeTitle, lifetimePrice]
                 )
             )
             .font(.caption2)

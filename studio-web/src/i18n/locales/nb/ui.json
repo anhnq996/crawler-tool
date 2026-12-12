@@ -2,7 +2,7 @@
   "meta": {
     "defaultTitle": "HelpfulBench — Rolige, private iOS-apper du betaler for én gang",
     "titleTemplate": "%s | HelpfulBench",
-    "description": "HelpfulBench lager rolige, private iPhone-apper: PulseLog, ClosetCraft og Kanso. Ingen reklame, ingen kontoer, data forblir på enheten din, og du betaler én gang."
+    "description": "HelpfulBench lager rolige, private iPhone-apper: PulseLog, StillHum og SubWard. Ingen reklame, ingen kontoer, data forblir på enheten din, og du betaler én gang."
   },
   "nav": {
     "apps": "Apper",
@@ -104,10 +104,9 @@
     "accentLabel": "Aksent {accent}",
     "categoryLabels": {
       "Health": "Helse",
-      "Lifestyle": "Livsstil",
       "Finance": "Økonomi",
       "Money": "Penger",
-      "Style": "Stil"
+      "Sleep": "Søvn"
     }
   },
   "footer": {
@@ -121,9 +120,9 @@
     "allTools": "Alle verktøy",
     "allComparisons": "Alle sammenligninger",
     "compareLinks": {
-      "kanso": "Alternativ til Bobby & Rocket Money",
+      "subward": "Alternativ til Bobby & Rocket Money",
       "pulselog": "PulseLog mot skybaserte helseapper",
-      "closetcraft": "ClosetCraft mot garderobeapper med abonnement"
+      "stillhum": "StillHum vs. subscription white noise apps"
     },
     "copyright": "© 2026 HelpfulBench. Uavhengig og selvfinansiert.",
     "noTrackers": "Dette nettstedet bruker ingen sporere eller tredjeparts informasjonskapsler."
@@ -153,18 +152,18 @@
       "tagline": "Logg blodtrykket på sekunder og se trender legen din enkelt kan lese.",
       "description": "Registrer målinger, legg til notater og eksporter en ryddig PDF til legetimen. Alt lagres på din iPhone, aldri på en server."
     },
-    "closetcraft": {
-      "category": "Livsstil",
-      "short": "Digitalt klesskap og antrekksplanlegger",
-      "tagline": "Gjør klærne du allerede eier om til antrekk du faktisk vil bruke.",
-      "description": "Katalogiser garderoben, sett sammen antrekk og gjenoppdag plagg du hadde glemt. Klesskapet ditt forblir privat."
-    },
-    "kanso": {
+    "subward": {
       "category": "Økonomi",
       "short": "Sporing av abonnementer og prøveperioder",
       "tagline": "Fang opp hver fornyelse og gratis prøveperiode før du blir belastet.",
       "description": "Legg inn abonnementer manuelt, få varsel før hver fornyelse og se hvor mye du sparer på å si opp. Ingen bankinnlogging.",
       "highlightLabel": "Sporer besparelser"
+    },
+    "stillhum": {
+      "category": "Helse",
+      "short": "Prosedyregenerert hvit støy og søvnlyder",
+      "tagline": "Syntetiser sømløse søvnlydbilder lokalt i sanntid helt uten påkrevde tillatelser.",
+      "description": "Miks prosedyregenerert hvit, rosa, brun og grønn støy samt generatorer for regn, hav og vifte i RAM med myk uttoning på søvntimeren."
     }
   },
   "toolsMeta": {
@@ -180,15 +179,15 @@
       "title": "Kalkulator for utløp av gratis prøveperiode",
       "body": "Finn nøyaktig dato for når en prøveperiode går over til betalt, og når du må si opp."
     },
-    "cost-per-wear-calculator": {
-      "title": "Kalkulator for pris per bruk",
-      "body": "Finn ut hvilke plagg som virkelig gjør seg fortjent til plassen i klesskapet."
+    "white-noise-mixer": {
+      "title": "White, pink & brown noise generator",
+      "body": "Compare real-time procedural noise colors in your browser with a sleep fade timer."
     }
   },
   "home": {
     "seo": {
       "title": "HelpfulBench: rolige, private iOS-apper du betaler for én gang",
-      "description": "HelpfulBench lager rolige, private iPhone-apper: PulseLog, ClosetCraft og Kanso. Ingen reklame, ingen kontoer, data forblir på enheten din, og du betaler én gang."
+      "description": "HelpfulBench lager rolige, private iPhone-apper: PulseLog, StillHum og SubWard. Ingen reklame, ingen kontoer, data forblir på enheten din, og du betaler én gang."
     },
     "heroBadge": "Et uavhengig iOS-studio",
     "heroTitle": "Rolige, private apper som respekterer deg",
@@ -209,17 +208,29 @@
         {
           "title": "Privat fra bunnen av",
           "body": "Registreringene dine bor på din iPhone. Det finnes ingen konto å opprette og ingen server hos oss som noen gang ser dataene dine.",
-          "points": ["Ingen registrering eller e-post", "Ingen analyse eller sporere", "Valgfri Face ID-lås"]
+          "points": [
+            "Ingen registrering eller e-post",
+            "Ingen analyse eller sporere",
+            "Valgfri Face ID-lås"
+          ]
         },
         {
           "title": "Betal én gang",
           "body": "Én ærlig pris i App Store. Hver oppdatering er inkludert, med gratis startnivåer og Pro-alternativ for livstid.",
-          "points": ["Family Sharing inkludert", "Gratis oppdateringer livet ut", "Ingen tvungne abonnementer"]
+          "points": [
+            "Family Sharing inkludert",
+            "Gratis oppdateringer livet ut",
+            "Ingen tvungne abonnementer"
+          ]
         },
         {
           "title": "Bygget for ekte problemer",
           "body": "Hver app starter med en hverdagsfrustrasjon vi har studert i tusenvis av brukeranmeldelser, og holder fokus på å løse akkurat den.",
-          "points": ["Logg noe på sekunder", "Fungerer helt uten nett", "Eksporter dataene dine når som helst"]
+          "points": [
+            "Logg noe på sekunder",
+            "Fungerer helt uten nett",
+            "Eksporter dataene dine når som helst"
+          ]
         }
       ]
     },
@@ -237,8 +248,8 @@
   },
   "appsPage": {
     "seo": {
-      "title": "Våre iPhone-apper — PulseLog, ClosetCraft og Kanso",
-      "description": "Utforsk alle rolige, private iPhone-apper fra HelpfulBench: blodtrykksdagboken PulseLog, den digitale garderoben ClosetCraft og abonnementssporeren Kanso."
+      "title": "Våre iPhone-apper — PulseLog, StillHum og SubWard",
+      "description": "Utforsk alle rolige, private iPhone-apper fra HelpfulBench: blodtrykksdagboken PulseLog, den digitale garderoben StillHum og abonnementssporeren SubWard."
     },
     "eyebrow": "iPhone-apper",
     "title": "Tre fokuserte apper, bygget uten reklame eller kontoer",
@@ -257,7 +268,11 @@
     "eyebrow": "Gratisverktøy",
     "title": "Nyttige kalkulatorer rett i nettleseren din",
     "intro": "Ingen registrering, ingen e-postmur, og ingenting du skriver inn blir lagret eller sendt til noen server.",
-    "badges": ["100 % gratis", "Ingen registrering", "Kjører lokalt i nettleseren"],
+    "badges": [
+      "100 % gratis",
+      "Ingen registrering",
+      "Kjører lokalt i nettleseren"
+    ],
     "ctaTitle": "Vil du ha disse verktøyene i lomma?",
     "ctaBody": "Våre iPhone-apper gir deg påminnelser, lokal logging og ryddig eksport uten reklame og uten konto.",
     "ctaSecondary": "Se alle apper"
@@ -265,7 +280,7 @@
   "comparePage": {
     "seo": {
       "title": "Appsammenligninger — Ærlige guider uten affiliate-bindinger",
-      "description": "Side-ved-side-sammenligninger av PulseLog, ClosetCraft og Kanso mot skybaserte helseapper, klesskapsapper med abonnement og bankkoblede sporere."
+      "description": "Side-ved-side-sammenligninger av PulseLog, StillHum og SubWard mot skybaserte helseapper, klesskapsapper med abonnement og bankkoblede sporere."
     },
     "eyebrow": "Sammenlign",
     "title": "Ærlige sammenligninger, inkludert når du ikke bør velge oss",
@@ -348,10 +363,10 @@
     },
     "eyebrow": "Pressemateriell",
     "title": "Ressurser for presse og medier",
-    "introPrefix": "Alt journalister, nyhetsbrev og anmeldere trenger for å omtale PulseLog, ClosetCraft og Kanso. Send e-post til",
+    "introPrefix": "Alt journalister, nyhetsbrev og anmeldere trenger for å omtale PulseLog, StillHum og SubWard. Send e-post til",
     "introSuffix": "for App Store-kampanjekoder eller skjermbilder.",
     "boilerplateTitle": "Studiopresentasjon",
-    "boilerplateBody": "HelpfulBench er et uavhengig, selvfinansiert iOS-appstudio som lager rolige hverdagsverktøy uten reklame, uten kontotvang og med 100 % lokal lagring på enheten. Utvalget består av PulseLog (blodtrykksdagbok), ClosetCraft (privat digitalt klesskap og antrekksplanlegger) og Kanso (sporing av abonnementer og gratis prøveperioder). Hver app tilbyr et praktisk gratisnivå samt én engangsoppgradering til Livstids-Pro med Family Sharing.",
+    "boilerplateBody": "HelpfulBench er et uavhengig, selvfinansiert iOS-appstudio som lager rolige hverdagsverktøy uten reklame, uten kontotvang og med 100 % lokal lagring på enheten. Utvalget består av PulseLog (blodtrykksdagbok), StillHum (privat digitalt klesskap og antrekksplanlegger) og SubWard (sporing av abonnementer og gratis prøveperioder). Hver app tilbyr et praktisk gratisnivå samt én engangsoppgradering til Livstids-Pro med Family Sharing.",
     "factsTitle": "Faktaark for appene",
     "tableHeaders": {
       "app": "App",
@@ -373,7 +388,11 @@
     "eyebrow": "Personvern",
     "title": "Personvernerklæring for HelpfulBench",
     "intro": "Forretningsmodellen vår er enkel: vi selger ryddige iOS-apper, ikke personopplysninger eller annonsevisninger.",
-    "badges": ["Ingen reklame-SDK-er", "Ingen sporingskapsler på dette nettstedet", "Appdata forblir på din iPhone"],
+    "badges": [
+      "Ingen reklame-SDK-er",
+      "Ingen sporingskapsler på dette nettstedet",
+      "Appdata forblir på din iPhone"
+    ],
     "sections": [
       {
         "title": "Dette nettstedet og nettleserverktøyene",
@@ -399,11 +418,36 @@
   "toolWidgets": {
     "bloodPressure": {
       "cats": {
-        "normal": { "label": "Normalt", "sys": "Under 120", "join": "og", "dia": "Under 80" },
-        "elevated": { "label": "Forhøyet", "sys": "120–129", "join": "og", "dia": "Under 80" },
-        "stage1": { "label": "Høyt: Stadium 1", "sys": "130–139", "join": "eller", "dia": "80–89" },
-        "stage2": { "label": "Høyt: Stadium 2", "sys": "140 eller høyere", "join": "eller", "dia": "90 eller høyere" },
-        "crisis": { "label": "Alvorlig (kriseområde)", "sys": "Høyere enn 180", "join": "og/eller", "dia": "Høyere enn 120" }
+        "normal": {
+          "label": "Normalt",
+          "sys": "Under 120",
+          "join": "og",
+          "dia": "Under 80"
+        },
+        "elevated": {
+          "label": "Forhøyet",
+          "sys": "120–129",
+          "join": "og",
+          "dia": "Under 80"
+        },
+        "stage1": {
+          "label": "Høyt: Stadium 1",
+          "sys": "130–139",
+          "join": "eller",
+          "dia": "80–89"
+        },
+        "stage2": {
+          "label": "Høyt: Stadium 2",
+          "sys": "140 eller høyere",
+          "join": "eller",
+          "dia": "90 eller høyere"
+        },
+        "crisis": {
+          "label": "Alvorlig (kriseområde)",
+          "sys": "Høyere enn 180",
+          "join": "og/eller",
+          "dia": "Høyere enn 120"
+        }
       },
       "chartAria": "Diagram som viser {sys}/{dia} mmHg plottet mot blodtrykkskategorier",
       "chartAriaDefault": "Diagram over blodtrykkskategorier",
@@ -440,8 +484,24 @@
         "quarterly": "Hver 3. måned",
         "yearly": "Årlig"
       },
-      "quickAdd": ["Videostrømming", "Musikk", "Skylagring", "Nyheter", "Trening", "VPN", "Spill", "Matkasse"],
-      "examples": ["Videostrømming", "Musikk", "Skylagring", "Nyhetsapp", "Treningsapp", "Bilderedigering"],
+      "quickAdd": [
+        "Videostrømming",
+        "Musikk",
+        "Skylagring",
+        "Nyheter",
+        "Trening",
+        "VPN",
+        "Spill",
+        "Matkasse"
+      ],
+      "examples": [
+        "Videostrømming",
+        "Musikk",
+        "Skylagring",
+        "Nyhetsapp",
+        "Treningsapp",
+        "Bilderedigering"
+      ],
       "colService": "Tjeneste",
       "colPrice": "Pris",
       "colBilled": "Faktureres",
@@ -537,44 +597,6 @@
       "insightIphoneKeep": "På iPhone beholder du som regel tilgangen frem til prøveperiodens sluttdato selv om du sier opp med én gang — sjekk bekreftelsesskjermen.",
       "insightAvoidCharge": "Ved å si opp før {cancelBy} unngår du en automatisk belastning på {amount}.",
       "insightEnterPrice": "Skriv inn prisen etter prøveperioden ovenfor for å se hva det koster å glemme den."
-    },
-    "costPerWear": {
-      "examples": ["Ullkåpe", "Festtopp", "Hverdagssneakers"],
-      "colItem": "Plagg",
-      "colPricePaid": "Betalt pris",
-      "colWearsMonth": "Bruk / måned",
-      "colYearsKept": "År beholdt",
-      "itemFallback": "Plagg {index}",
-      "itemNameAria": "Navn på plagg {index}",
-      "itemPlaceholder": "f.eks. Dongerijakke",
-      "removeAria": "Fjern {name}",
-      "priceAria": "Betalt pris for {name}",
-      "wearsAria": "Antall gangers bruk per måned for {name}",
-      "yearsAria": "Antall år beholdt for {name}",
-      "mobileHint": "Pris · bruk per måned · år beholdt",
-      "addButton": "Legg til plagg",
-      "resetExample": "Tilbakestill eksempel",
-      "tip": "Tips: legg til flere plagg for å sammenligne dem. Velg en rad for å se resultatet.",
-      "thisItem": "Dette plagget",
-      "itemCosts": "{name} koster",
-      "perWearUnit": "per bruk",
-      "wearsSummarySingle": "{wears} gangers bruk over {years} år for {price}",
-      "wearsSummaryPlural": "{wears} gangers bruk over {years} år for {price}",
-      "comparedLabel": "Sammenlignet, lavest pris per bruk først",
-      "unnamed": "Uten navn",
-      "emptyLabel": "Pris per bruk",
-      "emptyHint": "Skriv inn pris og hvor ofte du bruker det.",
-      "mobileSummary": "{name}: {cpw} per bruk",
-      "mobileItemFallback": "Plagg",
-      "headlineEmpty": "Legg til et klesplagg ovenfor for å se prisen per bruk.",
-      "headlineResult": "Kostnaden for {name} blir {cpw} per bruk.",
-      "headlineItemFallback": "plagget",
-      "insightDropBelow1Single": "Bruk det {count} gang til, så faller prisen under $1 per bruk.",
-      "insightDropBelow1Plural": "Bruk det {count} ganger til, så faller prisen under $1 per bruk.",
-      "insightMatchBest": "For å matche {bestName} på {bestCpw} per bruk, må du bruke dette {need} ganger totalt.",
-      "insightBestFallback": "ditt mest lønnsomme plagg",
-      "insightDoubleYears": "Hvis du beholder det i {yearsDouble} år i stedet for {years}, halveres kostnaden til {halfCpw} per bruk.",
-      "insightIgnoreCare": "Pris per bruk tar ikke hensyn til vask, vedlikehold og reparasjoner. Legg til disse i prisen for et mer fullstendig bilde."
     }
   }
 }

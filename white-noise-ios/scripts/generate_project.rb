@@ -27,7 +27,7 @@ project.build_configurations.each do |config|
   config.build_settings['CLANG_ENABLE_MODULES'] = 'YES'
   config.build_settings['ENABLE_USER_SCRIPT_SANDBOXING'] = 'YES'
   config.build_settings['MARKETING_VERSION'] = '1.0.0'
-  config.build_settings['CURRENT_PROJECT_VERSION'] = '1'
+  config.build_settings['CURRENT_PROJECT_VERSION'] = '2'
   config.build_settings['STRING_CATALOG_GENERATE_SYMBOLS'] = 'NO'
 end
 
@@ -178,12 +178,13 @@ test_source_files.each do |rel|
   test_target.source_build_phase.add_file_reference(ref, true)
 end
 
-# 5. App & Widget Resources (Assets.xcassets, Localizable.xcstrings, InfoPlist.xcstrings, PrivacyInfo.xcprivacy)
+# 5. App & Widget Resources (Assets.xcassets, Localizable.xcstrings, InfoPlist.xcstrings, PrivacyInfo.xcprivacy, Sounds)
 %w[
   App/Resources/Assets.xcassets
   App/Resources/Localizable.xcstrings
   App/Resources/InfoPlist.xcstrings
   App/Resources/PrivacyInfo.xcprivacy
+  App/Resources/Sounds
 ].each do |rel|
   abs = File.join(PROJECT_ROOT, rel)
   next unless File.exist?(abs)

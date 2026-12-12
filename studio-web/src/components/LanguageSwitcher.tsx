@@ -80,7 +80,7 @@ export default function LanguageSwitcher() {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listboxId}
-        aria-label={`${ui.lang.switchLabel}: ${activeLang.nativeName}`}
+        aria-label={`${activeLang.shortCode} — ${ui.lang.switchLabel}: ${activeLang.nativeName}`}
         onClick={() => setOpen((v) => !v)}
         className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full bg-white px-2.5 text-[13px] font-medium text-ink shadow-[0_0_0_1px_var(--color-line)] transition-all duration-200 hover:shadow-[0_0_0_1px_var(--color-line-strong)] active:scale-[0.98] @3xl:h-10 @3xl:px-3.5 @3xl:text-[14px] ${
           open ? 'ring-2 ring-kanso/25 shadow-[0_0_0_1px_var(--color-kanso)]' : ''

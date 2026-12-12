@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import ComparisonPage from '@/templates/ComparisonPage'
 import { COMPARE_CONTENT } from '@/content'
-import { buildAlternates, isValidLocale } from '@/i18n/config'
+import { buildPageMetadata, isValidLocale } from '@/i18n/config'
 import { getLocalizedComparePage } from '@/i18n/builders'
 
 export function generateStaticParams() {
@@ -18,15 +18,14 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {}
   const data = await getLocalizedComparePage(slug, locale)
   if (!data) return {}
-  return {
+  return buildPageMetadata({
     title: data.content.seo.title,
     description: data.content.seo.description,
-    alternates: buildAlternates(`/compare/${slug}`, locale),
-    openGraph: {
-      title: data.content.seo.title,
-      description: data.content.seo.description,
-    },
-  }
+    barePath: `/compare/${slug}`,
+    locale,
+    type: 'article',
+    publishedTime: `${data.content.hero.updated.iso}T00:00:00Z`,
+  })
 }
 
 export default async function SingleComparePage({

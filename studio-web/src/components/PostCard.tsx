@@ -55,7 +55,7 @@ export default function PostCard({
         <span aria-hidden>&middot;</span>
         {post.readTime}
       </p>
-      <H className="mt-3 text-[20px] leading-snug font-semibold tracking-[-0.015em] text-balance text-ink @3xl:text-[22px]">
+      <H id={`post-${post.slug}`} className="mt-3 text-[20px] leading-snug font-semibold tracking-[-0.015em] text-balance text-ink @3xl:text-[22px]">
         <Link href={href} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-line-strong group-hover:underline-offset-4">
           {post.title}
         </Link>

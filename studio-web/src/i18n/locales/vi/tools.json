@@ -8,11 +8,19 @@
     "title": "Bảng Huyết áp theo Tuổi & Kiểm tra Phân loại",
     "titleTail": "",
     "intro": "Nhập hai chỉ số từ máy đo để xem kết quả nằm ở phân loại nào và vị trí trên bảng chuẩn.",
-    "badges": ["Miễn phí", "Không cần đăng ký", "Không lưu hay gửi dữ liệu"],
+    "badges": [
+      "Miễn phí",
+      "Không cần đăng ký",
+      "Không lưu hay gửi dữ liệu"
+    ],
     "cta": {
       "title": "Giữ nhật ký huyết áp để bác sĩ dễ theo dõi",
       "body": "PulseLog ghi chỉ số trong vài giây, quét máy đo vòng bít và tạo tệp PDF chuẩn phòng khám. Dữ liệu nằm trên iPhone của bạn.",
-      "points": ["Tải về miễn phí", "Pro $12.99 một lần", "Không quảng cáo"]
+      "points": [
+        "Tải về miễn phí",
+        "Pro $12.99 một lần",
+        "Không quảng cáo"
+      ]
     },
     "howTo": {
       "title": "Cách kiểm tra phân loại huyết áp",
@@ -89,18 +97,26 @@
   },
   "subscription-cost-calculator": {
     "seo": {
-      "title": "Công cụ Tính Chi phí Gói đăng ký: Bạn Đang Chi Thực tế Bao nhiêu? | Kanso",
+      "title": "Công cụ Tính Chi phí Gói đăng ký: Bạn Đang Chi Thực tế Bao nhiêu? | SubWard",
       "description": "Công cụ tính chi phí gói đăng ký miễn phí. Nhập các gói xem phim, ứng dụng và hội viên để xem tổng tiền thực tế theo tháng, năm và gói dùng thử sắp hết hạn. Không cần đăng ký."
     },
     "breadcrumbLabel": "Tính chi phí gói đăng ký",
     "title": "Công cụ Tính Chi phí Gói đăng ký",
     "titleTail": "bạn đang chi thực tế bao nhiêu?",
     "intro": "Thêm từng dịch vụ, mức giá và chu kỳ thu phí. Tổng chi hằng tháng và hằng năm sẽ tự cập nhật ngay khi bạn nhập.",
-    "badges": ["Miễn phí", "Không cần đăng ký", "Không lưu hay gửi dữ liệu"],
+    "badges": [
+      "Miễn phí",
+      "Không cần đăng ký",
+      "Không lưu hay gửi dữ liệu"
+    ],
     "cta": {
       "title": "Nhận nhắc nhở dùng thử ngay trên iPhone",
-      "body": "Kanso nhắc bạn trước khi gói dùng thử tự chuyển tính phí và gói đăng ký gia hạn, để bạn chỉ trả tiền cho những gì thực sự còn dùng.",
-      "points": ["Miễn phí 5 mục đang chạy", "Pro $14.99 một lần", "Không đăng nhập ngân hàng"]
+      "body": "SubWard nhắc bạn trước khi gói dùng thử tự chuyển tính phí và gói đăng ký gia hạn, để bạn chỉ trả tiền cho những gì thực sự còn dùng.",
+      "points": [
+        "Miễn phí 5 mục đang chạy",
+        "Pro $14.99 một lần",
+        "Không đăng nhập ngân hàng"
+      ]
     },
     "howTo": {
       "title": "Cách dùng công cụ tính chi phí gói đăng ký",
@@ -133,7 +149,9 @@
         },
         {
           "title": "Cách tìm các gói đăng ký bạn đã quên",
-          "paragraphs": ["Chỉ cần rà soát nhanh là thường phát hiện ít nhất một khoản bạn không còn dùng nữa."],
+          "paragraphs": [
+            "Chỉ cần rà soát nhanh là thường phát hiện ít nhất một khoản bạn không còn dùng nữa."
+          ],
           "list": [
             "Trên iPhone, mở Cài đặt, chạm vào tên bạn, rồi chọn Đăng ký (Subscriptions).",
             "Tìm trong hộp thư email với các từ khóa “receipt”, “renewal” và “trial” (hoặc “biên lai”, “gia hạn”).",
@@ -163,25 +181,33 @@
         },
         {
           "q": "Làm sao để được nhắc trước khi gói dùng thử kết thúc?",
-          "a": "Hãy đặt lời nhắc trên lịch vài ngày trước hạn chót, hoặc dùng ứng dụng như Kanso để nhận thông báo trước khi gói dùng thử chuyển tính phí và gói đăng ký gia hạn."
+          "a": "Hãy đặt lời nhắc trên lịch vài ngày trước hạn chót, hoặc dùng ứng dụng như SubWard để nhận thông báo trước khi gói dùng thử chuyển tính phí và gói đăng ký gia hạn."
         }
       ]
     }
   },
   "free-trial-end-date": {
     "seo": {
-      "title": "Công cụ Tính Ngày hết Dùng thử: Khi nào Nên Hủy? | Kanso",
+      "title": "Công cụ Tính Ngày hết Dùng thử: Khi nào Nên Hủy? | SubWard",
       "description": "Tìm chính xác ngày gói dùng thử 3 ngày, 7 ngày, 14 ngày hoặc 1 tháng chuyển sang trả phí, cùng hạn chót hủy an toàn trên Apple App Store hoặc Google Play."
     },
     "breadcrumbLabel": "Tính ngày kết thúc dùng thử",
     "title": "Công cụ Tính Ngày kết thúc Dùng thử",
     "titleTail": "tìm đúng ngày cần hủy",
     "intro": "Nhập ngày bạn bắt đầu dùng thử và thời hạn gói. Xem ngày chuyển sang trả phí, ngày hủy an toàn và tải lời nhắc lịch.",
-    "badges": ["Miễn phí", "Không cần đăng ký", "Không lưu hay gửi dữ liệu"],
+    "badges": [
+      "Miễn phí",
+      "Không cần đăng ký",
+      "Không lưu hay gửi dữ liệu"
+    ],
     "cta": {
       "title": "Nhận nhắc nhở trước 3 ngày, 24h và 2h trước khi bị trừ tiền",
-      "body": "Kanso theo dõi mọi gói dùng thử trên iPhone và mở trang hủy chính thức chỉ với một chạm. Không đăng nhập ngân hàng, không tài khoản.",
-      "points": ["Miễn phí 5 mục đang chạy", "Pro $14.99 một lần", "100% trên thiết bị"]
+      "body": "SubWard theo dõi mọi gói dùng thử trên iPhone và mở trang hủy chính thức chỉ với một chạm. Không đăng nhập ngân hàng, không tài khoản.",
+      "points": [
+        "Miễn phí 5 mục đang chạy",
+        "Pro $14.99 một lần",
+        "100% trên thiết bị"
+      ]
     },
     "howTo": {
       "title": "Cách tránh bị trừ tiền khi gói dùng thử kết thúc",
@@ -196,7 +222,7 @@
         },
         {
           "title": "Đặt lời nhắc sớm hơn một ngày",
-          "body": "Tải tệp lịch .ics ngay phía trên, hoặc theo dõi tự động toàn bộ gói dùng thử trong Kanso."
+          "body": "Tải tệp lịch .ics ngay phía trên, hoặc theo dõi tự động toàn bộ gói dùng thử trong SubWard."
         },
         {
           "title": "Hủy trực tiếp trong cài đặt cửa hàng",
@@ -214,7 +240,9 @@
         },
         {
           "title": "Giải thích quy tắc gia hạn 24 giờ",
-          "paragraphs": ["Hệ thống thanh toán của kho ứng dụng có thể xếp lệnh thu tiền gia hạn trước tới 24 giờ so với thời điểm bạn đăng ký."],
+          "paragraphs": [
+            "Hệ thống thanh toán của kho ứng dụng có thể xếp lệnh thu tiền gia hạn trước tới 24 giờ so với thời điểm bạn đăng ký."
+          ],
           "list": [
             "Với gói dùng thử 7 ngày bắt đầu sáng thứ Hai, hãy hủy chậm nhất vào sáng Chủ nhật.",
             "Với gói dùng thử 3 ngày, hãy quyết định vào ngày thứ 2 để chênh lệch múi giờ không làm bạn bất ngờ.",
@@ -244,83 +272,85 @@
       ]
     }
   },
-  "cost-per-wear-calculator": {
+  "white-noise-mixer": {
     "seo": {
-      "title": "Công cụ Tính Chi phí Mỗi lần Mặc: Có Đáng Mua Không? | ClosetCraft",
-      "description": "Công cụ tính chi phí mỗi lần mặc miễn phí. Nhập giá tiền, tần suất mặc và thời gian giữ món đồ để biết chi phí thực sự cho mỗi lần diện. So sánh nhiều món cạnh nhau."
+      "title": "Bộ tạo Tiếng ồn Trắng, Hồng & Nâu | StillHum",
+      "description": "Nghe thử tiếng ồn trắng, hồng, nâu và xanh lá tổng hợp trực tiếp trên trình duyệt kèm bộ lọc làm ấm âm thanh và hẹn giờ ngủ. Không quảng cáo."
     },
-    "breadcrumbLabel": "Tính chi phí mỗi lần mặc",
-    "title": "Công cụ Tính Chi phí Mỗi lần Mặc",
-    "titleTail": "mỗi món đồ thực sự tốn bao nhiêu?",
-    "intro": "Nhập giá mua, số lần mặc ước tính và thời gian dự định giữ món đồ. Thêm nhiều món khác để so sánh.",
-    "badges": ["Miễn phí", "Không cần đăng ký", "Không lưu hay gửi dữ liệu"],
+    "breadcrumbLabel": "Bộ tạo tiếng ồn trắng",
+    "title": "Bộ tạo Tiếng ồn Trắng, Hồng & Nâu",
+    "titleTail": "so sánh trực tiếp âm sắc giúp ngủ ngon",
+    "intro": "Nghe thử tiếng ồn trắng, hồng, nâu và xanh lá tạo trực tiếp trên trình duyệt, chỉnh độ ấm và đặt hẹn giờ tắt dần.",
+    "badges": [
+      "Chạy trên trình duyệt",
+      "Không tải lên",
+      "100% Web Audio"
+    ],
     "cta": {
-      "title": "Xem chi phí mỗi lần mặc cho cả tủ đồ",
-      "body": "ClosetCraft ghi nhận những gì bạn mặc và lên đồ từ quần áo bạn đã có, giúp tận dụng tối đa từng món đồ.",
-      "points": ["Miễn phí tới 60 món", "Pro $19.99 một lần", "Không quảng cáo"]
+      "title": "Blend 25 offline sleep sounds on your iPhone",
+      "body": "StillHum combines 6 procedural DSP generators and 19 stereo field recordings with 3-band EQ, S-curve fade timers, and zero ads.",
+      "points": [
+        "9 core sounds at $0",
+        "25 sounds in Pro ($14.99 once)",
+        "100% offline"
+      ]
     },
     "howTo": {
-      "title": "Cách tính chi phí mỗi lần mặc",
+      "title": "How to pick the right noise color for sleep or focus",
       "steps": [
         {
-          "title": "Nhập số tiền bạn đã trả",
-          "body": "Dùng đúng số tiền thực mua, có thể cộng thêm phí sửa đồ nếu muốn tính trọn vẹn hơn."
+          "title": "Switch between White, Pink, Brown, and Green",
+          "body": "Start with Pink or Brown noise for overnight sleep; try White noise if sudden hallway or traffic spikes wake you up."
         },
         {
-          "title": "Ước tính tần suất mặc",
-          "body": "Nghĩ theo một tháng điển hình. Một chiếc áo khoác theo mùa có thể đạt trung bình 4 đến 8 lần mặc mỗi tháng tính cả năm."
+          "title": "Dial down harsh hiss with Tone Warmth",
+          "body": "Slide Tone Warmth higher to softly roll off treble frequencies so speakers sound calm rather than sharp."
         },
         {
-          "title": "Chọn số năm bạn sẽ giữ món đồ",
-          "body": "Hãy ước lượng thực tế. Đồ cơ bản may kỹ thường dùng được nhiều năm; đồ chạy theo xu hướng thì khó bền hơn."
+          "title": "Set a sleep timer",
+          "body": "Choose 15, 30, 45, or 60 minutes — or run continuously while you study or work."
         },
         {
-          "title": "So sánh các món với nhau",
-          "body": "Thêm nhiều món để thấy món nào mang lại giá trị tốt nhất và món nào cần được lên đồ nhiều hơn."
+          "title": "Keep volume comfortable",
+          "body": "Use the lowest level that masks distracting spikes, especially in a nursery or overnight with headphones."
         }
       ],
       "sections": [
         {
-          "title": "Công thức tính chi phí mỗi lần mặc",
+          "title": "Why noise colors sound different to your ears",
           "paragraphs": [
-            "Chi phí mỗi lần mặc bằng giá mua chia cho tổng số lần bạn mặc món đồ đó. Công cụ này ước tính tổng số lần mặc = số lần mặc mỗi tháng × 12 × số năm giữ.",
-            "Ví dụ, một chiếc áo khoác giá $180 mặc 8 lần mỗi tháng trong 4 năm sẽ có khoảng 384 lần mặc, tức xấp xỉ $0.47 cho mỗi lần mặc. Một chiếc áo $40 chỉ mặc mỗi tháng một lần trong một năm tốn tới khoảng $3.33 mỗi lần mặc."
+            "White noise distributes equal energy across every frequency (0 dB per octave), which makes high frequencies feel bright. Pink noise rolls off at -3 dB per octave so each octave carries equal perceived energy, similar to steady rain.",
+            "Brown noise drops faster (-6 dB per octave), emphasizing deep low-frequency rumble like distant thunder or an airplane cabin. Green noise centers around natural mid-range frequencies near 500 Hz."
           ],
           "list": []
         },
         {
-          "title": "Cách giảm chi phí mỗi lần mặc",
-          "paragraphs": ["Món đồ tiết kiệm nhất thường là món bạn đã sở hữu sẵn và mặc thường xuyên."],
+          "title": "Procedural DSP vs short MP3 loops",
+          "paragraphs": [
+            "Many ad-supported sleep apps repeat a 10-second audio clip. Light sleepers often detect the click or repeating rhythm right as they drift off."
+          ],
           "list": [
-            "Phối thêm set đồ mới xoay quanh những món bạn ít khi đụng tới.",
-            "Chăm sóc quần áo đúng cách để bền lâu: giặt nước lạnh, phơi khô tự nhiên, sửa sớm khi sứt chỉ.",
-            "Trước khi mua món mới, tự hỏi mình sẽ thực sự mặc nó bao nhiêu lần.",
-            "Ưu tiên màu sắc và phom dáng dễ kết hợp với tủ đồ hiện có."
+            "Procedural DSP synthesizes every sample mathematically in real time with zero loop seams.",
+            "StillHum pairs 6 procedural generators with 19 stereo CC0 field recordings crossfaded over 100ms equal-power buffers.",
+            "Everything works offline in Airplane Mode with zero streaming or mid-night ad breaks."
           ]
         }
       ]
     },
     "faq": {
+      "title": "Frequently asked questions",
       "items": [
         {
-          "q": "Mức chi phí mỗi lần mặc bao nhiêu là tốt?",
-          "a": "Điều này tùy thuộc vào ngân sách của bạn và loại trang phục. So sánh các món ngay trong chính tủ đồ của bạn sẽ hữu ích hơn một con số cố định."
+          "q": "Which noise color is best for falling asleep?",
+          "a": "Most adults prefer pink noise or brown noise for sleep because they soften bright high frequencies compared with flat white noise."
         },
         {
-          "q": "Tôi có nên cộng thêm chi phí giặt hấp và sửa đồ không?",
-          "a": "Bạn hoàn toàn có thể làm vậy. Cộng các khoản đó vào giá mua để có con số sát thực tế hơn; công cụ sẽ tính theo bất kỳ mức giá nào bạn nhập."
+          "q": "Does this browser generator work offline once loaded?",
+          "a": "Yes. All four noise colors are synthesized directly inside your browser using the Web Audio API without streaming audio from a server."
         },
         {
-          "q": "Món đồ đắt hơn có luôn đáng tiền hơn không?",
-          "a": "Không hẳn. Nó chỉ đáng tiền hơn nếu bạn thực sự mặc đủ nhiều. Hãy dùng bảng so sánh để xem một món cần mặc bao nhiêu lần mới hiệu quả bằng món khác."
-        },
-        {
-          "q": "Trang web có lưu danh sách đồ của tôi không?",
-          "a": "Không. Không có dữ liệu nào được lưu hay gửi đi. Tải lại trang sẽ xóa danh sách của bạn."
-        },
-        {
-          "q": "Làm sao để theo dõi số lần mặc tự động?",
-          "a": "Các ứng dụng như ClosetCraft cho phép bạn ghi lại set đồ đã mặc mỗi ngày, nhờ đó chi phí mỗi lần mặc tự động cập nhật theo thời gian."
+          "q": "How is the StillHum iPhone app different from this web tool?",
+          "a": "StillHum adds 19 bundled stereo field recordings (rain, ocean, fire, forest), 6-channel multi-layer mixing, per-channel 3-band RBJ Biquad EQ, Lock Screen background audio, and Home & Lock Screen Widgets."
         }
       ]
     }

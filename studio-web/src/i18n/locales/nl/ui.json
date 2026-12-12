@@ -2,7 +2,7 @@
   "meta": {
     "defaultTitle": "HelpfulBench — Rustige, private iOS-apps waar je één keer voor betaalt",
     "titleTemplate": "%s | HelpfulBench",
-    "description": "HelpfulBench maakt rustige, private iPhone-apps: PulseLog, ClosetCraft en Kanso. Geen advertenties, geen accounts, je gegevens blijven op je apparaat en je betaalt één keer."
+    "description": "HelpfulBench maakt rustige, private iPhone-apps: PulseLog, StillHum en SubWard. Geen advertenties, geen accounts, je gegevens blijven op je apparaat en je betaalt één keer."
   },
   "nav": {
     "apps": "Apps",
@@ -104,10 +104,9 @@
     "accentLabel": "Accent {accent}",
     "categoryLabels": {
       "Health": "Gezondheid",
-      "Lifestyle": "Lifestyle",
       "Finance": "Financiën",
       "Money": "Geld",
-      "Style": "Stijl"
+      "Sleep": "Slaap"
     }
   },
   "footer": {
@@ -121,9 +120,9 @@
     "allTools": "Alle tools",
     "allComparisons": "Alle vergelijkingen",
     "compareLinks": {
-      "kanso": "Bobby & Rocket Money-alternatief",
+      "subward": "Bobby & Rocket Money-alternatief",
       "pulselog": "PulseLog vs. cloudgezondheidsapps",
-      "closetcraft": "ClosetCraft vs. kledingkast-apps met abonnement"
+      "stillhum": "StillHum vs. subscription white noise apps"
     },
     "copyright": "© 2026 HelpfulBench. Onafhankelijk en zelfgefinancierd.",
     "noTrackers": "Deze site gebruikt geen trackers of cookies van derden."
@@ -153,18 +152,18 @@
       "tagline": "Leg je bloeddruk in seconden vast en zie trends die je arts direct kan lezen.",
       "description": "Noteer metingen, voeg notities toe en exporteer een overzichtelijke PDF voor je afspraak. Alles wordt bewaard op je iPhone, nooit op een server."
     },
-    "closetcraft": {
-      "category": "Lifestyle",
-      "short": "Digitale kledingkast & outfitplanner",
-      "tagline": "Maak van de kleding die je al hebt outfits die je echt gaat dragen.",
-      "description": "Breng je garderobe in kaart, stel looks samen en herontdek kledingstukken die je vergeten was. Je kledingkast blijft privé."
-    },
-    "kanso": {
+    "subward": {
       "category": "Financiën",
       "short": "Abonnementen- & proefperiodetracker",
       "tagline": "Vang elke verlenging en gratis proefperiode op voordat er geld wordt afgeschreven.",
       "description": "Voeg abonnementen handmatig toe, ontvang een herinnering vóór elke verlenging en zie hoeveel je bespaart door op te zeggen. Zonder bankinlog.",
       "highlightLabel": "Houdt besparingen bij"
+    },
+    "stillhum": {
+      "category": "Gezondheid",
+      "short": "Procedurele witte ruis & slaapgeluiden",
+      "tagline": "Synthetiseer naadloze slaapgeluidslandschappen lokaal in realtime zonder enige toestemming te vragen.",
+      "description": "Mix procedurele generatoren voor witte, roze, bruine en groene ruis, regen, oceaan en ventilator in het RAM-geheugen met vloeiende slaaptimers."
     }
   },
   "toolsMeta": {
@@ -180,15 +179,15 @@
       "title": "Einddatum-calculator voor gratis proefperiodes",
       "body": "Vind de exacte dag waarop een proefperiode wordt omgezet en wanneer je moet opzeggen."
     },
-    "cost-per-wear-calculator": {
-      "title": "Kosten-per-draagbeurt-calculator",
-      "body": "Ontdek welke kledingstukken hun plek in je kast echt verdienen."
+    "white-noise-mixer": {
+      "title": "White, pink & brown noise generator",
+      "body": "Compare real-time procedural noise colors in your browser with a sleep fade timer."
     }
   },
   "home": {
     "seo": {
       "title": "HelpfulBench: rustige, private iOS-apps waar je één keer voor betaalt",
-      "description": "HelpfulBench maakt rustige, private iPhone-apps: PulseLog, ClosetCraft en Kanso. Geen advertenties, geen accounts, je gegevens blijven op je apparaat en je betaalt één keer."
+      "description": "HelpfulBench maakt rustige, private iPhone-apps: PulseLog, StillHum en SubWard. Geen advertenties, geen accounts, je gegevens blijven op je apparaat en je betaalt één keer."
     },
     "heroBadge": "Een onafhankelijke iOS-studio",
     "heroTitle": "Rustige, private apps die jou respecteren",
@@ -209,17 +208,29 @@
         {
           "title": "Privé ontworpen",
           "body": "Je gegevens staan op je iPhone. Je hoeft geen account aan te maken en geen enkele server van ons krijgt jouw gegevens te zien.",
-          "points": ["Geen aanmelding of e-mail", "Geen analytics of trackers", "Optionele vergrendeling met Face ID"]
+          "points": [
+            "Geen aanmelding of e-mail",
+            "Geen analytics of trackers",
+            "Optionele vergrendeling met Face ID"
+          ]
         },
         {
           "title": "Betaal één keer",
           "body": "Eén eerlijke prijs in de App Store. Elke update is inbegrepen, met ruime gratis versies en een levenslange Pro-optie.",
-          "points": ["Inclusief Family Sharing", "Levenslang gratis updates", "Geen verplichte abonnementen"]
+          "points": [
+            "Inclusief Family Sharing",
+            "Levenslang gratis updates",
+            "Geen verplichte abonnementen"
+          ]
         },
         {
           "title": "Gebouwd voor echte problemen",
           "body": "Elke app begint bij een alledaagse frustratie die we in duizenden gebruikersreviews zagen, en blijft gericht op het oplossen daarvan.",
-          "points": ["In seconden iets vastleggen", "Werkt volledig offline", "Exporteer je gegevens wanneer je wilt"]
+          "points": [
+            "In seconden iets vastleggen",
+            "Werkt volledig offline",
+            "Exporteer je gegevens wanneer je wilt"
+          ]
         }
       ]
     },
@@ -237,8 +248,8 @@
   },
   "appsPage": {
     "seo": {
-      "title": "Onze iPhone-apps — PulseLog, ClosetCraft & Kanso",
-      "description": "Ontdek alle rustige, private iPhone-apps van HelpfulBench: PulseLog-bloeddrukdagboek, ClosetCraft digitale kledingkast en Kanso abonnementen- & proefperiodetracker."
+      "title": "Onze iPhone-apps — PulseLog, StillHum & SubWard",
+      "description": "Ontdek alle rustige, private iPhone-apps van HelpfulBench: PulseLog-bloeddrukdagboek, StillHum digitale kledingkast en SubWard abonnementen- & proefperiodetracker."
     },
     "eyebrow": "iPhone-apps",
     "title": "Drie doelgerichte apps, zonder advertenties of accounts",
@@ -257,7 +268,11 @@
     "eyebrow": "Gratis tools",
     "title": "Handige calculators die direct in je browser draaien",
     "intro": "Geen aanmelding, geen e-mailmuur en niets wat je invult wordt opgeslagen of naar een server gestuurd.",
-    "badges": ["100% gratis", "Geen aanmelding", "Werkt offline in je browser"],
+    "badges": [
+      "100% gratis",
+      "Geen aanmelding",
+      "Werkt offline in je browser"
+    ],
     "ctaTitle": "Wil je deze tools in je broekzak?",
     "ctaBody": "Onze iPhone-apps bieden herinneringen, offline logboeken en nette exports zonder advertenties en zonder accounts.",
     "ctaSecondary": "Bekijk alle apps"
@@ -265,7 +280,7 @@
   "comparePage": {
     "seo": {
       "title": "App-vergelijkingen — Eerlijke gidsen zonder affiliate-belang",
-      "description": "Directe vergelijkingen van PulseLog, ClosetCraft en Kanso met cloudgezondheidsapps, kledingkast-apps met abonnement en bankgekoppelde trackers."
+      "description": "Directe vergelijkingen van PulseLog, StillHum en SubWard met cloudgezondheidsapps, kledingkast-apps met abonnement en bankgekoppelde trackers."
     },
     "eyebrow": "Vergelijk",
     "title": "Eerlijke vergelijkingen, ook wanneer je beter niet voor ons kiest",
@@ -348,10 +363,10 @@
     },
     "eyebrow": "Perskit",
     "title": "Pers- & mediabronnen",
-    "introPrefix": "Alles wat journalisten, nieuwsbrieven en reviewers nodig hebben om over PulseLog, ClosetCraft en Kanso te schrijven. Mail",
+    "introPrefix": "Alles wat journalisten, nieuwsbrieven en reviewers nodig hebben om over PulseLog, StillHum en SubWard te schrijven. Mail",
     "introSuffix": "voor App Store-promocodes of schermafbeeldingen.",
     "boilerplateTitle": "Standaardtekst over de studio",
-    "boilerplateBody": "HelpfulBench is een onafhankelijke, zelfgefinancierde iOS-appstudio die rustige alledaagse apps bouwt zonder advertenties, zonder verplichte accounts en met 100% gegevensopslag op het apparaat zelf. Het aanbod bestaat uit PulseLog (bloeddrukdagboek), ClosetCraft (private digitale kledingkast & outfitplanner) en Kanso (abonnementen- & proefperiodetracker). Elke app biedt een bruikbare gratis versie naast een eenmalige levenslange Pro-upgrade met Family Sharing.",
+    "boilerplateBody": "HelpfulBench is een onafhankelijke, zelfgefinancierde iOS-appstudio die rustige alledaagse apps bouwt zonder advertenties, zonder verplichte accounts en met 100% gegevensopslag op het apparaat zelf. Het aanbod bestaat uit PulseLog (bloeddrukdagboek), StillHum (private digitale kledingkast & outfitplanner) en SubWard (abonnementen- & proefperiodetracker). Elke app biedt een bruikbare gratis versie naast een eenmalige levenslange Pro-upgrade met Family Sharing.",
     "factsTitle": "App-factsheet",
     "tableHeaders": {
       "app": "App",
@@ -373,7 +388,11 @@
     "eyebrow": "Privacy",
     "title": "Privacybeleid van HelpfulBench",
     "intro": "Ons verdienmodel is eenvoudig: we verkopen overzichtelijke iOS-apps in plaats van persoonlijke gegevens of advertentieweergaven.",
-    "badges": ["Geen advertentie-SDK's", "Geen trackingcookies op deze site", "Appgegevens blijven op je iPhone"],
+    "badges": [
+      "Geen advertentie-SDK's",
+      "Geen trackingcookies op deze site",
+      "Appgegevens blijven op je iPhone"
+    ],
     "sections": [
       {
         "title": "Deze website & browsertools",
@@ -399,11 +418,36 @@
   "toolWidgets": {
     "bloodPressure": {
       "cats": {
-        "normal": { "label": "Normaal", "sys": "Lager dan 120", "join": "en", "dia": "Lager dan 80" },
-        "elevated": { "label": "Verhoogd", "sys": "120–129", "join": "en", "dia": "Lager dan 80" },
-        "stage1": { "label": "Hoog: Stadium 1", "sys": "130–139", "join": "of", "dia": "80–89" },
-        "stage2": { "label": "Hoog: Stadium 2", "sys": "140 of hoger", "join": "of", "dia": "90 of hoger" },
-        "crisis": { "label": "Ernstig (hypertensieve crisis)", "sys": "Hoger dan 180", "join": "en/of", "dia": "Hoger dan 120" }
+        "normal": {
+          "label": "Normaal",
+          "sys": "Lager dan 120",
+          "join": "en",
+          "dia": "Lager dan 80"
+        },
+        "elevated": {
+          "label": "Verhoogd",
+          "sys": "120–129",
+          "join": "en",
+          "dia": "Lager dan 80"
+        },
+        "stage1": {
+          "label": "Hoog: Stadium 1",
+          "sys": "130–139",
+          "join": "of",
+          "dia": "80–89"
+        },
+        "stage2": {
+          "label": "Hoog: Stadium 2",
+          "sys": "140 of hoger",
+          "join": "of",
+          "dia": "90 of hoger"
+        },
+        "crisis": {
+          "label": "Ernstig (hypertensieve crisis)",
+          "sys": "Hoger dan 180",
+          "join": "en/of",
+          "dia": "Hoger dan 120"
+        }
       },
       "chartAria": "Grafiek met {sys}/{dia} mmHg afgezet tegen bloeddrukkategorieën",
       "chartAriaDefault": "Bloeddruktabel met categorieën",
@@ -440,8 +484,24 @@
         "quarterly": "Elke 3 maanden",
         "yearly": "Jaarlijks"
       },
-      "quickAdd": ["Videostreaming", "Muziek", "Cloudopslag", "Nieuws", "Fitness", "VPN", "Gaming", "Maaltijdbox"],
-      "examples": ["Videostreaming", "Muziek", "Cloudopslag", "Nieuws-app", "Fitness-app", "Foto-editor"],
+      "quickAdd": [
+        "Videostreaming",
+        "Muziek",
+        "Cloudopslag",
+        "Nieuws",
+        "Fitness",
+        "VPN",
+        "Gaming",
+        "Maaltijdbox"
+      ],
+      "examples": [
+        "Videostreaming",
+        "Muziek",
+        "Cloudopslag",
+        "Nieuws-app",
+        "Fitness-app",
+        "Foto-editor"
+      ],
       "colService": "Dienst",
       "colPrice": "Prijs",
       "colBilled": "Facturatie",
@@ -537,44 +597,6 @@
       "insightIphoneKeep": "Op een iPhone behoud je bij direct opzeggen van een gratis proefperiode meestal toegang tot de einddatum — controleer het bevestigingsscherm.",
       "insightAvoidCharge": "Opzeggen vóór {cancelBy} voorkomt een automatische afschrijving van {amount}.",
       "insightEnterPrice": "Vul hierboven de prijs na de proefperiode in om te zien wat vergeten je kost."
-    },
-    "costPerWear": {
-      "examples": ["Wollen jas", "Feestelijke top", "Alledaagse sneakers"],
-      "colItem": "Kledingstuk",
-      "colPricePaid": "Betaalde prijs",
-      "colWearsMonth": "Keer gedragen / maand",
-      "colYearsKept": "Jaren in bezit",
-      "itemFallback": "Item {index}",
-      "itemNameAria": "Naam item {index}",
-      "itemPlaceholder": "bijv. Spijkerjasje",
-      "removeAria": "Verwijder {name}",
-      "priceAria": "Betaalde prijs voor {name}",
-      "wearsAria": "Aantal draagbeurten per maand voor {name}",
-      "yearsAria": "Aantal jaren in bezit voor {name}",
-      "mobileHint": "Prijs · keer per maand · jaren in bezit",
-      "addButton": "Kledingstuk toevoegen",
-      "resetExample": "Voorbeeld herstellen",
-      "tip": "Tip: voeg meerdere kledingstukken toe om ze te vergelijken. Selecteer een rij om het resultaat te zien.",
-      "thisItem": "Dit kledingstuk",
-      "itemCosts": "{name} kost",
-      "perWearUnit": "per draagbeurt",
-      "wearsSummarySingle": "{wears} keer gedragen in {years} jaar voor {price}",
-      "wearsSummaryPlural": "{wears} keer gedragen in {years} jaar voor {price}",
-      "comparedLabel": "Vergeleken, laagste kosten per draagbeurt eerst",
-      "unnamed": "Zonder naam",
-      "emptyLabel": "Kosten per draagbeurt",
-      "emptyHint": "Vul een prijs in en hoe vaak je het draagt.",
-      "mobileSummary": "{name}: {cpw} per draagbeurt",
-      "mobileItemFallback": "Kledingstuk",
-      "headlineEmpty": "Voeg hierboven een kledingstuk toe om de kosten per draagbeurt te zien.",
-      "headlineResult": "Jouw {name} komt uit op {cpw} per draagbeurt.",
-      "headlineItemFallback": "kledingstuk",
-      "insightDropBelow1Single": "Draag dit nog {count} keer en het zakt onder $1 per draagbeurt.",
-      "insightDropBelow1Plural": "Draag dit nog {count} keer en het zakt onder $1 per draagbeurt.",
-      "insightMatchBest": "Om {bestName} met {bestCpw} per draagbeurt te evenaren, moet je dit item in totaal {need} keer dragen.",
-      "insightBestFallback": "je voordeligste kledingstuk",
-      "insightDoubleYears": "Als je het {yearsDouble} jaar houdt in plaats van {years}, halveert de prijs naar {halfCpw} per draagbeurt.",
-      "insightIgnoreCare": "Kosten per draagbeurt houden geen rekening met reiniging of reparaties. Tel die bij de prijs op voor een completer beeld."
     }
   }
 }

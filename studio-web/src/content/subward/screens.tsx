@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react'
 
 /**
- * Kanso UI mockups in HTML/CSS using `em` units so they scale cleanly with DeviceFrame.
+ * SubWard UI mockups in HTML/CSS using `em` units so they scale cleanly with DeviceFrame.
  * Calm fintech palette: #F6F8FB canvas, #1D4ED8 blue, #059669 money saved, #DC2626 urgent trial banner.
  */
 const ACCENT = '#1D4ED8'
 const SOFT = '#EFF6FF'
 const BG = '#F6F8FB'
 const INK = '#0F172A'
-const MUTED = '#64748B'
+const MUTED = '#475569'
 const RED = '#DC2626'
 const RED_BG = '#FEF2F2'
 const AMBER = '#D97706'
@@ -134,7 +134,7 @@ export function ScanReceiptScreen() {
     <div className="flex h-full flex-col bg-[#0B1220] text-white">
       <div className="flex items-center justify-between px-[1.15em] pt-[0.25em] pb-[0.5em]">
         <span className="text-[0.75em] text-white/70">Cancel</span>
-        <span className="text-[0.85em] font-semibold">Scan receipt</span>
+        <span className="text-[0.85em] font-semibold">Smart Scan</span>
         <span className="w-[2.5em]" />
       </div>
       <div className="mx-[1.1em] mt-[0.5em] rounded-[0.9em] bg-white p-[0.9em] text-[#0F172A]">
@@ -309,7 +309,7 @@ export function CalendarScreen() {
   )
 }
 
-export function KansoInsightsScreen() {
+export function SubWardInsightsScreen() {
   return (
     <div className="flex h-full flex-col" style={{ background: BG }}>
       <Title kicker="Your savings & spend" title="Insights" />

@@ -3,12 +3,13 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import WebPageSchema from '@/components/WebPageSchema'
 import Breadcrumb from '@/components/Breadcrumb'
 import AppCard from '@/components/AppCard'
 import { FeatureGrid } from '@/components/FeatureRow'
 import CtaBand from '@/components/CtaBand'
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/MotionPrimitives'
-import { buildAlternates, interpolate, isValidLocale, localePath } from '@/i18n/config'
+import { buildPageMetadata, interpolate, isValidLocale, localePath } from '@/i18n/config'
 import { getUi } from '@/i18n/loader'
 import { getLocalizedApps } from '@/i18n/builders'
 
@@ -16,11 +17,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   if (!isValidLocale(locale)) return {}
   const ui = await getUi(locale)
-  return {
+  return buildPageMetadata({
     title: ui.appsPage.seo.title,
     description: ui.appsPage.seo.description,
-    alternates: buildAlternates('/apps', locale),
-  }
+    barePath: '/apps',
+    locale,
+  })
 }
 
 export default async function AppsIndexPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -32,6 +34,7 @@ export default async function AppsIndexPage({ params }: { params: Promise<{ loca
 
   return (
     <div className="@container flex min-h-screen flex-col bg-canvas">
+      <WebPageSchema title={ui.appsPage.seo.title} description={ui.appsPage.seo.description} barePath="/apps" locale={locale} />
       <Header current="Apps" />
 
       <main>
@@ -72,7 +75,7 @@ export default async function AppsIndexPage({ params }: { params: Promise<{ loca
           <div className="mx-auto max-w-[1200px] px-5 @3xl:px-10">
             <Reveal y={18} className="mb-10 max-w-[580px]">
               <p className="text-[13px] font-semibold tracking-[0.08em] text-ink-muted uppercase">{ui.appsPage.standardsEyebrow}</p>
-              <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.025em] text-ink @3xl:text-[36px]">
+              <h2 id="standards-title" className="mt-2 text-[28px] font-semibold tracking-[-0.025em] text-ink @3xl:text-[36px]">
                 {ui.appsPage.standardsTitle}
               </h2>
             </Reveal>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import AppLandingPage from '@/templates/AppLandingPage'
 import { LANDING_CONTENT } from '@/content'
-import { buildAlternates, isValidLocale } from '@/i18n/config'
+import { buildPageMetadata, isValidLocale } from '@/i18n/config'
 import { getLocalizedLanding } from '@/i18n/builders'
 
 export function generateStaticParams() {
@@ -18,15 +18,12 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {}
   const data = await getLocalizedLanding(slug, locale)
   if (!data) return {}
-  return {
+  return buildPageMetadata({
     title: data.content.seo.title,
     description: data.content.seo.description,
-    alternates: buildAlternates(`/apps/${slug}`, locale),
-    openGraph: {
-      title: data.content.seo.title,
-      description: data.content.seo.description,
-    },
-  }
+    barePath: `/apps/${slug}`,
+    locale,
+  })
 }
 
 export default async function AppPage({

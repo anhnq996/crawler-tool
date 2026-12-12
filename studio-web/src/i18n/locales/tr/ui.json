@@ -2,7 +2,7 @@
   "meta": {
     "defaultTitle": "HelpfulBench — Tek Seferlik Ödemeli, Sakin ve Gizli iOS Uygulamaları",
     "titleTemplate": "%s | HelpfulBench",
-    "description": "HelpfulBench; reklam ve hesap gerektirmeyen, verilerin cihazınızda kaldığı ve tek sefer ödediğiniz sakin iPhone uygulamaları geliştirir: PulseLog, ClosetCraft ve Kanso."
+    "description": "HelpfulBench; reklam ve hesap gerektirmeyen, verilerin cihazınızda kaldığı ve tek sefer ödediğiniz sakin iPhone uygulamaları geliştirir: PulseLog, StillHum ve SubWard."
   },
   "nav": {
     "apps": "Uygulamalar",
@@ -104,10 +104,9 @@
     "accentLabel": "Vurgu {accent}",
     "categoryLabels": {
       "Health": "Sağlık",
-      "Lifestyle": "Yaşam Tarzı",
       "Finance": "Finans",
       "Money": "Para",
-      "Style": "Stil"
+      "Sleep": "Uyku"
     }
   },
   "footer": {
@@ -121,9 +120,9 @@
     "allTools": "Tüm araçlar",
     "allComparisons": "Tüm karşılaştırmalar",
     "compareLinks": {
-      "kanso": "Bobby ve Rocket Money alternatifi",
+      "subward": "Bobby ve Rocket Money alternatifi",
       "pulselog": "PulseLog vs. bulut sağlık uygulamaları",
-      "closetcraft": "ClosetCraft vs. abonelikli dolap uygulamaları"
+      "stillhum": "StillHum vs. subscription white noise apps"
     },
     "copyright": "© 2026 HelpfulBench. Bağımsız ve öz kaynaklı.",
     "noTrackers": "Bu site izleyici veya üçüncü taraf çerezleri kullanmaz."
@@ -153,18 +152,18 @@
       "tagline": "Tansiyonunuzu saniyeler içinde kaydedin ve doktorunuzun okuyabileceği eğilimleri görün.",
       "description": "Ölçümleri kaydedin, notlar ekleyin ve randevular için temiz bir PDF dışa aktarın. Her şey sunucularda değil, iPhone'unuzda saklanır."
     },
-    "closetcraft": {
-      "category": "Yaşam Tarzı",
-      "short": "Dijital dolap ve kombin planlayıcı",
-      "tagline": "Sahip olduğunuz kıyafetleri gerçekten giyeceğiniz kombinlere dönüştürün.",
-      "description": "Gardırobunuzu kataloglayın, kombinler oluşturun ve unuttuğunuz parçaları yeniden keşfedin. Dolabınız gizli kalır."
-    },
-    "kanso": {
+    "subward": {
       "category": "Finans",
       "short": "Abonelik ve ücretsiz deneme takipçisi",
       "tagline": "Her yenilemeyi ve ücretsiz denemeyi ücret kesilmeden önce yakalayın.",
       "description": "Abonelikleri manuel ekleyin, her yenilemeden önce hatırlatıcı alın ve iptal ederek ne kadar tasarruf ettiğinizi görün. Banka girişi gerekmez.",
       "highlightLabel": "Tasarrufu takip eder"
+    },
+    "stillhum": {
+      "category": "Sağlık",
+      "short": "Prosedürel beyaz gürültü ve uyku sesleri",
+      "tagline": "Hiçbir izin gerektirmeden, gerçek zamanlı olarak cihazda kesintisiz uyku ses ortamları sentezleyin.",
+      "description": "RAM içinde prosedürel beyaz, pembe, kahverengi ve yeşil gürültüyü yağmur, okyanus ve fan üreteçleriyle harmanlayın; yumuşak kısılan uyku zamanlayıcıları kullanın."
     }
   },
   "toolsMeta": {
@@ -180,15 +179,15 @@
       "title": "Ücretsiz deneme bitiş tarihi hesaplayıcı",
       "body": "Bir denemenin ücretliye döneceği tam günü ve ne zaman iptal etmeniz gerektiğini bulun."
     },
-    "cost-per-wear-calculator": {
-      "title": "Giyme başına maliyet hesaplayıcı",
-      "body": "Dolabınızdaki hangi kıyafetlerin yerini hak ettiğini hesaplayın."
+    "white-noise-mixer": {
+      "title": "White, pink & brown noise generator",
+      "body": "Compare real-time procedural noise colors in your browser with a sleep fade timer."
     }
   },
   "home": {
     "seo": {
       "title": "HelpfulBench: tek sefer ödediğiniz, sakin ve gizli iOS uygulamaları",
-      "description": "HelpfulBench; reklam ve hesap gerektirmeyen, verilerin cihazınızda kaldığı ve tek sefer ödediğiniz sakin iPhone uygulamaları geliştirir: PulseLog, ClosetCraft ve Kanso."
+      "description": "HelpfulBench; reklam ve hesap gerektirmeyen, verilerin cihazınızda kaldığı ve tek sefer ödediğiniz sakin iPhone uygulamaları geliştirir: PulseLog, StillHum ve SubWard."
     },
     "heroBadge": "Bağımsız bir iOS stüdyosu",
     "heroTitle": "Size saygı duyan, sakin ve gizli uygulamalar",
@@ -209,17 +208,29 @@
         {
           "title": "Tasarımdan itibaren gizli",
           "body": "Kayıtlarınız iPhone'unuzda yaşar. Oluşturulacak bir hesap ve verilerinizi gören hiçbir sunucumuz yoktur.",
-          "points": ["Kayıt veya e-posta yok", "Analitik veya izleyici yok", "İsteğe bağlı Face ID kilidi"]
+          "points": [
+            "Kayıt veya e-posta yok",
+            "Analitik veya izleyici yok",
+            "İsteğe bağlı Face ID kilidi"
+          ]
         },
         {
           "title": "Tek sefer ödeyin",
           "body": "App Store'da tek bir dürüst fiyat. Ücretsiz başlangıç sürümleri ve ömür boyu Pro seçenekleriyle her güncelleme dahildir.",
-          "points": ["Family Sharing dahildir", "Ömür boyu ücretsiz güncellemeler", "Zorunlu abonelik yok"]
+          "points": [
+            "Family Sharing dahildir",
+            "Ömür boyu ücretsiz güncellemeler",
+            "Zorunlu abonelik yok"
+          ]
         },
         {
           "title": "Gerçek sorunlar için üretildi",
           "body": "Her uygulama, binlerce kullanıcı yorumunda incelediğimiz günlük bir sıkıntıdan doğar ve yalnızca onu çözmeye odaklanır.",
-          "points": ["Saniyeler içinde kaydedin", "Tamamen çevrimdışı çalışır", "Verilerinizi istediğiniz zaman dışa aktarın"]
+          "points": [
+            "Saniyeler içinde kaydedin",
+            "Tamamen çevrimdışı çalışır",
+            "Verilerinizi istediğiniz zaman dışa aktarın"
+          ]
         }
       ]
     },
@@ -237,8 +248,8 @@
   },
   "appsPage": {
     "seo": {
-      "title": "iPhone Uygulamalarımız — PulseLog, ClosetCraft ve Kanso",
-      "description": "HelpfulBench'in sakin ve gizli tüm iPhone uygulamalarını keşfedin: PulseLog tansiyon günlüğü, ClosetCraft dijital gardırop ve Kanso abonelik ve deneme takipçisi."
+      "title": "iPhone Uygulamalarımız — PulseLog, StillHum ve SubWard",
+      "description": "HelpfulBench'in sakin ve gizli tüm iPhone uygulamalarını keşfedin: PulseLog tansiyon günlüğü, StillHum dijital gardırop ve SubWard abonelik ve deneme takipçisi."
     },
     "eyebrow": "iPhone Uygulamaları",
     "title": "Reklamsız ve hesapsız geliştirilmiş üç odaklı uygulama",
@@ -257,7 +268,11 @@
     "eyebrow": "Ücretsiz Araçlar",
     "title": "Doğrudan tarayıcınızda çalışan pratik hesaplayıcılar",
     "intro": "Kayıt yok, e-posta duvarı yok ve girdiğiniz hiçbir şey kaydedilmez veya bir sunucuya gönderilmez.",
-    "badges": ["%100 ücretsiz", "Kayıt yok", "Tarayıcınızda çevrimdışı çalışır"],
+    "badges": [
+      "%100 ücretsiz",
+      "Kayıt yok",
+      "Tarayıcınızda çevrimdışı çalışır"
+    ],
     "ctaTitle": "Bu araçları cebinizde ister misiniz?",
     "ctaBody": "iPhone uygulamalarımız sıfır reklam ve sıfır hesapla hatırlatıcılar, çevrimdışı kayıtlar ve temiz dışa aktarımlar sunar.",
     "ctaSecondary": "Tüm uygulamaları görün"
@@ -265,7 +280,7 @@
   "comparePage": {
     "seo": {
       "title": "Uygulama Karşılaştırmaları — Satış Ortaklığı Yanlılığı Olmayan Dürüst Rehberler",
-      "description": "PulseLog, ClosetCraft ve Kanso'nun bulut sağlık uygulamaları, abonelikli dolaplar ve banka bağlantılı takipçilerle yan yana karşılaştırmaları."
+      "description": "PulseLog, StillHum ve SubWard'nun bulut sağlık uygulamaları, abonelikli dolaplar ve banka bağlantılı takipçilerle yan yana karşılaştırmaları."
     },
     "eyebrow": "Karşılaştır",
     "title": "Bizi ne zaman seçmemeniz gerektiği dahil dürüst karşılaştırmalar",
@@ -348,10 +363,10 @@
     },
     "eyebrow": "Basın kiti",
     "title": "Basın ve medya kaynakları",
-    "introPrefix": "Gazetecilerin, bültenlerin ve inceleme yazarlarının PulseLog, ClosetCraft ve Kanso'yu konu alırken ihtiyaç duyduğu her şey. App Store promosyon kodları veya ekran görüntüleri için",
+    "introPrefix": "Gazetecilerin, bültenlerin ve inceleme yazarlarının PulseLog, StillHum ve SubWard'yu konu alırken ihtiyaç duyduğu her şey. App Store promosyon kodları veya ekran görüntüleri için",
     "introSuffix": "adresine e-posta gönderin.",
     "boilerplateTitle": "Stüdyo tanıtım metni",
-    "boilerplateBody": "HelpfulBench; sıfır reklam, sıfır zorunlu hesap ve %100 cihaz içi veri depolama ile sakin günlük araçlar üreten bağımsız ve öz kaynaklı bir iOS uygulama stüdyosudur. Ürün yelpazesinde PulseLog (tansiyon günlüğü), ClosetCraft (gizli dijital dolap ve kombin planlayıcı) ve Kanso (abonelik ve ücretsiz deneme takipçisi) bulunur. Her uygulama, pratik bir ücretsiz sürümün yanı sıra Family Sharing destekli tek seferlik Ömür Boyu Pro yükseltmesi sunar.",
+    "boilerplateBody": "HelpfulBench; sıfır reklam, sıfır zorunlu hesap ve %100 cihaz içi veri depolama ile sakin günlük araçlar üreten bağımsız ve öz kaynaklı bir iOS uygulama stüdyosudur. Ürün yelpazesinde PulseLog (tansiyon günlüğü), StillHum (gizli dijital dolap ve kombin planlayıcı) ve SubWard (abonelik ve ücretsiz deneme takipçisi) bulunur. Her uygulama, pratik bir ücretsiz sürümün yanı sıra Family Sharing destekli tek seferlik Ömür Boyu Pro yükseltmesi sunar.",
     "factsTitle": "Uygulama bilgi sayfası",
     "tableHeaders": {
       "app": "Uygulama",
@@ -373,7 +388,11 @@
     "eyebrow": "Gizlilik",
     "title": "HelpfulBench Gizlilik Politikası",
     "intro": "İş modelimiz basit: Kişisel veriler veya reklam gösterimleri yerine anlaşılır iOS uygulamaları satıyoruz.",
-    "badges": ["Reklam SDK'sı yok", "Bu sitede izleme çerezi yok", "Uygulama kayıtları iPhone'unuzda kalır"],
+    "badges": [
+      "Reklam SDK'sı yok",
+      "Bu sitede izleme çerezi yok",
+      "Uygulama kayıtları iPhone'unuzda kalır"
+    ],
     "sections": [
       {
         "title": "Bu web sitesi ve tarayıcı araçları",
@@ -399,11 +418,36 @@
   "toolWidgets": {
     "bloodPressure": {
       "cats": {
-        "normal": { "label": "Normal", "sys": "120'den düşük", "join": "ve", "dia": "80'den düşük" },
-        "elevated": { "label": "Yükselmiş", "sys": "120–129", "join": "ve", "dia": "80'den düşük" },
-        "stage1": { "label": "Yüksek: Evre 1", "sys": "130–139", "join": "veya", "dia": "80–89" },
-        "stage2": { "label": "Yüksek: Evre 2", "sys": "140 veya üzeri", "join": "veya", "dia": "90 veya üzeri" },
-        "crisis": { "label": "Şiddetli (kriz aralığı)", "sys": "180'den yüksek", "join": "ve/veya", "dia": "120'den yüksek" }
+        "normal": {
+          "label": "Normal",
+          "sys": "120'den düşük",
+          "join": "ve",
+          "dia": "80'den düşük"
+        },
+        "elevated": {
+          "label": "Yükselmiş",
+          "sys": "120–129",
+          "join": "ve",
+          "dia": "80'den düşük"
+        },
+        "stage1": {
+          "label": "Yüksek: Evre 1",
+          "sys": "130–139",
+          "join": "veya",
+          "dia": "80–89"
+        },
+        "stage2": {
+          "label": "Yüksek: Evre 2",
+          "sys": "140 veya üzeri",
+          "join": "veya",
+          "dia": "90 veya üzeri"
+        },
+        "crisis": {
+          "label": "Şiddetli (kriz aralığı)",
+          "sys": "180'den yüksek",
+          "join": "ve/veya",
+          "dia": "120'den yüksek"
+        }
       },
       "chartAria": "Kan basıncı kategorilerine göre {sys}/{dia} mmHg ölçümünü gösteren grafik",
       "chartAriaDefault": "Kan basıncı kategori grafiği",
@@ -440,8 +484,24 @@
         "quarterly": "3 ayda bir",
         "yearly": "Yıllık"
       },
-      "quickAdd": ["Video akışı", "Müzik", "Bulut depolama", "Haber", "Fitness", "VPN", "Oyun", "Yemek paketi"],
-      "examples": ["Video akışı", "Müzik", "Bulut depolama", "Haber uygulaması", "Fitness uygulaması", "Fotoğraf düzenleyici"],
+      "quickAdd": [
+        "Video akışı",
+        "Müzik",
+        "Bulut depolama",
+        "Haber",
+        "Fitness",
+        "VPN",
+        "Oyun",
+        "Yemek paketi"
+      ],
+      "examples": [
+        "Video akışı",
+        "Müzik",
+        "Bulut depolama",
+        "Haber uygulaması",
+        "Fitness uygulaması",
+        "Fotoğraf düzenleyici"
+      ],
       "colService": "Hizmet",
       "colPrice": "Fiyat",
       "colBilled": "Faturalandırma",
@@ -537,44 +597,6 @@
       "insightIphoneKeep": "iPhone'da ücretsiz denemeyi hemen iptal ettiğinizde erişim genellikle deneme bitiş tarihine kadar devam eder — onay ekranını kontrol edin.",
       "insightAvoidCharge": "{cancelBy} tarihinden önce iptal etmek otomatik {amount} ücretlendirmesini önler.",
       "insightEnterPrice": "Unutmanın ne kadara mal olacağını görmek için yukarıya deneme sonrası fiyatı girin."
-    },
-    "costPerWear": {
-      "examples": ["Yün kaban", "Parti üstü", "Günlük spor ayakkabı"],
-      "colItem": "Parça",
-      "colPricePaid": "Ödenen fiyat",
-      "colWearsMonth": "Giyme / ay",
-      "colYearsKept": "Kullanım yılı",
-      "itemFallback": "Parça {index}",
-      "itemNameAria": "{index}. parça adı",
-      "itemPlaceholder": "örn. Kot ceket",
-      "removeAria": "{name} öğesini kaldır",
-      "priceAria": "{name} ödenen fiyat",
-      "wearsAria": "{name} aylık giyme sayısı",
-      "yearsAria": "{name} kullanım yılı",
-      "mobileHint": "Fiyat · aylık giyme · kullanım yılı",
-      "addButton": "Parça ekle",
-      "resetExample": "Örneği sıfırla",
-      "tip": "İpucu: karşılaştırmak için birkaç parça ekleyin. Sonucunu görmek için bir satır seçin.",
-      "thisItem": "Bu parça",
-      "itemCosts": "{name} maliyeti",
-      "perWearUnit": "giyme başına",
-      "wearsSummarySingle": "{years} yılda {price} için {wears} kez giyildi",
-      "wearsSummaryPlural": "{years} yılda {price} için {wears} kez giyildi",
-      "comparedLabel": "Karşılaştırılanlar, en düşük giyme maliyetinden başlayarak",
-      "unnamed": "Adsız",
-      "emptyLabel": "Giyme başına maliyet",
-      "emptyHint": "Bir fiyat ve ne sıklıkla giydiğinizi girin.",
-      "mobileSummary": "{name}: giyme başına {cpw}",
-      "mobileItemFallback": "Parça",
-      "headlineEmpty": "Giyme başına maliyetini görmek için yukarıya bir kıyafet ekleyin.",
-      "headlineResult": "{name} parçanız her giydiğinizde {cpw} maliyete geliyor.",
-      "headlineItemFallback": "parça",
-      "insightDropBelow1Single": "{count} kez daha giyerseniz giyme başına maliyet $1'ın altına düşer.",
-      "insightDropBelow1Plural": "{count} kez daha giyerseniz giyme başına maliyet $1'ın altına düşer.",
-      "insightMatchBest": "Giyme başına {bestCpw} olan {bestName} ile eşleşmek için bunu toplamda {need} kez giymeniz gerekir.",
-      "insightBestFallback": "en iyi fiyat-performans parçanız",
-      "insightDoubleYears": "{years} yıl yerine {yearsDouble} yıl kullanmak maliyeti yarıya indirip giyme başına {halfCpw} yapar.",
-      "insightIgnoreCare": "Giyme başına maliyet bakım ve onarımları içermez. Daha tam bir tablo için bunları fiyata ekleyin."
     }
   }
 }

@@ -1,12 +1,12 @@
 import Link from 'next/link'
 import AppIcon from './AppIcon'
-import { ArrowRightIcon, CalculatorIcon, CalendarIcon, ChartIcon, ShirtIcon } from './Icons'
+import { ArrowRightIcon, CalculatorIcon, CalendarIcon, ChartIcon, SoundWaveIcon } from './Icons'
 import { appBySlug, type ToolInfo } from './data'
 import { DEFAULT_LOCALE, interpolate, localePath, type Locale } from '@/i18n/config'
 import type { UiMessages } from '@/i18n/I18nProvider'
 import enUi from '@/i18n/locales/en/ui.json'
 
-const ICONS = { chart: ChartIcon, calculator: CalculatorIcon, calendar: CalendarIcon, shirt: ShirtIcon }
+const ICONS = { chart: ChartIcon, calculator: CalculatorIcon, calendar: CalendarIcon, wave: SoundWaveIcon }
 
 /** Link card for a free in-browser tool, tinted with its related app's accent. */
 export default function ToolCard({
@@ -32,7 +32,7 @@ export default function ToolCard({
       >
         <Icon width={22} height={22} />
       </span>
-      <H className="mt-6 text-[17px] leading-snug font-semibold tracking-[-0.01em] text-ink">
+      <H id={`tool-${tool.slug}`} className="mt-6 text-[17px] leading-snug font-semibold tracking-[-0.01em] text-ink">
         <Link href={href} className="after:absolute after:inset-0 after:rounded-[20px]">
           {tool.title}
         </Link>

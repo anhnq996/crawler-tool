@@ -1,49 +1,135 @@
 {
   "bobby-rocket-money-alternative": {
     "seo": {
-      "title": "2026년 최고의 Bobby & Rocket Money 대안: 광고 없음, 1회 결제 | Kanso",
-      "description": "구독과 무료 체험 관리를 위한 Kanso, Bobby, Rocket Money의 솔직한 비교: 가격, 은행 로그인, 광고, 오프라인 사용, 각 앱이 가장 잘 맞는 사용자까지 정리했습니다."
+      "title": "2026년 최고의 Bobby & Rocket Money 대안: 광고 없음, 1회 결제 | SubWard",
+      "description": "구독과 무료 체험 관리를 위한 SubWard, Bobby, Rocket Money의 솔직한 비교: 가격, 은행 로그인, 광고, 오프라인 사용, 각 앱이 가장 잘 맞는 사용자까지 정리했습니다."
     },
     "breadcrumbLabel": "Bobby & Rocket Money 대안",
-    "competitorNames": ["Bobby", "Rocket Money"],
-    "competitorMakers": ["수동 구독 관리 앱", "은행 연동 자산 관리 앱"],
+    "competitorNames": [
+      "Bobby",
+      "Rocket Money"
+    ],
+    "competitorMakers": [
+      "수동 구독 관리 앱",
+      "은행 연동 자산 관리 앱"
+    ],
     "hero": {
       "eyebrow": "비교",
       "title": "2026년 최고의 Bobby & Rocket Money 대안 — 광고 없음, 1회 결제",
-      "intro": "Kanso, Bobby, Rocket Money 모두 정기 결제를 파악하도록 돕지만 작동 방식은 크게 다릅니다. 다른 앱이 더 나은 선택인 경우까지 포함해 담백하게 비교해 보았어요.",
-      "byline": "HelpfulBench 팀 작성. 저희가 Kanso를 만듭니다.",
+      "intro": "SubWard, Bobby, Rocket Money 모두 정기 결제를 파악하도록 돕지만 작동 방식은 크게 다릅니다. 다른 앱이 더 나은 선택인 경우까지 포함해 담백하게 비교해 보았어요.",
+      "byline": "HelpfulBench 팀 작성. 저희가 SubWard를 만듭니다.",
       "updatedLabel": "2026년 1월 15일"
     },
     "verdict": {
-      "summary": "은행 로그인도, 광고도 없이 단일 결제로 쓸 수 있는 프라이빗 구독·무료 체험 관리 앱을 원한다면 Kanso가 잘 맞습니다. 반대로 구독 내역을 자동으로 찾아내거나 해지·요금 협상 대행이 필요하다면 Rocket Money가 Kanso에는 없는 기능을 제공해요. Bobby 역시 탄탄한 수동 관리 앱이므로 이미 만족하며 쓰고 계시다면 굳이 옮기실 필요가 없습니다.",
+      "summary": "은행 로그인도, 광고도 없이 단일 결제로 쓸 수 있는 프라이빗 구독·무료 체험 관리 앱을 원한다면 SubWard가 잘 맞습니다. 반대로 구독 내역을 자동으로 찾아내거나 해지·요금 협상 대행이 필요하다면 Rocket Money가 SubWard에는 없는 기능을 제공해요. Bobby 역시 탄탄한 수동 관리 앱이므로 이미 만족하며 쓰고 계시다면 굳이 옮기실 필요가 없습니다.",
       "picks": [
-        { "label": "Kanso를 선택하세요", "body": "무료 체험 만료 알림과 프라이버시를 중시하고 1회 결제를 선호할 때" },
-        { "label": "Bobby를 선택하세요", "body": "단순한 수동 구독 목록을 원하고 현재 사용 방식에 만족할 때" },
-        { "label": "Rocket Money를 선택하세요", "body": "은행 계좌 연동이 괜찮고 자동 감지 및 해지 지원 기능이 필요할 때" }
+        {
+          "label": "SubWard를 선택하세요",
+          "body": "무료 체험 만료 알림과 프라이버시를 중시하고 1회 결제를 선호할 때"
+        },
+        {
+          "label": "Bobby를 선택하세요",
+          "body": "단순한 수동 구독 목록을 원하고 현재 사용 방식에 만족할 때"
+        },
+        {
+          "label": "Rocket Money를 선택하세요",
+          "body": "은행 계좌 연동이 괜찮고 자동 감지 및 해지 지원 기능이 필요할 때"
+        }
       ]
     },
     "table": {
-      "title": "Kanso vs Bobby vs Rocket Money 한눈에 비교",
-      "caption": "Kanso, Bobby, Rocket Money의 기능, 프라이버시 및 가격 비교",
-      "columnNames": ["Kanso", "Bobby", "Rocket Money"],
-      "columnNotes": ["HelpfulBench", "수동 관리", "은행 연동"],
+      "title": "SubWard vs Bobby vs Rocket Money 한눈에 비교",
+      "caption": "SubWard, Bobby, Rocket Money의 기능, 프라이버시 및 가격 비교",
+      "columnNames": [
+        "SubWard",
+        "Bobby",
+        "Rocket Money"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "수동 관리",
+        "은행 연동"
+      ],
       "rows": [
-        { "label": "구독 추가 방식", "cells": ["서비스 목록, 수동 입력 또는 영수증 스캔", "직접 수동 입력", "연결된 계좌에서 자동 감지"] },
-        { "label": "무료 체험 종료 알림", "cells": ["3일, 24시간, 2시간 전 마감 알림", "갱신 알림", "결제 발생 알림"] },
-        { "label": "은행 로그인 필요 여부", "cells": ["불필요", "불필요", "필수 (핵심 작동 방식)"] },
-        { "label": "계정 필요 여부", "cells": ["불필요", "불필요", "필수"] },
-        { "label": "광고", "cells": ["없음", "없음", "배너 없음; Premium 업그레이드 유도 있음"] },
-        { "label": "오프라인 사용", "cells": ["가능", "가능", "인터넷 연결 필요"] },
-        { "label": "해지 지원", "cells": ["원탭 해지 가이드", "없음", "컨시어지 해지 & 요금 협상 대행"] },
-        { "label": "지원 플랫폼", "cells": ["iPhone", "iPhone", "iOS, Android, 웹"] },
-        { "label": "가격", "cells": ["무료(활성 5개), 또는 1회 $14.99", "무료 버전, 1회 업그레이드", "무료 버전, Premium 월 구독"] }
+        {
+          "label": "구독 추가 방식",
+          "cells": [
+            "서비스 목록, 수동 입력 또는 영수증 스캔",
+            "직접 수동 입력",
+            "연결된 계좌에서 자동 감지"
+          ]
+        },
+        {
+          "label": "무료 체험 종료 알림",
+          "cells": [
+            "3일, 24시간, 2시간 전 마감 알림",
+            "갱신 알림",
+            "결제 발생 알림"
+          ]
+        },
+        {
+          "label": "은행 로그인 필요 여부",
+          "cells": [
+            "불필요",
+            "불필요",
+            "필수 (핵심 작동 방식)"
+          ]
+        },
+        {
+          "label": "계정 필요 여부",
+          "cells": [
+            "불필요",
+            "불필요",
+            "필수"
+          ]
+        },
+        {
+          "label": "광고",
+          "cells": [
+            "없음",
+            "없음",
+            "배너 없음; Premium 업그레이드 유도 있음"
+          ]
+        },
+        {
+          "label": "오프라인 사용",
+          "cells": [
+            "가능",
+            "가능",
+            "인터넷 연결 필요"
+          ]
+        },
+        {
+          "label": "해지 지원",
+          "cells": [
+            "원탭 해지 가이드",
+            "없음",
+            "컨시어지 해지 & 요금 협상 대행"
+          ]
+        },
+        {
+          "label": "지원 플랫폼",
+          "cells": [
+            "iPhone",
+            "iPhone",
+            "iOS, Android, 웹"
+          ]
+        },
+        {
+          "label": "가격",
+          "cells": [
+            "무료(활성 5개), 또는 1회 $14.99",
+            "무료 버전, 1회 업그레이드",
+            "무료 버전, Premium 월 구독"
+          ]
+        }
       ],
       "footnote": "가격은 2026년 1월 기준 USD 표기이며 지역에 따라 다를 수 있습니다. Rocket Money Premium은 사용자가 월 요금을 선택하는 구조를 사용하며, 요금 협상 서비스는 절감액의 일정 비율을 수수료로 받습니다. 최신 정보는 각 앱의 App Store 페이지에서 확인하세요."
     },
     "whoShouldSwitch": {
       "title": "전환이 필요한 경우",
-      "intro": "현재 쓰고 있는 앱의 불편한 점을 Kanso가 해결해 줄 때만 갈아타는 것이 의미 있어요.",
-      "switchTitle": "이런 분께 Kanso가 잘 맞아요",
+      "intro": "현재 쓰고 있는 앱의 불편한 점을 SubWard가 해결해 줄 때만 갈아타는 것이 의미 있어요.",
+      "switchTitle": "이런 분께 SubWard가 잘 맞아요",
       "switchItems": [
         "서드파티 서비스에 은행 로그인 정보를 넘기고 싶지 않을 때",
         "유료로 전환되기 전에 무료 체험을 놓치지 않고 미리 해지하는 것이 주 목적일 때",
@@ -52,17 +138,29 @@
       ],
       "stayTitle": "이런 분께는 기존 앱이 더 나을 수 있어요",
       "stayItems": [
-        { "text": "구독 중인 서비스를 앱이 자동으로 찾아주길 원할 때", "who": "Rocket Money" },
-        { "text": "나 대신 구독을 해지하거나 요금을 협상해 주길 원할 때", "who": "Rocket Money" },
-        { "text": "Android를 쓰거나 웹에서도 확인해야 할 때", "who": "Rocket Money" },
-        { "text": "이미 정리해 둔 단순한 수동 목록에 만족할 때", "who": "Bobby" }
+        {
+          "text": "구독 중인 서비스를 앱이 자동으로 찾아주길 원할 때",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "나 대신 구독을 해지하거나 요금을 협상해 주길 원할 때",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "Android를 쓰거나 웹에서도 확인해야 할 때",
+          "who": "Rocket Money"
+        },
+        {
+          "text": "이미 정리해 둔 단순한 수동 목록에 만족할 때",
+          "who": "Bobby"
+        }
       ]
     },
     "prosCons": {
       "title": "앱별 장단점",
       "entries": [
         {
-          "name": "Kanso",
+          "name": "SubWard",
           "maker": "",
           "bestFor": "프라이빗한 무료 체험 및 갱신일 추적",
           "pros": [
@@ -113,33 +211,45 @@
       ]
     },
     "migration": {
-      "title": "Kanso로 옮기는 방법",
+      "title": "SubWard로 옮기는 방법",
       "intro": "자동 가져오기 기능은 없으므로 간단한 수동 등록이 필요해요. 대부분 관리할 항목이 수십 개 이내라 금방 끝납니다.",
       "steps": [
         {
           "title": "현재 결제 중인 항목 정리하기",
           "body": "각 구독의 가격, 결제 주기, 다음 갱신일을 적어 두세요. 빠진 내역이 없도록 최근 두 달 치 은행·카드 명세서를 함께 확인하는 것이 좋아요.",
           "notes": [
-            { "label": "Bobby에서 옮길 때", "body": "구독 목록을 열어 각 항목을 보고 그대로 옮겨 적으세요." },
-            { "label": "Rocket Money에서 옮길 때", "body": "정기 결제 또는 구독 화면을 열어 각 항목을 메모하세요." }
+            {
+              "label": "Bobby에서 옮길 때",
+              "body": "구독 목록을 열어 각 항목을 보고 그대로 옮겨 적으세요."
+            },
+            {
+              "label": "Rocket Money에서 옮길 때",
+              "body": "정기 결제 또는 구독 화면을 열어 각 항목을 메모하세요."
+            }
           ]
         },
         {
-          "title": "Kanso에 추가하기",
-          "body": "각 구독의 가격, 주기, 다음 갱신일을 입력하면 Kanso가 매 갱신일 전에 알림을 예약해 드려요.",
+          "title": "SubWard에 추가하기",
+          "body": "각 구독의 가격, 주기, 다음 갱신일을 입력하면 SubWard가 매 갱신일 전에 알림을 예약해 드려요.",
           "notes": []
         },
         {
           "title": "진행 중인 무료 체험 등록하기",
-          "body": "각 체험의 종료일을 입력해 두면 유료 플랜으로 전환되기 전에 Kanso가 미리 알려줍니다.",
+          "body": "각 체험의 종료일을 입력해 두면 유료 플랜으로 전환되기 전에 SubWard가 미리 알려줍니다.",
           "notes": []
         },
         {
           "title": "기존 앱 정리하기",
-          "body": "모든 내역을 Kanso에 옮겼다면 이제 떠나는 앱을 깔끔하게 정리하세요.",
+          "body": "모든 내역을 SubWard에 옮겼다면 이제 떠나는 앱을 깔끔하게 정리하세요.",
           "notes": [
-            { "label": "Bobby", "body": "데이터가 기기에 저장되므로 앱을 삭제하면 함께 지워집니다. 보관하고 싶다면 먼저 사본을 남겨두세요." },
-            { "label": "Rocket Money", "body": "결제한 곳에서 Premium 구독을 해지하고 은행 계좌 연동을 해제한 뒤, 앱 설정에서 계정을 삭제하세요." }
+            {
+              "label": "Bobby",
+              "body": "데이터가 기기에 저장되므로 앱을 삭제하면 함께 지워집니다. 보관하고 싶다면 먼저 사본을 남겨두세요."
+            },
+            {
+              "label": "Rocket Money",
+              "body": "결제한 곳에서 Premium 구독을 해지하고 은행 계좌 연동을 해제한 뒤, 앱 설정에서 계정을 삭제하세요."
+            }
           ]
         }
       ]
@@ -147,7 +257,7 @@
     "methodology": {
       "reviewed": "2026년 1월 15일",
       "method": "각 앱의 최신 App Store 등록 정보, 공식 웹사이트, 공개된 가격 정책을 바탕으로 가격, 프라이버시, 핵심 구독 관리 기능을 비교했습니다. 요금 협상 대행 서비스는 직접 테스트하지 않았습니다.",
-      "disclosure": "HelpfulBench는 Kanso의 개발사입니다. 공정성을 유지하고 다른 앱이 더 많은 기능을 제공하는 지점을 분명히 밝히고자 노력했어요.",
+      "disclosure": "HelpfulBench는 SubWard의 개발사입니다. 공정성을 유지하고 다른 앱이 더 많은 기능을 제공하는 지점을 분명히 밝히고자 노력했어요.",
       "sourceLabels": [
         "App Store의 Bobby",
         "App Store의 Rocket Money",
@@ -159,31 +269,31 @@
       "title": "자주 묻는 질문",
       "items": [
         {
-          "q": "Kanso는 Rocket Money의 좋은 대안인가요?",
-          "a": "Rocket Money를 어떤 용도로 쓰는지에 따라 달라요. 자동 감지, 해지 대행, 요금 협상 기능에 의존하신다면 Rocket Money가 더 많은 일을 해줍니다. 반면 은행 계좌를 연결하거나 월 구독료를 내지 않고 구독과 무료 체험만 깔끔하게 챙기고 싶다면 Kanso가 딱 맞아요."
+          "q": "SubWard는 Rocket Money의 좋은 대안인가요?",
+          "a": "Rocket Money를 어떤 용도로 쓰는지에 따라 달라요. 자동 감지, 해지 대행, 요금 협상 기능에 의존하신다면 Rocket Money가 더 많은 일을 해줍니다. 반면 은행 계좌를 연결하거나 월 구독료를 내지 않고 구독과 무료 체험만 깔끔하게 챙기고 싶다면 SubWard가 딱 맞아요."
         },
         {
-          "q": "Kanso는 내 은행 계좌 접근 권한이 필요한가요?",
-          "a": "아니요. 사용자가 직접 구독을 추가합니다. Kanso는 절대 은행에 연결하지 않으며 계정 가입도 요구하지 않아요."
+          "q": "SubWard는 내 은행 계좌 접근 권한이 필요한가요?",
+          "a": "아니요. 사용자가 직접 구독을 추가합니다. SubWard는 절대 은행에 연결하지 않으며 계정 가입도 요구하지 않아요."
         },
         {
-          "q": "Kanso가 나를 대신해 구독을 해지해 줄 수 있나요?",
-          "a": "아니요. Kanso는 갱신일과 체험 종료일 전에 미리 알림을 드려요. 실제 해지는 서비스 제공처에서 직접 진행하거나, App Store 결제 항목의 경우 iPhone 설정 → 내 이름 → 구독에서 해지하시면 됩니다."
+          "q": "SubWard가 나를 대신해 구독을 해지해 줄 수 있나요?",
+          "a": "아니요. SubWard는 갱신일과 체험 종료일 전에 미리 알림을 드려요. 실제 해지는 서비스 제공처에서 직접 진행하거나, App Store 결제 항목의 경우 iPhone 설정 → 내 이름 → 구독에서 해지하시면 됩니다."
         },
         {
           "q": "Bobby나 Rocket Money의 구독 내역을 가져올 수 있나요?",
           "a": "자동 가져오기는 지원하지 않아요. 직접 입력하셔야 하며 보통 몇 분이면 마칠 수 있습니다. 위의 이전 절차를 참고해 주세요."
         },
         {
-          "q": "Kanso 무료 버전이 있나요?",
-          "a": "네. Kanso는 활성 구독 또는 무료 체험 최대 5개(해지된 항목은 제외)까지 모든 체험 알림과 해지 가이드를 포함해 무료로 사용할 수 있어요. Pro는 Family Sharing이 포함된 1회 $14.99 결제(또는 연 $7.99)입니다."
+          "q": "SubWard 무료 버전이 있나요?",
+          "a": "네. SubWard는 활성 구독 또는 무료 체험 최대 5개(해지된 항목은 제외)까지 모든 체험 알림과 해지 가이드를 포함해 무료로 사용할 수 있어요. Pro는 Family Sharing이 포함된 1회 $14.99 결제(또는 연 $10.00)입니다."
         }
       ]
     },
     "cta": {
       "title": "은행 로그인 정보를 넘기지 않고 구독을 관리하세요",
       "body": "활성 항목 5개까지 무료입니다. $14.99 한 번 결제로 업그레이드하세요 — 광고도, 계정도, 은행 연동도 없습니다.",
-      "secondaryLabel": "Kanso 자세히 보기"
+      "secondaryLabel": "SubWard 자세히 보기"
     },
     "trademarkNote": "Bobby 및 Rocket Money는 각 소유권자의 상표입니다. HelpfulBench는 해당 서비스들과 제휴하거나 보증을 받지 않았습니다. 본 정보는 비교를 위해 제공되며 변경될 수 있으므로 최신 세부 사항은 각 제공처에서 확인하시기 바랍니다."
   },
@@ -193,8 +303,14 @@
       "description": "PulseLog를 클라우드 계정 기반 및 광고 지원 혈압 앱과 비교해 보세요: 프라이버시, 광고, 혈압계 카메라 스캔, 진료용 PDF 리포트, 가족 프로필, 1회 결제 가격."
     },
     "breadcrumbLabel": "PulseLog vs. 클라우드 건강 앱",
-    "competitorNames": ["광고 지원 기록 앱", "클라우드 건강 앱"],
-    "competitorMakers": ["무료 배너 광고 혈압 기록장", "계정 기반 건강 포털"],
+    "competitorNames": [
+      "광고 지원 기록 앱",
+      "클라우드 건강 앱"
+    ],
+    "competitorMakers": [
+      "무료 배너 광고 혈압 기록장",
+      "계정 기반 건강 포털"
+    ],
     "hero": {
       "eyebrow": "비교",
       "title": "2026년 최고의 클라우드·광고 도배 혈압 앱 대안 — 광고 없음, 1회 결제",
@@ -205,24 +321,90 @@
     "verdict": {
       "summary": "광고와 로그인 장벽 없이, 어르신도 읽기 편한 화면, 기기 내 혈압계 OCR 스캔, 깔끔한 진료용 PDF 리포트를 1회 $12.99 업그레이드로 쓰고 싶다면 PulseLog를 선택하세요. 스마트 혈압계에서 블루투스로 자동 동기화되는 편의를 원하신다면 하드웨어 제조사의 클라우드 앱(Omron Connect, Withings 등)이 알맞습니다.",
       "picks": [
-        { "label": "PulseLog를 선택하세요", "body": "프라이버시, 무광고, 가족 돌봄 프로필, 1회 결제 Pro를 원할 때" },
-        { "label": "광고 지원 앱을 선택하세요", "body": "배너 광고가 거슬리지 않고 아주 기초적인 무료 기록만 필요할 때" },
-        { "label": "혈압계 제조사 클라우드 앱을 선택하세요", "body": "블루투스 혈압계를 사용 중이며 백그라운드 자동 전송을 원할 때" }
+        {
+          "label": "PulseLog를 선택하세요",
+          "body": "프라이버시, 무광고, 가족 돌봄 프로필, 1회 결제 Pro를 원할 때"
+        },
+        {
+          "label": "광고 지원 앱을 선택하세요",
+          "body": "배너 광고가 거슬리지 않고 아주 기초적인 무료 기록만 필요할 때"
+        },
+        {
+          "label": "혈압계 제조사 클라우드 앱을 선택하세요",
+          "body": "블루투스 혈압계를 사용 중이며 백그라운드 자동 전송을 원할 때"
+        }
       ]
     },
     "table": {
       "title": "PulseLog vs 클라우드 및 광고 지원 혈압 앱",
       "caption": "혈압 기록 앱의 기능, 프라이버시, 가격 비교",
-      "columnNames": ["PulseLog", "광고 지원 기록 앱", "클라우드 건강 앱"],
-      "columnNotes": ["HelpfulBench", "배너 & 전면 광고", "계정 + 정기 구독"],
+      "columnNames": [
+        "PulseLog",
+        "광고 지원 기록 앱",
+        "클라우드 건강 앱"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "배너 & 전면 광고",
+        "계정 + 정기 구독"
+      ],
       "rows": [
-        { "label": "계정 / 로그인 필요", "cells": ["없음", "대부분 선택 사항", "필수"] },
-        { "label": "앱 내 광고", "cells": ["평생 광고 없음", "배너 & 팝업 광고", "프로모션 & 유료 유도"] },
-        { "label": "혈압계 카메라 OCR", "cells": ["기기 내 Vision OCR (Pro)", "거의 없음", "일부 기기 블루투스 전용"] },
-        { "label": "진료용 PDF 리포트", "cells": ["다중 페이지 임상 PDF", "기초 CSV 또는 워터마크 포함", "대부분 구독 전용 기능"] },
-        { "label": "가족 프로필", "cells": ["iPhone 1대에 나·엄마·아빠 모두 관리", "단일 프로필", "별도 계정 각각 필요"] },
-        { "label": "Apple Health 동기화", "cells": ["선택형 양방향 동기화", "쓰기 전용인 경우 많음", "대부분 지원"] },
-        { "label": "가격", "cells": ["무료, 또는 1회 $12.99", "광고 포함 무료 / 월 $4–8", "월 $5–12"] }
+        {
+          "label": "계정 / 로그인 필요",
+          "cells": [
+            "없음",
+            "대부분 선택 사항",
+            "필수"
+          ]
+        },
+        {
+          "label": "앱 내 광고",
+          "cells": [
+            "평생 광고 없음",
+            "배너 & 팝업 광고",
+            "프로모션 & 유료 유도"
+          ]
+        },
+        {
+          "label": "혈압계 카메라 OCR",
+          "cells": [
+            "기기 내 Vision OCR (Pro)",
+            "거의 없음",
+            "일부 기기 블루투스 전용"
+          ]
+        },
+        {
+          "label": "진료용 PDF 리포트",
+          "cells": [
+            "다중 페이지 임상 PDF",
+            "기초 CSV 또는 워터마크 포함",
+            "대부분 구독 전용 기능"
+          ]
+        },
+        {
+          "label": "가족 프로필",
+          "cells": [
+            "iPhone 1대에 나·엄마·아빠 모두 관리",
+            "단일 프로필",
+            "별도 계정 각각 필요"
+          ]
+        },
+        {
+          "label": "Apple Health 동기화",
+          "cells": [
+            "선택형 양방향 동기화",
+            "쓰기 전용인 경우 많음",
+            "대부분 지원"
+          ]
+        },
+        {
+          "label": "가격",
+          "cells": [
+            "무료, 또는 1회 $12.99",
+            "광고 포함 무료 / 월 $4–8",
+            "월 $5–12"
+          ]
+        }
       ],
       "footnote": "경쟁 앱의 특징은 2026년 기준 App Store 주요 혈압 기록 앱들의 일반적인 동작을 반영합니다. 하드웨어 연동 앱(Omron, Withings)은 해당 기기 구매 시 무료로 제공됩니다."
     },
@@ -238,9 +420,18 @@
       ],
       "stayTitle": "이런 분께는 다른 앱이 더 적합할 수 있어요",
       "stayItems": [
-        { "text": "Omron이나 Withings 혈압계의 자동 블루투스 동기화에 의존할 때", "who": "혈압계 제조사 앱" },
-        { "text": "병원 연계를 위해 Android와 웹 포털 교차 접속이 필요할 때", "who": "클라우드 건강 앱" },
-        { "text": "주방 서랍 속 간단한 종이 혈압 수첩을 선호할 때", "who": "종이 기록장" }
+        {
+          "text": "Omron이나 Withings 혈압계의 자동 블루투스 동기화에 의존할 때",
+          "who": "혈압계 제조사 앱"
+        },
+        {
+          "text": "병원 연계를 위해 Android와 웹 포털 교차 접속이 필요할 때",
+          "who": "클라우드 건강 앱"
+        },
+        {
+          "text": "주방 서랍 속 간단한 종이 혈압 수첩을 선호할 때",
+          "who": "종이 기록장"
+        }
       ]
     },
     "prosCons": {
@@ -331,147 +522,229 @@
     },
     "trademarkNote": ""
   },
-  "closetcraft-vs-subscription-closet-apps": {
+  "stillhum-vs-subscription-white-noise-apps": {
     "seo": {
-      "title": "ClosetCraft vs 구독형·소셜 옷장 앱 비교 (2026)",
-      "description": "ClosetCraft를 인기 디지털 옷장 앱들과 비교해 보세요: 무료 기기 내 배경 제거, 소셜 피드 없음, 여행 짐 싸기, 1회 착용 비용, 1회 결제 가격."
+      "title": "StillHum vs Subscription White Noise Apps (2026)",
+      "description": "Compare StillHum with subscription and ad-supported white noise apps: offline playback, loop seams, 3-band EQ, zero ads, and pay-once Lifetime pricing."
     },
-    "breadcrumbLabel": "ClosetCraft vs. 구독형 옷장 앱",
-    "competitorNames": ["Indyx / Whering", "크레딧 기반 앱"],
-    "competitorMakers": ["소셜 & 스타일리스트 옷장 앱", "건당 크레딧 과금 AI 옷장"],
+    "breadcrumbLabel": "StillHum vs. subscription sleep apps",
+    "competitorNames": [
+      "Subscription Sleep Apps",
+      "Ad-Supported Noise Apps"
+    ],
+    "competitorMakers": [
+      "e.g. Calm, BetterSleep",
+      "Banner & pop-up white noise"
+    ],
     "hero": {
-      "eyebrow": "비교",
-      "title": "2026년 최고의 구독형·소셜 옷장 앱 대안 — 광고 없음, 1회 결제",
-      "intro": "디지털 옷장 앱들은 종종 배경 제거에 AI 크레딧을 받거나 내 옷장을 또 하나의 소셜 피드로 만들어 버립니다. ClosetCraft는 어떻게 다른지 비교해 보세요.",
-      "byline": "HelpfulBench 팀 작성. 저희가 ClosetCraft를 만듭니다.",
-      "updatedLabel": "2026년 12월 1일"
+      "eyebrow": "Comparison",
+      "title": "Best Subscription & Ad-Filled Sleep Apps Alternative in 2026 — No Ads, Pay Once",
+      "intro": "Most white noise apps either interrupt your sleep with loud ads or lock basic rain and fan sounds behind $50–$70/year accounts. Here is how StillHum compares.",
+      "byline": "By the HelpfulBench team. We make StillHum.",
+      "updatedLabel": "December 11, 2026"
     },
     "verdict": {
-      "summary": "무제한 무료 배경 제거, 깔끔한 코디 캔버스, 여행 짐 싸기 기능까지 갖춘 완전 비공개 iPhone 옷장을 1회 $19.99 Pro 업그레이드로 쓰고 싶다면 ClosetCraft를 선택하세요. 커뮤니티 스타일링 피드나 실제 스타일리스트 예약, Android 지원이 필요하다면 Indyx나 Whering 같은 소셜 옷장 플랫폼이 더 적합합니다.",
+      "summary": "Choose StillHum if you want a 100% offline, zero-ad hybrid white noise mixer with 25 bundled sounds (6 pure DSP + 19 stereo recordings), per-channel 3-band EQ, and a $14.99 Lifetime option. Choose Calm or BetterSleep if you primarily want celebrity bedtime stories or guided meditations.",
       "picks": [
-        { "label": "ClosetCraft를 선택하세요", "body": "무료 기기 내 누끼 따기, 소셜 피드 없는 환경, 1회 결제 소장을 원할 때" },
-        { "label": "Indyx / Whering을 선택하세요", "body": "커뮤니티 룩북, 스타일리스트 피드백, 멀티 플랫폼 웹 접근을 원할 때" },
-        { "label": "크레딧 기반 앱을 선택하세요", "body": "클라우드 AI 가상 피팅 아바타가 필요하고 정기 크레딧 구매가 부담 없을 때" }
+        {
+          "label": "Choose StillHum if",
+          "body": "you want pure offline soundscapes, zero ads, 3-band EQ, and pay-once ownership."
+        },
+        {
+          "label": "Choose Subscription Sleep Apps if",
+          "body": "you want narrated sleep stories, guided meditations, and video content."
+        },
+        {
+          "label": "Avoid Ad-Supported Noise Apps if",
+          "body": "sudden banner audio or mid-night pop-ups wake you or your baby."
+        }
       ]
     },
     "table": {
-      "title": "ClosetCraft vs 소셜 및 구독형 옷장 앱",
-      "caption": "디지털 옷장 앱의 기능, 프라이버시, 가격 비교",
-      "columnNames": ["ClosetCraft", "소셜 옷장 앱", "크레딧 기반 AI 옷장"],
-      "columnNotes": ["HelpfulBench", "Indyx, Whering 계열", "월간 정기 구독"],
+      "title": "StillHum vs subscription and ad-supported noise apps",
+      "caption": "Feature, offline reliability, and pricing comparison for iPhone white noise apps",
+      "columnNames": [
+        "StillHum",
+        "Subscription Sleep Apps",
+        "Ad-Supported Noise Apps"
+      ],
+      "columnNotes": [
+        "HelpfulBench",
+        "e.g. Calm, BetterSleep",
+        "Free with ads"
+      ],
       "rows": [
-        { "label": "배경 제거", "cells": ["기기 내 무료 무제한", "클라우드 서버 처리", "크레딧 제한 또는 유료 플랜"] },
-        { "label": "소셜 피드 & 광고", "cells": ["없음", "소셜 피드 & 브랜드 링크", "유료 유도 & 쇼핑 프로모션"] },
-        { "label": "계정 필요 여부", "cells": ["불필요", "필수", "필수"] },
-        { "label": "오프라인 사용", "cells": ["100% 오프라인", "클라우드 동기화", "클라우드 의존"] },
-        { "label": "코디 기반 여행 짐 싸기", "cells": ["자동 중복 제거 (Pro)", "짐 목록 기능", "대부분 유료 부가 기능"] },
-        { "label": "가격", "cells": ["무료(60벌), 또는 1회 $19.99", "무료 + 유료 스타일리스트 / Pro", "월 $6–15"] }
-      ],
-      "footnote": ""
-    },
-    "whoShouldSwitch": {
-      "title": "ClosetCraft로 전환하면 좋은 분",
-      "intro": "ClosetCraft는 느린 클라우드 옷장과 유료로 막힌 배경 제거 기능에 대한 수백 개의 불만 리뷰를 읽고 탄생했어요.",
-      "switchTitle": "이런 분께 ClosetCraft가 가장 잘 맞아요",
-      "switchItems": [
-        "침실이나 옷 사진을 서버에 올리지 않고 빠르고 무제한으로 배경을 지우고 싶을 때",
-        "팔로워, 공개 프로필, 쇼핑 피드에는 전혀 관심이 없을 때",
-        "캘린더에서 코디를 계획하고 여행 코디를 바로 짐 싸기 체크리스트로 바꾸고 싶을 때",
-        "매달 끝없이 결제하는 대신 $19.99 한 번 결제로 내 도구를 온전히 소유하고 싶을 때"
-      ],
-      "stayTitle": "이런 분께는 다른 앱이 더 맞을 수 있어요",
-      "stayItems": [
-        { "text": "실제 스타일리스트를 고용해 코디를 짜받고 싶을 때", "who": "Indyx" },
-        { "text": "친구들과 코디를 공유하고 다른 사람의 공개 옷장을 구경하는 걸 좋아할 때", "who": "Whering" },
-        { "text": "Android 스마트폰을 쓰거나 데스크톱 웹에서 편집하고 싶을 때", "who": "크로스 플랫폼 앱" }
-      ]
-    },
-    "prosCons": {
-      "title": "장단점 비교",
-      "entries": [
         {
-          "name": "ClosetCraft",
-          "maker": "",
-          "bestFor": "비공개 옷장 정리 & 차분한 코디 계획",
-          "pros": [
-            "Apple Vision 기반 무료 무제한 기기 내 배경 제거",
-            "액세서리 중심 코디 생성기 + 자유로운 코디 캔버스",
-            "하루 여러 벌 코디 기록 & 자동 중복 제거 여행 짐 싸기",
-            "Family Sharing이 포함된 1회 결제 $19.99 Pro"
-          ],
-          "cons": [
-            "iPhone 전용 (Android 및 웹 앱 미지원)",
-            "커뮤니티 스타일링이나 가상 피팅 아바타 없음"
+          "label": "Works 100% offline",
+          "cells": [
+            "All 25 sounds bundled",
+            "Selective downloads, login check",
+            "Needs network for ads"
           ]
         },
         {
-          "name": "소셜 & 스타일리스트 옷장 앱",
-          "maker": "클라우드 옷장 플랫폼",
-          "bestFor": "커뮤니티 스타일 영감 & 스타일리스트 상담",
+          "label": "Mid-night ads / pop-ups",
+          "cells": [
+            "Zero ads, ever",
+            "Upgrade prompts",
+            "Banners & loud interstitials"
+          ]
+        },
+        {
+          "label": "Audio engine",
+          "cells": [
+            "6 real-time DSP + 19 CC0 stereo",
+            "Streamed loops & voice tracks",
+            "Short MP3 loops"
+          ]
+        },
+        {
+          "label": "Per-channel 3-band EQ",
+          "cells": [
+            "RBJ Biquad EQ (Pro)",
+            "Rare",
+            "None"
+          ]
+        },
+        {
+          "label": "Pro sound previews",
+          "cells": [
+            "15s live preview inside mix",
+            "Trial requires card",
+            "Locked or ad-gated"
+          ]
+        },
+        {
+          "label": "Account required",
+          "cells": [
+            "No account",
+            "Required",
+            "Tracking IDs common"
+          ]
+        },
+        {
+          "label": "Price",
+          "cells": [
+            "$0 (9 sounds), $14.99 once ($8.99/yr)",
+            "$40–$70 per year",
+            "Ads or $4–$10/mo"
+          ]
+        }
+      ],
+      "footnote": "Comparisons reflect typical App Store sleep and white noise apps reviewed in December 2026."
+    },
+    "whoShouldSwitch": {
+      "title": "Who should switch to StillHum",
+      "intro": "StillHum is focused strictly on acoustic quality, offline reliability, and zero distractions.",
+      "switchTitle": "StillHum fits best if you…",
+      "switchItems": [
+        "fly often or sleep in Airplane Mode and need 100% offline audio",
+        "notice audible loop clicks in short MP3 rain tracks",
+        "want per-channel EQ to tame high-frequency hiss for tinnitus or baby sleep",
+        "prefer owning your sleep sound machine once for $14.99 instead of paying $70/year"
+      ],
+      "stayTitle": "You may prefer another app if you…",
+      "stayItems": [
+        {
+          "text": "fall asleep to narrated bedtime stories or guided mindfulness sessions",
+          "who": "Calm / Headspace"
+        },
+        {
+          "text": "want sleep-stage tracking from an Apple Watch or bedside radar",
+          "who": "Sleep Tracker App"
+        },
+        {
+          "text": "prefer a physical fan or mechanical white noise machine",
+          "who": "Hardware Machine"
+        }
+      ]
+    },
+    "prosCons": {
+      "title": "Pros and cons",
+      "entries": [
+        {
+          "name": "StillHum",
+          "maker": "HelpfulBench",
+          "bestFor": "Pure offline soundscapes with zero ads and pay-once Pro",
           "pros": [
-            "Android, iOS, 웹 간 데이터 동기화",
-            "실제 스타일리스트 연결 및 소셜 룩북 이용 가능"
+            "9 core sounds + 15s live Pro previews + sleep timer at $0",
+            "All 25 sounds (6 DSP + 19 CC0 stereo) bundled offline",
+            "6-channel mixer + per-channel 3-band EQ + 12 curated presets",
+            "$14.99 Lifetime Pro (Family Sharing) or $8.99/yr with 7-day trial"
           ],
           "cons": [
-            "계정 생성과 클라우드 사진 업로드 필수",
-            "쇼핑 유도 메시지와 반복되는 Pro 구독료"
+            "No narrated sleep stories or guided meditations",
+            "iPhone & iPad (iOS 17+) only"
+          ]
+        },
+        {
+          "name": "Subscription Sleep Apps",
+          "maker": "Calm / BetterSleep category",
+          "bestFor": "Guided meditations and narrated sleep stories",
+          "pros": [
+            "Large library of spoken stories and meditation courses",
+            "Cross-platform accounts"
+          ],
+          "cons": [
+            "Expensive $40–$70/year recurring subscriptions",
+            "Account login and cloud streaming required"
           ]
         }
       ]
     },
     "migration": {
-      "title": "ClosetCraft를 부담 없이 시작하는 방법",
-      "intro": "첫날부터 서랍 속 모든 옷을 다 찍을 필요는 없어요.",
+      "title": "How to set up your bedtime mix in StillHum",
+      "intro": "No account creation needed — your first custom mix takes under 30 seconds.",
       "steps": [
         {
-          "title": "이번 주에 입은 옷 15~20벌로 시작하기",
-          "body": "사진첩에 있는 사진이나 옷걸이에 걸린 옷을 가볍게 찍어 보세요. 기기 내 배경 제거가 약 1초 만에 각 옷을 깔끔하게 분리해 줍니다.",
+          "title": "Pick a base noise color or field recording",
+          "body": "Start with Voss-McCartney Pink Noise, Brown Noise, Rain, or Box Fan from the 9 starter sounds — or audition any of the 25 sounds live for 15 seconds.",
           "notes": []
         },
         {
-          "title": "계절과 액세서리 태그 달기",
-          "body": "신발, 가방, 아우터도 함께 등록하면 스마트 코디 추천기가 머리부터 발끝까지 완성도 있는 코디를 짜줘요.",
+          "title": "Dial in warmth and volume",
+          "body": "In StillHum Pro, layer up to 6 sounds and use the 3-band Tone EQ to soften sharp treble for sensitive ears or nurseries.",
           "notes": []
         },
         {
-          "title": "옷을 입을 때마다 코디 기록하기",
-          "body": "착용 캘린더에서 한 번만 탭하면 번거로운 엑셀 표 없이도 착용 횟수와 1회 착용 비용이 자동으로 업데이트됩니다.",
+          "title": "Set your S-curve sleep timer & widget",
+          "body": "Choose a gentle fade-out timer and add the Lock Screen widget so bedtime playback is always one tap away.",
           "notes": []
         }
       ]
     },
     "methodology": {
-      "reviewed": "2026년 12월 1일",
-      "method": "주요 옷장 정리 앱들의 공개 App Store 설명, 배경 제거 제한 횟수, 개인정보 처리방침, 구독 요금제를 비교 분석했습니다.",
-      "disclosure": "HelpfulBench는 ClosetCraft를 개발합니다. 소셜 및 스타일리스트 기반 플랫폼이 차별화된 가치를 제공하는 부분은 정직하게 안내합니다.",
+      "reviewed": "December 11, 2026",
+      "method": "We compared popular App Store white noise and sleep apps on offline Airplane Mode playback, ad interruptions, loop seam quality, EQ controls, privacy labels, and annual vs lifetime pricing.",
+      "disclosure": "HelpfulBench builds StillHum. We note clearly where story-led apps like Calm remain a better choice.",
       "sourceLabels": [
-        "ClosetCraft 개인정보 처리방침",
-        "1회 착용 비용 계산기"
+        "American Academy of Pediatrics: Safe Nursery Sound Levels",
+        "StillHum Privacy Policy"
       ],
-      "correctionsLabel": "정보 수정 제안하기"
+      "correctionsLabel": "Send us a correction"
     },
     "faq": {
-      "title": "자주 묻는 질문",
+      "title": "Frequently asked questions",
       "items": [
         {
-          "q": "다른 앱은 크레딧을 받는데 왜 ClosetCraft는 배경 제거가 무료인가요?",
-          "a": "이미지 한 장당 클라우드 GPU 비용이 드는 서버 방식이 아니라, Apple Vision을 활용해 사용자의 iPhone 안에서 100% 자체 처리하기 때문이에요."
+          "q": "Does StillHum work on flights in Airplane Mode?",
+          "a": "Yes. All 25 sounds (6 procedural DSP + 19 stereo field recordings) are bundled inside the app with zero network or license checks."
         },
         {
-          "q": "결제하지 않고도 ClosetCraft를 써볼 수 있나요?",
-          "a": "네. 무료 버전에서도 옷 최대 60벌, 코디 25개, 무제한 무료 배경 제거, CSV 내보내기를 모두 이용할 수 있습니다."
+          "q": "Why does StillHum combine procedural DSP with field recordings?",
+          "a": "Procedural DSP gives infinitely seamless mathematical White, Pink, Brown, Green, Fan, and Womb audio with zero loop patterns, while 19 CC0 stereo recordings add authentic natural rain, ocean, forest, and fireplace texture."
         },
         {
-          "q": "모든 데이터가 기기에만 있으면 옷장 백업은 어떻게 하나요?",
-          "a": "ClosetCraft는 기기 내에 순환 로컬 스냅샷을 자동으로 보관하며, iCloud Drive나 파일 앱으로 전체 JSON 백업 및 복원을 지원해요."
+          "q": "How much does StillHum Pro cost?",
+          "a": "StillHum Pro is $14.99 once for Lifetime ownership (with Apple Family Sharing), or $8.99/year with a 7-day free trial."
         }
       ]
     },
     "cta": {
-      "title": "광고 없는 나만의 프라이빗 옷장",
-      "body": "60벌까지 무제한 기기 내 배경 제거와 함께 무료로 시작하거나, $19.99 한 번 결제로 무제한 Pro를 잠금 해제하세요.",
-      "secondaryLabel": "ClosetCraft 자세히 보기"
+      "title": "Own your offline sleep sound machine",
+      "body": "Start with 9 core sounds and smooth fade timers at $0. Unlock all 25 sounds, 6-layer mixing, and 3-band EQ once for $14.99.",
+      "secondaryLabel": "Learn about StillHum"
     },
-    "trademarkNote": ""
+    "trademarkNote": "Calm, BetterSleep, and Headspace are trademarks of their respective owners. HelpfulBench is not affiliated with or endorsed by them."
   }
 }

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import ToolPage from '@/templates/ToolPage'
 import { TOOL_CONTENT } from '@/content'
-import { buildAlternates, isValidLocale } from '@/i18n/config'
+import { buildPageMetadata, isValidLocale } from '@/i18n/config'
 import { getLocalizedToolPage } from '@/i18n/builders'
 
 export function generateStaticParams() {
@@ -18,15 +18,12 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {}
   const data = await getLocalizedToolPage(slug, locale)
   if (!data) return {}
-  return {
+  return buildPageMetadata({
     title: data.content.seo.title,
     description: data.content.seo.description,
-    alternates: buildAlternates(`/tools/${slug}`, locale),
-    openGraph: {
-      title: data.content.seo.title,
-      description: data.content.seo.description,
-    },
-  }
+    barePath: `/tools/${slug}`,
+    locale,
+  })
 }
 
 export default async function SingleToolPage({
