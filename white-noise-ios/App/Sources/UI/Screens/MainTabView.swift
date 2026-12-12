@@ -35,13 +35,13 @@ public struct MainTabView: View {
                 }
                 .tag(AppRouter.Tab.settings)
         }
-        .sheet(isPresented: $bindableRouter.showSaveMixSheet, onDismiss: {
+        .sheet(item: $bindableRouter.mixEditorRequest, onDismiss: {
             if router.pendingPaywallAfterSheetDismiss {
                 router.pendingPaywallAfterSheetDismiss = false
                 router.showPaywall = true
             }
-        }) {
-            SaveMixSheetView()
+        }) { request in
+            SaveMixSheetView(request: request)
         }
         .sheet(isPresented: $bindableRouter.showPaywall) {
             PaywallView()

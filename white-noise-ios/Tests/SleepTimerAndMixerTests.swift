@@ -246,4 +246,80 @@ final class SleepTimerAndMixerTests: XCTestCase {
         XCTAssertNil(engine.timerRemainingSeconds)
         XCTAssertNil(engine.timerEndDate)
     }
+
+    func testEditingPresetLayersAndTimerPersistsAcrossSeederAndAppliesToEngine() throws {
+        let schema = Schema([SavedSoundMix.self, SleepTimerSession.self])
+        let config = ModelConfiguration("stillhum-edit-\(UUID().uuidString)", schema: schema, isStoredInMemoryOnly: true)
+        let container = try ModelContainer(for: schema, configurations: [config])
+        let context = container.mainContext
+
+        _ = PresetCatalogSeeder.seedBuiltInPresetsIfNeeded(into: context, locale: Locale(identifier: "en_US"))
+        let mixes = try context.fetch(FetchDescriptor<SavedSoundMix>())
+        let targetMix = try XCTUnwrap(mixes.first(where: { $0.isBuiltInPreset && !$0.isProOnly }))
+
+        // Simulate editing preset in SaveMixSheetView (.edit mode)
+        let editedLayers = [
+            SoundLayerConfig(soundType: .rainOnWindow, volume: 0.65),
+            SoundLayerConfig(soundType: .cozyFireplace, volume: 0.45)
+        ]
+        targetMix.title = "Custom Night Porch"
+        targetMix.layers = editedLayers
+        targetMix.defaultTimerMinutes = 27
+        targetMix.isBuiltInPreset = false
+        targetMix.isProOnly = true
+        targetMix.updatedAt = Date()
+        try context.save()
+
+        // Re-running seeder & localization refresh must NOT overwrite or duplicate the customized mix
+        let secondInsert = PresetCatalogSeeder.seedBuiltInPresetsIfNeeded(into: context, locale: Locale(identifier: "en_US"))
+        XCTAssertEqual(secondInsert, 0)
+        PresetCatalogSeeder.refreshBuiltInPresetLocalizations(into: context, locale: Locale(identifier: "ja"))
+
+        let refetched = try XCTUnwrap(
+            try context.fetch(FetchDescriptor<SavedSoundMix>()).first(where: { $0.id == targetMix.id })
+        )
+        XCTAssertEqual(refetched.title, "Custom Night Porch")
+        XCTAssertFalse(refetched.isBuiltInPreset)
+        XCTAssertEqual(refetched.defaultTimerMinutes, 27)
+        XCTAssertEqual(refetched.layers.map(\.soundType), [.rainOnWindow, .cozyFireplace])
+
+        let suiteName = "stillhum.tests.editengine.\(UUID().uuidString)"
+        let testDefaults = UserDefaults(suiteName: suiteName)!
+        defer { testDefaults.removePersistentDomain(forName: suiteName) }
+
+        let store = HDStoreManager(defaults: testDefaults)
+        store.applyUITestProOverride(false)
+        let prefs = AppPreferences(defaults: testDefaults)
+        let engine = SleepAudioEngine(
+            renderController: AudioRenderController(),
+            storeManager: store,
+            preferences: prefs
+        )
+
+        // A 1-layer Pro sound mix stays blocked for Free users
+        let singleProMix = SavedSoundMix(
+            title: "Fireplace Only",
+            category: .custom,
+            defaultTimerMinutes: 30,
+            layers: [SoundLayerConfig(soundType: .cozyFireplace)],
+            isBuiltInPreset: false,
+            isProOnly: true
+        )
+        XCTAssertFalse(engine.loadMix(singleProMix, startPlayback: false))
+
+        // Pro user loads both customized multi-layer mix and single Pro mix cleanly
+        store.applyUITestProOverride(true)
+        XCTAssertTrue(engine.loadMix(singleProMix, startPlayback: false))
+        XCTAssertTrue(engine.loadMix(refetched, startPlayback: false))
+        XCTAssertEqual(engine.layers.map(\.soundType), [.rainOnWindow, .cozyFireplace])
+        XCTAssertEqual(engine.layers.first?.volume ?? 0.0, 0.65, accuracy: 0.001)
+        XCTAssertEqual(engine.timerTotalSeconds ?? 0.0, 27.0 * 60.0, accuracy: 0.5)
+
+        // Changing timer to 0 (All Night) clears the engine countdown when reloaded
+        refetched.defaultTimerMinutes = 0
+        try context.save()
+        XCTAssertTrue(engine.loadMix(refetched, startPlayback: false))
+        XCTAssertNil(engine.timerTotalSeconds)
+        XCTAssertNil(engine.timerRemainingSeconds)
+    }
 }

@@ -3,6 +3,22 @@ import SwiftData
 import SwiftUI
 import UIKit
 
+public struct MixEditorRequest: Identifiable {
+    public enum Mode {
+        case createFromMixer
+        case createNew
+        case edit(SavedSoundMix)
+        case duplicate(SavedSoundMix)
+    }
+
+    public let id = UUID()
+    public let mode: Mode
+
+    public init(mode: Mode) {
+        self.mode = mode
+    }
+}
+
 @MainActor
 @Observable
 public final class AppRouter {
@@ -14,7 +30,7 @@ public final class AppRouter {
     }
 
     public var selectedTab: Tab
-    public var showSaveMixSheet: Bool = false
+    public var mixEditorRequest: MixEditorRequest? = nil
     public var showPaywall: Bool = false
     public var pendingPaywallAfterSheetDismiss: Bool = false
     public var pendingSoundType: ProceduralSoundType? = nil
@@ -24,10 +40,26 @@ public final class AppRouter {
         self.selectedTab = initialTab
     }
 
+    public func presentSaveCurrentMixSheet() {
+        mixEditorRequest = MixEditorRequest(mode: .createFromMixer)
+    }
+
+    public func presentNewMixSheet() {
+        mixEditorRequest = MixEditorRequest(mode: .createNew)
+    }
+
+    public func presentEditMixSheet(_ mix: SavedSoundMix) {
+        mixEditorRequest = MixEditorRequest(mode: .edit(mix))
+    }
+
+    public func presentDuplicateMixSheet(_ mix: SavedSoundMix) {
+        mixEditorRequest = MixEditorRequest(mode: .duplicate(mix))
+    }
+
     public func presentPaywallSafely() {
-        if showSaveMixSheet {
+        if mixEditorRequest != nil {
             pendingPaywallAfterSheetDismiss = true
-            showSaveMixSheet = false
+            mixEditorRequest = nil
         } else {
             showPaywall = true
         }

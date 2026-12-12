@@ -90,7 +90,7 @@ public struct MixerView: View {
                     HStack(spacing: 10) {
                         Button {
                             HapticEngine.impact(.light)
-                            router.showSaveMixSheet = true
+                            router.presentSaveCurrentMixSheet()
                         } label: {
                             Image(systemName: "bookmark.fill")
                                 .font(.subheadline.weight(.semibold))
