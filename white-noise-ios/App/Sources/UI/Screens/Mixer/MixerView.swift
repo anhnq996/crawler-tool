@@ -389,10 +389,15 @@ public struct MixerView: View {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
                 ForEach(filteredSounds) { sound in
                     let isActive = audioEngine.isSoundActive(sound)
+                    let isLocked = !storeManager.canUseSound(sound)
                     let tint = ThemeColors.color(for: sound)
 
                     Button {
                         HapticEngine.impact(.light)
+                        if isLocked {
+                            router.presentPaywallSafely()
+                            return
+                        }
                         let shouldStack = storeManager.isPro && (stackLayerMode || audioEngine.layers.count >= 1)
                         let addedOrToggled = audioEngine.toggleSound(sound, allowStacking: shouldStack)
                         if !addedOrToggled {
@@ -424,6 +429,12 @@ public struct MixerView: View {
                                         .foregroundStyle(tint)
                                         .padding(6)
                                         .background(tint.opacity(0.15), in: Circle())
+                                } else if isLocked {
+                                    Image(systemName: "lock.fill")
+                                        .font(.caption.weight(.semibold))
+                                        .foregroundStyle(ThemeColors.brandTint)
+                                        .padding(6)
+                                        .background(ThemeColors.brandPrimary.opacity(0.14), in: Circle())
                                 } else if storeManager.isPro {
                                     Image(systemName: "plus")
                                         .font(.caption.weight(.semibold))

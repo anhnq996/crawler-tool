@@ -40,6 +40,15 @@ public enum ProceduralSoundType: String, Codable, CaseIterable, Identifiable, Se
 
     public var id: String { rawValue }
 
+    public var isProOnly: Bool {
+        switch self {
+        case .whiteNoise, .pinkNoise, .brownNoise, .greenNoise, .boxFan:
+            return false
+        case .rain, .oceanSurf, .cabinDrone, .wombHeartbeat:
+            return true
+        }
+    }
+
     public var category: SoundCategory {
         switch self {
         case .whiteNoise, .pinkNoise, .brownNoise, .greenNoise:

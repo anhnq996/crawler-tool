@@ -84,7 +84,7 @@ public struct PaywallView: View {
                 .font(.system(.title2, design: .rounded).weight(.bold))
                 .multilineTextAlignment(.center)
 
-            Text(L10n.tr("All 9 procedural generators and the full fade sleep timer stay free forever. Upgrade once to unlock 6-layer soundscape mixing, biquad tone EQ, Baby & Tinnitus presets, and Widgets.", locale: locale))
+            Text(L10n.tr("5 core procedural sounds and the full fade sleep timer stay free forever. Upgrade once to unlock Rain, Ocean, Cabin & Womb sounds, 6-layer mixing, biquad tone EQ, Baby & Tinnitus presets, and Widgets.", locale: locale))
                 .font(AppTypography.body)
                 .foregroundStyle(ThemeColors.textSecondary)
                 .multilineTextAlignment(.center)
@@ -116,9 +116,11 @@ public struct PaywallView: View {
                 Divider()
                 comparisonRow(feature: L10n.tr("Zero Ads & Offline Playback", locale: locale), free: true, pro: true)
                 Divider()
-                comparisonRow(feature: L10n.tr("All 9 Procedural Sounds (1 Active)", locale: locale), free: true, pro: true)
+                comparisonRow(feature: L10n.tr("5 Core Sounds (1 Active) + 1 Saved Favorite", locale: locale), free: true, pro: true)
                 Divider()
                 comparisonRow(feature: L10n.tr("Full Smooth Fade Sleep Timer", locale: locale), free: true, pro: true)
+                Divider()
+                comparisonRow(feature: L10n.tr("All 9 Sounds (Rain, Ocean, Cabin, Womb)", locale: locale), free: false, pro: true)
                 Divider()
                 comparisonRow(feature: L10n.tr("Mix Up to 6 Simultaneous Layers", locale: locale), free: false, pro: true)
                 Divider()
@@ -152,6 +154,17 @@ public struct PaywallView: View {
 
     private var packagesSection: some View {
         VStack(spacing: 12) {
+            if storeManager.isLoading && !storeManager.hasLoadedStoreProducts {
+                HStack(spacing: 8) {
+                    ProgressView()
+                        .controlSize(.small)
+                    Text(L10n.tr("Loading App Store prices...", locale: locale))
+                        .font(AppTypography.caption)
+                        .foregroundStyle(ThemeColors.textSecondary)
+                }
+                .frame(maxWidth: .infinity, alignment: .center)
+            }
+
             ForEach(storeManager.packages) { pkg in
                 let isSelected = pkg.productID == (selectedPackage?.productID ?? AppConstants.lifetimeProductID)
 
@@ -187,10 +200,19 @@ public struct PaywallView: View {
 
                         Spacer(minLength: 8)
 
-                        Text(pkg.localizedPriceString)
-                            .font(.system(.title3, design: .rounded).weight(.bold))
-                            .foregroundStyle(ThemeColors.textPrimary)
-                            .fixedSize(horizontal: true, vertical: false)
+                        VStack(alignment: .trailing, spacing: 2) {
+                            Text(pkg.localizedPriceString)
+                                .font(.system(.title3, design: .rounded).weight(.bold))
+                                .foregroundStyle(ThemeColors.textPrimary)
+                                .fixedSize(horizontal: true, vertical: false)
+
+                            if !pkg.billingPeriodLabel.isEmpty {
+                                Text(pkg.billingPeriodLabel)
+                                    .font(AppTypography.badge)
+                                    .foregroundStyle(pkg.isLifetime ? ThemeColors.brandTint : ThemeColors.textSecondary)
+                                    .fixedSize(horizontal: true, vertical: false)
+                            }
+                        }
                     }
                     .padding(16)
                     .background(

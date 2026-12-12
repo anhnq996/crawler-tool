@@ -4,7 +4,7 @@
 
 Built directly from PakTool niche & pain-point research (`data/exports/run_40_white-noise.md`) to solve the highest-pain 1★ complaints against incumbent white noise apps:
 - **Zero Loop Seams & Zero Network License Checks:** All 9 acoustic generators (**White Noise**, **Voss-McCartney Pink Noise**, **Brown Noise**, **Green Noise**, **Box Fan**, **Steady Rain**, **Ocean Surf**, **Cabin Drone**, **Womb & Heartbeat**) are synthesized sample-by-sample in real time via `AVAudioSourceNode` — works seamlessly on flights or offline nights.
-- **Zero Mid-Night Ads & Fair Pay-Once Pricing:** Play any single generator with full smooth fade-in/fade-out sleep timer free forever with **0 ads**. Upgrade once via **$9.99 Lifetime** (or optional **$4.99/yr Annual**) to blend up to **6 simultaneous layers**, shape sound with per-channel **3-band RBJ Biquad Tone EQ**, unlock **Baby Nursery & Tinnitus Relief** presets, and pin **Home & Lock Screen Widgets**.
+- **Zero Mid-Night Ads & Fair Pay-Once Pricing:** Play 5 core generators with full smooth fade-in/fade-out sleep timer free forever with **0 ads**. Upgrade once via **$14.99 Lifetime** (or optional **$9.99/yr Annual**) to unlock Rain, Ocean, Cabin, and Womb sounds, blend up to **6 simultaneous layers**, shape sound with per-channel **3-band RBJ Biquad Tone EQ**, unlock **Baby Nursery & Tinnitus Relief** presets, and pin **Home & Lock Screen Widgets**.
 - **Sleep-First Reliability:** `AVAudioSession` background playback (`UIBackgroundModes: ["audio"]`), smooth S-curve/linear fade-in & fade-out envelopes, automatic phone-call interruption recovery, headphone-unplug safety pause, `MPNowPlayingInfoCenter` + `MPRemoteCommandCenter` lock screen controls, and portable UUID-deduplicated JSON backup/restore.
 
 ---
@@ -42,5 +42,5 @@ xcodebuild test \
 ```
 
 ### Local StoreKit 2 & Background Audio Testing
-1. `WhiteNoise.xcscheme` attaches `App/Configuration.storekit` (`pro_lifetime_v1` `$9.99`, `pro_annual_v1` `$4.99/yr`) for immediate Xcode Sandbox purchase & **Restore Purchases** (`AppStore.sync()`) testing.
+1. `WhiteNoise.xcscheme` attaches `App/Configuration.storekit` (`stillhum_pro_lifetime_v1` `$14.99`, `stillhum_pro_annual_v1` `$9.99/yr`) for immediate Xcode Sandbox purchase & **Restore Purchases** (`AppStore.sync()`) testing.
 2. `App/Info.plist` enables `UIBackgroundModes: ["audio"]` so continuous procedural soundscapes continue seamlessly when the screen locks.

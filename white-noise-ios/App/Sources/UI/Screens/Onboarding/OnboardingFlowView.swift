@@ -157,7 +157,7 @@ public struct OnboardingFlowView: View {
                     icon: "waveform.path",
                     color: ThemeColors.statusActive,
                     title: L10n.tr("Free Generator + Full Timer Forever", locale: locale),
-                    detail: L10n.tr("Play any of the 9 real-time procedural generators with smooth fade-in/fade-out sleep timer and 0 ads forever.", locale: locale)
+                    detail: L10n.tr("Play 5 core procedural generators with smooth fade-in/fade-out sleep timer and 0 ads forever.", locale: locale)
                 )
                 onboardingRow(
                     icon: "slider.horizontal.3",

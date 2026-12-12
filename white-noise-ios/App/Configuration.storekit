@@ -5,17 +5,17 @@
   ],
   "products" : [
     {
-      "displayPrice" : "9.99",
+      "displayPrice" : "14.99",
       "familyShareable" : true,
       "internalID" : "WNL00001",
       "localizations" : [
         {
-          "description" : "Unlock 6-layer soundscape mixing, per-channel 3-band biquad tone-shaping EQ, Baby & Tinnitus relief presets, unlimited custom mixes, and Home & Lock Screen Widgets forever.",
+          "description" : "Unlock all 9 procedural sounds, 6-layer soundscape mixing, per-channel 3-band biquad EQ, Baby & Tinnitus presets, unlimited custom mixes, and Home & Lock Screen Widgets forever.",
           "displayName" : "StillHum Pro Lifetime",
           "locale" : "en_US"
         }
       ],
-      "productID" : "pro_lifetime_v1",
+      "productID" : "stillhum_pro_lifetime_v1",
       "referenceName" : "Pro Lifetime",
       "type" : "NonConsumable"
     }
@@ -94,7 +94,7 @@
           "codeOffers" : [
 
           ],
-          "displayPrice" : "4.99",
+          "displayPrice" : "9.99",
           "familyShareable" : true,
           "groupNumber" : 1,
           "internalID" : "WNL00002",
@@ -106,7 +106,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "pro_annual_v1",
+          "productID" : "stillhum_pro_annual_v1",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "Pro Annual",
           "subscriptionGroupID" : "WNLGRP01",

@@ -215,7 +215,7 @@ export const LEGAL_APPS: AppInfo[] = [
       'Mix procedural white, pink, brown, and green noise, rain, ocean, and fan generators in RAM with smooth fade sleep timers.',
     rating: 4.8,
     ratingCount: '0',
-    price: '$9.99',
+    price: '$14.99',
     freeTier: true,
     accent: '#334155',
     accentSoft: '#E2E8F0',

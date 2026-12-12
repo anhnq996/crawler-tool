@@ -19,7 +19,7 @@
   - `white noise fan free`: **39.2/100** (`3` stale `>365d`).
   - `white noise baby sleep`: **36.4/100** (`3` stale `>365d`).
 - **Zero Server & Zero Audio Asset Bloat:**
-  - Procedural `AVAudioSourceNode` synthesis runs 100% locally in RAM with **0 audio files to download**, **0 server checks**, and **0 recurring backend cost**, making an honest **$9.99 Lifetime Unlock** permanently sustainable.
+  - Procedural `AVAudioSourceNode` synthesis runs 100% locally in RAM with **0 audio files to download**, **0 server checks**, and **0 recurring backend cost**, making an honest **$14.99 Lifetime Unlock** permanently sustainable.
 
 ---
 
@@ -27,7 +27,7 @@
 
 | Pain Cluster (Run #40) | Score | Real User Quotes & Complaints | StillHum Solution |
 |---|---:|---|---|
-| **Subscription Fatigue & Pricing Friction** | `73.6/100` (`WTP 96.5`) | *"subscription pricing is wildly exorbitant, coming out to $15/week or $60/month"* / *"Lifetime purchase invalidated"* | **Honest $9.99 Lifetime Unlock** (plus optional `$4.99/yr` Annual) verified via native StoreKit 2 `Transaction.currentEntitlements` + `AppStore.sync()`. |
+| **Subscription Fatigue & Pricing Friction** | `73.6/100` (`WTP 96.5`) | *"subscription pricing is wildly exorbitant, coming out to $15/week or $60/month"* / *"Lifetime purchase invalidated"* | **Honest $14.99 Lifetime Unlock** (plus optional `$9.99/yr` Annual) verified via RevenueCat + StoreKit 2 `Transaction.currentEntitlements`. |
 | **Intrusive & Unmuted Mid-Night Ads** | `61.5/100` | *"full screen ads"* / *"LOUD ads and no way to skip them"* / *"jar you awake multiple times in the middle of the night"* | **0 Ads Forever:** Free tier has zero banners, zero interstitials, and zero nag popups. |
 | **Loop Seams & Server License Locks** | `51.6` / `51.3` | *"Required internet connection to verify purchase is terrible when traveling"* / *"Cuts off every 1 minute for the brown noise"* | **Procedural DSP (`AVAudioSourceNode`) + 100% Offline:** Continuous real-time generation with zero loop points and zero network checks. |
 | **Data Export & Backup Gaps** | `54.9/100` | Users needing portable sleep routines and backup freedom across devices without cloud lock-in. | **UUID-Deduplicated JSON Backup/Restore + CSV Sleep Log Export** stored locally in SwiftData. |
@@ -39,16 +39,16 @@
 ### Core Brand Promise
 > **"Pure procedural sleep audio. Zero loop seams. Zero midnight ads. Pay once, keep forever."**
 
-### Free vs. Pro (`pro_lifetime_v1` `$9.99` / `pro_annual_v1` `$4.99/yr`)
+### Free vs. Pro (`stillhum_pro_lifetime_v1` `$14.99` / `stillhum_pro_annual_v1` `$9.99/yr`)
 
 | Capability | Free Tier | StillHum Pro |
 |---|---|---|
 | Ads, Trackers & Nag Popups | **0 ads forever** | **0 ads forever** |
-| All 9 Real-Time Procedural Generators | **1 active generator** | **Up to 6 simultaneous channels** |
+| Real-Time Procedural Generators | **5 Core Sounds** (White, Pink, Brown, Green, Box Fan; 1 active) | **All 9 Sounds** (+ Rain, Ocean, Cabin, Womb; up to **6 layers**) |
 | Smooth Fade-In / Fade-Out Sleep Timer | **100% Full Timer** | **100% Full Timer** |
 | Per-Channel Volume & 3-Band Biquad Tone EQ | Master volume | **Per-channel volume + Low/Mid/High Biquad EQ** |
-| Baby Nursery & Tinnitus Relief Presets | Free sleep/focus presets | **All Baby, Tinnitus & multi-layer presets** |
-| Custom Saved Mixes | **Up to 2 custom mixes** | **Unlimited custom mixes** |
+| Baby Nursery & Tinnitus Relief Presets | 2 Free single-sound presets | **All Baby, Tinnitus & multi-layer presets** |
+| Custom Saved Mixes | **1 favorite single-sound preset** | **Unlimited custom mixes** |
 | Home & Lock Screen Widgets | — | **Unlocked** |
 
 ---

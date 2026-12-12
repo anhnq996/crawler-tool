@@ -112,6 +112,10 @@ public final class SleepAudioEngine {
             return true
         }
 
+        guard storeManager.canUseSound(soundType) else {
+            return false
+        }
+
         if !allowStacking || maxAllowedLayers <= 1 {
             // Free tier or single-sound swap: replace the 1 active channel seamlessly.
             layers = [SoundLayerConfig(soundType: soundType)]
@@ -145,6 +149,7 @@ public final class SleepAudioEngine {
 
     @discardableResult
     public func addLayer(_ soundType: ProceduralSoundType) -> Bool {
+        guard storeManager.canUseSound(soundType) else { return false }
         guard !layers.contains(where: { $0.soundType == soundType }) else { return true }
         guard layers.count < maxAllowedLayers else { return false }
         layers.append(SoundLayerConfig(soundType: soundType))
@@ -198,7 +203,12 @@ public final class SleepAudioEngine {
     }
 
     public func loadMix(_ mix: SavedSoundMix, startPlayback: Bool = true) -> Bool {
-        guard storeManager.canUsePreset(category: mix.category, layerCount: mix.layerCount, isProOnly: mix.isProOnly) else {
+        let containsProOnlySound = mix.layers.contains { !storeManager.canUseSound($0.soundType) }
+        guard storeManager.canUsePreset(
+            category: mix.category,
+            layerCount: mix.layerCount,
+            isProOnly: mix.isProOnly || containsProOnlySound
+        ) else {
             return false
         }
         let limitedLayers = Array(mix.layers.prefix(maxAllowedLayers))
@@ -231,6 +241,14 @@ public final class SleepAudioEngine {
         let cap = maxAllowedLayers
         if layers.count > cap {
             layers = Array(layers.prefix(cap))
+        }
+        if !storeManager.isPro {
+            let allowed = layers.filter { storeManager.canUseSound($0.soundType) }
+            if allowed.isEmpty {
+                layers = [SoundLayerConfig(soundType: .pinkNoise)]
+            } else if allowed.count != layers.count {
+                layers = allowed
+            }
         }
         if !storeManager.canUseToneEQ() {
             for idx in layers.indices {

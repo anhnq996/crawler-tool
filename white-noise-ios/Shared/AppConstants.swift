@@ -7,15 +7,28 @@ public enum AppConstants {
     public static let appGroupID = "group.com.helpfulbench.whitenoise"
     public static let urlScheme = "stillhum"
 
-    // StoreKit 2 Product IDs (must match App/Configuration.storekit)
-    public static let lifetimeProductID = "pro_lifetime_v1"
-    public static let annualProductID = "pro_annual_v1"
+    // RevenueCat & Entitlements (read from Info.plist -> Config/Base.xcconfig + gitignored Secrets.xcconfig)
+    public static let proEntitlementID = "pro"
+    public static let defaultOfferingID = "default"
+    public static let lifetimeProductID = "stillhum_pro_lifetime_v1"
+    public static let annualProductID = "stillhum_pro_annual_v1"
     public static let allProductIDs: [String] = [lifetimeProductID, annualProductID]
 
-    // Honest Free Tier Limits (1 active procedural generator + full sleep timer + 0 ads forever)
+    public static var revenueCatAPIKey: String {
+        let raw = Bundle.main.object(forInfoDictionaryKey: "REVENUECAT_API_KEY") as? String ?? ""
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? "appl_REPLACE_WITH_REVENUECAT_PUBLIC_KEY" : trimmed
+    }
+
+    public static func isPlaceholderRevenueCatKey(_ key: String) -> Bool {
+        let trimmed = key.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty || trimmed.contains("REPLACE") || trimmed.contains("PLACEHOLDER")
+    }
+
+    // Honest Free Tier Limits (5 core procedural generators, 1 active channel, 1 saved favorite, full timer, 0 ads)
     public static let freeMaxActiveLayers = 1
     public static let proMaxActiveLayers = 6
-    public static let freeSavedMixLimit = 2
+    public static let freeSavedMixLimit = 1
 
     // Audio & DSP Bounds
     public static let defaultSampleRate: Double = 44_100.0

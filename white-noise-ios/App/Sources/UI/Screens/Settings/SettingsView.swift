@@ -50,8 +50,8 @@ public struct SettingsView: View {
 
                             Text(
                                 storeManager.isPro
-                                    ? L10n.tr("All 6-layer mixing, Biquad EQ, Baby & Tinnitus presets, and Widgets unlocked via StoreKit 2.", locale: locale)
-                                    : L10n.tr("All 9 sounds and sleep timer stay free forever with 0 ads. Upgrade once for 6-layer mixing, EQ, Baby & Tinnitus presets.", locale: locale)
+                                    ? L10n.tr("All 9 sounds, 6-layer mixing, Biquad EQ, Baby & Tinnitus presets, and Widgets unlocked.", locale: locale)
+                                    : L10n.tr("5 core sounds and sleep timer stay free forever with 0 ads. Upgrade once for all 9 sounds, 6-layer mixing, EQ, and Baby & Tinnitus presets.", locale: locale)
                             )
                             .font(AppTypography.caption)
                             .foregroundStyle(ThemeColors.textSecondary)

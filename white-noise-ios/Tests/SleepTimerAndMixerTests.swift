@@ -21,21 +21,32 @@ final class SleepTimerAndMixerTests: XCTestCase {
         XCTAssertEqual(engine.maxAllowedLayers, 1)
         XCTAssertFalse(store.canUseToneEQ())
         XCTAssertFalse(store.canUseWidgets())
+        XCTAssertTrue(store.canUseSound(.whiteNoise))
+        XCTAssertTrue(store.canUseSound(.boxFan))
+        XCTAssertFalse(store.canUseSound(.rain))
+        XCTAssertFalse(store.canUseSound(.wombHeartbeat))
+        XCTAssertTrue(store.canSaveCustomMix(currentCustomCount: 0))
+        XCTAssertFalse(store.canSaveCustomMix(currentCustomCount: 1))
+        XCTAssertEqual(store.lifetimePriceDisplay, "$14.99")
+        XCTAssertEqual(store.annualPriceDisplay, "$9.99")
 
-        // In free tier, stacking a second sound switches the 1 active slot instead of growing past 1
-        XCTAssertTrue(engine.toggleSound(.rain, allowStacking: true))
+        // In free tier, Pro-only sounds (like .rain) are gated, while switching core free sounds stays at 1 slot
+        XCTAssertFalse(engine.toggleSound(.rain, allowStacking: true))
+        XCTAssertTrue(engine.toggleSound(.greenNoise, allowStacking: true))
         XCTAssertEqual(engine.layers.count, 1)
-        XCTAssertEqual(engine.layers.first?.soundType, .rain)
+        XCTAssertEqual(engine.layers.first?.soundType, .greenNoise)
 
         // Direct addLayer returns false when at free limit
         XCTAssertFalse(engine.addLayer(.brownNoise))
 
-        // Pro unlocks up to 6 layers and biquad Tone EQ
+        // Pro unlocks all 9 sounds, up to 6 layers, unlimited custom mixes, and biquad Tone EQ
         store.applyUITestProOverride(true)
         XCTAssertEqual(engine.maxAllowedLayers, 6)
         XCTAssertTrue(store.canUseToneEQ())
+        XCTAssertTrue(store.canUseSound(.rain))
+        XCTAssertTrue(store.canSaveCustomMix(currentCustomCount: 5))
 
-        for sound in [ProceduralSoundType.pinkNoise, .brownNoise, .greenNoise, .boxFan, .oceanSurf] {
+        for sound in [ProceduralSoundType.pinkNoise, .brownNoise, .rain, .boxFan, .oceanSurf] {
             XCTAssertTrue(engine.addLayer(sound))
         }
         XCTAssertEqual(engine.layers.count, 6)

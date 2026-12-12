@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import os
+import RevenueCat
 import StoreKit
 
 public struct HDPaywallPackage: Identifiable, Hashable, Sendable {
@@ -9,8 +10,10 @@ public struct HDPaywallPackage: Identifiable, Hashable, Sendable {
     public let isLifetime: Bool
     public let localizedTitle: String
     public let localizedPriceString: String
+    public let billingPeriodLabel: String
     public let localizedSubtitle: String
     public let badgeText: String?
+    public let isFallbackPrice: Bool
 
     public init(
         id: String,
@@ -18,42 +21,51 @@ public struct HDPaywallPackage: Identifiable, Hashable, Sendable {
         isLifetime: Bool,
         localizedTitle: String,
         localizedPriceString: String,
+        billingPeriodLabel: String = "",
         localizedSubtitle: String,
-        badgeText: String? = nil
+        badgeText: String? = nil,
+        isFallbackPrice: Bool = false
     ) {
         self.id = id
         self.productID = productID
         self.isLifetime = isLifetime
         self.localizedTitle = localizedTitle
         self.localizedPriceString = localizedPriceString
+        self.billingPeriodLabel = billingPeriodLabel
         self.localizedSubtitle = localizedSubtitle
         self.badgeText = badgeText
+        self.isFallbackPrice = isFallbackPrice
     }
 }
 
-/// Native StoreKit 2 purchase & entitlement manager — zero external SPM dependencies.
-/// Verifies `Transaction.currentEntitlements` at launch and via `AppStore.sync()` restore
-/// so Lifetime unlocks are never forgotten across app updates.
+/// Hybrid RevenueCat + native StoreKit 2 purchase & entitlement manager.
+/// Uses RevenueCat when a live `REVENUECAT_API_KEY` is configured via `Config/Secrets.xcconfig`,
+/// and falls back cleanly to StoreKit 2 (`App/Configuration.storekit` / local tests) when in placeholder mode.
 @MainActor
 @Observable
 public final class HDStoreManager {
     public static let shared = HDStoreManager()
 
     public var isPro: Bool = false
+    public var isPlaceholderMode: Bool = true
     public var isLoading: Bool = false
     public private(set) var hasLoadedStoreProducts: Bool = false
     public var errorMessage: String? = nil
     public var packages: [HDPaywallPackage] = []
 
     private let defaults: UserDefaults
+    private var isConfigured = false
+    private var rcPackagesByID: [String: Package] = [:]
     private var productsByID: [String: Product] = [:]
-    private let transactionListenerLock = OSAllocatedUnfairLock<Task<Void, Never>?>(initialState: nil)
+    private let backgroundTasksLock = OSAllocatedUnfairLock<(transactionTask: Task<Void, Never>?, customerInfoTask: Task<Void, Never>?)>(initialState: (nil, nil))
     private var uiTestOverrideState: Bool? = nil
 
     deinit {
-        transactionListenerLock.withLock { task in
-            task?.cancel()
-            task = nil
+        backgroundTasksLock.withLock { state in
+            state.transactionTask?.cancel()
+            state.transactionTask = nil
+            state.customerInfoTask?.cancel()
+            state.customerInfoTask = nil
         }
     }
 
@@ -66,11 +78,15 @@ public final class HDStoreManager {
     }
 
     public var lifetimePriceDisplay: String {
-        packages.first(where: \.isLifetime)?.localizedPriceString ?? "$9.99"
+        packages.first(where: \.isLifetime)?.localizedPriceString ?? "$14.99"
     }
 
     public var annualPriceDisplay: String {
-        packages.first(where: { !$0.isLifetime })?.localizedPriceString ?? "$4.99"
+        packages.first(where: { !$0.isLifetime })?.localizedPriceString ?? "$9.99"
+    }
+
+    public func canUseSound(_ soundType: ProceduralSoundType) -> Bool {
+        isPro || !soundType.isProOnly
     }
 
     public func canAddLayer(currentActiveCount: Int) -> Bool {
@@ -102,8 +118,39 @@ public final class HDStoreManager {
         self.packages = Self.deterministicFallbackPackages()
     }
 
+    public func configureIfNeeded() {
+        guard !isConfigured else { return }
+        isConfigured = true
+
+        let apiKey = AppConstants.revenueCatAPIKey
+        if AppConstants.isPlaceholderRevenueCatKey(apiKey) {
+            isPlaceholderMode = true
+            startListeningForTransactions()
+            if packages.isEmpty {
+                packages = Self.deterministicFallbackPackages()
+            }
+            return
+        }
+
+        isPlaceholderMode = false
+        Purchases.logLevel = .warn
+        Purchases.configure(withAPIKey: apiKey)
+
+        let existingCustomerInfoTask = backgroundTasksLock.withLock { $0.customerInfoTask }
+        existingCustomerInfoTask?.cancel()
+
+        let task = Task { [weak self] in
+            for await info in Purchases.shared.customerInfoStream {
+                await MainActor.run {
+                    self?.applyCustomerInfo(info)
+                }
+            }
+        }
+        backgroundTasksLock.withLock { $0.customerInfoTask = task }
+    }
+
     public func startListeningForTransactions() {
-        let alreadyListening = transactionListenerLock.withLock { $0 != nil }
+        let alreadyListening = backgroundTasksLock.withLock { $0.transactionTask != nil }
         guard !alreadyListening else { return }
         let task = Task { [weak self] in
             for await verificationResult in Transaction.updates {
@@ -114,38 +161,50 @@ public final class HDStoreManager {
                 }
             }
         }
-        transactionListenerLock.withLock { $0 = task }
+        backgroundTasksLock.withLock { $0.transactionTask = task }
     }
 
     public func loadProducts() async {
-        startListeningForTransactions()
+        configureIfNeeded()
         isLoading = true
         errorMessage = nil
         defer { isLoading = false }
 
-        do {
-            let storeProducts = try await Product.products(for: AppConstants.allProductIDs)
-            if !storeProducts.isEmpty {
-                var mapped: [HDPaywallPackage] = []
-                productsByID = [:]
-                let locale = L10n.activeLocale
+        if isPlaceholderMode {
+            await loadLocalStoreKitOrFallbackPackages()
+            await refreshEntitlements()
+            return
+        }
 
-                for product in storeProducts {
-                    productsByID[product.id] = product
-                    let isLifetime = product.id == AppConstants.lifetimeProductID
+        let locale = L10n.activeLocale
+        do {
+            let offerings = try await Purchases.shared.offerings()
+            let offering = offerings.offering(identifier: AppConstants.defaultOfferingID) ?? offerings.current
+            if let offering, !offering.availablePackages.isEmpty {
+                var mapped: [HDPaywallPackage] = []
+                rcPackagesByID = [:]
+
+                for pkg in offering.availablePackages {
+                    let productID = pkg.storeProduct.productIdentifier
+                    let isLifetime = pkg.packageType == .lifetime || productID == AppConstants.lifetimeProductID
+                    rcPackagesByID[pkg.identifier] = pkg
                     mapped.append(
                         HDPaywallPackage(
-                            id: product.id,
-                            productID: product.id,
+                            id: pkg.identifier,
+                            productID: productID,
                             isLifetime: isLifetime,
                             localizedTitle: isLifetime
                                 ? L10n.tr("Lifetime Pro", locale: locale)
                                 : L10n.tr("Annual Pro", locale: locale),
-                            localizedPriceString: product.displayPrice,
+                            localizedPriceString: pkg.localizedPriceString,
+                            billingPeriodLabel: isLifetime
+                                ? L10n.tr("One-time", locale: locale)
+                                : L10n.tr("/ year", locale: locale),
                             localizedSubtitle: isLifetime
                                 ? L10n.tr("One-time purchase · Keep forever · Family Sharing", locale: locale)
                                 : L10n.tr("1 Year · Auto-renewable · Cancel anytime", locale: locale),
-                            badgeText: isLifetime ? L10n.tr("Best Value · Pay Once", locale: locale) : nil
+                            badgeText: isLifetime ? L10n.tr("Best Value · Pay Once", locale: locale) : nil,
+                            isFallbackPrice: false
                         )
                     )
                 }
@@ -153,24 +212,43 @@ public final class HDStoreManager {
                 mapped.sort { $0.isLifetime && !$1.isLifetime }
                 packages = mapped
                 hasLoadedStoreProducts = true
-            } else if packages.isEmpty {
-                packages = Self.deterministicFallbackPackages()
+            } else {
+                await loadLocalStoreKitOrFallbackPackages()
+            }
+
+            if let info = try? await Purchases.shared.customerInfo() {
+                applyCustomerInfo(info)
             }
         } catch {
             errorMessage = error.localizedDescription
-            if packages.isEmpty {
-                packages = Self.deterministicFallbackPackages()
-            }
+            await loadLocalStoreKitOrFallbackPackages()
         }
-
-        await refreshEntitlements()
     }
 
     public func purchase(_ package: HDPaywallPackage) async -> Bool {
-        startListeningForTransactions()
+        configureIfNeeded()
         isLoading = true
         errorMessage = nil
         defer { isLoading = false }
+
+        if !isPlaceholderMode, let rcPackage = rcPackagesByID[package.id] {
+            do {
+                let result = try await Purchases.shared.purchase(package: rcPackage)
+                if result.userCancelled {
+                    return false
+                }
+                applyCustomerInfo(result.customerInfo)
+                return isPro
+            } catch {
+                errorMessage = error.localizedDescription
+                return false
+            }
+        }
+
+        guard isPlaceholderMode || rcPackagesByID.isEmpty else {
+            errorMessage = L10n.tr("Selected plan is temporarily unavailable. Please check your connection and try again.")
+            return false
+        }
 
         if productsByID[package.productID] == nil {
             if let loaded = try? await Product.products(for: AppConstants.allProductIDs) {
@@ -225,28 +303,48 @@ public final class HDStoreManager {
     }
 
     public func restorePurchases() async -> Bool {
-        startListeningForTransactions()
+        configureIfNeeded()
         isLoading = true
         errorMessage = nil
         defer { isLoading = false }
 
-        do {
-            try await AppStore.sync()
-        } catch {
-            errorMessage = error.localizedDescription
+        if isPlaceholderMode {
+            do {
+                try await AppStore.sync()
+            } catch {
+                errorMessage = error.localizedDescription
+            }
+            await refreshEntitlements()
+            if isPro {
+                errorMessage = nil
+            }
+            return isPro
         }
 
-        await refreshEntitlements()
-        if isPro {
-            errorMessage = nil
+        do {
+            let info = try await Purchases.shared.restorePurchases()
+            applyCustomerInfo(info)
+            if isPro {
+                errorMessage = nil
+            }
+            return isPro
+        } catch {
+            errorMessage = error.localizedDescription
+            return false
         }
-        return isPro
     }
 
     public func refreshEntitlements() async {
         if let override = uiTestOverrideState {
             setProStatus(override)
             return
+        }
+
+        if !isPlaceholderMode {
+            if let info = try? await Purchases.shared.customerInfo() {
+                applyCustomerInfo(info)
+                return
+            }
         }
 
         var hasActiveEntitlement = false
@@ -284,35 +382,96 @@ public final class HDStoreManager {
                     ? L10n.tr("Lifetime Pro", locale: locale)
                     : L10n.tr("Annual Pro", locale: locale),
                 localizedPriceString: pkg.localizedPriceString,
+                billingPeriodLabel: pkg.isLifetime
+                    ? L10n.tr("One-time", locale: locale)
+                    : L10n.tr("/ year", locale: locale),
                 localizedSubtitle: pkg.isLifetime
                     ? L10n.tr("One-time purchase · Keep forever · Family Sharing", locale: locale)
                     : L10n.tr("1 Year · Auto-renewable · Cancel anytime", locale: locale),
-                badgeText: pkg.isLifetime ? L10n.tr("Best Value · Pay Once", locale: locale) : nil
+                badgeText: pkg.isLifetime ? L10n.tr("Best Value · Pay Once", locale: locale) : nil,
+                isFallbackPrice: pkg.isFallbackPrice
             )
+        }
+    }
+
+    private func loadLocalStoreKitOrFallbackPackages() async {
+        productsByID = [:]
+        let locale = L10n.activeLocale
+        do {
+            let storeProducts = try await Product.products(for: AppConstants.allProductIDs)
+            if !storeProducts.isEmpty {
+                var mapped: [HDPaywallPackage] = []
+                for product in storeProducts {
+                    productsByID[product.id] = product
+                    let isLifetime = product.id == AppConstants.lifetimeProductID
+                    mapped.append(
+                        HDPaywallPackage(
+                            id: isLifetime ? "$rc_lifetime" : "$rc_annual",
+                            productID: product.id,
+                            isLifetime: isLifetime,
+                            localizedTitle: isLifetime
+                                ? L10n.tr("Lifetime Pro", locale: locale)
+                                : L10n.tr("Annual Pro", locale: locale),
+                            localizedPriceString: product.displayPrice,
+                            billingPeriodLabel: isLifetime
+                                ? L10n.tr("One-time", locale: locale)
+                                : L10n.tr("/ year", locale: locale),
+                            localizedSubtitle: isLifetime
+                                ? L10n.tr("One-time purchase · Keep forever · Family Sharing", locale: locale)
+                                : L10n.tr("1 Year · Auto-renewable · Cancel anytime", locale: locale),
+                            badgeText: isLifetime ? L10n.tr("Best Value · Pay Once", locale: locale) : nil,
+                            isFallbackPrice: false
+                        )
+                    )
+                }
+                mapped.sort { $0.isLifetime && !$1.isLifetime }
+                packages = mapped
+                hasLoadedStoreProducts = true
+                return
+            }
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+
+        if packages.isEmpty {
+            packages = Self.deterministicFallbackPackages(locale: locale)
         }
     }
 
     public static func deterministicFallbackPackages(locale: Locale = L10n.activeLocale) -> [HDPaywallPackage] {
         [
             HDPaywallPackage(
-                id: AppConstants.lifetimeProductID,
+                id: "$rc_lifetime",
                 productID: AppConstants.lifetimeProductID,
                 isLifetime: true,
                 localizedTitle: L10n.tr("Lifetime Pro", locale: locale),
-                localizedPriceString: "$9.99",
+                localizedPriceString: "$14.99",
+                billingPeriodLabel: L10n.tr("One-time", locale: locale),
                 localizedSubtitle: L10n.tr("One-time purchase · Keep forever · Family Sharing", locale: locale),
-                badgeText: L10n.tr("Best Value · Pay Once", locale: locale)
+                badgeText: L10n.tr("Best Value · Pay Once", locale: locale),
+                isFallbackPrice: true
             ),
             HDPaywallPackage(
-                id: AppConstants.annualProductID,
+                id: "$rc_annual",
                 productID: AppConstants.annualProductID,
                 isLifetime: false,
                 localizedTitle: L10n.tr("Annual Pro", locale: locale),
-                localizedPriceString: "$4.99",
+                localizedPriceString: "$9.99",
+                billingPeriodLabel: L10n.tr("/ year", locale: locale),
                 localizedSubtitle: L10n.tr("1 Year · Auto-renewable · Cancel anytime", locale: locale),
-                badgeText: nil
+                badgeText: nil,
+                isFallbackPrice: true
             )
         ]
+    }
+
+    private func applyCustomerInfo(_ info: CustomerInfo) {
+        if let override = uiTestOverrideState {
+            setProStatus(override)
+            return
+        }
+        let active = info.entitlements[AppConstants.proEntitlementID]?.isActive == true
+        setProStatus(active)
     }
 
     private func setProStatus(_ enabled: Bool) {

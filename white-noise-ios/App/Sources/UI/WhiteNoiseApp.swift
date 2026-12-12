@@ -111,6 +111,7 @@ struct WhiteNoiseApp: App {
             AppPreferences.shared.hasCompletedOnboarding = true
         }
 
+        HDStoreManager.shared.configureIfNeeded()
         HDStoreManager.shared.startListeningForTransactions()
         if enablePro {
             HDStoreManager.shared.applyUITestProOverride(true)
@@ -303,7 +304,9 @@ private struct RootContainerView: View {
     private func processPendingDeepLinkActions() {
         if let sound = router.pendingSoundType {
             router.pendingSoundType = nil
-            _ = audioEngine.toggleSound(sound, allowStacking: false)
+            if !audioEngine.toggleSound(sound, allowStacking: false) {
+                router.presentPaywallSafely()
+            }
             HDSyncService.syncAll(engine: audioEngine, isPro: storeManager.isPro, modelContext: modelContext)
         }
 

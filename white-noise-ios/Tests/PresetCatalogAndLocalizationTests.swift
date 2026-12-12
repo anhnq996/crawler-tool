@@ -51,7 +51,7 @@ final class PresetCatalogAndLocalizationTests: XCTestCase {
         XCTAssertEqual(mixes.count, 8)
         XCTAssertTrue(mixes.contains(where: { $0.category == .baby && $0.isProOnly }))
         XCTAssertTrue(mixes.contains(where: { $0.category == .tinnitus && $0.isProOnly }))
-        XCTAssertTrue(mixes.contains(where: { !$0.isProOnly && $0.layerCount == 1 }))
+        XCTAssertEqual(mixes.filter { !$0.isProOnly && $0.layerCount == 1 }.count, 2)
     }
 
     func testPresetCatalogRefreshLocalizesBuiltInPresetsWithoutModifyingCustomMixes() throws {
