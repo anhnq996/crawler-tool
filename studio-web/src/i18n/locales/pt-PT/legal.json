@@ -129,7 +129,7 @@
       "updated": "10 de dezembro de 2026",
       "summary": [
         "Zero permissões de hardware necessárias",
-        "25 sons (6 DSP + 19 gravações reais) · 100% offline",
+        "50 sons (12 DSP + 38 gravações reais) · 100% offline",
         "Zero anúncios, rastreadores ou pop-ups"
       ],
       "sections": [
@@ -146,7 +146,7 @@
           "title": "2. Zero permissões de hardware ou rastreio",
           "body": [
             "A StillHum solicita zero permissões sensíveis de hardware ou dados pessoais — sem acesso a Microfone, Câmara, Localização, Contactos, HealthKit ou Fototeca.",
-            "StillHum combina 6 geradores DSP AVAudioSourceNode em tempo real com 19 gravações CC0/Domínio Público integradas na app. Nenhuma faixa é transmitida da internet nem são feitas verificações de rede para reproduzir."
+            "StillHum combina 12 geradores DSP AVAudioSourceNode em tempo real com 38 gravações CC0/Domínio Público integradas na app. Nenhuma faixa é transmitida da internet nem são feitas verificações de rede para reproduzir."
           ]
         },
         {
@@ -240,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "Ajuda com os 25 sons offline (6 DSP + 19 gravações), misturas em camadas, temporizador e StillHum Pro.",
+      "intro": "Ajuda com os 50 sons offline (12 DSP + 38 gravações), misturas em camadas, temporizador e StillHum Pro.",
       "groups": [
         {
           "title": "Motor de áudio híbrido e temporizador",
           "items": [
             {
               "q": "Porque é que a StillHum não tem quaisquer quebras audíveis de repetição?",
-              "a": "StillHum junta 6 geradores DSP em tempo real a 19 gravações reais masterizadas — sem cortes de loop, zero anúncios e 100% offline. StillHum combina 6 geradores DSP AVAudioSourceNode em tempo real com 19 gravações CC0/Domínio Público integradas na app. Nenhuma faixa é transmitida da internet nem são feitas verificações de rede para reproduzir."
+              "a": "StillHum junta 12 geradores DSP em tempo real a 38 gravações reais masterizadas — sem cortes de loop, zero anúncios e 100% offline. StillHum combina 12 geradores DSP AVAudioSourceNode em tempo real com 38 gravações CC0/Domínio Público integradas na app. Nenhuma faixa é transmitida da internet nem são feitas verificações de rede para reproduzir."
             },
             {
               "q": "O áudio continua a tocar quando bloqueio o iPhone?",

@@ -58,7 +58,7 @@ const APP_FACTS: Record<string, AppFact> = {
     platforms: 'iPhone & iPad (iOS 17+)',
     languages: '23 languages including English, Vietnamese, Japanese, Korean, German, French, Spanish',
     highlights: [
-      '25-sound hybrid offline library: 6 real-time procedural DSP generators + 19 bundled CC0/Public Domain stereo field recordings',
+      '50-sound hybrid offline library: 12 real-time procedural DSP generators + 38 bundled CC0/Public Domain stereo field recordings',
       'Seamless loop engine with real-time AVAudioSourceNode synthesis and 100ms equal-power stereo crossfades',
       'Multi-layer mixer supporting up to 6 simultaneous channels with per-channel 3-band RBJ Biquad Tone EQ',
       '12 curated presets (including Baby Nursery & Tinnitus Relief) and unlimited custom saved mixes',
@@ -393,7 +393,7 @@ export function buildAiFaqJson() {
     {
       question: 'What apps does HelpfulBench make?',
       answer:
-        'HelpfulBench builds three calm, local-first iOS apps: PulseLog (blood pressure & pulse diary), SubWard (private subscription & free-trial tracker with no bank login), and StillHum (25-sound offline white noise & sleep soundscape mixer).',
+        'HelpfulBench builds three calm, local-first iOS apps: PulseLog (blood pressure & pulse diary), SubWard (private subscription & free-trial tracker with no bank login), and StillHum (50-sound offline white noise & sleep soundscape mixer).',
       topic: 'HelpfulBench Studio',
       url: `${BASE_URL}/apps`,
     },

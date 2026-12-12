@@ -129,7 +129,7 @@
       "updated": "December 10, 2026",
       "summary": [
         "Zero hardware permissions needed",
-        "25 sounds (6 DSP + 19 real recordings) · 100% offline",
+        "50 sounds (12 DSP + 38 real recordings) · 100% offline",
         "Zero ads, trackers, or pop-ups"
       ],
       "sections": [
@@ -146,7 +146,7 @@
           "title": "2. Zero hardware or tracking permissions",
           "body": [
             "StillHum requests zero sensitive hardware or personal data permissions — no Microphone, Camera, Location, Contacts, HealthKit, or Photo Library access.",
-            "StillHum combines 6 real-time AVAudioSourceNode DSP generators with 19 bundled CC0/Public Domain field recordings stored directly inside the app. Zero audio tracks are streamed from the internet, and zero network checks are made for playback."
+            "StillHum combines 12 real-time AVAudioSourceNode DSP generators with 38 bundled CC0/Public Domain field recordings stored directly inside the app. Zero audio tracks are streamed from the internet, and zero network checks are made for playback."
           ]
         },
         {
@@ -240,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "Help with our 25-sound hybrid audio engine (6 DSP + 19 recordings), multi-layer mixes, sleep timers, background audio, and Pro.",
+      "intro": "Help with our 50-sound hybrid audio engine (12 DSP + 38 recordings), multi-layer mixes, sleep timers, background audio, and Pro.",
       "groups": [
         {
           "title": "Hybrid Audio Engine & Sleep Timer",
           "items": [
             {
               "q": "Why does StillHum have zero audible loop seams?",
-              "a": "StillHum pairs 6 real-time DSP generators with 19 studio-mastered field recordings — zero harsh loops, zero ads, and 100% offline. StillHum combines 6 real-time AVAudioSourceNode DSP generators with 19 bundled CC0/Public Domain field recordings stored directly inside the app. Zero audio tracks are streamed from the internet, and zero network checks are made for playback."
+              "a": "StillHum pairs 12 real-time DSP generators with 38 studio-mastered field recordings — zero harsh loops, zero ads, and 100% offline. StillHum combines 12 real-time AVAudioSourceNode DSP generators with 38 bundled CC0/Public Domain field recordings stored directly inside the app. Zero audio tracks are streamed from the internet, and zero network checks are made for playback."
             },
             {
               "q": "Will audio keep playing when I lock my iPhone?",

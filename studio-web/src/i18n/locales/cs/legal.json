@@ -129,7 +129,7 @@
       "updated": "10. prosince 2026",
       "summary": [
         "Nevyžaduje žádná hardwarová oprávnění",
-        "25 zvuků (6 DSP + 19 reálných nahrávek) · 100 % offline",
+        "50 zvuků (12 DSP + 38 reálných nahrávek) · 100 % offline",
         "Žádné reklamy, trackery ani vyskakovací okna"
       ],
       "sections": [
@@ -146,7 +146,7 @@
           "title": "2. Nulová hardwarová ani sledovací oprávnění",
           "body": [
             "StillHum nevyžaduje žádná citlivá hardwarová oprávnění ani přístup k osobním údajům — žádný Mikrofon, Fotoaparát, Poloha, Kontakty, HealthKit ani Knihovna fotek.",
-            "StillHum kombinuje 6 real-time AVAudioSourceNode DSP generátorů s 19 integrovanými terénními nahrávkami CC0/Public Domain. Zvuk se nestreamuje z internetu a přehrávání neprovádí žádné síťové kontroly."
+            "StillHum kombinuje 12 real-time AVAudioSourceNode DSP generátorů s 38 integrovanými terénními nahrávkami CC0/Public Domain. Zvuk se nestreamuje z internetu a přehrávání neprovádí žádné síťové kontroly."
           ]
         },
         {
@@ -240,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "Nápověda k 25 zvukům (6 DSP + 19 nahrávek), vícevrstvým mixům, časovači spánku a StillHum Pro.",
+      "intro": "Nápověda k 50 zvukům (12 DSP + 38 nahrávek), vícevrstvým mixům, časovači spánku a StillHum Pro.",
       "groups": [
         {
           "title": "Hybridní zvukový engine a časovač",
           "items": [
             {
               "q": "Proč nemá StillHum žádné slyšitelné přechody smyček?",
-              "a": "StillHum spojuje 6 real-time DSP generátorů s 19 studiově upravenými nahrávkami — žádné rušivé smyčky, žádné reklamy a 100 % offline. StillHum kombinuje 6 real-time AVAudioSourceNode DSP generátorů s 19 integrovanými terénními nahrávkami CC0/Public Domain. Zvuk se nestreamuje z internetu a přehrávání neprovádí žádné síťové kontroly."
+              "a": "StillHum spojuje 12 real-time DSP generátorů s 38 studiově upravenými nahrávkami — žádné rušivé smyčky, žádné reklamy a 100 % offline. StillHum kombinuje 12 real-time AVAudioSourceNode DSP generátorů s 38 integrovanými terénními nahrávkami CC0/Public Domain. Zvuk se nestreamuje z internetu a přehrávání neprovádí žádné síťové kontroly."
             },
             {
               "q": "Bude zvuk hrát dál, když iPhone zamknu?",

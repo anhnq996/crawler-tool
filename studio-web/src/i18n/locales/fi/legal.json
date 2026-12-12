@@ -129,7 +129,7 @@
       "updated": "10. joulukuuta 2026",
       "summary": [
         "Laitteistolupia ei tarvita",
-        "25 ääntä (6 DSP + 19 aitoa äänitystä) · 100 % offline",
+        "50 ääntä (12 DSP + 38 aitoa äänitystä) · 100 % offline",
         "Ei mainoksia, seuraimia tai ponnahdusikkunoita"
       ],
       "sections": [
@@ -146,7 +146,7 @@
           "title": "2. Nolla laitteisto- tai seurantalupaa",
           "body": [
             "StillHum ei pyydä lainkaan arkaluonteisia laitteisto- tai henkilötietolupia — ei pääsyä mikrofoniin, kameraan, sijaintiin, yhteystietoihin, HealthKitiin tai kuvakirjastoon.",
-            "StillHum yhdistää 6 reaaliaikaista AVAudioSourceNode DSP-generaattoria ja 19 sovellukseen pakattua CC0/Public Domain -äänitystä. Ääntä ei suoratoisteta internetistä eikä verkkotarkistuksia tehdä toiston aikana."
+            "StillHum yhdistää 12 reaaliaikaista AVAudioSourceNode DSP-generaattoria ja 38 sovellukseen pakattua CC0/Public Domain -äänitystä. Ääntä ei suoratoisteta internetistä eikä verkkotarkistuksia tehdä toiston aikana."
           ]
         },
         {
@@ -240,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "Ohjeet 25 äänen hybridimoottoriin (6 DSP + 19 äänitettä), moniraitamikseihin, uniajastimeen ja StillHum Prohon.",
+      "intro": "Ohjeet 50 äänen hybridimoottoriin (12 DSP + 38 äänitettä), moniraitamikseihin, uniajastimeen ja StillHum Prohon.",
       "groups": [
         {
           "title": "Hybridiäänimoottori ja uniajastin",
           "items": [
             {
               "q": "Miksi StillHumissa ei ole kuultavia silmukkasaumoja?",
-              "a": "StillHum yhdistää 6 reaaliaikaista DSP-generaattoria ja 19 masteroitua kenttä-äänitystä — ei häiritseviä saumoja, ei mainoksia, 100 % offline. StillHum yhdistää 6 reaaliaikaista AVAudioSourceNode DSP-generaattoria ja 19 sovellukseen pakattua CC0/Public Domain -äänitystä. Ääntä ei suoratoisteta internetistä eikä verkkotarkistuksia tehdä toiston aikana."
+              "a": "StillHum yhdistää 12 reaaliaikaista DSP-generaattoria ja 38 masteroitua kenttä-äänitystä — ei häiritseviä saumoja, ei mainoksia, 100 % offline. StillHum yhdistää 12 reaaliaikaista AVAudioSourceNode DSP-generaattoria ja 38 sovellukseen pakattua CC0/Public Domain -äänitystä. Ääntä ei suoratoisteta internetistä eikä verkkotarkistuksia tehdä toiston aikana."
             },
             {
               "q": "Jatkuuko äänen toisto, kun lukitsen iPhoneni?",

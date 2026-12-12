@@ -78,7 +78,6 @@ export const pulselogContent: LandingContent = {
         body: "Point your camera at your cuff monitor's display. PulseLog reads systolic, diastolic, and pulse in about a second, and you confirm before it saves.",
         points: ['Works with most digital monitors', 'Processed on-device, photos never kept', 'Manual entry is always one tap away'],
         screen: <ScanScreen />,
-        darkScreen: true,
       },
       {
         eyebrow: 'Share',
@@ -120,7 +119,7 @@ export const pulselogContent: LandingContent = {
     intro: 'Calm screens, large numbers, and nothing you have to dig for.',
     items: [
       { title: 'Today', caption: 'Your latest reading and weekly range at a glance.', screen: <TodayScreen /> },
-      { title: 'Scan', caption: 'Capture a reading straight from your monitor.', screen: <ScanScreen />, dark: true },
+      { title: 'Scan', caption: 'Capture a reading straight from your monitor.', screen: <ScanScreen /> },
       { title: 'Trends', caption: 'Morning and evening averages, side by side.', screen: <TrendsScreen /> },
       { title: 'Report', caption: 'A doctor-ready PDF for any date range.', screen: <ReportScreen /> },
       { title: 'Family', caption: 'Separate profiles on one iPhone.', screen: <FamilyScreen /> },

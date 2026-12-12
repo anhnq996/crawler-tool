@@ -129,7 +129,7 @@
       "updated": "10 grudnia 2026",
       "summary": [
         "Brak wymaganych uprawnień sprzętowych",
-        "25 dźwięków (6 DSP + 19 prawdziwych nagrań) · 100% offline",
+        "50 dźwięków (12 DSP + 38 prawdziwych nagrań) · 100% offline",
         "Zero reklam, trackerów i wyskakujących okien"
       ],
       "sections": [
@@ -146,7 +146,7 @@
           "title": "2. Zero uprawnień sprzętowych lub śledzących",
           "body": [
             "StillHum nie prosi o żadne wrażliwe uprawnienia sprzętowe ani dostęp do danych osobowych — brak dostępu do Mikrofonu, Aparatu, Lokalizacji, Kontaktów, HealthKit i Biblioteki zdjęć.",
-            "StillHum łączy 6 generatorów DSP AVAudioSourceNode w czasie rzeczywistym z 19 wbudowanymi nagraniami CC0/Domeny Publicznej. Żadne dźwięki nie są przesyłane z sieci i odtwarzanie nie wymaga sprawdzania połączenia."
+            "StillHum łączy 12 generatorów DSP AVAudioSourceNode w czasie rzeczywistym z 38 wbudowanymi nagraniami CC0/Domeny Publicznej. Żadne dźwięki nie są przesyłane z sieci i odtwarzanie nie wymaga sprawdzania połączenia."
           ]
         },
         {
@@ -240,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "Pomoc dotycząca 25 dźwięków offline (6 DSP + 19 nagrań), miksów wielowarstwowych, wyłącznika i StillHum Pro.",
+      "intro": "Pomoc dotycząca 50 dźwięków offline (12 DSP + 38 nagrań), miksów wielowarstwowych, wyłącznika i StillHum Pro.",
       "groups": [
         {
           "title": "Hybrydowy silnik audio i timer",
           "items": [
             {
               "q": "Dlaczego w StillHum nie słychać żadnych przerw zapętlenia?",
-              "a": "StillHum łączy 6 generatorów DSP w czasie rzeczywistym z 19 prawdziwymi nagraniami studyjnymi — bez zacięć pętli, bez reklam i 100% offline. StillHum łączy 6 generatorów DSP AVAudioSourceNode w czasie rzeczywistym z 19 wbudowanymi nagraniami CC0/Domeny Publicznej. Żadne dźwięki nie są przesyłane z sieci i odtwarzanie nie wymaga sprawdzania połączenia."
+              "a": "StillHum łączy 12 generatorów DSP w czasie rzeczywistym z 38 prawdziwymi nagraniami studyjnymi — bez zacięć pętli, bez reklam i 100% offline. StillHum łączy 12 generatorów DSP AVAudioSourceNode w czasie rzeczywistym z 38 wbudowanymi nagraniami CC0/Domeny Publicznej. Żadne dźwięki nie są przesyłane z sieci i odtwarzanie nie wymaga sprawdzania połączenia."
             },
             {
               "q": "Czy dźwięk będzie odtwarzany dalej po zablokowaniu iPhone’a?",

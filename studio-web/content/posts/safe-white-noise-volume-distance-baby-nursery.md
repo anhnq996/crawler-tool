@@ -52,7 +52,7 @@ In an idealized open space, sound pressure drops by roughly **6 dB every time yo
 | :--- | :--- | :--- | :--- |
 | **Clipped to crib rail or inside bassinet** | ~30 cm (1 ft) | Baseline (0 dB drop) | **Unsafe:** Concentrates sound pressure right at the ear; AAP explicitly warns against crib placement. |
 | **Bedside table right next to crib** | ~100 cm (3.3 ft) | Roughly -8 to -10 dB | **Caution:** Still close enough that small volume bumps can push crib levels over 50 dBA. |
-| **Across the room on a dresser or shelf** | 200+ cm (7+ ft) | Roughly -14 to -16 dB | **Recommended:** Protects sensitive ears while filling the room evenly to mask hallway noise. |
+| **Across the room on a dresser or shelf** | 200+ cm (7+ ft) | Roughly -14 to -41 dB | **Recommended:** Protects sensitive ears while filling the room evenly to mask hallway noise. |
 
 Placing the sound source near the **doorway or shared wall**—rather than next to the crib—actually improves sound masking too. When hallway footsteps or living-room chatter travel into the nursery, having the gentle sound blanket between the door and the crib intercepts those spikes naturally without blasting the baby's pillow.
 
@@ -95,6 +95,6 @@ Before putting your baby down for the night, run through this quick two-minute r
 
 If you use an older iPhone, spare iPad, or travel setup in Airplane Mode as a nursery sound machine, reliability and tone control matter far more than bloated meditation libraries.
 
-[StillHum for iPhone](/apps/stillhum) was built specifically for pure, distraction-free acoustic playback. Every copy ships with 25 bundled sounds—6 real-time procedural DSP generators (`AVAudioSourceNode` synthesis for White, Voss-McCartney Pink, Brown, Green, Box Fan, and Womb & Heartbeat) plus 19 CC0 stereo field recordings crossfaded over 100ms equal-power buffers—with **zero ads, zero accounts, zero microphone permissions, and 100% offline playback** in Airplane Mode.
+[StillHum for iPhone](/apps/stillhum) was built specifically for pure, distraction-free acoustic playback. Every copy ships with 50 bundled sounds—12 real-time procedural DSP generators (`AVAudioSourceNode` synthesis for White, Voss-McCartney Pink, Brown, Green, Box Fan, and Womb & Heartbeat) plus 38 CC0 stereo field recordings crossfaded over 100ms equal-power buffers—with **zero ads, zero accounts, zero microphone permissions, and 100% offline playback** in Airplane Mode.
 
 In the $0 Starter tier, you get 9 core offline sounds, 15-second live Pro previews, 4 single-layer presets, and full smooth S-curve/linear fade sleep timers. Upgrading to StillHum Pro ($8.99/year with a 7-day free trial, or $14.99 once for Lifetime with Apple Family Sharing for up to 6 family members) unlocks the curated **Baby Nursery preset**, up to 6 simultaneous sound layers, and a **per-channel 3-band RBJ Biquad Tone EQ** so you can trim sharp treble precisely for your room. StillHum focuses strictly on pure acoustic soundscapes rather than narrated stories or guided meditations; see how it compares with monthly sleep apps in [StillHum vs. subscription white noise apps](/compare/stillhum-vs-subscription-white-noise-apps).

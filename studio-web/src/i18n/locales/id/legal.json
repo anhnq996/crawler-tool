@@ -129,7 +129,7 @@
       "updated": "10 Desember 2026",
       "summary": [
         "Nol izin perangkat keras diperlukan",
-        "25 suara (6 DSP + 19 rekaman asli) · 100% offline",
+        "50 suara (12 DSP + 38 rekaman asli) · 100% offline",
         "Nol iklan, pelacak, atau pop-up"
       ],
       "sections": [
@@ -146,7 +146,7 @@
           "title": "2. Nol izin perangkat keras atau pelacakan",
           "body": [
             "StillHum tidak meminta izin perangkat keras atau data pribadi sensitif apa pun — tanpa akses Mikrofon, Kamera, Lokasi, Kontak, HealthKit, atau Perpustakaan Foto.",
-            "StillHum memadukan 6 generator DSP AVAudioSourceNode real-time dengan 19 rekaman lapangan CC0/Domain Publik bawaan di dalam aplikasi. Tidak ada audio yang dialirkan dari internet dan tidak ada pemeriksaan jaringan saat memutar."
+            "StillHum memadukan 12 generator DSP AVAudioSourceNode real-time dengan 38 rekaman lapangan CC0/Domain Publik bawaan di dalam aplikasi. Tidak ada audio yang dialirkan dari internet dan tidak ada pemeriksaan jaringan saat memutar."
           ]
         },
         {
@@ -240,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "Bantuan untuk mesin audio hibrida 25 suara (6 DSP + 19 rekaman), campuran berlapis, timer tidur, dan StillHum Pro.",
+      "intro": "Bantuan untuk mesin audio hibrida 50 suara (12 DSP + 38 rekaman), campuran berlapis, timer tidur, dan StillHum Pro.",
       "groups": [
         {
           "title": "Mesin Audio Hibrida & Timer Tidur",
           "items": [
             {
               "q": "Mengapa StillHum sama sekali tidak memiliki sambungan pengulangan yang terdengar?",
-              "a": "StillHum memadukan 6 generator DSP real-time dengan 19 rekaman lapangan berkualitas studio — tanpa sambungan kasar, tanpa iklan, 100% offline. StillHum memadukan 6 generator DSP AVAudioSourceNode real-time dengan 19 rekaman lapangan CC0/Domain Publik bawaan di dalam aplikasi. Tidak ada audio yang dialirkan dari internet dan tidak ada pemeriksaan jaringan saat memutar."
+              "a": "StillHum memadukan 12 generator DSP real-time dengan 38 rekaman lapangan berkualitas studio — tanpa sambungan kasar, tanpa iklan, 100% offline. StillHum memadukan 12 generator DSP AVAudioSourceNode real-time dengan 38 rekaman lapangan CC0/Domain Publik bawaan di dalam aplikasi. Tidak ada audio yang dialirkan dari internet dan tidak ada pemeriksaan jaringan saat memutar."
             },
             {
               "q": "Apakah audio tetap diputar saat saya mengunci iPhone?",

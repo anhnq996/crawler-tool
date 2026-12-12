@@ -129,7 +129,7 @@
       "updated": "10 Aralık 2026",
       "summary": [
         "Hiçbir donanım izni gerekmez",
-        "25 ses (6 DSP + 19 gerçek kayıt) · %100 çevrimdışı",
+        "50 ses (12 DSP + 38 gerçek kayıt) · %100 çevrimdışı",
         "Sıfır reklam, izleyici veya açılır pencere"
       ],
       "sections": [
@@ -146,7 +146,7 @@
           "title": "2. Sıfır donanım veya izleme izni",
           "body": [
             "StillHum hiçbir hassas donanım veya kişisel veri izni istemez — Mikrofon, Kamera, Konum, Kişiler, HealthKit veya Fotoğraf Arşivi erişimi yoktur.",
-            "StillHum, 6 gerçek zamanlı AVAudioSourceNode DSP üretecini uygulama içine yerleştirilmiş 19 CC0/Kamu Malı saha kaydıyla birleştirir. İnternetten ses akışı yapılmaz ve oynatma için ağ kontrolü yapılmaz."
+            "StillHum, 12 gerçek zamanlı AVAudioSourceNode DSP üretecini uygulama içine yerleştirilmiş 38 CC0/Kamu Malı saha kaydıyla birleştirir. İnternetten ses akışı yapılmaz ve oynatma için ağ kontrolü yapılmaz."
           ]
         },
         {
@@ -240,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "25 sesli hibrit ses motoru (6 DSP + 19 kayıt), çok katmanlı miksler, uyku zamanlayıcısı ve StillHum Pro hakkında yardım.",
+      "intro": "50 sesli hibrit ses motoru (12 DSP + 38 kayıt), çok katmanlı miksler, uyku zamanlayıcısı ve StillHum Pro hakkında yardım.",
       "groups": [
         {
           "title": "Hibrit Ses Motoru ve Zamanlayıcı",
           "items": [
             {
               "q": "StillHum'da neden hiç duyulabilir döngü eki yok?",
-              "a": "StillHum, 6 gerçek zamanlı DSP üretecini stüdyo kalitesinde 19 saha kaydıyla birleştirir — kesintisiz döngü, reklamsız ve %100 çevrimdışı. StillHum, 6 gerçek zamanlı AVAudioSourceNode DSP üretecini uygulama içine yerleştirilmiş 19 CC0/Kamu Malı saha kaydıyla birleştirir. İnternetten ses akışı yapılmaz ve oynatma için ağ kontrolü yapılmaz."
+              "a": "StillHum, 12 gerçek zamanlı DSP üretecini stüdyo kalitesinde 38 saha kaydıyla birleştirir — kesintisiz döngü, reklamsız ve %100 çevrimdışı. StillHum, 12 gerçek zamanlı AVAudioSourceNode DSP üretecini uygulama içine yerleştirilmiş 38 CC0/Kamu Malı saha kaydıyla birleştirir. İnternetten ses akışı yapılmaz ve oynatma için ağ kontrolü yapılmaz."
             },
             {
               "q": "iPhone'umu kilitlediğimde ses çalmaya devam edecek mi?",

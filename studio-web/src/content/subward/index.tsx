@@ -85,7 +85,6 @@ export const subwardContent: LandingContent = {
         body: 'Pick from 60+ global and regional services — or screenshot your iOS Subscriptions list or any receipt. SubWard extracts services, prices, cycles, and renewal dates locally via Apple Vision.',
         points: ['Pre-filled cancel links and icons', 'Apple Vision OCR runs 100% offline (1 complimentary scan included)', 'Supports 30+ currencies including USD, EUR, GBP, JPY, KRW & VND'],
         screen: <ScanReceiptScreen />,
-        darkScreen: true,
       },
       {
         eyebrow: 'Follow through',
@@ -116,7 +115,6 @@ export const subwardContent: LandingContent = {
         body: 'Keep your next renewing subscription or expiring trial right on your Home Screen or Lock Screen without opening the app.',
         points: ['Small & Medium Home widgets', 'Lock Screen countdown gauge', '30+ currencies & 23 languages'],
         screen: <WidgetsScreen />,
-        darkScreen: true,
       },
     ],
   },
@@ -126,11 +124,11 @@ export const subwardContent: LandingContent = {
     intro: 'Calm numbers, clear trial warnings, and nothing cluttered.',
     items: [
       { title: 'Radar', caption: 'Monthly spend, urgent trials, and upcoming charges.', screen: <RadarScreen /> },
-      { title: 'Smart Scan', caption: 'Extract prices and dates straight from screenshots.', screen: <ScanReceiptScreen />, dark: true },
+      { title: 'Smart Scan', caption: 'Extract prices and dates straight from screenshots.', screen: <ScanReceiptScreen /> },
       { title: 'Cancel guide', caption: 'Step-by-step instructions with a verified link.', screen: <CancelGuideScreen /> },
       { title: 'Calendar', caption: 'Spot heavy billing weeks before they hit.', screen: <CalendarScreen /> },
       { title: 'Insights', caption: 'Category breakdown, 12-month forecast, and savings.', screen: <SubWardInsightsScreen /> },
-      { title: 'Widgets', caption: 'Countdowns on your Home and Lock Screen.', screen: <WidgetsScreen />, dark: true },
+      { title: 'Widgets', caption: 'Countdowns on your Home and Lock Screen.', screen: <WidgetsScreen /> },
     ],
   },
   pricing: {

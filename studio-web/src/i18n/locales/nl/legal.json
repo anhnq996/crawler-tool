@@ -129,7 +129,7 @@
       "updated": "10 december 2026",
       "summary": [
         "Geen hardwaretoestemmingen nodig",
-        "25 geluiden (6 DSP + 19 echte opnamen) · 100% offline",
+        "50 geluiden (12 DSP + 38 echte opnamen) · 100% offline",
         "Geen advertenties, trackers of pop-ups"
       ],
       "sections": [
@@ -146,7 +146,7 @@
           "title": "2. Nul hardware- of trackingtoestemmingen",
           "body": [
             "StillHum vraagt nul gevoelige hardware- of persoonsgegevenstoestemmingen — geen toegang tot Microfoon, Camera, Locatie, Contacten, HealthKit of Fotobibliotheek.",
-            "StillHum combineert 6 realtime AVAudioSourceNode DSP-generators met 19 meegeleverde CC0/Publiek Domein-opnamen in de app. Er wordt niets gestreamd via internet en er zijn geen netwerkcontroles bij het afspelen."
+            "StillHum combineert 12 realtime AVAudioSourceNode DSP-generators met 38 meegeleverde CC0/Publiek Domein-opnamen in de app. Er wordt niets gestreamd via internet en er zijn geen netwerkcontroles bij het afspelen."
           ]
         },
         {
@@ -240,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "Hulp bij de hybride audio-engine met 25 geluiden (6 DSP + 19 opnames), meerlagige mixes, slaaptimer en StillHum Pro.",
+      "intro": "Hulp bij de hybride audio-engine met 50 geluiden (12 DSP + 38 opnames), meerlagige mixes, slaaptimer en StillHum Pro.",
       "groups": [
         {
           "title": "Hybride audio-engine en slaaptimer",
           "items": [
             {
               "q": "Waarom heeft StillHum geen hoorbare herhaalnaden?",
-              "a": "StillHum combineert 6 realtime DSP-generators met 19 gemasterde veldopnamen — geen hoorbare lussen, geen reclame en 100% offline. StillHum combineert 6 realtime AVAudioSourceNode DSP-generators met 19 meegeleverde CC0/Publiek Domein-opnamen in de app. Er wordt niets gestreamd via internet en er zijn geen netwerkcontroles bij het afspelen."
+              "a": "StillHum combineert 12 realtime DSP-generators met 38 gemasterde veldopnamen — geen hoorbare lussen, geen reclame en 100% offline. StillHum combineert 12 realtime AVAudioSourceNode DSP-generators met 38 meegeleverde CC0/Publiek Domein-opnamen in de app. Er wordt niets gestreamd via internet en er zijn geen netwerkcontroles bij het afspelen."
             },
             {
               "q": "Blijft audio doorspelen als ik mijn iPhone vergrendel?",

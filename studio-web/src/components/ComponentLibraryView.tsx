@@ -285,9 +285,9 @@ export default function ComponentLibraryView() {
             <FeatureRow
               reverse
               eyebrow="StillHum"
-              title="Blend 25 offline sleep sounds with zero ads"
+              title="Blend 50 offline sleep sounds with zero ads"
               body="Combine procedural DSP noise colors with stereo field recordings and smooth S-curve sleep timers."
-              points={['6 pure DSP + 19 CC0 field recordings', 'Per-channel 3-band Tone EQ', 'Works 100% offline on flights']}
+              points={['12 pure DSP + 38 CC0 field recordings', 'Per-channel 3-band Tone EQ', 'Works 100% offline on flights']}
               accent={stillhum.accent}
               accentSoft={stillhum.accentSoft}
               visual={<PhoneMock accent={stillhum.accent} accentSoft={stillhum.accentSoft} kind="grid" />}
@@ -402,7 +402,7 @@ export default function ComponentLibraryView() {
                 appName="StillHum"
                 accent={stillhum.accent}
                 accentSoft={stillhum.accentSoft}
-                title="Sleep through the night with 25 offline sounds"
+                title="Sleep through the night with 50 offline sounds"
               />
             </div>
           </Frame>

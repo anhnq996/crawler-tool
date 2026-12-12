@@ -23,9 +23,9 @@ export const whiteNoiseMixer: ToolContent = {
   intro: 'Test real-time white, pink, brown, and green noise right in your browser, adjust tone warmth, and set a fade-out sleep timer.',
   Tool: WhiteNoiseMixer,
   cta: {
-    title: 'Blend 25 offline sleep sounds on your iPhone',
-    body: 'StillHum combines 6 procedural DSP generators and 19 stereo field recordings with 3-band EQ, S-curve fade timers, and zero ads.',
-    points: ['9 core sounds at $0', '25 sounds in Pro ($14.99 once)', '100% offline'],
+    title: 'Blend 50 offline sleep sounds on your iPhone',
+    body: 'StillHum combines 12 procedural DSP generators and 38 stereo field recordings with 3-band EQ, S-curve fade timers, and zero ads.',
+    points: ['9 core sounds at $0', '50 sounds in Pro ($14.99 once)', '100% offline'],
   },
   howTo: {
     title: 'How to pick the right noise color for sleep or focus',
@@ -48,7 +48,7 @@ export const whiteNoiseMixer: ToolContent = {
         paragraphs: ['Many free sleep apps repeat a 10-second audio clip. Light sleepers often detect the click or repeating rhythm right as they drift off.'],
         list: [
           'Procedural DSP synthesizes every sample mathematically in real time with zero loop seams.',
-          'StillHum pairs 6 procedural generators with 19 stereo CC0 field recordings crossfaded over 100ms equal-power buffers.',
+          'StillHum pairs 12 procedural generators with 38 stereo CC0 field recordings crossfaded over 100ms equal-power buffers.',
           'Everything works offline in Airplane Mode with zero streaming or mid-night ad breaks.',
         ],
       },
@@ -58,7 +58,7 @@ export const whiteNoiseMixer: ToolContent = {
     items: [
       { q: 'Which noise color is best for falling asleep?', a: 'Most adults prefer pink noise or brown noise for sleep because they soften bright high frequencies compared with flat white noise.' },
       { q: 'Does this browser generator work offline once loaded?', a: 'Yes. All four noise colors are synthesized directly inside your browser using the Web Audio API without streaming audio from a server.' },
-      { q: 'How is the StillHum iPhone app different from this web tool?', a: 'StillHum adds 19 bundled stereo field recordings (rain, ocean, fire, forest), 6-channel multi-layer mixing, per-channel 3-band RBJ Biquad EQ, Lock Screen background audio, and Home & Lock Screen Widgets.' },
+      { q: 'How is the StillHum iPhone app different from this web tool?', a: 'StillHum adds 38 bundled stereo field recordings (rain, ocean, fire, forest), 6-channel multi-layer mixing, per-channel 3-band RBJ Biquad EQ, Lock Screen background audio, and Home & Lock Screen Widgets.' },
     ],
   },
 }

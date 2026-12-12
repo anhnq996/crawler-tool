@@ -129,7 +129,7 @@
       "updated": "10 décembre 2026",
       "summary": [
         "Aucune autorisation matérielle requise",
-        "25 sons (6 DSP + 19 enregistrements réels) · 100 % hors ligne",
+        "50 sons (12 DSP + 38 enregistrements réels) · 100 % hors ligne",
         "Zéro pub, traceur ni pop-up"
       ],
       "sections": [
@@ -146,7 +146,7 @@
           "title": "2. Aucune autorisation matérielle ni de suivi",
           "body": [
             "StillHum ne demande aucune autorisation matérielle ou personnelle sensible — aucun accès au Microphone, à l’Appareil photo, à la Localisation, aux Contacts, à HealthKit ou à la Photothèque.",
-            "StillHum combine 6 générateurs DSP AVAudioSourceNode en temps réel et 19 enregistrements CC0/Domaine public intégrés directement à l'app. Aucun flux audio n'est téléchargé ni vérifié en ligne pour la lecture."
+            "StillHum combine 12 générateurs DSP AVAudioSourceNode en temps réel et 38 enregistrements CC0/Domaine public intégrés directement à l'app. Aucun flux audio n'est téléchargé ni vérifié en ligne pour la lecture."
           ]
         },
         {
@@ -240,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "Aide sur le moteur hybride 25 sons (6 DSP + 19 enregistrements), les mixages multicouches, le minuteur et StillHum Pro.",
+      "intro": "Aide sur le moteur hybride 50 sons (12 DSP + 38 enregistrements), les mixages multicouches, le minuteur et StillHum Pro.",
       "groups": [
         {
           "title": "Moteur audio hybride et minuteur",
           "items": [
             {
               "q": "Pourquoi StillHum ne présente-t-elle aucune coupure de boucle audible ?",
-              "a": "StillHum associe 6 générateurs DSP en temps réel à 19 enregistrements maîtrisés en studio — zéro coupure de boucle, zéro pub et 100 % hors ligne. StillHum combine 6 générateurs DSP AVAudioSourceNode en temps réel et 19 enregistrements CC0/Domaine public intégrés directement à l'app. Aucun flux audio n'est téléchargé ni vérifié en ligne pour la lecture."
+              "a": "StillHum associe 12 générateurs DSP en temps réel à 38 enregistrements maîtrisés en studio — zéro coupure de boucle, zéro pub et 100 % hors ligne. StillHum combine 12 générateurs DSP AVAudioSourceNode en temps réel et 38 enregistrements CC0/Domaine public intégrés directement à l'app. Aucun flux audio n'est téléchargé ni vérifié en ligne pour la lecture."
             },
             {
               "q": "Le son continue-t-il de jouer quand je verrouille mon iPhone ?",

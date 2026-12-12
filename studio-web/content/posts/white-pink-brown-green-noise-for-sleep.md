@@ -11,8 +11,8 @@ intro: "White, pink, brown, and green noise distribute acoustic energy different
 coverImage: "cover.png"
 coverAlt: "Minimalist twilight bedroom soundscape aesthetic in soft slate and warm amber dusk light"
 inlineCta:
-  title: "Blend 25 offline sleep sounds with zero ads on iPhone"
-  body: "StillHum pairs 6 real-time procedural DSP generators (including White, Voss-McCartney Pink, Brown, and Green noise) with 19 bundled stereo field recordings, 3-band EQ, and smooth S-curve fade timers—100% offline."
+  title: "Blend 50 offline sleep sounds with zero ads on iPhone"
+  body: "StillHum pairs 12 real-time procedural DSP generators (including White, Voss-McCartney Pink, Brown, and Green noise) with 38 bundled stereo field recordings, 3-band EQ, and smooth S-curve fade timers—100% offline."
   toolLabel: "Compare noise colors live in our browser generator"
   toolHref: "/tools/white-noise-mixer"
 faq:
@@ -100,7 +100,7 @@ Once you pick a color, the audio engine underneath determines whether you stay a
 
 True procedural DSP (digital signal processing) avoids loop seams altogether. Instead of replaying a static file, generators like `AVAudioSourceNode` compute each sample mathematically in real time—using algorithms such as Voss-McCartney filtering for smooth pink noise or stateful integration for brown noise—so the waveform never repeats. When paired with authentic stereo field recordings blended across 100ms equal-power crossfade buffers and a **per-channel 3-band RBJ Biquad EQ**, you can roll down harsh treble or warm up the low end to match your exact bedroom acoustics.
 
-That is the architecture behind [StillHum for iPhone](/apps/stillhum). StillHum bundles 25 offline sleep sounds—6 real-time procedural DSP generators (White, Voss-McCartney Pink, Brown, Green, Box Fan, and Womb & Heartbeat) alongside 19 CC0 stereo field recordings—with zero ads and zero accounts in Airplane Mode. You get 9 core sounds, 15-second live Pro previews inside your mix, 4 presets, and smooth S-curve fade timers at $0 forever, or unlock 6-channel mixing, per-channel 3-band EQ, and all 12 curated presets (including Baby Nursery and Tinnitus Relief) for $8.99/year (7-day free trial) or $14.99 Lifetime Pro with Family Sharing. See [StillHum vs. subscription white noise apps](/compare/stillhum-vs-subscription-white-noise-apps) for a side-by-side breakdown. StillHum focuses strictly on pure offline soundscapes; it does not include narrated bedtime stories or guided meditations.
+That is the architecture behind [StillHum for iPhone](/apps/stillhum). StillHum bundles 50 offline sleep sounds—12 real-time procedural DSP generators (White, Voss-McCartney Pink, Brown, Green, Box Fan, and Womb & Heartbeat) alongside 38 CC0 stereo field recordings—with zero ads and zero accounts in Airplane Mode. You get 9 core sounds, 15-second live Pro previews inside your mix, 4 presets, and smooth S-curve fade timers at $0 forever, or unlock 6-channel mixing, per-channel 3-band EQ, and all 12 curated presets (including Baby Nursery and Tinnitus Relief) for $8.99/year (7-day free trial) or $14.99 Lifetime Pro with Family Sharing. See [StillHum vs. subscription white noise apps](/compare/stillhum-vs-subscription-white-noise-apps) for a side-by-side breakdown. StillHum focuses strictly on pure offline soundscapes; it does not include narrated bedtime stories or guided meditations.
 
 ## Safe overnight volume and fade-out habits
 

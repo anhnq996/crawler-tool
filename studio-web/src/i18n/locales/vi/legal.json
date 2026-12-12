@@ -129,7 +129,7 @@
       "updated": "10 tháng 12, 2026",
       "summary": [
         "Không cần quyền phần cứng nào",
-        "25 âm thanh (6 DSP + 19 bản thu thật) · 100% offline",
+        "50 âm thanh (12 DSP + 38 bản thu thật) · 100% offline",
         "Không quảng cáo, theo dõi hay bật cửa sổ"
       ],
       "sections": [
@@ -146,7 +146,7 @@
           "title": "2. Không yêu cầu quyền phần cứng hay theo dõi",
           "body": [
             "StillHum không yêu cầu bất kỳ quyền phần cứng hay dữ liệu cá nhân nhạy cảm nào — không cần Micro, Camera, Vị trí, Danh bạ, HealthKit hay Thư viện ảnh.",
-            "StillHum kết hợp 6 bộ tạo âm DSP thời gian thực AVAudioSourceNode cùng 19 bản thu thực địa CC0/Public Domain được đóng gói sẵn trong ứng dụng. Không tải hay phát trực tuyến qua internet và không kiểm tra mạng khi phát."
+            "StillHum kết hợp 12 bộ tạo âm DSP thời gian thực AVAudioSourceNode cùng 38 bản thu thực địa CC0/Public Domain được đóng gói sẵn trong ứng dụng. Không tải hay phát trực tuyến qua internet và không kiểm tra mạng khi phát."
           ]
         },
         {
@@ -240,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "Hướng dẫn về bộ âm thanh lai 25 âm (6 DSP + 19 bản thu thật), phối nhiều lớp, hẹn giờ ngủ và StillHum Pro.",
+      "intro": "Hướng dẫn về bộ âm thanh lai 50 âm (12 DSP + 38 bản thu thật), phối nhiều lớp, hẹn giờ ngủ và StillHum Pro.",
       "groups": [
         {
           "title": "Âm thanh lai & Hẹn giờ ngủ",
           "items": [
             {
               "q": "Vì sao StillHum không có khớp nối lặp lại nghe thấy được?",
-              "a": "StillHum kết hợp 6 bộ tạo âm DSP thời gian thực với 19 bản thu thực tế chuẩn phòng thu — không khựng vòng lặp, 0 quảng cáo và 100% offline. StillHum kết hợp 6 bộ tạo âm DSP thời gian thực AVAudioSourceNode cùng 19 bản thu thực địa CC0/Public Domain được đóng gói sẵn trong ứng dụng. Không tải hay phát trực tuyến qua internet và không kiểm tra mạng khi phát."
+              "a": "StillHum kết hợp 12 bộ tạo âm DSP thời gian thực với 38 bản thu thực tế chuẩn phòng thu — không khựng vòng lặp, 0 quảng cáo và 100% offline. StillHum kết hợp 12 bộ tạo âm DSP thời gian thực AVAudioSourceNode cùng 38 bản thu thực địa CC0/Public Domain được đóng gói sẵn trong ứng dụng. Không tải hay phát trực tuyến qua internet và không kiểm tra mạng khi phát."
             },
             {
               "q": "Âm thanh có tiếp tục phát khi tôi khóa màn hình iPhone không?",

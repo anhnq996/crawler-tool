@@ -31,7 +31,7 @@ export const stillhumVsSubscriptionWhiteNoiseApps: ComparisonContent = {
   },
   verdict: {
     summary:
-      'Choose StillHum if you want a 100% offline, zero-ad hybrid white noise mixer with 25 bundled sounds (6 pure DSP + 19 stereo recordings), per-channel 3-band EQ, and a $14.99 Lifetime option. Choose Calm or BetterSleep if you primarily want celebrity bedtime stories, guided meditations, or daily voice coaching.',
+      'Choose StillHum if you want a 100% offline, zero-ad hybrid white noise mixer with 50 bundled sounds (12 pure DSP + 38 stereo recordings), per-channel 3-band EQ, and a $14.99 Lifetime option. Choose Calm or BetterSleep if you primarily want celebrity bedtime stories, guided meditations, or daily voice coaching.',
     picks: [
       { label: 'Choose StillHum if', body: 'you want pure offline soundscapes, zero ads, 3-band EQ, and pay-once ownership.', primary: true },
       { label: 'Choose Subscription Sleep Apps if', body: 'you want narrated sleep stories, guided meditations, and video content.' },
@@ -47,9 +47,9 @@ export const stillhumVsSubscriptionWhiteNoiseApps: ComparisonContent = {
       { name: 'Ad-Supported Noise Apps', note: 'Free with ads' },
     ],
     rows: [
-      { label: 'Works 100% offline', cells: [{ mark: 'yes', text: 'All 25 sounds bundled' }, { mark: 'partial', text: 'Selective downloads, login check' }, { mark: 'no', text: 'Needs network for ads' }] },
+      { label: 'Works 100% offline', cells: [{ mark: 'yes', text: 'All 50 sounds bundled' }, { mark: 'partial', text: 'Selective downloads, login check' }, { mark: 'no', text: 'Needs network for ads' }] },
       { label: 'Mid-night ads / pop-ups', cells: [{ mark: 'yes', text: 'Zero ads, ever' }, { mark: 'partial', text: 'Upgrade prompts' }, { mark: 'no', text: 'Banners & loud interstitials' }] },
-      { label: 'Audio engine', cells: [{ mark: 'yes', text: '6 real-time DSP + 19 CC0 stereo' }, { mark: 'partial', text: 'Streamed loops & voice tracks' }, { mark: 'partial', text: 'Short MP3 loops' }] },
+      { label: 'Audio engine', cells: [{ mark: 'yes', text: '12 real-time DSP + 38 CC0 stereo' }, { mark: 'partial', text: 'Streamed loops & voice tracks' }, { mark: 'partial', text: 'Short MP3 loops' }] },
       { label: 'Per-channel 3-band EQ', cells: [{ mark: 'yes', text: 'RBJ Biquad EQ (Pro)' }, { mark: 'no', text: 'Rare' }, { mark: 'no', text: 'None' }] },
       { label: 'Pro sound previews', cells: [{ mark: 'yes', text: '15s live preview inside mix' }, { mark: 'partial', text: 'Trial requires card' }, { mark: 'no', text: 'Locked or ad-gated' }] },
       { label: 'Account required', cells: [{ mark: 'yes', text: 'No account' }, { mark: 'no', text: 'Required' }, { mark: 'partial', text: 'Tracking IDs common' }] },
@@ -80,7 +80,7 @@ export const stillhumVsSubscriptionWhiteNoiseApps: ComparisonContent = {
       {
         app,
         bestFor: 'Pure offline soundscapes with zero ads and pay-once Pro',
-        pros: ['9 core sounds + 15s live Pro previews + sleep timer at $0', 'All 25 sounds (6 DSP + 19 CC0 stereo) bundled offline', '6-channel mixer + per-channel 3-band EQ + 12 curated presets', '$14.99 Lifetime Pro (Family Sharing) or $8.99/yr with 7-day trial'],
+        pros: ['9 core sounds + 15s live Pro previews + sleep timer at $0', 'All 50 sounds (12 DSP + 38 CC0 stereo) bundled offline', '6-channel mixer + per-channel 3-band EQ + 12 curated presets', '$14.99 Lifetime Pro (Family Sharing) or $8.99/yr with 7-day trial'],
         cons: ['No narrated sleep stories or guided meditations', 'iPhone & iPad (iOS 17+) only'],
       },
       {
@@ -97,7 +97,7 @@ export const stillhumVsSubscriptionWhiteNoiseApps: ComparisonContent = {
     steps: [
       {
         title: 'Pick a base noise color or field recording',
-        body: 'Start with Voss-McCartney Pink Noise, Brown Noise, Rain, or Box Fan from the 9 starter sounds — or audition any of the 25 sounds live for 15 seconds.',
+        body: 'Start with Voss-McCartney Pink Noise, Brown Noise, Rain, or Box Fan from the 9 starter sounds — or audition any of the 50 sounds live for 15 seconds.',
       },
       {
         title: 'Dial in warmth and volume',
@@ -125,11 +125,11 @@ export const stillhumVsSubscriptionWhiteNoiseApps: ComparisonContent = {
     items: [
       {
         q: 'Does StillHum work on flights in Airplane Mode?',
-        a: 'Yes. All 25 sounds (6 procedural DSP + 19 stereo field recordings) are bundled inside the app with zero network or license checks.',
+        a: 'Yes. All 50 sounds (12 procedural DSP + 38 stereo field recordings) are bundled inside the app with zero network or license checks.',
       },
       {
         q: 'Why does StillHum combine procedural DSP with field recordings?',
-        a: 'Procedural DSP gives infinitely seamless mathematical White, Pink, Brown, Green, Fan, and Womb audio with zero loop patterns, while 19 CC0 stereo recordings add authentic natural rain, ocean, forest, and fireplace texture.',
+        a: 'Procedural DSP gives infinitely seamless mathematical White, Pink, Brown, Green, Fan, and Womb audio with zero loop patterns, while 38 CC0 stereo recordings add authentic natural rain, ocean, forest, and fireplace texture.',
       },
       {
         q: 'How much does StillHum Pro cost?',
@@ -139,7 +139,7 @@ export const stillhumVsSubscriptionWhiteNoiseApps: ComparisonContent = {
   },
   cta: {
     title: 'Own your offline sleep sound machine',
-    body: 'Start with 9 core sounds and smooth fade timers at $0. Unlock all 25 sounds, 6-layer mixing, and 3-band EQ once for $14.99.',
+    body: 'Start with 9 core sounds and smooth fade timers at $0. Unlock all 50 sounds, 6-layer mixing, and 3-band EQ once for $14.99.',
     secondary: { label: 'Learn about StillHum', href: '/apps/stillhum' },
   },
   trademarkNote:

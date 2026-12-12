@@ -129,7 +129,7 @@
       "updated": "10. desember 2026",
       "summary": [
         "Ingen maskinvaretillatelser nødvendig",
-        "25 lyder (6 DSP + 19 ekte opptak) · 100 % frakoblet",
+        "50 lyder (12 DSP + 38 ekte opptak) · 100 % frakoblet",
         "Ingen reklame, sporere eller sprettoppvinduer"
       ],
       "sections": [
@@ -146,7 +146,7 @@
           "title": "2. Null maskinvare- eller sporingstillatelser",
           "body": [
             "StillHum ber om null sensitive maskinvare- eller personopplysningstillatelser — ingen tilgang til Mikrofon, Kamera, Posisjon, Kontakter, HealthKit eller Bildebibliotek.",
-            "StillHum kombinerer 6 sanntids AVAudioSourceNode DSP-generatorer med 19 innebygde CC0/Public Domain-opptak i appen. Ingen lyd strømmes fra internett, og ingen nettverkssjekker utføres ved avspilling."
+            "StillHum kombinerer 12 sanntids AVAudioSourceNode DSP-generatorer med 38 innebygde CC0/Public Domain-opptak i appen. Ingen lyd strømmes fra internett, og ingen nettverkssjekker utføres ved avspilling."
           ]
         },
         {
@@ -240,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "Hjelp med 25-lyds hybridmotor (6 DSP + 19 opptak), flerlags miks, søvntimer og StillHum Pro.",
+      "intro": "Hjelp med 50-lyds hybridmotor (12 DSP + 38 opptak), flerlags miks, søvntimer og StillHum Pro.",
       "groups": [
         {
           "title": "Hybrid lydmotor og søvntimer",
           "items": [
             {
               "q": "Hvorfor har StillHum ingen hørbare skjøter i løkkene?",
-              "a": "StillHum kombinerer 6 sanntids DSP-generatorer med 19 mastrede feltopptak — uten loop-brudd, uten reklame og 100 % frakoblet. StillHum kombinerer 6 sanntids AVAudioSourceNode DSP-generatorer med 19 innebygde CC0/Public Domain-opptak i appen. Ingen lyd strømmes fra internett, og ingen nettverkssjekker utføres ved avspilling."
+              "a": "StillHum kombinerer 12 sanntids DSP-generatorer med 38 mastrede feltopptak — uten loop-brudd, uten reklame og 100 % frakoblet. StillHum kombinerer 12 sanntids AVAudioSourceNode DSP-generatorer med 38 innebygde CC0/Public Domain-opptak i appen. Ingen lyd strømmes fra internett, og ingen nettverkssjekker utføres ved avspilling."
             },
             {
               "q": "Fortsetter lyden å spille når jeg låser min iPhone?",

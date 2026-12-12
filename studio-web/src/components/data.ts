@@ -74,9 +74,9 @@ export const APPS: AppInfo[] = [
     appStoreTitle: 'StillHum: White Noise Machine',
     category: 'Health',
     short: 'White Noise & Sleep Soundscape Mixer',
-    tagline: 'Blend 25 offline sleep sounds and real-time noise colors with zero ads.',
+    tagline: 'Blend 50 offline sleep sounds and real-time noise colors with zero ads.',
     description:
-      'Combine 6 pure procedural DSP noise generators and 19 bundled CC0 stereo field recordings with smooth S-curve fade timers, 6-channel mixing, and 3-band EQ. Start with 9 sounds at $0, try Pro free for 7 days ($8.99/yr), or own Lifetime for $14.99.',
+      'Combine 12 pure procedural DSP noise generators and 38 bundled CC0 stereo field recordings with smooth S-curve fade timers, 6-channel mixing, and 3-band EQ. Start with 9 sounds at $0, try Pro free for 7 days ($8.99/yr), or own Lifetime for $14.99.',
     rating: 4.8,
     ratingCount: '920',
     price: '$14.99',

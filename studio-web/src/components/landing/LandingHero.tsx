@@ -86,7 +86,10 @@ export default function LandingHero({ app, breadcrumb, hero, ui = enUi }: Props)
             <div className="absolute inset-x-0 top-[12%] bottom-0 rounded-t-[32px] bg-(--accent-soft)" />
             <div className="hb-glow-orb absolute top-[18%] left-1/2 size-[70%] -translate-x-1/2 rounded-full blur-3xl" style={{ background: app.accent, opacity: 0.16 }} />
             <ParallaxStage distance={18} className="absolute top-0 left-1/2 -translate-x-1/2">
-              <DeviceFrame className="w-[230px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 @3xl:w-[300px]">
+              <DeviceFrame
+                dark={app.slug === 'stillhum'}
+                className="w-[230px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 @3xl:w-[300px]"
+              >
                 {hero.screen}
               </DeviceFrame>
             </ParallaxStage>

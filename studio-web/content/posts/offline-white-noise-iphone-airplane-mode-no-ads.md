@@ -11,8 +11,8 @@ intro: "Sleeping in Airplane Mode—whether at 35,000 feet or on a quiet nightst
 coverImage: "cover.png"
 coverAlt: "Minimalist twilight airplane window and serene slate acoustic curves representing calm offline travel sleep"
 inlineCta:
-  title: "Take 25 offline sleep sounds on every flight"
-  body: "StillHum bundles 6 real-time procedural DSP generators and 19 CC0 stereo field recordings directly inside the app—zero streaming, zero mid-night ads, and $14.99 Lifetime Pro with Family Sharing."
+  title: "Take 50 offline sleep sounds on every flight"
+  body: "StillHum bundles 12 real-time procedural DSP generators and 38 CC0 stereo field recordings directly inside the app—zero streaming, zero mid-night ads, and $14.99 Lifetime Pro with Family Sharing."
   toolLabel: "Try procedural white, pink & brown noise in your browser"
   toolHref: "/tools/white-noise-mixer"
 faq:
@@ -52,7 +52,7 @@ Apple Background Sounds works offline, contains zero ads, and costs nothing. Its
 
 | Feature | Cloud Subscription Apps | Ad-Supported Free Noise Apps | Apple Background Sounds | Dedicated Offline DSP Mixer (StillHum) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Airplane Mode reliability** | Partial (needs pre-downloads & login) | Poor (ads break or stall audio) | Yes (built into iOS) | **Yes (all 25 sounds bundled)** |
+| **Airplane Mode reliability** | Partial (needs pre-downloads & login) | Poor (ads break or stall audio) | Yes (built into iOS) | **Yes (all 50 sounds bundled)** |
 | **Mid-night ad interruptions** | Upsell modals common | High risk of loud audio/video ads | Zero ads | **Zero ads, ever** |
 | **Multi-layer mixing** | Varies (often cloud-locked) | Rare or locked | 1 sound at a time | **Up to 6 simultaneous channels** |
 | **Frequency shaping (EQ)** | Rare | None | Basic Broad / Focused | **Per-channel 3-band RBJ Biquad EQ** |
@@ -87,9 +87,9 @@ Whether you are turning on Airplane Mode on your nightstand to block late-night 
 
 If you want a calm, predictable sleep tool you can buy once and forget about—without managing a $70/year wellness subscription—[StillHum for iPhone](/apps/stillhum) was designed specifically around offline reliability.
 
-All **25 sounds** (6 real-time procedural DSP generators + 19 bundled CC0/Public Domain stereo field recordings) ship inside the app bundle on iOS 17+. There is no account wall, no cloud DRM check, no microphone or location permission request, and zero third-party analytics or ad SDKs.
+All **50 sounds** (12 real-time procedural DSP generators + 38 bundled CC0/Public Domain stereo field recordings) ship inside the app bundle on iOS 17+. There is no account wall, no cloud DRM check, no microphone or location permission request, and zero third-party analytics or ad SDKs.
 
 - **Start free at $0:** Get 9 core offline sounds, 15-second live Pro previews directly inside your active mix, 4 single-layer presets, Lock Screen Now Playing controls, and smooth S-curve/linear fade sleep timers forever with zero ads.
-- **Unlock StillHum Pro ($8.99/year with a 7-day free trial, or $14.99 once for Lifetime with Apple Family Sharing):** Add all 25 bundled sounds, mix up to 6 simultaneous channels, shape every layer with per-channel 3-band RBJ Biquad Tone EQ, save unlimited custom mixes (with JSON/CSV backup), and launch bedtime mixes in one tap from Home & Lock Screen Widgets.
+- **Unlock StillHum Pro ($8.99/year with a 7-day free trial, or $14.99 once for Lifetime with Apple Family Sharing):** Add all 50 bundled sounds, mix up to 6 simultaneous channels, shape every layer with per-channel 3-band RBJ Biquad Tone EQ, save unlimited custom mixes (with JSON/CSV backup), and launch bedtime mixes in one tap from Home & Lock Screen Widgets.
 
 To be upfront about what StillHum skips: it focuses strictly on pure offline acoustic sleep and focus soundscapes, so it does not include narrated bedtime stories or guided meditations. If you are deciding between a story-driven wellness subscription and a dedicated offline noise studio, read [StillHum vs. subscription white noise apps](/compare/stillhum-vs-subscription-white-noise-apps).

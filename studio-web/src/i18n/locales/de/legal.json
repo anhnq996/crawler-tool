@@ -129,7 +129,7 @@
       "updated": "10. Dezember 2026",
       "summary": [
         "Keine Hardware-Berechtigungen nötig",
-        "25 Klänge (6 DSP + 19 echte Aufnahmen) · 100 % offline",
+        "50 Klänge (12 DSP + 38 echte Aufnahmen) · 100 % offline",
         "Keine Werbung, Tracker oder Pop-ups"
       ],
       "sections": [
@@ -146,7 +146,7 @@
           "title": "2. Keine Hardware- oder Tracking-Berechtigungen",
           "body": [
             "StillHum fordert keinerlei sensible Hardware- oder Datenzugriffe an – kein Zugriff auf Mikrofon, Kamera, Standort, Kontakte, HealthKit oder Fotomediathek.",
-            "StillHum kombiniert 6 Echtzeit-AVAudioSourceNode-DSP-Generatoren mit 19 direkt in der App gespeicherten CC0/Public-Domain-Aufnahmen. Es wird kein Audio gestreamt und für die Wiedergabe keine Netzwerkprüfung durchgeführt."
+            "StillHum kombiniert 12 Echtzeit-AVAudioSourceNode-DSP-Generatoren mit 38 direkt in der App gespeicherten CC0/Public-Domain-Aufnahmen. Es wird kein Audio gestreamt und für die Wiedergabe keine Netzwerkprüfung durchgeführt."
           ]
         },
         {
@@ -240,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "Hilfe zur 25-Klang-Hybrid-Engine (6 DSP + 19 Aufnahmen), Multi-Layer-Mixes, Schlaf-Timer und StillHum Pro.",
+      "intro": "Hilfe zur 50-Klang-Hybrid-Engine (12 DSP + 38 Aufnahmen), Multi-Layer-Mixes, Schlaf-Timer und StillHum Pro.",
       "groups": [
         {
           "title": "Hybrid-Audio-Engine & Schlaf-Timer",
           "items": [
             {
               "q": "Warum sind bei StillHum keinerlei Schleifen-Übergänge hörbar?",
-              "a": "StillHum kombiniert 6 Echtzeit-DSP-Generatoren mit 19 gemasterten Feldaufnahmen — ohne Loop-Klicks, ohne Werbung und 100 % offline. StillHum kombiniert 6 Echtzeit-AVAudioSourceNode-DSP-Generatoren mit 19 direkt in der App gespeicherten CC0/Public-Domain-Aufnahmen. Es wird kein Audio gestreamt und für die Wiedergabe keine Netzwerkprüfung durchgeführt."
+              "a": "StillHum kombiniert 12 Echtzeit-DSP-Generatoren mit 38 gemasterten Feldaufnahmen — ohne Loop-Klicks, ohne Werbung und 100 % offline. StillHum kombiniert 12 Echtzeit-AVAudioSourceNode-DSP-Generatoren mit 38 direkt in der App gespeicherten CC0/Public-Domain-Aufnahmen. Es wird kein Audio gestreamt und für die Wiedergabe keine Netzwerkprüfung durchgeführt."
             },
             {
               "q": "Läuft der Ton weiter, wenn ich mein iPhone sperre?",
