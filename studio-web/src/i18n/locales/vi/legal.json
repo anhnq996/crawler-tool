@@ -15,9 +15,9 @@
     },
     "stillhum": {
       "category": "Sức khỏe",
-      "short": "Tiếng ồn trắng & âm thanh ngủ tạo theo thuật toán",
-      "tagline": "Tổng hợp không gian âm thanh dễ ngủ liền mạch theo thời gian thực ngay trên thiết bị, không cần bất kỳ quyền nào.",
-      "description": "Pha trộn tiếng ồn trắng, hồng, nâu, xanh lá cùng âm thanh mưa, đại dương và quạt ngay trong RAM với hẹn giờ tắt nhỏ dần êm ái."
+      "short": "Tiếng ồn trắng & bộ trộn âm thanh ngủ",
+      "tagline": "StillHum kết hợp 6 bộ tạo âm DSP thời gian thực với 19 bản thu thực tế chuẩn phòng thu — không khựng vòng lặp, 0 quảng cáo và 100% offline.",
+      "description": "Mở cả 25 âm thanh, phối tối đa 6 lớp kèm EQ từng kênh, preset Bé & Ù tai, lưu mix, sao lưu & Widget."
     }
   },
   "privacy": {
@@ -54,9 +54,10 @@
         },
         {
           "id": "purchases",
-          "title": "4. Giao dịch StoreKit 2, xuất dữ liệu & xóa",
+          "title": "4. Giao dịch StoreKit 2 & RevenueCat, xuất dữ liệu & xóa",
           "body": [
             "Các giao dịch mua trong ứng dụng (PulseLog Pro Trọn đời hỗ trợ Family Sharing hoặc gói đăng ký Pro Hằng năm tự động gia hạn) được xử lý độc quyền bởi Apple StoreKit 2. Chúng tôi không bao giờ thấy thông tin thẻ thanh toán của bạn. Gói đăng ký hằng năm tự động gia hạn trừ khi bạn hủy ít nhất 24 giờ trước khi kết thúc chu kỳ hiện tại trong Cài đặt tài khoản Apple ID.",
+            "Để xác minh quyền PulseLog Pro (Mua 1 lần trọn đời hoặc Hàng năm) và hỗ trợ Khôi phục giao dịch trên các thiết bị của bạn, PulseLog sử dụng Apple StoreKit và RevenueCat. RevenueCat chỉ xử lý biên lai mua hàng App Store ẩn danh (Lịch sử mua hàng) cho chức năng ứng dụng. Dữ liệu này không liên kết với danh tính cá nhân của bạn và không bao giờ dùng cho quảng cáo hay theo dõi.",
             "Khi bạn xuất báo cáo PDF cho bác sĩ, tệp CSV hoặc bản sao lưu JSON, tệp chỉ đi tới đúng nơi bạn chủ động gửi qua iOS Share Sheet. Bạn có thể xóa toàn bộ dữ liệu bất cứ lúc nào trong Cài đặt hoặc bằng cách gỡ cài đặt ứng dụng."
           ]
         },
@@ -108,9 +109,10 @@
         },
         {
           "id": "purchases",
-          "title": "4. Giao dịch StoreKit 2, xuất dữ liệu & xóa",
+          "title": "4. Giao dịch StoreKit 2 & RevenueCat, xuất dữ liệu & xóa",
           "body": [
             "Giao dịch mua SubWard Pro (Trọn đời hỗ trợ Family Sharing hoặc gói đăng ký Hằng năm tự động gia hạn) được xử lý độc quyền bởi Apple StoreKit 2. Gói hằng năm tự động gia hạn trừ khi được hủy ít nhất 24 giờ trước ngày gia hạn trong Cài đặt tài khoản Apple ID.",
+            "Để xác minh quyền SubWard Pro (Mua 1 lần trọn đời hoặc Hàng năm) và hỗ trợ Khôi phục giao dịch trên các thiết bị của bạn, SubWard sử dụng Apple StoreKit và RevenueCat. RevenueCat chỉ xử lý biên lai mua hàng App Store ẩn danh (Lịch sử mua hàng) cho chức năng ứng dụng. Dữ liệu này không liên kết với danh tính cá nhân của bạn và không bao giờ dùng cho quảng cáo hay theo dõi.",
             "Các tệp xuất CSV và JSON chỉ được tạo ngay trên thiết bị khi bạn chủ động thực hiện. Bạn có thể xóa toàn bộ dữ liệu bất cứ lúc nào từ Cài đặt hoặc bằng cách xóa ứng dụng."
           ]
         },
@@ -127,7 +129,7 @@
       "updated": "10 tháng 12, 2026",
       "summary": [
         "Không cần quyền phần cứng nào",
-        "100% âm thanh thuật toán trong RAM",
+        "25 âm thanh (6 DSP + 19 bản thu thật) · 100% offline",
         "Không quảng cáo, theo dõi hay bật cửa sổ"
       ],
       "sections": [
@@ -144,14 +146,15 @@
           "title": "2. Không yêu cầu quyền phần cứng hay theo dõi",
           "body": [
             "StillHum không yêu cầu bất kỳ quyền phần cứng hay dữ liệu cá nhân nhạy cảm nào — không cần Micro, Camera, Vị trí, Danh bạ, HealthKit hay Thư viện ảnh.",
-            "Mọi sắc thái tiếng ồn (Trắng, Hồng, Nâu, Xanh lá) và các lớp âm thanh môi trường đều được tổng hợp bằng toán học theo thời gian thực trong bộ nhớ thiết bị bằng AVAudioEngine và AVAudioSourceNode, kết hợp phát âm thanh nền chuẩn iOS để âm thanh tiếp tục phát khi khóa màn hình."
+            "StillHum kết hợp 6 bộ tạo âm DSP thời gian thực AVAudioSourceNode cùng 19 bản thu thực địa CC0/Public Domain được đóng gói sẵn trong ứng dụng. Không tải hay phát trực tuyến qua internet và không kiểm tra mạng khi phát."
           ]
         },
         {
           "id": "purchases",
-          "title": "3. Giao dịch StoreKit 2, sao lưu & xóa",
+          "title": "3. Giao dịch StoreKit 2 & RevenueCat, sao lưu & xóa",
           "body": [
             "StillHum Pro (Trọn đời hỗ trợ Family Sharing hoặc gói đăng ký Hằng năm tự động gia hạn) được xử lý độc quyền bởi Apple StoreKit 2. Gói hằng năm tự động gia hạn trừ khi được hủy ít nhất 24 giờ trước ngày gia hạn trong Cài đặt tài khoản Apple ID.",
+            "Để xác minh quyền StillHum Pro (Mua 1 lần trọn đời hoặc Hàng năm) và hỗ trợ Khôi phục giao dịch trên các thiết bị của bạn, StillHum sử dụng Apple StoreKit và RevenueCat. RevenueCat chỉ xử lý biên lai mua hàng App Store ẩn danh (Lịch sử mua hàng) cho chức năng ứng dụng. Dữ liệu này không liên kết với danh tính cá nhân của bạn và không bao giờ dùng cho quảng cáo hay theo dõi.",
             "Nhật ký giấc ngủ CSV và bản sao lưu bản phối JSON tùy chọn được tạo cục bộ qua iOS Share Sheet. Bạn có thể xóa các bản phối hoặc lịch sử bất cứ lúc nào trong Cài đặt hoặc bằng cách gỡ cài đặt ứng dụng."
           ]
         },
@@ -237,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "Hướng dẫn bộ tạo âm thanh theo thuật toán, phối nhiều lớp âm thanh, hẹn giờ ngủ, phát nền và gói Pro.",
+      "intro": "Hướng dẫn về bộ âm thanh lai 25 âm (6 DSP + 19 bản thu thật), phối nhiều lớp, hẹn giờ ngủ và StillHum Pro.",
       "groups": [
         {
-          "title": "Âm thanh thuật toán & Hẹn giờ ngủ",
+          "title": "Âm thanh lai & Hẹn giờ ngủ",
           "items": [
             {
               "q": "Vì sao StillHum không có khớp nối lặp lại nghe thấy được?",
-              "a": "Thay vì phát lặp lại các đoạn MP3 ngắn, StillHum tổng hợp trực tiếp trong RAM các âm thanh tiếng ồn Trắng, Hồng, Nâu, Xanh lá, Quạt, Mưa, Đại dương, Khoang máy bay và Nhịp tim."
+              "a": "StillHum kết hợp 6 bộ tạo âm DSP thời gian thực với 19 bản thu thực tế chuẩn phòng thu — không khựng vòng lặp, 0 quảng cáo và 100% offline. StillHum kết hợp 6 bộ tạo âm DSP thời gian thực AVAudioSourceNode cùng 19 bản thu thực địa CC0/Public Domain được đóng gói sẵn trong ứng dụng. Không tải hay phát trực tuyến qua internet và không kiểm tra mạng khi phát."
             },
             {
               "q": "Âm thanh có tiếp tục phát khi tôi khóa màn hình iPhone không?",

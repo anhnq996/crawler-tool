@@ -19,16 +19,16 @@ type AppFact = {
 const APP_FACTS: Record<string, AppFact> = {
   pulselog: {
     slug: 'pulselog',
-    freeTier: 'Unlimited manual readings, Today view, 30-day charts, AHA/ACC categories, Face ID lock, 30-day CSV export',
+    freeTier: 'Unlimited manual readings, Today view, 30-day charts, AHA/ACC categories, 1 complimentary BP monitor camera OCR scan, Home & Lock Screen Widgets, 30-day CSV export',
     proPricing: '$12.99 one-time Lifetime (Family Sharing included) or $6.99/year',
     platforms: 'iPhone & iPad (iOS 17+)',
     languages: '23 languages including English, Vietnamese, Japanese, Korean, German, French, Spanish',
     highlights: [
       'Senior-legible systolic, diastolic, and pulse logging in seconds with strict physiological validation',
-      'On-device Apple Vision monitor display OCR with mandatory user verification',
+      'On-device Apple Vision monitor display OCR (1 free scan, unlimited in Pro) with mandatory verification',
       'ACC/AHA categorization (Normal, Elevated, Stage 1, Stage 2, Crisis)',
       'Morning vs evening trends, Pulse Pressure, MAP, interactive charts, and printable multi-page Doctor PDF report',
-      'Optional two-way Apple HealthKit sync, separate family caregiver profiles, and Home & Lock Screen Widgets',
+      'Pro two-way Apple HealthKit sync, separate family caregiver profiles, full history JSON backup, and Free Home & Lock Screen Widgets',
     ],
     honestNote:
       'PulseLog is a personal logbook for readings measured with a validated upper-arm cuff monitor. It does not measure blood pressure with an iPhone camera or finger.',

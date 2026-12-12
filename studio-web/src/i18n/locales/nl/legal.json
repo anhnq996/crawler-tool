@@ -15,9 +15,9 @@
     },
     "stillhum": {
       "category": "Gezondheid",
-      "short": "Procedurele witte ruis & slaapgeluiden",
-      "tagline": "Synthetiseer naadloze slaapgeluidslandschappen lokaal in realtime zonder enige toestemming te vragen.",
-      "description": "Mix procedurele generatoren voor witte, roze, bruine en groene ruis, regen, oceaan en ventilator in het RAM-geheugen met vloeiende slaaptimers."
+      "short": "Witte ruis en slaapgeluid-mixer",
+      "tagline": "StillHum combineert 6 realtime DSP-generators met 19 gemasterde veldopnamen — geen hoorbare lussen, geen reclame en 100% offline.",
+      "description": "Ontgrendel alle 25 geluiden, mix tot 6 lagen met kanaal-EQ, Baby- & Tinnituspresets, back-up en widgets."
     }
   },
   "privacy": {
@@ -54,9 +54,10 @@
         },
         {
           "id": "purchases",
-          "title": "4. StoreKit 2-aankopen, exports & verwijdering",
+          "title": "4. StoreKit 2 & RevenueCat-aankopen, exports & verwijdering",
           "body": [
             "In-app aankopen (PulseLog Pro Levenslang met Family Sharing of een automatisch verlengend jaarabonnement voor Pro Jaarlijks) worden uitsluitend verwerkt door Apple StoreKit 2. Wij krijgen je betaalkaartgegevens nooit te zien. Jaarabonnementen worden automatisch verlengd, tenzij je ze minstens 24 uur vóór het einde van de huidige periode opzegt in de accountinstellingen van je Apple ID.",
+            "Om je PulseLog Pro-rechten (Eenmalig levenslang of Jaarlijks) te verifiëren en Aankopen herstellen op je apparaten te ondersteunen, gebruikt PulseLog Apple StoreKit en RevenueCat. RevenueCat verwerkt anonieme App Store-aankoopbewijzen uitsluitend voor app-functionaliteit, zonder koppeling aan je identiteit, advertenties of tracking.",
             "Als je een PDF-rapport voor je arts, CSV of JSON-back-up exporteert, gaat het bestand uitsluitend naar de plek die jij expliciet kiest via het iOS-deelmenu. Je kunt alle metingen op elk moment wissen via Instellingen of door de app te verwijderen."
           ]
         },
@@ -108,9 +109,10 @@
         },
         {
           "id": "purchases",
-          "title": "4. StoreKit 2-aankopen, exports & verwijdering",
+          "title": "4. StoreKit 2 & RevenueCat-aankopen, exports & verwijdering",
           "body": [
             "Aankopen voor SubWard Pro (Levenslang met Family Sharing of een automatisch verlengend jaarabonnement) worden uitsluitend verwerkt door Apple StoreKit 2. Jaarabonnementen worden automatisch verlengd, tenzij je ze minstens 24 uur vóór de verlengingsdatum opzegt in de accountinstellingen van je Apple ID.",
+            "Om je SubWard Pro-rechten (Eenmalig levenslang of Jaarlijks) te verifiëren en Aankopen herstellen op je apparaten te ondersteunen, gebruikt SubWard Apple StoreKit en RevenueCat. RevenueCat verwerkt anonieme App Store-aankoopbewijzen uitsluitend voor app-functionaliteit, zonder koppeling aan je identiteit, advertenties of tracking.",
             "CSV- en JSON-exports worden alleen op je apparaat gemaakt wanneer jij ze start. Je kunt alle invoer op elk moment wissen via Instellingen of door de app te verwijderen."
           ]
         },
@@ -127,7 +129,7 @@
       "updated": "10 december 2026",
       "summary": [
         "Geen hardwaretoestemmingen nodig",
-        "100% procedurele audio in RAM",
+        "25 geluiden (6 DSP + 19 echte opnamen) · 100% offline",
         "Geen advertenties, trackers of pop-ups"
       ],
       "sections": [
@@ -144,14 +146,15 @@
           "title": "2. Nul hardware- of trackingtoestemmingen",
           "body": [
             "StillHum vraagt nul gevoelige hardware- of persoonsgegevenstoestemmingen — geen toegang tot Microfoon, Camera, Locatie, Contacten, HealthKit of Fotobibliotheek.",
-            "Alle ruiskleuren (Wit, Roze, Bruin, Groen) en omgevingslagen worden in realtime wiskundig gesynthetiseerd in het apparaatgeheugen met AVAudioEngine en AVAudioSourceNode, met standaard iOS-achtergrondaudio zodat geluidslandschappen blijven doorspelen als je scherm vergrendeld is."
+            "StillHum combineert 6 realtime AVAudioSourceNode DSP-generators met 19 meegeleverde CC0/Publiek Domein-opnamen in de app. Er wordt niets gestreamd via internet en er zijn geen netwerkcontroles bij het afspelen."
           ]
         },
         {
           "id": "purchases",
-          "title": "3. StoreKit 2-aankopen, back-ups & verwijdering",
+          "title": "3. StoreKit 2 & RevenueCat-aankopen, back-ups & verwijdering",
           "body": [
             "StillHum Pro (Levenslang met Family Sharing of een automatisch verlengend jaarabonnement) wordt uitsluitend verwerkt door Apple StoreKit 2. Jaarabonnementen worden automatisch verlengd, tenzij je ze minstens 24 uur vóór verlenging opzegt in de accountinstellingen van je Apple ID.",
+            "Om je StillHum Pro-rechten (Eenmalig levenslang of Jaarlijks) te verifiëren en Aankopen herstellen op je apparaten te ondersteunen, gebruikt StillHum Apple StoreKit en RevenueCat. RevenueCat verwerkt anonieme App Store-aankoopbewijzen uitsluitend voor app-functionaliteit, zonder koppeling aan je identiteit, advertenties of tracking.",
             "Optionele CSV-slaaplogboeken en JSON-mixback-ups worden lokaal gemaakt via het iOS-deelmenu. Verwijder mixen of geschiedenis op elk moment in Instellingen of door de app te verwijderen."
           ]
         },
@@ -237,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "Hulp bij procedurele geluidsgeneratoren, meerlaagse mixen, slaaptimers, achtergrondaudio en Pro.",
+      "intro": "Hulp bij de hybride audio-engine met 25 geluiden (6 DSP + 19 opnames), meerlagige mixes, slaaptimer en StillHum Pro.",
       "groups": [
         {
-          "title": "Procedurele audio & slaaptimer",
+          "title": "Hybride audio-engine en slaaptimer",
           "items": [
             {
               "q": "Waarom heeft StillHum geen hoorbare herhaalnaden?",
-              "a": "In plaats van korte MP3-fragmenten in een lus af te spelen, synthetiseert StillHum live in RAM audio voor Witte, Roze, Bruine en Groene ruis, Ventilator, Regen, Oceaan, Cabine en Hartslag."
+              "a": "StillHum combineert 6 realtime DSP-generators met 19 gemasterde veldopnamen — geen hoorbare lussen, geen reclame en 100% offline. StillHum combineert 6 realtime AVAudioSourceNode DSP-generators met 19 meegeleverde CC0/Publiek Domein-opnamen in de app. Er wordt niets gestreamd via internet en er zijn geen netwerkcontroles bij het afspelen."
             },
             {
               "q": "Blijft audio doorspelen als ik mijn iPhone vergrendel?",

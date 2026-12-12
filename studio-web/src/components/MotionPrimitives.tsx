@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useRef, type ReactNode } from 'react'
 import {
   MotionConfig,
@@ -193,6 +194,8 @@ export function ParallaxStage({
 }
 
 type HeroPhoneApp = {
+  name: string
+  href: string
   accent: string
   accentSoft: string
 }
@@ -227,7 +230,6 @@ export function HomeHeroPhones({
   return (
     <motion.div
       ref={stageRef}
-      aria-hidden
       initial={{ opacity: 0, y: 28, scale: 0.985 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.78, delay: 0.24, ease: EASE_CALM }}
@@ -235,14 +237,17 @@ export function HomeHeroPhones({
     >
       {/* Subtle ambient breathing glows */}
       <div
+        aria-hidden
         className="hb-glow-orb absolute top-[30%] left-[18%] size-[45%] rounded-full blur-3xl"
         style={{ background: stillhum.accent, opacity: 0.1 }}
       />
       <div
+        aria-hidden
         className="hb-glow-orb-delayed absolute top-[20%] left-[30%] size-[40%] rounded-full blur-3xl"
         style={{ background: subward.accent, opacity: 0.11 }}
       />
       <div
+        aria-hidden
         className="hb-glow-orb absolute top-[35%] right-[16%] size-[40%] rounded-full blur-3xl"
         style={{ background: '#15803D', opacity: 0.08 }}
       />
@@ -257,12 +262,14 @@ export function HomeHeroPhones({
           style={{ y: sideY, x: leftX }}
           className="-mr-5 translate-y-[8%] will-change-transform @3xl:-mr-10"
         >
-          <PhoneScreen
-            accent={stillhum.accent}
-            accentSoft={stillhum.accentSoft}
-            kind="grid"
-            className="w-[112px] @3xl:w-[224px]"
-          />
+          <Link href={stillhum.href} aria-label={stillhum.name} className="group block">
+            <PhoneScreen
+              accent={stillhum.accent}
+              accentSoft={stillhum.accentSoft}
+              kind="grid"
+              className="w-[112px] @3xl:w-[224px]"
+            />
+          </Link>
         </motion.div>
 
         {/* Center phone: SubWard */}
@@ -274,12 +281,14 @@ export function HomeHeroPhones({
           style={{ y: centerY }}
           className="relative z-10 will-change-transform"
         >
-          <PhoneScreen
-            accent={subward.accent}
-            accentSoft={subward.accentSoft}
-            kind="list"
-            className="w-[136px] @3xl:w-[264px]"
-          />
+          <Link href={subward.href} aria-label={subward.name} className="group block">
+            <PhoneScreen
+              accent={subward.accent}
+              accentSoft={subward.accentSoft}
+              kind="list"
+              className="w-[136px] @3xl:w-[264px]"
+            />
+          </Link>
         </motion.div>
 
         {/* Right phone: PulseLog */}
@@ -291,12 +300,14 @@ export function HomeHeroPhones({
           style={{ y: sideY, x: rightX }}
           className="-ml-5 translate-y-[8%] will-change-transform @3xl:-ml-10"
         >
-          <PhoneScreen
-            accent={pulse.accent}
-            accentSoft={pulse.accentSoft}
-            kind="chart"
-            className="w-[112px] @3xl:w-[224px]"
-          />
+          <Link href={pulse.href} aria-label={pulse.name} className="group block">
+            <PhoneScreen
+              accent={pulse.accent}
+              accentSoft={pulse.accentSoft}
+              kind="chart"
+              className="w-[112px] @3xl:w-[224px]"
+            />
+          </Link>
         </motion.div>
       </div>
     </motion.div>

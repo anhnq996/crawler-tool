@@ -15,9 +15,9 @@
     },
     "stillhum": {
       "category": "健康",
-      "short": "程式即時合成白噪音與助眠音效",
-      "tagline": "無須任何權限要求，在裝置端即時合成無接縫的助眠聲景。",
-      "description": "在記憶體（RAM）中混音程式生成的白噪音、粉紅噪音、棕噪音、綠噪音以及雨聲、海浪與風扇聲，並搭配柔順淡出的睡眠計時器。"
+      "short": "白噪音與助眠聲景混音器",
+      "tagline": "StillHum 將 6 種即時 DSP 聲波產生器與 19 段母帶級實地錄音融為一體 —— 無刺耳循環接縫、零廣告、100% 離線。",
+      "description": "解鎖全部 25 種聲音，混搭多達 6 層聲軌與分軌 EQ，暢享嬰兒/耳鳴預設、自訂混音、備份與桌面小工具。"
     }
   },
   "privacy": {
@@ -54,9 +54,10 @@
         },
         {
           "id": "purchases",
-          "title": "4. StoreKit 2 購買項目、匯出與刪除",
+          "title": "4. StoreKit 2 & RevenueCat 購買項目、匯出與刪除",
           "body": [
             "App 內購買項目（支援 Family Sharing 的 PulseLog Pro 終身版，或自動續訂的 Pro 年訂閱方案）完全由 Apple StoreKit 2 處理，我們永遠不會看到您的付款卡片資訊。除非您在目前計費週期結束前至少 24 小時於 Apple ID 帳號設定中取消，否則年訂閱方案將自動續訂。",
+            "為了驗證你的 PulseLog Pro 權益（終身買斷或年繳方案）並支援跨裝置還原購買，PulseLog 使用 Apple StoreKit 與 RevenueCat。RevenueCat 僅基於 App 功能目的處理匿名 App Store 購買憑證（購買紀錄）。此資料不與你的個人身分連結，也絕不用於廣告或跨 App 追蹤。",
             "當您匯出醫師 PDF 報告、CSV 或 JSON 備份時，檔案只會傳送至您透過 iOS 分享表單明確指定的位置。您也可以隨時在「設定」中清除所有紀錄，或藉由刪除 App 徹底移除。"
           ]
         },
@@ -108,9 +109,10 @@
         },
         {
           "id": "purchases",
-          "title": "4. StoreKit 2 購買項目、匯出與刪除",
+          "title": "4. StoreKit 2 & RevenueCat 購買項目、匯出與刪除",
           "body": [
             "SubWard Pro 購買項目（支援 Family Sharing 的終身版或自動續訂年訂閱方案）完全由 Apple StoreKit 2 處理。除非您在續訂日期前至少 24 小時於 Apple ID 帳號設定中取消，否則年訂閱方案將自動續訂。",
+            "為了驗證你的 SubWard Pro 權益（終身買斷或年繳方案）並支援跨裝置還原購買，SubWard 使用 Apple StoreKit 與 RevenueCat。RevenueCat 僅基於 App 功能目的處理匿名 App Store 購買憑證（購買紀錄）。此資料不與你的個人身分連結，也絕不用於廣告或跨 App 追蹤。",
             "CSV 與 JSON 匯出檔案僅在您手動觸發時於裝置端建立。您可以隨時從「設定」清除所有項目，或藉由刪除 App 移除。"
           ]
         },
@@ -127,7 +129,7 @@
       "updated": "2026 年 12 月 10 日",
       "summary": [
         "無須任何硬體權限",
-        "100% 記憶體即時程式合成音訊",
+        "25 種聲音（6 種 DSP + 19 段實錄）· 100% 離線",
         "零廣告、零追蹤、零彈窗"
       ],
       "sections": [
@@ -144,14 +146,15 @@
           "title": "2. 零硬體或追蹤權限",
           "body": [
             "StillHum 不會要求任何敏感硬體或個人資料權限——無須麥克風、相機、位置、聯絡人、HealthKit 或照片圖庫存取權。",
-            "所有噪音類型（白噪音、粉紅噪音、棕噪音、綠噪音）與環境音層皆透過 AVAudioEngine 與 AVAudioSourceNode 在裝置記憶體中即時進行數學合成，並支援標準 iOS 背景音訊播放，讓您在鎖定螢幕時聲景仍持續播放。"
+            "StillHum 將 6 個即時 AVAudioSourceNode DSP 產生器與內建在 App 中的 19 段 CC0/公有領域實地錄音相結合。絕不透過網路串流音訊，播放也無需任何聯網驗證。"
           ]
         },
         {
           "id": "purchases",
-          "title": "3. StoreKit 2 購買項目、備份與刪除",
+          "title": "3. StoreKit 2 & RevenueCat 購買項目、備份與刪除",
           "body": [
             "StillHum Pro（支援 Family Sharing 的終身版或自動續訂年訂閱方案）完全由 Apple StoreKit 2 處理。除非您在續訂前至少 24 小時於 Apple ID 帳號設定中取消，否則年訂閱方案將自動續訂。",
+            "為了驗證你的 StillHum Pro 權益（終身買斷或年繳方案）並支援跨裝置還原購買，StillHum 使用 Apple StoreKit 與 RevenueCat。RevenueCat 僅基於 App 功能目的處理匿名 App Store 購買憑證（購買紀錄）。此資料不與你的個人身分連結，也絕不用於廣告或跨 App 追蹤。",
             "可選的 CSV 睡眠日誌與 JSON 混音備份透過 iOS 分享表單於本機建立。您可隨時在「設定」內刪除混音或紀錄，或透過解除安裝 App 移除。"
           ]
         },
@@ -237,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "協助您了解程式合成音源、多層混音、睡眠計時器、背景音訊與 Pro 版功能。",
+      "intro": "關於 25 種離線混合音源（6 種 DSP + 19 段實錄）、多層混音、睡眠定時與 StillHum Pro 的說明。",
       "groups": [
         {
-          "title": "程式合成音訊與睡眠計時器",
+          "title": "混合音訊引擎與睡眠定時",
           "items": [
             {
               "q": "為什麼 StillHum 完全聽不出任何循環接縫？",
-              "a": "StillHum 並非循環播放簡短的 MP3 音檔，而是在 RAM 中即時合成白噪音、粉紅噪音、棕噪音、綠噪音，以及風扇、雨聲、海浪、機艙與心跳音效。"
+              "a": "StillHum 將 6 種即時 DSP 聲波產生器與 19 段母帶級實地錄音融為一體 —— 無刺耳循環接縫、零廣告、100% 離線。 StillHum 將 6 個即時 AVAudioSourceNode DSP 產生器與內建在 App 中的 19 段 CC0/公有領域實地錄音相結合。絕不透過網路串流音訊，播放也無需任何聯網驗證。"
             },
             {
               "q": "鎖定 iPhone 螢幕後聲音還會繼續播放嗎？",

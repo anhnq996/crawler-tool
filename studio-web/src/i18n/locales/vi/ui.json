@@ -2,7 +2,7 @@
   "meta": {
     "defaultTitle": "HelpfulBench — Ứng dụng iOS nhẹ nhàng, riêng tư, trả phí một lần",
     "titleTemplate": "%s | HelpfulBench",
-    "description": "HelpfulBench tạo ra các ứng dụng iPhone nhẹ nhàng, riêng tư: PulseLog, StillHum và SubWard. Không quảng cáo, không cần tài khoản, dữ liệu lưu trên thiết bị và trả phí một lần."
+    "description": "HelpfulBench phát triển các ứng dụng iPhone nhẹ nhàng, riêng tư: PulseLog (nhật ký huyết áp), SubWard (theo dõi gói đăng ký) và StillHum (máy tạo tiếng ồn trắng ngủ ngon). Không quảng cáo, không tài khoản, hỗ trợ trả phí một lần trọn đời."
   },
   "nav": {
     "apps": "Ứng dụng",
@@ -107,7 +107,8 @@
       "Finance": "Tài chính",
       "Money": "Tiền bạc",
       "Sleep": "Giấc ngủ"
-    }
+    },
+    "seePricing": "Xem bảng giá"
   },
   "footer": {
     "tagline": "Ứng dụng iOS nhẹ nhàng, riêng tư, trả phí một lần. Không quảng cáo, không tài khoản và dữ liệu không bao giờ rời khỏi thiết bị của bạn.",
@@ -142,28 +143,28 @@
     },
     "price": {
       "title": "Trả phí một lần",
-      "body": "Một mức giá minh bạch. Không gói đăng ký định kỳ, không dùng thử âm thầm gia hạn."
+      "body": "Bản miễn phí thiết thực đi kèm gói Pro Hằng năm hoặc mua đứt Trọn đời hỗ trợ Family Sharing."
     }
   },
   "apps": {
     "pulselog": {
       "category": "Sức khỏe",
-      "short": "Nhật ký huyết áp",
-      "tagline": "Ghi huyết áp chỉ trong vài giây và xem xu hướng để bác sĩ dễ theo dõi.",
-      "description": "Lưu chỉ số đo, thêm ghi chú và xuất file PDF gọn gàng cho buổi khám. Mọi thứ được lưu trên iPhone của bạn, không bao giờ gửi lên máy chủ."
+      "short": "Nhật ký & Theo dõi Huyết áp",
+      "tagline": "Ghi huyết áp chỉ trong vài giây, quét máy đo trên thiết bị và xuất PDF gửi bác sĩ.",
+      "description": "Lưu tâm thu, tâm trương & nhịp tim kèm phân loại ACC/AHA, tặng 1 lượt quét Camera OCR, Widget Màn hình chính/Khóa, đồng bộ Apple Health (Pro) và báo cáo PDF bác sĩ."
     },
     "subward": {
       "category": "Tài chính",
-      "short": "Theo dõi gói đăng ký & dùng thử",
-      "tagline": "Nhắc mọi lần gia hạn và gói dùng thử trước khi bạn bị trừ tiền.",
-      "description": "Thêm gói đăng ký thủ công, nhận nhắc nhở trước mỗi kỳ gia hạn và xem bạn tiết kiệm được bao nhiêu khi hủy. Không cần đăng nhập ngân hàng.",
+      "short": "Theo dõi Gói đăng ký & Dùng thử",
+      "tagline": "Nhắc mọi lần gia hạn và gói dùng thử trước khi bị trừ tiền — không đăng nhập ngân hàng.",
+      "description": "Quản lý tối đa 5 mục đang chạy ở bản miễn phí với nhắc nhở 3 chặng, 60+ mẫu dịch vụ, hướng dẫn hủy 1 chạm và xuất PDF/Excel/CSV. Nâng cấp Pro $10.00/năm hoặc $14.99 trọn đời.",
       "highlightLabel": "Theo dõi tiền tiết kiệm"
     },
     "stillhum": {
       "category": "Sức khỏe",
-      "short": "Tiếng ồn trắng & âm thanh ngủ tạo theo thuật toán",
-      "tagline": "Tổng hợp không gian âm thanh dễ ngủ liền mạch theo thời gian thực ngay trên thiết bị, không cần bất kỳ quyền nào.",
-      "description": "Pha trộn tiếng ồn trắng, hồng, nâu, xanh lá cùng âm thanh mưa, đại dương và quạt ngay trong RAM với hẹn giờ tắt nhỏ dần êm ái."
+      "short": "Máy tạo tiếng ồn trắng & âm thanh ngủ",
+      "tagline": "Phối trộn 25 âm thanh ngủ ngoại tuyến (6 DSP + 19 bản thu thực tế) không quảng cáo.",
+      "description": "Kết hợp 6 bộ tạo nhiễu âm DSP thời gian thực và 19 bản thu stereo CC0 với hẹn giờ giảm âm êm ái, trộn 6 lớp và EQ 3 băng tần. Dùng miễn phí 9 âm, thử Pro 7 ngày ($8.99/năm) hoặc trọn đời $14.99."
     }
   },
   "toolsMeta": {
@@ -187,7 +188,7 @@
   "home": {
     "seo": {
       "title": "HelpfulBench: ứng dụng iOS nhẹ nhàng, riêng tư, trả phí một lần",
-      "description": "HelpfulBench tạo ra các ứng dụng iPhone nhẹ nhàng, riêng tư: PulseLog, StillHum và SubWard. Không quảng cáo, không cần tài khoản, dữ liệu lưu trên thiết bị và trả phí một lần."
+      "description": "HelpfulBench phát triển các ứng dụng iPhone nhẹ nhàng, riêng tư: PulseLog (nhật ký huyết áp), SubWard (theo dõi gói đăng ký) và StillHum (máy tạo tiếng ồn trắng ngủ ngon). Không quảng cáo, không tài khoản, hỗ trợ trả phí một lần trọn đời."
     },
     "heroBadge": "Studio iOS độc lập",
     "heroTitle": "Ứng dụng nhẹ nhàng, riêng tư và tôn trọng bạn",
@@ -237,19 +238,19 @@
     "toolsSection": {
       "eyebrow": "Công cụ miễn phí",
       "title": "Công cụ tiện ích chạy ngay trên trình duyệt",
-      "intro": "Các bảng tra cứu và công cụ tính nhanh về sức khỏe, tiền bạc và tủ đồ. Không cần đăng ký, không lưu dữ liệu.",
+      "intro": "Các bảng tra cứu và công cụ tính nhanh về sức khỏe, tiền bạc và tiếng ồn ngủ. Không cần đăng ký, không lưu dữ liệu.",
       "action": "Tất cả công cụ miễn phí"
     },
     "blogSection": {
       "eyebrow": "Từ blog",
-      "title": "Ghi chép về sức khỏe, tiền bạc và sống tinh gọn",
+      "title": "Ghi chép về sức khỏe, tiền bạc và giấc ngủ sâu",
       "action": "Tất cả bài viết"
     }
   },
   "appsPage": {
     "seo": {
       "title": "Ứng dụng iPhone của chúng tôi — PulseLog, StillHum & SubWard",
-      "description": "Khám phá tất cả ứng dụng iPhone nhẹ nhàng, riêng tư của HelpfulBench: nhật ký huyết áp PulseLog, tủ đồ số StillHum và trình theo dõi gói đăng ký SubWard."
+      "description": "Khám phá 3 ứng dụng iPhone riêng tư của HelpfulBench: nhật ký huyết áp PulseLog, trình theo dõi gói đăng ký SubWard và máy tạo tiếng ồn trắng StillHum."
     },
     "eyebrow": "Ứng dụng iPhone",
     "title": "Ba ứng dụng chuyên biệt, không quảng cáo và không tài khoản",
@@ -262,8 +263,8 @@
   },
   "toolsPage": {
     "seo": {
-      "title": "Công cụ trình duyệt miễn phí — Tính toán Sức khỏe, Gói đăng ký & Tủ đồ",
-      "description": "Các công cụ tính tương tác miễn phí chạy hoàn toàn trong trình duyệt: kiểm tra phân loại huyết áp, tính chi phí gói đăng ký, tính ngày hết dùng thử và tính chi phí mỗi lần mặc."
+      "title": "Công cụ trình duyệt miễn phí — Huyết áp, Gói đăng ký & Tiếng ồn trắng",
+      "description": "Các công cụ tính tương tác miễn phí chạy ngay trong trình duyệt: phân loại huyết áp, tính chi phí gói đăng ký, ngày hết dùng thử và bộ trộn tiếng ồn ngủ."
     },
     "eyebrow": "Công cụ miễn phí",
     "title": "Công cụ tính tiện lợi chạy ngay trong trình duyệt",
@@ -280,7 +281,7 @@
   "comparePage": {
     "seo": {
       "title": "So sánh ứng dụng — Hướng dẫn trung thực, không thiên vị tiếp thị liên kết",
-      "description": "So sánh trực tiếp PulseLog, StillHum và SubWard với các ứng dụng sức khỏe đám mây, tủ đồ thu phí định kỳ và ứng dụng tài chính liên kết ngân hàng."
+      "description": "So sánh trung thực PulseLog, SubWard và StillHum với các ứng dụng sức khỏe đám mây, quản lý gói đăng ký liên kết ngân hàng và app ngủ thu phí."
     },
     "eyebrow": "So sánh",
     "title": "So sánh trung thực, kể cả khi bạn không nên chọn chúng tôi",
@@ -291,12 +292,12 @@
   },
   "blogPage": {
     "seo": {
-      "title": "Blog — Ghi chép về Sức khỏe, Tiền bạc & Sống tinh gọn",
-      "description": "Các hướng dẫn thực tế, nhẹ nhàng từ HelpfulBench: đo huyết áp chính xác, rà soát gói đăng ký bị quên và xây dựng tủ đồ tối giản."
+      "title": "Blog — Hướng dẫn về Sức khỏe, Tiền bạc & Giấc ngủ sâu",
+      "description": "Các hướng dẫn thực tế từ HelpfulBench: đo huyết áp chính xác tại nhà, rà soát gói đăng ký bị quên và chọn màu tiếng ồn giúp dễ ngủ."
     },
     "eyebrow": "Blog",
     "title": "Hướng dẫn & những ý tưởng bình dị",
-    "intro": "Checklist thực tế về theo dõi sức khỏe, cắt giảm gói đăng ký thừa và tận dụng tốt hơn tủ quần áo sẵn có.",
+    "intro": "Checklist thực tế về theo dõi sức khỏe, cắt giảm chi phí thuê bao thừa và xây dựng thói quen ngủ sâu hơn.",
     "ctaTitle": "Xây dựng xoay quanh thói quen hằng ngày",
     "ctaBody": "Khám phá ba ứng dụng iPhone riêng tư của chúng tôi — không quảng cáo, không tài khoản, trả phí một lần.",
     "ctaSecondary": "Xem các ứng dụng"
@@ -308,7 +309,7 @@
     },
     "eyebrow": "Giới thiệu",
     "title": "Chúng tôi làm phần mềm nhỏ gọn, tôn trọng sự tập trung của bạn",
-    "intro": "Mỗi ứng dụng HelpfulBench bắt đầu từ việc đọc hàng trăm đánh giá 1 sao và 2 sao của các tiện ích quen thuộc — nhật ký huyết áp, tủ đồ số và trình theo dõi gói đăng ký — để sửa đúng những điều người dùng đã quá mệt mỏi.",
+    "intro": "Mỗi ứng dụng HelpfulBench bắt đầu từ việc đọc hàng trăm đánh giá 1 sao và 2 sao của các tiện ích quen thuộc — nhật ký huyết áp, máy tạo tiếng ồn trắng và trình theo dõi gói đăng ký — để khắc phục đúng những điều khiến người dùng mệt mỏi.",
     "steps": [
       {
         "step": "01",
@@ -318,7 +319,7 @@
       {
         "step": "02",
         "title": "Giữ mọi thứ trên thiết bị",
-        "body": "Apple Vision, SwiftData và HealthKit cho phép chúng tôi chạy OCR, tách nền và phân tích trực tiếp trên iPhone mà không cần máy chủ."
+        "body": "AVAudioEngine, Apple Vision, SwiftData và HealthKit giúp chúng tôi xử lý âm thanh, nhận diện OCR và phân tích trực tiếp trên iPhone mà không cần máy chủ."
       },
       {
         "step": "03",
@@ -366,7 +367,7 @@
     "introPrefix": "Mọi thông tin nhà báo, bản tin và người đánh giá cần để đưa tin về PulseLog, StillHum và SubWard. Gửi email tới",
     "introSuffix": "để nhận mã khuyến mãi App Store hoặc ảnh chụp màn hình.",
     "boilerplateTitle": "Giới thiệu chung về studio",
-    "boilerplateBody": "HelpfulBench là một studio ứng dụng iOS độc lập, tự chủ tài chính, chuyên tạo ra các tiện ích hằng ngày nhẹ nhàng, không quảng cáo, không bắt buộc tài khoản và lưu dữ liệu 100% trên thiết bị. Danh mục sản phẩm gồm PulseLog (nhật ký huyết áp), StillHum (tủ đồ số & lên đồ riêng tư) và SubWard (theo dõi gói đăng ký & dùng thử miễn phí). Mỗi ứng dụng đều có bản miễn phí thiết thực cùng gói nâng cấp Pro trọn đời trả phí một lần hỗ trợ Family Sharing.",
+    "boilerplateBody": "HelpfulBench là studio ứng dụng iOS độc lập chuyên tạo ra các tiện ích hằng ngày nhẹ nhàng, không quảng cáo, không tài khoản và lưu dữ liệu trên thiết bị: PulseLog (nhật ký huyết áp), SubWard (theo dõi gói đăng ký & dùng thử) và StillHum (máy tạo tiếng ồn trắng & âm thanh ngủ ngoại tuyến). Mỗi ứng dụng đều có bản miễn phí thiết thực kèm gói Pro Hằng năm hoặc Trọn đời hỗ trợ Family Sharing.",
     "factsTitle": "Bảng thông tin ứng dụng",
     "tableHeaders": {
       "app": "Ứng dụng",
@@ -396,7 +397,7 @@
     "sections": [
       {
         "title": "Trang web & công cụ trình duyệt này",
-        "body": "helpfulbench.com không sử dụng trình theo dõi quảng cáo của bên thứ ba, mã lập hồ sơ hành vi hay cookie xâm phạm quyền riêng tư. Mọi thông tin bạn nhập vào các công cụ tính miễn phí trên web (chỉ số huyết áp, gói đăng ký, ngày dùng thử hay giá quần áo) đều xử lý cục bộ trong trình duyệt và sẽ bị xóa khi bạn đóng hoặc tải lại thẻ."
+        "body": "helpfulbench.com không dùng trình theo dõi quảng cáo hay cookie theo dõi bên thứ ba. Mọi thông tin bạn nhập vào các công cụ trình duyệt miễn phí (chỉ số huyết áp, gói đăng ký, ngày dùng thử hay trộn âm thanh ngủ) chỉ xử lý cục bộ trong trình duyệt."
       },
       {
         "title": "Trao đổi qua email",
@@ -404,7 +405,7 @@
       },
       {
         "title": "Chính sách quyền riêng tư riêng của từng ứng dụng",
-        "body": "Mỗi ứng dụng iOS có chính sách quyền riêng tư riêng trên App Store, nêu rõ việc lưu trữ trên thiết bị, quét bằng Apple Vision, HealthKit và thanh toán qua StoreKit:"
+        "body": "Mỗi ứng dụng iOS có chính sách quyền riêng tư riêng nêu rõ việc lưu trữ trên thiết bị, Apple Vision, HealthKit, StoreKit 2 và xác thực biên lai ẩn danh qua RevenueCat:"
       }
     ]
   },

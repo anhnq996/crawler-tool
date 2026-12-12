@@ -15,9 +15,9 @@
     },
     "stillhum": {
       "category": "Sundhed",
-      "short": "Procedurel hvid støj og søvnlyde",
-      "tagline": "Syntetiser sømløse søvnlydlandskaber lokalt i realtid helt uden påkrævede tilladelser.",
-      "description": "Miks procedurelt genereret hvid, lyserød, brun og grøn støj samt generatorer til regn, hav og blæser i RAM med blød fade-out-søvntimer."
+      "short": "Hvid støj og lydmikser til søvn",
+      "tagline": "StillHum kombinerer 6 realtids-DSP-generatorer med 19 studie-masterede feltoptagelser — uden loop-hak, reklamer eller netværk.",
+      "description": "Lås op for alle 25 lyde, bland op til 6 lag med kanal-EQ, Baby- & Tinnitus-forudindstillinger, backup og widgets."
     }
   },
   "privacy": {
@@ -54,9 +54,10 @@
         },
         {
           "id": "purchases",
-          "title": "4. StoreKit 2-køb, eksporter og sletning",
+          "title": "4. StoreKit 2 & RevenueCat-køb, eksporter og sletning",
           "body": [
             "Køb i appen (PulseLog Pro Livstid med Family Sharing eller Pro Årligt abonnement med automatisk fornyelse) behandles udelukkende af Apple StoreKit 2. Vi ser aldrig dine betalingskortoplysninger. Årlige abonnementer fornyes automatisk, medmindre de opsiges mindst 24 timer før udløbet af den aktuelle periode i kontoindstillingerne for dit Apple ID.",
+            "For at bekræfte din PulseLog Pro-adgang (Engangskøb eller Årlig) og understøtte Gendan køb på dine enheder bruger PulseLog Apple StoreKit og RevenueCat. RevenueCat behandler anonyme App Store-købskvitteringer udelukkende til app-funktionalitet. Disse data knyttes aldrig til din identitet og bruges aldrig til reklamer eller sporing.",
             "Hvis du eksporterer en læge-PDF-rapport, CSV eller JSON-backup, sendes filen kun derhen, hvor du udtrykkeligt vælger det via iOS-delingsarket. Du kan slette alle registreringer når som helst i Indstillinger eller ved at slette appen."
           ]
         },
@@ -108,9 +109,10 @@
         },
         {
           "id": "purchases",
-          "title": "4. StoreKit 2-køb, eksporter og sletning",
+          "title": "4. StoreKit 2 & RevenueCat-køb, eksporter og sletning",
           "body": [
             "Køb af SubWard Pro (Livstid med Family Sharing eller Årligt abonnement med automatisk fornyelse) behandles udelukkende af Apple StoreKit 2. Årsabonnementer fornyes automatisk, medmindre de opsiges mindst 24 timer før fornyelsesdatoen i kontoindstillingerne for dit Apple ID.",
+            "For at bekræfte din SubWard Pro-adgang (Engangskøb eller Årlig) og understøtte Gendan køb på dine enheder bruger SubWard Apple StoreKit og RevenueCat. RevenueCat behandler anonyme App Store-købskvitteringer udelukkende til app-funktionalitet. Disse data knyttes aldrig til din identitet og bruges aldrig til reklamer eller sporing.",
             "CSV- og JSON-eksporter oprettes kun på enheden, når du selv sætter dem i gang. Du kan slette alle poster når som helst fra Indstillinger eller ved at slette appen."
           ]
         },
@@ -127,7 +129,7 @@
       "updated": "10. december 2026",
       "summary": [
         "Ingen hardwaretilladelser påkrævet",
-        "100 % procedurel lyd i RAM",
+        "25 lyde (6 DSP + 19 ægte optagelser) · 100 % offline",
         "Ingen reklamer, trackere eller pop-ups"
       ],
       "sections": [
@@ -144,14 +146,15 @@
           "title": "2. Nul hardware- eller sporingstilladelser",
           "body": [
             "StillHum beder om nul følsomme tilladelser til hardware eller personoplysninger — ingen adgang til Mikrofon, Kamera, Lokalitet, Kontakter, HealthKit eller Fotobibliotek.",
-            "Alle støjfarver (hvid, lyserød, brun og grøn) og baggrundslag syntetiseres matematisk i realtid i enhedens hukommelse ved hjælp af AVAudioEngine og AVAudioSourceNode, med almindelig iOS-baggrundslydafspilning, så lydlandskaber fortsætter med at spille med låst skærm."
+            "StillHum kombinerer 6 realtids-AVAudioSourceNode-DSP-generatorer med 19 indbyggede CC0/Public Domain-optagelser i appen. Ingen lyd streames fra internettet, og der foretages ingen netværkstjek under afspilning."
           ]
         },
         {
           "id": "purchases",
-          "title": "3. StoreKit 2-køb, sikkerhedskopier og sletning",
+          "title": "3. StoreKit 2 & RevenueCat-køb, sikkerhedskopier og sletning",
           "body": [
             "StillHum Pro (Livstid med Family Sharing eller Årligt abonnement med automatisk fornyelse) håndteres udelukkende af Apple StoreKit 2. Årsabonnementer fornyes automatisk, medmindre de opsiges mindst 24 timer før fornyelsen i kontoindstillingerne for dit Apple ID.",
+            "For at bekræfte din StillHum Pro-adgang (Engangskøb eller Årlig) og understøtte Gendan køb på dine enheder bruger StillHum Apple StoreKit og RevenueCat. RevenueCat behandler anonyme App Store-købskvitteringer udelukkende til app-funktionalitet. Disse data knyttes aldrig til din identitet og bruges aldrig til reklamer eller sporing.",
             "Valgfrie CSV-søvnlogs og JSON-sikkerhedskopier af miks oprettes lokalt via iOS-delingsarket. Slet miks eller historik når som helst i Indstillinger eller ved at afinstallere appen."
           ]
         },
@@ -237,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "Hjælp til procedurelle lydgeneratorer, flerlagsmiks, søvntimere, baggrundslyd og Pro.",
+      "intro": "Hjælp til 25 offline lyde (6 DSP + 19 optagelser), flerlagsmix, sleep-timer og StillHum Pro.",
       "groups": [
         {
-          "title": "Procedurel lyd og søvntimer",
+          "title": "Hybrid lydmotor og sleep-timer",
           "items": [
             {
               "q": "Hvorfor har StillHum ingen hørbare samlinger i loops?",
-              "a": "I stedet for at loope korte MP3-klip syntetiserer StillHum hvid, lyserød, brun og grøn støj samt blæser-, regn-, hav-, kabine- og hjerteslagslyd live i RAM."
+              "a": "StillHum kombinerer 6 realtids-DSP-generatorer med 19 studie-masterede feltoptagelser — uden loop-hak, reklamer eller netværk. StillHum kombinerer 6 realtids-AVAudioSourceNode-DSP-generatorer med 19 indbyggede CC0/Public Domain-optagelser i appen. Ingen lyd streames fra internettet, og der foretages ingen netværkstjek under afspilning."
             },
             {
               "q": "Fortsætter lyden med at spille, når jeg låser min iPhone?",

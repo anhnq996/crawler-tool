@@ -107,7 +107,8 @@
       "Finance": "Talous",
       "Money": "Raha",
       "Sleep": "Uni"
-    }
+    },
+    "seePricing": "Katso hinnasto"
   },
   "footer": {
     "tagline": "Rauhallisia, yksityisiä iOS-sovelluksia kertamaksulla. Ei mainoksia, ei tilejä, eivätkä tietosi koskaan poistu laitteeltasi.",
@@ -161,9 +162,9 @@
     },
     "stillhum": {
       "category": "Terveys",
-      "short": "Proseduraalinen valkoinen kohina ja uniäänet",
-      "tagline": "Syntetisoi saumattomia uniäänimaisemia paikallisesti reaaliajassa täysin ilman lupapyyntöjä.",
-      "description": "Sekoita proseduraalisesti tuotettua valkoista, vaaleanpunaista, ruskeaa ja vihreää kohinaa sekä sade-, valtameri- ja tuuletingeneraattoreita RAM-muistissa pehmeällä uniajastimen häivytyksellä."
+      "short": "Valkoinen kohina ja uniäänimikseri",
+      "tagline": "StillHum yhdistää 6 reaaliaikaista DSP-generaattoria ja 19 masteroitua kenttä-äänitystä — ei häiritseviä saumoja, ei mainoksia, 100 % offline.",
+      "description": "Avaa kaikki 25 ääntä, yhdistä jopa 6 kerrosta kanava-EQ:lla, Vauva- & Tinnitus-esiasetuksilla, varmuuskopiolla ja widgeteillä."
     }
   },
   "toolsMeta": {

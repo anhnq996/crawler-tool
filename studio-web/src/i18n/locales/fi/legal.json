@@ -15,9 +15,9 @@
     },
     "stillhum": {
       "category": "Terveys",
-      "short": "Proseduraalinen valkoinen kohina ja uniäänet",
-      "tagline": "Syntetisoi saumattomia uniäänimaisemia paikallisesti reaaliajassa täysin ilman lupapyyntöjä.",
-      "description": "Sekoita proseduraalisesti tuotettua valkoista, vaaleanpunaista, ruskeaa ja vihreää kohinaa sekä sade-, valtameri- ja tuuletingeneraattoreita RAM-muistissa pehmeällä uniajastimen häivytyksellä."
+      "short": "Valkoinen kohina ja uniäänimikseri",
+      "tagline": "StillHum yhdistää 6 reaaliaikaista DSP-generaattoria ja 19 masteroitua kenttä-äänitystä — ei häiritseviä saumoja, ei mainoksia, 100 % offline.",
+      "description": "Avaa kaikki 25 ääntä, yhdistä jopa 6 kerrosta kanava-EQ:lla, Vauva- & Tinnitus-esiasetuksilla, varmuuskopiolla ja widgeteillä."
     }
   },
   "privacy": {
@@ -54,9 +54,10 @@
         },
         {
           "id": "purchases",
-          "title": "4. StoreKit 2 -ostot, viennit ja poistaminen",
+          "title": "4. StoreKit 2 & RevenueCat -ostot, viennit ja poistaminen",
           "body": [
             "Sovelluksen sisäiset ostot (PulseLog Pro Elinikäinen Family Sharing -tuella tai automaattisesti uusiutuva Pro-vuositilaus) käsitellään yksinomaan Apple StoreKit 2:n kautta. Emme koskaan näe maksukorttisi tietoja. Vuositilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen kuluvan kauden päättymistä Apple ID -tiliasetuksissasi.",
+            "PulseLog Pro -oikeutesi (kertamaksu tai vuositilaus) vahvistamiseen ja Palauta ostot -toimintoon PulseLog käyttää Apple StoreKitiä ja RevenueCatia. RevenueCat käsittelee anonyymejä App Store -ostokuitteja yksinomaan sovelluksen toimintaa varten. Tietoja ei yhdistetä henkilöllisyyteesi eikä käytetä mainontaan tai seurantaan.",
             "Jos viet lääkärin PDF-raportin, CSV-tiedoston tai JSON-varmuuskopion, tiedosto siirtyy vain sinne, minne sen itse lähetät iOS:n jakoikkunan kautta. Voit poistaa kaikki merkinnät milloin tahansa Asetuksissa tai poistamalla sovelluksen."
           ]
         },
@@ -108,9 +109,10 @@
         },
         {
           "id": "purchases",
-          "title": "4. StoreKit 2 -ostot, viennit ja poistaminen",
+          "title": "4. StoreKit 2 & RevenueCat -ostot, viennit ja poistaminen",
           "body": [
             "SubWard Pro -ostot (Elinikäinen Family Sharing -tuella tai automaattisesti uusiutuva vuositilaus) käsitellään yksinomaan Apple StoreKit 2:n kautta. Vuositilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen uusimispäivää Apple ID -tiliasetuksissa.",
+            "SubWard Pro -oikeutesi (kertamaksu tai vuositilaus) vahvistamiseen ja Palauta ostot -toimintoon SubWard käyttää Apple StoreKitiä ja RevenueCatia. RevenueCat käsittelee anonyymejä App Store -ostokuitteja yksinomaan sovelluksen toimintaa varten. Tietoja ei yhdistetä henkilöllisyyteesi eikä käytetä mainontaan tai seurantaan.",
             "CSV- ja JSON-viennit luodaan laitteella vain silloin, kun käynnistät ne. Voit poistaa kaikki merkinnät milloin tahansa Asetuksista tai poistamalla sovelluksen."
           ]
         },
@@ -127,7 +129,7 @@
       "updated": "10. joulukuuta 2026",
       "summary": [
         "Laitteistolupia ei tarvita",
-        "100 % RAM-muistissa tuotettu ääni",
+        "25 ääntä (6 DSP + 19 aitoa äänitystä) · 100 % offline",
         "Ei mainoksia, seuraimia tai ponnahdusikkunoita"
       ],
       "sections": [
@@ -144,14 +146,15 @@
           "title": "2. Nolla laitteisto- tai seurantalupaa",
           "body": [
             "StillHum ei pyydä lainkaan arkaluonteisia laitteisto- tai henkilötietolupia — ei pääsyä mikrofoniin, kameraan, sijaintiin, yhteystietoihin, HealthKitiin tai kuvakirjastoon.",
-            "Kaikki kohinavärit (valkoinen, vaaleanpunainen, ruskea ja vihreä) sekä taustakerrokset syntetisoidaan matemaattisesti reaaliajassa laitteen muistissa AVAudioEnginen ja AVAudioSourceNoden avulla tavanomaisella iOS-taustaäänentoistolla, joten äänimaisemat jatkuvat näytön ollessa lukittuna."
+            "StillHum yhdistää 6 reaaliaikaista AVAudioSourceNode DSP-generaattoria ja 19 sovellukseen pakattua CC0/Public Domain -äänitystä. Ääntä ei suoratoisteta internetistä eikä verkkotarkistuksia tehdä toiston aikana."
           ]
         },
         {
           "id": "purchases",
-          "title": "3. StoreKit 2 -ostot, varmuuskopiot ja poistaminen",
+          "title": "3. StoreKit 2 & RevenueCat -ostot, varmuuskopiot ja poistaminen",
           "body": [
             "StillHum Pro (Elinikäinen Family Sharing -tuella tai automaattisesti uusiutuva vuositilaus) käsitellään yksinomaan Apple StoreKit 2:n kautta. Vuositilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen uusimista Apple ID -tiliasetuksissa.",
+            "StillHum Pro -oikeutesi (kertamaksu tai vuositilaus) vahvistamiseen ja Palauta ostot -toimintoon StillHum käyttää Apple StoreKitiä ja RevenueCatia. RevenueCat käsittelee anonyymejä App Store -ostokuitteja yksinomaan sovelluksen toimintaa varten. Tietoja ei yhdistetä henkilöllisyyteesi eikä käytetä mainontaan tai seurantaan.",
             "Valinnaiset CSV-unilokit ja JSON-miksausvarmuuskopiot luodaan paikallisesti iOS:n jakoikkunan kautta. Poista miksaukset tai historia milloin tahansa Asetuksissa tai poistamalla sovellus."
           ]
         },
@@ -237,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "Apua proseduraalisiin äänigeneraattoreihin, monikerrosmiksauksiin, uniajastimiin, taustaääneen ja Prohon.",
+      "intro": "Ohjeet 25 äänen hybridimoottoriin (6 DSP + 19 äänitettä), moniraitamikseihin, uniajastimeen ja StillHum Prohon.",
       "groups": [
         {
-          "title": "Proseduraalinen ääni ja uniajastin",
+          "title": "Hybridiäänimoottori ja uniajastin",
           "items": [
             {
               "q": "Miksi StillHumissa ei ole kuultavia silmukkasaumoja?",
-              "a": "Lyhyiden MP3-tiedostojen toistamisen sijaan StillHum syntetisoi valkoista, vaaleanpunaista, ruskeaa ja vihreää kohinaa sekä tuuletin-, sade-, valtameri-, matkustamo- ja sydämenlyöntiääniä reaaliajassa RAM-muistissa."
+              "a": "StillHum yhdistää 6 reaaliaikaista DSP-generaattoria ja 19 masteroitua kenttä-äänitystä — ei häiritseviä saumoja, ei mainoksia, 100 % offline. StillHum yhdistää 6 reaaliaikaista AVAudioSourceNode DSP-generaattoria ja 19 sovellukseen pakattua CC0/Public Domain -äänitystä. Ääntä ei suoratoisteta internetistä eikä verkkotarkistuksia tehdä toiston aikana."
             },
             {
               "q": "Jatkuuko äänen toisto, kun lukitsen iPhoneni?",

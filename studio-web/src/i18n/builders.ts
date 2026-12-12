@@ -111,18 +111,23 @@ export async function getLocalizedLanding(
           title: loc.pricing.title,
           intro: loc.pricing.intro,
           note: loc.pricing.note,
-          plans: base.pricing.plans.map((p, idx) => {
-            const locPlan = loc.pricing.plans[idx]
+          comparison:
+            'comparison' in loc.pricing && loc.pricing.comparison
+              ? loc.pricing.comparison
+              : base.pricing.comparison,
+          plans: loc.pricing.plans.map((locPlan, idx) => {
+            const fallback = base.pricing!.plans[idx]
             return {
-              ...p,
-              name: locPlan?.name ?? p.name,
-              price: locPlan?.price ?? p.price,
-              cadence: locPlan?.cadence ?? p.cadence,
-              description: locPlan?.description ?? p.description,
-              featuresLabel: locPlan?.featuresLabel || undefined,
-              tag: locPlan?.tag || undefined,
-              ctaNote: locPlan?.ctaNote || undefined,
-              features: locPlan?.features ?? p.features,
+              ...fallback,
+              name: locPlan.name,
+              price: locPlan.price,
+              cadence: locPlan.cadence,
+              description: locPlan.description,
+              featuresLabel: locPlan.featuresLabel || undefined,
+              tag: locPlan.tag || undefined,
+              ctaNote: locPlan.ctaNote || undefined,
+              features: locPlan.features,
+              highlight: fallback ? fallback.highlight : idx === loc.pricing.plans.length - 1,
             }
           }),
         }

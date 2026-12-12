@@ -84,7 +84,7 @@
         },
         {
           "eyebrow": "系统集成",
-          "tag": "",
+          "tag": "Pro",
           "title": "Apple 健康双向同步",
           "body": "可按需与「Apple 健康」同步读写血压与心率数据，让来自其他设备和应用的读数汇聚一处。",
           "points": [
@@ -127,44 +127,107 @@
       ]
     },
     "pricing": {
-      "eyebrow": "价格方案",
-      "title": "免费上手，一次买断升级 Pro",
-      "intro": "没有订阅制，没有悄然续费的试用陷阱，任何版本都绝无广告。",
-      "note": "Pro 为一次性 App 内购买，支持「家人共享」，并包含未来所有功能更新。",
+      "eyebrow": "Pricing",
+      "title": "Transparent pricing. Free forever or Pro.",
+      "intro": "Start with unlimited manual logging and 30-day charts at $0. Unlock Doctor PDFs, unlimited OCR, Apple Health sync & Family Profiles annually ($6.99/yr) or once forever ($12.99).",
+      "note": "PulseLog Pro Lifetime ($12.99) includes Apple Family Sharing. Annual Pro ($6.99/yr) is also available and cancels anytime in Apple Account Settings.",
       "plans": [
         {
-          "name": "免费版",
+          "name": "免费",
           "price": "$0",
-          "cadence": "永久免费",
-          "description": "满足您每日稳定记录血压所需的全部基础功能。",
+          "cadence": "forever",
+          "description": "Everything you need to keep a calm, ad-free daily BP log.",
           "featuresLabel": "",
           "tag": "",
-          "ctaNote": "下载后即可立即开始记录。",
+          "ctaNote": "Open and start logging immediately.",
           "features": [
-            "无限次手动记录血压读数",
-            "「今日」视图与 30 天趋势图表",
-            "Apple 健康数据同步",
-            "面容 ID 隐私锁定",
-            "无广告，无需账号"
+            "Unlimited manual readings",
+            "AHA/ACC classification & 30-day charts",
+            "Home & Lock Screen Widgets",
+            "1 complimentary BP Monitor Camera OCR scan",
+            "30-day CSV export · zero ads, zero account"
           ]
         },
         {
-          "name": "Pro 版",
-          "price": "$12.99",
-          "cadence": "一次性买断，终身使用",
-          "description": "更快的录入体验与面向复诊的完整报告功能。",
-          "featuresLabel": "包含免费版全部功能，外加：",
-          "tag": "终身版",
-          "ctaNote": "下载应用后，可在应用内随时解锁 Pro 版。",
+          "name": "年度 Pro",
+          "price": "$6.99",
+          "cadence": "每年",
+          "description": "All Pro tools billed annually — cancel anytime.",
+          "featuresLabel": "Everything in Free, plus:",
+          "tag": "",
+          "ctaNote": "Auto-renews annually · cancel anytime in Apple Account Settings.",
           "features": [
-            "拍照扫描血压计屏幕",
-            "生成医生可用的 PDF 报告",
-            "早晚血压对比趋势分析",
-            "家庭成员多档案管理",
-            "完整历史记录与 CSV 导出"
+            "Printable multi-page Doctor PDF reports",
+            "Unlimited BP Monitor Camera OCR scanning",
+            "Two-way Apple Health sync",
+            "Multi-Profile tracking (Self, Mom, Dad)",
+            "Full history & JSON Backup / Restore"
+          ]
+        },
+        {
+          "name": "终身 Pro",
+          "price": "$12.99",
+          "cadence": "one time, lifetime",
+          "description": "Pay once and keep every Pro feature permanently.",
+          "featuresLabel": "Everything in Annual Pro, forever:",
+          "tag": "超值首选",
+          "ctaNote": "Pay once. Family Sharing included on iOS.",
+          "features": [
+            "One-time payment — zero recurring charges",
+            "Apple Family Sharing included (up to 6 members)",
+            "Doctor PDF reports & unlimited Camera OCR",
+            "Apple Health sync & Multi-Profile support",
+            "Full unlimited history & portable JSON backup"
           ]
         }
-      ]
+      ],
+      "comparison": {
+        "title": "Free vs. PulseLog Pro",
+        "freeLabel": "免费",
+        "proLabel": "Pro",
+        "rows": [
+          {
+            "feature": "Unlimited manual logging",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "AHA/ACC classification & 30-day trends",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Home & Lock Screen Widgets",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "BP Monitor Camera OCR scans",
+            "free": "1 scan",
+            "pro": "Unlimited"
+          },
+          {
+            "feature": "Printable Doctor PDF Report",
+            "free": "—",
+            "pro": "✓"
+          },
+          {
+            "feature": "Apple Health two-way sync",
+            "free": "—",
+            "pro": "✓"
+          },
+          {
+            "feature": "Multi-Profile (Self, Mom, Dad)",
+            "free": "1 profile",
+            "pro": "Unlimited"
+          },
+          {
+            "feature": "Full history & JSON Backup / Restore",
+            "free": "30 days",
+            "pro": "✓"
+          }
+        ]
+      }
     },
     "compare": {
       "eyebrow": "横向对比",
@@ -205,7 +268,7 @@
         {
           "label": "价格",
           "cells": [
-            "免费，或 $12.99 一次性买断",
+            "$0 · $6.99/yr · $12.99 Lifetime",
             "每月 $3–10 订阅费"
           ]
         }
@@ -376,44 +439,107 @@
       ]
     },
     "pricing": {
-      "eyebrow": "价格方案",
-      "title": "一款本身不再收您订阅费的订阅追踪器",
-      "intro": "免费版即可追踪多达 5 项活跃订阅。需要无限记录时，只需一次性买断即可。",
-      "note": "举例而言：及时取消四项每月 $5 的闲置试用，一年就能省下 $240——远远超过一次性 $14.99 的 Pro 解锁费用。",
+      "eyebrow": "Pricing",
+      "title": "A subscription tracker that is not another subscription",
+      "intro": "Start at $0 with up to 5 active items. Upgrade with Annual Pro ($10.00/yr) or own Lifetime Pro forever ($14.99).",
+      "note": "Example: canceling four unused $5/month trials saves $240/year — far more than the one-time $14.99 Pro unlock.",
       "plans": [
         {
-          "name": "免费版",
+          "name": "免费",
           "price": "$0",
-          "cadence": "永久免费",
-          "description": "足以帮您盯紧正在使用的免费试用和核心账单。",
+          "cadence": "forever",
+          "description": "Enough to catch your active free trials and core bills.",
           "featuresLabel": "",
           "tag": "",
-          "ctaNote": "无广告、无需绑定银行、无需注册账号。",
+          "ctaNote": "No ads, no bank login, no account needed.",
           "features": [
-            "最多 5 项活跃订阅或免费试用",
-            "已取消项目不占用这 5 个名额",
-            "完整三阶段试用提醒（3 天、24 小时、2 小时）",
-            "全部经核验的一键取消指南",
-            "支持 30+ 种货币与 CSV 导出"
+            "Up to 5 active subscriptions or trials (unlimited canceled history)",
+            "Full 3-stage Free-Trial Radar alerts (3d, 24h, 2h)",
+            "60+ service catalog & Honest 1-Tap Cancel Guides",
+            "30+ currencies, Billing Calendar & PDF/Excel/CSV export",
+            "1 complimentary Smart Scan OCR · zero bank logins"
           ]
         },
         {
-          "name": "Pro 版",
-          "price": "$14.99",
-          "cadence": "一次性买断，终身使用",
-          "description": "适合希望无限制追踪所有服务、账单和币种的用户。",
-          "featuresLabel": "包含免费版全部功能，外加：",
-          "tag": "终身版",
-          "ctaNote": "若您更习惯按年付费，也可选择 $10.00/年。终身版支持「家人共享」。",
+          "name": "年度 Pro",
+          "price": "$10.00",
+          "cadence": "每年",
+          "description": "Every Pro feature billed annually — cancel anytime.",
+          "featuresLabel": "Everything in Free, plus:",
+          "tag": "",
+          "ctaNote": "Auto-renews annually · cancel anytime in Apple Account Settings.",
           "features": [
-            "无限数量订阅与免费试用",
-            "无限次本地账单与截图识别",
-            "主屏幕与锁定屏幕倒计时小组件",
-            "完整分类统计与省钱洞察",
-            "JSON 备份与恢复"
+            "Unlimited active subscriptions & free trials",
+            "Unlimited Smart Scan OCR & bulk screenshot import",
+            "Live Home & Lock Screen countdown widgets",
+            "Spending Insights & 12-month forecast charts",
+            "Custom multi-stage reminders & JSON backup"
+          ]
+        },
+        {
+          "name": "终身 Pro",
+          "price": "$14.99",
+          "cadence": "one time, lifetime",
+          "description": "For tracking every service, receipt, and currency without limits.",
+          "featuresLabel": "Everything in Annual Pro, forever:",
+          "tag": "超值首选",
+          "ctaNote": "One-time purchase · Family Sharing included.",
+          "features": [
+            "Pay once — no recurring billing ever",
+            "Apple Family Sharing included",
+            "Unlimited items, Smart Scan OCR & bulk import",
+            "Live Home & Lock Screen Widgets + 12-Month Forecast",
+            "Custom reminders (up to 5/sub) & JSON Backup/Restore"
           ]
         }
-      ]
+      ],
+      "comparison": {
+        "title": "Free vs. SubWard Pro",
+        "freeLabel": "免费",
+        "proLabel": "Pro",
+        "rows": [
+          {
+            "feature": "Active subscriptions & trials",
+            "free": "5",
+            "pro": "Unlimited"
+          },
+          {
+            "feature": "Deadline-aware Trial Radar",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Smart Scan Vision OCR",
+            "free": "1 scan",
+            "pro": "Unlimited"
+          },
+          {
+            "feature": "Home & Lock Screen Widgets",
+            "free": "Preview",
+            "pro": "Live"
+          },
+          {
+            "feature": "Category Charts & 12-Mo Forecast",
+            "free": "—",
+            "pro": "✓"
+          },
+          {
+            "feature": "Custom multi-stage reminders",
+            "free": "1/sub",
+            "pro": "Up to 5"
+          },
+          {
+            "feature": "PDF, Excel & CSV Export",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "JSON Backup & Restore",
+            "free": "—",
+            "pro": "✓"
+          }
+        ]
+      }
     },
     "compare": {
       "eyebrow": "横向对比",
@@ -454,7 +580,7 @@
         {
           "label": "价格",
           "cells": [
-            "免费，或 $14.99 一次性买断",
+            "$0 · $10.00/yr · $14.99 Lifetime",
             "按月订阅收费"
           ]
         }
@@ -504,7 +630,7 @@
       "trust": [
         "25 offline sounds",
         "9 core sounds at $0",
-        "Lifetime Pro $14.99"
+        "Annual $8.99/yr · Lifetime $14.99"
       ]
     },
     "pain": {
@@ -623,11 +749,11 @@
     "pricing": {
       "eyebrow": "Pricing",
       "title": "Calm sleep without a $70/year subscription",
-      "intro": "Start with 9 core sounds and smooth sleep timers at $0. Unlock everything once for $14.99.",
-      "note": "StillHum Pro Lifetime is a single in-app purchase with Family Sharing. Every sound works 100% offline forever.",
+      "intro": "Start with 9 core offline sounds and sleep timers at $0. Try Pro free for 7 days ($8.99/yr) or unlock Lifetime once for $14.99.",
+      "note": "StillHum Pro Lifetime ($14.99) includes Family Sharing. Annual Pro ($8.99/yr) starts with a 7-day free trial and can be canceled anytime.",
       "plans": [
         {
-          "name": "Starter",
+          "name": "免费",
           "price": "$0",
           "cadence": "forever",
           "description": "Everything you need for calm, ad-free nightly sleep.",
@@ -635,30 +761,93 @@
           "tag": "",
           "ctaNote": "Open and press play — no sign-up required.",
           "features": [
-            "9 core sounds (White, Pink, Brown, Rain, Fan & more)",
-            "15-second live previews of all Pro sounds",
+            "9 core sounds (White, Pink, Brown, Green, Rain, Ocean & more)",
+            "15-second live previews of all 16 Pro sounds",
             "4 built-in presets & smooth fade-in/fade-out sleep timer",
             "100% offline background audio playback",
-            "Zero ads, zero accounts, zero tracking"
+            "Zero ads, zero hardware permissions, zero tracking"
           ]
         },
         {
-          "name": "StillHum Pro",
+          "name": "年度 Pro",
+          "price": "$8.99",
+          "cadence": "每年",
+          "description": "7 days free, then $8.99/year — cancel anytime.",
+          "featuresLabel": "Everything in Free, plus:",
+          "tag": "7 天免费试用",
+          "ctaNote": "Includes 7-day free trial · cancel anytime in Apple Account Settings.",
+          "features": [
+            "All 25 offline sounds (6 pure DSP + 19 CC0 stereo recordings)",
+            "Mix up to 6 simultaneous sound channels",
+            "Per-channel 3-band RBJ Biquad EQ & 5 EQ presets",
+            "All 12 presets (Baby Nursery & Tinnitus) + unlimited custom mixes",
+            "JSON/CSV backup & Home/Lock Screen Widgets"
+          ]
+        },
+        {
+          "name": "终身 Pro",
           "price": "$14.99",
           "cadence": "one time, lifetime",
           "description": "The complete 25-sound offline studio you own for good.",
-          "featuresLabel": "Everything in Starter, plus:",
-          "tag": "Lifetime",
-          "ctaNote": "Or $8.99/year (with 7-day free trial). Family Sharing included on Lifetime.",
+          "featuresLabel": "Everything in Annual Pro, forever:",
+          "tag": "超值首选",
+          "ctaNote": "One-time purchase with Family Sharing included.",
           "features": [
-            "All 25 sounds (6 pure DSP + 19 CC0 field recordings)",
-            "Mix up to 6 simultaneous channels",
-            "Per-channel 3-band RBJ Biquad Tone EQ",
-            "All 12 presets (Baby Nursery & Tinnitus Relief) & unlimited mixes",
-            "JSON/CSV backup & Home/Lock Screen Widgets"
+            "Pay once — zero recurring subscriptions ever",
+            "Apple Family Sharing included (up to 6 family members)",
+            "All 25 offline sounds bundled right inside the app",
+            "6-layer mixer, 3-band EQ & unlimited saved mixes",
+            "Portable JSON/CSV backup & Home/Lock Screen Widgets"
           ]
         }
-      ]
+      ],
+      "comparison": {
+        "title": "Free vs. StillHum Pro",
+        "freeLabel": "免费",
+        "proLabel": "Pro",
+        "rows": [
+          {
+            "feature": "Zero Ads & 100% Offline",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Full Smooth Fade Sleep Timer",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Sound Library",
+            "free": "9 sounds",
+            "pro": "All 25"
+          },
+          {
+            "feature": "15s Live Preview for Pro Sounds",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Simultaneous Mixed Layers",
+            "free": "1 layer",
+            "pro": "Up to 6"
+          },
+          {
+            "feature": "3-Band Biquad EQ & 5 EQ Presets",
+            "free": "—",
+            "pro": "✓"
+          },
+          {
+            "feature": "All Presets, Custom Mixes & Backup",
+            "free": "4 presets",
+            "pro": "Unlimited"
+          },
+          {
+            "feature": "Home & Lock Screen Widgets",
+            "free": "—",
+            "pro": "✓"
+          }
+        ]
+      }
     },
     "compare": {
       "eyebrow": "Compare",
@@ -699,7 +888,7 @@
         {
           "label": "Price",
           "cells": [
-            "$0 starter, $14.99 once ($8.99/yr)",
+            "$0 · $8.99/yr · $14.99 Lifetime",
             "$40–$70 per year"
           ]
         }

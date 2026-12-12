@@ -88,12 +88,15 @@ export default async function PressPage({ params }: { params: Promise<{ locale: 
                     <td className="p-5">
                       <Link href={a.href} className="flex items-center gap-3 font-semibold text-ink hover:underline">
                         <AppIcon app={a} size={36} />
-                        {a.name}
+                        {a.appStoreTitle ?? a.name}
                       </Link>
                     </td>
                     <td className="p-5 text-ink-soft">{a.category}</td>
                     <td className="p-5 text-ink-soft">{ui.common.iosMinVersion}</td>
-                    <td className="p-5 font-medium text-ink">{interpolate(ui.common.freePlusLifetime, { price: a.price })}</td>
+                    <td className="p-5 font-medium text-ink">
+                      {interpolate(ui.common.freePlusLifetime, { price: a.price })}
+                      {a.annualPrice ? ` · ${a.annualPrice}` : ''}
+                    </td>
                     <td className="p-5 text-ink-soft">{a.short}</td>
                   </tr>
                 ))}

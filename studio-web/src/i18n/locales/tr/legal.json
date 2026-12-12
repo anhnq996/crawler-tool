@@ -15,9 +15,9 @@
     },
     "stillhum": {
       "category": "Sağlık",
-      "short": "Prosedürel beyaz gürültü ve uyku sesleri",
-      "tagline": "Hiçbir izin gerektirmeden, gerçek zamanlı olarak cihazda kesintisiz uyku ses ortamları sentezleyin.",
-      "description": "RAM içinde prosedürel beyaz, pembe, kahverengi ve yeşil gürültüyü yağmur, okyanus ve fan üreteçleriyle harmanlayın; yumuşak kısılan uyku zamanlayıcıları kullanın."
+      "short": "Beyaz gürültü ve uyku ses mikseri",
+      "tagline": "StillHum, 6 gerçek zamanlı DSP üretecini stüdyo kalitesinde 19 saha kaydıyla birleştirir — kesintisiz döngü, reklamsız ve %100 çevrimdışı.",
+      "description": "25 sesin tamamını açın, kanal EQ'lu 6 katmana kadar karıştırın, Bebek ve Tinnitus ön ayarları, yedekleme ve Araç Takımlarını kullanın."
     }
   },
   "privacy": {
@@ -54,9 +54,10 @@
         },
         {
           "id": "purchases",
-          "title": "4. StoreKit 2 satın alımları, dışa aktarım ve silme",
+          "title": "4. StoreKit 2 & RevenueCat satın alımları, dışa aktarım ve silme",
           "body": [
             "Uygulama içi satın alımlar (Family Sharing destekli PulseLog Pro Ömür Boyu veya otomatik yenilenen Yıllık Pro aboneliği) yalnızca Apple StoreKit 2 tarafından işlenir. Ödeme kartı bilgilerinizi asla görmeyiz. Yıllık abonelikler, Apple ID Hesap Ayarlarınızda mevcut dönemin bitiminden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir.",
+            "PulseLog Pro hakkınızı (Tek Seferlik Ömür Boyu veya Yıllık) doğrulamak ve cihazlarınız arasında Satın Alımları Geri Yükleme özelliğini desteklemek için PulseLog, Apple StoreKit ve RevenueCat kullanır. RevenueCat, anonim App Store satın alma makbuzlarını (Satın Alma Geçmişi) yalnızca Uygulama İşlevselliği için işler. Bu veriler kişisel kimliğinizle ilişkilendirilmez ve asla reklam veya uygulamalar arası izleme için kullanılmaz.",
             "Bir Doktor PDF raporu, CSV veya JSON yedeği dışa aktarırsanız, dosya yalnızca iOS Paylaşım Sayfası aracılığıyla açıkça gönderdiğiniz yere gider. Tüm kayıtları istediğiniz zaman Ayarlar'dan veya uygulamayı silerek kaldırabilirsiniz."
           ]
         },
@@ -108,9 +109,10 @@
         },
         {
           "id": "purchases",
-          "title": "4. StoreKit 2 satın alımları, dışa aktarım ve silme",
+          "title": "4. StoreKit 2 & RevenueCat satın alımları, dışa aktarım ve silme",
           "body": [
             "SubWard Pro satın alımları (Family Sharing destekli Ömür Boyu veya otomatik yenilenen Yıllık abonelik) yalnızca Apple StoreKit 2 tarafından işlenir. Yıllık planlar, Apple ID Hesap Ayarları'nda yenileme tarihinden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir.",
+            "SubWard Pro hakkınızı (Tek Seferlik Ömür Boyu veya Yıllık) doğrulamak ve cihazlarınız arasında Satın Alımları Geri Yükleme özelliğini desteklemek için SubWard, Apple StoreKit ve RevenueCat kullanır. RevenueCat, anonim App Store satın alma makbuzlarını (Satın Alma Geçmişi) yalnızca Uygulama İşlevselliği için işler. Bu veriler kişisel kimliğinizle ilişkilendirilmez ve asla reklam veya uygulamalar arası izleme için kullanılmaz.",
             "CSV ve JSON dışa aktarımları yalnızca siz tetiklediğinizde cihaz üzerinde oluşturulur. Tüm kayıtları istediğiniz zaman Ayarlar'dan veya uygulamayı silerek kaldırabilirsiniz."
           ]
         },
@@ -127,7 +129,7 @@
       "updated": "10 Aralık 2026",
       "summary": [
         "Hiçbir donanım izni gerekmez",
-        "%100 RAM içinde prosedürel ses",
+        "25 ses (6 DSP + 19 gerçek kayıt) · %100 çevrimdışı",
         "Sıfır reklam, izleyici veya açılır pencere"
       ],
       "sections": [
@@ -144,14 +146,15 @@
           "title": "2. Sıfır donanım veya izleme izni",
           "body": [
             "StillHum hiçbir hassas donanım veya kişisel veri izni istemez — Mikrofon, Kamera, Konum, Kişiler, HealthKit veya Fotoğraf Arşivi erişimi yoktur.",
-            "Tüm gürültü renkleri (White, Pink, Brown, Green) ve ortam katmanları, ekranınız kilitliyken ses ortamlarının çalmaya devam etmesi için standart iOS arka plan ses oynatmasıyla birlikte AVAudioEngine ve AVAudioSourceNode kullanılarak cihaz belleği içinde gerçek zamanlı olarak matematiksel biçimde sentezlenir."
+            "StillHum, 6 gerçek zamanlı AVAudioSourceNode DSP üretecini uygulama içine yerleştirilmiş 19 CC0/Kamu Malı saha kaydıyla birleştirir. İnternetten ses akışı yapılmaz ve oynatma için ağ kontrolü yapılmaz."
           ]
         },
         {
           "id": "purchases",
-          "title": "3. StoreKit 2 satın alımları, yedekler ve silme",
+          "title": "3. StoreKit 2 & RevenueCat satın alımları, yedekler ve silme",
           "body": [
             "StillHum Pro (Family Sharing destekli Ömür Boyu veya otomatik yenilenen Yıllık abonelik) yalnızca Apple StoreKit 2 tarafından yürütülür. Yıllık planlar, Apple ID Hesap Ayarları'nda yenilemeden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir.",
+            "StillHum Pro hakkınızı (Tek Seferlik Ömür Boyu veya Yıllık) doğrulamak ve cihazlarınız arasında Satın Alımları Geri Yükleme özelliğini desteklemek için StillHum, Apple StoreKit ve RevenueCat kullanır. RevenueCat, anonim App Store satın alma makbuzlarını (Satın Alma Geçmişi) yalnızca Uygulama İşlevselliği için işler. Bu veriler kişisel kimliğinizle ilişkilendirilmez ve asla reklam veya uygulamalar arası izleme için kullanılmaz.",
             "İsteğe bağlı CSV uyku günlükleri ve JSON karışım yedekleri iOS Paylaşım Sayfası aracılığıyla yerel olarak oluşturulur. Karışımları veya geçmişi istediğiniz zaman Ayarlar içinden veya uygulamayı kaldırarak silebilirsiniz."
           ]
         },
@@ -237,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "Prosedürel ses üreteçleri, çok katmanlı karışımlar, uyku zamanlayıcıları, arka plan sesi ve Pro konusunda yardım.",
+      "intro": "25 sesli hibrit ses motoru (6 DSP + 19 kayıt), çok katmanlı miksler, uyku zamanlayıcısı ve StillHum Pro hakkında yardım.",
       "groups": [
         {
-          "title": "Prosedürel Ses ve Uyku Zamanlayıcısı",
+          "title": "Hibrit Ses Motoru ve Zamanlayıcı",
           "items": [
             {
               "q": "StillHum'da neden hiç duyulabilir döngü eki yok?",
-              "a": "Kısa MP3 kliplerini döngüye almak yerine StillHum; White, Pink, Brown, Green gürültü ile Fan, Yağmur, Okyanus, Kabin ve Kalp Atışı seslerini canlı olarak RAM'de sentezler."
+              "a": "StillHum, 6 gerçek zamanlı DSP üretecini stüdyo kalitesinde 19 saha kaydıyla birleştirir — kesintisiz döngü, reklamsız ve %100 çevrimdışı. StillHum, 6 gerçek zamanlı AVAudioSourceNode DSP üretecini uygulama içine yerleştirilmiş 19 CC0/Kamu Malı saha kaydıyla birleştirir. İnternetten ses akışı yapılmaz ve oynatma için ağ kontrolü yapılmaz."
             },
             {
               "q": "iPhone'umu kilitlediğimde ses çalmaya devam edecek mi?",

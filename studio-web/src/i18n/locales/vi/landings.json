@@ -1,15 +1,15 @@
 {
   "pulselog": {
     "seo": {
-      "title": "Nhật ký & Theo dõi Huyết áp cho iPhone | PulseLog",
+      "title": "PulseLog: Nhật ký & Theo dõi Huyết áp",
       "description": "PulseLog là ứng dụng theo dõi huyết áp riêng tư cho iPhone. Ghi chỉ số trong vài giây, quét máy đo vòng bít và xuất PDF gửi bác sĩ. Không quảng cáo, không tài khoản, trả phí một lần."
     },
     "hero": {
-      "title": "Nhật ký & Theo dõi Huyết áp cho iPhone",
-      "subtitle": "Ghi chỉ số trong vài giây, quét màn hình máy đo và xuất PDF chuẩn phòng khám gửi bác sĩ. Không quảng cáo, không tài khoản.",
+      "title": "PulseLog: Nhật ký & Theo dõi Huyết áp cho iPhone",
+      "subtitle": "Ghi chỉ số trong vài giây, phân loại chuẩn ACC/AHA, quét máy đo vòng bít trên thiết bị và xuất PDF chuẩn phòng khám. Không quảng cáo, không tài khoản.",
       "trust": [
-        "Tải về miễn phí",
-        "Pro chỉ $12.99 một lần",
+        "Ghi thủ công miễn phí không giới hạn",
+        "Gói năm $6.99/năm · Trọn đời $12.99",
         "Dữ liệu lưu trên iPhone"
       ]
     },
@@ -25,7 +25,7 @@
         },
         {
           "pain": "Các ứng dụng miễn phí che lấp chỉ số của bạn dưới banner quảng cáo và lời mời nâng cấp liên tục.",
-          "fix": "Không bao giờ có quảng cáo. Ghi chép cơ bản miễn phí, còn Pro chỉ mua một lần $12.99 và dùng mãi mãi."
+          "fix": "Không bao giờ có quảng cáo. Ghi chép cơ bản miễn phí mãi mãi, hoặc mở khóa Pro giá $6.99/năm hay mua đứt $12.99."
         },
         {
           "pain": "Nhiều ứng dụng bắt bạn đăng ký tài khoản và tải dữ liệu sức khỏe lên máy chủ của họ.",
@@ -44,9 +44,9 @@
           "title": "Quét màn hình máy đo",
           "body": "Hướng camera vào màn hình máy đo vòng bít. PulseLog đọc chỉ số tâm thu, tâm trương và nhịp tim trong khoảng một giây, rồi để bạn xác nhận trước khi lưu.",
           "points": [
-            "Tương thích với hầu hết máy đo điện tử",
-            "Xử lý trên thiết bị, không bao giờ giữ lại ảnh",
-            "Nhập thủ công luôn sẵn sàng chỉ với một chạm"
+            "Tặng miễn phí 1 lượt quét OCR khi mới cài",
+            "Quét không giới hạn với bản Pro",
+            "Xử lý trên thiết bị, không giữ ảnh"
           ]
         },
         {
@@ -84,13 +84,13 @@
         },
         {
           "eyebrow": "Tích hợp",
-          "tag": "",
+          "tag": "Pro",
           "title": "Đồng bộ Apple Health",
           "body": "Tùy chọn đọc và ghi huyết áp cùng nhịp tim với Apple Health, giúp chỉ số từ các ứng dụng và thiết bị khác quy tụ về một nơi.",
           "points": [
-            "Mặc định tắt cho đến khi bạn bật",
-            "Chọn chính xác dữ liệu muốn chia sẻ",
-            "Miễn phí cho tất cả mọi người"
+            "Widget Màn hình chính & Khóa miễn phí ($0)",
+            "Đồng bộ Apple Health hai chiều tùy chọn ở bản Pro",
+            "Hỗ trợ 23 ngôn ngữ, không cần tài khoản"
           ]
         }
       ]
@@ -128,43 +128,106 @@
     },
     "pricing": {
       "eyebrow": "Bảng giá",
-      "title": "Miễn phí để bắt đầu. Trả một lần cho bản Pro.",
-      "intro": "Không gói thuê bao, không dùng thử âm thầm gia hạn, không quảng cáo ở cả hai phiên bản.",
-      "note": "Pro là giao dịch mua trong ứng dụng một lần có Family Sharing. Mọi bản cập nhật tương lai đều đã bao gồm.",
+      "title": "Giá minh bạch. Dùng miễn phí hoặc chọn Pro.",
+      "intro": "Bắt đầu với ghi chỉ số thủ công không giới hạn & biểu đồ 30 ngày miễn phí ($0). Mở khóa PDF gửi bác sĩ, quét OCR không giới hạn, Apple Health & Hồ sơ gia đình theo năm ($6.99/năm) hoặc mua đứt một lần ($12.99).",
+      "note": "PulseLog Pro Trọn đời ($12.99) hỗ trợ Family Sharing. Gói Pro Hằng năm ($6.99/năm) có thể hủy bất cứ lúc nào trong Cài đặt tài khoản Apple.",
       "plans": [
         {
           "name": "Miễn phí",
           "price": "$0",
           "cadence": "mãi mãi",
-          "description": "Đầy đủ những gì bạn cần để duy trì nhật ký đo hằng ngày tin cậy.",
+          "description": "Đầy đủ những gì bạn cần để ghi nhật ký huyết áp hằng ngày không quảng cáo.",
           "featuresLabel": "",
           "tag": "",
           "ctaNote": "Tải về và bắt đầu ghi chỉ số ngay lập tức.",
           "features": [
             "Ghi chỉ số thủ công không giới hạn",
-            "Màn hình Hôm nay và biểu đồ 30 ngày",
-            "Đồng bộ Apple Health",
-            "Khóa Face ID",
-            "Không quảng cáo, không tài khoản"
+            "Phân loại ACC/AHA & biểu đồ xu hướng 30 ngày",
+            "Widget Màn hình chính & Màn hình khóa",
+            "Tặng kèm 1 lượt quét camera màn hình máy đo OCR",
+            "Xuất CSV 30 ngày · không quảng cáo, không tài khoản"
           ]
         },
         {
-          "name": "Pro",
+          "name": "Pro Hằng năm",
+          "price": "$6.99",
+          "cadence": "mỗi năm",
+          "description": "Toàn bộ tính năng Pro theo chu kỳ năm — hủy bất cứ lúc nào.",
+          "featuresLabel": "Mọi tính năng bản Miễn phí, cộng thêm:",
+          "tag": "",
+          "ctaNote": "Tự động gia hạn hằng năm · hủy bất kỳ lúc nào trong Apple ID.",
+          "features": [
+            "Xuất báo cáo PDF đa trang gửi bác sĩ",
+            "Quét camera màn hình máy đo OCR không giới hạn",
+            "Đồng bộ hai chiều Apple Health",
+            "Nhiều hồ sơ gia đình (Tôi, Mẹ, Bố)",
+            "Toàn bộ lịch sử & sao lưu/khôi phục JSON"
+          ]
+        },
+        {
+          "name": "Pro Trọn đời",
           "price": "$12.99",
           "cadence": "một lần, trọn đời",
-          "description": "Ghi chép nhanh hơn và xuất báo cáo gọn gàng cho buổi khám.",
-          "featuresLabel": "Mọi tính năng bản Miễn phí, cộng thêm:",
-          "tag": "Trọn đời",
-          "ctaNote": "Mở khóa Pro ngay trong ứng dụng sau khi tải về.",
+          "description": "Thanh toán một lần và giữ mọi tính năng Pro mãi mãi.",
+          "featuresLabel": "Mọi tính năng Pro Hằng năm, sở hữu vĩnh viễn:",
+          "tag": "Giá trị nhất",
+          "ctaNote": "Trả phí 1 lần · hỗ trợ Family Sharing trên iOS.",
           "features": [
-            "Quét màn hình máy đo vòng bít",
-            "Báo cáo PDF sẵn sàng gửi bác sĩ",
-            "Xu hướng buổi sáng và buổi tối",
-            "Hồ sơ cho thành viên gia đình",
-            "Toàn bộ lịch sử và xuất CSV"
+            "Thanh toán một lần — không phát sinh phí định kỳ",
+            "Hỗ trợ Apple Family Sharing cho tối đa 6 người thân",
+            "Báo cáo PDF bác sĩ & Camera OCR không giới hạn",
+            "Đồng bộ Apple Health & Hồ sơ gia đình",
+            "Lịch sử không giới hạn & sao lưu JSON di động"
           ]
         }
-      ]
+      ],
+      "comparison": {
+        "title": "Miễn phí vs. PulseLog Pro",
+        "freeLabel": "Miễn phí",
+        "proLabel": "Pro",
+        "rows": [
+          {
+            "feature": "Ghi chỉ số thủ công không giới hạn",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Phân loại AHA/ACC & xu hướng 30 ngày",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Widget Màn hình chính & Màn hình khóa",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Quét Camera OCR màn hình máy đo",
+            "free": "1 lượt",
+            "pro": "Không giới hạn"
+          },
+          {
+            "feature": "Xuất báo cáo PDF cho bác sĩ",
+            "free": "—",
+            "pro": "✓"
+          },
+          {
+            "feature": "Đồng bộ hai chiều Apple Health",
+            "free": "—",
+            "pro": "✓"
+          },
+          {
+            "feature": "Nhiều hồ sơ (Tôi, Mẹ, Bố)",
+            "free": "1 hồ sơ",
+            "pro": "Không giới hạn"
+          },
+          {
+            "feature": "Toàn bộ lịch sử & Sao lưu / Khôi phục JSON",
+            "free": "30 ngày",
+            "pro": "✓"
+          }
+        ]
+      }
     },
     "compare": {
       "eyebrow": "So sánh",
@@ -205,7 +268,7 @@
         {
           "label": "Giá",
           "cells": [
-            "Miễn phí, hoặc $12.99 một lần",
+            "$0 miễn phí, $6.99/năm hoặc $12.99 trọn đời",
             "$3–10 mỗi tháng"
           ]
         }
@@ -221,7 +284,7 @@
         },
         {
           "q": "PulseLog có miễn phí không?",
-          "a": "Có. Ghi chỉ số thủ công, biểu đồ, đồng bộ Apple Health và khóa Face ID đều miễn phí và không có quảng cáo. PulseLog Pro là gói mua một lần $12.99 để mở khóa quét màn hình máy đo, báo cáo PDF cho bác sĩ, xu hướng sáng/tối và hồ sơ gia đình. Đây không phải gói thuê bao và có hỗ trợ Family Sharing."
+          "a": "Có. Ghi thủ công không giới hạn, xem xu hướng 30 ngày, phân loại AHA/ACC, Widget Màn hình chính/Khóa, xuất CSV 30 ngày và 1 lượt quét máy đo tặng kèm đều miễn phí mãi mãi và không có quảng cáo. PulseLog Pro ($6.99/năm hoặc $12.99 mua đứt Trọn đời có Family Sharing) mở khóa báo cáo PDF cho bác sĩ, quét OCR không giới hạn, đồng bộ Apple Health hai chiều, Hồ sơ gia đình và sao lưu JSON."
         },
         {
           "q": "Tôi có cần tạo tài khoản không và dữ liệu lưu ở đâu?",
@@ -239,7 +302,7 @@
     },
     "cta": {
       "title": "Bắt đầu nhật ký huyết áp của bạn ngay hôm nay",
-      "body": "Tải về miễn phí. Nâng cấp Pro một lần chỉ $12.99 và giữ trọn đời.",
+      "body": "Tải về miễn phí với tính năng ghi thủ công không giới hạn. Nâng cấp Pro $6.99/năm hoặc mua đứt $12.99.",
       "secondaryLabel": "Xem bảng giá"
     },
     "disclaimer": {
@@ -254,12 +317,12 @@
       "description": "Quản lý mọi gói đăng ký và dùng thử miễn phí trên một màn hình tĩnh lặng. Nhắc trước khi bị trừ tiền, quét hóa đơn trên thiết bị và hướng dẫn hủy 1 chạm. Không đăng nhập ngân hàng, trả phí một lần."
     },
     "hero": {
-      "title": "Theo dõi Gói đăng ký & Dùng thử — không đăng nhập ngân hàng",
+      "title": "SubWard: Theo dõi Gói đăng ký & Dùng thử — không cần ngân hàng",
       "subtitle": "Mọi gói đăng ký và dùng thử miễn phí gọn gàng trên một màn hình. Nhận nhắc nhở trước khi tự chuyển tính phí và hủy chỉ với một chạm.",
       "trust": [
         "Không đăng nhập ngân hàng",
         "Miễn phí tới 5 mục đang chạy",
-        "Pro chỉ $14.99 một lần"
+        "Pro $10.00/năm · Trọn đời $14.99"
       ]
     },
     "pain": {
@@ -377,43 +440,106 @@
     },
     "pricing": {
       "eyebrow": "Bảng giá",
-      "title": "Trình theo dõi gói đăng ký nhưng không bắt bạn trả phí định kỳ",
-      "intro": "Bắt đầu miễn phí với tối đa 5 mục đang hoạt động. Chỉ nâng cấp một lần khi muốn theo dõi không giới hạn.",
-      "note": "Ví dụ: hủy kịp 4 gói dùng thử $5/tháng không dùng đến giúp bạn tiết kiệm $240/năm — lớn hơn rất nhiều so với mức mở khóa Pro một lần $14.99.",
+      "title": "Ứng dụng nhắc hủy thuê bao mà không bắt bạn đóng thuê bao",
+      "intro": "Dùng miễn phí tới 5 mục đang chạy. Nâng cấp Pro Hằng năm ($10.00/năm) hoặc mua đứt Trọn đời ($14.99).",
+      "note": "Ví dụ: chỉ cần hủy kịp 4 gói dùng thử $5/tháng bị quên là bạn đã tiết kiệm $240/năm — gấp nhiều lần chi phí nâng cấp Pro một lần $14.99.",
       "plans": [
         {
           "name": "Miễn phí",
           "price": "$0",
           "cadence": "mãi mãi",
-          "description": "Đủ để canh các gói dùng thử đang chạy và những hóa đơn cốt lõi.",
+          "description": "Đủ để canh các gói dùng thử miễn phí và hóa đơn thiết yếu.",
           "featuresLabel": "",
           "tag": "",
-          "ctaNote": "Không quảng cáo, không đăng nhập ngân hàng, không cần tài khoản.",
+          "ctaNote": "Không quảng cáo, không đăng nhập ngân hàng, không tài khoản.",
           "features": [
-            "Tối đa 5 gói đăng ký hoặc dùng thử đang chạy",
-            "Các mục đã hủy không chiếm vào 5 suất miễn phí",
-            "Đầy đủ nhắc nhở dùng thử 3 mốc (3 ngày, 24h, 2h)",
-            "Toàn bộ hướng dẫn hủy 1 chạm đã xác thực",
-            "Hơn 20 loại tiền tệ & xuất CSV"
+            "Tối đa 5 gói đăng ký hoặc dùng thử đang chạy (mục đã hủy không tính)",
+            "Nhắc nhở Free-Trial Radar 3 chặng (3 ngày, 24h, 2h)",
+            "Danh mục 60+ dịch vụ & Hướng dẫn hủy 1 chạm trung thực",
+            "30+ loại tiền tệ, Lịch thanh toán & xuất PDF/Excel/CSV",
+            "Tặng 1 lượt quét Smart Scan OCR · không cần ngân hàng"
           ]
         },
         {
-          "name": "Pro",
+          "name": "Pro Hằng năm",
+          "price": "$10.00",
+          "cadence": "mỗi năm",
+          "description": "Đầy đủ tính năng Pro theo năm — hủy bất cứ lúc nào.",
+          "featuresLabel": "Mọi tính năng bản Miễn phí, cộng thêm:",
+          "tag": "",
+          "ctaNote": "Tự động gia hạn hằng năm · hủy bất cứ lúc nào trong Apple ID.",
+          "features": [
+            "Theo dõi không giới hạn gói đăng ký & dùng thử",
+            "Smart Scan OCR không giới hạn & nhập hàng loạt từ ảnh chụp",
+            "Widget đếm ngược trực tiếp ngoài Màn hình chính & Khóa",
+            "Biểu đồ chi tiêu & dự báo dòng tiền 12 tháng",
+            "Nhắc nhở đa mốc tùy chỉnh & sao lưu JSON"
+          ]
+        },
+        {
+          "name": "Pro Trọn đời",
           "price": "$14.99",
           "cadence": "một lần, trọn đời",
-          "description": "Để theo dõi mọi dịch vụ, hóa đơn và ngoại tệ không giới hạn.",
-          "featuresLabel": "Mọi tính năng bản Miễn phí, cộng thêm:",
-          "tag": "Trọn đời",
-          "ctaNote": "Hoặc $10.00/năm nếu bạn muốn. Gói Trọn đời hỗ trợ Family Sharing.",
+          "description": "Theo dõi mọi dịch vụ, hóa đơn và ngoại tệ không giới hạn.",
+          "featuresLabel": "Mọi tính năng Pro Hằng năm, sở hữu vĩnh viễn:",
+          "tag": "Giá trị nhất",
+          "ctaNote": "Trả phí 1 lần · hỗ trợ Family Sharing trên iOS.",
           "features": [
-            "Không giới hạn gói đăng ký & dùng thử miễn phí",
-            "Quét hóa đơn & ảnh chụp màn hình trên thiết bị không giới hạn",
-            "Widget đếm ngược ở Màn hình chính & Màn hình khóa",
-            "Đầy đủ biểu đồ danh mục & tiền tiết kiệm",
-            "Sao lưu & khôi phục JSON"
+            "Thanh toán một lần — không lo gia hạn định kỳ",
+            "Hỗ trợ Apple Family Sharing",
+            "Không giới hạn mục, Smart Scan OCR & nhập hàng loạt",
+            "Widget trực tiếp & Dự báo chi tiêu 12 tháng",
+            "Nhắc nhở đa mốc (tối đa 5/gói) & Sao lưu / Khôi phục JSON"
           ]
         }
-      ]
+      ],
+      "comparison": {
+        "title": "Miễn phí vs. SubWard Pro",
+        "freeLabel": "Miễn phí",
+        "proLabel": "Pro",
+        "rows": [
+          {
+            "feature": "Gói đăng ký & dùng thử đang chạy",
+            "free": "5",
+            "pro": "Không giới hạn"
+          },
+          {
+            "feature": "Radar cảnh báo hạn hủy dùng thử",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Quét hóa đơn Smart Scan OCR",
+            "free": "1 lượt",
+            "pro": "Không giới hạn"
+          },
+          {
+            "feature": "Widget Màn hình chính & Màn hình khóa",
+            "free": "Xem thử",
+            "pro": "Trực tiếp"
+          },
+          {
+            "feature": "Biểu đồ danh mục & Dự báo 12 tháng",
+            "free": "—",
+            "pro": "✓"
+          },
+          {
+            "feature": "Nhắc nhở đa mốc tùy chỉnh",
+            "free": "1/gói",
+            "pro": "Tối đa 5"
+          },
+          {
+            "feature": "Xuất PDF, Excel & CSV",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Sao lưu & Khôi phục JSON",
+            "free": "—",
+            "pro": "✓"
+          }
+        ]
+      }
     },
     "compare": {
       "eyebrow": "So sánh",
@@ -454,7 +580,7 @@
         {
           "label": "Giá",
           "cells": [
-            "Miễn phí, hoặc $14.99 một lần",
+            "$0 miễn phí, $10.00/năm hoặc $14.99 trọn đời",
             "Thu phí hằng tháng"
           ]
         }
@@ -488,15 +614,15 @@
     },
     "cta": {
       "title": "Không bao giờ trả tiền oan cho gói dùng thử bị quên nữa",
-      "body": "Miễn phí tới 5 mục đang chạy kèm đầy đủ nhắc nhở dùng thử. Nâng cấp một lần chỉ $14.99 — không cần đăng nhập ngân hàng.",
+      "body": "Theo dõi miễn phí tới 5 mục đang chạy kèm nhắc hạn dùng thử. Nâng cấp Pro $10.00/năm hoặc trọn đời $14.99.",
       "secondaryLabel": "Xem bảng giá"
     },
     "schemaDescription": "Ứng dụng theo dõi gói đăng ký và dùng thử miễn phí riêng tư cho iPhone, không đăng nhập ngân hàng và Pro trả phí một lần."
   },
   "stillhum": {
     "seo": {
-      "title": "StillHum: Tiếng ồn trắng & âm thanh ngủ ngoại tuyến",
-      "description": "Trộn 25 âm thanh ngủ ngoại tuyến (6 DSP thời gian thực + 19 bản thu stereo) trên iPhone. Không quảng cáo, EQ 3 băng tần, hẹn giờ giảm dần và Pro $14.99 mua một lần."
+      "title": "StillHum: Máy tạo tiếng ồn trắng & âm thanh ngủ ngoại tuyến",
+      "description": "Phối trộn 25 âm thanh ngủ ngoại tuyến (6 bộ tạo DSP thời gian thực + 19 bản thu stereo) trên iPhone. Không quảng cáo, EQ 3 băng tần, hẹn giờ ngủ và Pro Trọn đời $14.99."
     },
     "hero": {
       "title": "StillHum: Máy tạo tiếng ồn trắng & âm thanh ngủ ngoại tuyến",
@@ -504,238 +630,301 @@
       "trust": [
         "25 âm thanh ngoại tuyến",
         "9 âm thanh cốt lõi $0",
-        "Pro trọn đời $14.99"
+        "Pro $8.99/năm (7 ngày thử) · Trọn đời $14.99"
       ]
     },
     "pain": {
-      "eyebrow": "Why StillHum",
-      "title": "Sleep apps should never wake you up",
-      "intro": "Built from real listener frustrations with ad-filled and subscription-locked white noise apps.",
-      "fixLabel": "With StillHum",
+      "eyebrow": "Vì sao chọn StillHum",
+      "title": "Ứng dụng ru ngủ không bao giờ được đánh thức bạn",
+      "intro": "Được xây dựng từ chính nỗi bực bội với các ứng dụng tiếng ồn trắng chèn quảng cáo và khóa gói thuê bao đắt đỏ.",
+      "fixLabel": "Với StillHum",
       "items": [
         {
-          "pain": "Ad-supported sleep apps blast loud pop-ups or stop playing when your screen locks.",
-          "fix": "Zero ads in every tier, native background audio, and smooth S-curve fade sleep timers."
+          "pain": "Các ứng dụng miễn phí bật quảng cáo ầm ĩ giữa đêm hoặc tắt tiếng khi khóa màn hình.",
+          "fix": "Không quảng cáo ở mọi gói, phát nền iOS chuẩn và hẹn giờ nhỏ dần theo đường cong S mượt mà."
         },
         {
-          "pain": "Short looped recordings click or repeat every 10 seconds, keeping light sleepers awake.",
-          "fix": "Real-time procedural DSP synthesis plus 100ms equal-power stereo crossfade buffers."
+          "pain": "Nhiều bản thu vòng lặp ngắn phát ra tiếng khựng mỗi 10 giây khiến người khó ngủ bị giật mình.",
+          "fix": "Tổng hợp DSP thời gian thực kết hợp crossfade stereo đẳng năng 100ms mượt tuyệt đối."
         },
         {
-          "pain": "Big sleep apps demand $50–$70/year subscriptions and an internet connection just to play rain.",
-          "fix": "100% offline on flights. Start with 9 core sounds at $0, or own all 25 sounds forever for $14.99."
+          "pain": "Nhiều app bắt đóng $50–$70/năm và yêu cầu kết nối mạng chỉ để nghe tiếng mưa.",
+          "fix": "Ngoại tuyến 100% trên máy bay. Bắt đầu với 9 âm cốt lõi miễn phí hoặc mua đứt 25 âm giá $14.99."
         }
       ]
     },
     "features": {
-      "eyebrow": "Features",
-      "title": "25 hybrid sounds tuned for uninterrupted rest",
-      "intro": "Real-time DSP math meets curated field acoustics, all inside one calm nocturnal studio.",
+      "eyebrow": "Tính năng",
+      "title": "25 âm thanh lai tinh chỉnh cho giấc ngủ liền mạch",
+      "intro": "Kết hợp giữa thuật toán DSP thời gian thực và âm thanh hiện trường chọn lọc trong giao diện tối dịu mắt.",
       "items": [
         {
-          "eyebrow": "Hybrid engine",
+          "eyebrow": "Bộ máy lai",
           "tag": "",
-          "title": "6 procedural DSP + 19 bundled stereo recordings",
-          "body": "Synthesize pure White, Voss-McCartney Pink, Brown, Green, Box Fan, and Womb & Heartbeat audio in real time — or layer 19 bundled CC0/Public Domain field recordings completely offline.",
+          "title": "6 bộ tạo DSP + 19 bản thu stereo tích hợp sẵn",
+          "body": "Tạo âm thanh Trắng, Hồng Voss-McCartney, Nâu, Xanh lá, Quạt hộp và Nhịp tim trong bụng mẹ theo thời gian thực — hoặc phối 19 bản thu CC0 hoàn toàn ngoại tuyến.",
           "points": [
-            "9 core sounds unlocked at $0 forever",
-            "15-second live Pro previews directly inside your mix",
-            "Works in Airplane Mode with zero downloads"
+            "9 âm thanh cốt lõi mở sẵn miễn phí mãi mãi",
+            "Nghe thử trực tiếp âm thanh Pro trong 15 giây ngay khi phối trộn",
+            "Chạy được ở Chế độ máy bay mà không cần tải thêm tệp"
           ]
         },
         {
-          "eyebrow": "Multi-layer mixer",
+          "eyebrow": "Bộ trộn đa lớp",
           "tag": "Pro",
-          "title": "Blend up to 6 simultaneous channels",
-          "body": "Combine soft pink noise with distant rain on a roof and a quiet box fan. Save unlimited custom mixes for bedtime, deep focus, travel, or baby naps.",
+          "title": "Phối trộn đồng thời tối đa 6 kênh âm thanh",
+          "body": "Kết hợp tiếng ồn hồng dịu nhẹ cùng tiếng mưa rơi trên mái nhà và tiếng quạt hộp êm ái. Lưu không giới hạn các bản phối cho giờ ngủ, tập trung hay ru bé.",
           "points": [
-            "Independent volume sliders per layer",
-            "4 single-layer presets included at $0",
-            "12 curated presets including Baby Nursery & Tinnitus Relief"
+            "Thanh trượt âm lượng độc lập cho từng lớp",
+            "4 preset đơn lớp đi kèm miễn phí ($0)",
+            "12 preset chuyên sâu gồm Ru Bé Ngủ & Giảm Ù Tai"
           ]
         },
         {
-          "eyebrow": "Acoustic shaping",
+          "eyebrow": "Tinh chỉnh âm sắc",
           "tag": "Pro",
-          "title": "Per-channel 3-band RBJ Biquad EQ",
-          "body": "Roll off harsh high frequencies or boost warm lows on every individual layer so your soundscape fits your ears and speaker.",
+          "title": "EQ 3 băng tần RBJ Biquad cho từng kênh",
+          "body": "Cắt bớt dải âm cao gắt tai hoặc tăng âm trầm ấm áp trên từng kênh riêng lẻ để vừa vặn với tai nghe và loa phòng ngủ.",
           "points": [
-            "Low, Mid, and High tone sculpting per channel",
-            "Ideal for sensitive ears and tinnitus masking",
-            "Zero latency native Apple AVAudioEngine processing"
+            "Chỉnh Trầm, Trung, Cao độc lập trên mỗi lớp",
+            "Lý tưởng cho tai nhạy cảm và che ù tai",
+            "Xử lý độ trễ bằng 0 qua Apple AVAudioEngine"
           ]
         },
         {
-          "eyebrow": "Sleep reliability",
+          "eyebrow": "Hẹn giờ tin cậy",
           "tag": "",
-          "title": "Smooth fade timers & interruption safety",
-          "body": "Drift off with gentle S-curve or linear fade-in and fade-out envelopes. StillHum recovers automatically after phone calls and pauses safely if headphones unplug.",
+          "title": "Hẹn giờ nhỏ dần êm ái & khôi phục khi có cuộc gọi",
+          "body": "Ngủ thiếp đi cùng đường cong S giảm âm lượng từ từ. StillHum tự phát lại mượt mà sau cuộc gọi và tự tạm dừng an toàn khi rút tai nghe.",
           "points": [
-            "Full sleep timer & fade curves included at $0",
-            "Lock Screen Now Playing & remote controls",
-            "Sleep session history log on-device"
+            "Đầy đủ bộ hẹn giờ ngủ & đường cong giảm âm ở bản miễn phí",
+            "Điều khiển từ Màn hình khóa & Đang phát",
+            "Lưu nhật ký phiên ngủ ngay trên thiết bị"
           ]
         },
         {
-          "eyebrow": "Quick access",
+          "eyebrow": "Mở nhanh & Sao lưu",
           "tag": "Pro",
-          "title": "Home & Lock Screen Widgets + open backups",
-          "body": "Launch your favorite bedtime mix from your Home or Lock Screen in one tap, and back up your custom mixes anytime via portable JSON/CSV.",
+          "title": "Widget Màn hình chính / Khóa & sao lưu JSON/CSV",
+          "body": "Bật ngay bản phối giờ ngủ quen thuộc chỉ với một chạm từ Màn hình khóa hoặc xuất danh sách phối nhạc bất cứ lúc nào.",
           "points": [
-            "Small & Medium Home widgets",
-            "Lock Screen circular & rectangular controls",
-            "Available in 23 languages with zero account required"
+            "Widget Màn hình chính cỡ Nhỏ & Vừa",
+            "Widget tròn & chữ nhật trên Màn hình khóa",
+            "Hỗ trợ 23 ngôn ngữ và không cần tài khoản"
           ]
         }
       ]
     },
     "screenshots": {
-      "eyebrow": "Screenshots",
-      "title": "Inside StillHum",
-      "intro": "Dark, eye-friendly screens designed for bedside use without glare.",
+      "eyebrow": "Ảnh chụp màn hình",
+      "title": "Bên trong StillHum",
+      "intro": "Giao diện nền tối dịu mắt, thiết kế riêng cho đầu giường ban đêm không gây chói.",
       "items": [
         {
-          "title": "Mixer",
-          "caption": "Layer up to 6 sounds with live waveform feedback."
+          "title": "Bộ trộn",
+          "caption": "Phối tới 6 lớp âm thanh kèm hiển thị sóng trực tiếp."
         },
         {
-          "title": "25 Sounds",
-          "caption": "6 pure DSP generators and 19 offline field recordings."
+          "title": "25 Âm thanh",
+          "caption": "6 bộ tạo DSP thuần túy và 19 bản thu ngoại tuyến."
         },
         {
-          "title": "3-Band EQ",
-          "caption": "Warm up harsh hiss per channel in real time."
+          "title": "EQ 3 băng tần",
+          "caption": "Làm ấm dải âm xì gắt trên từng kênh theo thời gian thực."
         },
         {
-          "title": "Sleep Timer",
-          "caption": "Smooth S-curve fade-out and call recovery."
+          "title": "Hẹn giờ ngủ",
+          "caption": "Tắt dần theo đường cong S và tự phục hồi sau cuộc gọi."
         },
         {
-          "title": "Presets",
-          "caption": "12 presets for deep sleep, focus, baby, and tinnitus."
+          "title": "Preset sẵn",
+          "caption": "12 preset cho giấc ngủ sâu, tập trung, trẻ nhỏ và ù tai."
         },
         {
-          "title": "Widgets",
-          "caption": "Start your bedtime mix from the Lock Screen."
+          "title": "Widget",
+          "caption": "Bật âm thanh đầu giường ngay từ Màn hình khóa."
         }
       ]
     },
     "pricing": {
-      "eyebrow": "Pricing",
-      "title": "Calm sleep without a $70/year subscription",
-      "intro": "Start with 9 core sounds and smooth sleep timers at $0. Unlock everything once for $14.99.",
-      "note": "StillHum Pro Lifetime is a single in-app purchase with Family Sharing. Every sound works 100% offline forever.",
+      "eyebrow": "Bảng giá",
+      "title": "Ngủ ngon mà không phải đóng $70 mỗi năm",
+      "intro": "Bắt đầu với 9 âm thanh ngoại tuyến và hẹn giờ ngủ miễn phí ($0). Dùng thử Pro 7 ngày ($8.99/năm) hoặc mua đứt một lần với $14.99.",
+      "note": "StillHum Pro Trọn đời ($14.99) hỗ trợ Family Sharing. Gói Pro Hằng năm ($8.99/năm) có 7 ngày dùng thử miễn phí và hủy bất kỳ lúc nào.",
       "plans": [
         {
-          "name": "Starter",
+          "name": "Miễn phí",
           "price": "$0",
-          "cadence": "forever",
-          "description": "Everything you need for calm, ad-free nightly sleep.",
+          "cadence": "mãi mãi",
+          "description": "Đầy đủ những gì cần thiết cho giấc ngủ êm đềm không quảng cáo.",
           "featuresLabel": "",
           "tag": "",
-          "ctaNote": "Open and press play — no sign-up required.",
+          "ctaNote": "Mở lên và phát ngay — không cần đăng ký.",
           "features": [
-            "9 core sounds (White, Pink, Brown, Rain, Fan & more)",
-            "15-second live previews of all Pro sounds",
-            "4 built-in presets & smooth fade-in/fade-out sleep timer",
-            "100% offline background audio playback",
-            "Zero ads, zero accounts, zero tracking"
+            "9 âm thanh cốt lõi (Trắng, Hồng, Nâu, Xanh lá, Mưa, Sóng biển...)",
+            "Nghe thử trực tiếp 15 giây toàn bộ 16 âm thanh Pro",
+            "4 preset dựng sẵn & hẹn giờ tăng/giảm âm lượng mượt mà",
+            "Phát nền ngoại tuyến 100% khi tắt màn hình",
+            "Không quảng cáo, không xin quyền phần cứng, không theo dõi"
           ]
         },
         {
-          "name": "StillHum Pro",
-          "price": "$14.99",
-          "cadence": "one time, lifetime",
-          "description": "The complete 25-sound offline studio you own for good.",
-          "featuresLabel": "Everything in Starter, plus:",
-          "tag": "Lifetime",
-          "ctaNote": "Or $8.99/year (with 7-day free trial). Family Sharing included on Lifetime.",
+          "name": "Pro Hằng năm",
+          "price": "$8.99",
+          "cadence": "mỗi năm",
+          "description": "Miễn phí 7 ngày đầu, sau đó $8.99/năm — hủy bất kỳ lúc nào.",
+          "featuresLabel": "Mọi tính năng bản Miễn phí, cộng thêm:",
+          "tag": "Dùng thử 7 ngày",
+          "ctaNote": "Kèm 7 ngày dùng thử miễn phí · hủy mọi lúc trong Apple ID.",
           "features": [
-            "All 25 sounds (6 pure DSP + 19 CC0 field recordings)",
-            "Mix up to 6 simultaneous channels",
-            "Per-channel 3-band RBJ Biquad Tone EQ",
-            "All 12 presets (Baby Nursery & Tinnitus Relief) & unlimited mixes",
-            "JSON/CSV backup & Home/Lock Screen Widgets"
+            "Trọn bộ 25 âm thanh ngoại tuyến (6 DSP + 19 bản thu CC0)",
+            "Phối trộn tối đa 6 kênh âm thanh cùng lúc",
+            "EQ 3 băng tần RBJ Biquad cho từng kênh & 5 bộ lọc mẫu",
+            "Toàn bộ 12 preset (Ru Bé & Giảm Ù Tai) + lưu mix không giới hạn",
+            "Sao lưu JSON/CSV & Widget Màn hình chính / Khóa"
+          ]
+        },
+        {
+          "name": "Pro Trọn đời",
+          "price": "$14.99",
+          "cadence": "một lần, trọn đời",
+          "description": "Trọn vẹn phòng thu âm thanh ngủ ngoại tuyến 25 kênh sở hữu vĩnh viễn.",
+          "featuresLabel": "Mọi tính năng Pro Hằng năm, sở hữu mãi mãi:",
+          "tag": "Giá trị nhất",
+          "ctaNote": "Mua một lần duy nhất · hỗ trợ Family Sharing cho cả gia đình.",
+          "features": [
+            "Trả một lần — không bao giờ gia hạn định kỳ",
+            "Apple Family Sharing tối đa 6 thành viên gia đình",
+            "Toàn bộ 25 âm thanh ngoại tuyến đóng gói sẵn trong ứng dụng",
+            "Trộn 6 lớp, EQ 3 dải tần & lưu bản phối không giới hạn",
+            "Sao lưu JSON/CSV & Widget Màn hình chính / Khóa"
           ]
         }
-      ]
+      ],
+      "comparison": {
+        "title": "Miễn phí vs. StillHum Pro",
+        "freeLabel": "Miễn phí",
+        "proLabel": "Pro",
+        "rows": [
+          {
+            "feature": "Không quảng cáo & Ngoại tuyến 100%",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Hẹn giờ tắt êm ái theo đường cong S",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Kho âm thanh tích hợp",
+            "free": "9 âm",
+            "pro": "Cả 25 âm"
+          },
+          {
+            "feature": "Nghe thử 15s các âm thanh Pro",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Số kênh phát trộn đồng thời",
+            "free": "1 kênh",
+            "pro": "Tối đa 6"
+          },
+          {
+            "feature": "EQ 3 băng tần & 5 cấu hình EQ",
+            "free": "—",
+            "pro": "✓"
+          },
+          {
+            "feature": "Toàn bộ Preset, Mix tự lưu & Sao lưu",
+            "free": "4 preset",
+            "pro": "Không giới hạn"
+          },
+          {
+            "feature": "Widget Màn hình chính & Màn hình khóa",
+            "free": "—",
+            "pro": "✓"
+          }
+        ]
+      }
     },
     "compare": {
-      "eyebrow": "Compare",
-      "title": "StillHum vs subscription sleep apps",
-      "intro": "Why we skipped accounts, streaming DRM, mid-night ads, and $70/year renewals.",
-      "caption": "StillHum compared with typical subscription and ad-supported white noise apps",
-      "linkLabel": "Read the full comparison",
+      "eyebrow": "So sánh",
+      "title": "StillHum so với ứng dụng ngủ thu phí định kỳ",
+      "intro": "Vì sao chúng tôi bỏ qua tạo tài khoản, tải âm thanh qua mạng, quảng cáo giữa đêm và mức phí $70/năm.",
+      "caption": "So sánh StillHum với các ứng dụng tiếng ồn trắng thu phí hằng năm hoặc chèn quảng cáo",
+      "linkLabel": "Đọc bài so sánh chi tiết",
       "columnNames": [
         "StillHum",
-        "Subscription sleep apps"
+        "Ứng dụng ngủ thu phí"
       ],
       "columnNotes": [
         "",
-        "e.g. Calm, BetterSleep"
+        "VD: Calm, BetterSleep"
       ],
       "rows": [
         {
-          "label": "Works 100% offline",
+          "label": "Hoạt động ngoại tuyến 100%",
           "cells": [
-            "All 25 sounds bundled",
-            "Requires downloads or login"
+            "Tích hợp sẵn 25 âm thanh",
+            "Thường cần tải về hoặc đăng nhập"
           ]
         },
         {
-          "label": "Ads or audio interruptions",
+          "label": "Quảng cáo hay ngắt âm",
           "cells": [
-            "None, ever",
-            "Ads in free tiers / upsells"
+            "Không bao giờ có",
+            "Có quảng cáo hoặc mời mua ở bản free"
           ]
         },
         {
-          "label": "Account required",
+          "label": "Yêu cầu tài khoản",
           "cells": [
-            "No account",
-            "Usually required"
+            "Không cần tài khoản",
+            "Thường bắt buộc"
           ]
         },
         {
-          "label": "Price",
+          "label": "Giá",
           "cells": [
-            "$0 starter, $14.99 once ($8.99/yr)",
-            "$40–$70 per year"
+            "$0 cơ bản, $8.99/năm hoặc $14.99 trọn đời",
+            "$40–$70 mỗi năm"
           ]
         }
       ]
     },
     "faq": {
-      "title": "StillHum questions, answered",
-      "intro": "Straight answers about offline audio, DSP synthesis, and pricing.",
+      "title": "Giải đáp câu hỏi về StillHum",
+      "intro": "Câu trả lời thẳng thắn về âm thanh ngoại tuyến, tổng hợp DSP và bảng giá.",
       "items": [
         {
-          "q": "Does StillHum work 100% offline on flights?",
-          "a": "Yes. All 25 sounds — 6 real-time procedural DSP generators and 19 bundled stereo field recordings — live directly inside the app with zero streaming, zero cloud license checks, and zero accounts."
+          "q": "StillHum có chạy ngoại tuyến 100% trên máy bay không?",
+          "a": "Có. Toàn bộ 25 âm thanh — gồm 6 bộ tạo DSP thời gian thực và 19 bản thu thực địa stereo — nằm ngay trong ứng dụng, không stream mạng hay kiểm tra bản quyền đám mây."
         },
         {
-          "q": "Will StillHum ever play mid-night ads or audio interruptions?",
-          "a": "Never. StillHum has zero ads in both the Starter and Pro versions, and handles background playback, phone-call recovery, and headphone-unplug safety pause cleanly."
+          "q": "StillHum có bao giờ phát quảng cáo giữa đêm không?",
+          "a": "Không bao giờ. StillHum hoàn toàn sạch quảng cáo ở cả bản Miễn phí và Pro, hỗ trợ phát nền khi tắt màn hình và tự tạm dừng khi rút tai nghe."
         },
         {
-          "q": "What is included in Starter vs StillHum Pro?",
-          "a": "Starter ($0 forever) includes 9 core sounds, 15-second live Pro previews, 4 built-in presets, and smooth sleep timers. StillHum Pro ($14.99 Lifetime with Family Sharing, or $8.99/year with 7-day trial) unlocks all 25 sounds, 6-channel mixing, 3-band EQ, all 12 presets, unlimited custom mixes, backup, and Widgets."
+          "q": "Bản Miễn phí và StillHum Pro gồm những gì?",
+          "a": "Bản Miễn phí ($0 mãi mãi) có 9 âm thanh cốt lõi, nghe thử 15 giây mọi âm thanh Pro, 4 preset sẵn và đầy đủ hẹn giờ ngủ. Pro ($8.99/năm kèm 7 ngày dùng thử miễn phí, hoặc $14.99 mua đứt trọn đời có Family Sharing) mở khóa đủ 25 âm thanh, trộn 6 kênh, EQ 3 dải, cả 12 preset, lưu mix không giới hạn, sao lưu JSON/CSV và Widget."
         },
         {
-          "q": "Are there audible loop seams in the rain or ocean tracks?",
-          "a": "No. Procedural sounds are synthesized continuously in real time via AVAudioSourceNode, and all 19 CC0/Public Domain field recordings use 100ms equal-power stereo crossfade buffers."
+          "q": "Âm thanh mưa hay sóng biển có bị khựng vòng lặp không?",
+          "a": "Không. Các âm nhiễu màu được tạo liên tục trong RAM qua AVAudioSourceNode, còn 19 bản thu CC0 dùng bộ đệm crossfade stereo đẳng năng 100ms êm mượt."
         },
         {
-          "q": "Does StillHum collect audio, microphone, or personal data?",
-          "a": "No. StillHum requests zero microphone, camera, or location permissions and runs with zero third-party analytics SDKs."
+          "q": "StillHum có xin quyền micro hay thu thập dữ liệu không?",
+          "a": "Không. StillHum không xin bất kỳ quyền micro, camera hay vị trí nào và không gắn SDK phân tích bên thứ ba."
         }
       ]
     },
     "cta": {
       "title": "Ngủ ngon trọn đêm không lo quảng cáo",
-      "body": "Bắt đầu với 9 âm thanh ngoại tuyến $0, nghe thử âm thanh Pro 15 giây trực tiếp hoặc mở khóa cả 25 âm thanh một lần với $14.99.",
+      "body": "Bắt đầu với 9 âm thanh ngoại tuyến $0, nghe thử âm thanh Pro 15 giây trực tiếp hoặc mở khóa cả 25 âm thanh trọn đời chỉ $14.99.",
       "secondaryLabel": "Xem bảng giá"
     },
-    "schemaDescription": "100% offline hybrid white noise and sleep soundscape mixer for iPhone with 25 sounds, 3-band EQ, and pay-once Lifetime Pro."
+    "schemaDescription": "Máy tạo tiếng ồn trắng và phối âm thanh ngủ ngoại tuyến 100% cho iPhone với 25 âm thanh, EQ 3 băng tần và gói Pro trọn đời."
   }
 }

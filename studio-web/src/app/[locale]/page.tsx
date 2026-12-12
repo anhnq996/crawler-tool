@@ -58,7 +58,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const homeFaq = [
     {
       q: 'What iOS apps does HelpfulBench make?',
-      a: 'HelpfulBench builds three local-first iPhone apps in 23 languages: PulseLog (blood pressure diary), SubWard (subscription & trial tracker with no bank login), and StillHum (25-sound offline white noise & sleep mixer).',
+      a: 'HelpfulBench builds three local-first iPhone apps in 23 languages: PulseLog: Blood Pressure Log, SubWard: Subscription Tracker (zero bank logins), and StillHum: White Noise Machine (25 offline sleep sounds).',
     },
     {
       q: 'Do HelpfulBench apps require an account or display ads?',
@@ -66,7 +66,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     },
     {
       q: 'How does HelpfulBench pricing work?',
-      a: 'Each app ships with a practical $0 starter tier and an optional pay-once Lifetime Pro unlock with Apple Family Sharing ($12.99 for PulseLog, $14.99 for SubWard, and $14.99 for StillHum).',
+      a: 'Each app ships with a practical $0 Free tier, an optional Annual Pro plan (PulseLog $6.99/yr, SubWard $10.00/yr, StillHum $8.99/yr with a 7-day free trial), and a pay-once Lifetime Pro unlock with Apple Family Sharing ($12.99 for PulseLog, $14.99 for SubWard, and $14.99 for StillHum).',
     },
   ]
 
@@ -220,9 +220,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
           <div className="mt-12 @3xl:mt-20">
             <HomeHeroPhones
-              stillhum={{ accent: stillhum.accent, accentSoft: stillhum.accentSoft }}
-              subward={{ accent: subward.accent, accentSoft: subward.accentSoft }}
-              pulse={{ accent: pulse.accent, accentSoft: pulse.accentSoft }}
+              stillhum={{ name: stillhum.appStoreTitle ?? stillhum.name, href: stillhum.href, accent: stillhum.accent, accentSoft: stillhum.accentSoft }}
+              subward={{ name: subward.appStoreTitle ?? subward.name, href: subward.href, accent: subward.accent, accentSoft: subward.accentSoft }}
+              pulse={{ name: pulse.appStoreTitle ?? pulse.name, href: pulse.href, accent: pulse.accent, accentSoft: pulse.accentSoft }}
             />
           </div>
         </section>

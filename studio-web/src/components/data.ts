@@ -3,10 +3,13 @@ export type AppGlyph = 'pulse' | 'subward' | 'wave'
 export type AppInfo = {
   slug: string
   name: string
+  appStoreTitle?: string
   category: string
   tagline: string
   description: string
   price: string
+  annualPrice?: string
+  trialNote?: string
   /** Free download with a one-time Pro unlock at `price`. */
   freeTier?: boolean
   accent: string
@@ -27,57 +30,64 @@ export const APPS: AppInfo[] = [
   {
     slug: 'pulselog',
     name: 'PulseLog',
+    appStoreTitle: 'PulseLog: Blood Pressure Log',
     category: 'Health',
-    short: 'Blood pressure diary',
-    tagline: 'Log blood pressure in seconds and see trends your doctor can read.',
+    short: 'Blood Pressure Log & Heart Diary',
+    tagline: 'Log blood pressure in seconds, scan your cuff monitor on-device, and share Doctor PDFs.',
     description:
-      'Record readings, scan your cuff monitor on-device, sync with Apple Health, and export a clean Doctor PDF. Stored locally on your iPhone in 23 languages.',
+      'Log systolic, diastolic, and pulse readings in seconds with ACC/AHA classification, 1 complimentary monitor OCR scan, Home & Lock Screen Widgets, optional Pro Apple Health sync, and Doctor PDF reports. Zero ads, zero account.',
     rating: 4.8,
     ratingCount: '2.1K',
     price: '$12.99',
+    annualPrice: '$6.99/yr',
     freeTier: true,
     accent: '#1D4ED8',
     accentSoft: '#E8EEFC',
     glyph: 'pulse',
     href: '/apps/pulselog',
-    appStoreUrl: '#',
+    appStoreUrl: '/apps/pulselog#pricing',
   },
   {
     slug: 'subward',
     name: 'SubWard',
+    appStoreTitle: 'SubWard: Subscription Tracker',
     category: 'Finance',
-    short: 'Subscription & free trial tracker',
-    tagline: 'Catch every renewal and free trial before it charges you.',
+    short: 'Subscription & Free Trial Tracker',
+    tagline: 'Catch every renewal and free trial before it charges you — with zero bank logins.',
     description:
-      'Track subscriptions and free trials privately with 3-stage deadline alerts, on-device Smart Scan, and honest 1-tap cancel guides. No bank logins.',
+      'Track up to 5 active subscriptions at $0 with 3-stage Free-Trial Radar alerts, 60+ service templates, Honest 1-Tap Cancel Guides, 30+ currencies, and PDF/Excel/CSV export. Upgrade once for $14.99 Lifetime or $10.00/yr.',
     rating: 4.9,
     ratingCount: '1.4K',
     price: '$14.99',
+    annualPrice: '$10.00/yr',
     freeTier: true,
     accent: '#1D4ED8',
     accentSoft: '#E8EEFC',
     glyph: 'subward',
     href: '/apps/subward',
-    appStoreUrl: '#',
+    appStoreUrl: 'https://apps.apple.com/app/id6845565202',
     highlight: { label: 'Tracks savings', color: '#15803D', soft: '#E6F4EA' },
   },
   {
     slug: 'stillhum',
     name: 'StillHum',
+    appStoreTitle: 'StillHum: White Noise Machine',
     category: 'Health',
-    short: 'White noise & sleep soundscape mixer',
+    short: 'White Noise & Sleep Soundscape Mixer',
     tagline: 'Blend 25 offline sleep sounds and real-time noise colors with zero ads.',
     description:
-      'Combine 6 pure procedural DSP noise generators and 19 bundled stereo field recordings with smooth fade sleep timers, 3-band EQ, and zero subscriptions required.',
+      'Combine 6 pure procedural DSP noise generators and 19 bundled CC0 stereo field recordings with smooth S-curve fade timers, 6-channel mixing, and 3-band EQ. Start with 9 sounds at $0, try Pro free for 7 days ($8.99/yr), or own Lifetime for $14.99.',
     rating: 4.8,
     ratingCount: '920',
     price: '$14.99',
+    annualPrice: '$8.99/yr',
+    trialNote: '7-day free trial',
     freeTier: true,
     accent: '#334155',
     accentSoft: '#E2E8F0',
     glyph: 'wave',
     href: '/apps/stillhum',
-    appStoreUrl: '#',
+    appStoreUrl: 'https://apps.apple.com/app/id6845826964',
   },
 ]
 

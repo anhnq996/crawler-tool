@@ -15,9 +15,9 @@
     },
     "stillhum": {
       "category": "Zdraví",
-      "short": "Procedurální bílý šum a zvuky na spaní",
-      "tagline": "Syntetizujte plynulé zvukové kulisy pro spánek lokálně v reálném čase bez jakýchkoli oprávnění.",
-      "description": "Kombinujte procedurální bílý, růžový, hnědý a zelený šum s generátory deště, oceánu a ventilátoru v paměti RAM s plynulým ztlumením časovače."
+      "short": "Bílý šum a mixér zvuků pro spánek",
+      "tagline": "StillHum spojuje 6 real-time DSP generátorů s 19 studiově upravenými nahrávkami — žádné rušivé smyčky, žádné reklamy a 100 % offline.",
+      "description": "Odemkněte všech 25 zvuků, mixujte až 6 vrstev s EQ pro každý kanál, presety pro miminka a tinnitus, zálohy a widgety."
     }
   },
   "privacy": {
@@ -54,9 +54,10 @@
         },
         {
           "id": "purchases",
-          "title": "4. Nákupy StoreKit 2, exporty a mazání",
+          "title": "4. Nákupy StoreKit 2 & RevenueCat, exporty a mazání",
           "body": [
             "Nákupy v aplikaci (doživotní PulseLog Pro s funkcí Family Sharing nebo roční automaticky obnovované předplatné Pro) zpracovává výhradně Apple StoreKit 2. Údaje o vaší platební kartě nikdy nevidíme. Roční předplatné se automaticky obnovuje, pokud ho nezrušíte nejméně 24 hodin před koncem aktuálního období v Nastavení účtu Apple ID.",
+            "Pro ověření oprávnění PulseLog Pro (jednorázové Doživotní nebo Roční) a podporu obnovy nákupů na vašich zařízeních používá PulseLog služby Apple StoreKit a RevenueCat. RevenueCat zpracovává anonymní potvrzení nákupů z App Store (historii nákupů) výhradně pro funkčnost aplikace. Tato data nejsou spojena s vaší osobní identitou a nikdy se nepoužívají k reklamě ani sledování napříč aplikacemi.",
             "Pokud exportujete PDF zprávu pro lékaře, CSV nebo zálohu JSON, soubor putuje pouze tam, kam ho sami výslovně odešlete přes systémovou nabídku sdílení iOS. Všechny záznamy můžete kdykoli vymazat v Nastavení nebo smazáním aplikace."
           ]
         },
@@ -108,9 +109,10 @@
         },
         {
           "id": "purchases",
-          "title": "4. Nákupy StoreKit 2, exporty a mazání",
+          "title": "4. Nákupy StoreKit 2 & RevenueCat, exporty a mazání",
           "body": [
             "Nákupy SubWard Pro (doživotní s funkcí Family Sharing nebo roční automaticky obnovované předplatné) zpracovává výhradně Apple StoreKit 2. Roční plány se automaticky obnovují, pokud je nezrušíte alespoň 24 hodin před datem obnovení v Nastavení účtu Apple ID.",
+            "Pro ověření oprávnění SubWard Pro (jednorázové Doživotní nebo Roční) a podporu obnovy nákupů na vašich zařízeních používá SubWard služby Apple StoreKit a RevenueCat. RevenueCat zpracovává anonymní potvrzení nákupů z App Store (historii nákupů) výhradně pro funkčnost aplikace. Tato data nejsou spojena s vaší osobní identitou a nikdy se nepoužívají k reklamě ani sledování napříč aplikacemi.",
             "Exporty CSV a JSON se vytvářejí v zařízení pouze tehdy, když je sami spustíte. Všechny záznamy můžete kdykoli vymazat v Nastavení nebo smazáním aplikace."
           ]
         },
@@ -127,7 +129,7 @@
       "updated": "10. prosince 2026",
       "summary": [
         "Nevyžaduje žádná hardwarová oprávnění",
-        "100% procedurální zvuk v RAM",
+        "25 zvuků (6 DSP + 19 reálných nahrávek) · 100 % offline",
         "Žádné reklamy, trackery ani vyskakovací okna"
       ],
       "sections": [
@@ -144,14 +146,15 @@
           "title": "2. Nulová hardwarová ani sledovací oprávnění",
           "body": [
             "StillHum nevyžaduje žádná citlivá hardwarová oprávnění ani přístup k osobním údajům — žádný Mikrofon, Fotoaparát, Poloha, Kontakty, HealthKit ani Knihovna fotek.",
-            "Všechny barvy šumu (bílý, růžový, hnědý, zelený) i okolní zvukové vrstvy jsou matematicky syntetizovány v reálném čase přímo v paměti zařízení pomocí AVAudioEngine a AVAudioSourceNode se standardním přehráváním na pozadí v iOS, takže zvukové kulisy hrají i při zamčené obrazovce."
+            "StillHum kombinuje 6 real-time AVAudioSourceNode DSP generátorů s 19 integrovanými terénními nahrávkami CC0/Public Domain. Zvuk se nestreamuje z internetu a přehrávání neprovádí žádné síťové kontroly."
           ]
         },
         {
           "id": "purchases",
-          "title": "3. Nákupy StoreKit 2, zálohy a mazání",
+          "title": "3. Nákupy StoreKit 2 & RevenueCat, zálohy a mazání",
           "body": [
             "StillHum Pro (doživotní s funkcí Family Sharing nebo roční automaticky obnovované předplatné) zajišťuje výhradně Apple StoreKit 2. Roční plány se automaticky obnovují, pokud je nezrušíte alespoň 24 hodin před obnovením v Nastavení účtu Apple ID.",
+            "Pro ověření oprávnění StillHum Pro (jednorázové Doživotní nebo Roční) a podporu obnovy nákupů na vašich zařízeních používá StillHum služby Apple StoreKit a RevenueCat. RevenueCat zpracovává anonymní potvrzení nákupů z App Store (historii nákupů) výhradně pro funkčnost aplikace. Tato data nejsou spojena s vaší osobní identitou a nikdy se nepoužívají k reklamě ani sledování napříč aplikacemi.",
             "Volitelné záznamy spánku CSV a zálohy mixů JSON vznikají lokálně přes systémovou nabídku sdílení iOS. Mixy nebo historii můžete kdykoli smazat v Nastavení nebo odinstalováním aplikace."
           ]
         },
@@ -237,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "Nápověda k procedurálním generátorům zvuku, vícevrstvým mixům, časovačům spánku, přehrávání na pozadí a Pro.",
+      "intro": "Nápověda k 25 zvukům (6 DSP + 19 nahrávek), vícevrstvým mixům, časovači spánku a StillHum Pro.",
       "groups": [
         {
-          "title": "Procedurální zvuk a časovač spánku",
+          "title": "Hybridní zvukový engine a časovač",
           "items": [
             {
               "q": "Proč nemá StillHum žádné slyšitelné přechody smyček?",
-              "a": "Místo přehrávání krátkých MP3 souborů ve smyčce syntetizuje StillHum bílý, růžový, hnědý a zelený šum i zvuky ventilátoru, deště, oceánu, kabiny a srdečního tepu živě v paměti RAM."
+              "a": "StillHum spojuje 6 real-time DSP generátorů s 19 studiově upravenými nahrávkami — žádné rušivé smyčky, žádné reklamy a 100 % offline. StillHum kombinuje 6 real-time AVAudioSourceNode DSP generátorů s 19 integrovanými terénními nahrávkami CC0/Public Domain. Zvuk se nestreamuje z internetu a přehrávání neprovádí žádné síťové kontroly."
             },
             {
               "q": "Bude zvuk hrát dál, když iPhone zamknu?",

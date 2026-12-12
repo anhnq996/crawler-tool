@@ -2,7 +2,7 @@
   "meta": {
     "defaultTitle": "HelpfulBench: Calm, Private iOS Apps",
     "titleTemplate": "%s | HelpfulBench",
-    "description": "HelpfulBench builds calm, private iPhone apps: PulseLog, SubWard, and StillHum. Zero ads, zero accounts, on-device storage, and Lifetime Pro."
+    "description": "HelpfulBench builds calm, private iPhone apps: PulseLog: Blood Pressure Log, SubWard: Subscription Tracker, and StillHum: White Noise Machine. Zero ads, zero accounts, on-device storage, and Lifetime Pro."
   },
   "nav": {
     "apps": "Apps",
@@ -107,7 +107,8 @@
       "Finance": "Finance",
       "Money": "Money",
       "Sleep": "Sleep"
-    }
+    },
+    "seePricing": "See pricing"
   },
   "footer": {
     "tagline": "Calm, private iOS apps you pay for once. No ads, no accounts, and your data never leaves your device.",
@@ -142,27 +143,27 @@
     },
     "price": {
       "title": "Pay once",
-      "body": "One honest price. No subscriptions, no trials that quietly renew."
+      "body": "Generous $0 free tiers with an honest Annual Pro or pay-once Lifetime Pro option (Family Sharing included)."
     }
   },
   "apps": {
     "pulselog": {
       "category": "Health",
-      "short": "Blood pressure diary",
-      "tagline": "Log blood pressure in seconds and see trends your doctor can read.",
-      "description": "Record readings, add notes, and export a clean PDF for appointments. Everything is stored on your iPhone, never on a server."
+      "short": "Blood Pressure Log & Heart Diary",
+      "tagline": "Log blood pressure in seconds, scan your cuff monitor on-device, and share Doctor PDFs.",
+      "description": "Log systolic, diastolic, and pulse readings with ACC/AHA classification, 1 free camera OCR scan, Home & Lock Screen Widgets, optional Pro Apple Health sync, and Doctor PDF reports."
     },
     "subward": {
       "category": "Finance",
-      "short": "Subscription & free trial tracker",
-      "tagline": "Catch every renewal and free trial before it charges you.",
-      "description": "Add subscriptions by hand, get a reminder before each renewal, and see how much you save by cancelling. No bank logins.",
+      "short": "Subscription & Free Trial Tracker",
+      "tagline": "Catch every renewal and free trial before it charges you — with zero bank logins.",
+      "description": "Track up to 5 active items at $0 with 3-stage alerts, 60+ templates, 1-tap cancel guides, and PDF/Excel/CSV export. Upgrade once for $14.99 Lifetime or $10.00/yr.",
       "highlightLabel": "Tracks savings"
     },
     "stillhum": {
       "category": "Health",
       "short": "White noise & sleep soundscape mixer",
-      "tagline": "Blend 25 offline sleep sounds and real-time noise colors with zero ads.",
+      "tagline": "StillHum pairs 6 real-time DSP generators with 19 studio-mastered field recordings — zero harsh loops, zero ads, and 100% offline.",
       "description": "Combine 6 pure procedural DSP noise generators and 19 bundled stereo field recordings with smooth fade sleep timers, 3-band EQ, and zero subscriptions required."
     }
   },
@@ -191,7 +192,7 @@
     },
     "heroBadge": "HelpfulBench · 3 Local-First iOS Apps",
     "heroTitle": "HelpfulBench: calm, private apps that respect you",
-    "heroSubtitle": "HelpfulBench makes local-first iPhone apps — PulseLog, SubWard, and StillHum — with zero ads, zero accounts, and pay-once Lifetime Pro.",
+    "heroSubtitle": "HelpfulBench makes local-first iPhone apps — PulseLog: Blood Pressure Log, SubWard: Subscription Tracker, and StillHum: White Noise Machine — with zero ads, zero accounts, and Lifetime Pro.",
     "seeOurApps": "See our apps",
     "whyWeBuild": "Why we build this way",
     "appsSection": {
@@ -242,7 +243,7 @@
     },
     "blogSection": {
       "eyebrow": "From the blog",
-      "title": "Notes on health, money, and owning less",
+      "title": "Notes on health, money, and better sleep",
       "action": "All posts"
     }
   },
@@ -296,7 +297,7 @@
     },
     "eyebrow": "Blog",
     "title": "Guides & quiet ideas",
-    "intro": "Practical checklists on tracking health, cutting recurring subscription bloat, and getting more wear out of your sleep.",
+    "intro": "Practical checklists on tracking health, cutting recurring subscription bloat, and building calmer sleep rituals.",
     "ctaTitle": "Built around real everyday routines",
     "ctaBody": "Explore our three private iPhone apps — no ads, no accounts, pay once.",
     "ctaSecondary": "Browse apps"
@@ -308,7 +309,7 @@
     },
     "eyebrow": "About",
     "title": "We build small software that respects your attention",
-    "intro": "Every HelpfulBench app starts by reading hundreds of 1-star and 2-star reviews on everyday utilities — blood pressure logs, offline white noise mixers, and subscription trackers — to fix the exact things users are tired of.",
+    "intro": "Every HelpfulBench app starts by reading hundreds of 1-star and 2-star reviews on everyday utilities — blood pressure logs, sleep noise mixers, and subscription trackers — to fix the exact things users are tired of.",
     "steps": [
       {
         "step": "01",
@@ -318,7 +319,7 @@
       {
         "step": "02",
         "title": "Keep everything on-device",
-        "body": "Apple Vision, SwiftData, and HealthKit let us run OCR, background removal, and analytics directly on your iPhone with zero servers."
+        "body": "AVAudioEngine, Apple Vision, SwiftData, and HealthKit let us run audio synthesis, OCR, and trends directly on your iPhone with zero servers."
       },
       {
         "step": "03",
@@ -396,7 +397,7 @@
     "sections": [
       {
         "title": "This website & browser tools",
-        "body": "helpfulbench.com uses no third-party advertising trackers, behavioural profiling scripts, or invasive cookies. Everything you type into our free web calculators (blood pressure readings, subscriptions, trial dates, or clothing costs) runs locally inside your browser and is cleared when you close or refresh the tab."
+        "body": "helpfulbench.com uses no third-party advertising trackers, behavioral profiling scripts, or invasive cookies. Everything you enter into our free browser utilities (blood pressure readings, subscriptions, trial dates, or noise mixes) stays strictly inside your browser."
       },
       {
         "title": "Email correspondence",
@@ -404,7 +405,7 @@
       },
       {
         "title": "Dedicated app privacy policies",
-        "body": "Each iOS app has its own App Store privacy policy covering on-device storage, Apple Vision scanning, HealthKit, and StoreKit purchases:"
+        "body": "Each iOS app has its own App Store privacy policy covering on-device storage, Apple Vision scanning, HealthKit, StoreKit 2, and RevenueCat anonymous entitlement verification:"
       }
     ]
   },

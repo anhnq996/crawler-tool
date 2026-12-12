@@ -84,7 +84,7 @@
         },
         {
           "eyebrow": "Integrações",
-          "tag": "",
+          "tag": "Pro",
           "title": "Sincronização com Apple Health",
           "body": "Leia e escreva opcionalmente a tensão arterial e a frequência cardíaca no Apple Health, para que registos de outras apps e dispositivos apareçam num só lugar.",
           "points": [
@@ -127,44 +127,107 @@
       ]
     },
     "pricing": {
-      "eyebrow": "Preços",
-      "title": "Gratuita para começar. Pague uma vez pelo Pro.",
-      "intro": "Sem subscrição, sem período experimental que se renova em silêncio e sem anúncios em nenhuma versão.",
-      "note": "O Pro é uma compra única na app com Family Sharing. Todas as atualizações futuras estão incluídas.",
+      "eyebrow": "Pricing",
+      "title": "Transparent pricing. Free forever or Pro.",
+      "intro": "Start with unlimited manual logging and 30-day charts at $0. Unlock Doctor PDFs, unlimited OCR, Apple Health sync & Family Profiles annually ($6.99/yr) or once forever ($12.99).",
+      "note": "PulseLog Pro Lifetime ($12.99) includes Apple Family Sharing. Annual Pro ($6.99/yr) is also available and cancels anytime in Apple Account Settings.",
       "plans": [
         {
           "name": "Gratuita",
           "price": "$0",
-          "cadence": "para sempre",
-          "description": "Tudo o que precisa para manter um diário diário fiável.",
+          "cadence": "forever",
+          "description": "Everything you need to keep a calm, ad-free daily BP log.",
           "featuresLabel": "",
           "tag": "",
-          "ctaNote": "Descarregue e comece logo a registar.",
+          "ctaNote": "Open and start logging immediately.",
           "features": [
-            "Medições manuais ilimitadas",
-            "Vista Hoje e gráficos de 30 dias",
-            "Sincronização com Apple Health",
-            "Bloqueio com Face ID",
-            "Sem anúncios, sem conta"
+            "Unlimited manual readings",
+            "AHA/ACC classification & 30-day charts",
+            "Home & Lock Screen Widgets",
+            "1 complimentary BP Monitor Camera OCR scan",
+            "30-day CSV export · zero ads, zero account"
           ]
         },
         {
-          "name": "Pro",
-          "price": "$12.99",
-          "cadence": "pagamento único, vitalício",
-          "description": "Registo mais rápido e relatórios para as consultas.",
-          "featuresLabel": "Tudo na versão Gratuita e ainda:",
-          "tag": "Vitalício",
-          "ctaNote": "Desbloqueie o Pro dentro da app depois de descarregar.",
+          "name": "Pro Anual",
+          "price": "$6.99",
+          "cadence": "por ano",
+          "description": "All Pro tools billed annually — cancel anytime.",
+          "featuresLabel": "Everything in Free, plus:",
+          "tag": "",
+          "ctaNote": "Auto-renews annually · cancel anytime in Apple Account Settings.",
           "features": [
-            "Digitalizar o seu tensiómetro",
-            "Relatórios PDF prontos para o médico",
-            "Tendências manhã vs. noite",
-            "Perfis familiares",
-            "Histórico completo e exportação CSV"
+            "Printable multi-page Doctor PDF reports",
+            "Unlimited BP Monitor Camera OCR scanning",
+            "Two-way Apple Health sync",
+            "Multi-Profile tracking (Self, Mom, Dad)",
+            "Full history & JSON Backup / Restore"
+          ]
+        },
+        {
+          "name": "Pro Vitalício",
+          "price": "$12.99",
+          "cadence": "one time, lifetime",
+          "description": "Pay once and keep every Pro feature permanently.",
+          "featuresLabel": "Everything in Annual Pro, forever:",
+          "tag": "Melhor valor",
+          "ctaNote": "Pay once. Family Sharing included on iOS.",
+          "features": [
+            "One-time payment — zero recurring charges",
+            "Apple Family Sharing included (up to 6 members)",
+            "Doctor PDF reports & unlimited Camera OCR",
+            "Apple Health sync & Multi-Profile support",
+            "Full unlimited history & portable JSON backup"
           ]
         }
-      ]
+      ],
+      "comparison": {
+        "title": "Free vs. PulseLog Pro",
+        "freeLabel": "Gratuita",
+        "proLabel": "Pro",
+        "rows": [
+          {
+            "feature": "Unlimited manual logging",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "AHA/ACC classification & 30-day trends",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Home & Lock Screen Widgets",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "BP Monitor Camera OCR scans",
+            "free": "1 scan",
+            "pro": "Unlimited"
+          },
+          {
+            "feature": "Printable Doctor PDF Report",
+            "free": "—",
+            "pro": "✓"
+          },
+          {
+            "feature": "Apple Health two-way sync",
+            "free": "—",
+            "pro": "✓"
+          },
+          {
+            "feature": "Multi-Profile (Self, Mom, Dad)",
+            "free": "1 profile",
+            "pro": "Unlimited"
+          },
+          {
+            "feature": "Full history & JSON Backup / Restore",
+            "free": "30 days",
+            "pro": "✓"
+          }
+        ]
+      }
     },
     "compare": {
       "eyebrow": "Comparar",
@@ -205,7 +268,7 @@
         {
           "label": "Preço",
           "cells": [
-            "Gratuita, ou $12.99 uma vez",
+            "$0 · $6.99/yr · $12.99 Lifetime",
             "$3–10 por mês"
           ]
         }
@@ -376,44 +439,107 @@
       ]
     },
     "pricing": {
-      "eyebrow": "Preços",
-      "title": "Um gestor de subscrições que não é outra subscrição",
-      "intro": "Comece gratuitamente com até 5 itens ativos. Atualize uma vez quando quiser controlo ilimitado.",
-      "note": "Exemplo: cancelar quatro testes gratuitos não utilizados de $5/mês poupa $240/ano — muito mais do que o desbloqueio Pro único de $14.99.",
+      "eyebrow": "Pricing",
+      "title": "A subscription tracker that is not another subscription",
+      "intro": "Start at $0 with up to 5 active items. Upgrade with Annual Pro ($10.00/yr) or own Lifetime Pro forever ($14.99).",
+      "note": "Example: canceling four unused $5/month trials saves $240/year — far more than the one-time $14.99 Pro unlock.",
       "plans": [
         {
           "name": "Gratuita",
           "price": "$0",
-          "cadence": "para sempre",
-          "description": "Suficiente para apanhar os seus testes gratuitos ativos e despesas principais.",
+          "cadence": "forever",
+          "description": "Enough to catch your active free trials and core bills.",
           "featuresLabel": "",
           "tag": "",
-          "ctaNote": "Sem anúncios, sem acesso bancário, sem necessidade de conta.",
+          "ctaNote": "No ads, no bank login, no account needed.",
           "features": [
-            "Até 5 subscrições ou testes gratuitos ativos",
-            "Os itens cancelados não ocupam as suas 5 vagas",
-            "Alertas completos em 3 fases (3 d, 24 h, 2 h)",
-            "Todos os guias verificados de cancelamento em 1 toque",
-            "Mais de 20 moedas e exportação CSV"
+            "Up to 5 active subscriptions or trials (unlimited canceled history)",
+            "Full 3-stage Free-Trial Radar alerts (3d, 24h, 2h)",
+            "60+ service catalog & Honest 1-Tap Cancel Guides",
+            "30+ currencies, Billing Calendar & PDF/Excel/CSV export",
+            "1 complimentary Smart Scan OCR · zero bank logins"
           ]
         },
         {
-          "name": "Pro",
-          "price": "$14.99",
-          "cadence": "pagamento único, vitalício",
-          "description": "Para acompanhar todos os serviços, recibos e moedas sem limites.",
-          "featuresLabel": "Tudo na versão Gratuita e ainda:",
-          "tag": "Vitalício",
-          "ctaNote": "Ou $10.00/ano, se preferir. Family Sharing incluído no Vitalício.",
+          "name": "Pro Anual",
+          "price": "$10.00",
+          "cadence": "por ano",
+          "description": "Every Pro feature billed annually — cancel anytime.",
+          "featuresLabel": "Everything in Free, plus:",
+          "tag": "",
+          "ctaNote": "Auto-renews annually · cancel anytime in Apple Account Settings.",
           "features": [
-            "Subscrições e testes gratuitos ilimitados",
-            "Leituras ilimitadas de recibos e capturas de ecrã no dispositivo",
-            "Widgets de contagem decrescente no Ecrã Principal e Bloqueado",
-            "Análises completas por categoria e de poupança",
-            "Cópia de segurança e restauro em JSON"
+            "Unlimited active subscriptions & free trials",
+            "Unlimited Smart Scan OCR & bulk screenshot import",
+            "Live Home & Lock Screen countdown widgets",
+            "Spending Insights & 12-month forecast charts",
+            "Custom multi-stage reminders & JSON backup"
+          ]
+        },
+        {
+          "name": "Pro Vitalício",
+          "price": "$14.99",
+          "cadence": "one time, lifetime",
+          "description": "For tracking every service, receipt, and currency without limits.",
+          "featuresLabel": "Everything in Annual Pro, forever:",
+          "tag": "Melhor valor",
+          "ctaNote": "One-time purchase · Family Sharing included.",
+          "features": [
+            "Pay once — no recurring billing ever",
+            "Apple Family Sharing included",
+            "Unlimited items, Smart Scan OCR & bulk import",
+            "Live Home & Lock Screen Widgets + 12-Month Forecast",
+            "Custom reminders (up to 5/sub) & JSON Backup/Restore"
           ]
         }
-      ]
+      ],
+      "comparison": {
+        "title": "Free vs. SubWard Pro",
+        "freeLabel": "Gratuita",
+        "proLabel": "Pro",
+        "rows": [
+          {
+            "feature": "Active subscriptions & trials",
+            "free": "5",
+            "pro": "Unlimited"
+          },
+          {
+            "feature": "Deadline-aware Trial Radar",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Smart Scan Vision OCR",
+            "free": "1 scan",
+            "pro": "Unlimited"
+          },
+          {
+            "feature": "Home & Lock Screen Widgets",
+            "free": "Preview",
+            "pro": "Live"
+          },
+          {
+            "feature": "Category Charts & 12-Mo Forecast",
+            "free": "—",
+            "pro": "✓"
+          },
+          {
+            "feature": "Custom multi-stage reminders",
+            "free": "1/sub",
+            "pro": "Up to 5"
+          },
+          {
+            "feature": "PDF, Excel & CSV Export",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "JSON Backup & Restore",
+            "free": "—",
+            "pro": "✓"
+          }
+        ]
+      }
     },
     "compare": {
       "eyebrow": "Comparar",
@@ -454,7 +580,7 @@
         {
           "label": "Preço",
           "cells": [
-            "Gratuita, ou $14.99 uma vez",
+            "$0 · $10.00/yr · $14.99 Lifetime",
             "Subscrição mensal"
           ]
         }
@@ -504,7 +630,7 @@
       "trust": [
         "25 offline sounds",
         "9 core sounds at $0",
-        "Lifetime Pro $14.99"
+        "Annual $8.99/yr · Lifetime $14.99"
       ]
     },
     "pain": {
@@ -623,11 +749,11 @@
     "pricing": {
       "eyebrow": "Pricing",
       "title": "Calm sleep without a $70/year subscription",
-      "intro": "Start with 9 core sounds and smooth sleep timers at $0. Unlock everything once for $14.99.",
-      "note": "StillHum Pro Lifetime is a single in-app purchase with Family Sharing. Every sound works 100% offline forever.",
+      "intro": "Start with 9 core offline sounds and sleep timers at $0. Try Pro free for 7 days ($8.99/yr) or unlock Lifetime once for $14.99.",
+      "note": "StillHum Pro Lifetime ($14.99) includes Family Sharing. Annual Pro ($8.99/yr) starts with a 7-day free trial and can be canceled anytime.",
       "plans": [
         {
-          "name": "Starter",
+          "name": "Gratuita",
           "price": "$0",
           "cadence": "forever",
           "description": "Everything you need for calm, ad-free nightly sleep.",
@@ -635,30 +761,93 @@
           "tag": "",
           "ctaNote": "Open and press play — no sign-up required.",
           "features": [
-            "9 core sounds (White, Pink, Brown, Rain, Fan & more)",
-            "15-second live previews of all Pro sounds",
+            "9 core sounds (White, Pink, Brown, Green, Rain, Ocean & more)",
+            "15-second live previews of all 16 Pro sounds",
             "4 built-in presets & smooth fade-in/fade-out sleep timer",
             "100% offline background audio playback",
-            "Zero ads, zero accounts, zero tracking"
+            "Zero ads, zero hardware permissions, zero tracking"
           ]
         },
         {
-          "name": "StillHum Pro",
+          "name": "Pro Anual",
+          "price": "$8.99",
+          "cadence": "por ano",
+          "description": "7 days free, then $8.99/year — cancel anytime.",
+          "featuresLabel": "Everything in Free, plus:",
+          "tag": "7 dias grátis",
+          "ctaNote": "Includes 7-day free trial · cancel anytime in Apple Account Settings.",
+          "features": [
+            "All 25 offline sounds (6 pure DSP + 19 CC0 stereo recordings)",
+            "Mix up to 6 simultaneous sound channels",
+            "Per-channel 3-band RBJ Biquad EQ & 5 EQ presets",
+            "All 12 presets (Baby Nursery & Tinnitus) + unlimited custom mixes",
+            "JSON/CSV backup & Home/Lock Screen Widgets"
+          ]
+        },
+        {
+          "name": "Pro Vitalício",
           "price": "$14.99",
           "cadence": "one time, lifetime",
           "description": "The complete 25-sound offline studio you own for good.",
-          "featuresLabel": "Everything in Starter, plus:",
-          "tag": "Lifetime",
-          "ctaNote": "Or $8.99/year (with 7-day free trial). Family Sharing included on Lifetime.",
+          "featuresLabel": "Everything in Annual Pro, forever:",
+          "tag": "Melhor valor",
+          "ctaNote": "One-time purchase with Family Sharing included.",
           "features": [
-            "All 25 sounds (6 pure DSP + 19 CC0 field recordings)",
-            "Mix up to 6 simultaneous channels",
-            "Per-channel 3-band RBJ Biquad Tone EQ",
-            "All 12 presets (Baby Nursery & Tinnitus Relief) & unlimited mixes",
-            "JSON/CSV backup & Home/Lock Screen Widgets"
+            "Pay once — zero recurring subscriptions ever",
+            "Apple Family Sharing included (up to 6 family members)",
+            "All 25 offline sounds bundled right inside the app",
+            "6-layer mixer, 3-band EQ & unlimited saved mixes",
+            "Portable JSON/CSV backup & Home/Lock Screen Widgets"
           ]
         }
-      ]
+      ],
+      "comparison": {
+        "title": "Free vs. StillHum Pro",
+        "freeLabel": "Gratuita",
+        "proLabel": "Pro",
+        "rows": [
+          {
+            "feature": "Zero Ads & 100% Offline",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Full Smooth Fade Sleep Timer",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Sound Library",
+            "free": "9 sounds",
+            "pro": "All 25"
+          },
+          {
+            "feature": "15s Live Preview for Pro Sounds",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Simultaneous Mixed Layers",
+            "free": "1 layer",
+            "pro": "Up to 6"
+          },
+          {
+            "feature": "3-Band Biquad EQ & 5 EQ Presets",
+            "free": "—",
+            "pro": "✓"
+          },
+          {
+            "feature": "All Presets, Custom Mixes & Backup",
+            "free": "4 presets",
+            "pro": "Unlimited"
+          },
+          {
+            "feature": "Home & Lock Screen Widgets",
+            "free": "—",
+            "pro": "✓"
+          }
+        ]
+      }
     },
     "compare": {
       "eyebrow": "Compare",
@@ -699,7 +888,7 @@
         {
           "label": "Price",
           "cells": [
-            "$0 starter, $14.99 once ($8.99/yr)",
+            "$0 · $8.99/yr · $14.99 Lifetime",
             "$40–$70 per year"
           ]
         }

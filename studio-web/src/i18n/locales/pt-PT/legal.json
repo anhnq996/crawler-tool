@@ -15,9 +15,9 @@
     },
     "stillhum": {
       "category": "Saúde",
-      "short": "Ruído branco procedural e sons para dormir",
-      "tagline": "Sintetize paisagens sonoras contínuas para dormir localmente em tempo real sem exigir quaisquer permissões.",
-      "description": "Misture geradores procedurais de ruído branco, rosa, castanho e verde, chuva, oceano e ventoinha em memória RAM com temporizadores de desvanecimento suave."
+      "short": "Ruído branco e misturador de sons para dormir",
+      "tagline": "StillHum junta 6 geradores DSP em tempo real a 19 gravações reais masterizadas — sem cortes de loop, zero anúncios e 100% offline.",
+      "description": "Desbloqueie os 25 sons, misture até 6 camadas com EQ por canal, predefinições Bebé e Acufenos, cópia e Widgets."
     }
   },
   "privacy": {
@@ -54,9 +54,10 @@
         },
         {
           "id": "purchases",
-          "title": "4. Compras via StoreKit 2, exportações e eliminação",
+          "title": "4. Compras via StoreKit 2 & RevenueCat, exportações e eliminação",
           "body": [
             "As compras na app (PulseLog Pro Vitalício com Family Sharing ou subscrição anual com renovação automática Pro Anual) são processadas exclusivamente pelo Apple StoreKit 2. Nunca temos acesso aos dados do seu cartão de pagamento. As subscrições anuais renovam-se automaticamente, salvo se forem canceladas pelo menos 24 horas antes do fim do período atual nas Definições da conta do seu ID Apple.",
+            "Para verificar o seu acesso PulseLog Pro (Vitalício ou Anual) e suportar Restaurar compras nos seus dispositivos, o PulseLog utiliza Apple StoreKit e RevenueCat. A RevenueCat processa recibos anónimos da App Store (histórico de compras) exclusivamente para a funcionalidade da app. Estes dados não estão associados à sua identidade pessoal e nunca são usados para publicidade ou seguimento entre apps.",
             "Se exportar um relatório PDF para o médico, um ficheiro CSV ou uma cópia de segurança JSON, o ficheiro vai apenas para onde o enviar explicitamente através da folha de partilha do iOS. Pode apagar todos os registos a qualquer momento nas Definições ou ao eliminar a app."
           ]
         },
@@ -108,9 +109,10 @@
         },
         {
           "id": "purchases",
-          "title": "4. Compras via StoreKit 2, exportações e eliminação",
+          "title": "4. Compras via StoreKit 2 & RevenueCat, exportações e eliminação",
           "body": [
             "As compras do SubWard Pro (Vitalício com Family Sharing ou subscrição anual com renovação automática) são processadas exclusivamente pelo Apple StoreKit 2. Os planos anuais renovam-se automaticamente, salvo se forem cancelados pelo menos 24 horas antes da data de renovação nas Definições da conta do ID Apple.",
+            "Para verificar o seu acesso SubWard Pro (Vitalício ou Anual) e suportar Restaurar compras nos seus dispositivos, o SubWard utiliza Apple StoreKit e RevenueCat. A RevenueCat processa recibos anónimos da App Store (histórico de compras) exclusivamente para a funcionalidade da app. Estes dados não estão associados à sua identidade pessoal e nunca são usados para publicidade ou seguimento entre apps.",
             "As exportações CSV e JSON são criadas no dispositivo apenas quando as aciona. Pode apagar todos os registos a qualquer momento nas Definições ou ao eliminar a app."
           ]
         },
@@ -127,7 +129,7 @@
       "updated": "10 de dezembro de 2026",
       "summary": [
         "Zero permissões de hardware necessárias",
-        "Áudio procedural 100% em memória RAM",
+        "25 sons (6 DSP + 19 gravações reais) · 100% offline",
         "Zero anúncios, rastreadores ou pop-ups"
       ],
       "sections": [
@@ -144,14 +146,15 @@
           "title": "2. Zero permissões de hardware ou rastreio",
           "body": [
             "A StillHum solicita zero permissões sensíveis de hardware ou dados pessoais — sem acesso a Microfone, Câmara, Localização, Contactos, HealthKit ou Fototeca.",
-            "Todas as cores de ruído (Branco, Rosa, Castanho, Verde) e camadas ambientais são sintetizadas matematicamente em tempo real dentro da memória do dispositivo usando AVAudioEngine e AVAudioSourceNode, com reprodução padrão de áudio em segundo plano do iOS para que as paisagens sonoras continuem a tocar com o ecrã bloqueado."
+            "StillHum combina 6 geradores DSP AVAudioSourceNode em tempo real com 19 gravações CC0/Domínio Público integradas na app. Nenhuma faixa é transmitida da internet nem são feitas verificações de rede para reproduzir."
           ]
         },
         {
           "id": "purchases",
-          "title": "3. Compras via StoreKit 2, cópias de segurança e eliminação",
+          "title": "3. Compras via StoreKit 2 & RevenueCat, cópias de segurança e eliminação",
           "body": [
             "O StillHum Pro (Vitalício com Family Sharing ou subscrição anual com renovação automática) é gerido exclusivamente pelo Apple StoreKit 2. Os planos anuais renovam-se automaticamente, salvo se forem cancelados pelo menos 24 horas antes da renovação nas Definições da conta do ID Apple.",
+            "Para verificar o seu acesso StillHum Pro (Vitalício ou Anual) e suportar Restaurar compras nos seus dispositivos, o StillHum utiliza Apple StoreKit e RevenueCat. A RevenueCat processa recibos anónimos da App Store (histórico de compras) exclusivamente para a funcionalidade da app. Estes dados não estão associados à sua identidade pessoal e nunca são usados para publicidade ou seguimento entre apps.",
             "Registos opcionais de sono em CSV e cópias de segurança JSON das misturas são criados localmente através da folha de partilha do iOS. Elimine misturas ou histórico a qualquer momento nas Definições ou ao desinstalar a app."
           ]
         },
@@ -237,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "Ajuda com geradores procedurais de som, misturas em camadas, temporizadores de sono, áudio em segundo plano e Pro.",
+      "intro": "Ajuda com os 25 sons offline (6 DSP + 19 gravações), misturas em camadas, temporizador e StillHum Pro.",
       "groups": [
         {
-          "title": "Áudio Procedural e Temporizador de Sono",
+          "title": "Motor de áudio híbrido e temporizador",
           "items": [
             {
               "q": "Porque é que a StillHum não tem quaisquer quebras audíveis de repetição?",
-              "a": "Em vez de repetir pequenos ficheiros MP3 em ciclo, a StillHum sintetiza em direto na memória RAM áudio de ruído Branco, Rosa, Castanho e Verde, Ventoinha, Chuva, Oceano, Cabine e Batimento Cardíaco."
+              "a": "StillHum junta 6 geradores DSP em tempo real a 19 gravações reais masterizadas — sem cortes de loop, zero anúncios e 100% offline. StillHum combina 6 geradores DSP AVAudioSourceNode em tempo real com 19 gravações CC0/Domínio Público integradas na app. Nenhuma faixa é transmitida da internet nem são feitas verificações de rede para reproduzir."
             },
             {
               "q": "O áudio continua a tocar quando bloqueio o iPhone?",

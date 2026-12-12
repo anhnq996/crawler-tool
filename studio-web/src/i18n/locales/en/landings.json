@@ -1,15 +1,15 @@
 {
   "pulselog": {
     "seo": {
-      "title": "PulseLog: Private Blood Pressure Tracker",
-      "description": "Private iPhone blood pressure diary in 23 languages. Log readings fast, scan cuff monitors on-device, sync Apple Health, and export Doctor PDFs."
+      "title": "PulseLog: Blood Pressure Log",
+      "description": "Private iPhone blood pressure & pulse diary in 23 languages. Log readings fast, check AHA/ACC ranges, scan cuff monitors on-device, and export Doctor PDFs."
     },
     "hero": {
-      "title": "Blood Pressure Tracker & Log for iPhone",
-      "subtitle": "Log readings in seconds, scan your cuff monitor, share a doctor-ready PDF. No ads, no account.",
+      "title": "PulseLog: Blood Pressure & Heart Diary for iPhone",
+      "subtitle": "Log readings in seconds, check AHA/ACC ranges, scan your cuff monitor on-device, and export Doctor PDFs. Zero ads, zero account.",
       "trust": [
-        "Free to download",
-        "Pro is $12.99 once",
+        "Unlimited free logging",
+        "Annual $6.99/yr · Lifetime $12.99",
         "Data stays on your iPhone"
       ]
     },
@@ -25,7 +25,7 @@
         },
         {
           "pain": "Free tracker apps bury your numbers under banner ads and constant upgrade prompts.",
-          "fix": "No ads, ever. Core logging is free, and Pro is one $12.99 purchase you keep for good."
+          "fix": "No ads, ever. Core logging stays free forever, or unlock Pro once for $12.99 ($6.99/yr)."
         },
         {
           "pain": "Many apps make you sign up and upload your health data to their servers.",
@@ -41,19 +41,19 @@
         {
           "eyebrow": "Fast entry",
           "tag": "Pro",
-          "title": "Scan your monitor",
-          "body": "Point your camera at your cuff monitor's display. PulseLog reads systolic, diastolic, and pulse in about a second, and you confirm before it saves.",
+          "title": "Scan your cuff monitor on-device",
+          "body": "Point your camera at your cuff monitor's display. PulseLog reads systolic, diastolic, and pulse in about a second, and asks you to confirm before saving.",
           "points": [
-            "Works with most digital monitors",
-            "Processed on-device, photos never kept",
-            "Manual entry is always one tap away"
+            "1 complimentary OCR scan included at $0",
+            "Unlimited Camera OCR scans in Pro",
+            "Processed on-device, photos never kept"
           ]
         },
         {
           "eyebrow": "Share",
           "tag": "Pro",
           "title": "Doctor PDF report",
-          "body": "Turn weeks of readings into a one-page summary your doctor can scan in a minute, with averages, a chart, and the full reading table.",
+          "body": "Turn weeks of readings into a clean summary your doctor can scan in a minute, with averages, a chart, and the full reading table.",
           "points": [
             "Pick any date range",
             "Email, AirDrop, or print",
@@ -64,33 +64,33 @@
           "eyebrow": "Insights",
           "tag": "Pro",
           "title": "Morning vs evening trends",
-          "body": "Blood pressure often changes through the day. See your morning and evening averages side by side, and how they shift month to month.",
+          "body": "Blood pressure often changes through the day. See your morning and evening averages side by side, plus Pulse Pressure and MAP.",
           "points": [
             "Clear 7, 30, and 90-day views",
             "Plain-language summaries",
-            "Colors follow standard ranges"
+            "ACC/AHA color classification"
           ]
         },
         {
           "eyebrow": "Household",
           "tag": "Pro",
           "title": "Family profiles",
-          "body": "Track readings for a partner or parent on the same iPhone. Each profile keeps its own history, reminders, and reports.",
+          "body": "Track readings for yourself, Mom, or Dad on the same iPhone. Each profile keeps its own history, reminders, and Doctor PDF reports.",
           "points": [
-            "Unlimited profiles",
+            "Unlimited profiles in Pro",
             "Separate PDF reports",
-            "Quick switch from the Today screen"
+            "Quick switch from Today"
           ]
         },
         {
-          "eyebrow": "Integrations",
-          "tag": "",
-          "title": "Apple Health sync",
-          "body": "Optionally read and write blood pressure and heart rate with Apple Health, so readings from other apps and devices appear in one place.",
+          "eyebrow": "Integrations & Widgets",
+          "tag": "Pro",
+          "title": "Apple Health sync & Widgets",
+          "body": "Use Home & Lock Screen Widgets for quick glances at $0, and enable optional two-way Apple Health sync in Pro to keep all readings unified.",
           "points": [
-            "Off until you turn it on",
-            "Choose exactly what to share",
-            "Free for everyone"
+            "Home & Lock Screen Widgets included free",
+            "Optional two-way Apple Health sync in Pro",
+            "Available in 23 languages with zero account"
           ]
         }
       ]
@@ -128,43 +128,106 @@
     },
     "pricing": {
       "eyebrow": "Pricing",
-      "title": "Free to start. Pay once for Pro.",
-      "intro": "No subscription, no trial that quietly renews, no ads in either version.",
-      "note": "Pro is a one-time in-app purchase with Family Sharing. Every future update is included.",
+      "title": "Transparent pricing. Free forever or Pro.",
+      "intro": "Start with unlimited manual logging and 30-day charts at $0. Unlock Doctor PDFs, unlimited OCR, Apple Health sync & Family Profiles annually ($6.99/yr) or once forever ($12.99).",
+      "note": "PulseLog Pro Lifetime ($12.99) includes Apple Family Sharing. Annual Pro ($6.99/yr) is also available and cancels anytime in Apple Account Settings.",
       "plans": [
         {
           "name": "Free",
           "price": "$0",
           "cadence": "forever",
-          "description": "Everything you need to keep a reliable daily log.",
+          "description": "Everything you need to keep a calm, ad-free daily BP log.",
           "featuresLabel": "",
           "tag": "",
-          "ctaNote": "Download and start logging right away.",
+          "ctaNote": "Open and start logging immediately.",
           "features": [
             "Unlimited manual readings",
-            "Today view and 30-day charts",
-            "Apple Health sync",
-            "Face ID lock",
-            "No ads, no account"
+            "AHA/ACC classification & 30-day charts",
+            "Home & Lock Screen Widgets",
+            "1 complimentary BP Monitor Camera OCR scan",
+            "30-day CSV export · zero ads, zero account"
           ]
         },
         {
-          "name": "Pro",
+          "name": "Annual Pro",
+          "price": "$6.99",
+          "cadence": "per year",
+          "description": "All Pro tools billed annually — cancel anytime.",
+          "featuresLabel": "Everything in Free, plus:",
+          "tag": "",
+          "ctaNote": "Auto-renews annually · cancel anytime in Apple Account Settings.",
+          "features": [
+            "Printable multi-page Doctor PDF reports",
+            "Unlimited BP Monitor Camera OCR scanning",
+            "Two-way Apple Health sync",
+            "Multi-Profile tracking (Self, Mom, Dad)",
+            "Full history & JSON Backup / Restore"
+          ]
+        },
+        {
+          "name": "Lifetime Pro",
           "price": "$12.99",
           "cadence": "one time, lifetime",
-          "description": "Faster logging and reports for appointments.",
-          "featuresLabel": "Everything in Free, plus:",
-          "tag": "Lifetime",
-          "ctaNote": "Unlock Pro inside the app after downloading.",
+          "description": "Pay once and keep every Pro feature permanently.",
+          "featuresLabel": "Everything in Annual Pro, forever:",
+          "tag": "Best Value",
+          "ctaNote": "Pay once. Family Sharing included on iOS.",
           "features": [
-            "Scan your cuff monitor",
-            "Doctor-ready PDF reports",
-            "Morning vs evening trends",
-            "Family profiles",
-            "Full history and CSV export"
+            "One-time payment — zero recurring charges",
+            "Apple Family Sharing included (up to 6 members)",
+            "Doctor PDF reports & unlimited Camera OCR",
+            "Apple Health sync & Multi-Profile support",
+            "Full unlimited history & portable JSON backup"
           ]
         }
-      ]
+      ],
+      "comparison": {
+        "title": "Free vs. PulseLog Pro",
+        "freeLabel": "Free",
+        "proLabel": "Pro",
+        "rows": [
+          {
+            "feature": "Unlimited manual logging",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "AHA/ACC classification & 30-day trends",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Home & Lock Screen Widgets",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "BP Monitor Camera OCR scans",
+            "free": "1 scan",
+            "pro": "Unlimited"
+          },
+          {
+            "feature": "Printable Doctor PDF Report",
+            "free": "—",
+            "pro": "✓"
+          },
+          {
+            "feature": "Apple Health two-way sync",
+            "free": "—",
+            "pro": "✓"
+          },
+          {
+            "feature": "Multi-Profile (Self, Mom, Dad)",
+            "free": "1 profile",
+            "pro": "Unlimited"
+          },
+          {
+            "feature": "Full history & JSON Backup / Restore",
+            "free": "30 days",
+            "pro": "✓"
+          }
+        ]
+      }
     },
     "compare": {
       "eyebrow": "Compare",
@@ -205,7 +268,7 @@
         {
           "label": "Price",
           "cells": [
-            "Free, or $12.99 once",
+            "$0 free, $6.99/yr or $12.99 once",
             "$3–10 per month"
           ]
         }
@@ -221,7 +284,7 @@
         },
         {
           "q": "Is PulseLog free?",
-          "a": "Yes. Manual logging, charts, Apple Health sync, and Face ID lock are free with no ads. PulseLog Pro is a one-time $12.99 purchase that adds monitor scanning, doctor PDF reports, morning vs evening trends, and family profiles. It is not a subscription, and Family Sharing is supported."
+          "a": "Yes. Unlimited manual logging, Today view, AHA/ACC categorization, 30-day trend charts, Home & Lock Screen Widgets, 30-day CSV export, and 1 complimentary monitor scan stay free forever with zero ads. PulseLog Pro ($12.99 one-time Lifetime with Family Sharing, or $6.99/year) unlocks printable Doctor PDF reports, unlimited monitor OCR scanning, two-way Apple Health sync, Family Profiles, full history, and JSON backup/restore."
         },
         {
           "q": "Do I need an account, and where is my data stored?",
@@ -239,7 +302,7 @@
     },
     "cta": {
       "title": "Start your blood pressure log today",
-      "body": "Free to download. Upgrade to Pro once for $12.99 and keep it for good.",
+      "body": "Free to download with unlimited manual entries. Upgrade to Pro for $6.99/yr or pay once for $12.99.",
       "secondaryLabel": "See pricing"
     },
     "disclaimer": {
@@ -378,7 +441,7 @@
     "pricing": {
       "eyebrow": "Pricing",
       "title": "A subscription tracker that is not another subscription",
-      "intro": "Start free with up to 5 active items. Upgrade once when you want unlimited tracking.",
+      "intro": "Start at $0 with up to 5 active items. Upgrade with Annual Pro ($10.00/yr) or own Lifetime Pro forever ($14.99).",
       "note": "Example: canceling four unused $5/month trials saves $240/year — far more than the one-time $14.99 Pro unlock.",
       "plans": [
         {
@@ -390,30 +453,93 @@
           "tag": "",
           "ctaNote": "No ads, no bank login, no account needed.",
           "features": [
-            "Up to 5 active subscriptions or trials",
-            "Canceled items do not count against your 5 slots",
-            "Full 3-stage trial alerts (3d, 24h, 2h)",
-            "All verified 1-tap cancel guides",
-            "30+ currencies & CSV export"
+            "Up to 5 active subscriptions or trials (unlimited canceled history)",
+            "Full 3-stage Free-Trial Radar alerts (3d, 24h, 2h)",
+            "60+ service catalog & Honest 1-Tap Cancel Guides",
+            "30+ currencies, Billing Calendar & PDF/Excel/CSV export",
+            "1 complimentary Smart Scan OCR · zero bank logins"
           ]
         },
         {
-          "name": "Pro",
+          "name": "Annual Pro",
+          "price": "$10.00",
+          "cadence": "per year",
+          "description": "Every Pro feature billed annually — cancel anytime.",
+          "featuresLabel": "Everything in Free, plus:",
+          "tag": "",
+          "ctaNote": "Auto-renews annually · cancel anytime in Apple Account Settings.",
+          "features": [
+            "Unlimited active subscriptions & free trials",
+            "Unlimited Smart Scan OCR & bulk screenshot import",
+            "Live Home & Lock Screen countdown widgets",
+            "Spending Insights & 12-month forecast charts",
+            "Custom multi-stage reminders & JSON backup"
+          ]
+        },
+        {
+          "name": "Lifetime Pro",
           "price": "$14.99",
           "cadence": "one time, lifetime",
           "description": "For tracking every service, receipt, and currency without limits.",
-          "featuresLabel": "Everything in Free, plus:",
-          "tag": "Lifetime",
-          "ctaNote": "Or $10.00/year if you prefer. Family Sharing included on Lifetime.",
+          "featuresLabel": "Everything in Annual Pro, forever:",
+          "tag": "Best Value",
+          "ctaNote": "One-time purchase · Family Sharing included.",
           "features": [
-            "Unlimited subscriptions & free trials",
-            "Unlimited on-device receipt & screenshot scans",
-            "Home & Lock Screen countdown widgets",
-            "Full category & savings insights",
-            "JSON backup & restore"
+            "Pay once — no recurring billing ever",
+            "Apple Family Sharing included",
+            "Unlimited items, Smart Scan OCR & bulk import",
+            "Live Home & Lock Screen Widgets + 12-Month Forecast",
+            "Custom reminders (up to 5/sub) & JSON Backup/Restore"
           ]
         }
-      ]
+      ],
+      "comparison": {
+        "title": "Free vs. SubWard Pro",
+        "freeLabel": "Free",
+        "proLabel": "Pro",
+        "rows": [
+          {
+            "feature": "Active subscriptions & trials",
+            "free": "5",
+            "pro": "Unlimited"
+          },
+          {
+            "feature": "Deadline-aware Trial Radar",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Smart Scan Vision OCR",
+            "free": "1 scan",
+            "pro": "Unlimited"
+          },
+          {
+            "feature": "Home & Lock Screen Widgets",
+            "free": "Preview",
+            "pro": "Live"
+          },
+          {
+            "feature": "Category Charts & 12-Mo Forecast",
+            "free": "—",
+            "pro": "✓"
+          },
+          {
+            "feature": "Custom multi-stage reminders",
+            "free": "1/sub",
+            "pro": "Up to 5"
+          },
+          {
+            "feature": "PDF, Excel & CSV Export",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "JSON Backup & Restore",
+            "free": "—",
+            "pro": "✓"
+          }
+        ]
+      }
     },
     "compare": {
       "eyebrow": "Compare",
@@ -454,7 +580,7 @@
         {
           "label": "Price",
           "cells": [
-            "Free, or $14.99 once",
+            "$0 free, $10.00/yr or $14.99 once",
             "Monthly subscription"
           ]
         }
@@ -623,11 +749,11 @@
     "pricing": {
       "eyebrow": "Pricing",
       "title": "Calm sleep without a $70/year subscription",
-      "intro": "Start with 9 core sounds and smooth sleep timers at $0. Unlock everything once for $14.99.",
-      "note": "StillHum Pro Lifetime is a single in-app purchase with Family Sharing. Every sound works 100% offline forever.",
+      "intro": "Start with 9 core offline sounds and sleep timers at $0. Try Pro free for 7 days ($8.99/yr) or unlock Lifetime once for $14.99.",
+      "note": "StillHum Pro Lifetime ($14.99) includes Family Sharing. Annual Pro ($8.99/yr) starts with a 7-day free trial and can be canceled anytime.",
       "plans": [
         {
-          "name": "Starter",
+          "name": "Free",
           "price": "$0",
           "cadence": "forever",
           "description": "Everything you need for calm, ad-free nightly sleep.",
@@ -635,30 +761,93 @@
           "tag": "",
           "ctaNote": "Open and press play — no sign-up required.",
           "features": [
-            "9 core sounds (White, Pink, Brown, Rain, Fan & more)",
-            "15-second live previews of all Pro sounds",
+            "9 core sounds (White, Pink, Brown, Green, Rain, Ocean & more)",
+            "15-second live previews of all 16 Pro sounds",
             "4 built-in presets & smooth fade-in/fade-out sleep timer",
             "100% offline background audio playback",
-            "Zero ads, zero accounts, zero tracking"
+            "Zero ads, zero hardware permissions, zero tracking"
           ]
         },
         {
-          "name": "StillHum Pro",
+          "name": "Annual Pro",
+          "price": "$8.99",
+          "cadence": "per year",
+          "description": "7 days free, then $8.99/year — cancel anytime.",
+          "featuresLabel": "Everything in Free, plus:",
+          "tag": "7-Day Free Trial",
+          "ctaNote": "Includes 7-day free trial · cancel anytime in Apple Account Settings.",
+          "features": [
+            "All 25 offline sounds (6 pure DSP + 19 CC0 stereo recordings)",
+            "Mix up to 6 simultaneous sound channels",
+            "Per-channel 3-band RBJ Biquad EQ & 5 EQ presets",
+            "All 12 presets (Baby Nursery & Tinnitus) + unlimited custom mixes",
+            "JSON/CSV backup & Home/Lock Screen Widgets"
+          ]
+        },
+        {
+          "name": "Lifetime Pro",
           "price": "$14.99",
           "cadence": "one time, lifetime",
           "description": "The complete 25-sound offline studio you own for good.",
-          "featuresLabel": "Everything in Starter, plus:",
-          "tag": "Lifetime",
-          "ctaNote": "Or $8.99/year (with 7-day free trial). Family Sharing included on Lifetime.",
+          "featuresLabel": "Everything in Annual Pro, forever:",
+          "tag": "Best Value",
+          "ctaNote": "One-time purchase with Family Sharing included.",
           "features": [
-            "All 25 sounds (6 pure DSP + 19 CC0 field recordings)",
-            "Mix up to 6 simultaneous channels",
-            "Per-channel 3-band RBJ Biquad Tone EQ",
-            "All 12 presets (Baby Nursery & Tinnitus Relief) & unlimited mixes",
-            "JSON/CSV backup & Home/Lock Screen Widgets"
+            "Pay once — zero recurring subscriptions ever",
+            "Apple Family Sharing included (up to 6 family members)",
+            "All 25 offline sounds bundled right inside the app",
+            "6-layer mixer, 3-band EQ & unlimited saved mixes",
+            "Portable JSON/CSV backup & Home/Lock Screen Widgets"
           ]
         }
-      ]
+      ],
+      "comparison": {
+        "title": "Free vs. StillHum Pro",
+        "freeLabel": "Free",
+        "proLabel": "Pro",
+        "rows": [
+          {
+            "feature": "Zero Ads & 100% Offline",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Full Smooth Fade Sleep Timer",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Sound Library",
+            "free": "9 sounds",
+            "pro": "All 25"
+          },
+          {
+            "feature": "15s Live Preview for Pro Sounds",
+            "free": "✓",
+            "pro": "✓"
+          },
+          {
+            "feature": "Simultaneous Mixed Layers",
+            "free": "1 layer",
+            "pro": "Up to 6"
+          },
+          {
+            "feature": "3-Band Biquad EQ & 5 EQ Presets",
+            "free": "—",
+            "pro": "✓"
+          },
+          {
+            "feature": "All Presets, Custom Mixes & Backup",
+            "free": "4 presets",
+            "pro": "Unlimited"
+          },
+          {
+            "feature": "Home & Lock Screen Widgets",
+            "free": "—",
+            "pro": "✓"
+          }
+        ]
+      }
     },
     "compare": {
       "eyebrow": "Compare",

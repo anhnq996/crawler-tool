@@ -34,7 +34,7 @@ export default function LandingHero({ app, breadcrumb, hero, ui = enUi }: Props)
             <p className="flex items-center gap-3">
               <AppIcon app={app} size={44} />
               <span className="flex flex-col leading-tight">
-                <span className="text-[16px] font-semibold tracking-[-0.01em] text-ink">{app.name}</span>
+                <span className="text-[16px] font-semibold tracking-[-0.01em] text-ink">{app.appStoreTitle ?? app.name}</span>
                 <span className="text-[13px] text-ink-muted">{app.short}</span>
               </span>
             </p>
@@ -51,8 +51,14 @@ export default function LandingHero({ app, breadcrumb, hero, ui = enUi }: Props)
             <p className="mt-5 max-w-[540px] text-[18px] leading-relaxed text-ink-soft @3xl:mt-6 @3xl:text-[20px]">{hero.subtitle}</p>
           </Reveal>
           <Reveal immediate delay={0.2} y={16} duration={0.58}>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-4">
               <AppStoreBadge href={app.appStoreUrl} appName={app.name} size="lg" ui={ui} />
+              <a
+                href="#pricing"
+                className="hb-btn-sheen inline-flex h-14 items-center rounded-[13px] bg-white px-5 text-[15px] font-medium text-ink ring-1 ring-line-strong hover:bg-canvas"
+              >
+                {ui.common.seePricing}
+              </a>
               <StarRating
                 rating={app.rating}
                 count={app.ratingCount}

@@ -53,7 +53,7 @@ export const pulselogVsCloudHealthApps: ComparisonContent = {
       { label: 'Doctor PDF report', cells: [{ mark: 'yes', text: 'Multi-page clinical PDF' }, { mark: 'partial', text: 'Basic CSV or watermarked' }, { mark: 'yes', text: 'Usually gated behind subscription' }] },
       { label: 'Family profiles', cells: [{ mark: 'yes', text: 'Me, Mom, Dad on 1 iPhone' }, { mark: 'no', text: 'Single profile' }, { mark: 'partial', text: 'Separate accounts needed' }] },
       { label: 'Apple Health sync', cells: [{ mark: 'yes', text: 'Optional two-way sync' }, { mark: 'partial', text: 'Often write-only' }, { mark: 'yes', text: 'Usually supported' }] },
-      { label: 'Price', cells: ['Free, or $12.99 once', 'Free with ads / $4–8 mo', '$5–12 per month'] },
+      { label: 'Price', cells: ['$0 free, $6.99/yr or $12.99 once', 'Free with ads / $4–8 mo', '$5–12 per month'] },
     ],
     footnote: 'Typical competitor behaviors reflect common App Store blood pressure logs reviewed in 2026. Hardware companion apps (Omron, Withings) are free with their devices.',
   },

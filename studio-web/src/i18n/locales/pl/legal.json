@@ -15,9 +15,9 @@
     },
     "stillhum": {
       "category": "Zdrowie",
-      "short": "Proceduralny biały szum i dźwięki do snu",
-      "tagline": "Syntetyzuj płynne pejzaże dźwiękowe do snu lokalnie w czasie rzeczywistym bez żadnych uprawnień.",
-      "description": "Miksuj proceduralne generatory szumu białego, różowego, brązowego i zielonego, deszczu, oceanu i wentylatora w pamięci RAM z płynnym wyciszaniem."
+      "short": "Biały szum i mikser dźwięków do snu",
+      "tagline": "StillHum łączy 6 generatorów DSP w czasie rzeczywistym z 19 prawdziwymi nagraniami studyjnymi — bez zacięć pętli, bez reklam i 100% offline.",
+      "description": "Odblokuj 25 dźwięków, łącz do 6 warstw z korektorem kanałów, presetami dla dzieci i na szumy, kopią i widżetami."
     }
   },
   "privacy": {
@@ -54,9 +54,10 @@
         },
         {
           "id": "purchases",
-          "title": "4. Zakupy przez StoreKit 2, eksporty i usuwanie",
+          "title": "4. Zakupy przez StoreKit 2 & RevenueCat, eksporty i usuwanie",
           "body": [
             "Zakupy w aplikacji (PulseLog Pro dożywotnio z Family Sharing lub automatycznie odnawiana subskrypcja Pro roczna) są obsługiwane wyłącznie przez Apple StoreKit 2. Nigdy nie widzimy danych Twojej karty płatniczej. Subskrypcje roczne odnawiają się automatycznie, chyba że zostaną anulowane co najmniej 24 godziny przed końcem bieżącego okresu w ustawieniach konta Apple ID.",
+            "Aby zweryfikować uprawnienia PulseLog Pro (jednorazowy Dożywotni lub Roczny) i umożliwić przywracanie zakupów na Twoich urządzeniach, PulseLog korzysta z Apple StoreKit i RevenueCat. RevenueCat przetwarza anonimowe potwierdzenia zakupów z App Store (Historię zakupów) wyłącznie w celu działania aplikacji. Dane te nie są powiązane z Twoją tożsamością i nigdy nie służą do reklam ani śledzenia między aplikacjami.",
             "Jeśli eksportujesz raport PDF dla lekarza, plik CSV lub kopię zapasową JSON, plik trafia wyłącznie tam, gdzie sam go wyślesz za pomocą arkusza udostępniania iOS. Możesz usunąć wszystkie wpisy w dowolnym momencie w Ustawieniach lub odinstalowując aplikację."
           ]
         },
@@ -108,9 +109,10 @@
         },
         {
           "id": "purchases",
-          "title": "4. Zakupy przez StoreKit 2, eksporty i usuwanie",
+          "title": "4. Zakupy przez StoreKit 2 & RevenueCat, eksporty i usuwanie",
           "body": [
             "Zakupy SubWard Pro (dożywotnio z Family Sharing lub automatycznie odnawiana subskrypcja roczna) są obsługiwane wyłącznie przez Apple StoreKit 2. Plany roczne odnawiają się automatycznie, chyba że zostaną anulowane co najmniej 24 godziny przed datą odnowienia w ustawieniach konta Apple ID.",
+            "Aby zweryfikować uprawnienia SubWard Pro (jednorazowy Dożywotni lub Roczny) i umożliwić przywracanie zakupów na Twoich urządzeniach, SubWard korzysta z Apple StoreKit i RevenueCat. RevenueCat przetwarza anonimowe potwierdzenia zakupów z App Store (Historię zakupów) wyłącznie w celu działania aplikacji. Dane te nie są powiązane z Twoją tożsamością i nigdy nie służą do reklam ani śledzenia między aplikacjami.",
             "Eksporty CSV i JSON powstają na urządzeniu tylko wtedy, gdy sam je uruchomisz. Możesz usunąć wszystkie wpisy w dowolnym momencie w Ustawieniach lub odinstalowując aplikację."
           ]
         },
@@ -127,7 +129,7 @@
       "updated": "10 grudnia 2026",
       "summary": [
         "Brak wymaganych uprawnień sprzętowych",
-        "100% dźwięku proceduralnego w RAM",
+        "25 dźwięków (6 DSP + 19 prawdziwych nagrań) · 100% offline",
         "Zero reklam, trackerów i wyskakujących okien"
       ],
       "sections": [
@@ -144,14 +146,15 @@
           "title": "2. Zero uprawnień sprzętowych lub śledzących",
           "body": [
             "StillHum nie prosi o żadne wrażliwe uprawnienia sprzętowe ani dostęp do danych osobowych — brak dostępu do Mikrofonu, Aparatu, Lokalizacji, Kontaktów, HealthKit i Biblioteki zdjęć.",
-            "Wszystkie barwy szumu (biały, różowy, brązowy, zielony) oraz warstwy otoczenia są syntetyzowane matematycznie w czasie rzeczywistym w pamięci urządzenia przy użyciu AVAudioEngine i AVAudioSourceNode ze standardowym odtwarzaniem w tle iOS, dzięki czemu pejzaże dźwiękowe grają dalej przy zablokowanym ekranie."
+            "StillHum łączy 6 generatorów DSP AVAudioSourceNode w czasie rzeczywistym z 19 wbudowanymi nagraniami CC0/Domeny Publicznej. Żadne dźwięki nie są przesyłane z sieci i odtwarzanie nie wymaga sprawdzania połączenia."
           ]
         },
         {
           "id": "purchases",
-          "title": "3. Zakupy przez StoreKit 2, kopie zapasowe i usuwanie",
+          "title": "3. Zakupy przez StoreKit 2 & RevenueCat, kopie zapasowe i usuwanie",
           "body": [
             "StillHum Pro (dożywotnio z Family Sharing lub automatycznie odnawiana subskrypcja roczna) jest obsługiwany wyłącznie przez Apple StoreKit 2. Plany roczne odnawiają się automatycznie, chyba że zostaną anulowane co najmniej 24 godziny przed odnowieniem w ustawieniach konta Apple ID.",
+            "Aby zweryfikować uprawnienia StillHum Pro (jednorazowy Dożywotni lub Roczny) i umożliwić przywracanie zakupów na Twoich urządzeniach, StillHum korzysta z Apple StoreKit i RevenueCat. RevenueCat przetwarza anonimowe potwierdzenia zakupów z App Store (Historię zakupów) wyłącznie w celu działania aplikacji. Dane te nie są powiązane z Twoją tożsamością i nigdy nie służą do reklam ani śledzenia między aplikacjami.",
             "Opcjonalne dzienniki snu CSV i kopie zapasowe miksów JSON tworzone są lokalnie przez arkusz udostępniania iOS. Miksy lub historię możesz usunąć w dowolnym momencie w Ustawieniach lub odinstalowując aplikację."
           ]
         },
@@ -237,14 +240,14 @@
       ]
     },
     "stillhum": {
-      "intro": "Pomoc z proceduralnymi generatorami dźwięku, miksami wielowarstwowymi, wyłącznikami snu, odtwarzaniem w tle i Pro.",
+      "intro": "Pomoc dotycząca 25 dźwięków offline (6 DSP + 19 nagrań), miksów wielowarstwowych, wyłącznika i StillHum Pro.",
       "groups": [
         {
-          "title": "Dźwięk proceduralny i wyłącznik snu",
+          "title": "Hybrydowy silnik audio i timer",
           "items": [
             {
               "q": "Dlaczego w StillHum nie słychać żadnych przerw zapętlenia?",
-              "a": "Zamiast zapętlać krótkie pliki MP3, StillHum syntetyzuje na żywo w pamięci RAM szum biały, różowy, brązowy i zielony oraz dźwięki wentylatora, deszczu, oceanu, kabiny i bicia serca."
+              "a": "StillHum łączy 6 generatorów DSP w czasie rzeczywistym z 19 prawdziwymi nagraniami studyjnymi — bez zacięć pętli, bez reklam i 100% offline. StillHum łączy 6 generatorów DSP AVAudioSourceNode w czasie rzeczywistym z 19 wbudowanymi nagraniami CC0/Domeny Publicznej. Żadne dźwięki nie są przesyłane z sieci i odtwarzanie nie wymaga sprawdzania połączenia."
             },
             {
               "q": "Czy dźwięk będzie odtwarzany dalej po zablokowaniu iPhone’a?",
