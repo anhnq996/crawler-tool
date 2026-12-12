@@ -21,23 +21,17 @@ export default function OpenGraphImage() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <div
-            style={{
-              width: '44px',
-              height: '44px',
-              borderRadius: '12px',
-              backgroundColor: '#0F172A',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#FFFFFF',
-              fontSize: '22px',
-              fontWeight: 700,
-            }}
-          >
-            H
-          </div>
-          <span style={{ fontSize: '28px', fontWeight: 700, letterSpacing: '-0.02em' }}>
+          <svg width="52" height="52" viewBox="0 0 512 512" fill="none">
+            <rect x="8" y="8" width="496" height="496" rx="112" fill="#111C44" />
+            <rect x="14" y="14" width="484" height="484" rx="106" stroke="#FFFFFF" strokeOpacity="0.16" strokeWidth="6" />
+            <circle cx="256" cy="256" r="190" stroke="#93C5FD" strokeOpacity="0.18" strokeWidth="5" />
+            <circle cx="390" cy="122" r="24" fill="#10B981" stroke="#FFFFFF" strokeWidth="6" />
+            <rect x="96" y="152" width="320" height="58" rx="24" fill="#FFFFFF" />
+            <rect x="136" y="226" width="58" height="144" rx="22" fill="#E2E8F0" />
+            <rect x="318" y="226" width="58" height="144" rx="22" fill="#E2E8F0" />
+            <rect x="208" y="276" width="96" height="36" rx="18" fill="#3B82F6" />
+          </svg>
+          <span style={{ fontSize: '30px', fontWeight: 700, letterSpacing: '-0.025em' }}>
             HelpfulBench
           </span>
           <span
