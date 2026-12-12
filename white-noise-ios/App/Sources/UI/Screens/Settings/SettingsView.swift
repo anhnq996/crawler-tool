@@ -50,7 +50,7 @@ public struct SettingsView: View {
 
                             Text(
                                 storeManager.isPro
-                                    ? L10n.tr("All 25 sounds, 6-layer mixing, 3-band EQ, unlimited custom mixes, backup & Widgets unlocked via StoreKit 2.", locale: locale)
+                                    ? L10n.tr("All 50 sounds, 6-layer mixing, 3-band EQ, unlimited custom mixes, backup & Widgets unlocked via StoreKit 2.", locale: locale)
                                     : L10n.tr("9 core sounds, 15s Pro previews, 4 presets, and full sleep timer stay free forever with 0 ads.", locale: locale)
                             )
                             .font(AppTypography.caption)

@@ -131,23 +131,31 @@ public enum ThemeColors {
             switch soundType {
             case .whiteNoise: return UIColor(red: 0.278, green: 0.333, blue: 0.412, alpha: 1.0) // #475569
             case .pinkNoise: return UIColor(red: 0.745, green: 0.094, blue: 0.365, alpha: 1.0)  // #BE185D
-            case .brownNoise: return UIColor(red: 0.706, green: 0.325, blue: 0.035, alpha: 1.0) // #B45309
-            case .greenNoise: return UIColor(red: 0.016, green: 0.471, blue: 0.341, alpha: 1.0) // #047857
+            case .brownNoise, .vinylCrackle:
+                return UIColor(red: 0.706, green: 0.325, blue: 0.035, alpha: 1.0)               // #B45309
+            case .greenNoise, .meadowWind, .nightFrogs, .forestWalk:
+                return UIColor(red: 0.016, green: 0.471, blue: 0.341, alpha: 1.0)               // #047857
+            case .blueNoise, .tableFan, .washingMachine:
+                return UIColor(red: 0.012, green: 0.412, blue: 0.631, alpha: 1.0)               // #0369A1
+            case .violetNoise, .deltaSleepTone, .thetaCalmTone, .chillLofi:
+                return UIColor(red: 0.427, green: 0.157, blue: 0.851, alpha: 1.0)               // #6D28D9
+            case .grayNoise, .dishwasherHum:
+                return UIColor(red: 0.278, green: 0.333, blue: 0.412, alpha: 1.0)               // #475569
             case .rain, .rainOnWindow, .heavyRain, .rainOnPorchRoof:
                 return UIColor(red: 0.114, green: 0.306, blue: 0.847, alpha: 1.0)               // #1D4ED8
-            case .distantThunder, .cabinDrone, .nightTrain, .deepSleepDrone:
+            case .distantThunder, .summerThunderstorm, .cabinDrone, .nightTrain, .deepSleepDrone, .distantHighway:
                 return UIColor(red: 0.263, green: 0.220, blue: 0.792, alpha: 1.0)               // #4338CA
-            case .oceanSurf, .forestStream:
+            case .oceanSurf, .forestStream, .recedingTide, .riverRapids, .steadyShower, .nightSailboat:
                 return UIColor(red: 0.055, green: 0.455, blue: 0.565, alpha: 1.0)               // #0E7490
             case .pineForestBreeze, .morningBirds:
                 return UIColor(red: 0.016, green: 0.471, blue: 0.341, alpha: 1.0)               // #047857
             case .nightCrickets:
                 return UIColor(red: 0.427, green: 0.157, blue: 0.851, alpha: 1.0)               // #6D28D9
-            case .cozyFireplace, .coffeeShop, .purringCat:
+            case .cozyFireplace, .coffeeShop, .purringCat, .windChimes, .cabinWoodstove, .clockTicking, .summerCicadas:
                 return UIColor(red: 0.761, green: 0.255, blue: 0.047, alpha: 1.0)               // #C2410C
             case .boxFan, .airConditioner, .clothesDryer:
                 return UIColor(red: 0.012, green: 0.412, blue: 0.631, alpha: 1.0)               // #0369A1
-            case .wombHeartbeat, .warmPiano:
+            case .wombHeartbeat, .warmPiano, .babyShush, .acousticGuitar:
                 return UIColor(red: 0.745, green: 0.071, blue: 0.235, alpha: 1.0)               // #BE123C
             }
         })

@@ -84,7 +84,7 @@ public struct PaywallView: View {
                 .font(.system(.title2, design: .rounded).weight(.bold))
                 .multilineTextAlignment(.center)
 
-            Text(L10n.tr("9 core sounds and the sleep timer stay free forever with 0 ads. Unlock all 25 sounds, 6-layer mixing, 3-band EQ, Baby & Tinnitus presets, backup & Widgets.", locale: locale))
+            Text(L10n.tr("9 core sounds and the sleep timer stay free forever with 0 ads. Unlock all 50 sounds, 6-layer mixing, 3-band EQ, Baby & Tinnitus presets, backup & Widgets.", locale: locale))
                 .font(AppTypography.body)
                 .foregroundStyle(ThemeColors.textSecondary)
                 .multilineTextAlignment(.center)
@@ -118,7 +118,7 @@ public struct PaywallView: View {
                 Divider()
                 comparisonRow(feature: L10n.tr("Full Smooth Fade Sleep Timer", locale: locale), free: true, pro: true)
                 Divider()
-                comparisonRow(feature: L10n.tr("Sound Library (9 Free vs. All 25)", locale: locale), free: true, pro: true)
+                comparisonRow(feature: L10n.tr("Sound Library (9 Free vs. All 50)", locale: locale), free: true, pro: true)
                 Divider()
                 comparisonRow(feature: L10n.tr("15s Live Preview for Pro Sounds", locale: locale), free: true, pro: true)
                 Divider()

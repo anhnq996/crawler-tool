@@ -337,10 +337,17 @@ public final class StereoLoopBuffer: @unchecked Sendable {
             return nil
         }
 
-        while true {
+        while audioFile.framePosition < audioFile.length {
+            let remainingFrames = audioFile.length - audioFile.framePosition
+            let framesToRead = AVAudioFrameCount(min(Int64(chunkCapacity), remainingFrames))
+            guard framesToRead > 0 else { break }
+            readBuffer.frameLength = 0
             do {
-                try audioFile.read(into: readBuffer)
+                try audioFile.read(into: readBuffer, frameCount: framesToRead)
             } catch {
+                if !leftChannel.isEmpty {
+                    break
+                }
                 return nil
             }
             let framesRead = Int(readBuffer.frameLength)
@@ -471,6 +478,14 @@ public struct ProceduralGeneratorState: Sendable {
     private var wombLPL = BiquadState()
     private var wombLPR = BiquadState()
 
+    // Blue, Violet, Binaural (Delta/Theta) & Baby Shush DSP states
+    private var bluePrevL: Double = 0.0
+    private var bluePrevR: Double = 0.0
+    private var binauralPhaseL: Double = 0.0
+    private var binauralPhaseR: Double = 0.0
+    private var shushClock: Double = 0.0
+    private var blueHPCoeff = BiquadFilterCoefficients.identity
+
     // Cached voice coefficients for current sampleRate
     private var cachedSampleRate: Double = 0.0
     private var whiteLPCoeff = BiquadFilterCoefficients.identity
@@ -548,6 +563,11 @@ public struct ProceduralGeneratorState: Sendable {
         heartPhase = 0.0
         wombLPL.reset()
         wombLPR.reset()
+        bluePrevL = 0.0
+        bluePrevR = 0.0
+        binauralPhaseL = 0.0
+        binauralPhaseR = 0.0
+        shushClock = 0.0
         eqLowStateL.reset()
         eqMidStateL.reset()
         eqHighStateL.reset()
@@ -619,6 +639,7 @@ public struct ProceduralGeneratorState: Sendable {
         rainBedLPCoeff = BiquadFilterCoefficients.lowPass(sampleRate: sr, frequency: 3_600.0, q: 0.65)
         cabinLPCoeff = BiquadFilterCoefficients.lowPass(sampleRate: sr, frequency: 740.0, q: 0.70)
         wombLPCoeff = BiquadFilterCoefficients.lowPass(sampleRate: sr, frequency: 280.0, q: 0.75)
+        blueHPCoeff = BiquadFilterCoefficients.highPass(sampleRate: sr, frequency: 240.0, q: 0.707)
 
         eqLowCoeff = BiquadFilterCoefficients.lowShelf(sampleRate: sr, frequency: AppConstants.lowEQFrequencyHz, gainDB: eqLowGainDB)
         eqMidCoeff = BiquadFilterCoefficients.peakingEQ(sampleRate: sr, frequency: AppConstants.midEQFrequencyHz, gainDB: eqMidGainDB, q: 0.9)
@@ -739,6 +760,74 @@ public struct ProceduralGeneratorState: Sendable {
                 left = greenLPL.process(greenHPL.process(pL, coefficients: greenHPCoeff), coefficients: greenLPCoeff)
                 right = greenTPR.process(greenHPR.process(pR, coefficients: greenHPCoeff), coefficients: greenLPCoeff)
 
+            case .blueNoise:
+                // +3 dB/oct differentiated light pink/white blend shaped safely below Nyquist
+                let wL = pinkLeft.nextSample(using: &prngLeft) * 0.55 + prngLeft.nextBipolarDouble() * 0.25
+                let wR = pinkRight.nextSample(using: &prngRight) * 0.55 + prngRight.nextBipolarDouble() * 0.25
+                let diffL = wL - 0.52 * bluePrevL
+                let diffR = wR - 0.52 * bluePrevR
+                bluePrevL = wL
+                bluePrevR = wR
+                left = whiteLPL.process(greenHPL.process(diffL, coefficients: blueHPCoeff), coefficients: whiteLPCoeff) * 0.92
+                right = whiteLPR.process(greenHPR.process(diffR, coefficients: blueHPCoeff), coefficients: whiteLPCoeff) * 0.92
+
+            case .violetNoise:
+                // +6 dB/oct differentiated noise gently rolled off above 13.5 kHz for crisp tinnitus masking
+                let wL = prngLeft.nextBipolarDouble() * 0.34
+                let wR = prngRight.nextBipolarDouble() * 0.34
+                let diffL = wL - bluePrevL
+                let diffR = wR - bluePrevR
+                bluePrevL = wL
+                bluePrevR = wR
+                left = whiteLPL.process(diffL, coefficients: whiteLPCoeff)
+                right = whiteLPR.process(diffR, coefficients: whiteLPCoeff)
+
+            case .grayNoise:
+                // Balanced equal-loudness psychoacoustic contour combining warm low foundation and soft air
+                let bL = nextBrownSample(isLeft: true) * 0.48
+                let bR = nextBrownSample(isLeft: false) * 0.48
+                let pL = pinkLeft.nextSample(using: &prngLeft) * 0.36
+                let pR = pinkRight.nextSample(using: &prngRight) * 0.36
+                let airL = whiteLPL.process(greenHPL.process(prngLeft.nextBipolarDouble() * 0.16, coefficients: greenHPCoeff), coefficients: whiteLPCoeff)
+                let airR = whiteLPR.process(greenHPR.process(prngRight.nextBipolarDouble() * 0.16, coefficients: greenHPCoeff), coefficients: whiteLPCoeff)
+                left = bL + pL + airL
+                right = bR + pR + airR
+
+            case .deltaSleepTone:
+                let dt = 1.0 / sr
+                binauralPhaseL += 2.0 * Double.pi * 128.0 * dt
+                binauralPhaseR += 2.0 * Double.pi * 130.0 * dt
+                if binauralPhaseL > 2.0 * Double.pi { binauralPhaseL -= 2.0 * Double.pi }
+                if binauralPhaseR > 2.0 * Double.pi { binauralPhaseR -= 2.0 * Double.pi }
+                let padL = wombLPL.process(pinkLeft.nextSample(using: &prngLeft) * 0.30, coefficients: wombLPCoeff)
+                let padR = wombLPR.process(pinkRight.nextSample(using: &prngRight) * 0.30, coefficients: wombLPCoeff)
+                left = sin(binauralPhaseL) * 0.16 + sin(binauralPhaseL * 0.5) * 0.05 + padL
+                right = sin(binauralPhaseR) * 0.16 + sin(binauralPhaseR * 0.5) * 0.05 + padR
+
+            case .thetaCalmTone:
+                let dt = 1.0 / sr
+                binauralPhaseL += 2.0 * Double.pi * 174.0 * dt
+                binauralPhaseR += 2.0 * Double.pi * 180.0 * dt
+                if binauralPhaseL > 2.0 * Double.pi { binauralPhaseL -= 2.0 * Double.pi }
+                if binauralPhaseR > 2.0 * Double.pi { binauralPhaseR -= 2.0 * Double.pi }
+                let padL = cabinLPL.process(pinkLeft.nextSample(using: &prngLeft) * 0.28, coefficients: cabinLPCoeff)
+                let padR = cabinLPR.process(pinkRight.nextSample(using: &prngRight) * 0.28, coefficients: cabinLPCoeff)
+                left = sin(binauralPhaseL) * 0.15 + sin(binauralPhaseL * 1.5) * 0.03 + padL
+                right = sin(binauralPhaseR) * 0.15 + sin(binauralPhaseR * 1.5) * 0.03 + padR
+
+            case .babyShush:
+                let dt = 1.0 / sr
+                let period = 1.54
+                shushClock += dt
+                if shushClock >= period { shushClock -= period }
+                let norm = shushClock / period
+                let burst = norm < 0.58 ? sin((norm / 0.58) * Double.pi) : 0.0
+                let env = 0.18 + 0.82 * pow(burst, 1.35)
+                let breathL = rainBedLPL.process(pinkLeft.nextSample(using: &prngLeft) * 0.72, coefficients: rainBedLPCoeff)
+                let breathR = rainBedLPR.process(pinkRight.nextSample(using: &prngRight) * 0.72, coefficients: rainBedLPCoeff)
+                left = breathL * env
+                right = breathR * env
+
             case .boxFan:
                 let dt = 1.0 / sr
                 fanPhase += 2.0 * Double.pi * 58.0 * dt
@@ -773,34 +862,37 @@ public struct ProceduralGeneratorState: Sendable {
                 left = flowL * flowMod + pulse
                 right = flowR * flowMod + pulse
 
-            // Procedural fallback voices for the 19 field-recording types when bundle buffers are not loaded (e.g. unit tests / async decode gap)
-            case .rain, .rainOnWindow, .rainOnPorchRoof:
+            // Procedural fallback voices for the 38 field-recording types when bundle buffers are not loaded (e.g. unit tests / async decode gap)
+            case .rain, .rainOnWindow, .rainOnPorchRoof, .steadyShower:
                 let sample = nextRainFallback(sampleRate: sr, dropletDensity: 38.0, bedLevel: 0.68)
                 left = sample.left
                 right = sample.right
 
-            case .heavyRain:
+            case .heavyRain, .riverRapids:
                 let sample = nextRainFallback(sampleRate: sr, dropletDensity: 72.0, bedLevel: 0.85)
                 left = sample.left
                 right = sample.right
 
-            case .oceanSurf, .forestStream:
+            case .oceanSurf, .forestStream, .recedingTide, .nightSailboat:
                 let sample = nextOceanFallback(sampleRate: sr)
                 left = sample.left
                 right = sample.right
 
-            case .distantThunder, .cabinDrone, .nightTrain, .airConditioner, .clothesDryer:
+            case .distantThunder, .summerThunderstorm, .cabinDrone, .nightTrain, .airConditioner,
+                 .clothesDryer, .tableFan, .dishwasherHum, .washingMachine, .distantHighway:
                 let sample = nextCabinFallback(sampleRate: sr)
                 left = sample.left
                 right = sample.right
 
-            case .pineForestBreeze, .nightCrickets, .morningBirds, .cozyFireplace, .coffeeShop, .purringCat:
+            case .pineForestBreeze, .nightCrickets, .morningBirds, .cozyFireplace, .coffeeShop,
+                 .purringCat, .meadowWind, .nightFrogs, .summerCicadas, .forestWalk,
+                 .windChimes, .cabinWoodstove, .vinylCrackle, .clockTicking:
                 let pL = pinkLeft.nextSample(using: &prngLeft) * 0.75
                 let pR = pinkRight.nextSample(using: &prngRight) * 0.75
                 left = rainBedLPL.process(pL, coefficients: rainBedLPCoeff)
                 right = rainBedLPR.process(pR, coefficients: rainBedLPCoeff)
 
-            case .warmPiano, .deepSleepDrone:
+            case .warmPiano, .deepSleepDrone, .chillLofi, .acousticGuitar:
                 let dt = 1.0 / sr
                 cabinPhase1 += 2.0 * Double.pi * 110.0 * dt
                 if cabinPhase1 > 2.0 * Double.pi { cabinPhase1 -= 2.0 * Double.pi }

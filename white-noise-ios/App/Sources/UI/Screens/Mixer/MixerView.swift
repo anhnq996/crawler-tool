@@ -171,7 +171,7 @@ public struct MixerView: View {
                             .lineLimit(2)
                             .fixedSize(horizontal: false, vertical: true)
 
-                        Text(L10n.tr("25 sounds (6 DSP + 19 real recordings) · 100% offline", locale: locale))
+                        Text(L10n.tr("50 sounds (12 DSP + 38 real recordings) · 100% offline", locale: locale))
                             .font(AppTypography.caption)
                             .foregroundStyle(ThemeColors.textSecondary)
                             .lineLimit(2)
@@ -338,7 +338,7 @@ public struct MixerView: View {
                     .accessibilityLabel(L10n.tr("Dismiss preview notice", locale: locale))
                 }
 
-                Text(L10n.tr("Start your 7-day free trial or unlock Lifetime Pro to listen to all 25 sounds all night.", locale: locale))
+                Text(L10n.tr("Start your 7-day free trial or unlock Lifetime Pro to listen to all 50 sounds all night.", locale: locale))
                     .font(AppTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
 

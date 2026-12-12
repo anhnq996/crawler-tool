@@ -21,7 +21,22 @@ final class SleepTimerAndMixerTests: XCTestCase {
         let freeCount = ProceduralSoundType.allCases.filter { !$0.isProOnly }.count
         let proCount = ProceduralSoundType.allCases.filter(\.isProOnly).count
         XCTAssertEqual(freeCount, 9)
-        XCTAssertEqual(proCount, 16)
+        XCTAssertEqual(proCount, 41)
+
+        let newlyAddedProSounds: [ProceduralSoundType] = [
+            .blueNoise, .violetNoise, .grayNoise,
+            .summerThunderstorm, .recedingTide, .riverRapids, .steadyShower, .meadowWind,
+            .nightFrogs, .summerCicadas, .forestWalk, .windChimes, .cabinWoodstove,
+            .vinylCrackle, .clockTicking, .tableFan, .dishwasherHum, .washingMachine,
+            .nightSailboat, .distantHighway, .deltaSleepTone, .thetaCalmTone, .babyShush,
+            .chillLofi, .acousticGuitar,
+        ]
+        XCTAssertEqual(newlyAddedProSounds.count, 25)
+        for proSound in newlyAddedProSounds {
+            XCTAssertTrue(proSound.isProOnly, "\(proSound.rawValue) must be Pro-only")
+            XCTAssertFalse(store.canUseSound(proSound), "Free user must not unlock \(proSound.rawValue)")
+            XCTAssertFalse(engine.addLayer(proSound), "Free user must not add Pro layer \(proSound.rawValue)")
+        }
 
         XCTAssertEqual(engine.maxAllowedLayers, 1)
         XCTAssertTrue(store.canUseSound(.rain))
@@ -49,8 +64,11 @@ final class SleepTimerAndMixerTests: XCTestCase {
         XCTAssertFalse(engine.addLayer(.brownNoise))
         XCTAssertFalse(engine.addLayer(.cozyFireplace))
 
-        // Pro unlocks all 25 sounds, up to 6 layers, custom mixes, backup, Widgets, and biquad Tone EQ
+        // Pro unlocks all 50 sounds, up to 6 layers, custom mixes, backup, Widgets, and biquad Tone EQ
         store.applyUITestProOverride(true)
+        for proSound in newlyAddedProSounds {
+            XCTAssertTrue(store.canUseSound(proSound), "Pro user should unlock \(proSound.rawValue)")
+        }
         XCTAssertEqual(engine.maxAllowedLayers, 6)
         XCTAssertTrue(store.canUseSound(.cozyFireplace))
         XCTAssertTrue(store.canUseToneEQ())

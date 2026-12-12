@@ -3,8 +3,8 @@ import XCTest
 @testable import WhiteNoise
 
 final class ProceduralSoundDSPTests: XCTestCase {
-    func testAllTwentyFiveSoundsProduceContinuousFiniteNonSilentAudio() {
-        XCTAssertEqual(ProceduralSoundType.allCases.count, 25)
+    func testAllFiftySoundsProduceContinuousFiniteNonSilentAudio() {
+        XCTAssertEqual(ProceduralSoundType.allCases.count, 50)
         let sampleRate = 44_100.0
         let frameCount = 4_096
 
@@ -25,6 +25,24 @@ final class ProceduralSoundDSPTests: XCTestCase {
             let rms = sqrt(sumSq / Double(frameCount))
             XCTAssertGreaterThan(rms, 0.002, "\(soundType.rawValue) was unexpectedly silent")
             XCTAssertLessThan(maxAbs, 2.5, "\(soundType.rawValue) exceeded expected pre-limiter headroom")
+        }
+    }
+
+    func testAllThirtyEightFieldRecordingsLoadFromBundleWithUniqueResources() {
+        let recorded = ProceduralSoundType.allCases.filter(\.isFieldRecording)
+        XCTAssertEqual(recorded.count, 38)
+        let resourceNames = recorded.compactMap(\.audioResourceName)
+        XCTAssertEqual(resourceNames.count, 38)
+        XCTAssertEqual(Set(resourceNames).count, 38)
+
+        for sound in recorded {
+            guard let name = sound.audioResourceName else {
+                XCTFail("Missing resource name for \(sound.rawValue)")
+                continue
+            }
+            let loop = StereoLoopBuffer.loadFromBundle(resourceName: name, bundle: .main)
+            XCTAssertNotNil(loop, "Failed to decode bundled .m4a for \(sound.rawValue) (\(name).m4a)")
+            XCTAssertGreaterThan(loop?.frameCount ?? 0, 44_100, "\(name).m4a unexpectedly short")
         }
     }
 

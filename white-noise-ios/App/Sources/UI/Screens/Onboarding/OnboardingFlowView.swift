@@ -132,7 +132,7 @@ public struct OnboardingFlowView: View {
                         .multilineTextAlignment(.center)
                         .foregroundStyle(ThemeColors.textPrimary)
 
-                    Text(L10n.tr("StillHum pairs 6 real-time DSP generators with 19 studio-mastered field recordings — zero harsh loops, zero ads, and 100% offline.", locale: locale))
+                    Text(L10n.tr("StillHum pairs 12 real-time DSP generators with 38 studio-mastered field recordings — zero harsh loops, zero ads, and 100% offline.", locale: locale))
                         .font(AppTypography.body)
                         .multilineTextAlignment(.center)
                         .foregroundStyle(ThemeColors.textSecondary)
@@ -157,13 +157,13 @@ public struct OnboardingFlowView: View {
                     icon: "waveform.path",
                     color: ThemeColors.statusActive,
                     title: L10n.tr("9 Core Sounds + Full Timer Free Forever", locale: locale),
-                    detail: L10n.tr("Listen to 9 sleep sounds, preview all 16 Pro recordings for 15 seconds, and use the smooth fade-out sleep timer with 0 ads.", locale: locale)
+                    detail: L10n.tr("Listen to 9 sleep sounds, preview all 41 Pro sounds for 15 seconds, and use the smooth fade-out sleep timer with 0 ads.", locale: locale)
                 )
                 onboardingRow(
                     icon: "slider.horizontal.3",
                     color: ThemeColors.brandTint,
-                    title: L10n.tr("6-Layer Mixer, 3-Band EQ & 25 Sounds", locale: locale),
-                    detail: L10n.tr("Unlock all 25 sounds, blend up to 6 layers with per-channel EQ, Baby & Tinnitus presets, custom mixes, backup & Widgets.", locale: locale)
+                    title: L10n.tr("6-Layer Mixer, 3-Band EQ & 50 Sounds", locale: locale),
+                    detail: L10n.tr("Unlock all 50 sounds, blend up to 6 layers with per-channel EQ, Baby & Tinnitus presets, custom mixes, backup & Widgets.", locale: locale)
                 )
                 onboardingRow(
                     icon: "checkmark.seal.fill",
