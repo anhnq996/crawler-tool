@@ -322,4 +322,103 @@ final class SleepTimerAndMixerTests: XCTestCase {
         XCTAssertNil(engine.timerTotalSeconds)
         XCTAssertNil(engine.timerRemainingSeconds)
     }
+
+    func testSoundAuditionPlaysRestoresPreviousMixAndCapsLockedProAuditionAt15Seconds() {
+        let suiteName = "stillhum.tests.audition.\(UUID().uuidString)"
+        let testDefaults = UserDefaults(suiteName: suiteName)!
+        defer { testDefaults.removePersistentDomain(forName: suiteName) }
+
+        let store = HDStoreManager(defaults: testDefaults)
+        store.applyUITestProOverride(false)
+        let prefs = AppPreferences(defaults: testDefaults)
+        prefs.defaultFadeInSeconds = 0.0
+
+        let engine = SleepAudioEngine(
+            renderController: AudioRenderController(),
+            storeManager: store,
+            preferences: prefs
+        )
+
+        var sessionCount = 0
+        engine.onSessionCompleted = { _ in
+            sessionCount += 1
+        }
+
+        // 1. Start on a Free sound with an active 30-min timer
+        engine.setSleepTimer(seconds: 1_800.0)
+        XCTAssertTrue(engine.toggleSound(.brownNoise, allowStacking: false))
+        XCTAssertEqual(engine.layers.first?.soundType, .brownNoise)
+        XCTAssertTrue(engine.isPlaying)
+        let originalMasterVolume = engine.masterVolume
+
+        // Auditioning a second Free sound plays immediately without a 15s cap and preserves the original snapshot
+        engine.startAudition(sound: .rain)
+        XCTAssertTrue(engine.isAuditioning(sound: .rain))
+        XCTAssertNil(engine.auditionRemainingSeconds)
+        XCTAssertNil(engine.timerEndDate)
+        XCTAssertEqual(engine.layers.first?.soundType, .rain)
+
+        // Switching to another sound preserves the very first snapshot (.brownNoise)
+        engine.startAudition(sound: .pinkNoise)
+        XCTAssertTrue(engine.isAuditioning(sound: .pinkNoise))
+        XCTAssertFalse(engine.isAuditioning(sound: .rain))
+        XCTAssertEqual(engine.layers.first?.soundType, .pinkNoise)
+
+        // Stopping audition restores the previous playing sound and resumes timer countdown
+        engine.stopAudition(restorePrevious: true)
+        XCTAssertNil(engine.activeAudition)
+        XCTAssertEqual(engine.layers.first?.soundType, .brownNoise)
+        XCTAssertTrue(engine.isPlaying)
+        XCTAssertNotNil(engine.timerEndDate)
+        XCTAssertEqual(sessionCount, 0)
+
+        // 2. Free user auditioning a locked Pro sound gets a 15-second cap and auto-restores without Mixer preview banner
+        let start = Date()
+        engine.startAudition(sound: .cozyFireplace, now: start)
+        XCTAssertTrue(engine.isAuditioning(sound: .cozyFireplace))
+        XCTAssertEqual(engine.auditionRemainingSeconds ?? 0.0, 15.0, accuracy: 0.1)
+
+        engine.advanceTimerTick(now: start.addingTimeInterval(14.2))
+        XCTAssertTrue(engine.isFadingOut)
+        XCTAssertEqual(engine.auditionRemainingSeconds ?? 0.0, 0.8, accuracy: 0.1)
+
+        _ = engine.renderController.renderOfflineStereo(frameCount: 88_200, sampleRate: 44_100.0)
+        engine.advanceTimerTick(now: start.addingTimeInterval(16.0))
+        XCTAssertNil(engine.activeAudition)
+        XCTAssertFalse(engine.showProPreviewEndedBanner)
+        XCTAssertEqual(engine.layers.first?.soundType, .brownNoise)
+        XCTAssertTrue(engine.isPlaying)
+        XCTAssertEqual(sessionCount, 0)
+
+        // 3. Draft mix audition supports live layer/volume updates and restores cleanly
+        store.applyUITestProOverride(true)
+        engine.stopImmediately(recordSession: false)
+        XCTAssertFalse(engine.isPlaying)
+
+        let draft = [
+            SoundLayerConfig(soundType: .oceanSurf, volume: 0.6),
+            SoundLayerConfig(soundType: .warmPiano, volume: 0.4),
+        ]
+        engine.startAudition(draftLayers: draft, masterVolume: 0.55)
+        XCTAssertTrue(engine.isAuditioningDraftMix)
+        XCTAssertNil(engine.auditionRemainingSeconds)
+        XCTAssertEqual(engine.layers.map(\.soundType), [.oceanSurf, .warmPiano])
+        XCTAssertEqual(engine.masterVolume, 0.55, accuracy: 0.001)
+
+        let updatedDraft = [
+            SoundLayerConfig(soundType: .oceanSurf, volume: 0.8),
+            SoundLayerConfig(soundType: .warmPiano, volume: 0.5),
+            SoundLayerConfig(soundType: .rainOnWindow, volume: 0.3),
+        ]
+        engine.updateDraftMixAudition(layers: updatedDraft, masterVolume: 0.7)
+        XCTAssertEqual(engine.layers.map(\.soundType), [.oceanSurf, .warmPiano, .rainOnWindow])
+        XCTAssertEqual(engine.masterVolume, 0.7, accuracy: 0.001)
+
+        engine.stopAudition(restorePrevious: true)
+        XCTAssertNil(engine.activeAudition)
+        XCTAssertFalse(engine.isPlaying)
+        XCTAssertEqual(engine.layers.first?.soundType, .brownNoise)
+        XCTAssertEqual(engine.masterVolume, originalMasterVolume, accuracy: 0.001)
+        XCTAssertEqual(sessionCount, 0)
+    }
 }

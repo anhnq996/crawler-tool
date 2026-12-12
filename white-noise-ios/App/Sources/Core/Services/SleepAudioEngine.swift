@@ -7,6 +7,11 @@ import SwiftData
 import UIKit
 #endif
 
+public enum AuditionTarget: Equatable, Sendable {
+    case singleSound(ProceduralSoundType)
+    case draftMix
+}
+
 @MainActor
 @Observable
 public final class SleepAudioEngine {
@@ -32,6 +37,10 @@ public final class SleepAudioEngine {
     public var previewRemainingSeconds: TimeInterval = 0.0
     public var lastPreviewedProSound: ProceduralSoundType? = nil
     public var showProPreviewEndedBanner: Bool = false
+
+    // Picker / Save-Mix Sheet Audition State
+    public var activeAudition: AuditionTarget? = nil
+    public var auditionRemainingSeconds: TimeInterval? = nil
 
     public var liveLevelNormalized: Double = 0.0
     public var currentEnvelopeGain: Double = 0.0
@@ -66,6 +75,19 @@ public final class SleepAudioEngine {
     private var prePreviewMixID: UUID? = nil
     private var prePreviewMixTitle: String? = nil
     private var prePreviewCategory: PresetCategory? = nil
+
+    // Audition restore state
+    private struct PreAuditionSnapshot {
+        let layers: [SoundLayerConfig]
+        let masterVolume: Double
+        let activeMixID: UUID?
+        let activeMixTitle: String
+        let activeCategory: PresetCategory
+        let wasPlaying: Bool
+        let timerRemainingSeconds: TimeInterval?
+    }
+    private var auditionEndDate: Date? = nil
+    private var preAuditionSnapshot: PreAuditionSnapshot? = nil
 
     // Bundled .m4a decode LRU cache (max 8 active/recent stereo buffers)
     private var sampleBufferCache: [ProceduralSoundType: StereoLoopBuffer] = [:]
@@ -117,10 +139,124 @@ public final class SleepAudioEngine {
 
     // MARK: - Layer, Preview & EQ Management
 
+    public func isAuditioning(sound: ProceduralSoundType) -> Bool {
+        activeAudition == .singleSound(sound) && isPlaying && !isFadingOut
+    }
+
+    public var isAuditioningDraftMix: Bool {
+        activeAudition == .draftMix && isPlaying && !isFadingOut
+    }
+
+    public func startAudition(sound: ProceduralSoundType, now: Date = Date()) {
+        if activeAudition == .singleSound(sound) && (isPlaying || isFadingOut) {
+            stopAudition(restorePrevious: true)
+            return
+        }
+
+        captureAuditionSnapshotIfNeeded(now: now)
+        activeAudition = .singleSound(sound)
+
+        if !storeManager.canUseSound(sound) {
+            auditionRemainingSeconds = AppConstants.proPreviewDurationSeconds
+            auditionEndDate = now.addingTimeInterval(AppConstants.proPreviewDurationSeconds)
+        } else {
+            auditionRemainingSeconds = nil
+            auditionEndDate = nil
+        }
+
+        layers = [SoundLayerConfig(soundType: sound, volume: 0.85)]
+        activeMixID = nil
+        activeMixTitle = sound.localizedTitle()
+        play()
+    }
+
+    public func startAudition(draftLayers: [SoundLayerConfig], masterVolume: Double, now: Date = Date()) {
+        guard !draftLayers.isEmpty else { return }
+
+        if activeAudition == .draftMix && (isPlaying || isFadingOut) {
+            stopAudition(restorePrevious: true)
+            return
+        }
+
+        captureAuditionSnapshotIfNeeded(now: now)
+        activeAudition = .draftMix
+
+        if !storeManager.isPro && (draftLayers.count > 1 || draftLayers.contains(where: { !storeManager.canUseSound($0.soundType) })) {
+            auditionRemainingSeconds = AppConstants.proPreviewDurationSeconds
+            auditionEndDate = now.addingTimeInterval(AppConstants.proPreviewDurationSeconds)
+        } else {
+            auditionRemainingSeconds = nil
+            auditionEndDate = nil
+        }
+
+        layers = draftLayers
+        self.masterVolume = min(1.0, max(0.0, masterVolume))
+        activeMixID = nil
+        play()
+    }
+
+    public func updateDraftMixAudition(layers updatedLayers: [SoundLayerConfig], masterVolume updatedVolume: Double) {
+        guard activeAudition == .draftMix, isPlaying, !updatedLayers.isEmpty else { return }
+        layers = updatedLayers
+        masterVolume = min(1.0, max(0.0, updatedVolume))
+        syncRenderConfiguration()
+    }
+
+    public func stopAudition(restorePrevious: Bool = true) {
+        guard activeAudition != nil || preAuditionSnapshot != nil else { return }
+
+        let snapshot = preAuditionSnapshot
+        clearAuditionState()
+
+        if restorePrevious, let snapshot {
+            layers = snapshot.layers
+            masterVolume = snapshot.masterVolume
+            activeMixID = snapshot.activeMixID
+            activeMixTitle = snapshot.activeMixTitle
+            activeCategory = snapshot.activeCategory
+            timerRemainingSeconds = snapshot.timerRemainingSeconds
+            if snapshot.wasPlaying {
+                play()
+            } else {
+                stopImmediately(recordSession: false)
+                syncRenderConfiguration()
+            }
+        } else {
+            stopImmediately(recordSession: false)
+        }
+    }
+
+    private func captureAuditionSnapshotIfNeeded(now: Date) {
+        guard preAuditionSnapshot == nil else { return }
+        if previewingProSound != nil {
+            cancelProPreview(restorePreviousFreeLayer: true)
+        }
+        let preservedRemaining = timerEndDate.map { max(0.0, $0.timeIntervalSince(now)) } ?? timerRemainingSeconds
+        preAuditionSnapshot = PreAuditionSnapshot(
+            layers: layers,
+            masterVolume: masterVolume,
+            activeMixID: activeMixID,
+            activeMixTitle: activeMixTitle,
+            activeCategory: activeCategory,
+            wasPlaying: isPlaying && !isFadingOut,
+            timerRemainingSeconds: preservedRemaining
+        )
+        timerRemainingSeconds = preservedRemaining
+        timerEndDate = nil
+    }
+
+    private func clearAuditionState() {
+        activeAudition = nil
+        auditionEndDate = nil
+        auditionRemainingSeconds = nil
+        preAuditionSnapshot = nil
+    }
+
     /// Selects or toggles a sound.
     /// Free users tapping a Pro sound start a live 15-second Mixer preview; tapping an active preview stops cleanly.
     @discardableResult
     public func toggleSound(_ soundType: ProceduralSoundType, allowStacking: Bool = true) -> Bool {
+        clearAuditionState()
         if !storeManager.canUseSound(soundType) {
             if previewingProSound == soundType && (isPlaying || isFadingOut) {
                 stopImmediately(recordSession: false)
@@ -181,6 +317,7 @@ public final class SleepAudioEngine {
     }
 
     public func startProSoundPreview(_ soundType: ProceduralSoundType, now: Date = Date()) {
+        clearAuditionState()
         guard !storeManager.canUseSound(soundType) else {
             _ = toggleSound(soundType, allowStacking: false)
             return
@@ -197,6 +334,30 @@ public final class SleepAudioEngine {
         }
 
         // Pause main sleep timer countdown while previewing so user's configured timer isn't consumed.
+        if activeAudition != nil {
+            if let aEnd = auditionEndDate {
+                let rem = max(0.0, aEnd.timeIntervalSince(now))
+                auditionRemainingSeconds = rem
+
+                if !isFadingOut && rem <= 1.0 {
+                    isFadingOut = true
+                    fadeStopIsNaturalCompletion = false
+                    let rampDuration = max(0.25, min(1.0, rem))
+                    fadeStopFallbackDeadline = now.addingTimeInterval(rampDuration + 0.5)
+                    pendingFadeStopEpoch = renderController.scheduleFade(
+                        from: nil,
+                        to: 0.0,
+                        durationSeconds: rampDuration,
+                        curve: fadeCurve,
+                        stopPlaybackAtEnd: true
+                    )
+                } else if rem <= 0.0 && !isFadingOut {
+                    completeFadeStop(completedNaturally: false)
+                }
+            }
+            return
+        }
+
         if let endDate = timerEndDate {
             timerRemainingSeconds = max(0.0, endDate.timeIntervalSince(now))
             timerEndDate = nil
@@ -300,6 +461,7 @@ public final class SleepAudioEngine {
     }
 
     public func loadMix(_ mix: SavedSoundMix, startPlayback: Bool = true) -> Bool {
+        clearAuditionState()
         let mixSounds = mix.layers.map(\.soundType)
         guard storeManager.canUsePreset(
             category: mix.category,
@@ -344,6 +506,8 @@ public final class SleepAudioEngine {
     /// Enforces tier limits cleanly if Pro status changes (e.g. upgrading mid-preview or subscription expiration).
     public func enforceEntitlementTierLimits() {
         if storeManager.isPro {
+            auditionEndDate = nil
+            auditionRemainingSeconds = nil
             if previewingProSound != nil {
                 previewingProSound = nil
                 previewEndDate = nil
@@ -382,8 +546,8 @@ public final class SleepAudioEngine {
             return
         }
 
-        // Free tier enforcement (do not disrupt an explicitly active 15s preview)
-        if previewingProSound == nil {
+        // Free tier enforcement (do not disrupt an explicitly active 15s preview or audition)
+        if previewingProSound == nil && activeAudition == nil {
             let filtered = layers.filter { storeManager.canUseSound($0.soundType) }
             let cap = maxAllowedLayers
             if filtered.isEmpty {
@@ -438,7 +602,7 @@ public final class SleepAudioEngine {
         }
 
         isPlaying = true
-        if previewingProSound == nil {
+        if previewingProSound == nil && activeAudition == nil {
             if activeSessionStartDate == nil {
                 activeSessionStartDate = Date()
             }
@@ -447,7 +611,9 @@ public final class SleepAudioEngine {
             }
         }
 
-        let targetFadeIn = previewingProSound != nil ? min(0.6, fadeInSeconds) : fadeInSeconds
+        let targetFadeIn = activeAudition != nil
+            ? min(0.25, fadeInSeconds)
+            : (previewingProSound != nil ? min(0.6, fadeInSeconds) : fadeInSeconds)
         _ = renderController.scheduleFade(
             from: wasIdle ? 0.0 : nil,
             to: 1.0,
@@ -477,7 +643,7 @@ public final class SleepAudioEngine {
             stopPlaybackAtEnd: true
         )
 
-        if recordSession && previewingProSound == nil {
+        if recordSession && previewingProSound == nil && activeAudition == nil {
             finalizeSessionIfNeeded(completedNaturally: false)
         }
         startTickLoopIfNeeded()
@@ -485,7 +651,7 @@ public final class SleepAudioEngine {
     }
 
     public func stopImmediately(recordSession: Bool = false) {
-        if recordSession && previewingProSound == nil {
+        if recordSession && previewingProSound == nil && activeAudition == nil {
             finalizeSessionIfNeeded(completedNaturally: false)
         } else {
             activeSessionStartDate = nil
@@ -612,6 +778,30 @@ public final class SleepAudioEngine {
             return
         }
 
+        if activeAudition != nil {
+            if let aEnd = auditionEndDate {
+                let rem = max(0.0, aEnd.timeIntervalSince(now))
+                auditionRemainingSeconds = rem
+
+                if !isFadingOut && rem <= 1.0 {
+                    isFadingOut = true
+                    fadeStopIsNaturalCompletion = false
+                    let rampDuration = max(0.25, min(1.0, rem))
+                    fadeStopFallbackDeadline = now.addingTimeInterval(rampDuration + 0.5)
+                    pendingFadeStopEpoch = renderController.scheduleFade(
+                        from: nil,
+                        to: 0.0,
+                        durationSeconds: rampDuration,
+                        curve: fadeCurve,
+                        stopPlaybackAtEnd: true
+                    )
+                } else if rem <= 0.0 && !isFadingOut {
+                    completeFadeStop(completedNaturally: false)
+                }
+            }
+            return
+        }
+
         if let endDate = timerEndDate {
             let remaining = max(0.0, endDate.timeIntervalSince(now))
             timerRemainingSeconds = remaining
@@ -639,7 +829,24 @@ public final class SleepAudioEngine {
     // MARK: - Internal Engine & Sample Buffer Cache
 
     private func completeFadeStop(completedNaturally: Bool) {
-        if let finishedPreview = previewingProSound {
+        if activeAudition != nil {
+            let snapshot = preAuditionSnapshot
+            clearAuditionState()
+            activeSessionStartDate = nil
+
+            if let snapshot {
+                layers = snapshot.layers
+                masterVolume = snapshot.masterVolume
+                activeMixID = snapshot.activeMixID
+                activeMixTitle = snapshot.activeMixTitle
+                activeCategory = snapshot.activeCategory
+                timerRemainingSeconds = snapshot.timerRemainingSeconds
+                if snapshot.wasPlaying {
+                    play()
+                    return
+                }
+            }
+        } else if let finishedPreview = previewingProSound {
             activeSessionStartDate = nil
             lastPreviewedProSound = finishedPreview
             showProPreviewEndedBanner = true

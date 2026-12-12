@@ -27,7 +27,7 @@ project.build_configurations.each do |config|
   config.build_settings['CLANG_ENABLE_MODULES'] = 'YES'
   config.build_settings['ENABLE_USER_SCRIPT_SANDBOXING'] = 'YES'
   config.build_settings['MARKETING_VERSION'] = '1.0.0'
-  config.build_settings['CURRENT_PROJECT_VERSION'] = '4'
+  config.build_settings['CURRENT_PROJECT_VERSION'] = '5'
   config.build_settings['STRING_CATALOG_GENERATE_SYMBOLS'] = 'NO'
 end
 

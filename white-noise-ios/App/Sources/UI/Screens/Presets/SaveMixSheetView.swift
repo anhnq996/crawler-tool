@@ -121,6 +121,27 @@ public struct SaveMixSheetView: View {
 
                                 Spacer()
 
+                                let isLayerAuditioning = audioEngine.isAuditioning(sound: layer.soundType)
+                                Button {
+                                    HapticEngine.impact(.light)
+                                    audioEngine.startAudition(sound: layer.soundType)
+                                } label: {
+                                    Image(systemName: isLayerAuditioning ? "stop.fill" : "play.fill")
+                                        .font(.caption.weight(.bold))
+                                        .foregroundStyle(isLayerAuditioning ? .white : accent)
+                                        .frame(width: 30, height: 30)
+                                        .background(
+                                            isLayerAuditioning ? accent : ThemeColors.elevatedSurface,
+                                            in: Circle()
+                                        )
+                                }
+                                .buttonStyle(.borderless)
+                                .accessibilityLabel(
+                                    isLayerAuditioning
+                                        ? L10n.tr("Stop %@", locale: locale, arguments: [layer.soundType.localizedTitle(locale: locale)])
+                                        : L10n.tr("Preview %@", locale: locale, arguments: [layer.soundType.localizedTitle(locale: locale)])
+                                )
+
                                 Text("\(Int((layer.volume * 100).rounded()))%")
                                     .font(AppTypography.monoDigit)
                                     .foregroundStyle(ThemeColors.textSecondary)
@@ -153,6 +174,44 @@ public struct SaveMixSheetView: View {
                             draftLayers = updated
                         }
                     }
+
+                    Button {
+                        HapticEngine.impact(.light)
+                        audioEngine.startAudition(draftLayers: draftLayers, masterVolume: masterVolume)
+                    } label: {
+                        HStack(spacing: 8) {
+                            Label(
+                                audioEngine.isAuditioningDraftMix
+                                    ? L10n.tr("Stop Preview", locale: locale)
+                                    : L10n.tr("Preview Mix", locale: locale),
+                                systemImage: audioEngine.isAuditioningDraftMix ? "stop.circle.fill" : "play.circle.fill"
+                            )
+                            .font(AppTypography.captionBold)
+                            .foregroundStyle(
+                                audioEngine.isAuditioningDraftMix ? ThemeColors.statusWarning : ThemeColors.brandTint
+                            )
+
+                            Spacer()
+
+                            if audioEngine.isAuditioningDraftMix, let rem = audioEngine.auditionRemainingSeconds {
+                                Text(
+                                    L10n.tr(
+                                        "%llds",
+                                        locale: locale,
+                                        arguments: [Int64(max(1, Int(ceil(rem))))]
+                                    )
+                                )
+                                .font(AppTypography.badge)
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 7)
+                                .padding(.vertical, 3)
+                                .background(ThemeColors.statusWarning, in: Capsule())
+                                .monospacedDigit()
+                            }
+                        }
+                    }
+                    .buttonStyle(.borderless)
+                    .disabled(draftLayers.isEmpty)
 
                     NavigationLink {
                         MixSoundPickerView(selectedLayers: $draftLayers)
@@ -274,6 +333,7 @@ public struct SaveMixSheetView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(L10n.tr("Cancel", locale: locale)) {
+                        audioEngine.stopAudition(restorePrevious: true)
                         dismiss()
                     }
                 }
@@ -299,6 +359,19 @@ public struct SaveMixSheetView: View {
             }
             .onAppear {
                 initializeDraftIfNeeded()
+            }
+            .onDisappear {
+                audioEngine.stopAudition(restorePrevious: true)
+            }
+            .onChange(of: draftLayers) { _, updated in
+                if audioEngine.isAuditioningDraftMix {
+                    audioEngine.updateDraftMixAudition(layers: updated, masterVolume: masterVolume)
+                }
+            }
+            .onChange(of: masterVolume) { _, updatedVolume in
+                if audioEngine.isAuditioningDraftMix {
+                    audioEngine.updateDraftMixAudition(layers: draftLayers, masterVolume: updatedVolume)
+                }
             }
         }
     }
@@ -373,6 +446,7 @@ public struct SaveMixSheetView: View {
 
     @MainActor
     private func saveMix() {
+        audioEngine.stopAudition(restorePrevious: true)
         let normalizedLayers = draftLayers.isEmpty
             ? [SoundLayerConfig(soundType: .pinkNoise)]
             : Array(draftLayers.prefix(storeManager.maxActiveLayers))
@@ -430,6 +504,7 @@ public struct SaveMixSheetView: View {
     @MainActor
     private func deleteEditingMix() {
         guard case .edit(let existingMix) = request.mode, !existingMix.isBuiltInPreset else { return }
+        audioEngine.stopAudition(restorePrevious: true)
         if audioEngine.activeMixID == existingMix.id {
             audioEngine.activeMixID = nil
         }
@@ -446,6 +521,7 @@ private struct MixSoundPickerView: View {
     @Environment(\.locale) private var locale
     @Environment(AppRouter.self) private var router
     @Environment(HDStoreManager.self) private var storeManager
+    @Environment(SleepAudioEngine.self) private var audioEngine
 
     @Binding var selectedLayers: [SoundLayerConfig]
 
@@ -486,47 +562,92 @@ private struct MixSoundPickerView: View {
                 ForEach(filteredSounds) { sound in
                     let isSelected = selectedLayers.contains(where: { $0.soundType == sound })
                     let isUnlocked = storeManager.canUseSound(sound)
+                    let isAuditioning = audioEngine.isAuditioning(sound: sound)
                     let accent = ThemeColors.color(for: sound)
 
-                    Button {
-                        handleTap(sound: sound, isSelected: isSelected, isUnlocked: isUnlocked)
-                    } label: {
-                        HStack(spacing: 12) {
-                            ZStack {
-                                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                    .fill(accent.opacity(0.16))
-                                    .frame(width: 32, height: 32)
-                                Image(systemName: sound.sfSymbol)
-                                    .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(accent)
-                            }
+                    HStack(spacing: 12) {
+                        Button {
+                            handleTap(sound: sound, isSelected: isSelected, isUnlocked: isUnlocked)
+                        } label: {
+                            HStack(spacing: 12) {
+                                ZStack {
+                                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                        .fill(accent.opacity(isAuditioning ? 0.28 : 0.16))
+                                        .frame(width: 32, height: 32)
+                                    Image(systemName: sound.sfSymbol)
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(accent)
+                                }
 
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(sound.localizedTitle(locale: locale))
-                                    .font(AppTypography.captionBold)
-                                    .foregroundStyle(ThemeColors.textPrimary)
-                                Text(sound.spectralTag(locale: locale))
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(sound.localizedTitle(locale: locale))
+                                        .font(AppTypography.captionBold)
+                                        .foregroundStyle(ThemeColors.textPrimary)
+                                    Text(sound.spectralTag(locale: locale))
+                                        .font(AppTypography.badge)
+                                        .foregroundStyle(ThemeColors.textSecondary)
+                                }
+
+                                Spacer()
+
+                                if !isUnlocked {
+                                    ProBadgePill()
+                                } else if isSelected {
+                                    Image(systemName: "checkmark.circle.fill")
+                                        .font(.title3)
+                                        .foregroundStyle(ThemeColors.brandPrimary)
+                                } else {
+                                    Image(systemName: "circle")
+                                        .font(.title3)
+                                        .foregroundStyle(ThemeColors.textSecondary.opacity(0.5))
+                                }
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.borderless)
+
+                        Button {
+                            HapticEngine.impact(.light)
+                            audioEngine.startAudition(sound: sound)
+                        } label: {
+                            if isAuditioning, let rem = audioEngine.auditionRemainingSeconds {
+                                HStack(spacing: 4) {
+                                    Image(systemName: "stop.fill")
+                                        .font(.caption2.weight(.bold))
+                                    Text(
+                                        L10n.tr(
+                                            "%llds",
+                                            locale: locale,
+                                            arguments: [Int64(max(1, Int(ceil(rem))))]
+                                        )
+                                    )
                                     .font(AppTypography.badge)
-                                    .foregroundStyle(ThemeColors.textSecondary)
-                            }
-
-                            Spacer()
-
-                            if !isUnlocked {
-                                ProBadgePill()
-                            } else if isSelected {
-                                Image(systemName: "checkmark.circle.fill")
-                                    .font(.title3)
-                                    .foregroundStyle(ThemeColors.brandPrimary)
+                                    .monospacedDigit()
+                                }
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 9)
+                                .padding(.vertical, 7)
+                                .background(ThemeColors.statusWarning, in: Capsule())
                             } else {
-                                Image(systemName: "circle")
-                                    .font(.title3)
-                                    .foregroundStyle(ThemeColors.textSecondary.opacity(0.5))
+                                Image(systemName: isAuditioning ? "stop.fill" : "play.fill")
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(isAuditioning ? .white : accent)
+                                    .frame(width: 34, height: 34)
+                                    .background(
+                                        isAuditioning ? accent : ThemeColors.elevatedSurface,
+                                        in: Circle()
+                                    )
                             }
                         }
-                        .contentShape(Rectangle())
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel(
+                            isAuditioning
+                                ? L10n.tr("Stop %@", locale: locale, arguments: [sound.localizedTitle(locale: locale)])
+                                : L10n.tr("Preview %@", locale: locale, arguments: [sound.localizedTitle(locale: locale)])
+                        )
                     }
-                    .buttonStyle(.plain)
+                    .listRowBackground(isAuditioning ? accent.opacity(0.08) : nil)
                 }
             } header: {
                 Text(
@@ -544,9 +665,17 @@ private struct MixSoundPickerView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L10n.tr("Done", locale: locale)) {
+                    if case .singleSound = audioEngine.activeAudition {
+                        audioEngine.stopAudition(restorePrevious: true)
+                    }
                     dismiss()
                 }
                 .fontWeight(.semibold)
+            }
+        }
+        .onDisappear {
+            if case .singleSound = audioEngine.activeAudition {
+                audioEngine.stopAudition(restorePrevious: true)
             }
         }
         .alert(AppConstants.appName, isPresented: $showMaxLayersAlert) {
