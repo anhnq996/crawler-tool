@@ -42,7 +42,7 @@ if [[ ! -d "$POSTS_DIR" ]]; then
 fi
 
 echo "==> Syncing Markdown posts to ${VPS_USER}@${VPS_HOST}:${REMOTE_POSTS_DIR} ..."
-(cd "$POSTS_DIR" && find . -maxdepth 1 -type f -name '*.md' ! -name '_*' -printf '%f\0' | tar --null -T - -czf -) | \
+(cd "$POSTS_DIR" && find . -maxdepth 1 -type f -name '*.md' ! -name '_*' -print0 | COPYFILE_DISABLE=1 tar --null -T - -czf -) | \
   ssh -i "$SSH_KEY_PATH" -o BatchMode=yes "${VPS_USER}@${VPS_HOST}" "
     set -e
     mkdir -p '${REMOTE_POSTS_DIR}.staging' '${REMOTE_POSTS_DIR}'
@@ -68,7 +68,7 @@ if [[ -d "$IMAGES_DIR" ]]; then
     "
     echo "No blog images to sync (cleared remote images directory)."
   else
-    (cd "$IMAGES_DIR" && find . -type f ! -name '.*' ! -name '.gitkeep' -printf '%P\0' | tar --null -T - -czf -) | \
+    (cd "$IMAGES_DIR" && find . -type f ! -name '.*' ! -name '.gitkeep' -print0 | COPYFILE_DISABLE=1 tar --null -T - -czf -) | \
       ssh -i "$SSH_KEY_PATH" -o BatchMode=yes "${VPS_USER}@${VPS_HOST}" "
         set -e
         mkdir -p '${REMOTE_IMAGES_DIR}.staging' '${REMOTE_IMAGES_DIR}'

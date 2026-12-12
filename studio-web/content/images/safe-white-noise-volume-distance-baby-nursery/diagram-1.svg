@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">Safe Baby Nursery White Noise Placement and Decibel Guide</title>
+  <desc id="desc">Diagram comparing unsafe 30 cm crib-rail placement against recommended 200 cm across-the-room placement keeping crib sound pressure under 50 dBA per AAP Pediatrics guidelines.</desc>
+  <defs>
+    <linearGradient id="nurseryBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="520" rx="24" fill="url(#nurseryBg)"/>
+  <rect x="1" y="1" width="958" height="518" rx="23" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="48" y="54" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#1E293B">Safe Nursery Placement: Distance Cuts Acoustic Pressure</text>
+  <text x="48" y="80" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#475569">Based on AAP Pediatrics infant sleep machine findings (Hugh et al., 2014) &amp; hospital nursery 50 dBA limits</text>
+
+  <!-- Room Floorplan Box -->
+  <rect x="48" y="108" width="864" height="270" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Crib on Left -->
+  <rect x="86" y="156" width="180" height="174" rx="14" fill="#F8FAFC" stroke="#334155" stroke-width="2.5"/>
+  <rect x="102" y="172" width="148" height="142" rx="8" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+  <!-- Pillow -->
+  <rect x="116" y="190" width="44" height="106" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="176" y="236" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1E293B" text-anchor="middle">Baby Crib</text>
+  <text x="176" y="256" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#475569" text-anchor="middle">Target at pillow:</text>
+  <rect x="132" y="266" width="88" height="24" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="1"/>
+  <text x="176" y="282" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#15803D" text-anchor="middle">&lt; 50 dBA</text>
+
+  <!-- Unsafe Zone Marker (30 cm on rail) -->
+  <circle cx="272" cy="186" r="14" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <path d="M 266 180 L 278 192 M 278 180 L 266 192" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="296" y="152" width="220" height="58" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="310" y="174" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#991B1B">Avoid: Crib rail (30 cm)</text>
+  <text x="310" y="194" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">All 14 tested units &gt; 50 dBA; 3 &gt; 85 dBA</text>
+
+  <!-- Distance Line -->
+  <line x1="274" y1="262" x2="736" y2="262" stroke="#334155" stroke-width="2" stroke-dasharray="6 5"/>
+  <polygon points="274,262 284,257 284,267" fill="#334155"/>
+  <polygon points="736,262 726,257 726,267" fill="#334155"/>
+  <rect x="405" y="246" width="200" height="32" rx="16" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="505" y="266" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">200+ cm (7+ feet away)</text>
+
+  <!-- Sound Attenuation Ripples from Dresser -->
+  <path d="M 730 220 C 710 245, 710 279, 730 304" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 702 198 C 672 240, 672 284, 702 326" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 672 180 C 634 235, 634 289, 672 344" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Dresser / Speaker Across the Room -->
+  <rect x="748" y="160" width="128" height="166" rx="14" fill="#334155"/>
+  <circle cx="812" cy="222" r="24" fill="#475569" stroke="#94A3B8" stroke-width="2"/>
+  <circle cx="812" cy="222" r="8" fill="#F59E0B"/>
+  <text x="812" y="274" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Speaker</text>
+  <text x="812" y="294" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#CBD5E1" text-anchor="middle">Across room</text>
+  <text x="812" y="311" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#FDE68A" text-anchor="middle">Low volume + warm EQ</text>
+
+  <!-- Bottom 3 Cards -->
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="48" y="400" width="272" height="86" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="68" y="428" font-size="14" font-weight="700" fill="#1E293B">1. Distance Drop (~14–16 dB)</text>
+    <text x="68" y="450" font-size="12.5" fill="#475569">Moving from 30 cm to 200+ cm cuts</text>
+    <text x="68" y="468" font-size="12.5" fill="#475569">sound pressure before lowering volume.</text>
+
+    <rect x="344" y="400" width="272" height="86" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="364" y="428" font-size="14" font-weight="700" fill="#1E293B">2. Warm Frequency Slope</text>
+    <text x="364" y="450" font-size="12.5" fill="#475569">Choose Pink (-3 dB/oct), Brown, or</text>
+    <text x="364" y="468" font-size="12.5" fill="#475569">EQ-softened Rain to avoid sharp hiss.</text>
+
+    <rect x="640" y="400" width="272" height="86" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="660" y="428" font-size="14" font-weight="700" fill="#1E293B">3. S-Curve Fade &amp; Zero Ads</text>
+    <text x="660" y="450" font-size="12.5" fill="#475569">Avoid ad pop-ups and hard cutoffs;</text>
+    <text x="660" y="468" font-size="12.5" fill="#475569">fade gently once baby is in deep sleep.</text>
+  </g>
+</svg>

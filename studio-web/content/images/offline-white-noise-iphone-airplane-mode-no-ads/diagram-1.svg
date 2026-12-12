@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">Offline iPhone Sleep Audio Architecture vs. Cloud-Streamed Sleep Apps</title>
+  <desc id="desc">Comparison diagram showing why cloud-streamed sleep apps stall or trigger ad disruptions in Airplane Mode while local procedural DSP and 100ms crossfaded bundled stereo audio play seamlessly offline.</desc>
+  <defs>
+    <linearGradient id="planeBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="520" rx="24" fill="url(#planeBg)"/>
+  <rect x="1" y="1" width="958" height="518" rx="23" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="48" y="54" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#1E293B">Airplane Mode Audio Pipeline: Cloud-Streamed vs. On-Device DSP</text>
+  <text x="48" y="80" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#475569">Why bundled stereo assets and continuous mathematical synthesis never stall or click overnight</text>
+
+  <!-- Row 1: Cloud / Ad-Supported App -->
+  <rect x="48" y="108" width="864" height="160" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="68" y="126" width="168" height="26" rx="13" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+  <text x="152" y="143" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#991B1B" text-anchor="middle">Typical Cloud / Ad App</text>
+
+  <!-- Boxes Row 1 -->
+  <rect x="68" y="168" width="190" height="76" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="163" y="198" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">Cloud / CDN Track</text>
+  <text x="163" y="218" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#64748B" text-anchor="middle">+ Auth &amp; Ad Network</text>
+
+  <line x1="258" y1="206" x2="314" y2="206" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <circle cx="286" cy="206" r="13" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+  <path d="M 281 201 L 291 211 M 291 201 L 281 211" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="314" y="168" width="210" height="76" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="419" y="198" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#991B1B" text-anchor="middle">Airplane Mode Drop</text>
+  <text x="419" y="218" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D" text-anchor="middle">Buffer stalls or license fails</text>
+
+  <line x1="524" y1="206" x2="574" y2="206" stroke="#94A3B8" stroke-width="2"/>
+  <polygon points="574,206 565,201 565,211" fill="#94A3B8"/>
+
+  <rect x="574" y="168" width="314" height="76" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="731" y="196" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">Short 10s MP3 Loop or Ad Spike</text>
+  <text x="731" y="218" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#64748B" text-anchor="middle">Audible splice clicks or sudden ad wakeups</text>
+
+  <!-- Row 2: StillHum On-Device Engine -->
+  <rect x="48" y="292" width="864" height="192" rx="16" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <rect x="68" y="310" width="228" height="26" rx="13" fill="#E2E8F0" stroke="#64748B" stroke-width="1"/>
+  <text x="182" y="327" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">100% On-Device Audio Engine</text>
+
+  <!-- Two Parallel Inputs -->
+  <rect x="68" y="352" width="236" height="52" rx="10" fill="#334155"/>
+  <text x="186" y="375" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">6 Real-Time DSP Generators</text>
+  <text x="186" y="393" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#CBD5E1" text-anchor="middle">Continuous math — zero loop seams</text>
+
+  <rect x="68" y="414" width="236" height="52" rx="10" fill="#475569"/>
+  <text x="186" y="437" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">19 Bundled Stereo Recordings</text>
+  <text x="186" y="455" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#CBD5E1" text-anchor="middle">100ms equal-power stereo crossfades</text>
+
+  <!-- Arrows to Mixer + EQ -->
+  <path d="M 304 378 L 354 398 M 304 440 L 354 416" stroke="#334155" stroke-width="2" fill="none"/>
+  <polygon points="358,407 348,402 348,412" fill="#334155"/>
+
+  <rect x="360" y="362" width="224" height="92" rx="12" fill="#F8FAFC" stroke="#334155" stroke-width="1.5"/>
+  <text x="472" y="394" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1E293B" text-anchor="middle">6-Channel Mixer + EQ</text>
+  <text x="472" y="415" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#475569" text-anchor="middle">Per-layer 3-band RBJ Biquad EQ</text>
+  <text x="472" y="434" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#475569" text-anchor="middle">&amp; S-curve fade envelope</text>
+
+  <line x1="584" y1="408" x2="628" y2="408" stroke="#334155" stroke-width="2.5"/>
+  <polygon points="632,408 622,403 622,413" fill="#334155"/>
+
+  <rect x="634" y="362" width="254" height="92" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="761" y="394" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#065F46" text-anchor="middle">Uninterrupted Offline Audio</text>
+  <text x="761" y="415" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#047857" text-anchor="middle">Runs in Airplane Mode, zero ads,</text>
+  <text x="761" y="434" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#047857" text-anchor="middle">call recovery &amp; unplug safety pause</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="Common home blood pressure measurement errors and 5-minute preparation checklist">
+  <rect width="960" height="540" fill="#F6F8FB"/>
+  <rect x="24" y="24" width="912" height="492" rx="20" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1.5"/>
+
+  <text x="56" y="70" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#1D4ED8">ACC/AHA HOME MEASUREMENT ACCURACY</text>
+  <text x="56" y="102" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="24" font-weight="700" fill="#0F172A">How everyday mistakes shift systolic readings</text>
+  <text x="56" y="128" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="14" fill="#526074">Typical systolic inflation (mmHg) vs. the five-minute resting protocol</text>
+
+  <!-- Left column: Horizontal error bars -->
+  <rect x="56" y="156" width="510" height="328" rx="16" fill="#F8FAFC" stroke="#E3E8EF" stroke-width="1"/>
+  <text x="80" y="188" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Typical Systolic Shift (mmHg)</text>
+
+  <!-- Row 1: Cuff over clothing (+5 to +50) -->
+  <text x="80" y="226" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="13" font-weight="600" fill="#334155">Cuff over clothing</text>
+  <rect x="245" y="212" width="215" height="20" rx="6" fill="#DBEAFE"/>
+  <rect x="245" y="212" width="165" height="20" rx="6" fill="#1D4ED8"/>
+  <text x="472" y="226" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="13" font-weight="700" fill="#1D4ED8">+5 to +50</text>
+
+  <!-- Row 2: Full bladder (+10 to +15) -->
+  <text x="80" y="272" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="13" font-weight="600" fill="#334155">Full bladder</text>
+  <rect x="245" y="258" width="120" height="20" rx="6" fill="#DBEAFE"/>
+  <rect x="245" y="258" width="90" height="20" rx="6" fill="#1D4ED8"/>
+  <text x="472" y="272" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="13" font-weight="700" fill="#1D4ED8">+10 to +15</text>
+
+  <!-- Row 3: Unsupported arm (+10) -->
+  <text x="80" y="318" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="13" font-weight="600" fill="#334155">Unsupported arm</text>
+  <rect x="245" y="304" width="84" height="20" rx="6" fill="#2563EB"/>
+  <text x="472" y="318" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="13" font-weight="700" fill="#334155">+10 mmHg</text>
+
+  <!-- Row 4: Talking / listening (+10) -->
+  <text x="80" y="364" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="13" font-weight="600" fill="#334155">Talking during test</text>
+  <rect x="245" y="350" width="84" height="20" rx="6" fill="#2563EB"/>
+  <text x="472" y="364" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="13" font-weight="700" fill="#334155">+10 mmHg</text>
+
+  <!-- Row 5: Cuff too small (+2 to +10) -->
+  <text x="80" y="410" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="13" font-weight="600" fill="#334155">Cuff too small</text>
+  <rect x="245" y="396" width="84" height="20" rx="6" fill="#DBEAFE"/>
+  <rect x="245" y="396" width="52" height="20" rx="6" fill="#3B82F6"/>
+  <text x="472" y="410" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="13" font-weight="700" fill="#334155">+2 to +10</text>
+
+  <!-- Row 6: Crossed legs (+2 to +8) -->
+  <text x="80" y="456" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="13" font-weight="600" fill="#334155">Crossed legs</text>
+  <rect x="245" y="442" width="70" height="20" rx="6" fill="#DBEAFE"/>
+  <rect x="245" y="442" width="44" height="20" rx="6" fill="#60A5FA"/>
+  <text x="472" y="456" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="13" font-weight="700" fill="#334155">+2 to +8</text>
+
+  <!-- Right column: 5-Minute Routine -->
+  <rect x="590" y="156" width="314" height="328" rx="16" fill="#E8EEFC" stroke="#C7D7FE" stroke-width="1"/>
+  <text x="614" y="188" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">5-Minute Baseline Routine</text>
+
+  <circle cx="628" cy="224" r="12" fill="#1D4ED8"/>
+  <text x="628" y="229" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="652" y="222" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F172A">-30 min: No coffee or nicotine</text>
+  <text x="652" y="239" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" fill="#334155">Skip exercise; empty bladder first</text>
+
+  <circle cx="628" cy="284" r="12" fill="#1D4ED8"/>
+  <text x="628" y="289" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="652" y="282" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F172A">0–5 min: Sit quietly, feet flat</text>
+  <text x="652" y="299" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" fill="#334155">Back supported, legs uncrossed</text>
+
+  <circle cx="628" cy="344" r="12" fill="#1D4ED8"/>
+  <text x="628" y="349" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="652" y="342" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Cuff on bare upper arm</text>
+  <text x="652" y="359" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" fill="#334155">Supported at heart level, silent</text>
+
+  <circle cx="628" cy="404" r="12" fill="#1D4ED8"/>
+  <text x="628" y="409" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="652" y="402" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F172A">2 readings, 1–2 min apart</text>
+  <text x="652" y="419" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" fill="#334155">Log numbers, arm, and context</text>
+
+  <text x="614" y="464" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="11" fill="#475569">Source: ACC/AHA Home Monitoring Guidance</text>
+</svg>

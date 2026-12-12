@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">Subscription Perception Gap and 15-Minute Audit Flow</title>
+  <desc id="desc">Chart comparing estimated monthly subscription spend ($86) to actual average spend ($219) and four steps to audit forgotten subscriptions.</desc>
+  <rect width="960" height="520" rx="24" fill="#FAF8F5" />
+  <rect x="24" y="24" width="912" height="472" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="56" y="72" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" letter-spacing="1.4" fill="#1D4ED8">QUARTERLY SUBSCRIPTION AUDIT</text>
+  <text x="56" y="106" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#0F172A">Why recurring bills feel smaller than they are</text>
+
+  <!-- Left Panel: Perception Gap -->
+  <rect x="56" y="136" width="380" height="324" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="80" y="172" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0F172A">Monthly spend: guess vs. reality</text>
+  <text x="80" y="195" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#475569">C+R Research consumer subscription benchmark</text>
+
+  <!-- Bar 1: Estimated -->
+  <text x="80" y="242" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#334155">Estimated by consumers</text>
+  <rect x="80" y="254" width="332" height="34" rx="8" fill="#E2E8F0" />
+  <rect x="80" y="254" width="130" height="34" rx="8" fill="#1D4ED8" />
+  <text x="222" y="276" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1D4ED8">$86 / mo</text>
+
+  <!-- Bar 2: Actual -->
+  <text x="80" y="324" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#334155">Actual average spend</text>
+  <rect x="80" y="336" width="332" height="34" rx="8" fill="#E2E8F0" />
+  <rect x="80" y="336" width="332" height="34" rx="8" fill="#0F172A" />
+  <text x="342" y="358" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">$219 / mo</text>
+
+  <!-- Savings Callout -->
+  <rect x="80" y="392" width="332" height="48" rx="10" fill="#E6F4EA" stroke="#15803D" stroke-width="1" stroke-opacity="0.35" />
+  <text x="96" y="414" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#15803D">Typical unused waste: $204–$240 / year</text>
+  <text x="96" y="431" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#166534">Often 2–3 forgotten trials or annual renewals</text>
+
+  <!-- Right Panel: 4-Step Audit -->
+  <text x="468" y="160" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0F172A">15-minute audit checklist (no bank login)</text>
+
+  <!-- Step 1 -->
+  <rect x="468" y="180" width="436" height="60" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2" />
+  <circle cx="498" cy="210" r="14" fill="#1D4ED8" />
+  <text x="498" y="215" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="526" y="205" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0F172A">Device app stores</text>
+  <text x="526" y="224" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#475569">iPhone Settings → Apple Account → Subscriptions &amp; Google Play</text>
+
+  <!-- Step 2 -->
+  <rect x="468" y="252" width="436" height="60" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+  <circle cx="498" cy="282" r="14" fill="#1D4ED8" />
+  <text x="498" y="287" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="526" y="277" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0F172A">12-month email search</text>
+  <text x="526" y="296" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#475569">Filter by "receipt", "renewal", "free trial", and "subscription"</text>
+
+  <!-- Step 3 -->
+  <rect x="468" y="324" width="436" height="60" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+  <circle cx="498" cy="354" r="14" fill="#1D4ED8" />
+  <text x="498" y="359" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="526" y="349" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0F172A">60-day statements &amp; wallets</text>
+  <text x="526" y="368" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#475569">Scan card statements, PayPal autopay, and Amazon Channels</text>
+
+  <!-- Step 4 -->
+  <rect x="468" y="396" width="436" height="64" rx="12" fill="#E6F4EA" stroke="#15803D" stroke-width="1.2" stroke-opacity="0.4" />
+  <circle cx="498" cy="428" r="14" fill="#15803D" />
+  <text x="498" y="433" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="526" y="423" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0F172A">Decide &amp; set 24h trial alerts</text>
+  <text x="526" y="442" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#166534">Keep, downgrade, or cancel — log renewals privately on-device</text>
+</svg>

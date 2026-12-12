@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="7-day home blood pressure logging cadence and Doctor PDF report summary layout">
+  <rect width="960" height="540" fill="#F6F8FB"/>
+  <rect x="24" y="24" width="912" height="492" rx="20" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1.5"/>
+
+  <text x="56" y="70" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#1D4ED8">7-DAY CLINICAL HBPM WORKFLOW</text>
+  <text x="56" y="102" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="24" font-weight="700" fill="#0F172A">From cuff readings to a doctor-ready PDF</text>
+  <text x="56" y="128" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="14" fill="#526074">28 structured readings over 7 days give your physician clear AM vs. PM averages</text>
+
+  <!-- Step 1: 7-Day Cadence Grid -->
+  <rect x="56" y="156" width="490" height="328" rx="16" fill="#F8FAFC" stroke="#E3E8EF" stroke-width="1"/>
+  <text x="80" y="188" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="15" font-weight="700" fill="#0F172A">1. The 7-Day Logging Cadence (28 readings)</text>
+
+  <!-- Day pills -->
+  <rect x="80" y="208" width="56" height="30" rx="8" fill="#E8EEFC"/>
+  <text x="108" y="228" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">Day 1</text>
+  <rect x="144" y="208" width="56" height="30" rx="8" fill="#E8EEFC"/>
+  <text x="172" y="228" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">Day 2</text>
+  <rect x="208" y="208" width="56" height="30" rx="8" fill="#E8EEFC"/>
+  <text x="236" y="228" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">Day 3</text>
+  <rect x="272" y="208" width="56" height="30" rx="8" fill="#E8EEFC"/>
+  <text x="300" y="228" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">Day 4</text>
+  <rect x="336" y="208" width="56" height="30" rx="8" fill="#E8EEFC"/>
+  <text x="364" y="228" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">Day 5</text>
+  <rect x="400" y="208" width="56" height="30" rx="8" fill="#E8EEFC"/>
+  <text x="428" y="228" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">Day 6</text>
+  <rect x="464" y="208" width="56" height="30" rx="8" fill="#1D4ED8"/>
+  <text x="492" y="228" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Day 7</text>
+
+  <!-- Morning Box -->
+  <rect x="80" y="258" width="442" height="88" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1"/>
+  <rect x="96" y="274" width="66" height="24" rx="6" fill="#E8EEFC"/>
+  <text x="129" y="290" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">MORNING</text>
+  <text x="176" y="290" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F172A">2 readings, 1–2 minutes apart</text>
+  <text x="96" y="316" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" fill="#334155">Before coffee, breakfast, and morning BP medications</text>
+  <text x="96" y="334" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" fill="#526074">Log arm used + pre-med note via tap or camera OCR</text>
+
+  <!-- Evening Box -->
+  <rect x="80" y="362" width="442" height="88" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1"/>
+  <rect x="96" y="378" width="66" height="24" rx="6" fill="#E2E8F0"/>
+  <text x="129" y="394" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="11" font-weight="700" fill="#334155">EVENING</text>
+  <text x="176" y="394" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F172A">2 readings, 1–2 minutes apart</text>
+  <text x="96" y="420" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" fill="#334155">Before dinner or bedtime after 5 minutes of quiet sitting</text>
+  <text x="96" y="438" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" fill="#526074">Keeps daily circadian comparison clean and repeatable</text>
+
+  <text x="80" y="470" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="11" fill="#526074">Minimum clinical snapshot: 3 consecutive days (12 readings)</text>
+
+  <!-- Step 2: Doctor PDF Structure -->
+  <rect x="572" y="156" width="332" height="328" rx="16" fill="#E8EEFC" stroke="#C7D7FE" stroke-width="1"/>
+  <text x="596" y="188" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="15" font-weight="700" fill="#1D4ED8">2. What Physicians Scan First</text>
+
+  <rect x="596" y="208" width="284" height="58" rx="10" fill="#FFFFFF"/>
+  <text x="614" y="231" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F172A">7- &amp; 30-Day Mean Averages</text>
+  <text x="614" y="250" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" fill="#526074">Systolic, diastolic, pulse, &amp; ACC/AHA stage</text>
+
+  <rect x="596" y="278" width="284" height="58" rx="10" fill="#FFFFFF"/>
+  <text x="614" y="301" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F172A">AM vs. PM Trend Comparison</text>
+  <text x="614" y="320" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" fill="#526074">Spots morning surges &amp; medication gaps</text>
+
+  <rect x="596" y="348" width="284" height="58" rx="10" fill="#FFFFFF"/>
+  <text x="614" y="371" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Chronological Table + Notes</text>
+  <text x="614" y="390" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="12" fill="#526074">Timestamps, arm side, &amp; symptom tags</text>
+
+  <rect x="596" y="420" width="284" height="44" rx="10" fill="#1D4ED8"/>
+  <text x="738" y="447" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Print · AirDrop · Patient Portal PDF</text>
+</svg>

@@ -7,6 +7,8 @@ category: "Health" # Health | Money | Sleep
 app: "subward" # Chọn: pulselog | subward | stillhum
 date: "2026-12-11"
 readTime: "5 min read"
+coverImage: "cover.png" # Ảnh bìa đặt tại content/images/<slug>/cover.png (khuyến nghị 16:9)
+coverAlt: "Mô tả ngắn gọn nội dung ảnh bìa cho accessibility và SEO"
 intro: "Đoạn mở đầu ngắn dưới 300 ký tự trả lời trực tiếp chủ đề bài viết."
 inlineCta:
   title: "Tiêu đề lời kêu gọi hành động"

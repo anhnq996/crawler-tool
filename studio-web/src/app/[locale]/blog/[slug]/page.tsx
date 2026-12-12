@@ -80,6 +80,8 @@ export default async function BlogArticlePage({
     .split(/\s+/)
     .filter(Boolean).length
 
+  const appHref = localePath(app.href, locale)
+
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -94,16 +96,33 @@ export default async function BlogArticlePage({
     about: {
       '@type': 'SoftwareApplication',
       name: app.name,
-      url: `${SITE_URL}${localePath(app.href, locale)}`,
+      url: `${SITE_URL}${appHref}`,
     },
     author: { '@type': 'Organization', name: 'HelpfulBench', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'HelpfulBench', url: SITE_URL },
     ...(fullCoverUrl ? { image: fullCoverUrl } : {}),
   }
 
+  const faqSchema =
+    article.faq.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: article.faq.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.a,
+            },
+          })),
+        }
+      : null
+
   return (
     <div className="@container flex min-h-screen flex-col bg-canvas">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
 
       <Header current="Blog" />
 
@@ -179,23 +198,72 @@ export default async function BlogArticlePage({
                   </ol>
                 </>
               )}
+
+              <div
+                className={`${article.toc.length > 0 || article.faq.length > 0 ? 'mt-6 ' : ''}rounded-2xl bg-white p-4 shadow-[0_0_0_1px_var(--color-line)]`}
+              >
+                <Link href={appHref} className="group flex items-start gap-3">
+                  <AppIcon app={app} size={40} />
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-semibold tracking-[0.06em] uppercase" style={{ color: app.accent }}>
+                      {interpolate(ui.common.appForIphone, { name: app.name })}
+                    </p>
+                    <p className="mt-0.5 text-[13px] leading-snug font-medium text-ink group-hover:underline">{app.short}</p>
+                  </div>
+                </Link>
+                <p className="mt-3 border-t border-line pt-2.5 text-[12px] font-medium text-ink-muted">
+                  {interpolate(ui.common.freePlusLifetime, { price: app.price })}
+                </p>
+                <Link
+                  href={appHref}
+                  className="hb-btn-sheen mt-3 flex h-9 w-full items-center justify-center gap-1.5 rounded-full bg-ink px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#1e293b]"
+                >
+                  <span>{ui.common.learnMore}</span>
+                  <span className="sr-only"> {interpolate(ui.common.learnMoreAbout, { name: app.name })}</span>
+                  <ArrowRightIcon width={14} height={14} />
+                </Link>
+              </div>
             </aside>
 
             <div className="space-y-12">
               <div className="hb-prose" dangerouslySetInnerHTML={{ __html: article.contentHtml }} />
 
               {article.inlineCta && (
-                <aside className="rounded-[24px] p-6 @3xl:p-8" style={{ background: app.accentSoft }}>
-                  <div className="flex flex-col gap-5 @xl:flex-row @xl:items-center">
-                    <AppIcon app={app} size={56} />
+                <aside aria-labelledby="inline-app-cta" className="rounded-[24px] p-6 @3xl:p-8" style={{ background: app.accentSoft }}>
+                  <div className="flex flex-col gap-5 @xl:flex-row @xl:items-start">
+                    <Link
+                      href={appHref}
+                      aria-label={interpolate(ui.common.learnMoreAbout, { name: app.name })}
+                      className="shrink-0 self-start transition-transform duration-200 hover:scale-[1.03]"
+                    >
+                      <AppIcon app={app} size={56} />
+                    </Link>
                     <div className="flex-1">
-                      <p className="text-[12px] font-semibold tracking-[0.08em] uppercase" style={{ color: app.accent }}>
+                      <Link
+                        href={appHref}
+                        className="inline-block text-[12px] font-semibold tracking-[0.08em] uppercase hover:underline"
+                        style={{ color: app.accent }}
+                      >
                         {interpolate(ui.common.appForIphone, { name: app.name })}
-                      </p>
-                      <h2 id="inline-app-cta" className="mt-1 text-[20px] font-semibold text-ink">{article.inlineCta.title}</h2>
+                      </Link>
+                      <h2 id="inline-app-cta" className="mt-1 text-[20px] font-semibold text-ink">
+                        <Link href={appHref} className="hover:underline">
+                          {article.inlineCta.title}
+                        </Link>
+                      </h2>
                       <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">{article.inlineCta.body}</p>
+                      <div className="mt-5 flex flex-wrap items-center gap-3">
+                        <Link
+                          href={appHref}
+                          className="hb-btn-sheen inline-flex h-12 items-center gap-2 rounded-[11px] bg-ink px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#1e293b]"
+                        >
+                          <span>{ui.common.learnMore}</span>
+                          <span className="sr-only"> {interpolate(ui.common.learnMoreAbout, { name: app.name })}</span>
+                          <ArrowRightIcon width={15} height={15} />
+                        </Link>
+                        <AppStoreBadge href={app.appStoreUrl} appName={app.name} tone="light" ui={ui} />
+                      </div>
                     </div>
-                    <AppStoreBadge href={app.appStoreUrl} appName={app.name} ui={ui} />
                   </div>
                   {article.inlineCta.toolLink && (
                     <div className="mt-5 border-t border-black/10 pt-4">
@@ -213,7 +281,7 @@ export default async function BlogArticlePage({
 
               {article.faq.length > 0 && (
                 <div className="border-t border-line pt-10">
-                  <FaqAccordion id="faq" flush items={article.faq} />
+                  <FaqAccordion id="faq" flush withSchema={false} items={article.faq} />
                 </div>
               )}
             </div>
