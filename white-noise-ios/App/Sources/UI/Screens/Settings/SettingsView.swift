@@ -119,17 +119,6 @@ public struct SettingsView: View {
                 }
 
                 Section(L10n.tr("Mixes & Backup", locale: locale)) {
-                    Button(L10n.tr("Load Sample Sleep History", locale: locale)) {
-                        let inserted = PresetCatalogSeeder.seedSampleSleepSessionsIfNeeded(
-                            into: modelContext,
-                            locale: preferences.effectiveLocale
-                        )
-                        HDSyncService.syncAll(engine: audioEngine, isPro: storeManager.isPro, modelContext: modelContext)
-                        statusAlertMessage = inserted > 0
-                            ? L10n.tr("Loaded %lld sample sleep sessions.", locale: locale, arguments: [Int64(inserted)])
-                            : L10n.tr("Sample sleep sessions are already present.", locale: locale)
-                    }
-
                     Button {
                         if storeManager.canExportBackup() {
                             runExport {

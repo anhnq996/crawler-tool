@@ -84,7 +84,7 @@ struct OnboardingFlowView: View {
                         .buttonStyle(PulsePrimaryButtonStyle())
                     } else {
                         Button {
-                            Task { await completeOnboarding(seedSampleData: false) }
+                            Task { await completeOnboarding() }
                         } label: {
                             if isFinishing {
                                 ProgressView().tint(.white)
@@ -93,14 +93,6 @@ struct OnboardingFlowView: View {
                             }
                         }
                         .buttonStyle(PulsePrimaryButtonStyle())
-                        .disabled(isFinishing)
-
-                        Button {
-                            Task { await completeOnboarding(seedSampleData: true) }
-                        } label: {
-                            Text(L10n.tr("Explore with Sample Data", locale: locale))
-                        }
-                        .buttonStyle(PulseSecondaryButtonStyle())
                         .disabled(isFinishing)
                     }
                 }
@@ -381,7 +373,7 @@ struct OnboardingFlowView: View {
 
     // MARK: - Complete Onboarding
 
-    private func completeOnboarding(seedSampleData: Bool) async {
+    private func completeOnboarding() async {
         isFinishing = true
         defer { isFinishing = false }
 
@@ -395,15 +387,6 @@ struct OnboardingFlowView: View {
                 preferences.morningReminderEnabled = true
                 preferences.eveningReminderEnabled = true
             }
-        }
-
-        if seedSampleData {
-            _ = DemoDataSeeder.seedIfNeeded(
-                into: modelContext,
-                locale: locale,
-                forceReset: false
-            )
-            try? modelContext.save()
         }
 
         BPSyncService.syncAll(

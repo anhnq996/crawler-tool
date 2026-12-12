@@ -258,7 +258,6 @@ public struct OnboardingFlowView: View {
         let appRouter = router
 
         PresetCatalogSeeder.seedBuiltInPresetsIfNeeded(into: context, locale: prefs.effectiveLocale)
-        PresetCatalogSeeder.seedSampleSleepSessionsIfNeeded(into: context, locale: prefs.effectiveLocale)
         await store.refreshEntitlements()
 
         engine.syncFromPreferences(prefs)

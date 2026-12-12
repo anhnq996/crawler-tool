@@ -255,20 +255,6 @@ struct DashboardView: View {
                     Label(L10n.tr("Add First Reading", locale: locale), systemImage: "plus")
                 }
                 .buttonStyle(PulsePrimaryButtonStyle())
-
-                Button {
-                    HapticEngine.impact(.light)
-                    _ = DemoDataSeeder.seedIfNeeded(into: modelContext, locale: locale, forceReset: false)
-                    try? modelContext.save()
-                    BPSyncService.syncAll(
-                        preferences: preferences,
-                        isPro: storeManager.isPro,
-                        modelContext: modelContext
-                    )
-                } label: {
-                    Text(L10n.tr("Explore with Sample Data", locale: locale))
-                }
-                .buttonStyle(PulseSecondaryButtonStyle())
             }
         }
         .pulseCard(padding: 22, cornerRadius: 20)

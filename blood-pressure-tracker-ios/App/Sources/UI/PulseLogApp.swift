@@ -43,6 +43,7 @@ struct PulseLogApp: App {
     private let shouldSkipOnboarding: Bool
 
     init() {
+        #if DEBUG
         let args = ProcessInfo.processInfo.arguments
         let skipOnboarding = args.contains("-uitest-skip-onboarding")
         let seedDemoData = args.contains("-uitest-demo-data")
@@ -55,6 +56,13 @@ struct PulseLogApp: App {
         } else {
             parsedScreen = nil
         }
+        #else
+        let skipOnboarding = false
+        let seedDemoData = false
+        let enablePro = false
+        let forceFree = false
+        let parsedScreen: String? = nil
+        #endif
 
         self.shouldSkipOnboarding = skipOnboarding
         self.shouldSeedDemoData = seedDemoData
@@ -75,17 +83,22 @@ struct PulseLogApp: App {
         self.notificationDelegate = delegate
         UNUserNotificationCenter.current().delegate = delegate
 
+        #if DEBUG
         if skipOnboarding {
             AppPreferences.shared.hasCompletedOnboarding = true
             AppPreferences.shared.hasAcknowledgedMedicalDisclaimer = true
         }
+        #endif
 
+        BPStoreManager.shared.configureIfNeeded()
         BPStoreManager.shared.startListeningForTransactions()
+        #if DEBUG
         if enablePro {
             BPStoreManager.shared.applyUITestProOverride(true)
         } else if forceFree || parsedScreen == "paywall" {
             BPStoreManager.shared.applyUITestProOverride(false)
         }
+        #endif
 
         let schema = Schema([BPProfile.self, BPReading.self])
         do {

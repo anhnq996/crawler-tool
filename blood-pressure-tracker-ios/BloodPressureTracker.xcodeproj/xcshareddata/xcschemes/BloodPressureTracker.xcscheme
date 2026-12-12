@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "AA50565252BF5707ED1F0BF2"
+               BlueprintIdentifier = "9B4CEF6364AA9483983CE486"
                BuildableName = "BloodPressureTracker.app"
                BlueprintName = "BloodPressureTracker"
                ReferencedContainer = "container:BloodPressureTracker.xcodeproj">
@@ -28,7 +28,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "4C3C0C29F6439D3F116B9DB5"
+               BlueprintIdentifier = "3004E8C007E3FA29BF50584E"
                BuildableName = "BloodPressureTrackerWidget.appex"
                BlueprintName = "BloodPressureTrackerWidget"
                ReferencedContainer = "container:BloodPressureTracker.xcodeproj">
@@ -45,10 +45,10 @@
       <Testables>
          <TestableReference
             skipped = "NO"
-            parallelizable = "YES">
+            parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "B00A93502DDD1E9973F8C6B1"
+               BlueprintIdentifier = "FA92625BF056AB76180331CC"
                BuildableName = "BloodPressureTrackerTests.xctest"
                BlueprintName = "BloodPressureTrackerTests"
                ReferencedContainer = "container:BloodPressureTracker.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "AA50565252BF5707ED1F0BF2"
+            BlueprintIdentifier = "9B4CEF6364AA9483983CE486"
             BuildableName = "BloodPressureTracker.app"
             BlueprintName = "BloodPressureTracker"
             ReferencedContainer = "container:BloodPressureTracker.xcodeproj">
@@ -90,7 +90,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "AA50565252BF5707ED1F0BF2"
+            BlueprintIdentifier = "9B4CEF6364AA9483983CE486"
             BuildableName = "BloodPressureTracker.app"
             BlueprintName = "BloodPressureTracker"
             ReferencedContainer = "container:BloodPressureTracker.xcodeproj">

@@ -51,7 +51,7 @@ public enum PresetCatalogSeeder {
                 0.72,
                 60,
                 20,
-                true,
+                false,
                 [SoundLayerConfig(soundType: .rain, volume: 0.74)]
             ),
             (

@@ -9,10 +9,23 @@ public enum AppConstants {
     public static let iCloudContainerID = "iCloud.com.helpfulbench.bptracker"
     public static let urlScheme = "pulselog"
 
-    // MARK: - StoreKit 2 Product Identifiers
-    public static let lifetimeProductID = "pro_lifetime_v1"
-    public static let annualProductID = "pro_annual_v1"
+    // MARK: - RevenueCat & StoreKit 2 Product Identifiers
+    public static let proEntitlementID = "pro"
+    public static let defaultOfferingID = "default"
+    public static let lifetimeProductID = "pulselog_pro_lifetime_v1"
+    public static let annualProductID = "pulselog_pro_annual_v1"
     public static let allProductIDs: [String] = [lifetimeProductID, annualProductID]
+
+    public static var revenueCatAPIKey: String {
+        let raw = Bundle.main.object(forInfoDictionaryKey: "REVENUECAT_API_KEY") as? String ?? ""
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? "appl_REPLACE_WITH_REVENUECAT_PUBLIC_KEY" : trimmed
+    }
+
+    public static func isPlaceholderRevenueCatKey(_ key: String) -> Bool {
+        let trimmed = key.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty || trimmed.contains("REPLACE") || trimmed.contains("PLACEHOLDER")
+    }
 
     // MARK: - Free Tier Limits
     public static let freeHistoryDays = 30

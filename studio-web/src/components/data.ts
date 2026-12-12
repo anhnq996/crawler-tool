@@ -45,7 +45,7 @@ export const APPS: AppInfo[] = [
     accentSoft: '#E8EEFC',
     glyph: 'pulse',
     href: '/apps/pulselog',
-    appStoreUrl: '/apps/pulselog#pricing',
+    appStoreUrl: 'https://apps.apple.com/app/id6846340922',
   },
   {
     slug: 'subward',

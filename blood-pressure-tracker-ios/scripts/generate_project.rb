@@ -54,7 +54,7 @@ project.build_configurations.each do |config|
 end
 
 # ---------------------------------------------------------------------------
-# Targets (100% Native Apple Frameworks — Zero External SPM Dependencies)
+# Targets (Native Apple Frameworks + RevenueCat SPM for receipt verification)
 # ---------------------------------------------------------------------------
 app_target = project.new_target(:application, 'BloodPressureTracker', :ios, '17.0')
 widget_target = project.new_target(:app_extension, 'BloodPressureTrackerWidget', :ios, '17.0')
@@ -114,6 +114,20 @@ test_target.build_configurations.each do |config|
   s['IPHONEOS_DEPLOYMENT_TARGET'] = '17.0'
   s['LOCALIZATION_PREFERS_STRING_CATALOGS'] = 'YES'
 end
+
+# ---------------------------------------------------------------------------
+# Release-only guard: fail Release builds if REVENUECAT_API_KEY is a placeholder
+# ---------------------------------------------------------------------------
+rc_guard_phase = app_target.new_shell_script_build_phase('Verify RevenueCat API Key (Release)')
+rc_guard_phase.always_out_of_date = '1'
+rc_guard_phase.shell_script = <<~SH
+  if [ "$CONFIGURATION" = "Release" ]; then
+    if [ -z "$REVENUECAT_API_KEY" ] || echo "$REVENUECAT_API_KEY" | grep -Eq "REPLACE|PLACEHOLDER"; then
+      echo "error: REVENUECAT_API_KEY is still a placeholder ($REVENUECAT_API_KEY). Set a valid RevenueCat public SDK key before building Release."
+      exit 1
+    fi
+  fi
+SH
 
 # ---------------------------------------------------------------------------
 # Embed Widget Extension into Main App
@@ -209,17 +223,48 @@ if File.exist?(widget_privacy)
   widget_target.resources_build_phase.add_file_reference(ref, true)
 end
 
-# 6. Support files (Info.plist, entitlements, StoreKit config) visible in Xcode navigator
+# 6. Support files (Info.plist, entitlements, StoreKit config, xcconfig) visible in Xcode navigator
 %w[
   App/Info.plist
   App/BloodPressureTracker.entitlements
   App/Configuration.storekit
+  Config/Base.xcconfig
+  Config/Secrets.xcconfig.example
   WidgetExtension/Info.plist
   WidgetExtension/WidgetExtension.entitlements
 ].each do |rel|
   abs = File.join(PROJECT_ROOT, rel)
   add_file_ref(project, rel) if File.exist?(abs)
 end
+
+# 6b. Attach Config/Base.xcconfig to BloodPressureTracker Debug & Release configurations
+base_xcconfig_rel = 'Config/Base.xcconfig'
+if File.exist?(File.join(PROJECT_ROOT, base_xcconfig_rel))
+  base_xcconfig_ref = add_file_ref(project, base_xcconfig_rel)
+  app_target.build_configurations.each do |config|
+    config.base_configuration_reference = base_xcconfig_ref
+  end
+end
+
+# ---------------------------------------------------------------------------
+# Swift Package Manager: RevenueCat (purchases-ios-spm >= 5.0.0)
+# ---------------------------------------------------------------------------
+pkg_ref = project.new(Xcodeproj::Project::Object::XCRemoteSwiftPackageReference)
+pkg_ref.repositoryURL = 'https://github.com/RevenueCat/purchases-ios-spm.git'
+pkg_ref.requirement = {
+  'kind' => 'upToNextMajorVersion',
+  'minimumVersion' => '5.0.0'
+}
+project.root_object.package_references << pkg_ref
+
+rc_product_dep = project.new(Xcodeproj::Project::Object::XCSwiftPackageProductDependency)
+rc_product_dep.package = pkg_ref
+rc_product_dep.product_name = 'RevenueCat'
+app_target.package_product_dependencies << rc_product_dep
+
+rc_build_file = project.new(Xcodeproj::Project::Object::PBXBuildFile)
+rc_build_file.product_ref = rc_product_dep
+app_target.frameworks_build_phase.files << rc_build_file
 
 # Automatic Signing TargetAttributes for Xcode & physical iPhone builds (Team 9S62582432)
 project.root_object.attributes['TargetAttributes'] = {
@@ -302,7 +347,7 @@ scheme_xml = <<~XML
         <Testables>
            <TestableReference
               skipped = "NO"
-              parallelizable = "YES">
+              parallelizable = "NO">
               <BuildableReference
                  BuildableIdentifier = "primary"
                  BlueprintIdentifier = "#{test_target.uuid}"

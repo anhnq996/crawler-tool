@@ -81,6 +81,7 @@ struct WhiteNoiseApp: App {
     private let shouldSkipOnboarding: Bool
 
     init() {
+        #if DEBUG
         let args = ProcessInfo.processInfo.arguments
         let skipOnboarding = args.contains("-uitest-skip-onboarding")
         let seedDemoData = args.contains("-uitest-demo-data")
@@ -93,6 +94,13 @@ struct WhiteNoiseApp: App {
         } else {
             parsedScreen = nil
         }
+        #else
+        let skipOnboarding = false
+        let seedDemoData = false
+        let enablePro = false
+        let forceFree = false
+        let parsedScreen: String? = nil
+        #endif
 
         self.shouldSkipOnboarding = skipOnboarding
         self.shouldSeedDemoData = seedDemoData
@@ -107,17 +115,21 @@ struct WhiteNoiseApp: App {
         }
         _router = State(initialValue: AppRouter(initialTab: initialTab))
 
+        #if DEBUG
         if skipOnboarding {
             AppPreferences.shared.hasCompletedOnboarding = true
         }
+        #endif
 
         HDStoreManager.shared.configureIfNeeded()
         HDStoreManager.shared.startListeningForTransactions()
+        #if DEBUG
         if enablePro {
             HDStoreManager.shared.applyUITestProOverride(true)
         } else if forceFree || parsedScreen == "paywall" {
             HDStoreManager.shared.applyUITestProOverride(false)
         }
+        #endif
 
         let schema = Schema([SavedSoundMix.self, SleepTimerSession.self])
         do {

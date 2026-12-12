@@ -408,12 +408,6 @@ struct SettingsView: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-
-                    Button {
-                        loadSampleData()
-                    } label: {
-                        Label(L10n.tr("Load Sample Data", locale: locale), systemImage: "sparkles.rectangle.stack")
-                    }
                 }
 
                 // Privacy, Legal & Support
@@ -876,7 +870,7 @@ struct SettingsView: View {
         }
     }
 
-    // MARK: - Exports, Backup & Sample Data
+    // MARK: - Exports & Backup
 
     private func exportDoctorPDF() {
         guard storeManager.canExportDoctorPDF() else {
@@ -969,30 +963,6 @@ struct SettingsView: View {
             } catch {
                 presentAlert(title: L10n.tr("Restore JSON Backup", locale: locale), message: error.localizedDescription)
             }
-        }
-    }
-
-    private func loadSampleData() {
-        HapticEngine.impact(.light)
-        let inserted = DemoDataSeeder.seedIfNeeded(
-            into: modelContext,
-            locale: locale,
-            forceReset: false
-        )
-        try? modelContext.save()
-        resyncAll()
-
-        if inserted > 0 {
-            HapticEngine.success()
-            presentAlert(
-                title: L10n.tr("Sample Data Loaded", locale: locale),
-                message: L10n.tr("Added %lld sample readings so you can explore trends and PDF reports.", locale: locale, arguments: [Int64(inserted)])
-            )
-        } else {
-            presentAlert(
-                title: L10n.tr("Load Sample Data", locale: locale),
-                message: L10n.tr("You already have readings logged. Delete existing data first if you want to load sample data.", locale: locale)
-            )
         }
     }
 
@@ -1386,8 +1356,8 @@ struct PrivacyMedicalNoticeSheet: View {
                     )
 
                     policyCard(
-                        title: L10n.tr("Purchases & Apple ID", locale: locale),
-                        body: L10n.tr("Pro upgrades are processed exclusively by Apple StoreKit. PulseLog never sees your payment details.", locale: locale)
+                        title: L10n.tr("In-App Purchases & RevenueCat", locale: locale),
+                        body: L10n.tr("To verify your PulseLog Pro entitlement (Pay-Once Lifetime or Annual) and support Restore Purchases across your devices, PulseLog uses Apple StoreKit and RevenueCat. RevenueCat processes anonymous App Store purchase receipts (Purchase History) solely for App Functionality. This data is not linked to your personal identity and is never used for advertising or cross-app tracking.", locale: locale)
                     )
                 }
                 .padding(.horizontal, 18)

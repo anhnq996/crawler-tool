@@ -197,6 +197,13 @@ public struct LocalAudioPrivacySheetView: View {
                     Text(L10n.tr("Your custom mixes and sleep timer sessions live strictly in local SwiftData storage and can be exported or restored anytime as portable JSON.", locale: locale))
                         .font(AppTypography.body)
                         .foregroundStyle(ThemeColors.textSecondary)
+
+                    Text(L10n.tr("In-App Purchases & RevenueCat", locale: locale))
+                        .font(AppTypography.sectionHeader)
+                        .padding(.top, 8)
+                    Text(L10n.tr("To verify your StillHum Pro entitlement (Pay-Once Lifetime or Annual) and support Restore Purchases across your devices, StillHum uses Apple StoreKit and RevenueCat. RevenueCat processes anonymous App Store purchase receipts (Purchase History) solely for App Functionality. This data is not linked to your personal identity and is never used for advertising or cross-app tracking.", locale: locale))
+                        .font(AppTypography.body)
+                        .foregroundStyle(ThemeColors.textSecondary)
                 }
                 .padding(20)
             }
